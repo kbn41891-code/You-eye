@@ -74,6 +74,13 @@ No game finished yet. Findings so far:
 - Not done, needs the creator: MEGA, Drive. Cerebras excluded (asked for a card). Replicating memory originals to a GitHub storage branch needs permission to push a
   branch other than the session branch.
 
+## Hive council (2026-12-09)
+`python -m hive.council "question"` (or no question for a conversation): memory lookup, 4 free minds from
+different companies answer independently in parallel, one synthesis step merges them into a single voice
+that states uncertainty instead of hiding it; sessions kept; every exchange saved to memory. Default waits
+for every mind (creator: do not trade quality for speed before measuring; ~150-170 s per answer now).
+Live runs worked: minds gemini-3.8-flash, groq gpt-oss-120b, openrouter nemotron-3-ultra, gemini-3.5-flash.
+
 ## Next steps, in order
 3. First real game run with free agents (Gemini + local Qwen), then Hugging Face / MEGA / Drive connections.
 4. Optional: replicate originals to the GitHub backend automatically when memory syncs to Gemini.
