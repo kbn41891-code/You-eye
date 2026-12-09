@@ -11,6 +11,7 @@ Status as of 2026-12-09. Nothing counts as done until tests show it works.
 | Storage spec Phase 1 (inspection) and Phase 2 (storage abstraction, local storage manager, provider registry) | `docs/storage/PHASE-1-2-REPORT.md`; `python3 -m pytest tests/` → 19 passed |
 | Requirement documents saved | `specs/01`, `specs/02`, `specs/03` |
 | **First working version of the development swarm** (`hive/`): provider-agnostic model layer with hard cost limits, think tank (independent proposals → cross-critique → synthesis with recorded minority opinions and acceptance tests), competing parallel builds with failure/stall reassignment, automated QA in headless Chromium, selection, repair by a non-author with a full-suite regression guard, adversarial review verified by the reviewer, git history per agent, permanent project record on `storage/`, release report awaiting creator approval | `python3 -m pytest tests/` → 33 passed; `python3 -m hive drill` → release candidate (scripted agents) |
+| Free local AI running here: Qwen3-Coder-30B-A3B (coding) and Qwen3-Embedding-0.6B (memory search), no account, no cost | `docs/storage/PHASE-4-REPORT.md` |
 | **Not yet verified with real AI models** | Needs an API key: `python3 -m hive create "…"` has never run against a live model |
 
 ## First build: one thin path through the whole platform (steps 1–5 built; 6 not started)
@@ -35,7 +36,7 @@ The in-game swarm's first proof: a small game with a few local NPCs, plus isolat
 | 1. Inspect and document | Done |
 | 2. Storage abstraction, local manager, provider registry | Done (19 tests passing) |
 | 3. First verified free providers, canonical project storage | Canonical code and specs storage done (GitHub `kbn41891-code/You-eye`). Remote file storage **blocked** on the creator's provider accounts |
-| 4. SQL memory, documents, semantic search, unified retrieval | Not started |
+| 4. SQL memory, documents, semantic search, unified retrieval | Done: local and free (`docs/storage/PHASE-4-REPORT.md`, 12 tests); remote replicas blocked on accounts |
 | 5. Additional AI and knowledge sources | Not started (research for spec section 4 not done) |
 | 6. Replication schedule, backups, compression, dedup, migration | Partly built in Phase 2 (dedup, replication, migration); scheduling, compression and encryption not started |
 | 7. Local SSD cache and predictive asset streaming | Not started |

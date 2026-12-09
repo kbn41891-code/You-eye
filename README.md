@@ -17,6 +17,7 @@ A platform where many AI systems research, design, build, test and improve games
 | `docs/storage/PHASE-1-2-REPORT.md` | Storage phases 1–2: files, commands, test output, statuses |
 | `registry/` | AI Capability Registry: 474 entries, format in `registry/SCHEMA.md` |
 | `hive/` | Development swarm: controller, think tank, builds, QA (`qa_runner.cjs`, headless Chromium), repair, review, project record |
+| `memory/` | Shared AI memory: versioned originals, keyword + semantic search (local model), conflicts, domains |
 | `storage/` | Storage subsystem: back ends, central object store, capacity report |
 | `tests/` | Test suite |
 
