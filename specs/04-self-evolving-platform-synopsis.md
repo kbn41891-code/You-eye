@@ -2,7 +2,7 @@
 
 **Master project synopsis: consolidated build vision, dated December 8, 2026.** Provided by the creator on 2026-12-09. Stored verbatim as a canonical requirement; do not edit. Record changes as new versions. It widens `specs/01-master-concept.md` (game creation becomes the first application of a general platform); where they differ, both stand until the creator says otherwise.
 
-> **Version 1 (2026-12-09): INCOMPLETE.** The pasted text ends in section 14 ("Game performance and local execution"), mid-list, after "Memory management." The remaining text has been requested from the creator.
+> **Version 2 (2026-12-09): INCOMPLETE.** Version 1 ended in section 14 after "Memory management." The creator then sent the rest of section 14 and sections 15-18 (appended below; their line breaks are kept, headings were run together in the message and are split here). Sections 19-28 are still to come.
 
 ---
 
@@ -689,4 +689,198 @@ The platform must investigate and optimize:
 
 * Memory management.
 
-[TEXT ENDS HERE IN VERSION 1: remainder not yet received]
+* Shader compilation and caching.
+
+* Level-of-detail systems.
+
+* Background asset loading.
+
+* Frame-time consistency.
+
+* Loading times.
+
+* Local AI inference where practical.
+
+The development environment can use cloud computing and multiple remote AI systems to create the game, while the finished game should be independently packaged for local execution.
+
+Remote AI assistance should be optional at runtime unless the creator explicitly requests online functionality.
+
+Important distinction: SSD storage improves loading and asset access, but does not replace RAM or VRAM. The platform must optimize all three rather than treating one as a substitute for the others.
+
+### 15\. Autonomous In-Game Intelligence Division
+
+This division develops the intelligence that operates inside the finished games.
+
+It is separate from the development swarm.
+
+Potential capabilities include:
+
+* Intelligent NPCs.
+
+* Adaptive enemies.
+
+* Autonomous characters.
+
+* Dynamic factions.
+
+* Character memory.
+
+* Relationships and interactions.
+
+* Emergent behavior.
+
+* Procedural decision-making.
+
+* Intelligent world populations.
+
+* Dynamic environments.
+
+* Adaptive difficulty.
+
+* Autonomous simulation participants.
+
+The platform should be capable of creating new in-game AI architectures rather than limiting itself to existing game-engine behavior trees or scripted responses.
+
+It should also investigate performance-efficient approaches so that intelligent game populations do not overwhelm local hardware.
+
+### 16\. Memory, Knowledge & Experience Management
+
+The entire platform requires persistent memory.
+
+It must preserve:
+
+* Creator requirements.
+
+* Project specifications.
+
+* Source code and versions.
+
+* Development history.
+
+* AI discussions and disagreements.
+
+* Decisions and their reasoning.
+
+* Successful and failed approaches.
+
+* Research sources.
+
+* Training examples.
+
+* Testing results.
+
+* Known bugs.
+
+* Performance measurements.
+
+* Resource consumption.
+
+* Costs.
+
+* Unresolved problems.
+
+* Experimental discoveries.
+
+### Three essential memory layers
+
+| Layer                        | Purpose                                                                  |
+| ---------------------------- | ------------------------------------------------------------------------ |
+| Project memory               | Remembers each project's requirements, decisions, and progress           |
+| Operational memory           | Remembers useful procedures, tools, experiences, and failures            |
+| Research and training memory | Accumulates validated knowledge and examples for future AI development   |
+
+The system must also manage memory intelligentIt cannot simply accumulate unlimited information indefinitely. It must organize, summarize, deduplicate, retrieve, archive, and prioritize information.
+
+It must distinguish between:
+
+* Information that is useful to remember.
+
+* Information that is no longer relevant.
+
+* Information that is uncertain.
+
+* Information that has been disproven.
+
+* Information that must be preserved for audit purposes.
+
+### 17\. Autonomous Experimentation Laboratory
+
+Every major division should be able to submit experiments to a shared research laboratory.
+
+The laboratory must support:
+
+* Identifying an opportunity.
+
+* Creating competing hypotheses.
+
+* Researching existing solutions.
+
+* Designing experiments.
+
+* Building prototypes.
+
+* Running controlled tests.
+
+* Measuring performance.
+
+* Comparing against existing approaches.
+
+* Recording results.
+
+* Promoting verified improvements.
+
+For example, if the system believes it can reduce memory consumption by 30%, it must establish a baseline, implement an experimental approach, measure the actual result, and verify that performance and reliability have not deteriorated.
+
+The system should maintain an experimental history so that failed approaches can inform future work without repeatedly wasting resources.
+
+### 18\. Autonomous Self-Evolution Engine
+
+This is the overarching mechanism connecting all the divisions.
+
+It must continuously examine the entire platform, including its own improvement processes.
+
+### The permanent evolution cycle
+
+* Observe the platform's operations and results.
+
+* Identify weaknesses, inefficiencies, and missing capabilities.
+
+* Generate independent improvement hypotheses.
+
+* Research existing solutions and unexplored alternatives.
+
+* Create new AI modules, algorithms, tools, and architectures.
+
+* Run isolated experiments.
+
+* Evaluate against existing performance baselines.
+
+* Integrate successful improvements.
+
+* Update knowledge, training material, and system architecture.
+
+* Reevaluate the entire system, including the evolution process itself.
+
+### Recursive self-improvement
+
+An especially important requirement is that the system should eventually be able to improve the mechanisms used to improve itself.
+
+For example:
+
+* It improves its AI training division.
+
+* The improved training division creates better AI candidates.
+
+* Those candidates discover better optimization methods.
+
+* The infrastructure division implements more efficient computing.
+
+* The improved infrastructure enables more sophisticated training.
+
+* The new intelligence improves the research and innovation processes.
+
+This creates interconnected improvement loops.
+
+The platform should not assume that every improvement leads to another improvement. Each generation must be evaluated independently.
+
+[VERSION 2 ENDS HERE: sections 19-28 not yet received]
