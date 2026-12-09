@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09 05:52 UTC",
+ "updated": "2026-12-09 06:05 UTC",
  "results": [
   {
    "id": "antigravity-preview-05-2026",
@@ -386,7 +386,7 @@
    "status": "skipped",
    "detail": "paid: only with --include-paid and a budget",
    "latency_s": null,
-   "checked": "2026-12-09 05:52 UTC"
+   "checked": "2026-12-09 06:05 UTC"
   },
   {
    "id": "cerebras",
@@ -635,10 +635,10 @@
    "id": "groq:allam-2-7b",
    "provider": "groq",
    "capability": "text",
-   "status": "failed",
-   "detail": "AssertionError: unexpected reply '\u0644\u0639\u0628\u0629 \u0628\u0648\u0646\u063a '",
-   "latency_s": 0.3,
-   "checked": "2026-12-09 05:52 UTC"
+   "status": "passed",
+   "detail": "PONG",
+   "latency_s": 0.4,
+   "checked": "2026-12-09 06:05 UTC"
   },
   {
    "id": "groq:openai/gpt-oss-120b",
@@ -646,8 +646,8 @@
    "capability": "text",
    "status": "passed",
    "detail": "PONG",
-   "latency_s": 0.3,
-   "checked": "2026-12-09 05:52 UTC"
+   "latency_s": 0.6,
+   "checked": "2026-12-09 06:05 UTC"
   },
   {
    "id": "groq:openai/gpt-oss-20b",
@@ -655,8 +655,8 @@
    "capability": "text",
    "status": "passed",
    "detail": "PONG",
-   "latency_s": 0.3,
-   "checked": "2026-12-09 05:52 UTC"
+   "latency_s": 0.4,
+   "checked": "2026-12-09 06:05 UTC"
   },
   {
    "id": "groq:qwen/qwen3.8-27b",
@@ -664,8 +664,8 @@
    "capability": "text",
    "status": "passed",
    "detail": "PONG",
-   "latency_s": 0.5,
-   "checked": "2026-12-09 05:52 UTC"
+   "latency_s": 1.2,
+   "checked": "2026-12-09 06:05 UTC"
   },
   {
    "id": "local-llamacpp",
@@ -686,13 +686,112 @@
    "checked": "2026-12-09 05:16 UTC"
   },
   {
-   "id": "openrouter",
+   "id": "openrouter:google/gemma-4-26b-a4b-it:free",
    "provider": "openrouter",
    "capability": "text",
-   "status": "skipped",
-   "detail": "no OPENROUTER_API_KEY set (needs the creator's free account)",
-   "latency_s": null,
-   "checked": "2026-12-09 05:16 UTC"
+   "status": "quota",
+   "detail": "quota exceeded",
+   "latency_s": 5.4,
+   "checked": "2026-12-09 06:05 UTC"
+  },
+  {
+   "id": "openrouter:google/gemma-4-31b-it:free",
+   "provider": "openrouter",
+   "capability": "text",
+   "status": "quota",
+   "detail": "quota exceeded",
+   "latency_s": 5.5,
+   "checked": "2026-12-09 06:05 UTC"
+  },
+  {
+   "id": "openrouter:liquid/lfm-3-1.7b:free",
+   "provider": "openrouter",
+   "capability": "text",
+   "status": "passed",
+   "detail": "PONG",
+   "latency_s": 0.6,
+   "checked": "2026-12-09 06:05 UTC"
+  },
+  {
+   "id": "openrouter:meta/muse-ember-1.1:free",
+   "provider": "openrouter",
+   "capability": "text",
+   "status": "passed",
+   "detail": "PONG",
+   "latency_s": 2.2,
+   "checked": "2026-12-09 06:05 UTC"
+  },
+  {
+   "id": "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "provider": "openrouter",
+   "capability": "text",
+   "status": "passed",
+   "detail": "PONG",
+   "latency_s": 0.6,
+   "checked": "2026-12-09 06:05 UTC"
+  },
+  {
+   "id": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+   "provider": "openrouter",
+   "capability": "text",
+   "status": "passed",
+   "detail": "PONG",
+   "latency_s": 2.8,
+   "checked": "2026-12-09 06:05 UTC"
+  },
+  {
+   "id": "openrouter:nvidia/nemotron-3.5-lightning:free",
+   "provider": "openrouter",
+   "capability": "text",
+   "status": "passed",
+   "detail": "PONG",
+   "latency_s": 1.6,
+   "checked": "2026-12-09 06:05 UTC"
+  },
+  {
+   "id": "openrouter:nvidia/nemotron-3.5-super-vl:free",
+   "provider": "openrouter",
+   "capability": "text",
+   "status": "passed",
+   "detail": "PONG",
+   "latency_s": 0.9,
+   "checked": "2026-12-09 06:05 UTC"
+  },
+  {
+   "id": "openrouter:particle-ai/particle-1:free",
+   "provider": "openrouter",
+   "capability": "text",
+   "status": "quota",
+   "detail": "quota exceeded",
+   "latency_s": 17.5,
+   "checked": "2026-12-09 06:05 UTC"
+  },
+  {
+   "id": "openrouter:recursive/flint-v1.1:free",
+   "provider": "openrouter",
+   "capability": "text",
+   "status": "passed",
+   "detail": "PONG",
+   "latency_s": 1.3,
+   "checked": "2026-12-09 06:05 UTC"
+  },
+  {
+   "id": "openrouter:scaledown/toolcall:free",
+   "provider": "openrouter",
+   "capability": "text",
+   "status": "failed",
+   "detail": "ProviderError: openrouter: HTTP 400: b'{\"error\":{\"message\":\"The toolcall model requires a non-empty \\'tools\\' array; it can only respond with a tool choice\",\"code\":400,\"metadata\":{\"provider_name\":\"ScaleDown\"}},\"user_id\":\"user_3N75kXLghlUs8crXfd0qU80qgoQ\"}'",
+   "latency_s": 0.2,
+   "checked": "2026-12-09 06:05 UTC"
+  },
+  {
+   "id": "openrouter:~recursive/flint-latest:free",
+   "provider": "openrouter",
+   "capability": "text",
+   "status": "passed",
+   "detail": "PONG",
+   "latency_s": 3.0,
+   "checked": "2026-12-09 06:05 UTC"
   }
  ]
 }

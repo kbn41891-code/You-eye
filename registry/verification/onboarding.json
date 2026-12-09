@@ -2,5 +2,9 @@
  "groq": {
   "connected_at": null,
   "verified": false
+ },
+ "openrouter": {
+  "connected_at": null,
+  "verified": false
  }
 }
