@@ -171,3 +171,55 @@ def test_drill_end_to_end(tmp_path):
     report = (root / "RELEASE.md").read_text()
     assert "SIMULATED RUN" in report and "unresolved" in report
     assert json.loads((root / "release" / "qa-report.json").read_text())["summary"].endswith("0 failed, 0 unverified")
+
+
+# ------------------------------------------------------------------ free providers
+def test_free_models_run_on_zero_budget_paid_models_do_not():
+    b = Budget(max_usd=0.0, max_tokens=None)
+    free = Agent("f", ScriptedProvider("f", lambda *a: "ok"))
+    free.provider.model = "gemini-2.5-flash"
+    assert free.ask(b, "s", "u", role="r").text == "ok"
+    paid = Agent("p", ScriptedProvider("p", lambda *a: "ok"))
+    paid.provider.model = "claude-opus-5-5"
+    with pytest.raises(BudgetExceeded):
+        paid.ask(b, "s", "u", role="r")
+
+
+def test_openai_compatible_adapter_retries_rate_limits(monkeypatch):
+    import http.server
+    import threading
+    calls = []
+
+    class H(http.server.BaseHTTPRequestHandler):
+        def do_POST(self):
+            body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+            calls.append((self.headers.get("Authorization"), body["model"]))
+            if len(calls) == 1:
+                self.send_response(429)
+                self.send_header("Retry-After", "0")
+                self.end_headers()
+                return
+            out = json.dumps({"choices": [{"message": {"content": "hello"}, "finish_reason": "stop"}],
+                              "usage": {"prompt_tokens": 3, "completion_tokens": 2}}).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.end_headers()
+            self.wfile.write(out)
+
+        def log_message(self, *a):
+            pass
+
+    srv = http.server.HTTPServer(("127.0.0.1", 0), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
+    p = providers.make_provider("groq:test-model")
+    p.base_url = f"http://127.0.0.1:{srv.server_port}"
+    r = p.complete("s", "u")
+    srv.shutdown()
+    assert (r.text, r.input_tokens, r.output_tokens) == ("hello", 3, 2)
+    assert len(calls) == 2 and calls[1] == ("Bearer injected-by-proxy", "test-model")
+
+
+def test_unknown_provider_is_rejected():
+    with pytest.raises(ProviderError):
+        providers.make_provider("nonsense")

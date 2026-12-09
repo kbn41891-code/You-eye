@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 import os
 import threading
+import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
@@ -59,8 +60,10 @@ class Budget:
     by_agent: dict = field(default_factory=dict)
     _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
 
-    def check(self) -> None:
-        if self.max_usd is not None and self.spent_usd >= self.max_usd:
+    def check(self, model: str | None = None) -> None:
+        """Free models (no price) only count toward the token limit; paid ones need USD budget left."""
+        paid = model is None or model in PRICES
+        if paid and self.max_usd is not None and self.spent_usd >= self.max_usd:
             raise BudgetExceeded(f"budget of ${self.max_usd:.2f} reached (spent ${self.spent_usd:.4f})")
         if self.max_tokens is not None and self.tokens >= self.max_tokens:
             raise BudgetExceeded(f"token budget {self.max_tokens} reached")
@@ -113,33 +116,77 @@ class ScriptedProvider(Provider):
 
 
 class OpenAICompatibleProvider(Provider):
-    """Any OpenAI-format chat endpoint. Key read from an environment variable, never stored."""
+    """Any OpenAI-format chat endpoint: free tiers (Gemini, Groq, OpenRouter, Cerebras...) and
+    local servers (Ollama, llama.cpp, vLLM).
 
-    def __init__(self, name: str, base_url: str, model: str, key_env: str | None = None, timeout: float = 600):
+    Keys: if `key_env` is set in the environment it is used; otherwise a placeholder is sent and
+    the session's network proxy injects the real key saved in the environment's secure store.
+    Free tiers rate-limit hard, so 429/5xx responses are retried with backoff.
+    """
+
+    def __init__(self, name: str, base_url: str, model: str, key_env: str | None = None,
+                 timeout: float = 900, retries: int = 6, local: bool = False):
         self.name, self.base_url, self.model = name, base_url.rstrip("/"), model
-        self.key_env, self.timeout = key_env, timeout
+        self.key_env, self.timeout, self.retries, self.local = key_env, timeout, retries, local
+
+    def _post(self, body: bytes) -> dict:
+        headers = {"Content-Type": "application/json"}
+        if not self.local:
+            headers["Authorization"] = f"Bearer {os.environ.get(self.key_env or '', '') or 'injected-by-proxy'}"
+        delay = 5.0
+        for attempt in range(self.retries + 1):
+            req = urllib.request.Request(f"{self.base_url}/chat/completions", data=body, headers=headers)
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout) as r:
+                    return json.load(r)
+            except urllib.error.HTTPError as e:
+                detail = e.read()[:300]
+                if e.code in (429, 500, 502, 503, 504) and attempt < self.retries:
+                    wait = float(e.headers.get("Retry-After") or delay)
+                    time.sleep(min(wait, 120))
+                    delay = min(delay * 2, 120)
+                    continue
+                raise ProviderError(f"{self.name}: HTTP {e.code}: {detail!r}") from e
+            except urllib.error.URLError as e:
+                raise ProviderError(f"{self.name}: connection failed: {e.reason}") from e
+        raise ProviderError(f"{self.name}: gave up after {self.retries} retries")
 
     def complete(self, system, user, *, max_tokens=16000, role=""):
         body = json.dumps({"model": self.model, "max_tokens": max_tokens, "messages": [
             {"role": "system", "content": system}, {"role": "user", "content": user}]}).encode()
-        headers = {"Content-Type": "application/json"}
-        if self.key_env:
-            key = os.environ.get(self.key_env)
-            if not key:
-                raise ProviderError(f"{self.name}: environment variable {self.key_env} is not set")
-            headers["Authorization"] = f"Bearer {key}"
-        req = urllib.request.Request(f"{self.base_url}/chat/completions", data=body, headers=headers)
+        data = self._post(body)
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as r:
-                data = json.load(r)
-        except urllib.error.HTTPError as e:
-            raise ProviderError(f"{self.name}: HTTP {e.code}: {e.read()[:300]!r}") from e
-        except urllib.error.URLError as e:
-            raise ProviderError(f"{self.name}: connection failed: {e.reason}") from e
-        choice = data["choices"][0]
+            choice = data["choices"][0]
+        except (KeyError, IndexError, TypeError) as e:
+            raise ProviderError(f"{self.name}: unexpected response {str(data)[:300]}") from e
         usage = data.get("usage") or {}
         return Reply(choice["message"].get("content") or "", usage.get("prompt_tokens", 0),
                      usage.get("completion_tokens", 0), self.model, choice.get("finish_reason") or "stop")
+
+
+# Free hosted tiers and local runtimes (see registry/entries/00-providers.yaml). Default models
+# are starting points; free model line-ups change, so every one can be overridden.
+FREE_PRESETS = {
+    "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai", "gemini-2.5-flash", "GEMINI_API_KEY"),
+    "groq": ("https://api.groq.com/openai/v1", "llama-3.3-70b-versatile", "GROQ_API_KEY"),
+    "openrouter": ("https://openrouter.ai/api/v1", "qwen/qwen3-coder:free", "OPENROUTER_API_KEY"),
+    "cerebras": ("https://api.cerebras.ai/v1", "qwen-3-coder-480b", "CEREBRAS_API_KEY"),
+    "mistral": ("https://api.mistral.ai/v1", "codestral-latest", "MISTRAL_API_KEY"),
+    "ollama": ("http://localhost:11434/v1", "qwen2.5-coder:7b", None),
+    "llamacpp": ("http://localhost:8080/v1", "local", None),
+}
+
+
+def make_provider(spec: str) -> Provider:
+    """'gemini', 'groq:some-model', 'anthropic:claude-opus-5-5' -> Provider."""
+    kind, _, model = spec.partition(":")
+    if kind == "anthropic":
+        from .anthropic_provider import AnthropicProvider
+        return AnthropicProvider(model or "claude-opus-5-5")
+    if kind not in FREE_PRESETS:
+        raise ProviderError(f"unknown provider {kind!r}; choose from {', '.join(['anthropic', *FREE_PRESETS])}")
+    url, default_model, key_env = FREE_PRESETS[kind]
+    return OpenAICompatibleProvider(kind, url, model or default_model, key_env, local=key_env is None)
 
 
 @dataclass
@@ -150,7 +197,7 @@ class Agent:
     persona: str = ""
 
     def ask(self, budget: Budget, system: str, user: str, *, role: str, max_tokens: int = 16000) -> Reply:
-        budget.check()
+        budget.check(self.provider.model)
         full_system = f"{system}\n\nYour perspective: {self.persona}" if self.persona else system
         reply = self.provider.complete(full_system, user, max_tokens=max_tokens, role=role)
         budget.charge(self.name, reply)
