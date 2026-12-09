@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09 05:16 UTC",
+ "updated": "2026-12-09 05:52 UTC",
  "results": [
   {
    "id": "antigravity-preview-05-2026",
@@ -386,7 +386,7 @@
    "status": "skipped",
    "detail": "paid: only with --include-paid and a budget",
    "latency_s": null,
-   "checked": "2026-12-09 05:16 UTC"
+   "checked": "2026-12-09 05:52 UTC"
   },
   {
    "id": "cerebras",
@@ -632,13 +632,40 @@
    "checked": "2026-12-09 05:16 UTC"
   },
   {
-   "id": "groq",
+   "id": "groq:allam-2-7b",
    "provider": "groq",
    "capability": "text",
-   "status": "skipped",
-   "detail": "no GROQ_API_KEY set (needs the creator's free account)",
-   "latency_s": null,
-   "checked": "2026-12-09 05:16 UTC"
+   "status": "failed",
+   "detail": "AssertionError: unexpected reply '\u0644\u0639\u0628\u0629 \u0628\u0648\u0646\u063a '",
+   "latency_s": 0.3,
+   "checked": "2026-12-09 05:52 UTC"
+  },
+  {
+   "id": "groq:openai/gpt-oss-120b",
+   "provider": "groq",
+   "capability": "text",
+   "status": "passed",
+   "detail": "PONG",
+   "latency_s": 0.3,
+   "checked": "2026-12-09 05:52 UTC"
+  },
+  {
+   "id": "groq:openai/gpt-oss-20b",
+   "provider": "groq",
+   "capability": "text",
+   "status": "passed",
+   "detail": "PONG",
+   "latency_s": 0.3,
+   "checked": "2026-12-09 05:52 UTC"
+  },
+  {
+   "id": "groq:qwen/qwen3.8-27b",
+   "provider": "groq",
+   "capability": "text",
+   "status": "passed",
+   "detail": "PONG",
+   "latency_s": 0.5,
+   "checked": "2026-12-09 05:52 UTC"
   },
   {
    "id": "local-llamacpp",

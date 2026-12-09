@@ -45,7 +45,7 @@ class Service:
 
 # Ordered by value for this project (free-first). URLs checked 2026-12-09; providers move pages.
 CATALOG = [
-    Service("groq", "Groq", "ai", "fast free open models (Llama, Qwen, Kimi)", "https://console.groq.com/login",
+    Service("groq", "Groq", "ai", "fast free open models (GPT-OSS 120B, Qwen 3.8)", "https://console.groq.com/login",
             "https://console.groq.com/keys", "api.groq.com", "https://api.groq.com/openai/v1/models",
             "GROQ_API_KEY", True, "Sign in with Google, then API Keys > Create API Key."),
     Service("openrouter", "OpenRouter", "ai", "one key for dozens of free models (':free' variants)",

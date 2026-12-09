@@ -179,20 +179,48 @@ def local_probe() -> Result:
     return r
 
 
-def preset_probe(kind) -> Result:
-    url, model, key_env = FREE_PRESETS[kind]
-    # No key in the environment is fine: a key saved in the environment's secure store is added
-    # by the network proxy. A 401/403 means there is no key at all.
+NON_CHAT = ("whisper", "orpheus", "guard", "safeguard", "embed", "tts", "transcribe", "moderation", "rerank")
 
-    def fn():
-        from .providers import make_provider
-        rep = make_provider(kind).complete("Be terse.", "Reply with exactly: PONG", max_tokens=20)
-        assert "PONG" in rep.text, rep.text
-        return model
-    r = _timed(kind, kind, "text", fn)
-    if r.status == "no_key":
-        r.detail = f"no key yet: run `python -m hive.onboard` for the sign-up steps"
-    return r
+
+def _preset_models(kind) -> list[str] | None:
+    """Chat models the provider lists now (None if the listing needs a key we do not have)."""
+    url, _, key_env = FREE_PRESETS[kind]
+    req = urllib.request.Request(f"{url}/models", headers={"User-Agent": "youeye-hive/1.0",
+        "Authorization": f"Bearer {os.environ.get(key_env or '', '') or 'injected-by-proxy'}"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            ids = [m["id"] for m in json.load(r).get("data", [])]
+    except urllib.error.HTTPError as e:
+        if e.code in (401, 403):
+            return None
+        raise
+    return [i for i in ids if not any(k in i.lower() for k in NON_CHAT)]
+
+
+def preset_probes(kind, limit: int = 12) -> list[Result]:
+    """Every chat model a hosted provider lists, each tested with one real request.
+    No key in the environment is fine: a key saved in the environment's secure store is added by
+    the network proxy. If the listing is refused, there is no key yet."""
+    url, default, _ = FREE_PRESETS[kind]
+    try:
+        models = _preset_models(kind)
+    except Exception as e:
+        return [Result(kind, kind, "text", _classify(e), f"listing failed: {str(e)[:200]}")]
+    if models is None:
+        return [Result(kind, kind, "text", "no_key", "no key yet: run `python -m hive.onboard` for the sign-up steps")]
+    if kind == "openrouter":  # hundreds listed: only the free variants
+        models = [m for m in models if m.endswith(":free")]
+    out = []
+    for m in models[:limit]:
+        def fn(m=m):
+            from .providers import OpenAICompatibleProvider
+            _, _, key_env = FREE_PRESETS[kind]
+            rep = OpenAICompatibleProvider(kind, url, m, key_env, retries=1).complete(
+                "Be terse.", "Reply with exactly: PONG", max_tokens=200)
+            assert "PONG" in rep.text, f"unexpected reply {rep.text[:80]!r}"
+            return "PONG"
+        out.append(_timed(f"{kind}:{m}", kind, "text", fn))
+    return out
 
 
 def check(only: list[str] | None = None, include_paid: bool = False) -> list[Result]:
@@ -203,9 +231,10 @@ def check(only: list[str] | None = None, include_paid: bool = False) -> list[Res
     if only is None or "local" in only:
         results.append(local_probe())
     for kind in FREE_PRESETS:
-        if kind in ("llamacpp", "gemini-openai", "ollama") or (only and kind not in only):
+        if kind in ("llamacpp", "gemini-openai", "ollama") or (only and kind not in only
+                                                                and not any(o.startswith(kind + ":") for o in only)):
             continue
-        results.append(preset_probe(kind))
+        results += preset_probes(kind)
     if os.environ.get("ANTHROPIC_API_KEY") and include_paid:
         from .anthropic_provider import AnthropicProvider
         results.append(_timed("anthropic", "anthropic", "text",
@@ -221,6 +250,8 @@ def save(results: list[Result], path: Path = RESULTS) -> None:
     if path.exists():
         old = {r["id"]: r for r in json.loads(path.read_text())["results"]}
     for r in results:
+        if ":" in r.id:  # per-model results replace a provider-level placeholder row
+            old.pop(r.id.split(":", 1)[0], None)
         old[r.id] = asdict(r)
     path.write_text(json.dumps({"updated": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()),
                                 "results": sorted(old.values(), key=lambda r: (r["capability"], r["id"]))}, indent=1))
@@ -238,7 +269,7 @@ def verified(capability: str = "text") -> list[str]:
         specs.append("gemini:" + ",".join(gem))
     for r in load():
         if r["status"] == "passed" and r["capability"] == capability and r["provider"] not in ("gemini", "anthropic"):
-            specs.append("llamacpp" if r["provider"] == "local" else r["provider"])
+            specs.append("llamacpp" if r["provider"] == "local" else r["id"])
     return specs
 
 
