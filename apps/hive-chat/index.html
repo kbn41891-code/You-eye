@@ -80,6 +80,8 @@
   </div>
 </div>
 
+<!-- config.js exists only in the private Space (holds the default key); never committed to git. -->
+<script src="config.js" onerror="void 0"></script>
 <!-- Core: no page access, so it can be tested outside a browser. -->
 <script id="core">
 const HIVE = (() => {
@@ -237,6 +239,8 @@ if (typeof module !== "undefined") module.exports = HIVE;
   const store = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
                   set: (k, v) => localStorage.setItem(k, JSON.stringify(v)) };
   let keys = store.get("hive.keys", {}), history = store.get("hive.history", []);
+  const preset = window.HIVE_KEYS || {};  // from the private Space's config.js
+  for (const k of ["gemini", "groq", "openrouter"]) if (!keys[k] && preset[k]) keys[k] = preset[k];
 
   const esc = (s) => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   function md(text) {  // small, safe markdown: escape first, then format
