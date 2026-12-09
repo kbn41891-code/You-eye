@@ -8,7 +8,7 @@ Newest at the bottom. "Proposed" means recommended but not yet confirmed by the 
 | # | Date | Decision | Reason | Status |
 |---|---|---|---|---|
 | 1 | 2026-12-09 | Every report uses Passed / Unresolved / Unverified (platform QA), extended to Passed / Failed / Unresolved / Unverified / Blocked / Not applicable for the storage subsystem | Creator's requirements (`specs/01` §11, `specs/02` §20) | Confirmed |
-| 2 | 2026-12-09 | Build the platform as one thin working path (controller → think tank → separate builds → QA gate → record → dashboard) before widening any division | Every part is provable early; avoids many half-built divisions | Proposed |
+| 2 | 2026-12-09 | Build the platform as one thin working path (controller → think tank → separate builds → QA gate → record → dashboard) before widening any division | Every part is provable early; avoids many half-built divisions | In progress (all but dashboard built) |
 | 3 | 2026-12-09 | First game target: small 2D browser games (Phaser or Godot web export) | Easiest to build, run headless and test automatically with Playwright | Proposed |
 | 4 | 2026-12-09 | Shared coordination core, two separated domains, a one-way logged bridge, enforcement in infrastructure | Creator's design requirement; see `docs/architecture/swarm-separation.md` | Confirmed (requirement); design proposed |
 | 5 | 2026-12-09 | The AI inventory is a structured registry (YAML plus validator) rather than a prose list | Lets the controller filter by capability, cost, license, hardware and test status | Done |
@@ -23,6 +23,10 @@ Newest at the bottom. "Proposed" means recommended but not yet confirmed by the 
 | 14 | 2026-12-09 | First providers: Cloudflare R2 or Backblaze B2 (10 GB each, proper APIs) plus MEGA (20 GB) | Largest agent-usable free allowances with official APIs | Proposed; needs the creator's accounts |
 | 15 | 2026-12-09 | API keys are supplied only through the environment's secure credential store, never in chat, files or the repository | Spec §14 | Confirmed |
 | 16 | 2026-12-09 | Canonical repository: `kbn41891-code/You-eye` (private), default branch `main` | Creator created it and granted Claude access | Confirmed |
+| 17 | 2026-12-09 | Games are single-file HTML5 canvas with a `window.GAME_TEST` contract (state/reset(seed)/step/press/release/pause), seeded randomness and a fixed timestep | Makes every game testable headlessly and every bug reproducible | Done |
+| 18 | 2026-12-09 | A repair is accepted only if the full QA suite shows it fixed something and broke nothing; the author never repairs or reviews its own build; review fixes are verified by the reviewer | Master concept §11, §13 | Done |
+| 19 | 2026-12-09 | Default model Claude Opus 5.5 via the official SDK with server-side refusal fallback enabled; every run has a hard USD cap (default $5) | Quality first, but no silent overspend (spec 02 §15) | Done |
+| 20 | 2026-12-09 | Until a second provider is connected, think-tank diversity comes from distinct personas on one model; reports must say so | Honest about what "multi-AI" means today | Done |
 
 ## Open questions for the creator
 
@@ -30,7 +34,7 @@ Newest at the bottom. "Proposed" means recommended but not yet confirmed by the 
 2. **AI provider API keys available?** Without them, development uses mock or local models.
 3. **First storage providers:** confirm decision 14 and create the accounts.
 4. **Missing text:** `specs/03` section 6 onward (3D modeling). (`specs/01` was completed in version 2.)
-5. **Confirm decisions 2 and 3** (thin first build, 2D browser games first).
+5. ~~Confirm decisions 2 and 3~~: the creator asked to start building; built as proposed.
 
 ## Open research items
 

@@ -85,7 +85,8 @@ class ObjectStore:
         self.order = names  # allocation preference: earlier back ends are tried first
         self.replicas = replicas
         self.manifest_path = Path(manifest_path)
-        self.db = sqlite3.connect(self.manifest_path)
+        # Callers serialize access (see hive.record); allow use from worker threads.
+        self.db = sqlite3.connect(self.manifest_path, check_same_thread=False)
         self.db.executescript(SCHEMA)
         self.db.commit()
 

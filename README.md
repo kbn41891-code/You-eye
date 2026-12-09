@@ -2,7 +2,7 @@
 
 A platform where many AI systems research, design, build, test and improve games from a plain-language description, and coordinate AI agents inside those games.
 
-**Status:** early. Requirements are written down. The AI Capability Registry and the storage foundation are built and tested. The controller, think tank, QA gate and game creation are not built yet. See [`docs/roadmap.md`](docs/roadmap.md).
+**Status:** early. Requirements are written down. The AI Capability Registry, the storage foundation and the first working version of the development swarm (think tank → competing builds → automated QA → repair → review → release candidate) are built and tested with scripted agents. It has not yet run against a live AI model (no API key yet). See [`docs/roadmap.md`](docs/roadmap.md).
 
 ## Layout
 
@@ -16,6 +16,7 @@ A platform where many AI systems research, design, build, test and improve games
 | `docs/architecture/swarm-separation.md` | Development swarm vs in-game swarm design |
 | `docs/storage/PHASE-1-2-REPORT.md` | Storage phases 1–2: files, commands, test output, statuses |
 | `registry/` | AI Capability Registry: 474 entries, format in `registry/SCHEMA.md` |
+| `hive/` | Development swarm: controller, think tank, builds, QA (`qa_runner.cjs`, headless Chromium), repair, review, project record |
 | `storage/` | Storage subsystem: back ends, central object store, capacity report |
 | `tests/` | Test suite |
 
@@ -27,9 +28,12 @@ python3 registry/tools/registry.py summary           # counts by category, acces
 python3 registry/tools/registry.py list --feeds 3d   # e.g. knowledge sources that help 3D work
 python3 -m pytest tests/                              # run the test suite
 python3 -m storage.capacity                           # storage capacity report (advertised vs verified)
+python3 -m hive drill                                 # offline pipeline drill (scripted agents, no cost)
+python3 -m hive create "a lunar lander with fuel pickups" --budget 3   # real run; needs ANTHROPIC_API_KEY
 ```
 
-Requires Python 3.11+ with PyYAML and pytest.
+Requires Python 3.11+ with PyYAML, pytest and `anthropic`; Node 18+ with Playwright (Chromium) for QA.
+Generated projects go to `projects/` (ignored here; each is its own git repository).
 
 ## Rules that apply to everything here
 

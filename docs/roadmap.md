@@ -10,19 +10,21 @@ Status as of 2026-12-09. Nothing counts as done until tests show it works.
 | Web research pass for models released through December 2026 | `registry/entries/13-research-2026.yaml`, with sources on every entry |
 | Storage spec Phase 1 (inspection) and Phase 2 (storage abstraction, local storage manager, provider registry) | `docs/storage/PHASE-1-2-REPORT.md`; `python3 -m pytest tests/` → 19 passed |
 | Requirement documents saved | `specs/01`, `specs/02`, `specs/03` |
+| **First working version of the development swarm** (`hive/`): provider-agnostic model layer with hard cost limits, think tank (independent proposals → cross-critique → synthesis with recorded minority opinions and acceptance tests), competing parallel builds with failure/stall reassignment, automated QA in headless Chromium, selection, repair by a non-author with a full-suite regression guard, adversarial review verified by the reviewer, git history per agent, permanent project record on `storage/`, release report awaiting creator approval | `python3 -m pytest tests/` → 33 passed; `python3 -m hive drill` → release candidate (scripted agents) |
+| **Not yet verified with real AI models** | Needs an API key: `python3 -m hive create "…"` has never run against a live model |
 
-## Recommended first build: one thin path through the whole platform
+## First build: one thin path through the whole platform (steps 1–5 built; 6 not started)
 
 Rather than half-building every division, build one complete path from request to tested game:
 
 1. **Controller core:** a task graph with dependencies, a provider-agnostic model adapter (Claude plus at least one other provider, swappable), and limits on tokens and cost per task and per project.
 2. **Think tank, first version:** N agents write proposals independently, then review each other's, then merge. Every proposal and critique, including minority views, is stored permanently.
-3. **Independent builds:** each agent team builds its version on its own git branch, and the controller compares them.
+3. **Independent builds:** each agent builds its version in its own directory (`builds/<agent>/`, every change committed under the agent's name), and the controller compares them.
 4. **QA gate:** the build runs in a headless browser with Playwright and scripted gameplay tests. A bug goes back to a different agent to fix, then a third agent re-checks the fix. The release report uses Passed / Unresolved / Unverified.
 5. **Project record:** decisions, bugs, fixes and test results in one versioned store (built on `storage/`).
 6. **Dashboard:** describe a game, watch the agents work, compare builds, approve or reject.
 
-**First target:** small 2D browser games (Phaser, or a Godot web export), because they are the easiest to build, run and test fully automatically. Other engines, asset generation, the in-game swarm and adapters for existing games come later, each plugged in through the same adapter layer.
+**First target:** small 2D browser games (single-file HTML5 canvas now; Phaser or a Godot web export later), because they are the easiest to build, run and test fully automatically. Other engines, asset generation, the in-game swarm and adapters for existing games come later, each plugged in through the same adapter layer.
 
 The in-game swarm's first proof: a small game with a few local NPCs, plus isolation tests (see `docs/architecture/swarm-separation.md`).
 
@@ -42,3 +44,11 @@ The in-game swarm's first proof: a small game with a few local NPCs, plus isolat
 | 10. Storage dashboard and discovery agents | Not started |
 | 11. Full audits | Not started |
 | 12. Ongoing expansion | Not started |
+
+## Next steps, in order
+
+1. **First live run** with a real model (needs an API key; about $1–4 per game at Opus 5.5 prices, hard-capped by `--budget`). Record what the agents actually produce and fix what breaks.
+2. **Second provider** (OpenAI-compatible adapter exists; e.g. a free OpenRouter, Groq or Gemini key, or a local Ollama model) so the think tank has genuinely different models, not only different personas.
+3. **Dashboard:** describe a game, watch progress from the record, compare builds side by side, approve or reject.
+4. **Iteration loop:** the creator's feedback on a release candidate becomes a new request against the same project.
+5. **Gameplay-feel QA:** scripted bot play (does a simple bot survive, can the game be won, difficulty curve measured).
