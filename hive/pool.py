@@ -58,6 +58,8 @@ class Result:
 
 def _classify(e: Exception) -> str:
     s = str(e)
+    if "HTTP 401" in s or "HTTP 403" in s:
+        return "no_key"
     if "429" in s or "RESOURCE_EXHAUSTED" in s:
         return "quota"
     if "404" in s or "not found" in s.lower() or "no longer available" in s:
@@ -179,15 +181,18 @@ def local_probe() -> Result:
 
 def preset_probe(kind) -> Result:
     url, model, key_env = FREE_PRESETS[kind]
-    if key_env and not os.environ.get(key_env):
-        return Result(kind, kind, "text", "skipped", f"no {key_env} set (needs the creator's free account)")
+    # No key in the environment is fine: a key saved in the environment's secure store is added
+    # by the network proxy. A 401/403 means there is no key at all.
 
     def fn():
         from .providers import make_provider
         rep = make_provider(kind).complete("Be terse.", "Reply with exactly: PONG", max_tokens=20)
         assert "PONG" in rep.text, rep.text
         return model
-    return _timed(kind, kind, "text", fn)
+    r = _timed(kind, kind, "text", fn)
+    if r.status == "no_key":
+        r.detail = f"no key yet: run `python -m hive.onboard` for the sign-up steps"
+    return r
 
 
 def check(only: list[str] | None = None, include_paid: bool = False) -> list[Result]:

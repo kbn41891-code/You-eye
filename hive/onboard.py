@@ -1,0 +1,138 @@
+"""Service onboarding: everything after the creator's sign-up is automatic.
+
+Creating an account cannot be automated (each provider verifies a real person by email or phone
+and a CAPTCHA, and their terms forbid automated sign-ups). This module automates the rest:
+
+  python -m hive.onboard            # status of every service, and the next one to sign up for
+  python -m hive.onboard connect    # test every service that now has a key, live; record and enable it
+
+How a key arrives: the creator saves it through the session's secure credential form (Claude
+sends it). The network proxy then adds it to requests for that host, so no key is ever in the
+environment, chat, files or repository. A service counts as connected only after a live call
+succeeds; AI services are then verified with a real request (hive.pool) and `--providers auto`
+starts using them.
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import time
+import urllib.error
+import urllib.request
+from dataclasses import dataclass
+from pathlib import Path
+
+from .pool import RESULTS, check, load, save
+
+STATE = RESULTS.parent / "onboarding.json"
+
+
+@dataclass
+class Service:
+    id: str
+    name: str
+    kind: str        # "ai" or "storage"
+    unlocks: str
+    signup: str
+    key_page: str
+    host: str
+    auth_check: str  # URL that needs a valid key (401/403 without one)
+    key_env: str | None = None
+    google_signin: bool = False
+    steps: str = ""
+
+
+# Ordered by value for this project (free-first). URLs checked 2026-12-09; providers move pages.
+CATALOG = [
+    Service("groq", "Groq", "ai", "fast free open models (Llama, Qwen, Kimi)", "https://console.groq.com/login",
+            "https://console.groq.com/keys", "api.groq.com", "https://api.groq.com/openai/v1/models",
+            "GROQ_API_KEY", True, "Sign in with Google, then API Keys > Create API Key."),
+    Service("openrouter", "OpenRouter", "ai", "one key for dozens of free models (':free' variants)",
+            "https://openrouter.ai/sign-up", "https://openrouter.ai/settings/keys", "openrouter.ai",
+            "https://openrouter.ai/api/v1/key", "OPENROUTER_API_KEY", True,
+            "Sign in with Google, then Keys > Create Key (leave the credit limit empty or 0)."),
+    Service("huggingface", "Hugging Face", "storage", "100 GB private storage, open models, datasets",
+            "https://huggingface.co/join", "https://huggingface.co/settings/tokens", "huggingface.co",
+            "https://huggingface.co/api/whoami-v2", "HF_TOKEN", False,
+            "Sign up with email and confirm it, then Settings > Access Tokens > Create new token, type 'Write'."),
+    Service("cerebras", "Cerebras", "ai", "very fast free coding model (Qwen3 Coder 480B)",
+            "https://cloud.cerebras.ai", "https://cloud.cerebras.ai/platform", "api.cerebras.ai",
+            "https://api.cerebras.ai/v1/models", "CEREBRAS_API_KEY", True, "Sign in with Google, then API Keys."),
+    Service("mistral", "Mistral", "ai", "free Codestral coding model", "https://console.mistral.ai",
+            "https://console.mistral.ai/api-keys", "api.mistral.ai", "https://api.mistral.ai/v1/models",
+            "MISTRAL_API_KEY", True, "Sign in with Google, choose the free 'Experiment' plan, then API Keys > Create new key."),
+]
+
+
+def _authorized(svc: Service) -> tuple[bool, str]:
+    """True if a live authenticated call succeeds (key from env, or added by the network proxy)."""
+    key = os.environ.get(svc.key_env or "", "") or "injected-by-proxy"
+    req = urllib.request.Request(svc.auth_check, headers={"Authorization": f"Bearer {key}",
+                                                          "User-Agent": "youeye-onboard"})
+    try:
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return True, f"HTTP {r.status}"
+    except urllib.error.HTTPError as e:
+        return False, "no key yet" if e.code in (401, 403) else f"HTTP {e.code}"
+    except urllib.error.URLError as e:
+        return False, f"unreachable: {e.reason}"
+
+
+def _load_state() -> dict:
+    return json.loads(STATE.read_text()) if STATE.exists() else {}
+
+
+def status() -> list[dict]:
+    state, out = _load_state(), []
+    for svc in CATALOG:
+        ok, why = _authorized(svc)
+        prev = state.get(svc.id, {})
+        out.append({"id": svc.id, "name": svc.name, "kind": svc.kind, "unlocks": svc.unlocks,
+                    "key": "present" if ok else why, "connected_at": prev.get("connected_at")})
+    return out
+
+
+def connect() -> list[dict]:
+    """Verify and enable every service whose key has arrived."""
+    state = _load_state()
+    rows = status()
+    ai = [r["id"] for r in rows if r["key"] == "present" and r["kind"] == "ai"]
+    if ai:
+        save(check(ai))  # real model request per provider; --providers auto picks up the passes
+    passed = {r["id"] for r in load() if r["status"] == "passed"}
+    for r in rows:
+        if r["key"] != "present":
+            continue
+        ok = r["id"] in passed if r["kind"] == "ai" else True  # storage: back end round trip is separate
+        if ok and not r["connected_at"]:
+            r["connected_at"] = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())
+        state[r["id"]] = {"connected_at": r["connected_at"], "verified": ok}
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    STATE.write_text(json.dumps(state, indent=1))
+    return rows
+
+
+def next_steps(rows: list[dict]) -> str:
+    todo = [s for s in CATALOG if next(r for r in rows if r["id"] == s.id)["key"] != "present"]
+    if not todo:
+        return "Every catalogued service is connected."
+    s = todo[0]
+    return (f"Next: {s.name} ({s.unlocks})\n  1. Sign up: {s.signup}\n  2. Create a key: {s.key_page}\n"
+            f"     {s.steps}\n  3. Paste the key into the secure form Claude sends for host {s.host}.\n"
+            f"  Then: python -m hive.onboard connect\n  Still to do after this: {', '.join(t.name for t in todo[1:]) or 'none'}")
+
+
+def main(argv=None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    rows = connect() if argv[:1] == ["connect"] else status()
+    for r in rows:
+        mark = "connected" if r["key"] == "present" else r["key"]
+        print(f"{r['name']:<14}{r['kind']:<9}{mark:<22}{r['unlocks']}")
+    print()
+    print(next_steps(rows))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

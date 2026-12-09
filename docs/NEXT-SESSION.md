@@ -57,6 +57,9 @@ No game finished yet. Findings so far:
   .memory re-indexed: 28 docs, 355 chunks, all embedded; Gemini long-term store has 28 docs.
 - ObjectStore compresses objects (zlib-9): project files stored at 31.2% of raw size (measured, 65 files),
   so every back end holds about 3x more. Old uncompressed objects still read.
+- Onboarding: `python -m hive.onboard` shows each service's status and next sign-up steps; `python -m hive.onboard connect`
+  verifies every newly arrived key live and enables it (keys come through the secure credential form, injected by
+  the network proxy; never in env, chat or repo). Account creation itself cannot be automated.
 - Not done, needs the creator: free accounts/keys for Hugging Face (100 GB), Groq, OpenRouter, Cerebras,
   Mistral, MEGA, Drive. Replicating memory originals to a GitHub storage branch needs permission to push a
   branch other than the session branch.
