@@ -89,7 +89,7 @@ CAPABILITIES = {
     "browser_automation", "gui_automation", "multi_agent_orchestration",
     "workflow_orchestration", "distributed_compute", "tool_protocol",
     # storage / databases
-    "file_storage", "object_storage", "s3_api", "webdav", "e2e_encryption",
+    "file_storage", "ai_readable_memory", "dataset_hosting", "versioned", "object_storage", "s3_api", "webdav", "e2e_encryption",
     "sql_database", "document_database", "key_value", "backup",
 }
 REPORTS = {"official", "multiple", "single", "conflicting"}
