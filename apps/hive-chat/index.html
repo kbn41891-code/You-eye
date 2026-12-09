@@ -68,13 +68,13 @@
 <div id="settings" role="dialog" aria-modal="true" aria-labelledby="st">
   <div class="sheet">
     <h2 id="st">Keys</h2>
-    <p>Stored only in this browser on this phone, and sent only to Google, Groq and OpenRouter.
-       Any mind without a key is left out.</p>
+    <p>Only the Gemini key is needed: it gives four different minds. Groq and OpenRouter are optional
+       extras. Keys stay in this browser on this phone and go only to Google, Groq and OpenRouter.</p>
     <label for="k-gemini">Gemini key (Google AI Studio)</label>
     <input id="k-gemini" type="password" autocomplete="off" spellcheck="false">
-    <label for="k-groq">Groq key</label>
+    <label for="k-groq">Groq key (optional)</label>
     <input id="k-groq" type="password" autocomplete="off" spellcheck="false">
-    <label for="k-openrouter">OpenRouter key ($0 credit cap)</label>
+    <label for="k-openrouter">OpenRouter key (optional, $0 credit cap)</label>
     <input id="k-openrouter" type="password" autocomplete="off" spellcheck="false">
     <div class="row"><button id="close" type="button">Close</button><button id="save" type="button">Save</button></div>
   </div>
@@ -87,14 +87,26 @@ const HIVE = (() => {
   const CHAIN = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash",
     "gemini-3-flash-preview", "gemini-flash-latest", "gemma-4-31b-it", "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite", "gemini-flash-lite-latest"];
-  // Verified free on 2026-12-09 (python -m hive.pool check).
-  const MINDS = [
-    { label: "Gemini A", kind: "gemini", start: "gemini-3.8-flash" },
+  // Verified free on 2026-12-09 (python -m hive.pool check). With only a Gemini key, four different
+  // Google models (incl. the open Gemma) are the minds; Groq and OpenRouter keys replace two of them
+  // with other companies' models for more independent views.
+  const GEMINI_MINDS = [
+    { label: "Gemini 3.8 Flash", kind: "gemini", start: "gemini-3.8-flash" },
+    { label: "Gemma 4 31B (open model)", kind: "gemini", start: "gemma-4-31b-it", only: true },
+    { label: "Gemini 3.6 Flash", kind: "gemini", start: "gemini-3.6-flash" },
+    { label: "Gemini 3.5 Flash", kind: "gemini", start: "gemini-3.5-flash" },
+  ];
+  const OTHER_MINDS = [
     { label: "GPT-OSS 120B (Groq)", kind: "openai", key: "groq", base: "https://api.groq.com/openai/v1", model: "openai/gpt-oss-120b" },
     { label: "Nemotron Ultra (OpenRouter)", kind: "openai", key: "openrouter", base: "https://openrouter.ai/api/v1",
       model: "nvidia/nemotron-3-ultra-550b-a55b:free" },
-    { label: "Gemini B", kind: "gemini", start: "gemini-3.5-flash" },
   ];
+  function pickMinds(keys) {
+    const others = OTHER_MINDS.filter(m => keys[m.key]);
+    const gem = keys.gemini ? GEMINI_MINDS.slice(0, 4 - others.length) : [];
+    return gem.concat(others);
+  }
+  const MINDS = GEMINI_MINDS.concat(OTHER_MINDS);
   const MIND_SYSTEM = `You are one mind in the You-eye hive, a platform that builds games and AI tools with many
 cooperating AI models. Answer the creator's message directly and concretely. Use the project memory
 below when it is relevant, and say so when it is not enough. Say plainly when you are unsure.
@@ -113,8 +125,8 @@ Write ONE answer, in the first person plural ("we"), as a single coherent mind:
   const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 
   async function gemini(keys, system, user, start, tools) {
-    const i = Math.max(0, CHAIN.indexOf(start));
-    const chain = CHAIN.slice(i).concat(CHAIN.slice(0, i));
+    const i = CHAIN.indexOf(start);
+    const chain = i < 0 ? [start].concat(CHAIN) : CHAIN.slice(i).concat(CHAIN.slice(0, i));
     let last = "no Gemini model available";
     for (const model of chain) {
       if ((benched[model] || 0) > Date.now()) continue;
@@ -186,7 +198,7 @@ Write ONE answer, in the first person plural ("we"), as a single coherent mind:
   // Ask every available mind, wait for all of them (quality before speed), merge into one voice.
   async function ask(question, history, keys, onStatus = () => {}) {
     const t0 = Date.now();
-    const minds = MINDS.filter(m => m.kind === "gemini" ? keys.gemini : keys[m.key]);
+    const minds = pickMinds(keys);
     if (!minds.length) throw new Error("No keys yet: tap Keys and add at least one.");
     onStatus("Checking the hive's memory…");
     const context = await memory(keys, question);
@@ -256,7 +268,7 @@ if (typeof module !== "undefined") module.exports = HIVE;
     log.innerHTML = "";
     if (!history.length) log.innerHTML = `<div class="empty">${keys.gemini || keys.groq || keys.openrouter
       ? "Ask anything. Several free AI minds answer separately, then the hive replies as one. It takes a few minutes."
-      : "Tap <b>Keys</b> to add your free AI keys first."}</div>`;
+      : "Tap <b>Keys</b> and paste your Gemini key once. After that it's just this text bar."}</div>`;
     history.forEach(renderTurn);
   }
   function openSettings() { for (const k of ["gemini", "groq", "openrouter"]) $(`k-${k}`).value = keys[k] || ""; $("settings").classList.add("open"); }

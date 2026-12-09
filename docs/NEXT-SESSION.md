@@ -84,7 +84,8 @@ Live runs worked: minds gemini-3.8-flash, groq gpt-oss-120b, openrouter nemotron
 ## Phone app (2026-12-09)
 `apps/hive-chat/index.html`: single-file chat app, deployed as a PRIVATE static Hugging Face Space
 (`youeye-hive` on the creator's account; free). Runs in the phone's browser: memory lookup (Gemini File Search
-store youeye-development), 4 minds in parallel (Gemini x2, Groq gpt-oss-120b, OpenRouter nemotron ultra),
+store youeye-development), 4 minds in parallel (only a Gemini key needed: Gemini 3.8/3.6/3.5 Flash + Gemma 4 31B;
+Groq gpt-oss-120b and OpenRouter nemotron ultra replace two of them when their keys are added),
 waits for all, merges into one voice; per-mind answers viewable; history kept on the phone. Keys are entered
 in the app and stored only in that browser. Gradio/Docker Spaces need HF PRO (paid): not used.
 Tested: core logic live in Node (4 minds, 156 s); UI in headless iPhone viewport with mocked APIs (escaping,
