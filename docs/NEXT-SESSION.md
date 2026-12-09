@@ -45,6 +45,22 @@ No game finished yet. Findings so far:
   google-genai added. Unproven until a fresh session.
 - Creator's new synopsis is in specs/04 (v2, sections 1-18; 19-28 still to come).
 
+## AI modules and storage (2026-12-09, creator: "put together every available AI module; accumulate and optimize memory and storage")
+- `python -m hive.pool check` probes every reachable AI live and writes registry/verification/pool-latest.json.
+  Gemini key: 72 models listed; free and passed: 13 text, 3 embedding, 4 text-to-speech. Not free on this key:
+  all image (nano-banana), Lyria music, pro/omni, gemini-4-carbon/neon. Groq, OpenRouter, Cerebras, Mistral:
+  skipped, no keys. Local Qwen: passes when `hive.local_server` runs.
+- `python -m hive create ... --providers auto` uses every verified text model, each agent starting on a
+  different model (independent opinions) and falling back along the rest.
+- Gemini SDK now uses API v1beta (v1 hid preview, speech and music models).
+- Memory search can use Gemini embeddings (768-dim) when no local model is present (`YOUEYE_EMBEDDER`).
+  .memory re-indexed: 28 docs, 355 chunks, all embedded; Gemini long-term store has 28 docs.
+- ObjectStore compresses objects (zlib-9): project files stored at 31.2% of raw size (measured, 65 files),
+  so every back end holds about 3x more. Old uncompressed objects still read.
+- Not done, needs the creator: free accounts/keys for Hugging Face (100 GB), Groq, OpenRouter, Cerebras,
+  Mistral, MEGA, Drive. Replicating memory originals to a GitHub storage branch needs permission to push a
+  branch other than the session branch.
+
 ## Next steps, in order
 3. First real game run with free agents (Gemini + local Qwen), then Hugging Face / MEGA / Drive connections.
 4. Optional: replicate originals to the GitHub backend automatically when memory syncs to Gemini.

@@ -4,6 +4,11 @@ LocalEmbedder runs a free open-weight embedding model (default Qwen3-Embedding-0
 this machine through llama.cpp: no account, no cost, works offline, project text never leaves
 the machine (spec 02 §14).
 
+GeminiEmbedder uses Google's free embedding API (gemini-embedding-001, verified 2026-12-09) when
+no local model is present. It needs no RAM for a model, but the text is sent to Google: the same
+trade the creator chose for Gemini memory. Vectors are shortened to 768 dimensions (the model is
+trained for this), a quarter of the full 3072, to keep the index small.
+
 If no embedder is available, memory still works with keyword search, and semantic retrieval
 is reported as unavailable rather than faked.
 """
@@ -54,9 +59,44 @@ class LocalEmbedder(Embedder):
         return normalize(np.array(out))
 
 
+class GeminiEmbedder(Embedder):
+    def __init__(self, model: str = "gemini-embedding-001", dim: int = 768, client=None, batch: int = 100):
+        self.model, self.dim, self.batch = model, dim, batch
+        self.name = f"gemini:{model}:{dim}"
+        self._client = client
+
+    @property
+    def client(self):
+        if self._client is None:
+            from hive.gemini_provider import client
+            self._client = client()
+        return self._client
+
+    def embed(self, texts, *, query=False):
+        from google.genai import types
+
+        from hive.gemini_provider import with_retries
+        cfg = types.EmbedContentConfig(task_type="RETRIEVAL_QUERY" if query else "RETRIEVAL_DOCUMENT",
+                                       output_dimensionality=self.dim)
+        out = []
+        for i in range(0, len(texts), self.batch):
+            part = [t[:8000] or " " for t in texts[i:i + self.batch]]
+            r = with_retries(lambda: self.client.models.embed_content(model=self.model, contents=part, config=cfg),
+                             what="gemini embeddings")
+            out += [e.values for e in r.embeddings]
+        return normalize(np.array(out))
+
+
 def default_embedder() -> Embedder | None:
-    """The local embedder if its runtime and model are present, else None (keyword-only)."""
-    try:
-        return LocalEmbedder()
-    except (ImportError, FileNotFoundError):
+    """The local embedder if its runtime and model are present; else Gemini's free embeddings if a
+    key is set (YOUEYE_EMBEDDER=local|gemini|none overrides); else None (keyword-only)."""
+    choice = os.environ.get("YOUEYE_EMBEDDER", "")
+    if choice == "none":
         return None
+    if choice != "gemini":
+        try:
+            return LocalEmbedder()
+        except (ImportError, FileNotFoundError):
+            if choice == "local":
+                return None
+    return GeminiEmbedder() if os.environ.get("GEMINI_API_KEY") else None

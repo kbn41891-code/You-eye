@@ -46,3 +46,10 @@ What reduces the creator's part to the minimum:
   `--files a.md b.md` instead stages those documents in the Files API (48 h) and has Gemini read them whole.
 - `python -m memory gemini reconcile`: rebuilds the local state from what Gemini lists (new machine).
 - Text is extracted from the canonical original before upload; the original stays in the ObjectStore.
+
+## Optimization: compression (measured 2026-12-09)
+
+Baseline vs experiment on the same 65 project files (529,695 bytes): uncompressed 100%, zlib-9 31.2%
+(LZMA was no smaller and 10x slower). The ObjectStore now compresses objects that shrink by at least 5%;
+hashes stay over the original bytes, so dedup and integrity checks are unchanged. Effective capacity of
+every back end for text-like data is therefore about 3.2x its raw size (GitHub branch: ~1 GB raw quota).

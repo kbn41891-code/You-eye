@@ -19,7 +19,10 @@ from .providers import Provider, ProviderError, Reply
 DEFAULT_MODEL = "gemini-4-hydrogen"  # live call PASSED 2026-12-09
 # Strongest first. Each has its own free daily quota. Line-ups change: override with
 # make_provider("gemini:a,b,c").
-DEFAULT_CHAIN = ["gemini-4-hydrogen", "gemini-3.5-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite"]
+# Free text models that passed `python -m hive.pool check` on 2026-12-09 (strongest first).
+DEFAULT_CHAIN = ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-3.7-flash", "gemini-3.6-flash", "gemini-3.5-flash",
+                 "gemini-3-flash-preview", "gemini-flash-latest", "gemma-4-31b-it", "gemini-3.5-flash-lite",
+                 "gemini-3.1-flash-lite", "gemini-flash-lite-latest"]
 RETRY_CODES = {429, 500, 502, 503, 504}
 LONG_WAIT = 150  # seconds; a quota that resets later than this benches the model
 
@@ -33,7 +36,8 @@ def client():
         from google import genai
     except ImportError as e:  # pragma: no cover
         raise ProviderError("google-genai is not installed: pip install google-genai") from e
-    return genai.Client()
+    # v1beta: the SDK's default (v1) hides preview, speech and music models.
+    return genai.Client(http_options={"api_version": "v1beta"})
 
 
 def retry_delay(err) -> float | None:
