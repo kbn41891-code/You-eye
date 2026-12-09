@@ -60,8 +60,10 @@ No game finished yet. Findings so far:
 - Onboarding: `python -m hive.onboard` shows each service's status and next sign-up steps; `python -m hive.onboard connect`
   verifies every newly arrived key live and enables it (keys come through the secure credential form, injected by
   the network proxy; never in env, chat or repo). Account creation itself cannot be automated.
-- Not done, needs the creator: free accounts/keys for Hugging Face (100 GB), Groq, OpenRouter, Cerebras,
-  Mistral, MEGA, Drive. Replicating memory originals to a GitHub storage branch needs permission to push a
+- Connected 2026-12-09 (keys in the environment's secure store, injected by the proxy): Groq (4 models PASSED),
+  OpenRouter ($0 credit cap; 8 free models PASSED), Hugging Face (private dataset youeye-storage, 100 GB free;
+  live check canPay=false; `python -m memory replicate` copies memory originals there).
+- Not done, needs the creator: Cerebras, Mistral, MEGA, Drive. Replicating memory originals to a GitHub storage branch needs permission to push a
   branch other than the session branch.
 
 ## Next steps, in order

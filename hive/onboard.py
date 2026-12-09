@@ -100,17 +100,33 @@ def connect() -> list[dict]:
     ai = [r["id"] for r in rows if r["key"] == "present" and r["kind"] == "ai"]
     if ai:
         save(check(ai))  # real model request per provider; --providers auto picks up the passes
-    passed = {r["id"] for r in load() if r["status"] == "passed"}
+    passed = {r["provider"] for r in load() if r["status"] == "passed"}
     for r in rows:
         if r["key"] != "present":
             continue
-        ok = r["id"] in passed if r["kind"] == "ai" else True  # storage: back end round trip is separate
+        ok = r["id"] in passed if r["kind"] == "ai" else _storage_roundtrip(r["id"])
         if ok and not r["connected_at"]:
             r["connected_at"] = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime())
         state[r["id"]] = {"connected_at": r["connected_at"], "verified": ok}
     STATE.parent.mkdir(parents=True, exist_ok=True)
     STATE.write_text(json.dumps(state, indent=1))
     return rows
+
+
+def _storage_roundtrip(sid: str) -> bool:
+    """Write, read back from a fresh connection and delete a probe object (free-only check included)."""
+    if sid != "huggingface":
+        return False
+    from storage.hf_backend import HFDatasetBackend
+    try:
+        b = HFDatasetBackend()
+        b.put("selftest/onboard.txt", b"youeye onboarding probe")
+        ok = HFDatasetBackend().get("selftest/onboard.txt") == b"youeye onboarding probe"
+        b.delete("selftest/onboard.txt")
+        return ok
+    except Exception as e:
+        print(f"{sid}: round trip failed: {type(e).__name__}: {str(e)[:200]}")
+        return False
 
 
 def next_steps(rows: list[dict]) -> str:
