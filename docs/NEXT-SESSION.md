@@ -95,3 +95,21 @@ history, no console errors). Redeploy: upload apps/hive-chat to the Space (check
 3. First real game run with free agents (Gemini + local Qwen), then Hugging Face / MEGA / Drive connections.
 4. Optional: replicate originals to the GitHub backend automatically when memory syncs to Gemini.
 5. Dashboard (phone-friendly) incl. a page to add more API keys.
+
+## Hive app v2 (2026-12-09)
+
+`apps/hive-chat/index.html`, deployed to the private Space `Kory9366/youeye-hive`.
+- Think-tank mode (the default) runs the first answers, then debate rounds until every mind agrees, no mind changes position, or a cap of 6 rounds. The final take is built from the first answers, the final positions and the debate record.
+- 9 minds:
+  - Gemini 3.8, 3.6 and 3.5 Flash and Gemma 4, each with its own fallback chain.
+  - GPT-OSS 20B through Pollinations (no key, CORS open).
+  - Groq: GPT-OSS 120B and Qwen 3.8.
+  - OpenRouter: Nemotron Ultra and Meta Muse Ember.
+- Groq and OpenRouter keys must be pasted once on the phone: the proxy-held keys cannot be read back.
+- Also in the app:
+  - Creator rules, injected into every prompt.
+  - Projects, with automatic project memory (the REMEMBER line).
+  - GAP lines become missions; the Missions screen ranks proposals by score.
+  - Minds screen: live test of every mind and usage today.
+- Live run (Node, through the proxy): 8 of 9 minds answered (Gemini 3.8 had hit its daily cap) and the verdict came in debate round 1, in 228 s.
+- Not possible in a static app: work in the background while the phone page is closed.
