@@ -81,6 +81,15 @@ that states uncertainty instead of hiding it; sessions kept; every exchange save
 for every mind (creator: do not trade quality for speed before measuring; ~150-170 s per answer now).
 Live runs worked: minds gemini-3.8-flash, groq gpt-oss-120b, openrouter nemotron-3-ultra, gemini-3.5-flash.
 
+## Phone app (2026-12-09)
+`apps/hive-chat/index.html`: single-file chat app, deployed as a PRIVATE static Hugging Face Space
+(`youeye-hive` on the creator's account; free). Runs in the phone's browser: memory lookup (Gemini File Search
+store youeye-development), 4 minds in parallel (Gemini x2, Groq gpt-oss-120b, OpenRouter nemotron ultra),
+waits for all, merges into one voice; per-mind answers viewable; history kept on the phone. Keys are entered
+in the app and stored only in that browser. Gradio/Docker Spaces need HF PRO (paid): not used.
+Tested: core logic live in Node (4 minds, 156 s); UI in headless iPhone viewport with mocked APIs (escaping,
+history, no console errors). Redeploy: upload apps/hive-chat to the Space (check canPay false first).
+
 ## Next steps, in order
 3. First real game run with free agents (Gemini + local Qwen), then Hugging Face / MEGA / Drive connections.
 4. Optional: replicate originals to the GitHub backend automatically when memory syncs to Gemini.
