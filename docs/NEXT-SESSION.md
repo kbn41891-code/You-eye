@@ -14,7 +14,8 @@ Read first: `specs/01`, `specs/02`, `specs/03`, `docs/roadmap.md`, `docs/decisio
   discovery).
 
 ## Creator's priorities and rules (from the conversation)
-- Never suggest anything whose free use is a one-time credit pool that does not renew (decision 21).
+- Never suggest anything that asks for a card to sign up, or whose free use is a one-time credit pool that does
+  not renew (decision 21). Cerebras asked for a card: excluded.
 - Free first, never push paid services. The creator expects Claude to use the free AI ecosystem, not ask for money.
 - Storage and memory first: get as much legitimate free space as possible; use free AIs as memory
   (Gemini Files = short-term 20 GB/48 h; Gemini File Search = long-term; Hugging Face 100 GB).
@@ -64,7 +65,8 @@ No game finished yet. Findings so far:
 - Connected 2026-12-09 (keys in the environment's secure store, injected by the proxy): Groq (4 models PASSED),
   OpenRouter ($0 credit cap; 8 free models PASSED), Hugging Face (private dataset youeye-storage, 100 GB free;
   live check canPay=false; `python -m memory replicate` copies memory originals there).
-- Not done, needs the creator: Cerebras, Mistral, MEGA, Drive. Replicating memory originals to a GitHub storage branch needs permission to push a
+- Mistral: key saved and works, but models return HTTP 402 until the creator activates the free Experiment plan.
+- Not done, needs the creator: MEGA, Drive. Cerebras excluded (asked for a card). Replicating memory originals to a GitHub storage branch needs permission to push a
   branch other than the session branch.
 
 ## Next steps, in order

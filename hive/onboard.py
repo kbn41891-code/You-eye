@@ -45,9 +45,10 @@ class Service:
     free_basis: str = ""
 
 
-# Creator's rule (2026-12-09): never suggest a service whose free use is a one-time credit pool
-# that does not renew. Only renewing free tiers (limits that reset per minute/day/month) or
-# permanently free allowances qualify; anything else is filtered out of every suggestion.
+# Creator's rules (2026-12-09): never suggest a service whose free use is a one-time credit pool
+# that does not renew, or one that asks for card details to sign up. Only renewing free tiers
+# (limits that reset per minute/day/month) or permanently free allowances, with no card, qualify;
+# anything else ("one_time_credit", "card_required", ...) is filtered out of every suggestion.
 ALLOWED_FREE = ("renewing", "permanent")
 
 
@@ -70,7 +71,7 @@ CATALOG = [
     Service("cerebras", "Cerebras", "ai", "very fast free coding model (Qwen3 Coder 480B)",
             "https://cloud.cerebras.ai", "https://cloud.cerebras.ai/platform", "api.cerebras.ai",
             "https://api.cerebras.ai/v1/models", "CEREBRAS_API_KEY", True, "Sign in with Google, then API Keys.",
-            "renewing", "free tier with daily token and per-minute limits that reset (to re-check at sign-up)"),
+            "card_required", "sign-up asked for card details first (creator, 2026-12-09): excluded"),
     Service("mistral", "Mistral", "ai", "free Codestral coding model", "https://console.mistral.ai",
             "https://console.mistral.ai/api-keys", "api.mistral.ai", "https://api.mistral.ai/v1/models",
             "MISTRAL_API_KEY", True, "Sign in with Google, then Admin > Billing (Subscriptions) > activate the free Experiment plan (phone check, no card), then API Keys > Create new key.",
@@ -147,11 +148,15 @@ def suggestable(svc: Service) -> bool:
 
 
 def next_steps(rows: list[dict]) -> str:
+    state = _load_state()
+    unusable = [s for s in CATALOG if suggestable(s) and next(r for r in rows if r["id"] == s.id)["key"] == "present"
+                and not state.get(s.id, {}).get("verified", True)]
     todo = [s for s in CATALOG if suggestable(s) and next(r for r in rows if r["id"] == s.id)["key"] != "present"]
+    notes = "".join(f"{s.name}: key works but its models are refused; {s.steps}\n" for s in unusable)
     if not todo:
-        return "Every catalogued service is connected."
+        return notes + ("Every suggested service has a key." if notes else "Every suggested service is connected.")
     s = todo[0]
-    return (f"Next: {s.name} ({s.unlocks})\n  1. Sign up: {s.signup}\n  2. Create a key: {s.key_page}\n"
+    return notes + (f"Next: {s.name} ({s.unlocks})\n  1. Sign up: {s.signup}\n  2. Create a key: {s.key_page}\n"
             f"     {s.steps}\n  3. Paste the key into the secure form Claude sends for host {s.host}.\n"
             f"  Then: python -m hive.onboard connect\n  Still to do after this: {', '.join(t.name for t in todo[1:]) or 'none'}")
 
@@ -161,7 +166,13 @@ def main(argv=None) -> int:
     rows = connect() if argv[:1] == ["connect"] else status()
     for r in rows:
         st = _load_state().get(r["id"], {})
-        mark = r["key"] if r["key"] != "present" else ("connected" if st.get("verified", True) else "key ok, not usable yet")
+        svc = next(s for s in CATALOG if s.id == r["id"])
+        if not suggestable(svc):
+            mark = "excluded"
+        elif r["key"] != "present":
+            mark = r["key"]
+        else:
+            mark = "connected" if st.get("verified", True) else "key ok, not usable yet"
         print(f"{r['name']:<14}{r['kind']:<9}{mark:<24}{r['unlocks']}")
     print()
     print(next_steps(rows))

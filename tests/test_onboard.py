@@ -17,7 +17,7 @@ def test_connect_enables_only_verified_services(tmp_path, monkeypatch):
 
 def test_one_time_credit_services_are_never_suggested(monkeypatch):
     from dataclasses import replace
-    assert all(onboard.suggestable(s) for s in onboard.CATALOG)  # every listed service renews or is permanent
+    assert not onboard.suggestable(next(s for s in onboard.CATALOG if s.id == "cerebras"))  # asked for a card
     trial = replace(onboard.CATALOG[0], id="trialco", name="TrialCo", free="one_time_credit")
     monkeypatch.setattr(onboard, "CATALOG", [trial])
     rows = [{"id": "trialco", "key": "no key yet"}]

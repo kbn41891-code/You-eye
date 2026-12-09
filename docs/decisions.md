@@ -27,7 +27,7 @@ Newest at the bottom. "Proposed" means recommended but not yet confirmed by the 
 | 18 | 2026-12-09 | A repair is accepted only if the full QA suite shows it fixed something and broke nothing; the author never repairs or reviews its own build; review fixes are verified by the reviewer | Master concept §11, §13 | Done |
 | 19 | 2026-12-09 | Default model Claude Opus 5.5 via the official SDK with server-side refusal fallback enabled; every run has a hard USD cap (default $5) | Quality first, but no silent overspend (spec 02 §15) | Done |
 | 20 | 2026-12-09 | Until a second provider is connected, think-tank diversity comes from distinct personas on one model; reports must say so | Honest about what "multi-AI" means today | Done |
-| 21 | 2026-12-09 | Never suggest a service or model whose free use is a one-time credit pool that does not renew. Only renewing free tiers (limits that reset) or permanently free allowances are suggested; `trial` entries are never suggested or counted | Creator's rule | Done: enforced in `hive/onboard.py` (`ALLOWED_FREE`) |
+| 21 | 2026-12-09 | Never suggest a service that asks for card details to sign up (Cerebras did: excluded), or a service or model whose free use is a one-time credit pool that does not renew. Only renewing free tiers (limits that reset) or permanently free allowances are suggested; `trial` entries are never suggested or counted | Creator's rule | Done: enforced in `hive/onboard.py` (`ALLOWED_FREE`) |
 
 ## Open questions for the creator
 
