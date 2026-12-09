@@ -1,8 +1,8 @@
 # Universal Autonomous Multi-AI Game Creation Platform
 
-**Complete project synopsis and mechanics: Master Concept.** Provided by the creator in two messages on 2026-12-09. Stored verbatim as a canonical requirement; do not edit. Record changes as new versions.
+**Complete project synopsis and mechanics: Master Concept.** Provided by the creator in three messages on 2026-12-09. Stored verbatim as a canonical requirement; do not edit. Record changes as new versions.
 
-> **Gap in the source.** The first message was cut off partway through section 17 (at "Asset generation | Produ…"). The second message resumed with the status table below. Any section 17 rows between "Asset generation" and "Broad AI ecosystem", and the end of the "Asset generation" row itself, are missing. They are marked **[MISSING]** where they belong. Ask the creator for the missing text and add it as a new version.
+> **Version 2 (2026-12-09).** Version 1 had a gap: the first message was cut off in section 17. The creator then supplied the missing text: the rest of section 17, section 18 (the ultimate vision) and section 19 (current project status). The document is now complete.
 
 This is the complete concept we've established so far, consolidated into one specification. It is important to distinguish between requirements we've established and features that are still proposed for implementation. The platform has not yet been fully built or tested.
 
@@ -405,14 +405,37 @@ It must demonstrate that the following systems actually work together.
 | Innovation engine | Generates and evaluates original ideas |
 | Independent development | Produces separate competing implementations |
 | Game creation engine | Creates complete playable projects |
-| Asset generation | Produ… **[MISSING: rest of this row]** |
-| **[MISSING: any further rows]** | |
+| Asset generation | Produces and integrates game content |
+| In-game AI swarm | Controls AI entities in generated games |
+| Existing-game integration | Supports compatible external games |
+| QA engine | Continuously tests and tracks failures |
+| Repair engine | Assigns, applies and verifies fixes |
+| Project memory | Preserves decisions, versions and evidence |
+| Creator interface | Gives the creator understandable control |
+| Export system | Delivers complete source projects and builds |
 
-### Status of the concept (from the creator's second message)
+## 18. The ultimate vision
 
-| Item | Status |
+The finished platform should operate like an autonomous game-development organization made up of many different artificial intelligences. One AI might invent a new mechanic. Another might discover a scientific principle that makes it possible. Another might design the visuals. Another might program it. Another might find a better way to implement it. Several others might challenge the design, build competing versions and test the results.
+
+- The swarm controller coordinates the work.
+- The think tank improves the reasoning.
+- The innovation division keeps generating possibilities.
+- The development agents turn those possibilities into working games.
+- The in-game swarm makes the resulting worlds more intelligent and dynamic.
+- The QA system keeps testing, finding problems and demanding evidence before anything is presented as finished.
+
+**The defining principle:** the platform should not merely build the game the creator describes. It should also independently discover ways to make that game better, prove which improvements work, and keep improving it without losing control of the creator's original vision.
+
+## 19. Current project status
+
+**Specification stage — implementation not verified**
+
+| Area | Current status |
 |---|---|
-| … **[MISSING: any earlier rows]** | |
+| Overall concept | Established |
+| Swarm control requirements | Established |
+| Think tank requirements | Established |
 | Broad AI ecosystem | Established as a requirement |
 | Innovation and modification division | Established |
 | In-game AI control | Established |
@@ -423,6 +446,4 @@ It must demonstrate that the following systems actually work together.
 
 This is the consolidated master concept, not a claim that the software is already built.
 
-## Design requirement for future development (added by the creator)
-
-The development swarm and the in-game swarm should share a common coordination architecture but have separate permissions, resource controls and execution environments. This allows one system to manage both without allowing a game-running agent to interfere with the development infrastructure.
+**Important design requirement for future development:** The development swarm and the in-game swarm should share a common coordination architecture but have separate permissions, resource controls and execution environments. This allows one system to manage both without allowing a game-running agent to interfere with the development infrastructure.

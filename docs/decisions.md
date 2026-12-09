@@ -29,7 +29,7 @@ Newest at the bottom. "Proposed" means recommended but not yet confirmed by the 
 1. ~~GitHub repository~~: settled, see decision 16.
 2. **AI provider API keys available?** Without them, development uses mock or local models.
 3. **First storage providers:** confirm decision 14 and create the accounts.
-4. **Missing text:** the rest of `specs/01` section 17 (from "Asset generation" onward) and `specs/03` section 6 onward.
+4. **Missing text:** `specs/03` section 6 onward (3D modeling). (`specs/01` was completed in version 2.)
 5. **Confirm decisions 2 and 3** (thin first build, 2D browser games first).
 
 ## Open research items
