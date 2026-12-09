@@ -167,7 +167,7 @@ class OpenAICompatibleProvider(Provider):
 # Free hosted tiers and local runtimes (see registry/entries/00-providers.yaml). Default models
 # are starting points; free model line-ups change, so every one can be overridden.
 FREE_PRESETS = {
-    "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai", "gemini-2.5-flash", "GEMINI_API_KEY"),
+    "gemini-openai": ("https://generativelanguage.googleapis.com/v1beta/openai", "gemini-4-hydrogen", "GEMINI_API_KEY"),
     "groq": ("https://api.groq.com/openai/v1", "llama-3.3-70b-versatile", "GROQ_API_KEY"),
     "openrouter": ("https://openrouter.ai/api/v1", "qwen/qwen3-coder:free", "OPENROUTER_API_KEY"),
     "cerebras": ("https://api.cerebras.ai/v1", "qwen-3-coder-480b", "CEREBRAS_API_KEY"),
@@ -183,8 +183,11 @@ def make_provider(spec: str) -> Provider:
     if kind == "anthropic":
         from .anthropic_provider import AnthropicProvider
         return AnthropicProvider(model or "claude-opus-5-5")
+    if kind == "gemini":  # native SDK; "gemini-openai" keeps the OpenAI-compatible route
+        from .gemini_provider import GeminiProvider
+        return GeminiProvider(model) if model else GeminiProvider()
     if kind not in FREE_PRESETS:
-        raise ProviderError(f"unknown provider {kind!r}; choose from {', '.join(['anthropic', *FREE_PRESETS])}")
+        raise ProviderError(f"unknown provider {kind!r}; choose from {', '.join(['anthropic', 'gemini', *FREE_PRESETS])}")
     url, default_model, key_env = FREE_PRESETS[kind]
     return OpenAICompatibleProvider(kind, url, model or default_model, key_env, local=key_env is None)
 

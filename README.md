@@ -33,7 +33,7 @@ python3 -m hive drill                                 # offline pipeline drill (
 python3 -m hive create "a lunar lander with fuel pickups" --budget 3   # real run; needs ANTHROPIC_API_KEY
 ```
 
-Requires Python 3.11+ with PyYAML, pytest and `anthropic`; Node 18+ with Playwright (Chromium) for QA.
+Requires Python 3.11+ with PyYAML, pytest, `google-genai` (Gemini, the free default) and `anthropic`; Node 18+ with Playwright (Chromium) for QA.
 Generated projects go to `projects/` (ignored here; each is its own git repository).
 
 ## Rules that apply to everything here

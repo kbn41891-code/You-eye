@@ -1,4 +1,4 @@
-# Handoff for the next session (written 2026-12-09)
+# Handoff for the next session (updated 2026-12-09, after steps 1-2)
 
 Read first: `specs/01`, `specs/02`, `specs/03`, `docs/roadmap.md`, `docs/decisions.md`, `docs/storage/expansion-plan.md`.
 
@@ -23,11 +23,17 @@ Read first: `specs/01`, `specs/02`, `specs/03`, `docs/roadmap.md`, `docs/decisio
   to rotate it once things work.
 - Be concise with the creator; they use a phone.
 
+## Done this session
+1. Gemini key verified live: `python -m hive.gemini_check` PASSED generate, Files API and File Search.
+   `hive/gemini_provider.py` (native google-genai SDK) is now what `--providers gemini` uses; default model
+   `gemini-4-hydrogen`. `gemini-2.5-flash` is withdrawn for new users. Registry entries marked passed.
+2. Gemini as memory: `memory/gemini_tiers.py` (short-term Files API, long-term File Search, one store per
+   domain, state rebuildable from Gemini). CLI: `python -m memory gemini sync|ask|stage|status|reconcile`.
+   27 project docs indexed live in store `youeye-development`. Tests: `tests/test_gemini_tiers.py`
+   (offline fake + live test with `YOUEYE_LIVE_GEMINI=1`). Full suite: 55 passed.
+   Container needs `pip install google-genai anthropic` (not yet in the environment setup script).
+
 ## Next steps, in order
-1. Verify Gemini: `python -m hive.gemini_check` does not exist yet; write a GeminiProvider (google-genai SDK,
-   installed via `pip install google-genai`; the creator's AI Studio sample uses `client.interactions.create`
-   with model `models/gemini-4-hydrogen`), make one live call, record PASSED in the registry.
-2. Gemini as memory: Files API short-term tier and File Search long-term tier as storage/memory back ends,
-   with canonical copies kept locally and on GitHub. Live tests.
 3. First real game run with free agents (Gemini + local Qwen), then Hugging Face / MEGA / Drive connections.
-4. Dashboard (phone-friendly) incl. a page to add more API keys.
+4. Optional: replicate originals to the GitHub backend automatically when memory syncs to Gemini.
+5. Dashboard (phone-friendly) incl. a page to add more API keys.

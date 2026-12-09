@@ -12,7 +12,8 @@
     - {type: hosted_paid, connection: api}
   hardware: hosted
   license: {reported: "Google API terms", commercial_use: conditional}
-  verification: {status: unverified, last_checked: null, evidence: null}
+  verification: {status: passed, last_checked: 2026-12-09, evidence: "python -m hive.gemini_check (live generate, Files API and File Search round trips with the creator's key); hive/gemini_provider.py"}
+  notes: "Native google-genai SDK. Default model gemini-4-hydrogen (live PASSED 2026-12-09); gemini-2.5-flash is no longer available to new users."
 
 - id: groq
   name: Groq
