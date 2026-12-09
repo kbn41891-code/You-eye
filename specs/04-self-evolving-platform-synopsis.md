@@ -2,7 +2,7 @@
 
 **Master project synopsis: consolidated build vision, dated December 8, 2026.** Provided by the creator on 2026-12-09. Stored verbatim as a canonical requirement; do not edit. Record changes as new versions. It widens `specs/01-master-concept.md` (game creation becomes the first application of a general platform); where they differ, both stand until the creator says otherwise.
 
-> **Version 2 (2026-12-09): INCOMPLETE.** Version 1 ended in section 14 after "Memory management." The creator then sent the rest of section 14 and sections 15-18 (appended below; their line breaks are kept, headings were run together in the message and are split here). Sections 19-28 are still to come.
+> **Version 3 (2026-12-09): INCOMPLETE.** Version 1 ended in section 14 after "Memory management." The creator then sent the rest of section 14 and sections 15-18 (version 2), then sections 19-23 (version 3), appended below; line breaks are kept, headings that were run together in the messages are split. In the section 19-23 message, a passage of sections 20-21 ("It should also determine which tasks ... Its architecture should support:") arrived three times, apparently a copy-paste repeat; it is kept exactly as received. In section 23 the audit domains arrived in the order A-J, Q, R, a note, then K-P; also kept as received. Sections 24-28 are still to come.
 
 ---
 
@@ -883,4 +883,199 @@ This creates interconnected improvement loops.
 
 The platform should not assume that every improvement leads to another improvement. Each generation must be evaluated independently.
 
-[VERSION 2 ENDS HERE: sections 19-28 not yet received]
+### 19\. Autonomous Task Generation
+
+The platform must not depend entirely on human instructions.
+
+It should independently generate research and development missions.
+
+Examples:
+
+| Mission | Objective                                               |
+| ------- | ------------------------------------------------------- |
+| AI-001  | Find better AI models for current workloads             |
+| AI-002  | Reduce overall memory consumption                       |
+| AI-003  | Improve swarm coordination                              |
+| AI-004  | Develop a new specialist AI                             |
+| AI-005  | Improve local game performance                          |
+| AI-006  | Discover a better AI training method                    |
+| AI-007  | Investigate an unsolved technical limitation            |
+| AI-008  | Find opportunities to reduce infrastructure costs       |
+| AI-009  | Improve its own evaluation system                       |
+| AI-010  | Discover an entirely new approach to an existing problem |
+
+It should independently prioritize missions based on expected usefulness, feasibility, cost, risk, and potential impact.
+
+It should also be capable of creating missions that were never explicitly anticipated in the original specification.
+
+### 20\. Continuous Cost and Resource Optimization
+
+The platform must continually look for ways to accomplish more without unnecessarily increasing expenses.
+
+It should monitor:
+
+* API expenses.
+
+* Model usage.
+
+* Token consumption.
+
+* Cloud computing.
+
+* Storage.
+
+* Bandwidth.Training expenses.
+
+* GPU time.
+
+* CPU time.
+
+* Memory usage.
+
+* Idle resources.
+
+* Redundant processing.
+
+It should compare hosted AI services against locally runnable open-weight alternativesIt should also determine which tasks genuinely require expensive models and which can be handled by smaller or free alternatives.
+
+The system should operate within creator-defined budgets and never independently make purchases, incur financial commitments, or expand paid infrastructure without authorization.
+
+### 21\. Cloud and Local Architecture
+
+The platform should be accessible from a phone, with the substantial development and orchestration work running in a cloud-hosted environment where appropriate.
+
+Its architecture should support:It should also determine which tasks genuinely require expensive models and which can be handled by smaller or free alternatives.
+
+The system should operate within creator-defined budgets and never independently make purchases, incur financial commitments, or expand paid infrastructure without authorization.
+
+21\. Cloud and Local Architecture
+
+The platform should be accessible from a phone, with the substantial development and orchestration work running in a cloud-hosted environment where appropriate.
+
+Its architecture should support:It should also determine which tasks genuinely require expensive models and which can be handled by smaller or free alternatives.
+
+The system should operate within creator-defined budgets and never independently make purchases, incur financial commitments, or expand paid infrastructure without authorization.
+
+21\. Cloud and Local Architecture
+
+The platform should be accessible from a phone, with the substantial development and orchestration work running in a cloud-hosted environment where appropriate.
+
+Its architecture should support:
+
+* Mobile access.
+
+* Remote project management.
+
+* Cloud-based AI orchestration.
+
+* Local computing where useful.
+
+* Remote model access.
+
+* Distributed workloads.
+
+* Persistent project storage.
+
+* Background tasks.
+
+* Resumable development sessions.
+
+It should not require the creator to constantly monitor the system.
+
+The architecture must support continued work between user interactions, subject to available compute, permissions, budgets, and service limits.The finished games should be exportable and runnable locally, independently of the development environment.
+
+### 22\. Safety, Reliability and Permission Architecture
+
+Self-evolution cannot mean uncontrolled production modification.
+
+The platform needs:
+
+* Isolated development environments.
+
+* Version control.
+
+* Backups.
+
+* Reproducible experiments.
+
+* Permission boundaries.
+
+* Resource limits.
+
+* Audit logs.
+
+* Rollback capabilities.
+
+* Dependency and licensing checks.
+
+* Security testing.
+
+* Data provenance.
+
+* Protection against malicious training data.
+
+* Independent evaluation of proposed changes.
+
+### Three permission levels
+
+| Level                    | Scope                                                  |
+| ------------------------ | ------------------------------------------------------ |
+| Research                 | Observe, investigate, analyze, and propose             |
+| Experimental development | Build, modify, train, and test in isolated environments |
+| Production               | Deploy verified changes within granted permissions     |
+
+The platform may autonomously perform routine, reversible, preauthorized improvements.Changes that could compromise security, incur costs, alter creator-defined requirements, or cause irreversible consequences require the appropriate authorization.
+
+The creator's must-never-change requirements take priority over an AI's optimization proposals.
+
+### 23\. Complete Quality Assurance and Verification Program
+
+This platform must have a formal verification program rather than relying on demonstrations or claims.
+
+Every major component must have:
+
+* Defined expected behavior.
+
+* Test procedures.
+
+* Pass/fail requirements.
+
+* Actual test evidence.Known limitations.
+
+* Defect classification.
+
+* Retesting procedures.
+
+* Regression testing.
+
+* Readiness decisions.
+
+### Required audit domains
+
+| Audit | What must be verified                          |
+| ----- | ---------------------------------------------- |
+| A     | Original creator requirements                  |
+| B     | AI ecosystem discovery and completeness        |
+| C     | AI integration and communication               |
+| D     | Natural-language game creation                 |
+| E     | AI Think Tank and independent reasoning        |
+| F     | AI Swarm Controller                            |
+| G     | AI collaboration and task management           |
+| H     | Innovation and research                        |
+| I     | Autonomous game design and development         |
+| J     | Asset generation and integration               |
+| Q     | Mobile and cloud operation                     |
+| R     | Reliability, performance, costs, and limitations |
+
+These are core audit domains, not a replacement for the more detailed verification checklist and original master specification.
+
+| Audit | What must be verified                          |
+| ----- | ---------------------------------------------- |
+| K     | Compilation and execution                      |
+| L     | Testing, diagnosis, and repair                 |
+| M     | In-game AI systems                             |
+| N     | Memory and persistent project history          |
+| O     | Creator-directed modifications and restrictions |
+| P     | Export, source code, assets, and dependencies  |
+
+[VERSION 3 ENDS HERE: sections 24-28 not yet received]
