@@ -10,5 +10,9 @@
  "huggingface": {
   "connected_at": "2026-12-09 06:20 UTC",
   "verified": true
+ },
+ "mistral": {
+  "connected_at": null,
+  "verified": false
  }
 }

@@ -60,6 +60,8 @@ def _classify(e: Exception) -> str:
     s = str(e)
     if "HTTP 401" in s or "HTTP 403" in s:
         return "no_key"
+    if "HTTP 402" in s:
+        return "needs_plan"  # the provider wants a (free or paid) plan activated; never activated by us
     if "429" in s or "RESOURCE_EXHAUSTED" in s:
         return "quota"
     if "404" in s or "not found" in s.lower() or "no longer available" in s:
@@ -179,7 +181,8 @@ def local_probe() -> Result:
     return r
 
 
-NON_CHAT = ("whisper", "orpheus", "guard", "safeguard", "embed", "tts", "transcribe", "moderation", "rerank")
+NON_CHAT = ("whisper", "orpheus", "guard", "safeguard", "embed", "tts", "transcribe", "moderation", "rerank",
+            "ocr", "fim", "voxtral", "realtime")
 
 
 def _preset_models(kind) -> list[str] | None:
@@ -210,6 +213,9 @@ def preset_probes(kind, limit: int = 12) -> list[Result]:
         return [Result(kind, kind, "text", "no_key", "no key yet: run `python -m hive.onboard` for the sign-up steps")]
     if kind == "openrouter":  # hundreds listed: only the free variants
         models = [m for m in models if m.endswith(":free")]
+    latest = [m for m in models if m.endswith("-latest")]
+    if latest:  # dated snapshots are aliases of these: test each family once
+        models = latest
     out = []
     for m in models[:limit]:
         def fn(m=m):
@@ -220,6 +226,7 @@ def preset_probes(kind, limit: int = 12) -> list[Result]:
             assert "PONG" in rep.text, f"unexpected reply {rep.text[:80]!r}"
             return "PONG"
         out.append(_timed(f"{kind}:{m}", kind, "text", fn))
+        time.sleep(1.2)  # free tiers allow about one request a second
     return out
 
 

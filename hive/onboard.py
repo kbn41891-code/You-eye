@@ -61,7 +61,7 @@ CATALOG = [
             "https://api.cerebras.ai/v1/models", "CEREBRAS_API_KEY", True, "Sign in with Google, then API Keys."),
     Service("mistral", "Mistral", "ai", "free Codestral coding model", "https://console.mistral.ai",
             "https://console.mistral.ai/api-keys", "api.mistral.ai", "https://api.mistral.ai/v1/models",
-            "MISTRAL_API_KEY", True, "Sign in with Google, choose the free 'Experiment' plan, then API Keys > Create new key."),
+            "MISTRAL_API_KEY", True, "Sign in with Google, then Admin > Billing (Subscriptions) > activate the free Experiment plan (phone check, no card), then API Keys > Create new key."),
 ]
 
 
@@ -143,8 +143,9 @@ def main(argv=None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     rows = connect() if argv[:1] == ["connect"] else status()
     for r in rows:
-        mark = "connected" if r["key"] == "present" else r["key"]
-        print(f"{r['name']:<14}{r['kind']:<9}{mark:<22}{r['unlocks']}")
+        st = _load_state().get(r["id"], {})
+        mark = r["key"] if r["key"] != "present" else ("connected" if st.get("verified", True) else "key ok, not usable yet")
+        print(f"{r['name']:<14}{r['kind']:<9}{mark:<24}{r['unlocks']}")
     print()
     print(next_steps(rows))
     return 0
