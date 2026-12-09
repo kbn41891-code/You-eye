@@ -1,0 +1,188 @@
+# Section 1: text, reasoning, research and general intelligence (think-tank members)
+# All fields are as reported and unverified. Licenses differ by model version and size; check each one before use.
+
+- id: gemini
+  name: Gemini
+  kind: model_family
+  category: text
+  capabilities: [reasoning, research, code_generation, multimodal, long_context, tool_use]
+  platform_roles: [think_tank, research, development, innovation]
+  access:
+    - {type: hosted_free, connection: api, notes: "Google AI Studio free tier; models and rate limits change"}
+    - {type: hosted_paid, connection: api}
+  hardware: hosted
+  license: {reported: "Proprietary; Google API terms", commercial_use: conditional}
+  limitations: "Free-tier inputs may be used to improve Google products; check the terms before sending private project data."
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: gemma
+  name: Gemma
+  kind: model_family
+  category: text
+  capabilities: [reasoning, code_generation, lightweight, multimodal]
+  platform_roles: [think_tank, development, in_game]
+  access:
+    - {type: open_weight, connection: local_runtime}
+    - {type: hosted_free, connection: api, notes: "Offered on some free tiers"}
+  hardware: varies_by_size
+  license: {reported: "Gemma Terms of Use", commercial_use: conditional}
+  notes: "Small sizes are candidates for running NPC dialogue locally in-game."
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: deepseek
+  name: DeepSeek (V-series / R-series)
+  kind: model_family
+  category: text
+  capabilities: [reasoning, research, math, code_generation]
+  platform_roles: [think_tank, research, development]
+  access:
+    - {type: open_weight, connection: local_runtime, notes: "Full models need multi-GPU; distilled versions are smaller"}
+    - {type: hosted_paid, connection: api}
+    - {type: hosted_free, connection: api, notes: "Via some aggregators' free tiers"}
+  hardware: varies_by_size
+  license: {reported: "MIT for recent releases (check per version)", commercial_use: conditional}
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: qwen
+  name: Qwen
+  kind: model_family
+  category: text
+  capabilities: [reasoning, code_generation, multimodal, tool_use, long_context]
+  platform_roles: [think_tank, development, research]
+  access:
+    - {type: open_weight, connection: local_runtime}
+    - {type: hosted_paid, connection: api}
+    - {type: hosted_free, connection: api, notes: "Via some aggregators' free tiers"}
+  hardware: varies_by_size
+  license: {reported: "Mostly Apache 2.0; some sizes under Qwen license", commercial_use: conditional}
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: llama
+  name: Llama
+  kind: model_family
+  category: text
+  capabilities: [reasoning, tool_use, dialogue, multimodal]
+  platform_roles: [think_tank, development, in_game]
+  access:
+    - {type: open_weight, connection: local_runtime}
+    - {type: hosted_free, connection: api, notes: "Groq, Cloudflare and others have offered free access"}
+  hardware: varies_by_size
+  license: {reported: "Llama Community License", commercial_use: conditional}
+  limitations: "License has acceptable-use policy and large-user threshold."
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: mistral
+  name: Mistral
+  kind: model_family
+  category: text
+  capabilities: [reasoning, code_generation, tool_use]
+  platform_roles: [think_tank, development]
+  access:
+    - {type: open_weight, connection: local_runtime, notes: "Only some models are open-weight"}
+    - {type: hosted_paid, connection: api}
+    - {type: hosted_free, connection: api, notes: "Free experimental tier reported; verify"}
+  hardware: varies_by_size
+  license: {reported: "Mixed: Apache 2.0 for some, research/commercial licenses for others", commercial_use: conditional}
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: glm
+  name: GLM
+  kind: model_family
+  category: text
+  capabilities: [reasoning, code_generation, tool_use]
+  platform_roles: [think_tank, development]
+  access:
+    - {type: open_weight, connection: local_runtime}
+    - {type: hosted_paid, connection: api}
+  hardware: varies_by_size
+  license: {reported: "MIT for some recent releases (check per version)", commercial_use: conditional}
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: kimi
+  name: Kimi
+  kind: model_family
+  category: text
+  capabilities: [reasoning, research, long_context, tool_use, code_generation]
+  platform_roles: [think_tank, research]
+  access:
+    - {type: open_weight, connection: local_runtime, notes: "Very large; multi-GPU"}
+    - {type: hosted_paid, connection: api}
+  hardware: multi_gpu
+  license: {reported: "Modified MIT (attribution clause at large scale)", commercial_use: conditional}
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: phi
+  name: Phi
+  kind: model_family
+  category: text
+  capabilities: [reasoning, lightweight, math]
+  platform_roles: [in_game, testing]
+  access:
+    - {type: open_weight, connection: local_runtime}
+  hardware: varies_by_size
+  license: {reported: "MIT", commercial_use: "yes"}
+  notes: "Small enough for local in-game reasoning on modest hardware."
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: olmo
+  name: OLMo
+  kind: model_family
+  category: text
+  capabilities: [reasoning, research]
+  platform_roles: [think_tank, research]
+  access:
+    - {type: open_weight, connection: local_runtime}
+  hardware: varies_by_size
+  license: {reported: "Apache 2.0 (fully open data and training code)", commercial_use: "yes"}
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: gpt-oss
+  name: gpt-oss
+  kind: model_family
+  category: text
+  capabilities: [reasoning, code_generation, tool_use]
+  platform_roles: [think_tank, development]
+  access:
+    - {type: open_weight, connection: local_runtime}
+    - {type: hosted_free, connection: api, notes: "Offered on some free tiers"}
+  hardware: varies_by_size
+  license: {reported: "Apache 2.0", commercial_use: "yes"}
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: granite
+  name: Granite
+  kind: model_family
+  category: text
+  capabilities: [reasoning, code_generation, retrieval]
+  platform_roles: [development, research]
+  access:
+    - {type: open_weight, connection: local_runtime}
+  hardware: varies_by_size
+  license: {reported: "Apache 2.0", commercial_use: "yes"}
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: command-r
+  name: Command R
+  kind: model_family
+  category: text
+  capabilities: [retrieval, research, tool_use]
+  platform_roles: [research]
+  access:
+    - {type: open_weight, connection: local_runtime}
+    - {type: trial, connection: api, notes: "Cohere trial key; not permanently free"}
+    - {type: hosted_paid, connection: api}
+  hardware: high_vram_gpu
+  license: {reported: "Weights CC-BY-NC 4.0 (non-commercial)", commercial_use: "no"}
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: yi
+  name: Yi
+  kind: model_family
+  category: text
+  capabilities: [reasoning, dialogue]
+  platform_roles: [think_tank]
+  access:
+    - {type: open_weight, connection: local_runtime}
+  hardware: varies_by_size
+  license: {reported: "Apache 2.0 for later releases (check per version)", commercial_use: conditional}
+  verification: {status: unverified, last_checked: null, evidence: null}

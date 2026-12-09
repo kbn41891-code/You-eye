@@ -1,0 +1,175 @@
+# Section 6: 3D modeling and asset generation
+# The source inventory was cut off here; it named TRELLIS.2, Hunyuan 3D 2.5 and Stable Fast 3D.
+# The other entries were added from general knowledge and need the same checking as the rest.
+# Generated meshes usually still need cleanup (retopology, UVs, scale) before use in an engine.
+# Blender is listed as the tool that automates that cleanup.
+
+- id: trellis
+  name: TRELLIS / TRELLIS.2
+  kind: model_family
+  category: 3d
+  capabilities: [image_to_3d, text_to_3d, pbr_materials]
+  platform_roles: [assets]
+  access:
+    - {type: open_weight, connection: local_runtime}
+  hardware: high_vram_gpu
+  license: {reported: "MIT (Microsoft); some rendering dependencies carry NVIDIA non-commercial terms", commercial_use: conditional}
+  notes: "TRELLIS.2 reported to output PBR-textured models from one image in seconds."
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: hunyuan3d
+  name: Hunyuan3D (2.x)
+  kind: model_family
+  category: 3d
+  capabilities: [image_to_3d, text_to_3d, pbr_materials]
+  platform_roles: [assets]
+  access:
+    - {type: open_weight, connection: local_runtime, notes: "Shape and texture stages; texture stage needs more VRAM"}
+    - {type: hosted_free, connection: gui, notes: "Tencent web demo; limits unknown"}
+  hardware: high_vram_gpu
+  license: {reported: "Tencent Hunyuan 3D Community License (excludes some territories, e.g. EU, UK, South Korea)", commercial_use: conditional}
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: stable-fast-3d
+  name: Stable Fast 3D
+  kind: model
+  category: 3d
+  capabilities: [image_to_3d, pbr_materials]
+  platform_roles: [assets]
+  access:
+    - {type: open_weight, connection: local_runtime}
+    - {type: hosted_paid, connection: api}
+  hardware: consumer_gpu
+  license: {reported: "Stability AI Community License (free below a revenue threshold)", commercial_use: conditional}
+  notes: "Reported to produce a UV-unwrapped, textured mesh in under a second."
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: spar3d
+  name: SPAR3D (Stable Point Aware 3D)
+  kind: model
+  category: 3d
+  capabilities: [image_to_3d, mesh_editing]
+  platform_roles: [assets]
+  access:
+    - {type: open_weight, connection: local_runtime}
+  hardware: consumer_gpu
+  license: {reported: "Stability AI Community License", commercial_use: conditional}
+  notes: "Intermediate point cloud can be edited before meshing."
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: triposr
+  name: TripoSR
+  kind: model
+  category: 3d
+  capabilities: [image_to_3d]
+  platform_roles: [assets]
+  access:
+    - {type: open_weight, connection: local_runtime}
+  hardware: consumer_gpu
+  license: {reported: "MIT", commercial_use: "yes"}
+  limitations: "Older and lower quality than newer models; fast and light."
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: instantmesh
+  name: InstantMesh
+  kind: model
+  category: 3d
+  capabilities: [image_to_3d]
+  platform_roles: [assets]
+  access:
+    - {type: open_weight, connection: local_runtime}
+  hardware: high_vram_gpu
+  license: {reported: "Apache 2.0 code; depends on other models with their own licenses", commercial_use: conditional}
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: shap-e
+  name: Shap-E
+  kind: model
+  category: 3d
+  capabilities: [text_to_3d, image_to_3d]
+  platform_roles: [assets]
+  access:
+    - {type: open_weight, connection: local_runtime}
+  hardware: consumer_gpu
+  license: {reported: "MIT", commercial_use: "yes"}
+  limitations: "Low detail; suitable for placeholders and prototypes."
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: meshy
+  name: Meshy
+  kind: service
+  category: 3d
+  capabilities: [text_to_3d, image_to_3d, pbr_materials, auto_rigging]
+  platform_roles: [assets]
+  access:
+    - {type: hosted_free, connection: gui, notes: "Limited monthly credits"}
+    - {type: hosted_paid, connection: api}
+  hardware: hosted
+  license: {reported: "Provider terms; free-tier output rights reported to differ from paid", commercial_use: conditional}
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: tripo
+  name: Tripo
+  kind: service
+  category: 3d
+  capabilities: [text_to_3d, image_to_3d, pbr_materials, auto_rigging]
+  platform_roles: [assets]
+  access:
+    - {type: hosted_free, connection: gui, notes: "Limited free credits"}
+    - {type: hosted_paid, connection: api}
+  hardware: hosted
+  license: {reported: "Provider terms; check free-tier output rights", commercial_use: conditional}
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: blender
+  name: Blender
+  kind: tool
+  category: 3d
+  capabilities: [mesh_editing, scene_assembly, workflow_automation, textures]
+  platform_roles: [assets, development, testing]
+  access:
+    - {type: free_software, connection: cli, notes: "Headless mode with full Python API"}
+    - {type: free_software, connection: gui}
+  hardware: cpu
+  license: {reported: "GPL (software); your own output is unrestricted", commercial_use: "yes"}
+  notes: "Automation agents can clean up generated meshes, bake textures, decimate, set scale and export glTF/FBX for any engine."
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: unirig
+  name: UniRig
+  kind: model
+  category: 3d
+  capabilities: [auto_rigging]
+  platform_roles: [assets]
+  access:
+    - {type: open_weight, connection: local_runtime}
+  hardware: consumer_gpu
+  license: {reported: "MIT (reported)", commercial_use: conditional}
+  notes: "Automatic skeletons and skin weights for generated characters and creatures."
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: mixamo
+  name: Mixamo
+  kind: service
+  category: 3d
+  capabilities: [auto_rigging, motion_generation]
+  platform_roles: [assets]
+  access:
+    - {type: hosted_free, connection: gui, notes: "Adobe account; no official API"}
+  hardware: hosted
+  license: {reported: "Adobe terms; animations reported royalty-free in projects", commercial_use: conditional}
+  limitations: "Humanoids only; manual web interface makes automation hard."
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: motion-diffusion
+  name: Motion Diffusion Model (MDM) and successors
+  kind: model_family
+  category: 3d
+  capabilities: [motion_generation]
+  platform_roles: [assets]
+  access:
+    - {type: open_weight, connection: local_runtime}
+  hardware: consumer_gpu
+  license: {reported: "MIT code; training datasets (AMASS / HumanML3D) are non-commercial", commercial_use: conditional}
+  notes: "Text-to-motion for character animation; output needs retargeting to each rig."
+  verification: {status: unverified, last_checked: null, evidence: null}

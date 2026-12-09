@@ -1,0 +1,38 @@
+# Decision log and open questions
+
+Every significant decision, with its reason, so agents do not reopen settled questions or undo work.
+Newest at the bottom. "Proposed" means recommended but not yet confirmed by the creator.
+
+## Decisions
+
+| # | Date | Decision | Reason | Status |
+|---|---|---|---|---|
+| 1 | 2026-12-09 | Every report uses Passed / Unresolved / Unverified (platform QA), extended to Passed / Failed / Unresolved / Unverified / Blocked / Not applicable for the storage subsystem | Creator's requirements (`specs/01` §11, `specs/02` §20) | Confirmed |
+| 2 | 2026-12-09 | Build the platform as one thin working path (controller → think tank → separate builds → QA gate → record → dashboard) before widening any division | Every part is provable early; avoids many half-built divisions | Proposed |
+| 3 | 2026-12-09 | First game target: small 2D browser games (Phaser or Godot web export) | Easiest to build, run headless and test automatically with Playwright | Proposed |
+| 4 | 2026-12-09 | Shared coordination core, two separated domains, a one-way logged bridge, enforcement in infrastructure | Creator's design requirement; see `docs/architecture/swarm-separation.md` | Confirmed (requirement); design proposed |
+| 5 | 2026-12-09 | The AI inventory is a structured registry (YAML plus validator) rather than a prose list | Lets the controller filter by capability, cost, license, hardware and test status | Done |
+| 6 | 2026-12-09 | Every registry entry starts Unverified; Passed needs stored evidence (enforced by the validator) | Creator's evidence-based approval rule | Done |
+| 7 | 2026-12-09 | License data is "reported", with a separate commercial-use field; using a knowledge source for facts is distinguished from copying its content | Licenses vary by version and change; the distinction matters if games are sold | Done |
+| 8 | 2026-12-09 | Knowledge sources (anatomy, materials, species, history, terrain, design writing, API docs) are a registry category with a `feeds` field | Creator asked for sources whose understanding improves generation even if they generate nothing | Done |
+| 9 | 2026-12-09 | Research findings record source links and evidence strength (official / multiple / single / conflicting) | Secondary sources often conflict | Done |
+| 10 | 2026-12-09 | Storage is content-addressed (SHA-256), replicated local-first, versioned, soft-deleting, with an audit log and permission-checked handles | Spec §§2, 6, 7, 19; integrity, deduplication and the swarm separation | Done |
+| 11 | 2026-12-09 | Simulated back ends are used only for tests and never counted as capacity; verified capacity stays 0 until a live connection test passes | Spec §16 and §20: no fabricated capacity | Done |
+| 12 | 2026-12-09 | Database capacity, local disk and file storage are reported separately and never added together | Spec §16 | Done |
+| 13 | 2026-12-09 | rclone is the leading candidate for connecting remote storage providers | One tool supports 70+ providers, including most on the spec's list | Proposed |
+| 14 | 2026-12-09 | First providers: Cloudflare R2 or Backblaze B2 (10 GB each, proper APIs) plus MEGA (20 GB) | Largest agent-usable free allowances with official APIs | Proposed; needs the creator's accounts |
+| 15 | 2026-12-09 | API keys are supplied only through the environment's secure credential store, never in chat, files or the repository | Spec §14 | Confirmed |
+
+## Open questions for the creator
+
+1. **GitHub repository:** which one (new or existing)? Needed for canonical storage and to keep this work beyond the current container.
+2. **AI provider API keys available?** Without them, development uses mock or local models.
+3. **First storage providers:** confirm decision 14 and create the accounts.
+4. **Missing text:** the rest of `specs/01` section 17 (from "Asset generation" onward) and `specs/03` section 6 onward.
+5. **Confirm decisions 2 and 3** (thin first build, 2D browser games first).
+
+## Open research items
+
+- Spec `02` §4: which AI services (Claude, ChatGPT, Gemini, Grok, DeepSeek, Mistral, Qwen, Copilot) allow automated storage and retrieval of conversations and files.
+- Free-tier sizes not yet found: Firebase Storage, Appwrite, ImageKit, UploadThing, Oracle Cloud, Qdrant Cloud, Firestore.
+- Confirm on official pages: any registry entry marked `report: single` or `conflicting`.

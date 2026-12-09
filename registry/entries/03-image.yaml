@@ -1,0 +1,128 @@
+# Section 3: image generation and visual design
+# Base-model licenses also apply to fine-tunes and LoRAs built on them.
+
+- id: stable-diffusion
+  name: Stable Diffusion (1.x / 2.x)
+  kind: model_family
+  category: image
+  capabilities: [image_generation, image_editing, inpainting, textures, sprites]
+  platform_roles: [assets]
+  access:
+    - {type: open_weight, connection: local_runtime}
+  hardware: consumer_gpu
+  license: {reported: "CreativeML OpenRAIL-M", commercial_use: conditional}
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: sdxl
+  name: SDXL
+  kind: model
+  category: image
+  capabilities: [image_generation, image_editing, inpainting, textures]
+  platform_roles: [assets]
+  access:
+    - {type: open_weight, connection: local_runtime}
+  hardware: consumer_gpu
+  license: {reported: "CreativeML OpenRAIL++-M", commercial_use: conditional}
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: flux
+  name: FLUX
+  kind: model_family
+  category: image
+  capabilities: [image_generation, image_editing, character_consistency]
+  platform_roles: [assets]
+  access:
+    - {type: open_weight, connection: local_runtime}
+    - {type: hosted_paid, connection: api}
+  hardware: high_vram_gpu
+  license: {reported: "Varies: some variants Apache 2.0, others non-commercial", commercial_use: conditional}
+  limitations: "Quantized versions run on less VRAM with quality trade-offs."
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: pixart
+  name: PixArt (α / Σ)
+  kind: model_family
+  category: image
+  capabilities: [image_generation]
+  platform_roles: [assets]
+  access:
+    - {type: open_weight, connection: local_runtime}
+  hardware: consumer_gpu
+  license: {reported: "OpenRAIL-style (check per version)", commercial_use: unknown}
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: kandinsky
+  name: Kandinsky
+  kind: model_family
+  category: image
+  capabilities: [image_generation, inpainting]
+  platform_roles: [assets]
+  access:
+    - {type: open_weight, connection: local_runtime}
+  hardware: consumer_gpu
+  license: {reported: "Apache 2.0 for some versions (check per version)", commercial_use: conditional}
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: kolors
+  name: Kolors
+  kind: model
+  category: image
+  capabilities: [image_generation]
+  platform_roles: [assets]
+  access:
+    - {type: open_weight, connection: local_runtime}
+  hardware: consumer_gpu
+  license: {reported: "Kolors license; commercial use requires registration", commercial_use: conditional}
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: hunyuan-image
+  name: Hunyuan Image
+  kind: model_family
+  category: image
+  capabilities: [image_generation]
+  platform_roles: [assets]
+  access:
+    - {type: open_weight, connection: local_runtime}
+  hardware: high_vram_gpu
+  license: {reported: "Tencent Hunyuan Community License (territory restrictions reported)", commercial_use: conditional}
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: janus
+  name: Janus
+  kind: model_family
+  category: image
+  capabilities: [image_generation, image_understanding, multimodal]
+  platform_roles: [assets, testing]
+  access:
+    - {type: open_weight, connection: local_runtime}
+  hardware: consumer_gpu
+  license: {reported: "DeepSeek model license", commercial_use: conditional}
+  notes: "Image understanding could support visual QA (checking screenshots)."
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: comfyui
+  name: ComfyUI
+  kind: tool
+  category: image
+  capabilities: [workflow_automation, image_generation, inpainting, upscaling]
+  platform_roles: [assets]
+  access:
+    - {type: free_software, connection: api, notes: "Has an HTTP/WebSocket API the controller can drive"}
+    - {type: free_software, connection: gui}
+  hardware: consumer_gpu
+  license: {reported: "GPL-3.0", commercial_use: "yes"}
+  notes: "Best candidate as the asset pipeline's image backend: runs many models through one API."
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: fooocus
+  name: Fooocus
+  kind: tool
+  category: image
+  capabilities: [image_generation, inpainting, upscaling]
+  platform_roles: [assets]
+  access:
+    - {type: free_software, connection: gui}
+  hardware: consumer_gpu
+  license: {reported: "GPL-3.0", commercial_use: "yes"}
+  limitations: "GUI-first; less suited to automation than ComfyUI. Reported to be in maintenance mode."
+  verification: {status: unverified, last_checked: null, evidence: null}

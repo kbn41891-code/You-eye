@@ -1,0 +1,29 @@
+# Game engines, frameworks and multiplayer back ends (spec section 7: pick the right technology per project).
+
+- {id: godot, name: Godot, kind: tool, category: engine, capabilities: [game_engine, rendering_2d, rendering_3d], roles: [development], access: [free_software/cli, free_software/gui], hardware: cpu, license: ["MIT", yes], notes: "Fully open; headless builds and tests from the command line; exports to web, desktop, mobile."}
+- {id: unity, name: Unity, kind: tool, category: engine, capabilities: [game_engine, rendering_2d, rendering_3d], roles: [development], access: [free_software/gui, paid_software/gui], hardware: consumer_gpu, license: ["Proprietary; Personal tier free below a revenue limit", conditional], notes: "Console exports need platform-holder approval."}
+- {id: unreal, name: Unreal Engine, kind: tool, category: engine, capabilities: [game_engine, rendering_3d], roles: [development], access: [free_software/gui], hardware: high_vram_gpu, license: ["Free; royalty above a revenue threshold", conditional], notes: "Source available on GitHub to registered users."}
+- {id: bevy, name: Bevy, kind: tool, category: engine, capabilities: [game_engine, rendering_2d, rendering_3d], roles: [development], access: [free_software/library], hardware: cpu, license: ["MIT / Apache 2.0", yes]}
+- {id: defold, name: Defold, kind: tool, category: engine, capabilities: [game_engine, rendering_2d], roles: [development], access: [free_software/gui], hardware: cpu, license: ["Defold License (free, source available)", conditional]}
+- {id: o3de, name: Open 3D Engine (O3DE), kind: tool, category: engine, capabilities: [game_engine, rendering_3d], roles: [development], access: [free_software/gui], hardware: consumer_gpu, license: ["Apache 2.0 / MIT", yes]}
+- {id: stride, name: Stride, kind: tool, category: engine, capabilities: [game_engine, rendering_3d], roles: [development], access: [free_software/gui], hardware: consumer_gpu, license: ["MIT", yes]}
+- {id: monogame, name: MonoGame, kind: tool, category: engine, capabilities: [game_engine, rendering_2d], roles: [development], access: [free_software/library], hardware: cpu, license: ["MS-PL", yes]}
+- {id: love2d, name: LÖVE, kind: tool, category: engine, capabilities: [game_engine, rendering_2d], roles: [development], access: [free_software/library], hardware: cpu, license: ["zlib", yes]}
+- {id: raylib, name: raylib, kind: tool, category: engine, capabilities: [game_engine, rendering_2d, rendering_3d], roles: [development], access: [free_software/library], hardware: cpu, license: ["zlib", yes]}
+- {id: cocos-creator, name: Cocos Creator, kind: tool, category: engine, capabilities: [game_engine, rendering_2d, rendering_3d], roles: [development], access: [free_software/gui], hardware: cpu, license: ["Proprietary, free to use", conditional]}
+- {id: gdevelop, name: GDevelop, kind: tool, category: engine, capabilities: [game_engine, rendering_2d], roles: [development], access: [free_software/gui], hardware: cpu, license: ["MIT", yes], notes: "No-code event system; quick prototypes."}
+- {id: renpy, name: Ren'Py, kind: tool, category: engine, capabilities: [game_engine, narrative_scripting], roles: [development], access: [free_software/cli], hardware: cpu, license: ["MIT", yes], notes: "Visual novels and narrative games."}
+
+# --- Browser game frameworks ------------------------------------------------
+- {id: phaser, name: Phaser, kind: tool, category: engine, capabilities: [game_engine, rendering_2d], roles: [development], access: [free_software/library], hardware: cpu, license: ["MIT", yes], notes: "Proposed engine for the first build (2D browser games)."}
+- {id: threejs, name: Three.js, kind: tool, category: engine, capabilities: [rendering_3d], roles: [development], access: [free_software/library], hardware: cpu, license: ["MIT", yes]}
+- {id: babylonjs, name: Babylon.js, kind: tool, category: engine, capabilities: [game_engine, rendering_3d], roles: [development], access: [free_software/library], hardware: cpu, license: ["Apache 2.0", yes]}
+- {id: playcanvas, name: PlayCanvas, kind: tool, category: engine, capabilities: [game_engine, rendering_3d], roles: [development], access: [free_software/library, hosted_free/gui], hardware: cpu, license: ["MIT engine; editor is a hosted service", conditional]}
+- {id: pixijs, name: PixiJS, kind: tool, category: engine, capabilities: [rendering_2d], roles: [development], access: [free_software/library], hardware: cpu, license: ["MIT", yes]}
+- {id: excalibur, name: Excalibur.js, kind: tool, category: engine, capabilities: [game_engine, rendering_2d], roles: [development], access: [free_software/library], hardware: cpu, license: ["BSD-2-Clause", yes]}
+
+# --- Multiplayer ------------------------------------------------------------
+- {id: colyseus, name: Colyseus, kind: tool, category: engine, capabilities: [multiplayer_networking], roles: [development], access: [free_software/library], hardware: cpu, license: ["MIT", yes], notes: "Authoritative multiplayer server for JavaScript games."}
+- {id: nakama, name: Nakama, kind: tool, category: engine, capabilities: [multiplayer_networking], roles: [development], access: [free_software/api], hardware: cpu, license: ["Apache 2.0", yes], notes: "Accounts, matchmaking, leaderboards, realtime; clients for Godot, Unity, Unreal, JS."}
+- {id: mirror, name: Mirror (Unity), kind: tool, category: engine, capabilities: [multiplayer_networking], roles: [development], access: [free_software/library], hardware: cpu, license: ["MIT", yes]}
+- {id: photon, name: Photon Engine, kind: service, category: engine, capabilities: [multiplayer_networking], roles: [development], access: [hosted_free/api, hosted_paid/api], hardware: hosted, license: ["Service terms; free tier with user cap", conditional]}

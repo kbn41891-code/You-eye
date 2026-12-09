@@ -1,0 +1,147 @@
+# Section 5: video generation and animation
+# Video models are the most hardware-hungry category. Many need 24 GB+ VRAM at full quality.
+
+- id: wan
+  name: Wan
+  kind: model_family
+  category: video
+  capabilities: [text_to_video, image_to_video]
+  platform_roles: [assets]
+  access:
+    - {type: open_weight, connection: local_runtime, notes: "Small variants reported to run on consumer GPUs"}
+  hardware: varies_by_size
+  license: {reported: "Apache 2.0 for some releases (check per version)", commercial_use: conditional}
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: ltx-video
+  name: LTX-Video
+  kind: model_family
+  category: video
+  capabilities: [text_to_video, image_to_video]
+  platform_roles: [assets]
+  access:
+    - {type: open_weight, connection: local_runtime}
+  hardware: consumer_gpu
+  license: {reported: "LTX open-weights license (free below a revenue threshold, reported)", commercial_use: conditional}
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: hunyuanvideo
+  name: HunyuanVideo
+  kind: model_family
+  category: video
+  capabilities: [text_to_video, image_to_video]
+  platform_roles: [assets]
+  access:
+    - {type: open_weight, connection: local_runtime}
+  hardware: high_vram_gpu
+  license: {reported: "Tencent Hunyuan Community License (territory restrictions reported)", commercial_use: conditional}
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: mochi-1
+  name: Mochi 1
+  kind: model
+  category: video
+  capabilities: [text_to_video]
+  platform_roles: [assets]
+  access:
+    - {type: open_weight, connection: local_runtime}
+  hardware: high_vram_gpu
+  license: {reported: "Apache 2.0", commercial_use: "yes"}
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: cogvideox
+  name: CogVideoX
+  kind: model_family
+  category: video
+  capabilities: [text_to_video, image_to_video]
+  platform_roles: [assets]
+  access:
+    - {type: open_weight, connection: local_runtime}
+  hardware: varies_by_size
+  license: {reported: "Smallest size Apache 2.0; larger sizes under CogVideoX license", commercial_use: conditional}
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: animatediff
+  name: AnimateDiff
+  kind: tool
+  category: video
+  capabilities: [image_animation, sprites]
+  platform_roles: [assets]
+  access:
+    - {type: free_software, connection: library}
+  hardware: consumer_gpu
+  license: {reported: "Apache 2.0 code; base Stable Diffusion model license also applies", commercial_use: conditional}
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: stable-video-diffusion
+  name: Stable Video Diffusion
+  kind: model
+  category: video
+  capabilities: [image_to_video, image_animation]
+  platform_roles: [assets]
+  access:
+    - {type: open_weight, connection: local_runtime}
+  hardware: high_vram_gpu
+  license: {reported: "Stability AI Community License", commercial_use: conditional}
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: liveportrait
+  name: LivePortrait
+  kind: tool
+  category: video
+  capabilities: [facial_animation]
+  platform_roles: [assets]
+  access:
+    - {type: free_software, connection: library}
+  hardware: consumer_gpu
+  license: {reported: "MIT code; some dependency models (face detection) are non-commercial", commercial_use: conditional}
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: musetalk
+  name: MuseTalk
+  kind: tool
+  category: video
+  capabilities: [lip_sync]
+  platform_roles: [assets]
+  access:
+    - {type: free_software, connection: library}
+  hardware: consumer_gpu
+  license: {reported: "MIT code; dependency models vary", commercial_use: conditional}
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: wav2lip
+  name: Wav2Lip
+  kind: tool
+  category: video
+  capabilities: [lip_sync]
+  platform_roles: [assets]
+  access:
+    - {type: free_software, connection: library}
+  hardware: consumer_gpu
+  license: {reported: "Research / non-commercial only", commercial_use: "no"}
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: rife
+  name: RIFE
+  kind: model
+  category: video
+  capabilities: [frame_interpolation]
+  platform_roles: [assets]
+  access:
+    - {type: open_weight, connection: local_runtime}
+  hardware: consumer_gpu
+  license: {reported: "MIT", commercial_use: "yes"}
+  verification: {status: unverified, last_checked: null, evidence: null}
+
+- id: real-esrgan
+  name: Real-ESRGAN
+  kind: model
+  category: image
+  capabilities: [upscaling, textures]
+  platform_roles: [assets]
+  access:
+    - {type: open_weight, connection: local_runtime}
+  hardware: consumer_gpu
+  license: {reported: "BSD-3-Clause", commercial_use: "yes"}
+  notes: "Listed in the video section of the inventory; works on frames and still textures."
+  verification: {status: unverified, last_checked: null, evidence: null}
