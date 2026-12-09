@@ -14,6 +14,7 @@ Read first: `specs/01`, `specs/02`, `specs/03`, `docs/roadmap.md`, `docs/decisio
   discovery).
 
 ## Creator's priorities and rules (from the conversation)
+- Never suggest anything whose free use is a one-time credit pool that does not renew (decision 21).
 - Free first, never push paid services. The creator expects Claude to use the free AI ecosystem, not ask for money.
 - Storage and memory first: get as much legitimate free space as possible; use free AIs as memory
   (Gemini Files = short-term 20 GB/48 h; Gemini File Search = long-term; Hugging Face 100 GB).

@@ -41,27 +41,40 @@ class Service:
     key_env: str | None = None
     google_signin: bool = False
     steps: str = ""
+    free: str = ""   # "renewing" or "permanent"; how the free allowance works (creator's rule below)
+    free_basis: str = ""
+
+
+# Creator's rule (2026-12-09): never suggest a service whose free use is a one-time credit pool
+# that does not renew. Only renewing free tiers (limits that reset per minute/day/month) or
+# permanently free allowances qualify; anything else is filtered out of every suggestion.
+ALLOWED_FREE = ("renewing", "permanent")
 
 
 # Ordered by value for this project (free-first). URLs checked 2026-12-09; providers move pages.
 CATALOG = [
     Service("groq", "Groq", "ai", "fast free open models (GPT-OSS 120B, Qwen 3.8)", "https://console.groq.com/login",
             "https://console.groq.com/keys", "api.groq.com", "https://api.groq.com/openai/v1/models",
-            "GROQ_API_KEY", True, "Sign in with Google, then API Keys > Create API Key."),
+            "GROQ_API_KEY", True, "Sign in with Google, then API Keys > Create API Key.",
+            "renewing", "free tier with per-minute and per-day request limits that reset"),
     Service("openrouter", "OpenRouter", "ai", "one key for dozens of free models (':free' variants)",
             "https://openrouter.ai/sign-up", "https://openrouter.ai/settings/keys", "openrouter.ai",
             "https://openrouter.ai/api/v1/key", "OPENROUTER_API_KEY", True,
-            "Sign in with Google, then Keys > Create Key (leave the credit limit empty or 0)."),
+            "Sign in with Google, then Keys > Create Key (leave the credit limit empty or 0).",
+            "renewing", "':free' models with a daily request limit that resets; key capped at $0 credit"),
     Service("huggingface", "Hugging Face", "storage", "100 GB private storage, open models, datasets",
             "https://huggingface.co/join", "https://huggingface.co/settings/tokens", "huggingface.co",
             "https://huggingface.co/api/whoami-v2", "HF_TOKEN", False,
-            "Sign up with email and confirm it, then Settings > Access Tokens > Create new token, type 'Write'."),
+            "Sign up with email and confirm it, then Settings > Access Tokens > Create new token, type 'Write'.",
+            "permanent", "free account storage quota; no credits involved (account checked: cannot pay)"),
     Service("cerebras", "Cerebras", "ai", "very fast free coding model (Qwen3 Coder 480B)",
             "https://cloud.cerebras.ai", "https://cloud.cerebras.ai/platform", "api.cerebras.ai",
-            "https://api.cerebras.ai/v1/models", "CEREBRAS_API_KEY", True, "Sign in with Google, then API Keys."),
+            "https://api.cerebras.ai/v1/models", "CEREBRAS_API_KEY", True, "Sign in with Google, then API Keys.",
+            "renewing", "free tier with daily token and per-minute limits that reset (to re-check at sign-up)"),
     Service("mistral", "Mistral", "ai", "free Codestral coding model", "https://console.mistral.ai",
             "https://console.mistral.ai/api-keys", "api.mistral.ai", "https://api.mistral.ai/v1/models",
-            "MISTRAL_API_KEY", True, "Sign in with Google, then Admin > Billing (Subscriptions) > activate the free Experiment plan (phone check, no card), then API Keys > Create new key."),
+            "MISTRAL_API_KEY", True, "Sign in with Google, then Admin > Billing (Subscriptions) > activate the free Experiment plan (phone check, no card), then API Keys > Create new key.",
+            "renewing", "free Experiment plan, rate-limited, no expiry and no credit pool"),
 ]
 
 
@@ -129,8 +142,12 @@ def _storage_roundtrip(sid: str) -> bool:
         return False
 
 
+def suggestable(svc: Service) -> bool:
+    return svc.free in ALLOWED_FREE
+
+
 def next_steps(rows: list[dict]) -> str:
-    todo = [s for s in CATALOG if next(r for r in rows if r["id"] == s.id)["key"] != "present"]
+    todo = [s for s in CATALOG if suggestable(s) and next(r for r in rows if r["id"] == s.id)["key"] != "present"]
     if not todo:
         return "Every catalogued service is connected."
     s = todo[0]
