@@ -33,6 +33,18 @@ Read first: `specs/01`, `specs/02`, `specs/03`, `docs/roadmap.md`, `docs/decisio
    (offline fake + live test with `YOUEYE_LIVE_GEMINI=1`). Full suite: 55 passed.
    Container needs `pip install google-genai anthropic` (not yet in the environment setup script).
 
+## Step 3 status: paused by the creator (2026-12-09)
+No game finished yet. Findings so far:
+- Free Gemini quotas are per model; gemini-4-hydrogen allows only 20 requests/day. The provider now walks
+  a chain of models (hydrogen, 3.5-flash, 3.8-flash, 3.5-flash-lite) and benches one whose daily cap is hit.
+  One run uses roughly 15-25 requests, so plan runs around the quota.
+- Local Qwen is OOM-killed at --n_ctx 16384 (the session's memory cap counts its memory-mapped weights).
+  Stable so far: `--n_ctx 12288 --flash_attn true --type_k 8 --type_v 8 --n_batch 64 --n_ubatch 64`
+  (~13.5 GB RSS; prompt reading ~15 tokens/s, writing ~7 tokens/s). Build output may not fit in 12k context.
+- The environment setup script never ran before (it checked `you-eye`, the folder is `You-eye`); fixed and
+  google-genai added. Unproven until a fresh session.
+- Creator's new synopsis is in specs/04 (v2, sections 1-18; 19-28 still to come).
+
 ## Next steps, in order
 3. First real game run with free agents (Gemini + local Qwen), then Hugging Face / MEGA / Drive connections.
 4. Optional: replicate originals to the GitHub backend automatically when memory syncs to Gemini.
