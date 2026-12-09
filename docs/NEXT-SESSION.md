@@ -66,6 +66,11 @@ No game finished yet. Findings so far:
   OpenRouter ($0 credit cap; 8 free models PASSED), Hugging Face (private dataset youeye-storage, 100 GB free;
   live check canPay=false; `python -m memory replicate` copies memory originals there).
 - Mistral: key saved and works, but models return HTTP 402 until the creator activates the free Experiment plan.
+- Hugging Face AI (checked live 2026-12-09): hosted models (router.huggingface.co, key saved) answer "Purchase
+  pre-paid credits": no free allowance on this account, so not used. ZeroGPU Spaces (FLUX.1-schnell image app;
+  key saved for its host): anonymous quota exhausted on the cloud IP; with the key in Authorization, and with the
+  per-user JWT from /api/spaces/<id>/jwt as x-ip-token, the Space still refused ("Expired ZeroGPU proxy token").
+  Not usable from scripts here; dropped. Free image generation still missing (Gemini image models: limit 0).
 - Not done, needs the creator: MEGA, Drive. Cerebras excluded (asked for a card). Replicating memory originals to a GitHub storage branch needs permission to push a
   branch other than the session branch.
 
