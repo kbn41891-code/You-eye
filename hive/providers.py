@@ -185,7 +185,7 @@ def make_provider(spec: str) -> Provider:
         return AnthropicProvider(model or "claude-opus-5-5")
     if kind == "gemini":  # native SDK; "gemini-openai" keeps the OpenAI-compatible route
         from .gemini_provider import GeminiProvider
-        return GeminiProvider(model) if model else GeminiProvider()
+        return GeminiProvider(model.split(",")) if model else GeminiProvider()
     if kind not in FREE_PRESETS:
         raise ProviderError(f"unknown provider {kind!r}; choose from {', '.join(['anthropic', 'gemini', *FREE_PRESETS])}")
     url, default_model, key_env = FREE_PRESETS[kind]

@@ -23,7 +23,7 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from hive.gemini_provider import DEFAULT_MODEL, with_retries
+from hive.gemini_provider import DEFAULT_CHAIN, generate, with_retries
 from hive.providers import ProviderError
 
 DOMAINS = ("development", "game")
@@ -57,6 +57,12 @@ class Answer:
     sources: list = field(default_factory=list)  # [{"name", "version", "snippet"}]
     tier: str = ""
     model: str = ""
+
+
+def _chain(model) -> list[str]:
+    if model is None:
+        return list(DEFAULT_CHAIN)
+    return [model] if isinstance(model, str) else list(model)
 
 
 class _State:
@@ -145,7 +151,7 @@ class GeminiShortTerm:
             n += 1
         return n
 
-    def ask(self, question: str, names: list[str], *, domain: str, model: str = DEFAULT_MODEL) -> Answer:
+    def ask(self, question: str, names: list[str], *, domain: str, model: str | list[str] | None = None) -> Answer:
         _check_domain(domain)
         from google.genai import types
         parts, sources = [], []
@@ -155,9 +161,8 @@ class GeminiShortTerm:
                 raise ProviderError(f"gemini files: {n} is not staged (or expired); stage it first")
             parts.append(types.Part.from_uri(file_uri=e["uri"], mime_type=e["mime"]))
             sources.append({"name": n, "version": e["version"], "snippet": ""})
-        r = with_retries(lambda: self.c.models.generate_content(model=model, contents=[*parts, question]),
-                         what="gemini files")
-        return Answer(r.text or "", sources, "short-term", model)
+        r, used = generate(self.c, [*parts, question], None, _chain(model), what="gemini files")
+        return Answer(r.text or "", sources, "short-term", used)
 
     def status(self) -> dict:
         rows = self.s.q("SELECT COUNT(*), COALESCE(SUM(size),0) FROM staged WHERE expires > ?", time.time())[0]
@@ -233,12 +238,12 @@ class GeminiLongTerm:
             n += 1
         return n
 
-    def ask(self, question: str, *, domain: str, model: str = DEFAULT_MODEL, metadata_filter: str | None = None) -> Answer:
+    def ask(self, question: str, *, domain: str, model: str | list[str] | None = None,
+            metadata_filter: str | None = None) -> Answer:
         from google.genai import types
         fs = types.FileSearch(file_search_store_names=[self.store(domain)], metadata_filter=metadata_filter)
-        r = with_retries(lambda: self.c.models.generate_content(
-            model=model, contents=question, config=types.GenerateContentConfig(tools=[types.Tool(file_search=fs)])),
-            what="gemini file search")
+        r, used = generate(self.c, question, types.GenerateContentConfig(tools=[types.Tool(file_search=fs)]),
+                           _chain(model), what="gemini file search")
         versions = self.indexed(domain)
         sources, seen = [], set()
         gm = r.candidates[0].grounding_metadata if r.candidates else None
@@ -252,7 +257,7 @@ class GeminiLongTerm:
                 continue
             seen.add(key)
             sources.append({"name": title, "version": versions.get(title, (None,))[0], "snippet": (rc.text or "")[:300]})
-        return Answer(r.text or "", sources, "long-term", model)
+        return Answer(r.text or "", sources, "long-term", used)
 
     def status(self) -> dict:
         out = {}
@@ -265,7 +270,7 @@ class GeminiLongTerm:
 class GeminiMemory:
     """Both Gemini tiers, filled from the shared Memory's canonical originals."""
 
-    def __init__(self, memory, client=None, model: str = DEFAULT_MODEL, prefix: str = "youeye"):
+    def __init__(self, memory, client=None, model: str | list[str] | None = None, prefix: str = "youeye"):
         if client is None:
             from hive.gemini_provider import client as make
             client = make()

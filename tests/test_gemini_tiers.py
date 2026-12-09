@@ -136,3 +136,23 @@ def test_live_round_trip(tmp_path):
         store = gm.long.status().get("development", {}).get("store")
         if store:
             gm.long.c.file_search_stores.delete(name=store, config={"force": True})
+
+
+def test_provider_moves_to_next_model_when_daily_quota_is_spent(monkeypatch):
+    from google.genai import errors
+    from hive import gemini_provider as gp
+    monkeypatch.setattr(gp, "_benched", {})
+    daily = {"error": {"code": 429, "status": "RESOURCE_EXHAUSTED", "message":
+             "Quota exceeded: GenerateRequestsPerDayPerProjectPerModel-FreeTier. Please retry in 3h9m55.2s."}}
+    calls = []
+
+    def generate_content(model, contents, config=None):
+        calls.append(model)
+        if model == "big":
+            raise errors.ClientError(429, daily)
+        return NS(text="ok", candidates=[], usage_metadata=None)
+
+    p = gp.GeminiProvider(["big", "small"], client_=NS(models=NS(generate_content=generate_content)))
+    assert p.complete("s", "u").model == "small"
+    assert p.complete("s", "u").model == "small" and calls == ["big", "small", "small"]  # big stays benched
+    assert not gp.available("big") and gp.available("small")
