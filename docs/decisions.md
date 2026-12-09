@@ -22,10 +22,11 @@ Newest at the bottom. "Proposed" means recommended but not yet confirmed by the 
 | 13 | 2026-12-09 | rclone is the leading candidate for connecting remote storage providers | One tool supports 70+ providers, including most on the spec's list | Proposed |
 | 14 | 2026-12-09 | First providers: Cloudflare R2 or Backblaze B2 (10 GB each, proper APIs) plus MEGA (20 GB) | Largest agent-usable free allowances with official APIs | Proposed; needs the creator's accounts |
 | 15 | 2026-12-09 | API keys are supplied only through the environment's secure credential store, never in chat, files or the repository | Spec §14 | Confirmed |
+| 16 | 2026-12-09 | Canonical repository: `kbn41891-code/You-eye` (private), default branch `main` | Creator created it and granted Claude access | Confirmed |
 
 ## Open questions for the creator
 
-1. **GitHub repository:** which one (new or existing)? Needed for canonical storage and to keep this work beyond the current container.
+1. ~~GitHub repository~~: settled, see decision 16.
 2. **AI provider API keys available?** Without them, development uses mock or local models.
 3. **First storage providers:** confirm decision 14 and create the accounts.
 4. **Missing text:** the rest of `specs/01` section 17 (from "Asset generation" onward) and `specs/03` section 6 onward.

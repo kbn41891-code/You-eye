@@ -32,7 +32,7 @@ The in-game swarm's first proof: a small game with a few local NPCs, plus isolat
 |---|---|
 | 1. Inspect and document | Done |
 | 2. Storage abstraction, local manager, provider registry | Done (19 tests passing) |
-| 3. First verified free providers, canonical project storage | **Blocked:** needs a GitHub repository and the creator's provider accounts |
+| 3. First verified free providers, canonical project storage | Canonical code and specs storage done (GitHub `kbn41891-code/You-eye`). Remote file storage **blocked** on the creator's provider accounts |
 | 4. SQL memory, documents, semantic search, unified retrieval | Not started |
 | 5. Additional AI and knowledge sources | Not started (research for spec section 4 not done) |
 | 6. Replication schedule, backups, compression, dedup, migration | Partly built in Phase 2 (dedup, replication, migration); scheduling, compression and encryption not started |
