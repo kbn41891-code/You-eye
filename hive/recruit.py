@@ -374,6 +374,14 @@ def record_activation(base_repo: str, gguf_repo: str, rec: dict):
     led.close()
 
 
+def failure_reason(code: int, stderr: str) -> str:
+    """A useful cause, not merely the last log line: the error line if there is one, plus how the process ended."""
+    lines = [l.strip() for l in (stderr or "").splitlines() if l.strip()]
+    err = next((l for l in reversed(lines) if re.search(r"(Error|Exception|SystemExit|Traceback|out of memory)", l)), None)
+    how = (f"killed by signal {-code}" + (" (likely out of memory)" if code == -9 else "")) if code < 0 else f"exit code {code}"
+    return f"{err} ({how})" if err else f"{how}; last log line: {lines[-1] if lines else 'none'}"
+
+
 def activate_all(max_gb: float = 9.0, keep_failed: bool = False) -> list[dict]:
     """Test every class A text/coding candidate that has a trusted GGUF build and fits this machine.
     Results (passes AND failures) go to the ledger; weights of models that fail are deleted to save disk."""
@@ -398,7 +406,7 @@ def activate_all(max_gb: float = 9.0, keep_failed: bool = False) -> list[dict]:
                                capture_output=True, text=True, timeout=3600, cwd=ROOT)
             out = p.stdout[p.stdout.index("{"):p.stdout.rindex("}") + 1] if p.returncode == 0 else ""
             rec = json.loads(out) if out else None
-            why = None if rec else (p.stderr.strip().splitlines() or [f"exit code {p.returncode}"])[-1]
+            why = None if rec else failure_reason(p.returncode, p.stderr)
         except subprocess.TimeoutExpired:
             rec, why = None, "timed out after 60 minutes"
         if rec is None:

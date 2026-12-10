@@ -101,3 +101,9 @@ def test_split_gguf_is_one_build_and_opens_part_one():
     b = gguf_builds(files)
     assert set(b) == {"m-q4_k_m.gguf", "m-q8_0.gguf"}
     assert [f.rfilename for f in b["m-q4_k_m.gguf"]] == ["m-q4_k_m-00001-of-00002.gguf", "m-q4_k_m-00002-of-00002.gguf"]
+
+
+def test_failure_reason_names_the_cause():
+    from hive.recruit import failure_reason
+    assert failure_reason(-9, "llama_context: setting yarn\n") == "killed by signal 9 (likely out of memory); last log line: llama_context: setting yarn"
+    assert failure_reason(1, "x\nValueError: Failed to load model\nmore noise\n") == "ValueError: Failed to load model (exit code 1)"
