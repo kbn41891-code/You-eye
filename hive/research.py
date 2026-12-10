@@ -1,7 +1,7 @@
 """Independent research for observers (first of all the apprentice): look things up and test code before judging.
 
 Tools, all free and keyless:
-  SEARCH: <query>        MDN (web platform reference), Stack Overflow, Hacker News and Wikipedia (official APIs)
+  SEARCH: <query>        the whole web (Tavily, keyless), plus MDN, Stack Overflow, Hacker News and Wikipedia
   OPEN: <url>            read any public web page (read-only GET, text only, trimmed)
   RUN_JS: <code>         run a short JavaScript snippet in Node (10 s limit, temporary folder, no file-system access
                          outside it) with internet access through a gatekeeper
@@ -48,7 +48,7 @@ UA = {"User-Agent": "youeye-hive-research/1.0"}
 
 RESEARCH_SYSTEM = """You hold an OBSERVER seat in the You-eye hive and can do your own research before you judge.
 Each reply is exactly ONE of these:
-SEARCH: <short query>            (MDN web docs, Stack Overflow, Hacker News, Wikipedia)
+SEARCH: <short query>            (the whole web, plus MDN, Stack Overflow, Hacker News, Wikipedia)
 OPEN: <any web page url>
 RUN_JS:
 <a short JavaScript snippet that prints with console.log>
@@ -67,8 +67,22 @@ def _text(raw: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", raw))).strip()
 
 
+def web_search(query: str, n: int = 5) -> list[dict]:
+    """Whole-web search: Tavily's keyless mode (no account, no key, so nothing can ever be charged; rate-limited)."""
+    req = urllib.request.Request("https://api.tavily.com/search", method="POST",
+                                 data=json.dumps({"query": query[:400], "max_results": n}).encode(),
+                                 headers={**UA, "Content-Type": "application/json", "X-Tavily-Access-Mode": "keyless"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            d = json.loads(r.read())
+    except Exception:
+        return []
+    return [{"source": "Web", "title": x.get("title", ""), "url": x.get("url", ""), "snippet": (x.get("content") or "")[:300]}
+            for x in d.get("results", [])[:n]]
+
+
 def search(query: str, n: int = 3) -> list[dict]:
-    q, out = urllib.parse.quote(query[:200]), []
+    q, out = urllib.parse.quote(query[:200]), web_search(query)
     try:
         for d in json.loads(_get(f"https://developer.mozilla.org/api/v1/search?q={q}&locale=en-US"))["documents"][:n]:
             out.append({"source": "MDN", "title": d["title"], "url": "https://developer.mozilla.org" + d["mdn_url"],
