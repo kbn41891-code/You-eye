@@ -20,7 +20,7 @@ class FakeManus:
         return {"ok": True, "data": []}
 
 
-FREE = {"refresh_credits": 300, "free_credits": 0, "event_credits": 0, "addon_credits": 0, "periodic_credits": 0}
+FREE = {"total_credits": 3000, "refresh_credits": 300, "free_credits": 0, "event_credits": 0, "addon_credits": 0, "periodic_credits": 0}
 
 
 @pytest.fixture
@@ -33,7 +33,7 @@ def test_task_uses_lite_and_records_spend(mk):
     fake = FakeManus(FREE)
     out = mk(fake).run("hello")
     create = [c for c in fake.calls if "task.create" in c[1]][0]
-    assert create[2]["agent_profile"] == "lite" and out["credits_used"] == 120
+    assert create[2]["agent_profile"] == "standard" and out["credits_used"] == 120
 
 
 def test_no_other_endpoint_can_be_called(mk):
@@ -44,20 +44,33 @@ def test_no_other_endpoint_can_be_called(mk):
     assert fake.calls == []
 
 
-def test_refuses_without_enough_free_credits_even_if_paid_credits_exist(mk):
-    fake = FakeManus({**FREE, "refresh_credits": 100, "addon_credits": 5000, "periodic_credits": 4000})
-    with pytest.raises(SpendingGuard, match="free credits"):
+def test_refuses_at_zero_credits(mk):
+    fake = FakeManus({"total_credits": 0})
+    with pytest.raises(SpendingGuard, match="no credits"):
         mk(fake).run("hello")
     assert not any("task.create" in c[1] for c in fake.calls)
 
 
-def test_daily_cap(mk):
-    fake = FakeManus(FREE)
+def test_pacing_spreads_credits_over_the_period():
+    from hive.manus import allowance
+    now = 1_000_000
+    c = {"total_credits": 3300, "refresh_credits": 300, "current_period_end": str(now + 10 * 86400)}
+    assert allowance(c, now) == 300 + 300  # today's refresh + 3000 spread over 10 days
+    assert allowance({"total_credits": 50}, now) == 50 // 30
+
+
+def test_daily_share_is_enforced(mk):
+    fake = FakeManus({**FREE, "total_credits": 300})  # share today = 300
     m = mk(fake)
     m.run("a"); m.run("b")  # 240 used
-    m.run("c")              # 360: the cap stops the next one
-    with pytest.raises(SpendingGuard, match="daily cap"):
+    m.run("c")              # 360: today's share is used
+    with pytest.raises(SpendingGuard, match="today's share"):
         m.run("d")
+
+
+def test_only_known_profiles(mk):
+    with pytest.raises(SpendingGuard, match="profile"):
+        mk(FakeManus(FREE)).run("x", profile="ultra-unlimited")
 
 
 def test_purchase_tripwire_locks_until_creator_unlocks(mk):

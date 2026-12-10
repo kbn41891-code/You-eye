@@ -126,3 +126,18 @@ def test_observers_take_fair_turns(led, tmp_path, monkeypatch):
     assert [n for n, _ in seats.pick_observers(led, 2)] == ["small", "mid"]
     led.add("evidence", "Hive question: q1", data={"observers": [], "observer_outcomes": {"small": "note", "mid": "nothing to add"}})
     assert [n for n, _ in seats.pick_observers(led, 2)] == ["big", "small"]
+
+
+def test_senior_answers_once_and_is_weighted(led):
+    calls, seen = [], {}
+    def senior_script(role, system, user):
+        calls.append(system[:30]); return "Senior view: canvas 2D."
+    def synth_script(r, s, u):
+        seen["u"] = u; return "We recommend canvas.\nUSED: Mind 3"
+    c = Council([mind("a"), mind("b"), ("boss", ScriptedProvider("boss", senior_script))],
+                ScriptedProvider("synth", synth_script), debate_rounds=3, ledger=led, senior={"boss"})
+    c.ask("Q?")
+    assert len(calls) == 1                                # no call spent on debate rounds
+    import re
+    label = re.search(r"SENIOR MEMBER: (Mind \d)", seen["u"]).group(1)  # minds are numbered in finishing order
+    assert f"--- {label} first answer ---\nSenior view: canvas 2D." in seen["u"]

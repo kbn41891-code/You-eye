@@ -4,9 +4,10 @@ The creator's Manus account is linked to a card, so this module may never cause 
 
 1. Only five read/run endpoints can be called (ALLOWED). No billing, purchase, top-up or account endpoint can be
    reached through this code, whatever a caller asks for.
-2. Tasks always use the cheapest profile ("lite"). Callers cannot change it.
-3. A task starts only if the free credits (daily/weekly refresh + free grants + event) cover a safety margin, and
-   the hive's own daily cap (DAILY_CAP) is not used up.
+2. Only the profiles in PROFILES can be requested.
+3. Every credit already in the account may be used, down to zero (the creator's choice), but paced: each day's
+   allowance is today's refresh credits plus an even share of the rest until the billing period ends, so Manus is
+   used regularly and kept for the questions that matter most, not burned in one go.
 4. Tripwire: if purchased credits (add-on packs) ever go UP compared with the last check, a purchase or top-up
    happened outside the hive. The module locks itself and records it in the ledger; only the creator can unlock
    (`python -m hive.manus unlock`).
@@ -36,14 +37,22 @@ ALLOWED = {  # path -> method; nothing else can ever be called
     "/v2/task.detail": "GET",
     "/v2/task.listMessages": "GET",
 }
-PROFILE = "lite"
-DAILY_CAP = 300          # credits the hive may spend per UTC day (the free daily refresh)
-SAFETY_MARGIN = 150      # never start a task with fewer free credits than this left
+PROFILES = ("lite", "standard", "max")  # any version is fine; the caller picks by how much the question matters
 PLACEHOLDER_KEY = "proxy-injected"
 
 
 class SpendingGuard(Exception):
     """A call was refused to protect the creator's card."""
+
+
+def allowance(c: dict, now: float | None = None) -> int:
+    """Credits the hive may spend today: today's refresh credits, plus an even share of everything else until the
+    billing period ends (30 days if no period is reported)."""
+    now = now or time.time()
+    end = int(c.get("current_period_end") or 0)
+    days_left = max(1.0, (end - now) / 86400) if end > now else 30.0
+    rest = max(0, _n(c, "total_credits") - _n(c, "refresh_credits"))
+    return _n(c, "refresh_credits") + int(rest / days_left)
 
 
 def free_credits(c: dict) -> int:
@@ -120,21 +129,30 @@ class Manus:
     def check(self) -> dict:
         """Why a new task may not start (raises), or the credit reading that allows it."""
         c = self.credits()
-        free, today = free_credits(c), self.spent_today()
-        if today >= DAILY_CAP:
-            raise SpendingGuard(f"daily cap reached: {today}/{DAILY_CAP} credits used today")
-        if free < SAFETY_MARGIN:
-            raise SpendingGuard(f"only {free} free credits left (need {SAFETY_MARGIN}); paid credits are never used")
+        total, today, allow = _n(c, "total_credits"), self.spent_today(), allowance(c)
+        if total <= 0:
+            raise SpendingGuard("no credits left in the account (the hive never buys more)")
+        if today >= allow:
+            raise SpendingGuard(f"today's share is used: {today}/{allow} credits (pacing keeps credits for every day)")
         return c
 
+    def available(self) -> bool:
+        try:
+            self.check()
+            return True
+        except Exception:
+            return False
+
     # ---- work -----------------------------------------------------------------------------
-    def run(self, prompt: str, wait_s: float = 1800, poll_s: float = 15) -> dict:
+    def run(self, prompt: str, profile: str = "standard", wait_s: float = 1800, poll_s: float = 15) -> dict:
+        if profile not in PROFILES:
+            raise SpendingGuard(f"profile not allowed: {profile}")
         try:
             before = self.check()
         except SpendingGuard as e:
             self._log("refused task", reason=str(e))
             raise
-        t = self.call("/v2/task.create", {"message": {"content": prompt[:15000]}, "agent_profile": PROFILE,
+        t = self.call("/v2/task.create", {"message": {"content": prompt[:15000]}, "agent_profile": profile,
                                           "share_visibility": "private", "hide_in_task_list": False})
         tid, end, task = t["task_id"], time.time() + wait_s, {}
         while time.time() < end:
@@ -161,21 +179,41 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m hive.manus")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("credits"); sub.add_parser("unlock")
-    r = sub.add_parser("run"); r.add_argument("prompt")
+    r = sub.add_parser("run"); r.add_argument("prompt"); r.add_argument("--profile", default="standard", choices=PROFILES)
     args = ap.parse_args(argv)
     from memory.ledger import default_ledger
     m = Manus(ledger=default_ledger())
     if args.cmd == "credits":
         c = m.credits()
         print(json.dumps({**{k: v for k, v in c.items() if k not in ("ok", "request_id")}, "free_now": free_credits(c),
-                          "hive_spent_today": m.spent_today(), "daily_cap": DAILY_CAP}, indent=1))
+                          "hive_spent_today": m.spent_today(), "allowed_today": allowance(c)}, indent=1))
     elif args.cmd == "unlock":  # creator only, after checking Manus billing
         m._log("unlocked by creator", detail=str(m._get("locked")))
         m._set("locked", None); m._set("last_credits", None)
         print("unlocked")
     else:
-        print(json.dumps(m.run(args.prompt), indent=1)[:6000])
+        print(json.dumps(m.run(args.prompt, args.profile), indent=1)[:6000])
 
 
 if __name__ == "__main__":
     main()
+
+
+class ManusProvider:
+    """Manus as a council member (senior seat). Each answer is one guarded Manus task."""
+    name = "manus"
+
+    def __init__(self, profile: str = "max", ledger=None):
+        self.model, self.profile, self.m = f"manus/{profile}", profile, Manus(ledger=ledger)
+
+    def complete(self, system: str, user: str, *, max_tokens: int = 700, role: str = ""):
+        from .providers import ProviderError, Reply
+        prompt = (f"{system}\n\n{user}\n\nAnswer in text only, in this reply. Do not build websites, apps or files, "
+                  "and do not ask follow-up questions.")
+        try:
+            r = self.m.run(prompt, self.profile)
+        except Exception as e:
+            raise ProviderError(f"manus: {e}") from e
+        if not r.get("answer"):
+            raise ProviderError(f"manus: no answer (task {r.get('task_id')} {r.get('status')})")
+        return Reply(r["answer"], 0, r.get("credits_used", 0), self.model)

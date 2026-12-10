@@ -150,8 +150,11 @@ class Council:
     def __init__(self, minds: list[tuple[str, Provider]], synth: Provider, memory=None,
                  session: str | None = None, history_turns: int = 6, timeout: float = 900,
                  quorum: int | None = None, grace: float = 20, debate_rounds: int = 0,
-                 observers: list[tuple[str, Provider]] | None = None, ledger=None):
+                 observers: list[tuple[str, Provider]] | None = None, ledger=None, senior: set[str] | None = None):
         self.minds, self.synth, self.memory = minds, synth, memory
+        # Senior seats: the hive's most capable (and costly) members. Their view carries the most weight in the
+        # final answer, and they answer once: they do not spend a call on every debate round.
+        self.senior = set(senior or ())
         self.debate_rounds, self.observers, self.ledger = debate_rounds, list(observers or []), ledger
         self.timeout, self.history_turns = timeout, history_turns
         # Default: wait for every mind (quorum = all). A smaller quorum stops waiting `grace` seconds
@@ -220,6 +223,10 @@ class Council:
             for o, info in notes.items():
                 block += (f"\n\n--- {olabels[o]} (observer note; endorsed by {len(info['endorsed_by'])}, "
                           f"rejected by {len(info['rejected_by'])}) ---\n{info['note']}")
+            seniors = [labels[n] for n in answers if n in self.senior]
+            if seniors:
+                block = (f"SENIOR MEMBER: {', '.join(seniors)} (the hive's most capable member). Give its view the most "
+                         "weight, but still correct it where another mind shows a concrete error.\n\n" + block)
             synth_user = (f"PROJECT MEMORY:\n{context}\n\nCONVERSATION SO FAR:\n{convo}\n\n"
                           f"CREATOR'S MESSAGE:\n{question}\n\nTHE HIVE:\n{block}"
                           + (f"\n\nDEBATE: {len(rounds)} round(s), {stop}" if rounds else ""))
@@ -278,7 +285,7 @@ class Council:
                                            f"\n\nTHE OTHER MINDS' POSITIONS:\n{others}"
                                            + (f"\n\nOBSERVER NOTES (review each):\n{obs_block}" if obs_block else ""),
                                            max_tokens=2000).text.strip()
-            live = [(n, p) for n, p in self.minds if n in position]
+            live = [(n, p) for n, p in self.minds if n in position and n not in self.senior]
             with ThreadPoolExecutor(max_workers=len(live)) as pool:
                 for f in [pool.submit(argue, n, p) for n, p in live]:
                     try:

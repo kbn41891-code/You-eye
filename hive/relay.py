@@ -211,7 +211,14 @@ def default_handler(req: dict) -> dict:
         q = req["question"] + (f"\n\nCONTEXT FROM THE PHONE:\n{req['context']}" if req.get("context") else "")
         minds = default_minds(1 if req["mode"] == "quick" else 4) + seats.local_members(led, "seat")
         obs = [] if req["mode"] == "quick" else seats.pick_observers(led)
-        t = Council(minds, default_synth(), None, None, debate_rounds=MODES[req["mode"]], observers=obs, ledger=led).ask(q)
+        senior = set()
+        if req["mode"] == "tank":  # top tier only: Manus's credits go where they matter most
+            from .manus import Manus, ManusProvider
+            if Manus(ledger=led).available():
+                minds.append(("manus/max", ManusProvider("max", ledger=led)))
+                senior.add("manus/max")
+        t = Council(minds, default_synth(), None, None, debate_rounds=MODES[req["mode"]], observers=obs, ledger=led,
+                    senior=senior, timeout=2400 if senior else 900).ask(q)
         return {"answer": t.answer, "minds": list(t.minds), "failed": t.failed, "rounds": len(t.rounds), "stop": t.stop,
                 "observers": {o: {k: v for k, v in i.items() if k != "reviews"} for o, i in t.observers.items()},
                 "used": t.used, "seconds": t.seconds}
