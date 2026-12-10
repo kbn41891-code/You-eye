@@ -124,14 +124,18 @@ for prompt, ok in TESTS:
     enc = tok.apply_chat_template([{"role": "user", "content": prompt}], add_generation_prompt=True,
                                   return_tensors="pt", return_dict=True).to(model.device)
     t = time.time()
-    out = model.generate(**enc, max_new_tokens=MAX_TOKENS, do_sample=False)
+    # Use the model's own recommended decoding (reasoning models such as Phi-4-reasoning loop under greedy).
+    gc = model.generation_config
+    dec = {} if getattr(gc, "do_sample", False) else {"do_sample": False}
+    out = model.generate(**enc, max_new_tokens=MAX_TOKENS, **dec)
     gen_s += time.time() - t
     new = out[0][enc["input_ids"].shape[1]:]
     toks += len(new)
     raw = tok.decode(new, skip_special_tokens=True)
     # Only the final answer counts; unfinished reasoning (no closing tag) is no answer.
     text = "" if ("<think>" in raw and "</think>" not in raw) else re.sub(r"<think>.*?</think>", "", raw, flags=re.S).strip()
-    results.append({"prompt": prompt[:40], "passed": bool(ok(text)), "answer": text[:160]})
+    results.append({"prompt": prompt[:40], "passed": bool(ok(text)), "answer": text[:160], "new_tokens": len(new),
+                    "sampled": bool(getattr(gc, "do_sample", False)), "raw_tail": raw[-300:]})
 passed = sum(r["passed"] for r in results)
 gpu_gb = round(max(torch.cuda.max_memory_allocated(i) for i in range(torch.cuda.device_count())) / 1e9, 1)
 json.dump({"tests": results, "passed": passed == len(results), "load_s": round(load_s, 1),
