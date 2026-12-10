@@ -6,7 +6,10 @@ Flow (requirement 4: staging, testing, approval, promotion, rollback; requiremen
            (find-and-replace blocks or new files). Proposals can also be written by hand with `propose`.
   stage    the edits are applied in a throwaway git worktree of the current code and the FULL test suite runs
            there. The live code is never touched. Result: tested (all tests pass) or failed.
-  review   Claude reads the diff, the reason and the test result. Only Claude (or the creator) can approve.
+  peer     other hive minds (never the author) review the staged change; one that can do better submits an
+           improved version, which is staged as its own proposal. `cycle` runs draft, stage and peer review.
+  review   Claude reads the diff, the reason, the test result and the peer reviews, and may improve the work.
+           Only Claude (or the creator) can approve.
   approve  the exact staged diff is applied to the live code and committed, naming the author and approver.
            Refused if the tests did not pass, or if the code moved since staging (re-stage first).
   deny     recorded with the reason; nothing changes.
@@ -151,7 +154,7 @@ def stage(pid: int, *, ledger=None, store: Path = STORE, root: Path = ROOT, test
         cmd = test_cmd or [sys.executable, "-m", "pytest", "-q", "-x", "tests"]
         t0 = time.time()
         try:
-            r = subprocess.run(cmd, cwd=wt, capture_output=True, text=True, timeout=TEST_TIMEOUT_S)
+            r = subprocess.run(cmd, cwd=wt, capture_output=True, text=True, timeout=TEST_TIMEOUT_S, check=False)
             ok, tail = r.returncode == 0, (r.stdout + r.stderr)[-3000:]
         except subprocess.TimeoutExpired:
             ok, tail = False, f"tests timed out after {TEST_TIMEOUT_S} s"
@@ -256,27 +259,58 @@ def rollback(pid: int, by: str, reason: str, *, ledger=None, store: Path = STORE
 # ---- the hive writes its own proposals ------------------------------------------------------------
 DRAFT_SYSTEM = """You are a developer in an AI hive improving the hive's own Python code.
 You get a goal and the current text of the files involved. Propose the smallest correct change.
-Reply with ONE JSON object and nothing else:
-{"title": "<short>", "why": "<what it fixes or adds and why it is safe>",
- "edits": [{"path": "<repo path>", "find": "<exact existing text, occurring once>", "replace": "<new text>"},
-           {"path": "<new file path>", "create": "<full content>"}]}
-Rules: copy "find" text exactly from the file (whitespace included) and include enough lines to be unique.
-Keep existing behaviour unless the goal says otherwise. Add a NEW test file under tests/ for new behaviour;
-never edit existing tests. Never touch: """ + ", ".join(PROTECTED) + """. No keys, passwords or tokens.
-Your change will be run against the full test suite and reviewed before it is applied."""
+Reply in plain text in exactly this format (no tools, no JSON, no markdown fences):
+
+TITLE: <short title>
+WHY: <what it fixes or adds and why it is safe>
+@@@ EDIT <repo path>
+@@@ FIND
+<exact existing lines, copied from the file, occurring once>
+@@@ REPLACE
+<new lines>
+@@@ END
+@@@ CREATE <new file path>
+<full content of the new file>
+@@@ END
+
+Use as many EDIT and CREATE blocks as needed. Copy FIND text exactly (whitespace included) with enough lines
+to be unique. Keep existing behaviour unless the goal says otherwise. Add a NEW test file under tests/ for new
+behaviour; never edit existing tests. Never touch: """ + ", ".join(PROTECTED) + """. No keys, passwords or
+tokens. Your change will be run against the full test suite and reviewed before it is applied."""
+
+BLOCK = re.compile(r"^@@@ (EDIT|CREATE) (\S+)\n(.*?)^@@@ END\s*$", re.DOTALL | re.MULTILINE)
 
 
-def draft(goal: str, files: list[str], *, mind=None, ledger=None, store: Path = STORE, root: Path = ROOT,
+def parse_draft(text: str) -> dict | None:
+    """The marked-text draft format above -> {title, why, edits}; None if no usable edits."""
+    text = re.sub(r"^```\w*\n|^```\s*$", "", text.replace("\r\n", "\n"), flags=re.MULTILINE)
+    title = re.search(r"^TITLE:\s*(.+)$", text, re.MULTILINE)
+    why = re.search(r"^WHY:\s*(.+?)(?=^@@@|\Z)", text, re.MULTILINE | re.DOTALL)
+    edits = []
+    for kind, path, body in BLOCK.findall(text):
+        if kind == "CREATE":
+            edits.append({"path": path, "create": body})
+            continue
+        m = re.match(r"^@@@ FIND\n(.*?)^@@@ REPLACE\n(.*)\Z", body, re.DOTALL | re.MULTILINE)
+        if not m:
+            return None
+        edits.append({"path": path, "find": m.group(1), "replace": m.group(2)})
+    if not edits:
+        return None
+    return {"title": title.group(1).strip() if title else "", "why": why.group(1).strip() if why else "", "edits": edits}
+
+
+def draft(goal: str, files: list[str], *, mind=None, minds=None, ledger=None, store: Path = STORE, root: Path = ROOT,
           max_chars: int = 60000) -> dict:
-    """Ask a hive mind to write a proposal for `goal`, then record it. `mind`: (name, Provider)."""
-    from .providers import extract_json
-    if mind is None:
+    """Ask hive minds, in turn, to write a proposal for `goal`; the first usable one is recorded.
+    `mind` / `minds`: (name, Provider) pairs; default: the verified free minds. Failed attempts are recorded too."""
+    if mind is not None:
+        minds = [mind]
+    if minds is None:
         from .council import default_minds
-        minds = default_minds(1)
-        if not minds:
-            raise UpgradeError("no verified hive mind is available to draft an upgrade")
-        mind = minds[0]
-    name, provider = mind
+        minds = default_minds(4)
+    if not minds:
+        raise UpgradeError("no verified hive mind is available to draft an upgrade")
     parts, used = [], 0
     for f in files:
         text = (root / f).read_text(errors="replace")
@@ -284,18 +318,110 @@ def draft(goal: str, files: list[str], *, mind=None, ledger=None, store: Path = 
             raise UpgradeError(f"files too large to send whole ({used + len(text)} chars); name fewer files")
         used += len(text)
         parts.append(f"=== {f} ===\n{text}")
-    reply = provider.complete(DRAFT_SYSTEM, f"GOAL: {goal}\n\n" + "\n\n".join(parts), max_tokens=8000, role="upgrade")
-    obj = extract_json(reply.text)
-    if not isinstance(obj, dict) or not isinstance(obj.get("edits"), list):
-        raise UpgradeError(f"{name} did not return a usable proposal: {reply.text[:300]}")
-    return propose(str(obj.get("title", goal))[:120], str(obj.get("why", "")), obj["edits"], f"hive:{name}",
-                   ledger=ledger, store=store, root=root, goal=goal)
+    user = f"GOAL: {goal}\n\n" + "\n\n".join(parts)
+    misses = []
+    for name, provider in minds:
+        try:
+            reply = provider.complete(DRAFT_SYSTEM, user, max_tokens=8000, role="upgrade")
+            obj = parse_draft(reply.text)
+        except Exception as e:  # noqa: BLE001 - one mind failing must not stop the others
+            misses.append(f"{name}: {type(e).__name__}: {str(e)[:150]}")
+            continue
+        if obj is None:
+            misses.append(f"{name}: no usable proposal ({len(reply.text)} chars: {reply.text[:120]!r})")
+            continue
+        prop = propose(obj["title"][:120] or goal[:120], obj["why"], obj["edits"], f"hive:{name}", ledger=ledger,
+                       store=store, root=root, goal=goal)
+        prop["draft_misses"] = misses
+        _save(prop, store)
+        return prop
+    if ledger is not None:
+        ledger.add("failure", f"No hive mind could draft an upgrade: {goal[:80]}", body="\n".join(misses),
+                   division="development", actor="system", actor_type="system")
+    raise UpgradeError("no hive mind returned a usable proposal:\n" + "\n".join(misses))
+
+
+REVIEW_SYSTEM = """You are a reviewer in an AI hive. Another hive member proposed a change to the hive's own code.
+Check it like a careful senior engineer: is it correct, does it do what the goal asks, could it break anything,
+is it the smallest sensible change, are its tests meaningful? The test result is from the full suite.
+Reply in plain text:
+VERDICT: approve | changes | reject
+NOTES: <specific findings; say what is wrong and where>
+If you can make it better, also give a complete improved proposal in the same format the author used
+(TITLE/WHY lines and @@@ EDIT/CREATE blocks, against the ORIGINAL files, not on top of this diff)."""
+
+
+def peer_review(pid: int, *, minds=None, n: int = 2, ledger=None, store: Path = STORE, root: Path = ROOT) -> dict:
+    """Other hive minds (never the author) review a staged proposal; an improved version becomes its own proposal.
+    Claude then reviews with their findings in hand."""
+    prop = load(pid, store)
+    if prop["state"] not in ("tested", "failed"):
+        raise UpgradeError(f"#{pid} is {prop['state']}; stage it before peer review")
+    if minds is None:
+        from .council import default_minds
+        minds = default_minds(n + 1)
+    reviewers = [m for m in minds if f"hive:{m[0]}" != prop["author"]][:n]
+    files = sorted({e["path"] for e in prop["edits"] if "find" in e})
+    originals = "\n\n".join(f"=== {f} (original) ===\n{(root / f).read_text(errors='replace')}" for f in files)
+    user = (f"GOAL: {prop.get('goal') or prop['title']}\nTITLE: {prop['title']}\nWHY: {prop['why']}\n\n"
+            f"TESTS: {'all passed' if prop.get('tests_passed') else 'FAILED'}\n{prop.get('test_tail', '')[-1200:]}\n\n"
+            f"DIFF:\n{prop.get('diff') or json.dumps(prop['edits'], indent=1)}\n\n{originals}")
+    reviews = prop.setdefault("peer_reviews", [])
+    for name, provider in reviewers:
+        try:
+            text = provider.complete(REVIEW_SYSTEM, user, max_tokens=8000, role="upgrade-review").text
+        except Exception as e:  # noqa: BLE001 - a reviewer failing must not stop the others
+            reviews.append({"reviewer": f"hive:{name}", "verdict": "error", "notes": f"{type(e).__name__}: {str(e)[:150]}"})
+            continue
+        v = re.search(r"VERDICT:\s*(approve|changes|reject)", text, re.IGNORECASE)
+        notes = re.search(r"NOTES:\s*(.+?)(?=^TITLE:|^@@@|\Z)", text, re.DOTALL | re.MULTILINE)
+        review = {"reviewer": f"hive:{name}", "verdict": v.group(1).lower() if v else "unclear",
+                  "notes": (notes.group(1).strip() if notes else text.strip())[:3000]}
+        better = parse_draft(text)
+        if better:
+            rev = propose(better["title"][:120] or f"Revision of #{pid}", better["why"] or f"Improves #{pid}",
+                          better["edits"], f"hive:{name}", ledger=ledger, store=store, root=root,
+                          goal=prop.get("goal", ""))
+            rev["revises"] = pid
+            _save(rev, store)
+            review["revision"] = rev["id"]
+        reviews.append(review)
+        if ledger is not None and prop.get("ledger_id"):
+            ledger.add("evidence", f"Peer review of upgrade #{pid} by {name}: {review['verdict']}", body=review["notes"],
+                       division="qa", actor=f"hive:{name}", actor_type="ai", refs=[prop["ledger_id"]],
+                       data={"upgrade": pid, "verdict": review["verdict"], "revision": review.get("revision")})
+    prop["history"].append({"step": "peer_review", "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                            "reviewers": [r["reviewer"] for r in reviews]})
+    _save(prop, store)
+    return prop
+
+
+def cycle(goal: str, files: list[str], *, minds=None, ledger=None, store: Path = STORE, root: Path = ROOT,
+          test_cmd: list[str] | None = None) -> list[dict]:
+    """The hive's whole part: draft, stage, peer review, and stage any improved revisions. Claude reviews after."""
+    prop = draft(goal, files, minds=minds, ledger=ledger, store=store, root=root)
+    if prop["state"] != "proposed":
+        return [prop]
+    prop = stage(prop["id"], ledger=ledger, store=store, root=root, test_cmd=test_cmd)
+    prop = peer_review(prop["id"], minds=minds, ledger=ledger, store=store, root=root)
+    out = [prop]
+    for r in prop.get("peer_reviews", []):
+        if r.get("revision"):
+            rev = load(r["revision"], store)
+            out.append(stage(rev["id"], ledger=ledger, store=store, root=root, test_cmd=test_cmd)
+                       if rev["state"] == "proposed" else rev)
+    return out
 
 
 def summary(prop: dict) -> str:
     lines = [f"#{prop['id']} [{prop['state']}] {prop['title']}  (by {prop['author']})", f"  why: {prop['why'][:300]}"]
     if prop.get("problems"):
         lines.append("  problems: " + "; ".join(prop["problems"]))
+    for r in prop.get("peer_reviews", []):
+        lines.append(f"  peer {r['reviewer']}: {r['verdict']}" + (f" (improved version #{r['revision']})" if r.get("revision") else "")
+                     + f" - {r['notes'][:160]}")
+    if prop.get("revises"):
+        lines.append(f"  revises #{prop['revises']}")
     if "tests_passed" in prop:
         lines.append(f"  tests: {'passed' if prop['tests_passed'] else 'FAILED'}"
                      + (f" in {prop.get('test_seconds')} s" if prop.get("test_seconds") else ""))
@@ -310,6 +436,9 @@ def main(argv=None):
     p = sub.add_parser("propose", help="record a proposal from a JSON file {title, why, edits}")
     p.add_argument("json_file"); p.add_argument("--author", required=True)
     s = sub.add_parser("stage"); s.add_argument("id", type=int)
+    pr = sub.add_parser("review", help="other hive minds review a staged proposal"); pr.add_argument("id", type=int)
+    cy = sub.add_parser("cycle", help="draft, stage, peer-review and stage revisions"); cy.add_argument("goal")
+    cy.add_argument("--files", nargs="+", required=True)
     sub.add_parser("list"); sub.add_parser("pending")
     sh = sub.add_parser("show"); sh.add_argument("id", type=int)
     for name in ("approve", "deny", "rollback"):
@@ -328,6 +457,11 @@ def main(argv=None):
     elif a.cmd == "propose":
         obj = json.loads(Path(a.json_file).read_text())
         print(summary(propose(obj["title"], obj.get("why", ""), obj["edits"], a.author, ledger=led)))
+    elif a.cmd == "review":
+        print(summary(peer_review(a.id, ledger=led)))
+    elif a.cmd == "cycle":
+        for prop in cycle(a.goal, a.files, ledger=led):
+            print(summary(prop))
     elif a.cmd == "stage":
         print(summary(stage(a.id, ledger=led)))
     elif a.cmd in ("list", "pending"):

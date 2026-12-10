@@ -1,4 +1,3 @@
-import json
 import subprocess
 import sys
 
@@ -105,7 +104,47 @@ def test_deny_needs_reason_and_records(env):
 
 
 def test_draft_from_a_hive_mind(env):
-    reply = json.dumps({"title": "Fix add", "why": "add subtracted", "edits": FIX})
-    mind = ("m", ScriptedProvider("m", lambda *a: reply))
-    p = up.draft("make add add", ["pkg/calc.py"], mind=mind, store=env["store"], root=env["root"])
+    reply = ("TITLE: Fix add\nWHY: add subtracted\n@@@ EDIT pkg/calc.py\n@@@ FIND\n    return a - b\n"
+             "@@@ REPLACE\n    return a + b\n@@@ END\n@@@ CREATE tests/test_calc.py\nfrom pkg.calc import add\n\n"
+             "def test_add():\n    assert add(2, 3) == 5\n@@@ END\n")
+    minds = [("silent", ScriptedProvider("silent", lambda *a: "")), ("m", ScriptedProvider("m", lambda *a: reply))]
+    p = up.draft("make add add", ["pkg/calc.py"], minds=minds, store=env["store"], root=env["root"])
     assert p["author"] == "hive:m" and p["state"] == "proposed" and p["goal"] == "make add add"
+    assert p["draft_misses"] and p["draft_misses"][0].startswith("silent")
+    assert p["edits"][0] == {"path": "pkg/calc.py", "find": "    return a - b\n", "replace": "    return a + b\n"}
+    p = up.stage(p["id"], store=env["store"], root=env["root"], test_cmd=TESTS)
+    assert p["state"] == "tested"
+
+
+def test_draft_all_minds_fail(env):
+    with pytest.raises(up.UpgradeError, match="no hive mind"):
+        up.draft("x", ["pkg/calc.py"], minds=[("a", ScriptedProvider("a", lambda *a: "sorry"))],
+                 ledger=env["ledger"], store=env["store"], root=env["root"])
+    assert any(e.kind == "failure" for e in env["ledger"].entries())
+
+
+GOOD = ("TITLE: Fix add\nWHY: add subtracted\n@@@ EDIT pkg/calc.py\n@@@ FIND\n    return a - b\n"
+        "@@@ REPLACE\n    return a + b\n@@@ END\n@@@ CREATE tests/test_calc.py\nfrom pkg.calc import add\n\n"
+        "def test_add():\n    assert add(2, 3) == 5\n@@@ END\n")
+
+
+def test_cycle_peer_review_and_revision(env):
+    def author(role, system, user):
+        return GOOD if role == "upgrade" else "VERDICT: approve\nNOTES: fine"
+
+    def reviewer(role, system, user):
+        assert role == "upgrade-review" and "DIFF:" in user and "return a - b" in user  # sees diff and original
+        better = GOOD.replace("tests/test_calc.py", "tests/test_calc_more.py").replace(
+            "assert add(2, 3) == 5", "assert add(2, 3) == 5 and add(-1, 1) == 0")
+        return "VERDICT: changes\nNOTES: test only one case; added a negative case.\n" + better
+
+    minds = [("a", ScriptedProvider("a", author)), ("b", ScriptedProvider("b", reviewer))]
+    out = up.cycle("make add add", ["pkg/calc.py"], minds=minds, ledger=env["ledger"], store=env["store"],
+                   root=env["root"], test_cmd=TESTS)
+    first, rev = out
+    assert first["author"] == "hive:a" and first["state"] == "tested"
+    assert [r["reviewer"] for r in first["peer_reviews"]] == ["hive:b"]          # the author never reviews itself
+    assert first["peer_reviews"][0]["verdict"] == "changes" and first["peer_reviews"][0]["revision"] == rev["id"]
+    assert rev["author"] == "hive:b" and rev["revises"] == first["id"] and rev["state"] == "tested"
+    assert any(e.kind == "evidence" and "Peer review" in e.title for e in env["ledger"].entries())
+    assert "peer hive:b: changes" in up.summary(first)
