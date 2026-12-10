@@ -113,3 +113,24 @@ history, no console errors). Redeploy: upload apps/hive-chat to the Space (check
   - Minds screen: live test of every mind and usage today.
 - Live run (Node, through the proxy): 8 of 9 minds answered (Gemini 3.8 had hit its daily cap) and the verdict came in debate round 1, in 228 s.
 - Not possible in a static app: work in the background while the phone page is closed.
+
+## Audit, ledger, backups, recruitment (2026-12-09/10)
+
+- Audit: `docs/audit/2026-12-09-repository-audit.md` (stages 1-6 plan).
+- Stage 1, ledger (`memory/ledger.py`, `.memory/ledger.sqlite`):
+  - Append-only (enforced by triggers) and hash-chained.
+  - Holds the status levels, contributions, the leaderboard and seats.
+  - Commands: `python -m memory.ledger list | verify | leaderboard | seats`.
+- Stage 2, backups (`memory/backup.py`):
+  - Local copy plus a private Hugging Face dataset `youeye-backups`.
+  - Each copy gets a fresh-download restore check, recorded in the ledger.
+  - Run `python -m memory.backup run` at the end of every session; there is no scheduler yet (finding B-2).
+- Recruitment (`hive/recruit.py`):
+  - Live scan of 102 model candidates plus 35 infrastructure packages, giving `docs/recruitment/registry.md`.
+  - Activation means a GGUF build run in-process with three strict tests:
+    - Granite 4.0 H Micro: 3/3. Observer seat.
+    - SmolLM3-3B: 3/3. Observer seat.
+    - Phi-4-mini: 2/3.
+    - OLMo-2 1B: 2/3.
+- GPU: Kaggle (about 30 GPU hours a week, no card) is waiting for the creator to sign up and send "Kaggle done". Then ask for the API token with request_credential.
+- Not done yet: stage 3 (defects M-1 and C-1), approvals UI, app memory joining the ledger, from-scratch apprentice training.

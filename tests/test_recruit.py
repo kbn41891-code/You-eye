@@ -1,0 +1,62 @@
+from types import SimpleNamespace as NS
+
+from hive import recruit
+
+
+class FakeHub:
+    def __init__(self, models, infos):
+        self.models, self.infos = models, infos
+
+    def list_models(self, author=None, search=None, sort=None, limit=None):
+        want = recruit._norm(search or "")
+        return [NS(id=i, pipeline_tag=t) for i, t in self.models
+                if (author is None or i.split("/")[0] == author) and want[:4] in recruit._norm(i)][:limit]
+
+    def model_info(self, repo, files_metadata=False):
+        return self.infos[repo]
+
+
+def info(lic="apache-2.0", gated=False, params=3e9, files=(("model.safetensors", 6e9),)):
+    return NS(card_data={"license": lic}, tags=[], gated=gated, siblings=[NS(rfilename=f, size=s) for f, s in files],
+              safetensors=NS(total=params), pipeline_tag="text-generation", last_modified="2026-11-01", downloads=10)
+
+
+def test_class_a_needs_ungated_permissive_weights():
+    hub = FakeHub([("acme/Tiny-3B", "text-generation"), ("acme/Tiny-3B-GGUF", "text-generation")],
+                  {"acme/Tiny-3B": info()})
+    m = recruit.check_model(hub, "Tiny", "reasoning", "acme", "Tiny-3B")
+    assert m["class"] == "A" and m["repo"] == "acme/Tiny-3B" and m["reasons"] == []
+    assert m["hardware"].startswith("cpu here")
+
+
+def test_gated_or_restrictive_is_class_b_with_reasons():
+    hub = FakeHub([("acme/Gate-1B", "text-generation")], {"acme/Gate-1B": info(lic="cc-by-nc-4.0", gated="manual")})
+    m = recruit.check_model(hub, "Gate", "reasoning", "acme", "Gate-1B")
+    assert m["class"] == "B" and any("gated" in r for r in m["reasons"]) and any("cc-by-nc" in r for r in m["reasons"])
+
+
+def test_loose_search_match_is_rejected():
+    # The hub's fuzzy search returns a different model; it must not be taken as the candidate.
+    hub = FakeHub([("acme/Phi-3-mini-4k", "text-generation")], {})
+    m = recruit.check_model(hub, "Phi-4", "reasoning", "acme", "phi-4")
+    assert m["class"] == "B" and "not found" in m["reasons"][0]
+
+
+def test_wrong_kind_of_model_is_skipped():
+    hub = FakeHub([("acme/Sana-Robot", "robotics"), ("acme/Sana-1024px", "text-to-image")], {"acme/Sana-1024px": info()})
+    assert recruit.check_model(hub, "Sana", "image", "acme", "Sana")["repo"] == "acme/Sana-1024px"
+
+
+def test_gguf_only_from_trusted_publishers_with_matching_name():
+    hub = FakeHub([("someone/Phi-4-Uncensored-GGUF", None), ("philbert/Qwen-Cyber-GGUF", None),
+                   ("bartowski/phi-4-GGUF", None), ("microsoft/phi-4-gguf", None)], {})
+    hub.list_models = lambda **kw: [NS(id=i, pipeline_tag=None) for i, _ in hub.models]
+    assert recruit.find_gguf(hub, "microsoft/phi-4") == "microsoft/phi-4-gguf"  # publisher's own build first
+    hub.models = hub.models[:2]
+    assert recruit.find_gguf(hub, "microsoft/phi-4") is None  # untrusted uploads are never picked
+
+
+def test_hardware_estimates():
+    assert recruit.hardware("reasoning", 3.0, 6).startswith("cpu here")
+    assert recruit.hardware("reasoning", 24.0, 48).startswith("high-VRAM")
+    assert recruit.hardware("image", None, 12).startswith("GPU")
