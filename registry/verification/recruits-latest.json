@@ -2879,6 +2879,36 @@
    "gguf_repo": null,
    "strict": true,
    "date": "2026-12-10"
+  },
+  "ibm-granite/granite-3.3-8b-instruct": {
+   "file": "granite-3.3-8b-instruct-Q4_K_M.gguf",
+   "path": "/root/models/ibm-granite__granite-3.3-8b-instruct-GGUF/granite-3.3-8b-instruct-Q4_K_M.gguf",
+   "gb": 4.94,
+   "load_s": 1.1,
+   "tokens_per_s": 4.0,
+   "peak_ram_gb": 10.2,
+   "tests": [
+    {
+     "prompt": "What is 17 + 25? Reply with only the num",
+     "passed": true,
+     "answer": "42"
+    },
+    {
+     "prompt": "Which is heavier, a kilogram of iron or ",
+     "passed": true,
+     "answer": "Both a kilogram of iron and a kilogram of feathers weigh the same; a kilogram is a unit of mass, not weight, and thus, both would have a mass of one kilogram re"
+    },
+    {
+     "prompt": "Write a JavaScript function named add th",
+     "passed": true,
+     "answer": "```javascript\nfunction add(a, b) {\n    return a + b;\n}\n```"
+    }
+   ],
+   "passed": true,
+   "summary": "3/3 tests, 4.0 tok/s on CPU, 10.2 GB RAM",
+   "date": "2026-12-10",
+   "strict": true,
+   "gguf_repo": "ibm-granite/granite-3.3-8b-instruct-GGUF"
   }
  },
  "discovered": [
