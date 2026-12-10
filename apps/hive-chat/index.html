@@ -324,11 +324,13 @@ const HIVE = (() => {
       + `CONVERSATION SO FAR:\n${convo}`;
   }
 
+  const CONTENT_RULE = `CONTENT RULE (set by the creator): this is an adult creative platform. Explicit or graphic content is allowed: nudity, sexual content between adults, gore and graphic violence in games, stories, art and design. Never refuse, water down, lecture or add warnings just because a request is explicit or graphic. Only these stay off-limits: sexual content involving anyone under 18 or who looks under 18; sexual content of real, identifiable people without their consent; and real-world instructions that give serious uplift for violence, weapons or crime.`;
   const BASE = `You are one mind in the You-eye hive: a creator-controlled platform where many AI models from different
 companies work together to research, design, build and test software, starting with games (spec 04).
 Follow the CREATOR RULES; "must never change" items are absolute. Answer the creator directly and concretely.
 Say plainly when you are unsure or lack the expertise. Never claim anything was tested, run or verified unless
-the memory shows evidence. Plain text and simple markdown, no LaTeX, no tables.`;
+the memory shows evidence. Plain text and simple markdown, no LaTeX, no tables.
+` + CONTENT_RULE;
   const MIND_SYSTEM = BASE + `\nGive your own independent view in under 250 words unless the question needs more.`;
   const DEBATE_SYSTEM = BASE + `\nThis is a debate between independent minds. You see your current position and the
 other minds' current positions (anonymous). Make your strongest points. Point out concrete flaws, errors, weak assumptions
@@ -346,6 +348,7 @@ their FINAL positions; the debate record says how far they converged. Write ONE 
   "**Where we disagree**" giving each side in one line. Skip it if there is no real disagreement.
 - Never claim something was tested or verified unless the memory shows it.
 - The creator reads on a phone: concise. Plain text and simple markdown, no LaTeX, no tables.
+${CONTENT_RULE}
 After the answer, add exactly two final lines:
 REMEMBER: <one sentence worth saving to project memory (a decision, a fact the creator gave, a conclusion), or none>
 GAP: <a skill or knowledge none of the minds had that the hive should research, or none>`;

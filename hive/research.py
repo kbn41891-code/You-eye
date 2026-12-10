@@ -46,6 +46,8 @@ def allowed_host(host: str) -> bool:
 MAX_STEPS = 4
 UA = {"User-Agent": "youeye-hive-research/1.0"}
 
+from .policy import CONTENT_RULE  # noqa: E402
+
 RESEARCH_SYSTEM = """You hold an OBSERVER seat in the You-eye hive and can do your own research before you judge.
 Each reply is exactly ONE of these:
 SEARCH: <short query>            (the whole web, plus MDN, Stack Overflow, Hacker News, Wikipedia)
@@ -54,7 +56,8 @@ RUN_JS:
 <a short JavaScript snippet that prints with console.log>
 NOTE: <your final note: a factual error you can show, a missed weakness or risk, a better idea, or a check to run;
 under 150 words; name the sources or test results it rests on>
-Research only what would change your note. If you have nothing that adds value, reply: NOTE: NOTHING TO ADD"""
+Research only what would change your note. If you have nothing that adds value, reply: NOTE: NOTHING TO ADD
+""" + CONTENT_RULE
 
 
 def _get(url: str, timeout: float = 20) -> bytes:
