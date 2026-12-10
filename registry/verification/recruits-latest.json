@@ -2909,6 +2909,36 @@
    "date": "2026-12-10",
    "strict": true,
    "gguf_repo": "ibm-granite/granite-3.3-8b-instruct-GGUF"
+  },
+  "internlm/internlm3-8b-instruct": {
+   "file": "internlm3-8b-instruct-q4_k_m.gguf",
+   "path": "/root/models/internlm__internlm3-8b-instruct-GGUF/internlm3-8b-instruct-q4_k_m.gguf",
+   "gb": 5.36,
+   "load_s": 1.2,
+   "tokens_per_s": 3.9,
+   "peak_ram_gb": 10.5,
+   "tests": [
+    {
+     "prompt": "What is 17 + 25? Reply with only the num",
+     "passed": true,
+     "answer": "42"
+    },
+    {
+     "prompt": "Which is heavier, a kilogram of iron or ",
+     "passed": true,
+     "answer": "A kilogram of iron is heavier than a kilogram of feathers because both weigh the same, 1 kilogram, but iron has a higher density."
+    },
+    {
+     "prompt": "Write a JavaScript function named add th",
+     "passed": true,
+     "answer": "function add(a, b) {\n  return a + b;\n}"
+    }
+   ],
+   "passed": true,
+   "summary": "3/3 tests, 3.9 tok/s on CPU, 10.5 GB RAM",
+   "date": "2026-12-10",
+   "strict": true,
+   "gguf_repo": "internlm/internlm3-8b-instruct-GGUF"
   }
  },
  "discovered": [
