@@ -121,8 +121,11 @@ def messages(item: dict, per_answer: int = 1500) -> list[dict]:
             {"role": "user", "content": f"{item['question'][:4000]}\n\nTHE SENIOR MINDS' ANSWERS:\n{shown}"}]
 
 
-JUDGE_SYSTEM = """You are a full member of the You-eye hive. A trainee observer wrote a note on a finished debate.
-Judge the note strictly on its merit: is it correct, specific and useful for the question? Reply with one line:
+JUDGE_SYSTEM = """You are a full member of the You-eye hive. A trainee OBSERVER wrote a note on a finished debate.
+An observer's job is to ADD value: show a factual error, a weakness or risk the minds missed, a better idea, or a
+check that should be run. Endorse only if the note does that, correctly and specifically, beyond what the final
+answer already says. Reject a note that mainly restates or re-answers the question, is generic, or is wrong.
+Reply with one line:
 O1: endorse|reject - <one-sentence reason>"""
 
 
@@ -267,6 +270,32 @@ save()
 """
 
 
+TASK_FRAME = """Question to solve: the creator asked the You-eye hive the question below, and senior AI minds answered it.
+Find what their answers get wrong, miss or risk, a better idea they overlooked, and any check that should be run to
+verify them. Do NOT answer the creator's question yourself and do not repeat what the answers already say.
+Solution format: a short list (under 150 words) of specific points, each naming the mind it concerns; or, if there is
+nothing of value to add, exactly: NOTHING TO ADD
+
+THE CREATOR'S QUESTION:
+{question}
+
+THE SENIOR MINDS' ANSWERS:
+{answers}"""
+
+
+def framed(item: dict, framing: str, per_answer: int) -> list[dict]:
+    """How the observer task is put to the model. "observer": our system prompt (merged into the user turn when the
+    template drops it). "task": the critique itself is the question to solve, for reasoning models whose built-in
+    prompt says to solve the question they are given (Phi-4-reasoning)."""
+    if framing == "task":
+        from .fit import block
+        from .policy import CONTENT_RULE
+        shown = block({f"Mind {i + 1}": a[:per_answer] for i, a in enumerate(item["answers"])})
+        return [{"role": "user", "content": TASK_FRAME.format(question=item["question"], answers=shown)
+                 + "\n\n" + CONTENT_RULE}]
+    return messages(item, per_answer)
+
+
 def strict_counted(reviews: dict[str, str]) -> bool:
     """A note counts only if more members endorse it than reject it."""
     e = sum(r.startswith("endorse") for r in reviews.values())
@@ -274,7 +303,8 @@ def strict_counted(reviews: dict[str, str]) -> bool:
 
 
 def calibrate(model: str, ledger, question_ids: list[int], configs=("4bit", "8bit"), budget: int = 16000,
-              per_answer: int = 6000, max_hours: float = 5.0, judges=None, collected: dict | None = None) -> dict:
+              per_answer: int = 6000, max_hours: float = 5.0, judges=None, collected: dict | None = None,
+              record_best: bool = True, framing: str = "observer") -> dict:
     """Run every precision on the same debates, judge every note, record the comparison. Contributions are recorded
     only for the best configuration, so the comparison itself never inflates the model's record."""
     from .apprentice import _question
@@ -286,7 +316,7 @@ def calibrate(model: str, ledger, question_ids: list[int], configs=("4bit", "8bi
     items = [{"question_id": q, "question": _question(qs[q]), "answers": answers.get(q, []), "final": qs[q].body}
              for q in question_ids]
     if collected is None:
-        payload = json.dumps([{"question_id": i["question_id"], "messages": messages(i, per_answer)} for i in items])
+        payload = json.dumps([{"question_id": i["question_id"], "messages": framed(i, framing, per_answer)} for i in items])
         code = CALIBRATE % {"repo": model, "budget": budget, "items": payload, "configs": list(configs)}
         collected = kaggle_gpu.run(f"calibrate-{model.split('/')[-1]}", code, gpu=True, max_hours=max_hours, ledger=ledger)
     res = collected.get("result") or {}
@@ -294,7 +324,7 @@ def calibrate(model: str, ledger, question_ids: list[int], configs=("4bit", "8bi
         from .council import default_minds
         judges = default_minds(3)
     by_id = {i["question_id"]: i for i in items}
-    summary = {"model": model, "job": collected.get("job"), "status": collected.get("status"),
+    summary = {"model": model, "framing": framing, "job": collected.get("job"), "status": collected.get("status"),
                "keeps_system": res.get("keeps_system"), "budget": res.get("budget"), "configs": {}}
     judged = {}
     for cfg, rec in (res.get("configs") or {}).items():
@@ -317,7 +347,8 @@ def calibrate(model: str, ledger, question_ids: list[int], configs=("4bit", "8bi
     best = max(ok, key=lambda c: (ok[c]["majority_endorsed"], ok[c]["endorsements"] - ok[c]["rejections"],
                                   ok[c]["tok_s"] or 0), default=None)
     summary["best"] = best
-    entries = [record(ledger, model, by_id[n["question_id"]], n["note"], v).id for n, v in judged.get(best, [])]
+    entries = ([record(ledger, model, by_id[n["question_id"]], n["note"], v).id for n, v in judged.get(best, [])]
+               if record_best else [])
     summary["recorded"] = entries
     ledger.add("experiment", f"Calibration of {model} on Kaggle: best {best}", division="training",
                actor="hive.kaggle_review", actor_type="system", body=json.dumps(summary, indent=1),
@@ -342,6 +373,8 @@ def main(argv=None) -> int:
     c.add_argument("--budget", type=int, default=16000)
     c.add_argument("--hours", type=float, default=5.0)
     c.add_argument("--collect", action="store_true", help="judge the last calibration job's output (no new GPU time)")
+    c.add_argument("--no-record", action="store_true", help="compare only; record no contributions")
+    c.add_argument("--framing", choices=["observer", "task"], default="observer")
     args = a.parse_args(argv)
     if args.cmd == "calibrate":
         led = default_ledger()
@@ -353,7 +386,8 @@ def main(argv=None) -> int:
             f = next((f for f in out.get("files", []) if f.get("fileName") == "result.json"), None)
             got = {"job": slug, "status": "collected", "result": json.loads(_req("GET", f["url"], raw=True)) if f else None}
         print(json.dumps(calibrate(args.model, led, args.questions, tuple(args.configs), args.budget,
-                                   max_hours=args.hours, collected=got), indent=1))
+                                   max_hours=args.hours, collected=got, record_best=not args.no_record,
+                                   framing=args.framing), indent=1))
         return 0
     led = default_ledger()
     if args.cmd == "pending":
