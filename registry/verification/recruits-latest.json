@@ -3082,7 +3082,9 @@
     "top_p": 0.95,
     "top_k": 50,
     "mem_gb": 14.5,
-    "tested": "2026-12-10 on this machine (4 CPU, 15 GB): 3/3 strict tests with <think> kept; 103/842/261 tokens in 59/388/116 s (about 2.2 tok/s); peak RAM 13.9 GB, so it loads only when nothing else heavy runs"
+    "tested": "2026-12-10 on this machine (4 CPU, 15 GB): 3/3 strict tests with <think> kept; 103/842/261 tokens in 59/388/116 s (about 2.2 tok/s); peak RAM 13.9 GB, so it loads only when nothing else heavy runs",
+    "live": false,
+    "live_test": "2026-12-10: observer note on debate #124 on this machine: reasoning did not close within 2500 tokens after 1194 s (about 2.1 tok/s), so no note. Too slow for live debates here; reviews in Kaggle batches."
    }
   }
  },

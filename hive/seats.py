@@ -187,7 +187,8 @@ OBSERVERS_PER_QUESTION = 2  # CPU budget: each local note takes minutes on this 
 def pick_observers(ledger, k: int = OBSERVERS_PER_QUESTION) -> list[tuple[str, LocalModel]]:
     """Fair rotation: the observers with the fewest recorded turns (contributions or outcomes) go next;
     ties go to the smaller model (faster), then by name. Everyone gets turns; nobody is skipped for good."""
-    pool = local_members(ledger, "observer")
+    # Models too slow for a live turn on this machine ("live": false) review on Kaggle instead (hive/kaggle_review.py).
+    pool = [m for m in local_members(ledger, "observer") if m[1].opts.get("live", True)]
     turns = {}
     for e in ledger.entries("evidence"):
         if e.title.startswith("Hive question"):

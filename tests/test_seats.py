@@ -206,3 +206,13 @@ def test_reasoning_model_answer_is_text_after_think(tmp_path):
             yield from [1, 2, 2, 2]
     m._llm = Unfinished()
     assert m.complete("s", "u").text == ""
+
+
+def test_models_marked_not_live_are_not_picked_for_debates(tmp_path, monkeypatch):
+    from hive import seats
+    from memory.ledger import Ledger
+    a, b = tmp_path / "a.gguf", tmp_path / "b.gguf"
+    a.write_bytes(b"x"); b.write_bytes(b"y")
+    monkeypatch.setattr(seats, "local_members", lambda led, seat: [
+        ("fast", seats.LocalModel("fast", a)), ("slow", seats.LocalModel("slow", b, opts={"live": False}))])
+    assert [n for n, _ in seats.pick_observers(Ledger(tmp_path / "l.sqlite"), k=2)] == ["fast"]
