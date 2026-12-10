@@ -2969,6 +2969,36 @@
    "date": "2026-12-10",
    "strict": true,
    "gguf_repo": "unsloth/Qwen3.5-9B-GGUF"
+  },
+  "mistralai/Mistral-Nemo-Instruct-2407": {
+   "file": "Mistral-Nemo-Instruct-2407-Q4_K_M.gguf",
+   "path": "/root/models/bartowski__Mistral-Nemo-Instruct-2407-GGUF/Mistral-Nemo-Instruct-2407-Q4_K_M.gguf",
+   "gb": 7.48,
+   "load_s": 2.4,
+   "tokens_per_s": 2.4,
+   "peak_ram_gb": 11.7,
+   "tests": [
+    {
+     "prompt": "What is 17 + 25? Reply with only the num",
+     "passed": true,
+     "answer": "42"
+    },
+    {
+     "prompt": "Which is heavier, a kilogram of iron or ",
+     "passed": true,
+     "answer": "Neither; they weigh the same."
+    },
+    {
+     "prompt": "Write a JavaScript function named add th",
+     "passed": true,
+     "answer": "function add(a, b) {\n  return a + b;\n}"
+    }
+   ],
+   "passed": true,
+   "summary": "3/3 tests, 2.4 tok/s on CPU, 11.7 GB RAM",
+   "date": "2026-12-10",
+   "strict": true,
+   "gguf_repo": "bartowski/Mistral-Nemo-Instruct-2407-GGUF"
   }
  },
  "discovered": [
