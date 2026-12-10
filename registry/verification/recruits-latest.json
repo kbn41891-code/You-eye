@@ -3185,6 +3185,16 @@
    "strict": true,
    "kind": "vision",
    "gguf_repo": "kaggle:Qwen/Qwen3-VL-8B-Instruct"
+  },
+  "black-forest-labs/FLUX.2-klein-base-4B": {
+   "passed": false,
+   "tests": [],
+   "error": "ValueError: Provide either `prompt` or `prompt_embeds`. Cannot leave both `prompt` and `prompt_embeds` undefined.",
+   "trace": "Traceback (most recent call last):\n  File \"/kaggle/src/script.py\", line 24, in <module>\n    im = pipe(pr, num_inference_steps=STEPS, height=768, width=768).images[0]\n         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py\", line 124, in decorate_context\n    return func(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/diffusers/pipelines/flux2/pipeline_flux2_klein.py\", line 715, in __call__\n    self.check_inputs(\n    ~~~~~~~~~~~~~~~~~^\n        prompt=prompt,\n        ^^^^^^^^^^^^^^\n    ...<4 lines>...\n        guidance_scale=guidance_scale,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/diffusers/pipelines/flux2/pipeline_flux2_klein.py\", line 581, in check_inputs\n    raise ValueError(\n        \"Provide either `prompt` or `prompt_embeds`. Cannot leave both `prompt` and `prompt_embeds` undefined.\"\n    )\nValueError: Provide either `prompt` or `prompt_embeds`. Cannot leave both `prompt` and `prompt_embeds` undefined.\n",
+   "summary": "load or run failed: ValueError: Provide either `prompt` or `prompt_embeds`. Cannot leave both `prompt` and `prompt_embeds` undefined.",
+   "strict": true,
+   "kind": "image",
+   "gguf_repo": "kaggle:black-forest-labs/FLUX.2-klein-base-4B"
   }
  },
  "discovered": [

@@ -243,7 +243,7 @@ try:
     images, secs = [], []
     for i, pr in enumerate(PROMPTS):
         t = time.time()
-        im = pipe(pr, num_inference_steps=STEPS, height=768, width=768).images[0]
+        im = pipe(prompt=pr, num_inference_steps=STEPS, height=768, width=768).images[0]
         secs.append(round(time.time() - t, 1))
         im.save(f"image_{i}.png"); images.append(im)
     clip = CLIPModel.from_pretrained("openai/clip-vit-base-patch32"); cp = CLIPProcessor.from_pretrained("openai/clip-vit-base-patch32")
