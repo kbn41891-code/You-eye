@@ -115,3 +115,14 @@ def test_observers_are_unloaded_after_their_turn(led):
     obs = [("o1", Unloading("o1", lambda r, s, u: "note one")), ("o2", Unloading("o2", lambda r, s, u: "NOTHING TO ADD"))]
     Council([mind("a"), mind("b")], synth("Mind 1"), debate_rounds=1, observers=obs, ledger=led).ask("Q?")
     assert len(freed) == 2
+
+
+def test_observers_take_fair_turns(led, tmp_path, monkeypatch):
+    sizes = {"big": 900, "small": 100, "mid": 500}
+    for n, size in sizes.items():
+        (tmp_path / f"{n}.gguf").write_bytes(b"x" * size)
+        led.grant_seat(n, "observer", "test")
+    monkeypatch.setattr(seats, "model_path", lambda repo: tmp_path / f"{repo}.gguf")
+    assert [n for n, _ in seats.pick_observers(led, 2)] == ["small", "mid"]
+    led.add("evidence", "Hive question: q1", data={"observers": [], "observer_outcomes": {"small": "note", "mid": "nothing to add"}})
+    assert [n for n, _ in seats.pick_observers(led, 2)] == ["big", "small"]

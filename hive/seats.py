@@ -100,6 +100,22 @@ def local_members(ledger, seat: str) -> list[tuple[str, LocalModel]]:
     return out
 
 
+OBSERVERS_PER_QUESTION = 2  # CPU budget: each local note takes minutes on this machine
+
+
+def pick_observers(ledger, k: int = OBSERVERS_PER_QUESTION) -> list[tuple[str, LocalModel]]:
+    """Fair rotation: the observers with the fewest recorded turns (contributions or outcomes) go next;
+    ties go to the smaller model (faster), then by name. Everyone gets turns; nobody is skipped for good."""
+    pool = local_members(ledger, "observer")
+    turns = {}
+    for e in ledger.entries("evidence"):
+        if e.title.startswith("Hive question"):
+            for name in (e.data.get("observer_outcomes") or {}) or e.data.get("observers", []):
+                turns[name] = turns.get(name, 0) + 1
+    pool.sort(key=lambda m: (turns.get(m[0], 0), Path(m[1].path).stat().st_size, m[0]))
+    return pool[:k]
+
+
 def stats(ledger, module: str) -> dict:
     contribs = [e for e in ledger.entries("contribution") if e.actor == module]
     counted = [e for e in contribs if e.data.get("counted")]
