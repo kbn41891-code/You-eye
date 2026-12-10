@@ -30,6 +30,7 @@ def env(tmp_path, monkeypatch):
         "d": lambda s, u: "VERDICT: approve\nNOTES: fine",
     }
     monkeypatch.setattr(work, "provider_for", lambda m, ledger=None: P(replies[m.name]))
+    monkeypatch.setattr(work, "runnable", lambda m: True)
     return {"store": tmp_path / "work", "cd": tmp_path / "cd.json", "led": Ledger(tmp_path / "l.sqlite")}
 
 
@@ -70,3 +71,30 @@ def test_image_tasks_wait_for_kaggle_and_code_needs_files(env):
     assert t["state"] == "waiting_for_kaggle"
     with pytest.raises(ValueError):
         work.add("fix", "x", "code", store=env["store"])
+
+
+def test_send_back_author_revises_with_feedback(env, monkeypatch):
+    seen = []
+
+    def prov(m, ledger=None):
+        def fn(s, u):
+            seen.append((m.name, u))
+            if m.name in ("a", "b") and "REQUIRED CHANGES" in u:
+                return "revised draft without markdown"
+            return {"a": "first draft", "b": "VERDICT: approve\nNOTES: ok", "c": "VERDICT: approve\nNOTES: ok",
+                    "d": "VERDICT: approve\nNOTES: ok"}[m.name]
+        return P(fn)
+    monkeypatch.setattr(work, "provider_for", prov)
+    t = work.add("Guide", "write it", "writing", store=env["store"])
+    work.run(store=env["store"], cooldown=env["cd"], ms=members())
+    t = work.send_back(t["id"], "remove markdown", store=env["store"])
+    assert t["state"] == "open" and t["round"] == 2
+    [t] = work.run(store=env["store"], cooldown=env["cd"], ms=members())
+    assert t["author"] == "a" and t["final"] == "revised draft without markdown"
+    author_prompt = next(u for n, u in seen if n == "a" and "REQUIRED CHANGES" in u)
+    assert "remove markdown" in author_prompt and "first draft" in author_prompt
+
+
+def test_runnable_excludes_kaggle_only():
+    assert not work.runnable(dv.Member("x", "kaggle:x", ["image"], True))
+    assert work.runnable(dv.Member("y", "cloud:groq:y", ["writing"], True))

@@ -149,13 +149,51 @@ def parse_review(text: str) -> dict:
             "improved": imp[1].strip() if len(imp) > 1 and imp[1].strip() else None}
 
 
+def runnable(m: dv.Member) -> bool:
+    """Can this member answer text here and now? (Kaggle-only and speech/image members cannot.)"""
+    kind = m.where.split(":", 1)[0]
+    if kind == "cloud":
+        return True
+    if kind != "local":
+        return False
+    from . import seats
+    p = seats.model_path(m.name)
+    return bool(p) and p.suffix == ".gguf"
+
+
+def send_back(tid: int, feedback: str, *, by: str = "claude", ledger=None, store: Path = STORE) -> dict:
+    """Return finished work to the hive with the final review's required changes; the author revises first,
+    then the whole review chain runs again."""
+    task = load(tid, store)
+    if task["state"] != "awaiting_approval":
+        raise ValueError(f"task #{tid} is {task['state']}")
+    task.setdefault("feedback", []).append(feedback)
+    task.update(previous=task.get("final"), previous_by=task.get("final_by"), state="open",
+                round=task.get("round", 1) + 1)
+    task["history"].append({"step": "sent_back", "ts": _ts(), "by": by})
+    if ledger is not None and task.get("ledger_id"):
+        ledger.add("note", f"Work task #{tid} sent back for changes", body=feedback, division="development",
+                   actor=by, actor_type="human" if by == "creator" else "ai", refs=[task["ledger_id"]])
+    save(task, store)
+    return task
+
+
 def do_text_task(task: dict, ms: list[dv.Member], *, ledger=None, cooldown: Path = COOLDOWN) -> dict:
     div = task["division"]
+    ms = [m for m in ms if runnable(m)]
     user = f"TASK: {task['title']}\n\n{task['brief']}"
-    tried = {a["member"] for a in task["attempts"]}
-    for m in [m for m in dv.roster(available(ms, cooldown))[div] if m.name not in tried]:
+    rnd = task.get("round", 1)
+    if task.get("feedback"):   # sent back: the same author revises first, with the final reviewers' list
+        user += (f"\n\nYOUR PREVIOUS VERSION:\n{task['previous']}\n\nREQUIRED CHANGES FROM THE FINAL REVIEW "
+                 f"(Claude and Manus):\n{task['feedback'][-1]}\n\nHand in the complete revised work.")
+    tried = {a["member"] for a in task["attempts"] if a.get("round", 1) == rnd}
+    order = dv.roster(available(ms, cooldown))[div]
+    if task.get("feedback") and task.get("previous_by"):
+        order = sorted(order, key=lambda m: m.name != task["previous_by"])
+    for m in [m for m in order if m.name not in tried]:
         text, err = ask(m, WORK_SYSTEM, user, ledger=ledger, cooldown=cooldown)
-        task["attempts"].append({"member": m.name, "proven": div in m.proven_in, "ok": bool(text), "error": err, "ts": _ts()})
+        task["attempts"].append({"member": m.name, "proven": div in m.proven_in, "ok": bool(text), "error": err,
+                                 "round": rnd, "ts": _ts()})
         if text:
             task.update(author=m.name, work=text, state="in_review")
             break
@@ -172,9 +210,9 @@ def do_text_task(task: dict, ms: list[dv.Member], *, ledger=None, cooldown: Path
             text, err = ask(by[name], REVIEW_SYSTEM, f"{user}\n\nWORK BY {current_by}:\n{current}", ledger=ledger,
                             cooldown=cooldown)
             if not text:
-                task["reviews"].append({"reviewer": name, "stage": stage_name, "verdict": "error", "notes": err})
+                task["reviews"].append({"reviewer": name, "stage": stage_name, "round": rnd, "verdict": "error", "notes": err})
                 continue
-            r = {"reviewer": name, "stage": stage_name, **parse_review(text)}
+            r = {"reviewer": name, "stage": stage_name, "round": rnd, **parse_review(text)}
             if r["improved"] and stage_name != "open_floor":   # the open floor critiques; it does not rewrite
                 current, current_by, r["replaced_work"] = r["improved"], name, True
             r.pop("improved")
@@ -249,10 +287,11 @@ def decide(tid: int, approve: bool, by: str, note: str, *, final_text: str | Non
                    body=note, division="development", actor=by, actor_type="human" if by == "creator" else "ai",
                    refs=[task["ledger_id"]])
         if task["division"] != "code":   # code credit comes from the upgrade's own approval
-            backers = [r["reviewer"] for r in task.get("reviews", []) if r["verdict"] == "approve"]
+            backers = [r["reviewer"] for r in task.get("reviews", []) if r["verdict"] == "approve"
+                       and r.get("round", 1) == task.get("round", 1)]
             ledger.contribution(task["author"], task["ledger_id"], used=approve, endorsed_by=backers,
                                 detail=f"work task #{tid}", division="development")
-            for r in task.get("reviews", []):
+            for r in [r for r in task.get("reviews", []) if r.get("round", 1) == task.get("round", 1)]:
                 if r.get("replaced_work") or r["verdict"] in ("changes", "reject"):
                     ledger.contribution(r["reviewer"], task["ledger_id"], used=approve and r["reviewer"] == task.get("final_by"),
                                         detail=f"review of work task #{tid}: {r['verdict']}", division="qa")
@@ -280,6 +319,7 @@ def main(argv=None):
     a_.add_argument("--division", required=True); a_.add_argument("--files", nargs="*", default=[])
     a_.add_argument("--by", default="claude")
     r = sub.add_parser("run"); r.add_argument("--max-tasks", type=int, default=20); r.add_argument("--hours", type=float, default=3)
+    sb = sub.add_parser("send-back"); sb.add_argument("id", type=int); sb.add_argument("--feedback", required=True)
     sub.add_parser("list")
     s = sub.add_parser("show"); s.add_argument("id", type=int)
     for n in ("approve", "deny"):
@@ -296,6 +336,8 @@ def main(argv=None):
     elif a.cmd == "run":
         for t in run(ledger=led, max_tasks=a.max_tasks, max_seconds=a.hours * 3600):
             print(summary(t))
+    elif a.cmd == "send-back":
+        print(summary(send_back(a.id, a.feedback, ledger=led)))
     elif a.cmd == "list":
         for t in tasks():
             print(summary(t))
