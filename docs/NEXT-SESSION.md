@@ -148,3 +148,17 @@ history, no console errors). Redeploy: upload apps/hive-chat to the Space (check
 - 9 local observers (8 text models plus speech). No full seats yet: SmolLM3 and Granite-4 each need one more counted contribution.
 - Retest when the machine is idle: Ministral-3-14B (probably ran out of memory) and Phi-4 (timed out).
 - End of session: `python -m memory.backup run`.
+
+## Hive app v3: phone app with voice, auto-update (2026-12-10)
+- Voice: 🎤 button (browser speech recognition) sends what you say; answers to spoken questions are read aloud
+  sentence by sentence. Read button kept.
+- Installable: manifest.webmanifest, icons, sw.js (network-first; config.js never cached).
+- Auto-update: `python apps/hive-chat/deploy.py` uploads the app plus a new version.json and verifies every file
+  (refuses if the HF account can pay or the Space is public; config.js untouched). Open apps check version.json
+  on open, on return to the app and every 2 min, and reload; mid-answer they wait until the answer is in.
+- Install: add https://huggingface.co/spaces/Kory9366/youeye-hive to the home screen. The direct
+  *.static.hf.space URL needs a sign-in cookie that lasts 24 h (private Space), so it is not the install target.
+  HF's Space frame allows the microphone (checked on a public Space).
+- Tested headless (Pixel 7): mic → question sent → answer read aloud; SW + manifest load; new version reloads
+  the app and keeps the chat; update during an answer waits for it. Real-phone mic not yet tried.
+- Always run deploy.py after changing apps/hive-chat.

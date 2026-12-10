@@ -8,6 +8,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Hive">
 <title>You-eye hive</title>
+<link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
   :root { --bg:#14161a; --panel:#1d2026; --line:#2c3038; --text:#e8e6e1; --dim:#9a9890; --accent:#f2b134; --me:#2a3140;
     --ok:#7cc48a; --bad:#e07a6a; }
@@ -45,6 +48,10 @@
     border-radius:12px; padding:10px 12px; font:inherit; max-height:30vh; }
   #send { background:var(--accent); color:#1a1405; border:none; border-radius:12px; padding:0 16px; font-weight:600; }
   #send:disabled { opacity:.5; }
+  #mic { background:none; border:1px solid var(--line); border-radius:12px; padding:0 14px; font-size:20px; }
+  #mic.on { border-color:var(--bad); background:#3a1f1c; animation:pulse 1.2s infinite; }
+  @keyframes pulse { 50% { opacity:.55; } }
+  #mic[hidden] { display:none; }
   .sheetwrap { position:fixed; inset:0; background:rgba(0,0,0,.6); display:none; align-items:flex-end; justify-content:center; z-index:5; }
   .sheetwrap.open { display:flex; }
   .sheet { background:var(--panel); width:100%; max-width:600px; max-height:88dvh; overflow-y:auto; border-radius:16px 16px 0 0;
@@ -82,6 +89,7 @@
 <div id="modehint"></div>
 <form id="ask">
   <textarea id="q" rows="1" placeholder="Ask the hive…" aria-label="Message"></textarea>
+  <button id="mic" type="button" aria-label="Talk to the hive" hidden>🎤</button>
   <button id="send" type="submit">Ask</button>
 </form>
 
@@ -607,10 +615,7 @@ if (typeof module !== "undefined") module.exports = HIVE;
         + debate.filter(d => d.said[n]).map(d => `<div style="margin-top:6px"><b>Round ${d.round}:</b>${md(d.said[n])}</div>`).join("") + `</div>`).join("")}`
         + (debate.length ? `<div class="mind">${debate.map(d => `Round ${d.round}: ${d.replied} argued, ${d.changed} changed position, ${d.agree} agreed`).join("<br>")}</div>` : "")
         + fails.map(([n, e]) => `<div class="mind bad"><b>${esc(n)}</b>: ${esc(e)}</div>`).join("") + `</details>` : ""));
-    d.querySelector('[data-act="speak"]').onclick = () => {
-      if (!("speechSynthesis" in window)) return;
-      speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(t.a.replace(/[*#`]/g, "")));
-    };
+    d.querySelector('[data-act="speak"]').onclick = () => say(t.a);
     d.querySelector('[data-act="copy"]').onclick = (e) => { navigator.clipboard?.writeText(t.a); e.target.textContent = "Copied"; };
   }
   function render() {
@@ -725,6 +730,47 @@ if (typeof module !== "undefined") module.exports = HIVE;
   document.querySelectorAll("#modes button").forEach(b => b.onclick = () => { mode = b.dataset.mode; store.set("hive.mode", mode); render(); });
   q.addEventListener("input", () => { q.style.height = "auto"; q.style.height = q.scrollHeight + "px"; });
   let busy = false;
+  // Voice: tap 🎤, speak, the question is sent; answers to spoken questions are read aloud.
+  function say(text) {
+    if (!("speechSynthesis" in window)) return;
+    speechSynthesis.cancel();
+    const clean = text.replace(/```[\s\S]*?```/g, " (code shown on screen) ").replace(/[*#`_>|]/g, "").replace(/\[(.*?)\]\(.*?\)/g, "$1");
+    // Phones cut off long utterances, so speak sentence by sentence.
+    for (const part of clean.match(/[^.!?\n]+[.!?]*\s*/g) || [clean]) if (part.trim()) speechSynthesis.speak(new SpeechSynthesisUtterance(part.trim()));
+  }
+  const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const mic = $("mic"); let rec = null, spoken = false;
+  if (Rec) {
+    mic.hidden = false;
+    mic.onclick = () => {
+      if (rec) { rec.stop(); return; }
+      speechSynthesis?.cancel();
+      rec = new Rec(); rec.lang = navigator.language || "en-US"; rec.interimResults = true; rec.continuous = false;
+      const before = q.value ? q.value.trim() + " " : ""; let final = "";
+      rec.onresult = (e) => { let interim = ""; final = "";
+        for (const r of e.results) (r.isFinal ? (final += r[0].transcript) : (interim += r[0].transcript));
+        q.value = before + final + interim; q.dispatchEvent(new Event("input")); };
+      rec.onerror = (e) => { if (e.error === "not-allowed") alert("Allow the microphone for this page to talk to the hive."); };
+      rec.onend = () => { mic.classList.remove("on"); rec = null;
+        if (final.trim() && !busy) { spoken = true; $("ask").requestSubmit(); } };
+      mic.classList.add("on"); rec.start();
+    };
+  }
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  // Auto-update: every deploy writes a new version.json. When it changes, reload (chats live in this
+  // phone's storage, so nothing is lost); if an answer is still coming, wait for it first.
+  let shipped = null, updatePending = false;
+  async function checkUpdate() {
+    try {
+      const r = await fetch("version.json?t=" + Date.now(), { cache: "no-store", credentials: "include" });
+      if (!r.ok) return;
+      const v = (await r.json()).version;
+      if (shipped === null) { shipped = v; return; }
+      if (v !== shipped) { updatePending = true; if (!busy) location.reload(); }
+    } catch {}
+  }
+  checkUpdate(); setInterval(checkUpdate, 120000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) checkUpdate(); });
   window.addEventListener("beforeunload", e => { if (busy) { e.preventDefault(); e.returnValue = ""; } });
   $("ask").onsubmit = async (e) => {
     e.preventDefault();
@@ -742,8 +788,10 @@ if (typeof module !== "undefined") module.exports = HIVE;
       if (turn.gap) { missions.push({ title: "Research: " + turn.gap.slice(0, 80), objective: turn.gap, score: 0, status: "proposed" }); store.set("hive.missions", missions); }
       p.history.push(turn); p.history = p.history.slice(-60); saveProjects();
       status.remove(); log.lastChild.remove(); renderTurn(turn);
+      if (spoken) say(turn.a);
     } catch (err) { status.innerHTML = `<span class="status">${esc(err.message)}</span>`; }
-    saveUsage(); send.disabled = false; busy = false;
+    saveUsage(); send.disabled = false; busy = false; spoken = false;
+    if (updatePending) setTimeout(() => location.reload(), 8000);
   };
   render();
 })();
