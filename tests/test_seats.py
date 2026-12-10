@@ -179,3 +179,30 @@ def test_local_copy_of_gpu_verified_model_uses_its_settings(tmp_path, monkeypatc
     r = m.complete("s", "u", max_tokens=600)
     assert r.text == "Cap at 30 fps." and m.n_ctx == 6144
     assert seen["max_tokens"] == 2500 and seen["temperature"] == 0.8 and seen["top_p"] == 0.95 and seen["top_k"] == 50
+
+
+def test_reasoning_model_answer_is_text_after_think(tmp_path):
+    from hive import seats
+    f = tmp_path / "r.gguf"
+    f.write_bytes(b"x")
+    m = seats.LocalModel("r/model", f, opts={"reasoning": True, "max_tokens": 50})
+
+    class FakeLlama:
+        metadata = {"tokenizer.chat_template": "{% for m in messages %}<|{{m.role}}|>{{m.content}}{% endfor %}<|assistant|>",
+                    "tokenizer.ggml.eos_token_id": "0"}
+        def detokenize(self, ids, special=False):
+            return "".join({0: "<|im_end|>", 1: "<think>", 2: "reasoning 41? no 42", 3: "</think>", 4: "Answer: 42", 5: "<|im_end|>"}[i] for i in ids).encode()
+        def tokenize(self, b, add_bos=False, special=False):
+            return [9] * 10
+        def token_eos(self):
+            return 0
+        def generate(self, ids, **kw):
+            yield from [1, 2, 3, 4, 0]
+    m._llm = FakeLlama()
+    assert m.complete("s", "u").text == "Answer: 42"
+
+    class Unfinished(FakeLlama):
+        def generate(self, ids, **kw):
+            yield from [1, 2, 2, 2]
+    m._llm = Unfinished()
+    assert m.complete("s", "u").text == ""

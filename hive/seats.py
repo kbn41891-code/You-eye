@@ -52,7 +52,8 @@ class LocalModel(Provider):
 
     def _load(self):
         if self._llm is None:
-            need = (Path(self.path).stat().st_size + (Path(self.lora).stat().st_size if self.lora else 0)) / 1e9 + MEM_HEADROOM_GB
+            need = self.opts.get("mem_gb") or ((Path(self.path).stat().st_size + (Path(self.lora).stat().st_size
+                                                                                  if self.lora else 0)) / 1e9 + MEM_HEADROOM_GB)
             free = free_memory_gb()
             if free is not None and free < need:
                 raise ProviderError(f"{self.model}: not enough free memory to load (needs {need:.1f} GB, {free:.1f} GB free); "
@@ -73,6 +74,8 @@ class LocalModel(Provider):
         budget = (self.n_ctx - max_tokens - 200) * 3  # ~3 characters per token, keep room for the reply
         if len(system) + len(user) > budget:
             user = user[: max(0, budget - len(system) - 200)] + "\n[... cut to fit this model's context ...]\n" + user[-200:]
+        if self.opts.get("reasoning"):
+            return self._reason(system, user)
         with self._lock:
             try:
                 r = self._load().create_chat_completion(
@@ -113,6 +116,37 @@ def _activation(repo: str) -> dict:
 
 def local_opts(repo: str) -> dict:
     return dict(_activation(repo).get("local") or {})
+
+
+def _reason_impl(self, system: str, user: str) -> Reply:
+    """Reasoning models: generate from the model's own chat template and keep special tokens, because llama.cpp's
+    chat completion drops the <think> markers and the reasoning would run into the answer. Only the text after
+    </think> is the answer; reasoning that never closes within the budget is no answer."""
+    from llama_cpp.llama_chat_format import Jinja2ChatFormatter
+    with self._lock:
+        try:
+            llm = self._load()
+            md = llm.metadata
+            tok = lambda k: llm.detokenize([int(md[k])], special=True).decode() if k in md else ""  # noqa: E731
+            fmt = Jinja2ChatFormatter(md["tokenizer.chat_template"], eos_token=tok("tokenizer.ggml.eos_token_id"),
+                                      bos_token=tok("tokenizer.ggml.bos_token_id"))
+            prompt = fmt(messages=[{"role": "system", "content": system}, {"role": "user", "content": user}]).prompt
+            ids = llm.tokenize(prompt.encode(), add_bos=False, special=True)
+            budget = min(self.opts.get("max_tokens", 2500), self.n_ctx - len(ids) - 8)
+            out = []
+            for t in llm.generate(ids, temp=self.opts.get("temperature", 0.8), top_p=self.opts.get("top_p", 0.95),
+                                  top_k=self.opts.get("top_k", 50), reset=True):
+                if t == llm.token_eos() or len(out) >= budget:
+                    break
+                out.append(t)
+            raw = llm.detokenize(out, special=True).decode(errors="ignore")
+        except Exception as e:
+            raise ProviderError(f"{self.model}: {type(e).__name__}: {e}") from e
+    text = re.sub(r"<\|[a-z_]+\|>", "", raw.split("</think>")[-1]).strip() if "</think>" in raw else ""
+    return Reply(text, len(ids), len(out), self.model)
+
+
+LocalModel._reason = _reason_impl
 
 
 def model_path(repo: str) -> Path | None:

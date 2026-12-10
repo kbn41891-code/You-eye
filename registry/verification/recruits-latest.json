@@ -3072,7 +3072,18 @@
    "max_tokens": 4096,
    "summary": "3/3 tests, 10.9 tok/s on Kaggle T4 (4-bit), 5.7 GB GPU",
    "strict": true,
-   "gguf_repo": "kaggle:microsoft/Phi-4-reasoning"
+   "gguf_repo": "kaggle:microsoft/Phi-4-reasoning",
+   "local": {
+    "path": "/root/models/unsloth__Phi-4-reasoning-GGUF/phi-4-reasoning-Q4_K_M.gguf",
+    "reasoning": true,
+    "n_ctx": 6144,
+    "max_tokens": 2500,
+    "temperature": 0.8,
+    "top_p": 0.95,
+    "top_k": 50,
+    "mem_gb": 14.5,
+    "tested": "2026-12-10 on this machine (4 CPU, 15 GB): 3/3 strict tests with <think> kept; 103/842/261 tokens in 59/388/116 s (about 2.2 tok/s); peak RAM 13.9 GB, so it loads only when nothing else heavy runs"
+   }
   }
  },
  "discovered": [
