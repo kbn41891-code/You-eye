@@ -43,6 +43,7 @@ class LocalModel(Provider):
     def __init__(self, repo: str, path: str | Path, n_ctx: int = 8192, lora: str | Path | None = None):
         self.model, self.path, self.n_ctx, self._llm = repo, str(path), n_ctx, None
         self.lora = str(lora) if lora else None  # the apprentice: foundation GGUF + its trained adapter
+        self.researcher = bool(lora)  # the apprentice researches before it judges (hive/research.py)
 
     def _load(self):
         if self._llm is None:

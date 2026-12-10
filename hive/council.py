@@ -253,8 +253,14 @@ class Council:
             return notes
         shown = "\n\n".join(f"--- {labels[n]} ---\n{a[:1500]}" for n, a in answers.items())
         for name, prov in self.observers:
+            trail = []
             try:
-                text = prov.complete(OBSERVER_SYSTEM, f"{user}\n\nTHE SENIOR MINDS' ANSWERS:\n{shown}", max_tokens=600).text.strip()
+                if getattr(prov, "researcher", False):  # independent research before judging (hive/research.py)
+                    from .research import observe
+                    r = observe(prov, f"{user}\n\nTHE SENIOR MINDS' ANSWERS:\n{shown}")
+                    text, trail = r["note"].strip(), r["research"]
+                else:
+                    text = prov.complete(OBSERVER_SYSTEM, f"{user}\n\nTHE SENIOR MINDS' ANSWERS:\n{shown}", max_tokens=600).text.strip()
             except ProviderError as e:
                 self.observer_outcomes[name] = f"error: {str(e)[:200]}"
                 continue
@@ -267,7 +273,8 @@ class Council:
                 self.observer_outcomes[name] = "nothing to add"
             else:
                 self.observer_outcomes[name] = "note"
-                notes[name] = {"note": text, "endorsed_by": [], "rejected_by": [], "reviews": {}, "used": False}
+                notes[name] = {"note": text, "endorsed_by": [], "rejected_by": [], "reviews": {}, "used": False,
+                               "research": trail}
         return notes
 
     def _debate(self, user: str, answers: dict, notes: dict):
@@ -331,8 +338,10 @@ class Council:
             led.contribution(name, q.id, used=labels[name] in turn.used, seat="seat", detail=first[:4000])
         for o, info in turn.observers.items():
             reviews = "\n".join(f"- {m}: {r}" for m, r in info["reviews"].items()) or "(not reviewed)"
+            research = "".join(f"\n- {t['tool']}: {t['input'][:200]} -> {t['result'][:300]}" for t in info.get("research", []))
             led.contribution(o, q.id, used=info["used"], endorsed_by=info["endorsed_by"], seat="observer",
-                             detail=f"NOTE:\n{info['note'][:3000]}\n\nREVIEWS BY FULL MEMBERS:\n{reviews}")
+                             detail=f"NOTE:\n{info['note'][:3000]}\n\nREVIEWS BY FULL MEMBERS:\n{reviews}"
+                                    + (f"\n\nRESEARCH:{research}" if research else ""))
         seats.evaluate_all(led)
 
     def _save(self, turn: Turn) -> None:

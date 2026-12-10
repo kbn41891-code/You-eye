@@ -120,11 +120,13 @@ model = AutoModelForCausalLM.from_pretrained(REPO, device_map="auto", torch_dtyp
 load_s = time.time() - t0
 results, toks, gen_s = [], 0, 0.0
 for prompt, ok in TESTS:
-    ids = tok.apply_chat_template([{"role": "user", "content": prompt}], add_generation_prompt=True, return_tensors="pt").to(model.device)
+    # Newer transformers return a dict here: pass it whole, measure the prompt from input_ids.
+    enc = tok.apply_chat_template([{"role": "user", "content": prompt}], add_generation_prompt=True,
+                                  return_tensors="pt", return_dict=True).to(model.device)
     t = time.time()
-    out = model.generate(ids, max_new_tokens=MAX_TOKENS, do_sample=False)
+    out = model.generate(**enc, max_new_tokens=MAX_TOKENS, do_sample=False)
     gen_s += time.time() - t
-    new = out[0][ids.shape[1]:]
+    new = out[0][enc["input_ids"].shape[1]:]
     toks += len(new)
     raw = tok.decode(new, skip_special_tokens=True)
     # Only the final answer counts; unfinished reasoning (no closing tag) is no answer.

@@ -29,6 +29,7 @@ def _question(q) -> str:
 
 def parse_reviews(body: str) -> tuple[str, list[tuple[str, str, str]]]:
     """Split an observer contribution into its note and the members' reviews (member, verdict, reason)."""
+    body, _, research = body.partition("\n\nRESEARCH:")
     note, _, rest = body.partition("\n\nREVIEWS BY FULL MEMBERS:\n")
     note = note.removeprefix("NOTE:\n").strip()
     reviews = []
@@ -127,8 +128,9 @@ model.save_pretrained("adapter")
 sample = DATA["sft"][-1]["messages"][:2] if DATA["sft"] else []
 note = ""
 if sample:
-    ids = tok.apply_chat_template(sample, add_generation_prompt=True, return_tensors="pt").to(model.device)
-    note = tok.decode(model.generate(ids, max_new_tokens=300, do_sample=False)[0][ids.shape[1]:], skip_special_tokens=True)
+    enc = tok.apply_chat_template(sample, add_generation_prompt=True, return_tensors="pt", return_dict=True).to(model.device)
+    note = tok.decode(model.generate(**enc, max_new_tokens=300, do_sample=False)[0][enc["input_ids"].shape[1]:],
+                      skip_special_tokens=True)
 # GGUF adapter so the hive's own machine (llama.cpp) can run the apprentice on top of the foundation's GGUF.
 subprocess.run(["git", "clone", "-q", "--depth", "1", "https://github.com/ggml-org/llama.cpp"], check=True)
 conv = subprocess.run([sys.executable, "llama.cpp/convert_lora_to_gguf.py", "adapter", "--base-model-id", BASE,
