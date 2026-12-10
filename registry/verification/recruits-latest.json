@@ -3038,11 +3038,32 @@
    "date": "2026-12-10"
   },
   "microsoft/Phi-4-reasoning": {
+   "tests": [
+    {
+     "prompt": "What is 17 + 25? Reply with only the num",
+     "passed": false,
+     "answer": ""
+    },
+    {
+     "prompt": "Which is heavier, a kilogram of iron or ",
+     "passed": false,
+     "answer": ""
+    },
+    {
+     "prompt": "Write a JavaScript function named add th",
+     "passed": false,
+     "answer": ""
+    }
+   ],
    "passed": false,
-   "summary": "Phi-4-reasoning-plus-Q4_K_M.gguf is 9.1 GB; over the 9.0 GB limit for this machine",
-   "gguf_repo": "unsloth/Phi-4-reasoning-plus-GGUF",
+   "load_s": 242.9,
+   "tokens_per_s": 7.3,
+   "peak_gpu_gb": 6.1,
+   "where": "kaggle 2x T4, 4-bit",
+   "max_tokens": 4096,
+   "summary": "0/3 tests, 7.3 tok/s on Kaggle T4 (4-bit), 6.1 GB GPU",
    "strict": true,
-   "date": "2026-12-10"
+   "gguf_repo": "kaggle:microsoft/Phi-4-reasoning"
   }
  },
  "discovered": [
