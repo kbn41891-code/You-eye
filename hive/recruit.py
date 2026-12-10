@@ -386,8 +386,8 @@ def record_activation(base_repo: str, gguf_repo: str, rec: dict):
     led = default_ledger()
     e = led.add("evidence", f"Activation test {base_repo}: {rec['summary']}", division="training", actor="hive.recruit",
                 actor_type="system", status="executed", data={"repo": base_repo, "gguf": gguf_repo, **{k: rec.get(k) for k in ("file", "gb", "tokens_per_s", "peak_ram_gb", "peak_gpu_gb", "where", "passed")}})
-    if rec["passed"]:
-        led.grant_seat(base_repo, "observer", f"Recruited: activation test passed (entry #{e.id}); observation-only until its input is used")
+    from . import seats
+    seats.seat_after_test(led, base_repo, rec, e.id)
     led.close()
 
 

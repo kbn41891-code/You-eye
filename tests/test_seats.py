@@ -231,3 +231,22 @@ def test_slow_full_member_is_not_loaded_into_live_debates(tmp_path, monkeypatch)
     led.grant_seat("slow/model", "seat", "test")
     assert [n for n, _ in seats.local_members(led, "seat")] == ["slow/model"]
     assert seats.local_members(led, "seat", live_only=True) == []
+
+
+def test_seat_rule_pass_is_full_seat_fail_must_beat_observers(tmp_path, monkeypatch):
+    import json
+    from hive import seats
+    from memory.ledger import Ledger
+    rec = tmp_path / "recruits.json"
+    acts = {"obs/a": {"passed": False, "tests": [{"passed": True}, {"passed": False}, {"passed": False}], "tokens_per_s": 5}}
+    rec.write_text(json.dumps({"activations": acts}))
+    monkeypatch.setattr(seats, "RECRUITS", rec)
+    led = Ledger(tmp_path / "l.sqlite")
+    led.grant_seat("obs/a", "observer", "earlier")
+    good = {"passed": True, "tests": [{"passed": True}] * 3}
+    assert seats.seat_after_test(led, "new/pass", good) == "seat"
+    worse = {"passed": False, "tests": [{"passed": True}, {"passed": False}, {"passed": False}], "tokens_per_s": 2}
+    assert seats.seat_after_test(led, "new/worse", worse) is None          # not better than obs/a (same share, slower)
+    better = {"passed": False, "tests": [{"passed": True}, {"passed": True}, {"passed": False}]}
+    assert seats.seat_after_test(led, "new/better", better) == "observer"  # beats every current observer
+    assert led.seats() == {"obs/a": "observer", "new/pass": "seat", "new/better": "observer"}

@@ -230,9 +230,71 @@ def local_members(ledger, seat: str, live_only: bool = False) -> list[tuple[str,
                 out.append((repo, LocalModel(repo, base, lora=lora)))
             continue
         p = model_path(repo)
+        if p and p.suffix != ".gguf":  # specialists (speech, voice) hold seats but are not text minds
+            continue
         if p and not (live_only and local_opts(repo).get("live") is False):
             out.append((repo, LocalModel(repo, p, opts=local_opts(repo))))
     return out
+
+
+# ---- seat rule (creator, 2026-12-10) -----------------------------------------------------------------
+# A model that passes its activation test gets a full seat. A model that fails becomes an observer only if it
+# scores better than every current observer; otherwise it gets no seat. (Replaces "new modules start as observers".)
+def test_score(rec: dict) -> tuple:
+    """(share of tests passed, speed) from an activation record; higher is better."""
+    tests = rec.get("tests") or []
+    share = sum(1 for t in tests if t.get("passed")) / len(tests) if tests else (1.0 if rec.get("passed") else 0.0)
+    return (round(share, 3), rec.get("tokens_per_s") or 0.0)
+
+
+def seat_after_test(ledger, repo: str, rec: dict, evidence_id: int | None = None) -> str | None:
+    """Apply the seat rule to one tested model; returns the seat granted (or None)."""
+    from . import apprentice
+    ref = f" (entry #{evidence_id})" if evidence_id else ""
+    current = ledger.seats().get(repo)
+    if rec.get("passed"):
+        if current != "seat":
+            ledger.grant_seat(repo, "seat", f"Passed its activation test{ref}: full seat (creator's rule, 2026-12-10)")
+        return "seat"
+    try:
+        acts = json.loads(RECRUITS.read_text()).get("activations", {})
+    except (OSError, ValueError):
+        acts = {}
+    rivals = [test_score(acts[m]) for m in members(ledger)["observer"] if m in acts and m not in (repo, apprentice.NAME)]
+    mine = test_score(rec)
+    if mine[0] > 0 and all(mine > r for r in rivals) and current is None:
+        best = max(rivals) if rivals else None
+        ledger.grant_seat(repo, "observer", f"Failed its activation test{ref} but scored {mine} , better than every "
+                                            f"current observer (best {best}): observer (creator's rule, 2026-12-10)")
+        return "observer"
+    return current
+
+
+def apply_seat_rule(ledger) -> dict:
+    """Bring every tested model in line with the seat rule (passed observers move up to full seats)."""
+    try:
+        acts = json.loads(RECRUITS.read_text()).get("activations", {})
+    except (OSError, ValueError):
+        acts = {}
+    out = {}
+    for repo, rec in acts.items():
+        if rec.get("passed") and ledger.seats().get(repo) != "seat":
+            out[repo] = seat_after_test(ledger, repo, rec)
+    return out
+
+
+LOCAL_SEATS_PER_QUESTION = 1  # local full members take turns in live debates (CPU: one at a time is already minutes)
+
+
+def pick_live_members(ledger, k: int = LOCAL_SEATS_PER_QUESTION) -> list[tuple[str, "LocalModel"]]:
+    """Local full members fast enough for live turns, in fair rotation (fewest recorded answers first)."""
+    pool = local_members(ledger, "seat", live_only=True)
+    turns: dict[str, int] = {}
+    for c in ledger.entries("contribution"):
+        if c.data.get("seat") == "seat":
+            turns[c.actor] = turns.get(c.actor, 0) + 1
+    pool.sort(key=lambda m: (turns.get(m[0], 0), Path(m[1].path).stat().st_size, m[0]))
+    return pool[:k]
 
 
 OBSERVERS_PER_QUESTION = 2  # CPU budget: each local note takes minutes on this machine
