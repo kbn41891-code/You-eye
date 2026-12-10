@@ -124,6 +124,8 @@ if DATA["pairs"]:
     model = dpo.model
 os.makedirs("adapter", exist_ok=True)
 model.save_pretrained("adapter")
+import shutil
+shutil.rmtree("sft", ignore_errors=True); shutil.rmtree("dpo", ignore_errors=True)
 # A note from the trained apprentice on the newest question, for a first look.
 sample = DATA["sft"][-1]["messages"][:2] if DATA["sft"] else []
 note = ""
@@ -132,8 +134,9 @@ if sample:
     note = tok.decode(model.generate(**enc, max_new_tokens=300, do_sample=False)[0][enc["input_ids"].shape[1]:],
                       skip_special_tokens=True)
 # GGUF adapter so the hive's own machine (llama.cpp) can run the apprentice on top of the foundation's GGUF.
-subprocess.run(["git", "clone", "-q", "--depth", "1", "https://github.com/ggml-org/llama.cpp"], check=True)
-conv = subprocess.run([sys.executable, "llama.cpp/convert_lora_to_gguf.py", "adapter", "--base-model-id", BASE,
+# Clone outside the working folder: everything left there becomes job output (and buried result.json).
+subprocess.run(["git", "clone", "-q", "--depth", "1", "https://github.com/ggml-org/llama.cpp", "/tmp/llama.cpp"], check=True)
+conv = subprocess.run([sys.executable, "/tmp/llama.cpp/convert_lora_to_gguf.py", "adapter", "--base-model-id", BASE,
                        "--outtype", "f16", "--outfile", "apprentice-lora.gguf"], capture_output=True, text=True)
 log["gguf"] = "ok" if conv.returncode == 0 else conv.stderr[-800:]
 json.dump({"foundation": BASE, "lessons": DATA["lessons"], "sft_examples": len(DATA["sft"]), "pairs": len(DATA["pairs"]),
