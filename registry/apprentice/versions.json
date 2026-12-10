@@ -1,0 +1,23 @@
+[
+ {
+  "version": 1,
+  "foundation": "HuggingFaceTB/SmolLM3-3B",
+  "adapter": null,
+  "lessons": 9,
+  "sft": 7,
+  "pairs": 6,
+  "metrics": null,
+  "minutes": 2.0,
+  "status": "error",
+  "kaggle": "https://www.kaggle.com/code/korynewman/youeye-apprentice-train-v1",
+  "sources": [
+   91,
+   113,
+   115,
+   116,
+   129,
+   154,
+   166
+  ]
+ }
+]

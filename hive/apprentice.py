@@ -90,6 +90,7 @@ TRAIN_JOB = r"""
 # Apprentice training on Kaggle's GPU: QLoRA on the foundation, first imitating good notes (SFT), then learning
 # the hive's preferences (DPO). Writes the adapter (safetensors and GGUF for llama.cpp) and result.json.
 import json, os, subprocess, sys, time
+os.environ["CUDA_VISIBLE_DEVICES"] = "0"  # one T4 is enough for a 3B QLoRA; the trainer refuses two in one process
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "transformers", "trl", "peft", "bitsandbytes",
                 "accelerate", "datasets", "gguf"], check=True)
 import torch
