@@ -1,0 +1,14 @@
+{
+ "id": 2,
+ "title": "Resource research: free renewable GPU compute and free durable storage (no card, renewing allowances)",
+ "brief": "You are the hive's resource research division. Find FREE resources that could add useful\ncapability to the hive for: free renewable GPU compute and free durable storage (no card, renewing allowances).\n\nRules (the creator's): free only; no service that asks for a card to sign up; no one-time credit pools or trials\nthat do not renew; no new accounts are created by the hive (the creator decides); never work around a\nprovider's limits or terms; no paid upgrades.\n\nFor each candidate give: name, provider, category (one of agent, compute_cpu, compute_gpu, credits, database, memory, model_access, network, ram, software, storage), what it claims, a source link to the\nofficial page, whether it needs a card, whether the free allowance renews, restrictions you know of, and how\nthe hive would test it. Say plainly what you are not sure about. Do not invent links or numbers.\n\nAlready in the registry (do not repeat): Claude Code cloud container, Kaggle notebooks GPU, Hugging Face private datasets, GitHub repository kbn41891-code/You-eye, Gemini API free tier, Groq free tier, OpenRouter free models, Manus credits, Local GGUF models in ~/models.\n\nAnswer as a JSON list of objects with keys name, provider, category, claim, source, needs_card, renews,\nrestrictions, test_plan.",
+ "division": "reasoning",
+ "files": [],
+ "state": "open",
+ "added_by": "claude",
+ "created": "2026-12-10T22:55:02Z",
+ "attempts": [],
+ "reviews": [],
+ "history": [],
+ "ledger_id": 303
+}
