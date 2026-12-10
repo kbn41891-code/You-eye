@@ -24,7 +24,7 @@
   "replacement": "next session's container (re-clone; restore .memory from backups; re-download public weights)",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-10T23:54:05Z",
+  "measured_at": "2026-12-10T23:58:52Z",
   "sources": [
    "measured by probe"
   ],
@@ -51,7 +51,7 @@
   "replacement": "none free with comparable GPU found (decision log); CPU in the container as a slow fallback",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-10T23:54:05Z",
+  "measured_at": "2026-12-10T23:58:52Z",
   "sources": [
    "Kaggle API /kernels/quota (measured by probe)"
   ],
@@ -207,7 +207,7 @@
   "replacement": "none equivalent (senior council)",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-10T23:54:06Z",
+  "measured_at": "2026-12-10T23:58:52Z",
   "sources": [
    "Manus API usage.availableCredits (measured by probe)"
   ],
@@ -236,7 +236,7 @@
   "replacement": "re-download from the source repositories recorded in the registry",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-10T23:54:05Z",
+  "measured_at": "2026-12-10T23:58:52Z",
   "sources": [
    "measured by probe"
   ],
