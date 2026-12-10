@@ -35,8 +35,17 @@ model = AutoModelForCausalLM.from_pretrained(REPO, device_map="auto", torch_dtyp
 gc = model.generation_config
 dec = {} if getattr(gc, "do_sample", False) else {"do_sample": False}
 notes = []
+# Some templates (Phi-4-reasoning) always insert their own system prompt and drop ours: then our instructions go
+# at the top of the user turn, or the model never sees them.
+_probe = tok.apply_chat_template([{"role": "system", "content": "ZZ_SYS_MARK"}, {"role": "user", "content": "x"}],
+                                 tokenize=False, add_generation_prompt=True)
+KEEPS_SYSTEM = "ZZ_SYS_MARK" in _probe
+def fit(msgs):
+    if KEEPS_SYSTEM or msgs[0]["role"] != "system":
+        return msgs
+    return [{"role": "user", "content": "INSTRUCTIONS:\n" + msgs[0]["content"] + "\n\n" + msgs[1]["content"]}] + msgs[2:]
 for it in ITEMS:
-    enc = tok.apply_chat_template(it["messages"], add_generation_prompt=True, return_tensors="pt", return_dict=True).to(model.device)
+    enc = tok.apply_chat_template(fit(it["messages"]), add_generation_prompt=True, return_tensors="pt", return_dict=True).to(model.device)
     t = time.time()
     out = model.generate(**enc, max_new_tokens=MAX_TOKENS, **dec)
     new = out[0][enc["input_ids"].shape[1]:]
@@ -45,7 +54,8 @@ for it in ITEMS:
     notes.append({"question_id": it["question_id"], "note": note, "tokens": len(new), "seconds": round(time.time() - t),
                   "finished": bool(note)})
     json.dump({"notes": notes, "partial": True}, open("result.json", "w"))
-json.dump({"notes": notes, "load_and_run_s": round(time.time() - t0), "where": "kaggle T4, 4-bit"}, open("result.json", "w"))
+json.dump({"notes": notes, "load_and_run_s": round(time.time() - t0), "where": "kaggle T4, 4-bit",
+           "keeps_system": KEEPS_SYSTEM}, open("result.json", "w"))
 """
 
 
@@ -66,9 +76,9 @@ def pending(ledger, model: str, limit: int = 6) -> list[dict]:
     return out
 
 
-def messages(item: dict) -> list[dict]:
-    """Exactly what a live observer sees."""
-    shown = "\n\n".join(f"--- Mind {i + 1} ---\n{a[:1500]}" for i, a in enumerate(item["answers"]))
+def messages(item: dict, per_answer: int = 1500) -> list[dict]:
+    """What a live observer sees (per_answer: characters kept of each mind's answer)."""
+    shown = "\n\n".join(f"--- Mind {i + 1} ---\n{a[:per_answer]}" for i, a in enumerate(item["answers"]))
     return [{"role": "system", "content": OBSERVER_SYSTEM},
             {"role": "user", "content": f"{item['question'][:4000]}\n\nTHE SENIOR MINDS' ANSWERS:\n{shown}"}]
 
@@ -163,6 +173,120 @@ def collect(model: str) -> dict:
     return {"job": slug, "status": status.get("status"), "result": result}
 
 
+CALIBRATE = r"""
+# Find a model's best settings on Kaggle's 2x T4: each precision reviews the same debates with a large thinking budget.
+import gc, json, re, subprocess, sys, time
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "transformers", "accelerate", "bitsandbytes"], check=True)
+import torch
+from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+REPO, BUDGET, ITEMS, CONFIGS = %(repo)r, %(budget)d, json.loads(%(items)r), %(configs)r
+tok = AutoTokenizer.from_pretrained(REPO)
+probe = tok.apply_chat_template([{"role": "system", "content": "ZZ_SYS_MARK"}, {"role": "user", "content": "x"}],
+                                tokenize=False, add_generation_prompt=True)
+KEEPS_SYSTEM = "ZZ_SYS_MARK" in probe
+def fit(msgs):
+    if KEEPS_SYSTEM or msgs[0]["role"] != "system":
+        return msgs
+    return [{"role": "user", "content": "INSTRUCTIONS:\n" + msgs[0]["content"] + "\n\n" + msgs[1]["content"]}] + msgs[2:]
+out = {"keeps_system": KEEPS_SYSTEM, "budget": BUDGET, "configs": {}}
+def save():
+    json.dump(out, open("result.json", "w"))
+for cfg in CONFIGS:
+    rec = {"notes": []}
+    out["configs"][cfg] = rec
+    try:
+        q = (BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.float16, bnb_4bit_quant_type="nf4")
+             if cfg == "4bit" else BitsAndBytesConfig(load_in_8bit=True) if cfg == "8bit" else None)
+        t0 = time.time()
+        model = AutoModelForCausalLM.from_pretrained(REPO, device_map="auto", torch_dtype=torch.float16,
+                                                     **({"quantization_config": q} if q else {}))
+        rec["load_s"] = round(time.time() - t0)
+        gcfg = model.generation_config
+        dec = {} if getattr(gcfg, "do_sample", False) else {"do_sample": False}
+        for i in range(torch.cuda.device_count()):
+            torch.cuda.reset_peak_memory_stats(i)
+        toks = secs = 0
+        for it in ITEMS:
+            enc = tok.apply_chat_template(fit(it["messages"]), add_generation_prompt=True, return_tensors="pt",
+                                          return_dict=True).to(model.device)
+            t = time.time()
+            o = model.generate(**enc, max_new_tokens=BUDGET, **dec)
+            new = o[0][enc["input_ids"].shape[1]:]
+            raw = tok.decode(new, skip_special_tokens=True)
+            note = "" if ("<think>" in raw and "</think>" not in raw) else re.sub(r"<think>.*?</think>", "", raw, flags=re.S).strip()
+            dt = time.time() - t
+            toks += len(new); secs += dt
+            rec["notes"].append({"question_id": it["question_id"], "note": note, "tokens": len(new),
+                                 "prompt_tokens": int(enc["input_ids"].shape[1]), "seconds": round(dt), "finished": bool(note)})
+            rec["tok_s"] = round(toks / secs, 2)
+            rec["peak_gpu_gb"] = [round(torch.cuda.max_memory_allocated(i) / 1e9, 1) for i in range(torch.cuda.device_count())]
+            save()
+        del model
+    except Exception as e:  # e.g. out of GPU memory: that is the limit for this precision
+        rec["error"] = f"{type(e).__name__}: {str(e)[:300]}"
+    gc.collect(); torch.cuda.empty_cache(); save()
+save()
+"""
+
+
+def strict_counted(reviews: dict[str, str]) -> bool:
+    """A note counts only if more members endorse it than reject it."""
+    e = sum(r.startswith("endorse") for r in reviews.values())
+    return e > sum(r.startswith("reject") for r in reviews.values())
+
+
+def calibrate(model: str, ledger, question_ids: list[int], configs=("4bit", "8bit"), budget: int = 16000,
+              per_answer: int = 6000, max_hours: float = 5.0, judges=None, collected: dict | None = None) -> dict:
+    """Run every precision on the same debates, judge every note, record the comparison. Contributions are recorded
+    only for the best configuration, so the comparison itself never inflates the model's record."""
+    from .apprentice import _question
+    qs = {e.id: e for e in ledger.entries("evidence")}
+    answers: dict[int, list[str]] = {}
+    for c in ledger.entries("contribution"):
+        if c.data.get("seat") == "seat" and c.refs:
+            answers.setdefault(c.refs[0], []).append(c.body)
+    items = [{"question_id": q, "question": _question(qs[q]), "answers": answers.get(q, []), "final": qs[q].body}
+             for q in question_ids]
+    if collected is None:
+        payload = json.dumps([{"question_id": i["question_id"], "messages": messages(i, per_answer)} for i in items])
+        code = CALIBRATE % {"repo": model, "budget": budget, "items": payload, "configs": list(configs)}
+        collected = kaggle_gpu.run(f"calibrate-{model.split('/')[-1]}", code, gpu=True, max_hours=max_hours, ledger=ledger)
+    res = collected.get("result") or {}
+    if judges is None:
+        from .council import default_minds
+        judges = default_minds(3)
+    by_id = {i["question_id"]: i for i in items}
+    summary = {"model": model, "job": collected.get("job"), "status": collected.get("status"),
+               "keeps_system": res.get("keeps_system"), "budget": res.get("budget"), "configs": {}}
+    judged = {}
+    for cfg, rec in (res.get("configs") or {}).items():
+        notes = rec.get("notes", [])
+        verdicts = []
+        for n in notes:
+            if n.get("note") and n["question_id"] in by_id:
+                v = judge(judges, by_id[n["question_id"]], n["note"])
+                verdicts.append((n, v))
+        judged[cfg] = verdicts
+        summary["configs"][cfg] = {
+            "error": rec.get("error"), "tok_s": rec.get("tok_s"), "peak_gpu_gb": rec.get("peak_gpu_gb"),
+            "load_s": rec.get("load_s"), "finished": sum(bool(n.get("note")) for n in notes), "of": len(notes),
+            "max_tokens_used": max((n["tokens"] for n in notes), default=0),
+            "max_prompt_tokens": max((n.get("prompt_tokens", 0) for n in notes), default=0),
+            "majority_endorsed": sum(strict_counted(v) for _, v in verdicts),
+            "endorsements": sum(r.startswith("endorse") for _, v in verdicts for r in v.values()),
+            "rejections": sum(r.startswith("reject") for _, v in verdicts for r in v.values())}
+    ok = {c: s for c, s in summary["configs"].items() if not s["error"] and s["finished"]}
+    best = max(ok, key=lambda c: (ok[c]["majority_endorsed"], ok[c]["endorsements"] - ok[c]["rejections"],
+                                  ok[c]["tok_s"] or 0), default=None)
+    summary["best"] = best
+    entries = [record(ledger, model, by_id[n["question_id"]], n["note"], v).id for n, v in judged.get(best, [])]
+    summary["recorded"] = entries
+    ledger.add("experiment", f"Calibration of {model} on Kaggle: best {best}", division="training",
+               actor="hive.kaggle_review", actor_type="system", body=json.dumps(summary, indent=1),
+               refs=entries + list(by_id), data=summary)
+    return summary
+
+
 def main(argv=None) -> int:
     from memory.ledger import default_ledger
     a = argparse.ArgumentParser(prog="python -m hive.kaggle_review")
@@ -173,7 +297,26 @@ def main(argv=None) -> int:
         p.add_argument("--limit", type=int, default=6)
         p.add_argument("--hours", type=float, default=2.0)
         p.add_argument("--max-tokens", type=int, default=3000)
+    c = sub.add_parser("calibrate")
+    c.add_argument("model")
+    c.add_argument("questions", type=int, nargs="+")
+    c.add_argument("--configs", nargs="+", default=["4bit", "8bit"])
+    c.add_argument("--budget", type=int, default=16000)
+    c.add_argument("--hours", type=float, default=5.0)
+    c.add_argument("--collect", action="store_true", help="judge the last calibration job's output (no new GPU time)")
     args = a.parse_args(argv)
+    if args.cmd == "calibrate":
+        led = default_ledger()
+        got = None
+        if args.collect:
+            from .kaggle_gpu import USER, _req, slugify
+            slug = slugify(f"youeye-calibrate-{args.model.split('/')[-1]}")
+            out = _req("GET", f"/kernels/output?userName={USER}&kernelSlug={slug}")
+            f = next((f for f in out.get("files", []) if f.get("fileName") == "result.json"), None)
+            got = {"job": slug, "status": "collected", "result": json.loads(_req("GET", f["url"], raw=True)) if f else None}
+        print(json.dumps(calibrate(args.model, led, args.questions, tuple(args.configs), args.budget,
+                                   max_hours=args.hours, collected=got), indent=1))
+        return 0
     led = default_ledger()
     if args.cmd == "pending":
         print(json.dumps([{"question_id": i["question_id"], "question": i["question"][:100]}

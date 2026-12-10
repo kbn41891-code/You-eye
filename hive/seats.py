@@ -130,7 +130,12 @@ def _reason_impl(self, system: str, user: str) -> Reply:
             tok = lambda k: llm.detokenize([int(md[k])], special=True).decode() if k in md else ""  # noqa: E731
             fmt = Jinja2ChatFormatter(md["tokenizer.chat_template"], eos_token=tok("tokenizer.ggml.eos_token_id"),
                                       bos_token=tok("tokenizer.ggml.bos_token_id"))
-            prompt = fmt(messages=[{"role": "system", "content": system}, {"role": "user", "content": user}]).prompt
+            msgs = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+            if "ZZ_SYS_MARK" not in fmt(messages=[{"role": "system", "content": "ZZ_SYS_MARK"},
+                                                  {"role": "user", "content": "x"}]).prompt:
+                # the template drops our system prompt (Phi-4-reasoning): put the instructions in the user turn
+                msgs = [{"role": "user", "content": f"INSTRUCTIONS:\n{system}\n\n{user}"}]
+            prompt = fmt(messages=msgs).prompt
             ids = llm.tokenize(prompt.encode(), add_bos=False, special=True)
             budget = min(self.opts.get("max_tokens", 2500), self.n_ctx - len(ids) - 8)
             out = []

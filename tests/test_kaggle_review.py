@@ -41,3 +41,28 @@ def test_batch_review_records_judged_notes(tmp_path, monkeypatch):
     assert lesson["note"] == "Cap the frame rate at 30 fps." and lesson["reward"] == 0.0  # +0.5 endorse, -0.5 reject
     assert led.entries("experiment")[-1].title == "Kaggle batch review by big/model"
     assert led.verify()["ok"]
+
+
+def test_calibration_picks_best_config_and_records_only_it(tmp_path):
+    led = Ledger(tmp_path / "l.sqlite")
+    q = led.add("evidence", "Hive question: A?", body="Final A", data={"question": "Question A"})
+    led.contribution("member", q.id, used=True, seat="seat", detail="answer A " * 1000)
+    code_seen = {}
+    import hive.kaggle_review as kr
+    items_code = kr.CALIBRATE % {"repo": "r/m", "budget": 100, "items": "[]", "configs": ["4bit", "8bit"]}
+    compile(items_code, "job", "exec")  # the job is valid Python after formatting
+    collected = {"status": "complete", "job": "j", "result": {"keeps_system": False, "budget": 16000, "configs": {
+        "4bit": {"tok_s": 10.0, "notes": [{"question_id": q.id, "note": "weak note", "tokens": 900}]},
+        "8bit": {"tok_s": 4.0, "notes": [{"question_id": q.id, "note": "Mind 2 misses a real bug", "tokens": 2100}]},
+        "fp16": {"error": "OutOfMemoryError: CUDA out of memory", "notes": []}}}}
+
+    class J:
+        def __init__(self, n): self.n = n
+        def complete(self, system, user, max_tokens=300):
+            good = "real bug" in user
+            return Reply(f"O1: {'endorse' if good or self.n == 0 else 'reject'} - r", 1, 1, "j")
+    out = kr.calibrate("r/m", led, [q.id], judges=[(f"m{i}", J(i)) for i in range(3)], collected=collected)
+    assert out["best"] == "8bit" and out["configs"]["4bit"]["majority_endorsed"] == 0
+    assert out["configs"]["8bit"]["majority_endorsed"] == 1 and out["configs"]["fp16"]["error"].startswith("OutOfMemory")
+    assert [led.get(i).body.split("\n")[1] for i in out["recorded"]] == ["Mind 2 misses a real bug"]
+    assert kr.strict_counted({"a": "endorse - x", "b": "reject - y"}) is False
