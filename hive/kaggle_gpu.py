@@ -286,17 +286,24 @@ import json, os, re, subprocess, sys, time, traceback
 GGUF_REPO, FILE, MAX_TOKENS, N_CTX = %(gguf_repo)r, %(file)r, %(max_tokens)d, %(n_ctx)d
 def sh(*a, **k):
     return subprocess.run(list(a), capture_output=True, text=True, **k)
-try:
-    r = sh(sys.executable, "-m", "pip", "install", "-q", "llama-cpp-python",
-           "--extra-index-url", "https://abetlen.github.io/llama-cpp-python/whl/cu124")
-    import llama_cpp
-    if not llama_cpp.llama_supports_gpu_offload():
-        raise ImportError("CPU-only wheel")
-    how = "prebuilt CUDA wheel"
-except Exception:
-    env = dict(os.environ, CMAKE_ARGS="-DGGML_CUDA=on -DCMAKE_CUDA_ARCHITECTURES=75", FORCE_CMAKE="1")
-    r = sh(sys.executable, "-m", "pip", "install", "-q", "--force-reinstall", "--no-cache-dir", "llama-cpp-python", env=env)
-    how = "built from source with CUDA"
+import glob
+def gpu_ok():
+    out = sh(sys.executable, "-c", "import llama_cpp; print(llama_cpp.llama_supports_gpu_offload())").stdout.strip()
+    return out.endswith("True")
+r = sh(sys.executable, "-m", "pip", "install", "-q", "llama-cpp-python", "--prefer-binary",
+       "--extra-index-url", "https://abetlen.github.io/llama-cpp-python/whl/cu124")
+how = "prebuilt CUDA wheel"
+if not gpu_ok():
+    nvcc = (glob.glob("/usr/local/cuda*/bin/nvcc") or ["nvcc"])[0]
+    env = dict(os.environ, CMAKE_ARGS="-DGGML_CUDA=on -DCMAKE_CUDA_ARCHITECTURES=75", FORCE_CMAKE="1", CUDACXX=nvcc,
+               PATH=os.path.dirname(nvcc) + ":" + os.environ.get("PATH", ""))
+    r = sh(sys.executable, "-m", "pip", "install", "--force-reinstall", "--no-cache-dir", "--no-binary", "llama-cpp-python",
+           "llama-cpp-python", env=env)
+    how = "built from source with CUDA (" + nvcc + ")"
+if not gpu_ok():  # never measure a GPU test on the CPU
+    json.dump({"passed": False, "tests": [], "error": "no CUDA build of llama.cpp", "pip": (r.stdout + r.stderr)[-2500:],
+               "summary": "setup failed: llama.cpp could not be built with CUDA (model not tested)"}, open("result.json", "w"))
+    raise SystemExit(0)
 try:
     import importlib, llama_cpp
     importlib.reload(llama_cpp)
@@ -356,6 +363,8 @@ def activate_gguf(repo: str, gguf_repo: str, max_tokens: int = 4096, max_hours: 
     code = ACTIVATE_GGUF % {"gguf_repo": gguf_repo, "file": file, "max_tokens": max_tokens, "n_ctx": n_ctx}
     rec = run("gguf-" + repo.split("/")[-1], code, max_hours=max_hours, ledger=ledger)
     r = rec["result"] or {"passed": False, "tests": [], "summary": f"job ended {rec['status']} without a result"}
+    if r.get("error") == "no CUDA build of llama.cpp":
+        return r  # the GPU setup failed, the model was not tested: nothing recorded against it
     r["strict"], r["gguf_file"] = True, file
     record_activation(repo, f"kaggle-gguf:{gguf_repo}", r)
     return r
