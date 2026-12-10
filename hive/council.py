@@ -251,6 +251,9 @@ class Council:
             except ProviderError as e:
                 self.observer_outcomes[name] = f"error: {str(e)[:200]}"
                 continue
+            finally:
+                if hasattr(prov, "unload"):
+                    prov.unload()
             if not text:
                 self.observer_outcomes[name] = "empty reply (unfinished thinking or nothing generated)"
             elif "NOTHING TO ADD" in text.upper()[:40]:

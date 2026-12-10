@@ -49,6 +49,13 @@ class LocalModel(Provider):
             self._llm = Llama(model_path=self.path, n_ctx=self.n_ctx, n_threads=os.cpu_count(), verbose=False)
         return self._llm
 
+    def unload(self) -> None:
+        """Free the model's RAM (observers run one after another, so only one is held at a time)."""
+        with self._lock:
+            self._llm = None
+            import gc
+            gc.collect()
+
     def complete(self, system: str, user: str, *, max_tokens: int = 700, role: str = "") -> Reply:
         budget = (self.n_ctx - max_tokens - 200) * 3  # ~3 characters per token, keep room for the reply
         if len(system) + len(user) > budget:

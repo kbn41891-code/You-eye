@@ -106,3 +106,12 @@ def test_every_observer_outcome_is_recorded(led):
     out = q.data["observer_outcomes"]
     assert out["silent"] == "nothing to add" and out["empty"].startswith("empty") and out["helper"] == "note"
     assert out["broken"].startswith("error: ") and "crashed" in out["broken"]
+
+
+def test_observers_are_unloaded_after_their_turn(led):
+    freed = []
+    class Unloading(ScriptedProvider):
+        def unload(self): freed.append(self.model if hasattr(self, "model") else "x")
+    obs = [("o1", Unloading("o1", lambda r, s, u: "note one")), ("o2", Unloading("o2", lambda r, s, u: "NOTHING TO ADD"))]
+    Council([mind("a"), mind("b")], synth("Mind 1"), debate_rounds=1, observers=obs, ledger=led).ask("Q?")
+    assert len(freed) == 2
