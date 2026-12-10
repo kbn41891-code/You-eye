@@ -69,3 +69,12 @@ def test_purchase_tripwire_locks_until_creator_unlocks(mk):
         m.credits()
     with pytest.raises(SpendingGuard, match="locked"):
         m.run("hello")
+
+
+def test_omitted_zero_fields(mk):
+    fake = FakeManus({"refresh_credits": 297, "free_credits": 466})  # Manus leaves out fields that are 0
+    m = mk(fake)
+    m.credits(); m.credits()
+    fake.credits["addon_credits"] = 50
+    with pytest.raises(SpendingGuard, match="purchase"):
+        m.credits()

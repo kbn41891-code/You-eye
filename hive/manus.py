@@ -48,7 +48,12 @@ class SpendingGuard(Exception):
 
 def free_credits(c: dict) -> int:
     """Credits that cost nothing: refresh (daily/weekly), sign-up grants and live events."""
-    return int(c.get("refresh_credits", 0)) + int(c.get("free_credits", 0)) + int(c.get("event_credits", 0))
+    return _n(c, "refresh_credits") + _n(c, "free_credits") + _n(c, "event_credits")
+
+
+def _n(c: dict, k: str) -> int:
+    """Manus omits fields that are zero."""
+    return int(c.get(k) or 0)
 
 
 class Manus:
@@ -98,13 +103,13 @@ class Manus:
     def credits(self) -> dict:
         c = self.call("/v2/usage.availableCredits")
         last = self._get("last_credits")
-        if last is not None and int(c.get("addon_credits", 0)) > int(last.get("addon_credits", 0)):
+        if last is not None and _n(c, "addon_credits") > _n(last, "addon_credits"):
             why = (f"purchased credits went up ({last.get('addon_credits')} -> {c.get('addon_credits')}): a purchase or "
                    "top-up happened. Check Manus billing; auto top-up must be off.")
             self._set("locked", why)
             self._log("LOCKED: purchase detected", detail=why)
             raise SpendingGuard(why)
-        self._set("last_credits", {k: c.get(k) for k in ("addon_credits", "periodic_credits", "total_credits",
+        self._set("last_credits", {k: _n(c, k) for k in ("addon_credits", "periodic_credits", "total_credits",
                                                           "refresh_credits", "free_credits", "event_credits")})
         return c
 
@@ -137,12 +142,15 @@ class Manus:
             task = self.call("/v2/task.detail", query=f"task_id={tid}")["task"]
             if task.get("status") in ("stopped", "error", "deleted", "waiting"):
                 break
-        used = int(task.get("credit_usage") or 0)
-        self.db.execute("INSERT INTO spend VALUES (?,?,?)", (time.strftime("%Y-%m-%d", time.gmtime()), tid, used))
-        self.db.commit()
         msgs = self.call("/v2/task.listMessages", query=f"task_id={tid}")
         after = self.credits()  # also runs the purchase tripwire
-        out = {"task_id": tid, "status": task.get("status"), "credits_used": used, "messages": msgs,
+        # The task's own figure can lag; the drop in free credits is counted too, whichever is larger.
+        used = max(int(task.get("credit_usage") or 0), free_credits(before) - free_credits(after))
+        self.db.execute("INSERT INTO spend VALUES (?,?,?)", (time.strftime("%Y-%m-%d", time.gmtime()), tid, used))
+        self.db.commit()
+        answer = next((m["assistant_message"]["content"] for m in msgs.get("messages", [])
+                       if m.get("type") == "assistant_message"), "")
+        out = {"task_id": tid, "answer": answer, "status": task.get("status"), "credits_used": used, "messages": msgs,
                "free_before": free_credits(before), "free_after": free_credits(after)}
         self._log(f"task {tid} {task.get('status')}, {used} credits", ok=True, task_id=tid, credits=used,
                   free_before=out["free_before"], free_after=out["free_after"])
