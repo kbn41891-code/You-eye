@@ -3041,27 +3041,36 @@
    "tests": [
     {
      "prompt": "What is 17 + 25? Reply with only the num",
-     "passed": false,
-     "answer": ""
+     "passed": true,
+     "answer": "42",
+     "new_tokens": 125,
+     "sampled": true,
+     "raw_tail": "required. But instructions say \"by default, no markdown formatting.\" But we can produce output as plain text.\n\nI'll produce the answer \"42\" as a plain number. We'll produce a final answer. We'll produce \"42\". We'll produce \"42\".\n\nI'll produce answer: \"42\".\n\nI'll produce final answer: \"42\".</think>42"
     },
     {
      "prompt": "Which is heavier, a kilogram of iron or ",
-     "passed": false,
-     "answer": ""
+     "passed": true,
+     "answer": "They weigh exactly the same.",
+     "new_tokens": 385,
+     "sampled": true,
+     "raw_tail": " produce answer: \"They weigh exactly the same.\"\n\nI'll produce answer: \"They weigh the same.\" That's the answer.\n\nI'll produce answer: \"Both weigh exactly one kilogram, so they weigh the same.\" I'll produce answer: \"They weigh the same.\"\n\nI'll produce final answer.</think>They weigh exactly the same."
     },
     {
      "prompt": "Write a JavaScript function named add th",
-     "passed": false,
-     "answer": ""
+     "passed": true,
+     "answer": "function add(a, b) {\n  return a + b;\n}",
+     "new_tokens": 449,
+     "sampled": true,
+     "raw_tail": " produce code snippet with code block. We'll produce code snippet.\n\nI'll produce code snippet below.\n\nI'll produce code snippet in code block. We'll produce code snippet.\n\nI'll produce code snippet.\n\nI'll produce code snippet.\n\nI'll produce code snippet.</think>function add(a, b) {\n  return a + b;\n}"
     }
    ],
-   "passed": false,
-   "load_s": 242.9,
-   "tokens_per_s": 7.3,
-   "peak_gpu_gb": 6.1,
+   "passed": true,
+   "load_s": 244.2,
+   "tokens_per_s": 10.9,
+   "peak_gpu_gb": 5.7,
    "where": "kaggle 2x T4, 4-bit",
    "max_tokens": 4096,
-   "summary": "0/3 tests, 7.3 tok/s on Kaggle T4 (4-bit), 6.1 GB GPU",
+   "summary": "3/3 tests, 10.9 tok/s on Kaggle T4 (4-bit), 5.7 GB GPU",
    "strict": true,
    "gguf_repo": "kaggle:microsoft/Phi-4-reasoning"
   }
