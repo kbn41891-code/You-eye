@@ -1,0 +1,128 @@
+"""Hive seats: local models as hive members, observer evaluation and promotion (spec 04 §§8-9;
+creator requirements 7 and 13).
+
+- `LocalModel`: a recruited GGUF model run in-process through llama.cpp (no server, no key), with the
+  same `complete()` interface as every other provider, so the council treats it like any mind.
+- `members(ledger)`: who sits where, from the ledger's permission entries: observers and full seats.
+- `evaluate(ledger, module)`: a measurable review of an observer's record, written to the ledger every
+  time (history is never overwritten). Promotion to a full seat needs ALL of:
+    * at least PROMOTE_MIN_COUNTED contributions that counted (used in a final answer, or endorsed by a
+      full member other than itself),
+    * over at least PROMOTE_MIN_QUESTIONS different questions,
+    * a usefulness rate (counted / all contributions) of at least PROMOTE_MIN_RATE,
+    * independent verification: endorsements from at least PROMOTE_MIN_ENDORSERS different full members,
+      or at least one contribution used in a final answer.
+  A promotion is a new permission entry pointing to the evidence; nothing earlier is changed.
+  Full members keep their seat while mentoring observers (their endorsements and rejections, with
+  reasons, are stored with each observer contribution as training feedback).
+"""
+from __future__ import annotations
+
+import json
+import os
+import re
+import threading
+from pathlib import Path
+
+from .providers import Provider, ProviderError, Reply
+
+ROOT = Path(__file__).resolve().parent.parent
+RECRUITS = ROOT / "registry" / "verification" / "recruits-latest.json"
+
+PROMOTE_MIN_COUNTED = 3
+PROMOTE_MIN_QUESTIONS = 2
+PROMOTE_MIN_RATE = 0.4
+PROMOTE_MIN_ENDORSERS = 2
+
+
+class LocalModel(Provider):
+    """A recruited GGUF model, loaded once and run in this process."""
+    name = "local"
+    _lock = threading.Lock()  # one local generation at a time: they share the CPU
+
+    def __init__(self, repo: str, path: str | Path, n_ctx: int = 8192):
+        self.model, self.path, self.n_ctx, self._llm = repo, str(path), n_ctx, None
+
+    def _load(self):
+        if self._llm is None:
+            from llama_cpp import Llama
+            self._llm = Llama(model_path=self.path, n_ctx=self.n_ctx, n_threads=os.cpu_count(), verbose=False)
+        return self._llm
+
+    def complete(self, system: str, user: str, *, max_tokens: int = 700, role: str = "") -> Reply:
+        budget = (self.n_ctx - max_tokens - 200) * 3  # ~3 characters per token, keep room for the reply
+        if len(system) + len(user) > budget:
+            user = user[: max(0, budget - len(system) - 200)] + "\n[... cut to fit this model's context ...]\n" + user[-200:]
+        with self._lock:
+            try:
+                r = self._load().create_chat_completion(
+                    messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
+                    max_tokens=min(max_tokens, 1200), temperature=0.2)
+            except Exception as e:
+                raise ProviderError(f"{self.model}: {type(e).__name__}: {e}") from e
+        raw = r["choices"][0]["message"]["content"] or ""
+        text = "" if ("<think>" in raw and "</think>" not in raw) else re.sub(r"<think>.*?</think>", "", raw, flags=re.S).strip()
+        return Reply(text, r["usage"]["prompt_tokens"], r["usage"]["completion_tokens"], self.model)
+
+
+def model_path(repo: str) -> Path | None:
+    """Where the activation test put this model's GGUF file (only models that passed are kept)."""
+    try:
+        act = json.loads(RECRUITS.read_text()).get("activations", {}).get(repo, {})
+    except (OSError, ValueError):
+        return None
+    if not act.get("passed"):
+        return None
+    p = act.get("path") or (Path.home() / "models" / act.get("gguf_repo", "").replace("/", "__") / act.get("file", ""))
+    return Path(p) if p and Path(p).is_file() else None
+
+
+def members(ledger) -> dict[str, list[str]]:
+    seats = ledger.seats()
+    return {"observer": sorted(m for m, s in seats.items() if s == "observer"),
+            "seat": sorted(m for m, s in seats.items() if s == "seat")}
+
+
+def local_members(ledger, seat: str) -> list[tuple[str, LocalModel]]:
+    """Local models that hold `seat` and are present on this machine."""
+    out = []
+    for repo in members(ledger)[seat]:
+        p = model_path(repo)
+        if p:
+            out.append((repo, LocalModel(repo, p)))
+    return out
+
+
+def stats(ledger, module: str) -> dict:
+    contribs = [e for e in ledger.entries("contribution") if e.actor == module]
+    counted = [e for e in contribs if e.data.get("counted")]
+    endorsers = {m for e in contribs for m in e.data.get("endorsed_by", []) if m != module}
+    return {"contributions": len(contribs), "counted": len(counted), "used": sum(1 for e in contribs if e.data.get("used")),
+            "questions": len({r for e in counted for r in e.refs}), "endorsers": sorted(endorsers),
+            "rate": round(len(counted) / len(contribs), 3) if contribs else 0.0, "evidence": [e.id for e in counted]}
+
+
+def evaluate(ledger, module: str, record: bool = True) -> dict:
+    """Review an observer against the promotion rules; promote if every rule is met."""
+    s = stats(ledger, module)
+    checks = {
+        f"at least {PROMOTE_MIN_COUNTED} contributions counted": s["counted"] >= PROMOTE_MIN_COUNTED,
+        f"over at least {PROMOTE_MIN_QUESTIONS} questions": s["questions"] >= PROMOTE_MIN_QUESTIONS,
+        f"usefulness rate at least {PROMOTE_MIN_RATE}": s["rate"] >= PROMOTE_MIN_RATE,
+        f"independently verified ({PROMOTE_MIN_ENDORSERS}+ endorsing members, or used in a final answer)":
+            len(s["endorsers"]) >= PROMOTE_MIN_ENDORSERS or s["used"] >= 1,
+    }
+    promote = all(checks.values()) and ledger.seats().get(module) == "observer"
+    result = {"module": module, "stats": s, "checks": checks, "promoted": promote}
+    if record:
+        ev = ledger.add("evidence", f"Seat evaluation {module}: {'PROMOTE' if promote else 'stays observer'} "
+                        f"({s['counted']}/{s['contributions']} counted, {s['questions']} questions)",
+                        division="training", actor="hive.seats", actor_type="system",
+                        refs=s["evidence"][-20:], data={"stats": s, "checks": checks})
+        if promote:
+            ledger.grant_seat(module, "seat", f"Met every promotion rule (evaluation #{ev.id})")
+    return result
+
+
+def evaluate_all(ledger) -> list[dict]:
+    return [evaluate(ledger, m) for m in members(ledger)["observer"] if stats(ledger, m)["contributions"]]

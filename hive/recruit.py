@@ -175,6 +175,13 @@ TRUSTED_QUANTIZERS = ("unsloth", "bartowski", "lmstudio-community", "ggml-org", 
 def find_gguf(api, repo: str) -> str | None:
     author, base = repo.split("/")
     want = _norm(base)
+    for guess in (f"{author}/{base}-GGUF", f"unsloth/{base}-GGUF", f"bartowski/{author}_{base}-GGUF",
+                  f"bartowski/{base}-GGUF", f"lmstudio-community/{base}-GGUF", f"ggml-org/{base}-GGUF"):
+        try:
+            api.model_info(guess)
+            return guess
+        except Exception:
+            continue
     try:
         found = list(api.list_models(search=base, sort="downloads", limit=40))
     except Exception:
@@ -331,7 +338,8 @@ def activate(gguf_repo: str, quant: str = "Q4_K_M", max_gb: float = 6.0) -> dict
         results.append({"prompt": prompt[:40], "passed": bool(ok(text)), "answer": text[:160]})
     rss_gb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6
     passed = sum(r["passed"] for r in results)
-    rec = {"file": pick.rfilename, "gb": round((pick.size or 0) / 1e9, 2), "load_s": round(load_s, 1),
+    del llm
+    rec = {"file": pick.rfilename, "path": path, "gb": round((pick.size or 0) / 1e9, 2), "load_s": round(load_s, 1),
            "tokens_per_s": round(toks / gen_s, 1) if gen_s else None, "peak_ram_gb": round(rss_gb, 1),
            "tests": results, "passed": passed == len(results),
            "summary": f"{passed}/{len(results)} tests, {round(toks / gen_s, 1) if gen_s else '?'} tok/s on CPU, {round(rss_gb, 1)} GB RAM",
@@ -352,15 +360,136 @@ def record_activation(base_repo: str, gguf_repo: str, rec: dict):
     led.close()
 
 
+def activate_all(max_gb: float = 9.0, keep_failed: bool = False) -> list[dict]:
+    """Test every class A text/coding candidate that has a trusted GGUF build and fits this machine.
+    Results (passes AND failures) go to the ledger; weights of models that fail are deleted to save disk."""
+    data, done = load(), []
+    acts = data.get("activations", {})
+    todo = [m for m in data.get("models", []) if m["class"] == "A" and m["category"] in ("reasoning", "coding")
+            and m.get("params_b") and m["params_b"] * 0.6 <= max_gb]
+    todo.sort(key=lambda m: m["params_b"])  # smallest and most efficient first
+    for m in todo:
+        if m["repo"] in acts and acts[m["repo"]].get("strict"):
+            continue
+        gguf = m.get("gguf") or find_gguf(_api(), m["repo"])
+        if not gguf:
+            _record_failure(m["repo"], "no trusted GGUF build found")
+            done.append({"repo": m["repo"], "result": "no trusted GGUF build"})
+            continue
+        # Each test runs in its own process: honest peak-RAM figures, and a crash (unsupported
+        # architecture, out of memory) cannot take the batch down with it.
+        import subprocess
+        try:
+            p = subprocess.run([sys.executable, "-m", "hive.recruit", "activate-one", gguf, "--max-gb", str(max_gb)],
+                               capture_output=True, text=True, timeout=3600, cwd=ROOT)
+            out = p.stdout[p.stdout.index("{"):p.stdout.rindex("}") + 1] if p.returncode == 0 else ""
+            rec = json.loads(out) if out else None
+            why = None if rec else (p.stderr.strip().splitlines() or [f"exit code {p.returncode}"])[-1]
+        except subprocess.TimeoutExpired:
+            rec, why = None, "timed out after 60 minutes"
+        if rec is None:
+            _record_failure(m["repo"], why, gguf)
+            done.append({"repo": m["repo"], "result": f"failed: {why[:80]}"})
+            continue
+        rec["strict"] = True
+        record_activation(m["repo"], gguf, rec)
+        done.append({"repo": m["repo"], "result": rec["summary"]})
+        if not rec["passed"] and not keep_failed:
+            Path(rec["path"]).unlink(missing_ok=True)
+        print(m["repo"], rec["summary"], flush=True)
+    report()
+    return done
+
+
+def _record_failure(repo: str, why: str, gguf: str | None = None):
+    data = load()
+    data.setdefault("activations", {})[repo] = {"passed": False, "summary": why[:120], "gguf_repo": gguf,
+                                                "strict": True, "date": time.strftime("%Y-%m-%d")}
+    OUT.write_text(json.dumps(data, indent=1))
+    from memory.ledger import default_ledger
+    led = default_ledger()
+    led.add("failure", f"Activation failed {repo}: {why[:150]}", division="training", actor="hive.recruit",
+            actor_type="system", data={"repo": repo, "gguf": gguf})
+    led.close()
+    print(repo, "FAILED:", why[:150], flush=True)
+
+
+def discover(per_org: int = 15, max_new: int = 25, activate_n: int = 2, max_gb: float = 9.0) -> dict:
+    """Find candidates the hive does not know yet: recent and popular models from the official publishers
+    already trusted, checked with the same rules as the scan. Small class A text models are activation-tested
+    straight away; any that pass join as observers. Everything found is recorded, including rejects."""
+    api, data = _api(), load()
+    known = {m.get("repo") for m in data.get("models", [])} | {d.get("repo") for d in data.get("discovered", [])}
+    cat_of = {"text-generation": "reasoning", "image-text-to-text": "vision", "text-to-image": "image",
+              "text-to-speech": "audio", "automatic-speech-recognition": "audio", "image-to-3d": "3d",
+              "text-to-video": "video", "image-to-video": "video"}
+    orgs = sorted({a for _, _, a, _ in MODELS})
+    new = []
+    for org in orgs:
+        try:
+            listed = list(api.list_models(author=org, sort="last_modified", limit=per_org))
+        except Exception:
+            continue
+        taken = 0
+        for m in listed:
+            if len(new) >= max_new or taken >= max(1, max_new // len(orgs) + 1):
+                break  # spread the search across every trusted publisher
+            if m.id in known or m.pipeline_tag not in cat_of or any(q in m.id.lower() for q in QUANT_MARKERS):
+                continue
+            known.add(m.id)
+            taken += 1
+            c = check_model(api, m.id.split("/")[1], cat_of[m.pipeline_tag], org, m.id.split("/")[1])
+            c["discovered"] = time.strftime("%Y-%m-%d")
+            new.append(c)
+            print(f"new {c['class']} {m.id:<55} {c.get('license', '')} {c.get('hardware', '')}", flush=True)
+    data = load()
+    data.setdefault("discovered", []).extend(new)
+    OUT.write_text(json.dumps(data, indent=1))
+    from memory.ledger import default_ledger
+    led = default_ledger()
+    led.add("evidence", f"Recruiter discovery: {len(new)} new candidates ({sum(c['class'] == 'A' for c in new)} class A)",
+            division="training", actor="hive.recruit", actor_type="system", data={"repos": [c.get("repo") for c in new]})
+    led.close()
+    small = [c for c in new if c["class"] == "A" and c["category"] == "reasoning" and c.get("params_b")
+             and c["params_b"] * 0.6 <= max_gb]
+    small.sort(key=lambda c: c["params_b"])
+    tested = []
+    for c in small[:activate_n]:
+        gguf = find_gguf(api, c["repo"])
+        if not gguf:
+            _record_failure(c["repo"], "no trusted GGUF build found")
+            continue
+        import subprocess
+        p = subprocess.run([sys.executable, "-m", "hive.recruit", "activate-one", gguf, "--max-gb", str(max_gb)],
+                           capture_output=True, text=True, timeout=3600, cwd=ROOT)
+        if p.returncode != 0:
+            _record_failure(c["repo"], (p.stderr.strip().splitlines() or ["failed"])[-1], gguf)
+            continue
+        rec = json.loads(p.stdout[p.stdout.index("{"):p.stdout.rindex("}") + 1]); rec["strict"] = True
+        record_activation(c["repo"], gguf, rec)
+        tested.append((c["repo"], rec["summary"]))
+    return {"new": len(new), "class_a": sum(c["class"] == "A" for c in new), "tested": tested}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m hive.recruit")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("scan"); sub.add_parser("report")
+    aa = sub.add_parser("activate-all"); aa.add_argument("--max-gb", type=float, default=9.0)
+    dv = sub.add_parser("discover"); dv.add_argument("--max-new", type=int, default=25); dv.add_argument("--activate", type=int, default=2)
+    ao = sub.add_parser("activate-one"); ao.add_argument("gguf"); ao.add_argument("--max-gb", type=float, default=9.0)
     a = sub.add_parser("activate"); a.add_argument("base_repo"); a.add_argument("--gguf"); a.add_argument("--quant", default="Q4_K_M")
     args = ap.parse_args(argv)
     if args.cmd == "scan":
         data = scan()
         print("report:", report(data))
+    elif args.cmd == "discover":
+        print(json.dumps(discover(max_new=args.max_new, activate_n=args.activate), indent=1))
+    elif args.cmd == "activate-one":  # test only, no recording (the batch records)
+        print(json.dumps(activate(args.gguf, max_gb=args.max_gb)))
+    elif args.cmd == "activate-all":
+        for d in activate_all(args.max_gb):
+            print(d)
     elif args.cmd == "report":
         print("report:", report())
     elif args.cmd == "activate":
@@ -368,6 +497,7 @@ def main(argv=None):
         if not gguf:
             sys.exit("no GGUF build known for this repo; pass --gguf")
         rec = activate(gguf, args.quant)
+        rec["strict"] = True
         print(json.dumps(rec, indent=1))
         record_activation(args.base_repo, gguf, rec)
         report()

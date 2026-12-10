@@ -14,12 +14,22 @@ How it works
 4. Continuity: the conversation is kept, so follow-ups work, and every exchange (with each mind's
    answer) is stored in shared memory.
 
+5. Debate (optional, `debate_rounds`): minds see each other's positions and argue until every mind
+   agrees, nobody changes position, or the round cap. The answer is built from the final positions.
+6. Observer seats (optional, `observers`): recruited models in observation-only seats see the whole
+   debate and may add findings: challenges, weaknesses, improvements. Full members review every
+   observer note (endorse or reject, with a reason: this is the observers' training feedback). An
+   observer note influences the answer only if a full member endorses it or the final answer uses it.
+7. Ledger (optional, `ledger`): the question, every member's contribution (used? endorsed by whom?)
+   and the reviews are recorded; observers are then evaluated for promotion (hive/seats.py).
+
 Only free models are used (those that passed `python -m hive.pool check`).
 """
 from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import time
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
@@ -49,6 +59,25 @@ Write ONE answer, in the first person plural ("we"), as a single coherent mind:
 - The creator reads on a phone: be concise and lead with the answer. Plain text and simple markdown only:
   no LaTeX, no tables wider than three columns."""
 
+DEBATE_SYSTEM = MIND_SYSTEM + """
+This is a debate between independent minds. You see your current position, the other minds' positions and any
+OBSERVER NOTES from trainee models. Make your strongest points; point out concrete flaws in the other positions and
+your own; concede where another is right; do not agree just to agree. Then give your updated position (under 220 words).
+Review EVERY observer note on its own line, judging it strictly on its merit:
+O<number>: endorse|reject - <one-sentence reason>
+End with exactly these two lines:
+CHANGED: yes or no
+VERDICT: agree or disagree (with where the group is converging)"""
+
+OBSERVER_SYSTEM = """You hold an OBSERVER seat in the You-eye hive: a trainee model watching a debate between senior AI minds.
+Read the question, the project memory and their answers. Contribute only what adds value: a factual error you can
+show, a weakness or risk they missed, a better idea, or a check that should be run. Be specific and short (under 120 words).
+If you have nothing that adds value, reply exactly: NOTHING TO ADD"""
+
+CREDIT_RULE = """
+After the answer add one final line listing whose input the answer actually used, by label:
+USED: Mind 1, Mind 3, O1   (or USED: none)"""
+
 
 @dataclass
 class Turn:
@@ -57,6 +86,10 @@ class Turn:
     minds: dict = field(default_factory=dict)  # mind name -> its own answer
     failed: dict = field(default_factory=dict)
     seconds: float = 0.0
+    rounds: list = field(default_factory=list)       # debate rounds: [{mind: position}]
+    observers: dict = field(default_factory=dict)    # observer -> {"note", "endorsed_by", "rejected_by", "used"}
+    used: list = field(default_factory=list)         # labels the final answer credited
+    stop: str = ""
 
 
 def default_minds(n: int = 4) -> list[tuple[str, Provider]]:
@@ -103,11 +136,23 @@ def default_synth() -> Provider:
     return GeminiProvider(DEFAULT_CHAIN)
 
 
+def split_used(raw: str) -> tuple[str, list[str]]:
+    """Separate the synthesis's USED credit line from the answer."""
+    used = []
+    def grab(m):
+        used.extend(x.strip() for x in m.group(1).split(",") if x.strip() and x.strip().lower() != "none")
+        return ""
+    body = re.sub(r"^[ \t*_]*USED[*_]*:[*_]*[ \t]*(.*)$", grab, raw, flags=re.I | re.M).strip()
+    return body, [re.sub(r"[^\w ]", "", u).strip() for u in used]
+
+
 class Council:
     def __init__(self, minds: list[tuple[str, Provider]], synth: Provider, memory=None,
                  session: str | None = None, history_turns: int = 6, timeout: float = 900,
-                 quorum: int | None = None, grace: float = 20):
+                 quorum: int | None = None, grace: float = 20, debate_rounds: int = 0,
+                 observers: list[tuple[str, Provider]] | None = None, ledger=None):
         self.minds, self.synth, self.memory = minds, synth, memory
+        self.debate_rounds, self.observers, self.ledger = debate_rounds, list(observers or []), ledger
         self.timeout, self.history_turns = timeout, history_turns
         # Default: wait for every mind (quorum = all). A smaller quorum stops waiting `grace` seconds
         # after that many have answered; only for experiments that measure the effect.
@@ -162,21 +207,116 @@ class Council:
         pool.shutdown(wait=False, cancel_futures=True)
         if not answers:
             raise ProviderError("no mind could answer: " + "; ".join(f"{k}: {v}" for k, v in failed.items()))
-        if len(answers) == 1:
-            answer = next(iter(answers.values()))
+        labels = {name: f"Mind {i + 1}" for i, name in enumerate(answers)}
+        notes = self._observe(user, answers, labels)
+        rounds, position, stop = self._debate(user, answers, notes) if (self.debate_rounds or notes) and len(answers) > 1 \
+            else ([], dict(answers), "")
+        olabels = {o: f"O{i + 1}" for i, o in enumerate(notes)}
+        if len(answers) == 1 and not notes:
+            answer, used = next(iter(answers.values())), [labels[next(iter(answers))]]
         else:
-            numbered = "\n\n".join(f"--- Mind {i + 1} ---\n{a}" for i, a in enumerate(answers.values()))
+            block = "\n\n".join(f"--- {labels[n]} first answer ---\n{a}" + (f"\n--- {labels[n]} final position ---\n{position[n]}"
+                                  if position[n] != a else "") for n, a in answers.items())
+            for o, info in notes.items():
+                block += (f"\n\n--- {olabels[o]} (observer note; endorsed by {len(info['endorsed_by'])}, "
+                          f"rejected by {len(info['rejected_by'])}) ---\n{info['note']}")
             synth_user = (f"PROJECT MEMORY:\n{context}\n\nCONVERSATION SO FAR:\n{convo}\n\n"
-                          f"CREATOR'S MESSAGE:\n{question}\n\nINDEPENDENT ANSWERS:\n{numbered}")
+                          f"CREATOR'S MESSAGE:\n{question}\n\nTHE HIVE:\n{block}"
+                          + (f"\n\nDEBATE: {len(rounds)} round(s), {stop}" if rounds else ""))
             try:
-                answer = self.synth.complete(SYNTH_SYSTEM, synth_user, max_tokens=4000).text.strip()
+                raw = self.synth.complete(SYNTH_SYSTEM + CREDIT_RULE, synth_user, max_tokens=4000).text.strip()
+                answer, used = split_used(raw)
             except ProviderError as e:  # synthesis down: say so, give the best single answer
                 failed["synthesis"] = str(e)[:160]
                 answer = max(answers.values(), key=len) + "\n\n(Merging failed; this is one mind's answer.)"
-        turn = Turn(question, answer, answers, failed, round(time.time() - t0, 1))
+                used = []
+        for o, info in notes.items():
+            info["used"] = olabels[o] in used
+        turn = Turn(question, answer, answers, failed, round(time.time() - t0, 1), rounds, notes, used, stop)
+        if self.ledger is not None:
+            self._record(turn, labels, olabels)
         self.history.append(turn)
         self._save(turn)
         return turn
+
+    def _observe(self, user: str, answers: dict, labels: dict) -> dict:
+        """Observer seats read the whole exchange and may add a note. One at a time (they share the CPU)."""
+        notes = {}
+        if not self.observers:
+            return notes
+        shown = "\n\n".join(f"--- {labels[n]} ---\n{a[:1500]}" for n, a in answers.items())
+        for name, prov in self.observers:
+            try:
+                text = prov.complete(OBSERVER_SYSTEM, f"{user}\n\nTHE SENIOR MINDS' ANSWERS:\n{shown}", max_tokens=600).text.strip()
+            except ProviderError:
+                continue
+            if text and "NOTHING TO ADD" not in text.upper()[:40]:
+                notes[name] = {"note": text, "endorsed_by": [], "rejected_by": [], "reviews": {}, "used": False}
+        return notes
+
+    def _debate(self, user: str, answers: dict, notes: dict):
+        """Rounds until verdict, no movement, or the cap. Observer notes are reviewed in every round."""
+        position, rounds, stop = dict(answers), [], ""
+        olabels = {o: f"O{i + 1}" for i, o in enumerate(notes)}
+        obs_block = "\n\n".join(f"--- {olabels[o]} ---\n{info['note']}" for o, info in notes.items())
+        cap = max(self.debate_rounds, 1)
+        for rnd in range(1, cap + 1):
+            said, changed, agree = {}, 0, 0
+
+            def argue(name, prov):
+                others = "\n\n".join(f"--- Another mind ---\n{p}" for n, p in position.items() if n != name)
+                return name, prov.complete(DEBATE_SYSTEM, f"{user}\n\nDEBATE ROUND {rnd}.\nYOUR CURRENT POSITION:\n{position[name]}"
+                                           f"\n\nTHE OTHER MINDS' POSITIONS:\n{others}"
+                                           + (f"\n\nOBSERVER NOTES (review each):\n{obs_block}" if obs_block else ""),
+                                           max_tokens=2000).text.strip()
+            live = [(n, p) for n, p in self.minds if n in position]
+            with ThreadPoolExecutor(max_workers=len(live)) as pool:
+                for f in [pool.submit(argue, n, p) for n, p in live]:
+                    try:
+                        name, text = f.result(timeout=self.timeout)
+                    except Exception:
+                        continue
+                    if not text:
+                        continue
+                    changed += bool(re.search(r"CHANGED\W*yes", text, re.I))
+                    agree += bool(re.search(r"VERDICT\W*agree", text, re.I))
+                    for o, lab in olabels.items():
+                        m = re.search(rf"^\W*{lab}\W+(endorse|reject)\w*\W*(.*)$", text, re.I | re.M)
+                        if m:
+                            notes[o]["reviews"][name] = f"{m.group(1).lower()}: {m.group(2).strip()[:200]}"
+                    said[name] = re.sub(r"^\W*(CHANGED|VERDICT|O\d+)\b.*$", "", text, flags=re.I | re.M).strip()
+            position.update(said)
+            rounds.append(said)
+            if len(said) < 2:
+                stop = "too few minds answering"
+            elif agree == len(said):
+                stop = f"verdict reached in round {rnd}"
+            elif changed == 0:
+                stop = f"no new ground in round {rnd}"
+            elif rnd == cap:
+                stop = f"stopped at the {cap}-round cap"
+            if stop:
+                break
+        for info in notes.values():  # latest review from each member counts
+            info["endorsed_by"] = sorted(n for n, r in info["reviews"].items() if r.startswith("endorse"))
+            info["rejected_by"] = sorted(n for n, r in info["reviews"].items() if r.startswith("reject"))
+        return rounds, position, stop
+
+    def _record(self, turn: Turn, labels: dict, olabels: dict) -> None:
+        """Question, contributions, reviews and seat evaluations go into the permanent ledger."""
+        from . import seats
+        led = self.ledger
+        q = led.add("evidence", f"Hive question: {turn.question[:120]}", division="think_tank", actor="hive.council",
+                    actor_type="system", body=turn.answer[:8000],
+                    data={"minds": list(turn.minds), "observers": list(turn.observers), "used": turn.used,
+                          "rounds": len(turn.rounds), "stop": turn.stop, "seconds": turn.seconds})
+        for name, first in turn.minds.items():
+            led.contribution(name, q.id, used=labels[name] in turn.used, seat="seat", detail=first[:4000])
+        for o, info in turn.observers.items():
+            reviews = "\n".join(f"- {m}: {r}" for m, r in info["reviews"].items()) or "(not reviewed)"
+            led.contribution(o, q.id, used=info["used"], endorsed_by=info["endorsed_by"], seat="observer",
+                             detail=f"NOTE:\n{info['note'][:3000]}\n\nREVIEWS BY FULL MEMBERS:\n{reviews}")
+        seats.evaluate_all(led)
 
     def _save(self, turn: Turn) -> None:
         if self.session_file:
@@ -201,21 +341,34 @@ def main(argv=None) -> int:
     ap.add_argument("--session", default="default", help="conversation name (kept between runs)")
     ap.add_argument("--show-minds", action="store_true")
     ap.add_argument("--no-memory", action="store_true")
+    ap.add_argument("--debate", type=int, default=3, help="max debate rounds (0 = answer and merge only)")
+    ap.add_argument("--no-seats", action="store_true", help="leave out recruited local models and the ledger")
     a = ap.parse_args(argv)
     memory = None
     if not a.no_memory:
         from memory import Memory, default_embedder, default_store
         root = REPO / ".memory"
         memory = Memory(root, default_embedder(), default_store(root))
-    council = Council(default_minds(a.minds), default_synth(), memory, a.session)
-    print("Minds: " + ", ".join(n for n, _ in council.minds), file=sys.stderr)
+    minds, observers, ledger = default_minds(a.minds), [], None
+    if not a.no_seats:
+        from memory.ledger import default_ledger
+        from . import seats
+        ledger = default_ledger()
+        minds += seats.local_members(ledger, "seat")         # promoted local models are full minds
+        observers = seats.local_members(ledger, "observer")  # trainees watch and may add notes
+    council = Council(minds, default_synth(), memory, a.session, debate_rounds=a.debate, observers=observers, ledger=ledger)
+    print("Minds: " + ", ".join(n for n, _ in council.minds)
+          + (" | Observers: " + ", ".join(n for n, _ in observers) if observers else ""), file=sys.stderr)
 
     def show(turn: Turn):
         print(turn.answer)
         if a.show_minds:
             for n, ans in turn.minds.items():
                 print(f"\n--- {n} ---\n{ans}")
-        note = f"({len(turn.minds)} minds, {turn.seconds}s"
+        for o, info in turn.observers.items():
+            print(f"\n[observer {o}] used={info['used']} endorsed by {info['endorsed_by'] or 'nobody'}"
+                  f" rejected by {info['rejected_by'] or 'nobody'}\n{info['note'][:400]}", file=sys.stderr)
+        note = f"({len(turn.minds)} minds, {len(turn.rounds)} debate rounds {turn.stop}, {turn.seconds}s"
         note += f"; not answering: {', '.join(turn.failed)})" if turn.failed else ")"
         print(note, file=sys.stderr)
 

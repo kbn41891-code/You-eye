@@ -60,3 +60,34 @@ def test_hardware_estimates():
     assert recruit.hardware("reasoning", 3.0, 6).startswith("cpu here")
     assert recruit.hardware("reasoning", 24.0, 48).startswith("high-VRAM")
     assert recruit.hardware("image", None, 12).startswith("GPU")
+
+
+def test_discover_spreads_across_publishers_checks_and_records(tmp_path, monkeypatch):
+    out = tmp_path / "recruits.json"
+    out.write_text('{"models": [{"repo": "acme/Known-1B"}]}')
+    monkeypatch.setattr(recruit, "OUT", out)
+    monkeypatch.setattr(recruit, "MODELS", [("A", "reasoning", "acme", "x"), ("B", "reasoning", "beta", "y")])
+    listed = {"acme": [("acme/Known-1B", "text-generation"), ("acme/New-1B", "text-generation"), ("acme/New-2B", "text-generation"),
+                       ("acme/New-3B", "text-generation"), ("acme/New-1B-GGUF", "text-generation"), ("acme/Robot", "robotics")],
+              "beta": [("beta/Fresh-1B", "text-generation")]}
+
+    class Hub:
+        def list_models(self, author=None, search=None, sort=None, limit=None):
+            rows = listed.get(author, []) if author else []
+            if search:
+                rows = [r for r in rows if recruit._norm(search) in recruit._norm(r[0])]
+            return [NS(id=i, pipeline_tag=t) for i, t in rows]
+
+        def model_info(self, repo, files_metadata=False):
+            return info(lic="mit" if repo != "acme/New-2B" else "cc-by-nc-4.0")
+    monkeypatch.setattr(recruit, "_api", lambda: Hub())
+    import memory.ledger as L
+    monkeypatch.setattr(L, "default_ledger", lambda root=None: L.Ledger(tmp_path / "led.sqlite"))
+    r = recruit.discover(max_new=4, activate_n=0)
+    found = {d["repo"]: d["class"] for d in recruit.load()["discovered"]}
+    assert "beta/Fresh-1B" in found                       # the second publisher is reached, not starved
+    assert "acme/Known-1B" not in found and "acme/Robot" not in found and "acme/New-1B-GGUF" not in found
+    assert r["new"] == len(found) <= 4
+    led = L.Ledger(tmp_path / "led.sqlite")
+    assert led.entries("evidence")[0].title.startswith("Recruiter discovery")
+    led.close()

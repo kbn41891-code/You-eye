@@ -77,6 +77,7 @@
   <button type="button" data-mode="tank">Think tank</button>
   <button type="button" data-mode="hive">Hive</button>
   <button type="button" data-mode="quick">Quick</button>
+  <button type="button" data-mode="cloud">☁ Cloud</button>
 </div>
 <div id="modehint"></div>
 <form id="ask">
@@ -188,6 +189,7 @@ const HIVE = (() => {
     tank: "All minds answer, then debate round after round until they reach a verdict or stop gaining ground, then one final take. Most careful: several minutes.",
     hive: "All minds answer, then reply as one.",
     quick: "One fast mind. For simple things.",
+    cloud: "The cloud hive: its minds plus the recruited models with observer seats. Encrypted. Answers only while a cloud session is running.",
   };
 
   const usage = { calls: {}, tokens: {}, failures: {} };
@@ -460,7 +462,63 @@ Reply with JSON only: [{"title": "...", "objective": "one or two sentences", "us
       .sort((a, b) => b.score - a.score);
   }
 
-  return { ask, test, missions, available, MINDS, MODES, usage, splitTail };
+  // ---- Cloud hive over the encrypted relay (same scheme as hive/relay.py) ----
+  const RELAY = "https://ntfy.sh";
+  const enc = new TextEncoder();
+  const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+  const unb64 = (s) => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const hex = (buf) => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+  async function relayKeys(secretHex) {
+    const raw = Uint8Array.from(secretHex.match(/../g).map(h => parseInt(h, 16)));
+    const hk = await crypto.subtle.importKey("raw", raw, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    const mac = (label) => crypto.subtle.sign("HMAC", hk, enc.encode(label));
+    const key = await crypto.subtle.importKey("raw", await mac("youeye-relay-key"), "AES-GCM", false, ["encrypt", "decrypt"]);
+    return { key, req: "yeh-" + hex(await mac("req")).slice(0, 32), resp: "yeh-" + hex(await mac("resp")).slice(0, 32) };
+  }
+  async function seal(k, payload) {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: enc.encode("youeye-v1") }, k.key, enc.encode(JSON.stringify(payload)));
+    return JSON.stringify({ v: 1, iv: b64(iv), ct: b64(ct) });
+  }
+  async function unseal(k, message) {
+    try {
+      const env = JSON.parse(message);
+      const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(env.iv), additionalData: enc.encode("youeye-v1") }, k.key, unb64(env.ct));
+      return JSON.parse(new TextDecoder().decode(pt));
+    } catch (e) { return null; }  // not made with our secret, or altered
+  }
+  async function cloudAsk(secretHex, question, history, onStatus = () => {}, waitMin = 45) {
+    if (!secretHex) throw new Error("This app copy has no cloud pairing yet.");
+    const k = await relayKeys(secretHex), t0 = Date.now();
+    const id = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(36)).join("").slice(0, 20).padEnd(10, "x");
+    const context = history.slice(-3).map(t => `Creator: ${t.q}\nHive: ${String(t.a).slice(0, 600)}`).join("\n").slice(0, 7000);
+    await fetch(`${RELAY}/${k.req}`, { method: "POST", body: await seal(k, { id, ts: Date.now() / 1000, type: "ask", question, mode: "tank", context }) });
+    const since = Math.floor(t0 / 1000) - 5;
+    while (Date.now() - t0 < waitMin * 60e3) {
+      onStatus(`Sent to the cloud hive. Waiting for its debate… (${Math.round((Date.now() - t0) / 1000)}s)`);
+      await sleep(10000);
+      let lines = [];
+      try { lines = (await (await fetch(`${RELAY}/${k.resp}/json?poll=1&since=${since}`)).text()).split("\n"); } catch (e) { continue; }
+      for (const line of lines) {
+        let ev; try { ev = JSON.parse(line); } catch { continue; }
+        if (ev.event !== "message") continue;
+        let body = ev.message;
+        if (ev.attachment) { try { body = await (await fetch(ev.attachment.url)).text(); } catch { continue; } }
+        const r = await unseal(k, body);
+        if (r && r.id === id) {
+          if (r.error) throw new Error("Cloud hive refused: " + r.error);
+          const minds = Object.fromEntries((r.minds || []).map(m => [m, "(answered in the cloud; full record in the ledger)"]));
+          for (const [o, info] of Object.entries(r.observers || {}))
+            minds[`👁 ${o} (observer)`] = `${info.note}\n\n${info.used ? "✅ used in the answer" : "not used"} · endorsed by ${(info.endorsed_by || []).join(", ") || "nobody"} · rejected by ${(info.rejected_by || []).join(", ") || "nobody"}`;
+          return { q: question, a: r.answer, mode: "cloud", minds, models: {}, debate: [], stop: r.stop ? `${r.rounds} rounds: ${r.stop}` : "",
+                   failed: r.failed || {}, seconds: Math.round((Date.now() - t0) / 1000), at: Date.now() };
+        }
+      }
+    }
+    throw new Error("No answer from the cloud hive. It answers only while a cloud session is running its relay.");
+  }
+
+  return { ask, test, missions, available, cloudAsk, seal, unseal, relayKeys, MINDS, MODES, usage, splitTail };
 })();
 if (typeof module !== "undefined") module.exports = HIVE;
 </script>
@@ -522,7 +580,7 @@ if (typeof module !== "undefined") module.exports = HIVE;
   }
   function bubble(cls, html) { const d = document.createElement("div"); d.className = `msg ${cls}`; d.innerHTML = html; log.appendChild(d);
     log.scrollTop = log.scrollHeight; return d; }
-  const MODE_NAME = { tank: "think tank", hive: "hive", quick: "quick" };
+  const MODE_NAME = { tank: "think tank", hive: "hive", quick: "quick", cloud: "cloud hive" };
   function renderTurn(t) {
     bubble("me", esc(t.q));
     const minds = Object.entries(t.minds || {});
@@ -532,7 +590,8 @@ if (typeof module !== "undefined") module.exports = HIVE;
       + (t.remember ? `<div class="note">💾 Saved to project memory: ${esc(t.remember)}</div>` : "")
       + (t.gap ? `<div class="note">🔎 Gap found, added to Missions: ${esc(t.gap)}</div>` : "")
       + `<div class="meta">${MODE_NAME[t.mode] || "hive"} · ${minds.length} mind${minds.length === 1 ? "" : "s"} answered`
-      + (debate.length ? ` · ${debate.length} debate round${debate.length === 1 ? "" : "s"}: ${esc(t.stop)}` : "") + ` · ${t.seconds}s`
+      + (debate.length ? ` · ${debate.length} debate round${debate.length === 1 ? "" : "s"}: ${esc(t.stop)}` : "")
+      + (t.mode === "cloud" && t.stop ? ` · ${esc(t.stop)}` : "") + ` · ${t.seconds}s`
       + (fails.length ? ` · not answering: ${esc(fails.map(([n]) => n).join(", "))}` : "") + `</div>`
       + `<div class="tools"><button type="button" data-act="speak">🔊 Read</button><button type="button" data-act="copy">Copy</button></div>`
       + (minds.length ? `<details><summary>Evidence: each mind's own answer</summary>${minds.map(([n, a]) =>
@@ -668,7 +727,8 @@ if (typeof module !== "undefined") module.exports = HIVE;
     bubble("me", esc(text));
     const status = bubble("hive", `<span class="status">Starting…</span><div class="meta">Keep this page open until the answer arrives.</div>`);
     try {
-      const turn = await HIVE.ask(text, { keys: effKeys(), rules, notes: p.notes, history: p.history, project: p.name, mode, enabled,
+      const turn = mode === "cloud" ? await HIVE.cloudAsk((window.HIVE_RELAY || {}).secret, text, p.history,
+          (s) => { status.querySelector(".status").textContent = s; }) : await HIVE.ask(text, { keys: effKeys(), rules, notes: p.notes, history: p.history, project: p.name, mode, enabled,
         onStatus: (s) => { status.querySelector(".status").textContent = s; } });
       if (turn.remember) p.notes.push({ text: turn.remember, by: "hive", at: Date.now() });
       if (turn.gap) { missions.push({ title: "Research: " + turn.gap.slice(0, 80), objective: turn.gap, score: 0, status: "proposed" }); store.set("hive.missions", missions); }
