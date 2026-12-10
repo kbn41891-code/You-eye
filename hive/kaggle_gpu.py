@@ -157,10 +157,11 @@ except Exception as e:
 """
 
 
-def activate(repo: str, max_tokens: int = 4096, max_hours: float = 2.0, ledger=None) -> dict:
-    """Run the standard activation test on Kaggle's GPU and record it like any recruit."""
+def activate(repo: str, max_tokens: int = 4096, max_hours: float = 2.0, ledger=None, weights: str | None = None) -> dict:
+    """Run the standard activation test on Kaggle's GPU and record it like any recruit. `weights`: another
+    repository with the same model in a format the T4 can load (e.g. an unquantized re-upload of FP8 weights)."""
     from .recruit import record_activation
-    rec = run("activate-" + repo.split("/")[-1], ACTIVATE % {"repo": repo, "max_tokens": max_tokens},
+    rec = run("activate-" + repo.split("/")[-1], ACTIVATE % {"repo": weights or repo, "max_tokens": max_tokens},
               max_hours=max_hours, ledger=ledger)
     r = rec["result"]
     if not r:
@@ -275,6 +276,88 @@ def activate_kind(repo: str, kind: str, max_hours: float = 2.0, ledger=None, ste
     r = rec["result"] or {"passed": False, "tests": [], "summary": f"job ended {rec['status']} without a result"}
     r["strict"], r["kind"] = True, kind
     record_activation(repo, f"kaggle:{repo}", r)
+    return r
+
+
+ACTIVATE_GGUF = r"""
+# Activation test of a GGUF build on Kaggle's 2x T4 with llama.cpp (CUDA), for models whose original weights the T4
+# cannot load (e.g. FP8). Same three strict tests. The largest build that fits the GPUs with room to work is used.
+import json, os, re, subprocess, sys, time, traceback
+GGUF_REPO, FILE, MAX_TOKENS, N_CTX = %(gguf_repo)r, %(file)r, %(max_tokens)d, %(n_ctx)d
+def sh(*a, **k):
+    return subprocess.run(list(a), capture_output=True, text=True, **k)
+try:
+    r = sh(sys.executable, "-m", "pip", "install", "-q", "llama-cpp-python",
+           "--extra-index-url", "https://abetlen.github.io/llama-cpp-python/whl/cu124")
+    import llama_cpp
+    if not llama_cpp.llama_supports_gpu_offload():
+        raise ImportError("CPU-only wheel")
+    how = "prebuilt CUDA wheel"
+except Exception:
+    env = dict(os.environ, CMAKE_ARGS="-DGGML_CUDA=on -DCMAKE_CUDA_ARCHITECTURES=75", FORCE_CMAKE="1")
+    r = sh(sys.executable, "-m", "pip", "install", "-q", "--force-reinstall", "--no-cache-dir", "llama-cpp-python", env=env)
+    how = "built from source with CUDA"
+try:
+    import importlib, llama_cpp
+    importlib.reload(llama_cpp)
+    from llama_cpp import Llama
+    from huggingface_hub import hf_hub_download
+    TESTS = [("What is 17 + 25? Reply with only the number.", lambda t: "42" in t),
+             ("Which is heavier, a kilogram of iron or a kilogram of feathers? Answer in one short sentence.",
+              lambda t: bool(re.search(r"same|equal|neither|both", t, re.I))),
+             ("Write a JavaScript function named add that returns the sum of its two arguments. Code only.",
+              lambda t: bool(re.search(r"function\s+add|add\s*=\s*\(|const add", t)))]
+    t0 = time.time()
+    path = hf_hub_download(GGUF_REPO, FILE)
+    llm = Llama(model_path=path, n_gpu_layers=-1, n_ctx=N_CTX, tensor_split=[0.5, 0.5], verbose=False)
+    load_s = time.time() - t0
+    results, toks, gen_s = [], 0, 0.0
+    for prompt, ok in TESTS:
+        t = time.time()
+        out = llm.create_chat_completion(messages=[{"role": "user", "content": prompt}], max_tokens=MAX_TOKENS, temperature=0.15)
+        gen_s += time.time() - t
+        toks += out["usage"]["completion_tokens"]
+        raw = out["choices"][0]["message"]["content"] or ""
+        text = "" if ("<think>" in raw and "</think>" not in raw) else re.sub(r"<think>.*?</think>", "", raw, flags=re.S).strip()
+        results.append({"prompt": prompt[:40], "passed": bool(ok(text)), "answer": text[:160]})
+    passed = sum(r["passed"] for r in results)
+    smi = sh("nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits").stdout.split()
+    json.dump({"tests": results, "passed": passed == len(results), "load_s": round(load_s, 1),
+               "tokens_per_s": round(toks / gen_s, 1) if gen_s else None,
+               "peak_gpu_gb": [round(int(x) / 1024, 1) for x in smi], "where": f"kaggle 2x T4, llama.cpp ({how}), {FILE}",
+               "summary": f"{passed}/{len(results)} tests, {round(toks / gen_s, 1) if gen_s else '?'} tok/s on Kaggle 2x T4 ({FILE})"},
+              open("result.json", "w"))
+except Exception as e:
+    json.dump({"passed": False, "tests": [], "error": f"{type(e).__name__}: {str(e)[:400]}", "trace": traceback.format_exc()[-1500:],
+               "pip": (r.stderr or "")[-800:], "summary": f"load or run failed: {type(e).__name__}: {str(e)[:160]}"},
+              open("result.json", "w"))
+"""
+
+GPU_GGUF_MAX_GB = 24.0  # 2x T4 = 32 GB; leave room for the context cache and compute buffers
+
+
+def pick_gpu_gguf(gguf_repo: str) -> str:
+    """The highest-quality single-file GGUF build that fits the two T4s with room to work."""
+    import os
+    os.environ.setdefault("HF_TOKEN", "proxy-injected")
+    from huggingface_hub import HfApi
+    files = [(f.rfilename, f.size or 0) for f in HfApi().model_info(gguf_repo, files_metadata=True).siblings
+             if f.rfilename.endswith(".gguf") and "mmproj" not in f.rfilename.lower() and "-of-" not in f.rfilename]
+    fit = [(n, f) for f, n in files if n <= GPU_GGUF_MAX_GB * 1e9]
+    if not fit:
+        raise RuntimeError(f"no single-file build of {gguf_repo} fits {GPU_GGUF_MAX_GB} GB")
+    return max(fit)[1]
+
+
+def activate_gguf(repo: str, gguf_repo: str, max_tokens: int = 4096, max_hours: float = 2.0, ledger=None,
+                  n_ctx: int = 16384) -> dict:
+    from .recruit import record_activation
+    file = pick_gpu_gguf(gguf_repo)
+    code = ACTIVATE_GGUF % {"gguf_repo": gguf_repo, "file": file, "max_tokens": max_tokens, "n_ctx": n_ctx}
+    rec = run("gguf-" + repo.split("/")[-1], code, max_hours=max_hours, ledger=ledger)
+    r = rec["result"] or {"passed": False, "tests": [], "summary": f"job ended {rec['status']} without a result"}
+    r["strict"], r["gguf_file"] = True, file
+    record_activation(repo, f"kaggle-gguf:{gguf_repo}", r)
     return r
 
 

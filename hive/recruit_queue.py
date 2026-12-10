@@ -17,7 +17,10 @@ QUEUE = ROOT / "registry" / "recruitment" / "queue.json"
 def status() -> list[dict]:
     from .recruit import load
     acts = load().get("activations", {})
-    return [{**it, "tested": bool(acts.get(it["repo"], {}).get("strict")),
+    def tested(it):
+        a = acts.get(it["repo"], {})
+        return bool(a.get("strict")) and (not it.get("gguf") or a.get("gguf_repo") == f"kaggle-gguf:{it['gguf']}")
+    return [{**it, "tested": tested(it),
              "result": acts.get(it["repo"], {}).get("summary")} for it in json.loads(QUEUE.read_text())["items"]]
 
 
@@ -29,7 +32,9 @@ def next_item(hours: float = 2.5) -> dict | None:
         return None
     it = todo[0]
     led = default_ledger()
-    if it["kind"] == "text":
+    if it.get("gguf"):
+        r = kaggle_gpu.activate_gguf(it["repo"], it["gguf"], 4096, hours, ledger=led)
+    elif it["kind"] == "text":
         r = kaggle_gpu.activate(it["repo"], 4096, hours, ledger=led)
     else:
         r = kaggle_gpu.activate_kind(it["repo"], it["kind"], hours, ledger=led)
