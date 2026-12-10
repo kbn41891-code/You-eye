@@ -302,11 +302,16 @@ if not gpu_ok():
     nvcc = (glob.glob("/usr/local/cuda*/bin/nvcc") or ["nvcc"])[0]
     env = dict(os.environ, CMAKE_ARGS="-DGGML_CUDA=on -DCMAKE_CUDA_ARCHITECTURES=75", FORCE_CMAKE="1", CUDACXX=nvcc,
                PATH=os.path.dirname(nvcc) + ":" + os.environ.get("PATH", ""))
-    r = sh(sys.executable, "-m", "pip", "install", "--force-reinstall", "--no-cache-dir", "--no-binary", "llama-cpp-python",
-           "llama-cpp-python", env=env)
+    r = sh(sys.executable, "-m", "pip", "install", "-v", "--force-reinstall", "--no-cache-dir", "--no-binary",
+           "llama-cpp-python", "llama-cpp-python", env=env)   # -v: keep the compiler's own error messages
     how = "built from source with CUDA (" + nvcc + ")"
 if not gpu_ok():  # never measure a GPU test on the CPU
-    json.dump({"passed": False, "tests": [], "error": "no CUDA build of llama.cpp", "pip": (r.stdout + r.stderr)[-2500:],
+    log = r.stdout + r.stderr
+    errs = [ln for ln in log.splitlines() if re.search(r"(?i)\berror\b|not found|unsupported", ln)][:40]
+    env_info = {"python": sys.version.split()[0], "nvcc": sh("bash", "-lc", "ls /usr/local/ | grep -i cuda; nvcc --version | tail -2").stdout,
+                "cmake": sh("cmake", "--version").stdout[:40] if os.path.exists("/usr/bin/cmake") else "no cmake"}
+    json.dump({"passed": False, "tests": [], "error": "no CUDA build of llama.cpp", "pip": log[-4000:], "error_lines": errs,
+               "env": env_info,
                "summary": "setup failed: llama.cpp could not be built with CUDA (model not tested)"}, open("result.json", "w"))
     raise SystemExit(0)
 try:
