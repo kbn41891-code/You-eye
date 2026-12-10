@@ -241,6 +241,24 @@ def send(secret: str, payload: dict, wait_s: float = 900) -> dict | None:
     return None
 
 
+KNOWLEDGE_SYNC_S = 3600
+
+
+def sync_knowledge() -> dict | None:
+    """Bring new records into the hive's knowledge base (memory/knowledge.py); failures are logged, never fatal."""
+    try:
+        from memory import Memory, default_embedder, default_store
+        from memory.knowledge import sync
+        from memory.ledger import default_ledger
+        root = ROOT / ".memory"
+        out = sync(Memory(root, default_embedder(), default_store(root)), default_ledger())
+        print(time.strftime("%H:%M:%S"), "knowledge synced:", json.dumps(out["sources"]), flush=True)
+        return out
+    except Exception as e:
+        print("knowledge sync error:", type(e).__name__, str(e)[:200], file=sys.stderr, flush=True)
+        return None
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m hive.relay")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -260,6 +278,7 @@ def main(argv=None):
     from memory.ledger import default_ledger
     w = Worker(secret, ledger=default_ledger())
     end = time.time() + a.hours * 3600
+    next_sync = time.time() + KNOWLEDGE_SYNC_S
     while True:
         try:
             n = w.run_once()
@@ -267,6 +286,9 @@ def main(argv=None):
                 print(time.strftime("%H:%M:%S"), f"answered {n}", flush=True)
         except Exception as e:  # relay hiccup: keep serving
             print("relay error:", type(e).__name__, str(e)[:120], file=sys.stderr, flush=True)
+        if time.time() > next_sync:  # keep the knowledge base current: new debates, answers and work
+            next_sync = time.time() + KNOWLEDGE_SYNC_S
+            sync_knowledge()
         if a.once or time.time() > end:
             break
         time.sleep(a.interval)

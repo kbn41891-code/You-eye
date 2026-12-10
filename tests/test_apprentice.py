@@ -32,3 +32,16 @@ def test_apprentice_sits_as_observer_with_its_adapter(tmp_path, monkeypatch):
     monkeypatch.setattr(apprentice, "current_adapter", lambda: lora)
     (name, m), = seats.local_members(led, "observer")
     assert name == apprentice.NAME and m.path == str(base) and m.lora == str(lora)
+
+
+def test_read_only_authors_are_never_training_targets(tmp_path):
+    led = Ledger(tmp_path / "l.sqlite")
+    q = led.add("evidence", "Hive question: Q?", data={"question": "Q?"})
+    led.contribution("member-a", q.id, used=True, seat="seat", detail="A")
+    led.contribution("gemini/gemini-3.8-flash", q.id, used=True, endorsed_by=["member-a", "member-b"], seat="observer",
+                     detail="NOTE:\nGemini note.\n\nREVIEWS BY FULL MEMBERS:\n- member-a: endorse - ok\n- member-b: endorse - ok")
+    led.contribution("Qwen/Qwen3-4B", q.id, used=True, endorsed_by=["member-a", "member-b"], seat="observer",
+                     detail="NOTE:\nQwen note.\n\nREVIEWS BY FULL MEMBERS:\n- member-a: endorse - ok\n- member-b: endorse - ok")
+    data = apprentice.training_data(led)
+    assert [e["messages"][-1]["content"] for e in data["sft"]] == ["Qwen note."] and data["skipped_read_only"] == 1
+    assert "completion_only_loss=True" in apprentice.TRAIN_JOB

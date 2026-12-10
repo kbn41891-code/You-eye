@@ -5,6 +5,8 @@ Tools, all free and keyless:
   OPEN: <url>            read any public web page (read-only GET, text only, trimmed)
   RUN_JS: <code>         run a short JavaScript snippet in Node (10 s limit, temporary folder, no file-system access
                          outside it) with internet access through a gatekeeper
+  LOOKUP: <query>        the hive's knowledge base (memory/knowledge.py): every debate, every AI's answer and note,
+                         decisions, failures, fixes, code, docs and session work, each hit with its author
 
 Full internet, with one boundary: KEYED_HOSTS. This machine's network proxy attaches the creator's account keys to
 requests for those hosts, so research can never reach them (a page could otherwise trick the apprentice into using
@@ -23,6 +25,7 @@ import subprocess
 import tempfile
 import urllib.parse
 import urllib.request
+from pathlib import Path
 
 KEYED_HOSTS = ("api.manus.ai", "manus.im", "kaggle.com", "api.groq.com", "groq.com", "openrouter.ai", "huggingface.co",
                "hf.space", "api.mistral.ai", "mistral.ai", "generativelanguage.googleapis.com", "ntfy.sh")
@@ -52,6 +55,7 @@ RESEARCH_SYSTEM = """You hold an OBSERVER seat in the You-eye hive and can do yo
 Each reply is exactly ONE of these:
 SEARCH: <short query>            (the whole web, plus MDN, Stack Overflow, Hacker News, Wikipedia)
 OPEN: <any web page url>
+LOOKUP: <query>                  (the hive's own knowledge base: past debates, decisions, failures, code, docs, work)
 RUN_JS:
 <a short JavaScript snippet that prints with console.log>
 NOTE: <your final note: a factual error you can show, a missed weakness or risk, a better idea, or a check to run;
@@ -228,10 +232,27 @@ def run_js(code: str, timeout: float = 10) -> str:
     return out.strip()[:1500] or "(no output)"
 
 
+ROOT = Path(__file__).resolve().parent.parent
+_MEM = None
+
+
+def lookup(query: str, k: int = 5) -> str:
+    """Search the hive's knowledge base (keyword + meaning); every hit names its source and author."""
+    global _MEM
+    try:
+        if _MEM is None:
+            from memory import Memory, default_embedder
+            _MEM = Memory(ROOT / ".memory", default_embedder())
+        hits = _MEM.search(query, k, principal="research")
+    except Exception as e:  # the knowledge base being unavailable is reported, not hidden
+        return f"knowledge base unavailable: {type(e).__name__}: {str(e)[:200]}"
+    return "\n".join(f"- [{h.name} v{h.version}, by {h.agent}] {h.text[:400]}" for h in hits) or "no results"
+
+
 def parse(reply: str) -> tuple[str, str]:
     """The tool requested in a reply, and its argument."""
     r = reply.strip()
-    m = re.match(r"(?is)^\W*(SEARCH|OPEN|RUN_JS|NOTE)\s*:\s*(.*)", r)
+    m = re.match(r"(?is)^\W*(SEARCH|OPEN|RUN_JS|LOOKUP|NOTE)\s*:\s*(.*)", r)
     if not m:
         return "NOTE", r  # free text counts as the final note
     tool, arg = m.group(1).upper(), m.group(2).strip()
@@ -256,6 +277,8 @@ def observe(provider, question_block: str, max_steps: int = MAX_STEPS) -> dict:
             result = "\n".join(f"- [{r['source']}] {r['title']} | {r['url']} | {r['snippet']}" for r in res) or "no results"
         elif tool == "OPEN":
             result = open_page(arg)
+        elif tool == "LOOKUP":
+            result = lookup(arg)
         else:
             result = run_js(arg)
         trail.append({"tool": tool, "input": arg[:500], "result": result[:1500]})

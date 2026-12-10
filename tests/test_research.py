@@ -45,3 +45,14 @@ def test_researching_observer_in_debate(tmp_path, monkeypatch):
     assert "RESEARCH:" in body and "RUN_JS" in body
     from hive.apprentice import parse_reviews
     assert parse_reviews(body)[0].startswith("rAF runs before repaint")
+
+
+def test_lookup_searches_the_knowledge_base(tmp_path, monkeypatch):
+    from hive import research
+    from memory import Memory
+    mem = Memory(tmp_path / "m", None)
+    mem.remember("ledger/000161-evidence", "Hive question: first game. Verdict: Tap Climb, canvas 2D.", agent="hive.council")
+    monkeypatch.setattr(research, "_MEM", mem)
+    assert research.parse("LOOKUP: first game verdict") == ("LOOKUP", "first game verdict")
+    out = research.lookup("Tap Climb")
+    assert "ledger/000161-evidence" in out and "by hive.council" in out

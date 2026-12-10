@@ -72,7 +72,10 @@ def prompt(lesson: dict) -> list[dict]:
 
 
 def training_data(ledger) -> dict:
-    ls = lessons(ledger)
+    from memory.knowledge import label
+    # Only notes whose author's output may be trained on (memory/knowledge.py labels) become targets.
+    all_lessons = lessons(ledger)
+    ls = [l for l in all_lessons if label(l["author"]) == "training:allowed"]
     sft = [{"messages": prompt(l) + [{"role": "assistant", "content": l["note"]}], "reward": l["reward"],
             "source": l["ledger_entry"]} for l in ls if l["reward"] >= GOOD]
     pairs, by_q = [], {}
@@ -84,7 +87,7 @@ def training_data(ledger) -> dict:
                 if a["reward"] - b["reward"] >= PAIR_GAP:
                     pairs.append({"prompt": prompt(a), "chosen": a["note"], "rejected": b["note"],
                                   "why": b["reasons"], "sources": [a["ledger_entry"], b["ledger_entry"]]})
-    return {"foundation": FOUNDATION, "lessons": len(ls), "questions": len(by_q), "sft": sft, "pairs": pairs}
+    return {"foundation": FOUNDATION, "lessons": len(ls), "skipped_read_only": len(all_lessons) - len(ls), "questions": len(by_q), "sft": sft, "pairs": pairs}
 
 
 TRAIN_JOB = r"""
@@ -111,7 +114,9 @@ lora = LoraConfig(r=16, lora_alpha=32, lora_dropout=0.05, task_type="CAUSAL_LM",
 common = dict(per_device_train_batch_size=1, gradient_accumulation_steps=2, learning_rate=1e-4, fp16=True, bf16=False,
               logging_steps=1, save_strategy="no", report_to=[], max_length=3072)
 sft = SFTTrainer(model=model, processing_class=tok, peft_config=lora, train_dataset=Dataset.from_list(
-    [{"messages": e["messages"]} for e in DATA["sft"]]), args=SFTConfig(output_dir="sft", num_train_epochs=3, **common))
+    # prompt/completion form: the loss is on the note only, not on the senior minds' answers shown in the prompt
+    [{"prompt": e["messages"][:-1], "completion": e["messages"][-1:]} for e in DATA["sft"]]),
+    args=SFTConfig(output_dir="sft", num_train_epochs=3, completion_only_loss=True, **common))
 log["sft"] = sft.train().metrics
 model = sft.model
 if DATA["pairs"]:

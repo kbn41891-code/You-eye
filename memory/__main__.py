@@ -1,6 +1,8 @@
 """Shared memory command line.
 
   python -m memory ingest            # remember specs, docs, registry and README (new versions only)
+  python -m memory knowledge [--sources repo ledger council sessions] [--gemini]
+                                     # the hive's knowledge base: everything every AI did, labelled (memory/knowledge.py)
   python -m memory search "query"    # unified keyword + semantic retrieval with sources
   python -m memory stats | rebuild
   python -m memory replicate         # bring every original up to full replication (local + Hugging Face)
@@ -26,6 +28,9 @@ def main(argv=None) -> int:
     ap.add_argument("--root", default=str(REPO / ".memory"))
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("ingest")
+    kn = sub.add_parser("knowledge")
+    kn.add_argument("--sources", nargs="*", default=["repo", "ledger", "council", "sessions"])
+    kn.add_argument("--gemini", action="store_true", help="then sync to Gemini File Search (the phone app's memory)")
     s = sub.add_parser("search")
     s.add_argument("query")
     s.add_argument("-k", type=int, default=5)
@@ -42,6 +47,15 @@ def main(argv=None) -> int:
     if a.cmd == "gemini":
         return gemini(a)
     mem = Memory(a.root, default_embedder(), default_store(a.root))
+    if a.cmd == "knowledge":
+        import json
+        from .knowledge import sync
+        from .ledger import default_ledger
+        print(json.dumps(sync(mem, default_ledger(), tuple(a.sources)), indent=1))
+        if a.gemini:
+            from .gemini_tiers import GeminiMemory
+            print("gemini:", GeminiMemory(Memory(a.root, None, default_store(a.root))).sync("development"))
+        return 0
     if a.cmd == "ingest":
         files = sorted([*REPO.glob("specs/*.md"), *REPO.glob("docs/**/*.md"), *REPO.glob("registry/**/*.yaml"),
                         *REPO.glob("registry/*.md"), REPO / "README.md"])
