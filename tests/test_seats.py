@@ -94,3 +94,15 @@ def test_existing_council_behaviour_without_seats_is_unchanged(tmp_path):
     c = Council([mind("a"), mind("b")], ScriptedProvider("s", lambda r, s, u: "Merged."))
     t = c.ask("hello")
     assert t.answer == "Merged." and t.rounds == [] and t.observers == {}
+
+
+def test_every_observer_outcome_is_recorded(led):
+    from hive.providers import ProviderError
+    def boom(r, s, u): raise ProviderError("model crashed")
+    obs = [observer("silent", "NOTHING TO ADD"), observer("empty", ""), ("broken", ScriptedProvider("broken", boom)),
+           observer("helper", "Cap at 30 fps.")]
+    Council([mind("a"), mind("b")], synth("Mind 1"), debate_rounds=1, observers=obs, ledger=led).ask("Q?")
+    q = [e for e in led.entries("evidence") if e.title.startswith("Hive question")][0]
+    out = q.data["observer_outcomes"]
+    assert out["silent"] == "nothing to add" and out["empty"].startswith("empty") and out["helper"] == "note"
+    assert out["broken"].startswith("error: ") and "crashed" in out["broken"]

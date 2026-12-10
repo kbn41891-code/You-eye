@@ -241,16 +241,22 @@ class Council:
 
     def _observe(self, user: str, answers: dict, labels: dict) -> dict:
         """Observer seats read the whole exchange and may add a note. One at a time (they share the CPU)."""
-        notes = {}
+        notes, self.observer_outcomes = {}, {}
         if not self.observers:
             return notes
         shown = "\n\n".join(f"--- {labels[n]} ---\n{a[:1500]}" for n, a in answers.items())
         for name, prov in self.observers:
             try:
                 text = prov.complete(OBSERVER_SYSTEM, f"{user}\n\nTHE SENIOR MINDS' ANSWERS:\n{shown}", max_tokens=600).text.strip()
-            except ProviderError:
+            except ProviderError as e:
+                self.observer_outcomes[name] = f"error: {str(e)[:200]}"
                 continue
-            if text and "NOTHING TO ADD" not in text.upper()[:40]:
+            if not text:
+                self.observer_outcomes[name] = "empty reply (unfinished thinking or nothing generated)"
+            elif "NOTHING TO ADD" in text.upper()[:40]:
+                self.observer_outcomes[name] = "nothing to add"
+            else:
+                self.observer_outcomes[name] = "note"
                 notes[name] = {"note": text, "endorsed_by": [], "rejected_by": [], "reviews": {}, "used": False}
         return notes
 
@@ -309,6 +315,7 @@ class Council:
         q = led.add("evidence", f"Hive question: {turn.question[:120]}", division="think_tank", actor="hive.council",
                     actor_type="system", body=turn.answer[:8000],
                     data={"minds": list(turn.minds), "observers": list(turn.observers), "used": turn.used,
+                          "observer_outcomes": dict(getattr(self, "observer_outcomes", {})),
                           "rounds": len(turn.rounds), "stop": turn.stop, "seconds": turn.seconds})
         for name, first in turn.minds.items():
             led.contribution(name, q.id, used=labels[name] in turn.used, seat="seat", detail=first[:4000])
