@@ -3006,6 +3006,20 @@
    "gguf_repo": "mistralai/Ministral-3-14B-Reasoning-2512-GGUF",
    "strict": true,
    "date": "2026-12-10"
+  },
+  "microsoft/phi-4": {
+   "passed": false,
+   "summary": "timed out after 60 minutes",
+   "gguf_repo": "microsoft/phi-4-gguf",
+   "strict": true,
+   "date": "2026-12-10"
+  },
+  "microsoft/Phi-4-reasoning": {
+   "passed": false,
+   "summary": "Phi-4-reasoning-plus-Q4_K_M.gguf is 9.1 GB; over the 9.0 GB limit for this machine",
+   "gguf_repo": "unsloth/Phi-4-reasoning-plus-GGUF",
+   "strict": true,
+   "date": "2026-12-10"
   }
  },
  "discovered": [
