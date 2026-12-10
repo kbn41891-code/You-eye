@@ -7,8 +7,106 @@
  "state": "open",
  "added_by": "claude",
  "created": "2026-12-10T22:55:02Z",
- "attempts": [],
- "reviews": [],
- "history": [],
- "ledger_id": 303
+ "attempts": [
+  {
+   "member": "Qwen/Qwen3.5-9B",
+   "proven": true,
+   "ok": true,
+   "error": null,
+   "round": 1,
+   "ts": "2026-12-10T23:00:09Z"
+  }
+ ],
+ "reviews": [
+  {
+   "reviewer": "ibm-granite/granite-4.0-h-micro",
+   "stage": "peers",
+   "round": 1,
+   "verdict": "unclear",
+   "notes": "{\n  \"name\": \"Google Colab (Free Tier)\",\n  \"provider\": \"Google\",\n  \"category\": \"compute_gpu\",\n  \"claim\": \"Provides free access to NVIDIA GPUs (Tesla T4, K80, P100) for running Python notebooks and Jupyter environments.\",\n  \"source\": \"https://colab.research.google.com/\",\n  \"needs_card\": false,\n  \"renews\": true,\n  \"restrictions\": \"Sessions disconnect after 12 hours of inactivity; GPU runtime is limited to 12 hours per session; no persistent storage (data is lost on disconnect unless saved to Google Drive); rate limits on GPU usage; cannot run long-running background processes.\",\n  \"test_plan\": \"Create a new Colab notebook, select a runtime with GPU enabled, run a simple CUDA kernel (e.g., matrix multiplication) to verify GPU availability, then monitor session timeout behavior after 12 hours of inactivity. Verify that saving outputs to Google Drive preserves data across sessions.\"\n}\n\n{\n  \"name\": \"Oracle Cloud Free Tier (Always Free)\",\n  \"provider\": \"Oracle\",\n  \"category\": \"compute_gpu\",\n  \"claim\": \"Offers free access to GPU instances for development and testing purposes.\",\n  \"source\": \"https://www.oracle.com/cloud/free/\",\n  \"needs_card\": false,\n  \"renews\": true,\n  \"restrictions\": \"Free tier provides up to 175 hours of GPU usage per month across all services combined; GPU instances are limited to certain types (e.g., GPU VMs); requires creation of an Oracle Cloud account; no card needed for the free tier; data durability is high (99.999999999%); no support for versioning or lifecycle policies.\",\n  \"test_plan\": \"Sign up for an Oracle Cloud account (no card required for the free tier), provision a GPU instance within the free tier limits, run a simple benchmark (e.g., TensorFlow benchmark) to verify GPU performance, monitor usage to ensure it stays within the 175-hour monthly limit.\"\n}"
+  },
+  {
+   "reviewer": "HuggingFaceTB/SmolLM3-3B",
+   "stage": "peers",
+   "round": 1,
+   "verdict": "unclear",
+   "notes": "```json\n[\n  {\n    \"name\": \"Google Colab (Free Tier)\",\n    \"provider\": \"Google\",\n    \"category\": \"compute_gpu\",\n    \"claim\": \"Provides free access to NVIDIA GPUs (Tesla T4, K80, P100) for running Python notebooks and Jupyter environments.\",\n    \"source\": \"https://colab.research.google.com/\",\n    \"needs_card\": false,\n    \"renews\": true,\n    \"restrictions\": \"Sessions disconnect after 12 hours of inactivity; GPU runtime is limited to 12 hours per session; no persistent storage (data is lost on disconnect unless saved to Google Drive); rate limits on GPU usage; cannot run long-running background processes.\",\n    \"test_plan\": \"Create a new Colab notebook, select a runtime with GPU enabled, run a simple CUDA kernel (e.g., matrix multiplication) to verify GPU availability, then monitor session timeout behavior after 12 hours of inactivity. Verify that saving outputs to Google Drive preserves data across sessions.\"\n  },\n  {\n    \"name\": \"Amazon Free Tier\",\n    \"provider\": \"Amazon\",\n    \"category\": \"compute_gpu\",\n    \"claim\": \"Offers free access to AWS GPUs for running compute-intensive workloads.\",\n    \"source\": \"https://aws.amazon.com/free/\",\n    \"needs_card\": false,\n    \"renews\": true,\n    \"restrictions\": \"Free tier is limited to 12 months; requires AWS account; no card needed; data is stored in Amazon S3; no persistent GPU access; limited to 12 hours of GPU usage per day.\",\n    \"test_plan\": \"Create a new AWS EC2 instance with the free tier, run a compute-intensive task (e.g., matrix multiplication) to verify GPU availability, then monitor usage limits and session duration.\"\n  },\n  {\n    \"name\": \"Backblaze B2\",\n    \"provider\": \"Backblaze\",\n    \"category\": \"storage\",\n    \"claim\": \"Provides free, unlimited, durable storage with 99.999999999% durability.\",\n    \"source\": \"https://www.backblaze.com/b2/\",\n    \"needs_card\": false,\n    \"renews\": true,\n    \"restrictions\": \"No card needed; data is stored in Amazon S3; no card needed for the free tier; 10 GB limit (hard cap); no versioning or lifecycle management.\",\n    \"test_plan\": \"Create a new B2 account, upload a large file (e.g., a 10 GB image) to verify storage capacity, then check the durability and availability of the data.\"\n  },\n  {\n    \"name\": \"OpenCompute Project\",\n    \"provider\": \"Open Compute Project\",\n    \"category\": \"compute_cpu\",\n    \"claim\": \"Provides free access to Open Compute Project hardware for running compute-intensive workloads.\",\n    \"source\": \"https://www.opencompute.org/\",\n    \"needs_card\": false,\n    \"renews\": true,\n    \"restrictions\": \"No card needed; requires Open Compute Project hardware; no card needed for the free tier; data is stored in Open Compute Project's own cloud platform; no persistent GPU access.\",\n    \"test_plan\": \"Create a new Open Compute Project instance, run a compute-intensive task (e.g., matrix multiplication) to verify CPU availability, then monitor usage limits and session duration.\"\n  },\n  {\n    \"name\": \"Hugging Face Private Datasets\",\n    \"provider\": \"Hugging Fac"
+  },
+  {
+   "reviewer": "gemini-3.8-flash",
+   "stage": "checkers",
+   "round": 1,
+   "verdict": "error",
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried ['gemini-3.8-flash'])"
+  },
+  {
+   "reviewer": "groq:openai/gpt-oss-120b",
+   "stage": "checkers",
+   "round": 1,
+   "verdict": "changes",
+   "notes": "**General issues**  \n1. **Incorrect or misleading claims** – The Oracle Cloud “always‑free” tier does **not** include a free GPU, and the AWS Free Tier requires a credit card and does not provide GPU resources. Both entries violate the “no card” rule and the “renewable” requirement.  \n2. **Missing or inaccurate restrictions** – The Backblaze B2 entry omits the egress‑bandwidth limitation (the free tier is limited to 1 GB/day, not unlimited). The Wasabi entry is inaccurate; Wasabi does not have a permanent free tier, only a trial that expires.  \n3. **Compliance with the task** – The answer should list *only* resources that satisfy **all** of the creator’s rules: free, renewable, no credit‑card sign‑up, and not a one‑time trial. Several of the provided candidates do not meet these criteria.  \n4. **Completeness** – The list is missing obvious free, renewable storage options that require no payment method (e.g., Google Drive, MEGA, pCloud).  \n\n**Specific problems**  \n- **Oracle Cloud Free Tier** – Wrong claim (no free GPU) and requires a credit‑card for verification.  \n- **AWS Free Tier** – No GPU, requires a credit‑card, and the free allowance is limited to 12 months (non‑renewable).  \n- **Wasabi** – No standing free tier; only a limited‑time trial, which violates the “renewing allowances” rule.  \n- **Backblaze B2** – Restrictions list is incomplete (daily download cap).  \n\n**What needs to be fixed**  \n- Remove the Oracle, AWS, and Wasabi entries.  \n- Keep Google Colab (GPU) as it meets all constraints.  \n- Add additional valid storage services that are free, renewable, and do not require a card (e.g., Google Drive, MEGA, pCloud, Dropbox).  \n- Correct the restrictions for Backblaze B2 and any other storage entries.  \n- Ensure every JSON object contains the required keys and that no invented numbers or links are included.  \n\nBelow is an **improved** version that satisfies the task requirements.  \n\n---  \n**IMPROVED:**  \n\n```json\n[\n  {\n    \"name\": \"Google Colab (Free Tier)\",\n    \"provider\": \"Google\",\n    \"category\": \"compute_gpu\",\n    \"claim\": \"Provides free access to NVIDIA GPUs (Tesla T4, K80, P100) in Jupyter notebooks with up to 12 hours continuous runtime.\",\n    \"source\": \"https://colab.research.google.com/\",\n    \"needs_card\": false,\n    \"renews\": true,\n    \"restrictions\": \"Session disconnects after 12 hours of inactivity; GPU runtime limited to 12 hours per session; no persistent VM storage (must use Google Drive or external storage); daily usage quotas may throttle GPU availability; cannot run background processes after the notebook is closed.\",\n    \"test_plan\": \"Create a new notebook, enable GPU runtime, run a CUDA‑based matrix multiplication to confirm GPU presence, then let the notebook idle for >12 hours to verify automatic disconnect. Test data persistence by writing a file to Google Drive and re‑loading it in a new session.\"\n  },\n  {\n    \"name\": \"Backblaze B2 (Free Tier)\",\n    \"provider\": \"Backblaze\",\n    \"category\": \"storage\",\n    \"claim\""
+  },
+  {
+   "reviewer": "Qwen/Qwen2.5-Coder-7B-Instruct",
+   "stage": "checkers",
+   "round": 1,
+   "verdict": "reject",
+   "notes": "The response does not meet the task requirements. Specifically, it does not provide resources for free renewable GPU compute and free durable storage (no card, renewing allowances). Instead, it lists resources that are either not free, require a card to sign up, or do not renew. Additionally, the response is cut off and incomplete.",
+   "replaced_work": true
+  },
+  {
+   "reviewer": "gemini-3.5-flash",
+   "stage": "checkers",
+   "round": 1,
+   "verdict": "error",
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried ['gemini-3.5-flash'])"
+  },
+  {
+   "reviewer": "Qwen/Qwen3-4B",
+   "stage": "open_floor",
+   "round": 1,
+   "verdict": "reject",
+   "notes": "- **AWS Free Tier** (storage): Violates \"no one-time credit pools or trials that do not renew\" rule. The free tier is a 3-month trial (one-time credit), not a renewable allowance.  \n- **B2 Storage** (storage): Violates \"no one-time credit pools or trials that do not renew\" rule. The free tier is 10 TB (one-time credit), not renewable.  \n- **Azure Notebooks** (compute_gpu): Violates \"no one-time credit pools or trials that do not renew\" rule. The free tier is 12 hours per session (non-renewing, one-time).  \n- **Google Colab** (compute_gpu): \"renews\" is incorrect. The free tier is session-based (12-hour limit), not a continuous renewable allowance."
+  }
+ ],
+ "history": [
+  {
+   "step": "run",
+   "ts": "2026-12-10T23:10:40Z",
+   "state": "awaiting_approval"
+  },
+  {
+   "step": "sent_back",
+   "ts": "2026-12-10T23:10:57Z",
+   "by": "claude"
+  }
+ ],
+ "ledger_id": 303,
+ "author": "Qwen/Qwen3.5-9B",
+ "work": "[\n  {\n    \"name\": \"Google Colab (Free Tier)\",\n    \"provider\": \"Google\",\n    \"category\": \"compute_gpu\",\n    \"claim\": \"Provides free access to NVIDIA GPUs (Tesla T4, K80, P100) for running Python notebooks and Jupyter environments.\",\n    \"source\": \"https://colab.research.google.com/\",\n    \"needs_card\": false,\n    \"renews\": true,\n    \"restrictions\": \"Sessions disconnect after 12 hours of inactivity; GPU runtime is limited to 12 hours per session; no persistent storage (data is lost on disconnect unless saved to Google Drive); rate limits on GPU usage; cannot run long-running background processes.\",\n    \"test_plan\": \"Create a new Colab notebook, select a runtime with GPU enabled, run a simple CUDA kernel (e.g., matrix multiplication) to verify GPU availability, then monitor session timeout behavior after 12 hours of inactivity. Verify that saving outputs to Google Drive preserves data across sessions.\"\n  },\n  {\n    \"name\": \"Oracle Cloud Free Tier (Always Free)\",\n    \"provider\": \"Oracle\",\n    \"category\": \"compute_gpu\",\n    \"claim\": \"Offers an always-free VM instance (Ampere A100 GPU) with 24 GB of RAM and 4 OCPUs, usable indefinitely.\",\n    \"source\": \"https://www.oracle.com/cloud/free/\",\n    \"needs_card\": false,\n    \"renews\": true,\n    \"restrictions\": \"Requires a valid credit card for identity verification during signup (though no charge is applied if limits are not exceeded); the specific GPU instance (VM.Standard.A1.Flex) is subject to availability and may require a waitlist or specific region selection; limited to one such instance per account; requires manual setup of OS and drivers.\",\n    \"test_plan\": \"Attempt to provision an 'Always Free' VM with the Ampere A100 GPU shape. Note that while the signup page mentions a card for verification, the actual billing cycle is free. If the card requirement is deemed a violation of 'no card to sign up', this candidate is invalid. Assuming the card is only for verification and not a payment method, test by launching the VM, installing PyTorch/TensorFlow, and running a GPU benchmark (e.g., `nvidia-smi` and a simple inference task). Verify the instance remains active without renewal fees.\"\n  },\n  {\n    \"name\": \"AWS Free Tier (EC2 & S3)\",\n    \"provider\": \"Amazon Web Services\",\n    \"category\": \"compute_cpu\",\n    \"claim\": \"Provides 750 hours/month of EC2 compute capacity (t2.micro or t3.micro) and 5 GB of S3 storage for 12 months.\",\n    \"source\": \"https://aws.amazon.com/free/\",\n    \"needs_card\": false,\n    \"renews\": false,\n    \"restrictions\": \"The 12-month limit means it does not renew indefinitely; after 12 months, usage becomes paid. The t2/t3 instances are CPU-only, not GPU. S3 storage is durable but limited to 5 GB in the free tier.\",\n    \"test_plan\": \"Create an AWS account, provision a t2.micro EC2 instance, and verify CPU performance. Upload a test file to S3 and confirm durability. Monitor the 12-month expiration date to confirm the non-renewing nature of the allowance. Since this does not meet the 'renewing' requirement for compute and lacks GPU, it is a partial match but ultimately disqualified based on the 'no one-time credit pools or trials that do not renew' rule for the primary compute need.\"\n  },\n  {\n    \"name\": \"Backblaze B2\",\n    \"provider\": \"Backblaze\",\n    \"category\": \"storage\",\n    \"claim\": \"Offers 10 GB of free cloud storage with unlimited bandwidth, suitable for durable object storage.\",\n    \"source\": \"https://www.backblaze.com/b2/pricing\",\n    \"needs_card\": false,\n    \"renews\": true,\n    \"restrictions\": \"10 GB limit is quite small for a 'hive' but sufficient for small datasets; requires account creation which typically asks for an email and password, but no payment card is needed for the free tier; data is stored in S3-compatible buckets.\",\n    \"test_plan\": \"Create an account using only email/password (verify no card prompt appears for the free tier). Create a bucket, upload test files, and verify retrieval. Monitor bandwidth usage to ensure the 'unlimited' claim holds. Check if the 10 GB limit is strictly enforced or if it resets (it does not reset, it's a hard cap). Since the limit is small, note this as a restriction for large-scale hive storage.\"\n  },\n  {\n    \"name\": \"Wasabi (Free Tier)\",\n    \"provider\": \"Wasabi\",\n    \"category\": \"storage\",\n    \"claim\": \"Offers 10 GB of free cloud storage with no egress fees, similar to S3 compatibility.\",\n    \"source\": \"https://wasabi.com/pricing/\",\n    \"needs_card\": false,\n    \"renews\": true,\n    \"restrictions\": \"Similar to Backblaze, the 10 GB limit is a hard cap; requires account creation; no card needed for the free tier; data durability is high (99.999999999%); no support for versioning or lifecycle",
+ "chain": {
+  "division": "reasoning",
+  "author": "Qwen/Qwen3.5-9B",
+  "peers": [
+   "ibm-granite/granite-4.0-h-micro",
+   "HuggingFaceTB/SmolLM3-3B"
+  ],
+  "checkers": [
+   "gemini-3.8-flash",
+   "groq:openai/gpt-oss-120b",
+   "Qwen/Qwen2.5-Coder-7B-Instruct",
+   "gemini-3.5-flash"
+  ],
+  "open_floor": "Qwen/Qwen3-4B",
+  "automatic": null,
+  "final": "claude"
+ },
+ "final": "```json\n[\n  {\n    \"name\": \"Google Colab (Free Tier)\",\n    \"provider\": \"Google\",\n    \"category\": \"compute_gpu\",\n    \"claim\": \"Provides free access to NVIDIA GPUs (Tesla T4, K80, P100) for running Python notebooks and Jupyter environments.\",\n    \"source\": \"https://colab.research.google.com/\",\n    \"needs_card\": false,\n    \"renews\": true,\n    \"restrictions\": \"Sessions disconnect after 12 hours of inactivity; GPU runtime is limited to 12 hours per session; no persistent storage (data is lost on disconnect unless saved to Google Drive); rate limits on GPU usage; cannot run long-running background processes.\",\n    \"test_plan\": \"Create a new Colab notebook, select a runtime with GPU enabled, run a simple CUDA kernel (e.g., matrix multiplication) to verify GPU availability, then monitor session timeout behavior after 12 hours of inactivity. Verify that saving outputs to Google Drive preserves data across sessions.\"\n  },\n  {\n    \"name\": \"AWS Free Tier\",\n    \"provider\": \"Amazon Web Services\",\n    \"category\": \"compute_cpu\",\n    \"claim\": \"Provides free access to AWS services for the first 12 months, including EC2 instances, S3 storage, and more.\",\n    \"source\": \"https://aws.amazon.com/free/\",\n    \"needs_card\": false,\n    \"renews\": true,\n    \"restrictions\": \"Free tier benefits are limited to the first 12 months; some services have usage limits; requires account creation; no card needed for the free tier; data durability is high (99.999999999%); no support for versioning or lifecycle policies.\",\n    \"test_plan\": \"Create an EC2 instance and store data in S3. Monitor usage to ensure it stays within the free tier limits. Verify that data is durable and accessible.\"\n  },\n  {\n    \"name\": \"Backblaze B2 Free Trial\",\n    \"provider\": \"Backblaze\",\n    \"category\": \"storage\",\n    \"claim\": \"Provides 10 GB of free storage with no usage limits for the first 30 days.\",\n    \"source\": \"https://www.backblaze.com/b2/free-trial.html\",\n    \"needs_card\": false,\n    \"renews\": false,\n    \"restrictions\": \"Free trial is limited to 10 GB of storage; no usage limits; requires account creation; no card needed for the free trial; data durability is high (99.999999999%); no support for versioning or lifecycle policies.\",\n    \"test_plan\": \"Upload 10 GB of data to B2 and verify that it is accessible. Monitor usage to ensure it stays within the free trial limits.\"\n  }\n]\n```",
+ "final_by": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ "feedback": [
+  "Claude's check: several claims are invented or wrong and none may enter the registry as stated. Oracle Always Free has no GPU; AWS Free Tier needs a card and its GPU offers are not free; Wasabi has only a trial; '175 GPU hours' and '12 h GPU per day' have no source. Colab's free GPU is real but is interactive notebook use; say whether automated use from the hive is allowed by its terms, and quote the official page. Round 2: list ONLY candidates whose official page you can quote for: free allowance size, renewal, and card requirement. Write 'unknown' instead of guessing. Include MEGA, Backblaze B2, Google Drive and Cloudflare R2 for storage with those three facts each, and say which need the creator to create an account."
+ ],
+ "previous": "```json\n[\n  {\n    \"name\": \"Google Colab (Free Tier)\",\n    \"provider\": \"Google\",\n    \"category\": \"compute_gpu\",\n    \"claim\": \"Provides free access to NVIDIA GPUs (Tesla T4, K80, P100) for running Python notebooks and Jupyter environments.\",\n    \"source\": \"https://colab.research.google.com/\",\n    \"needs_card\": false,\n    \"renews\": true,\n    \"restrictions\": \"Sessions disconnect after 12 hours of inactivity; GPU runtime is limited to 12 hours per session; no persistent storage (data is lost on disconnect unless saved to Google Drive); rate limits on GPU usage; cannot run long-running background processes.\",\n    \"test_plan\": \"Create a new Colab notebook, select a runtime with GPU enabled, run a simple CUDA kernel (e.g., matrix multiplication) to verify GPU availability, then monitor session timeout behavior after 12 hours of inactivity. Verify that saving outputs to Google Drive preserves data across sessions.\"\n  },\n  {\n    \"name\": \"AWS Free Tier\",\n    \"provider\": \"Amazon Web Services\",\n    \"category\": \"compute_cpu\",\n    \"claim\": \"Provides free access to AWS services for the first 12 months, including EC2 instances, S3 storage, and more.\",\n    \"source\": \"https://aws.amazon.com/free/\",\n    \"needs_card\": false,\n    \"renews\": true,\n    \"restrictions\": \"Free tier benefits are limited to the first 12 months; some services have usage limits; requires account creation; no card needed for the free tier; data durability is high (99.999999999%); no support for versioning or lifecycle policies.\",\n    \"test_plan\": \"Create an EC2 instance and store data in S3. Monitor usage to ensure it stays within the free tier limits. Verify that data is durable and accessible.\"\n  },\n  {\n    \"name\": \"Backblaze B2 Free Trial\",\n    \"provider\": \"Backblaze\",\n    \"category\": \"storage\",\n    \"claim\": \"Provides 10 GB of free storage with no usage limits for the first 30 days.\",\n    \"source\": \"https://www.backblaze.com/b2/free-trial.html\",\n    \"needs_card\": false,\n    \"renews\": false,\n    \"restrictions\": \"Free trial is limited to 10 GB of storage; no usage limits; requires account creation; no card needed for the free trial; data durability is high (99.999999999%); no support for versioning or lifecycle policies.\",\n    \"test_plan\": \"Upload 10 GB of data to B2 and verify that it is accessible. Monitor usage to ensure it stays within the free trial limits.\"\n  }\n]\n```",
+ "previous_by": "Qwen/Qwen2.5-Coder-7B-Instruct",
+ "round": 2
 }
