@@ -24,14 +24,38 @@ def status() -> list[dict]:
              "result": acts.get(it["repo"], {}).get("summary")} for it in json.loads(QUEUE.read_text())["items"]]
 
 
+def base_models(repo: str) -> set[str]:
+    """The repo and the model(s) it was made from (its card's base_model), so copies are recognised."""
+    import os
+    os.environ.setdefault("HF_TOKEN", "proxy-injected")
+    out = {repo.lower()}
+    try:
+        from huggingface_hub import HfApi
+        bm = (HfApi().model_info(repo).card_data or {}).get("base_model") or []
+        out |= {b.lower() for b in ([bm] if isinstance(bm, str) else bm)}
+    except Exception:
+        pass
+    return out
+
+
+def same_model_as_member(repo: str, ledger) -> str | None:
+    """A current member that is the same model as `repo` (same repo, or one is a copy/quantization of the other)."""
+    mine = base_models(repo)
+    for member in ledger.seats():
+        if "/" in member and (member.lower() in mine or repo.lower() in base_models(member)):
+            return member
+    return None
+
+
 def next_item(hours: float = 2.5) -> dict | None:
     from memory.ledger import default_ledger
     from . import kaggle_gpu
-    from .recruit import load
-    acts = load().get("activations", {})
-    # backups run only if the first choice failed (creator: no duplicate models)
-    todo = [it for it in status() if not it["tested"]
-            and not (it.get("only_if_failed") and acts.get(it["only_if_failed"], {}).get("passed", True))]
+    todo = [it for it in status() if not it["tested"]]
+    led0 = default_ledger()
+    while todo and (dup := same_model_as_member(todo[0]["repo"], led0)):
+        skipped = todo.pop(0)
+        led0.add("note", f"Not recruited: {skipped['repo']} is the same model as member {dup}", division="training",
+                 actor="hive.recruit_queue", actor_type="system", body="Creator: never the same model twice.")
     if not todo:
         return None
     it = todo[0]
