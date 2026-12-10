@@ -16,10 +16,16 @@ def test_run_js_sandbox():
     assert research.run_js("console.log(2 + 2)") == "4"
     assert "ERROR" in research.run_js('require("fs").writeFileSync("/tmp/youeye-x", "y")')
     assert "timed out" in research.run_js("while (true) {}", timeout=2)
+    keyed = research.run_js('fetch("https://api.groq.com/x").then(r => console.log("REACHED")).catch(() => console.log("blocked"))')
+    assert keyed == "blocked"
 
 
-def test_open_refuses_other_sites():
-    assert research.open_page("https://example.com/").startswith("refused")
+def test_keyed_and_internal_hosts_are_off_limits():
+    for url in ("https://api.manus.ai/v2/usage.list", "https://www.kaggle.com/api/v1/kernels/quota",
+                "https://huggingface.co/api/whoami-v2", "https://api.groq.com/x", "http://127.0.0.1:8080/",
+                "http://169.254.169.254/latest/meta-data", "http://localhost/", "file:///etc/passwd"):
+        assert research.open_page(url).startswith("refused"), url
+    assert research.allowed_host("developer.mozilla.org") and research.allowed_host("example.org")
 
 
 def test_researching_observer_in_debate(tmp_path, monkeypatch):

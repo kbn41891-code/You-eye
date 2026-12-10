@@ -1,10 +1,14 @@
 """Independent research for observers (first of all the apprentice): look things up and test code before judging.
 
 Tools, all free and keyless:
-  SEARCH: <query>        MDN (web platform reference), Stack Overflow and Wikipedia
-  OPEN: <url>            read a page from those sites (text only, trimmed)
-  RUN_JS: <code>         run a short JavaScript snippet in Node (5 s limit, temporary folder, no network
-                         or file-system writes outside it) and see its output or error
+  SEARCH: <query>        MDN (web platform reference), Stack Overflow, Hacker News and Wikipedia (official APIs)
+  OPEN: <url>            read any public web page (read-only GET, text only, trimmed)
+  RUN_JS: <code>         run a short JavaScript snippet in Node (10 s limit, temporary folder, no file-system access
+                         outside it) with internet access through a gatekeeper
+
+Full internet, with one boundary: KEYED_HOSTS. This machine's network proxy attaches the creator's account keys to
+requests for those hosts, so research can never reach them (a page could otherwise trick the apprentice into using
+the creator's accounts or spending credits). Internal addresses of this machine are refused too.
 
 The observer works in short steps: each reply is one tool request, or its final NOTE. Every step, source and result
 is kept, so the note's claims can be traced and the hive can judge (and the apprentice learn from) the research too.
@@ -20,14 +24,32 @@ import tempfile
 import urllib.parse
 import urllib.request
 
-ALLOWED_HOSTS = ("developer.mozilla.org", "stackoverflow.com", "en.wikipedia.org")
+KEYED_HOSTS = ("api.manus.ai", "manus.im", "kaggle.com", "api.groq.com", "groq.com", "openrouter.ai", "huggingface.co",
+               "hf.space", "api.mistral.ai", "mistral.ai", "generativelanguage.googleapis.com", "ntfy.sh")
+
+
+def allowed_host(host: str) -> bool:
+    """Any public host except the keyed ones and this machine's own addresses."""
+    import ipaddress
+    import socket
+    host = (host or "").lower().rstrip(".")
+    if not host or host == "localhost" or any(host == h or host.endswith("." + h) for h in KEYED_HOSTS):
+        return False
+    try:
+        ip = ipaddress.ip_address(host)
+    except ValueError:
+        try:
+            ip = ipaddress.ip_address(socket.gethostbyname(host))
+        except OSError:
+            return True  # unresolvable here: the upstream proxy decides
+    return not (ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved or ip.is_multicast)
 MAX_STEPS = 4
 UA = {"User-Agent": "youeye-hive-research/1.0"}
 
 RESEARCH_SYSTEM = """You hold an OBSERVER seat in the You-eye hive and can do your own research before you judge.
 Each reply is exactly ONE of these:
-SEARCH: <short query>            (MDN web docs, Stack Overflow, Wikipedia)
-OPEN: <url from a search result>
+SEARCH: <short query>            (MDN web docs, Stack Overflow, Hacker News, Wikipedia)
+OPEN: <any web page url>
 RUN_JS:
 <a short JavaScript snippet that prints with console.log>
 NOTE: <your final note: a factual error you can show, a missed weakness or risk, a better idea, or a check to run;
@@ -64,6 +86,13 @@ def search(query: str, n: int = 3) -> list[dict]:
     except Exception:
         pass
     try:
+        for it in json.loads(_get(f"https://hn.algolia.com/api/v1/search?query={q}&tags=story&hitsPerPage=2"))["hits"]:
+            if it.get("url"):
+                out.append({"source": "Hacker News", "title": it.get("title", ""), "url": it["url"],
+                            "snippet": f"{it.get('points', 0)} points, {it.get('num_comments', 0)} comments"})
+    except Exception:
+        pass
+    try:
         for it in json.loads(_get(f"https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch={q}"
                                   f"&format=json&srlimit=2"))["query"]["search"]:
             out.append({"source": "Wikipedia", "title": it["title"],
@@ -75,9 +104,9 @@ def search(query: str, n: int = 3) -> list[dict]:
 
 
 def open_page(url: str, limit: int = 3000) -> str:
-    host = urllib.parse.urlparse(url).hostname or ""
-    if urllib.parse.urlparse(url).scheme != "https" or not any(host == h or host.endswith("." + h) for h in ALLOWED_HOSTS):
-        return f"refused: only {', '.join(ALLOWED_HOSTS)} can be opened"
+    u = urllib.parse.urlparse(url)
+    if u.scheme not in ("http", "https") or not allowed_host(u.hostname or ""):
+        return "refused: this address is off limits (the creator's keyed accounts, or this machine itself)"
     try:
         text = _text(_get(url).decode("utf-8", "replace"))
     except Exception as e:
@@ -86,20 +115,92 @@ def open_page(url: str, limit: int = 3000) -> str:
     return text[(m.start() if m and m.start() < 4000 else 0):][:limit]
 
 
-def run_js(code: str, timeout: float = 5) -> str:
+class Gatekeeper:
+    """A local proxy for test code: tunnels HTTPS (CONNECT) and plain HTTP to the machine's upstream proxy, refusing
+    keyed hosts and internal addresses. Started once per process."""
+    _port = None
+
+    @classmethod
+    def port(cls) -> int:
+        if cls._port:
+            return cls._port
+        import os
+        import socket
+        import threading
+        upstream = urllib.parse.urlparse(os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or "")
+        srv = socket.socket(); srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        srv.bind(("127.0.0.1", 0)); srv.listen(16)
+
+        def pipe(a, b):
+            try:
+                while (data := a.recv(65536)):
+                    b.sendall(data)
+            except OSError:
+                pass
+            finally:
+                for x in (a, b):
+                    try:
+                        x.shutdown(socket.SHUT_RDWR)
+                    except OSError:
+                        pass
+
+        def handle(c):
+            try:
+                head = b""
+                while b"\r\n\r\n" not in head and len(head) < 65536:
+                    chunk = c.recv(4096)
+                    if not chunk:
+                        return c.close()
+                    head += chunk
+                line = head.split(b"\r\n", 1)[0].decode("latin-1")
+                method, target = line.split(" ")[:2]
+                host = target.split(":")[0] if method == "CONNECT" else (urllib.parse.urlparse(target).hostname or "")
+                if not allowed_host(host):
+                    c.sendall(b"HTTP/1.1 403 Forbidden\r\nContent-Length: 0\r\n\r\n"); return c.close()
+                if upstream.hostname:
+                    u = socket.create_connection((upstream.hostname, upstream.port or 80), timeout=30)
+                    u.sendall(head)  # the upstream proxy speaks the same protocol: forward as is
+                else:
+                    port = int(target.split(":")[1]) if method == "CONNECT" else (urllib.parse.urlparse(target).port or 80)
+                    u = socket.create_connection((host, port), timeout=30)
+                    if method == "CONNECT":
+                        c.sendall(b"HTTP/1.1 200 Connection Established\r\n\r\n")
+                    else:
+                        u.sendall(head)
+                threading.Thread(target=pipe, args=(u, c), daemon=True).start()
+                pipe(c, u)
+            except Exception:
+                try:
+                    c.close()
+                except OSError:
+                    pass
+
+        def serve():
+            while True:
+                c, _ = srv.accept()
+                threading.Thread(target=handle, args=(c,), daemon=True).start()
+
+        threading.Thread(target=serve, daemon=True).start()
+        cls._port = srv.getsockname()[1]
+        return cls._port
+
+
+def run_js(code: str, timeout: float = 10) -> str:
     node = shutil.which("node")
     if not node:
         return "node is not installed here"
+    import os
+    gate = f"http://127.0.0.1:{Gatekeeper.port()}"
+    env = {"PATH": "/usr/bin:/bin", "NODE_USE_ENV_PROXY": "1", "HTTPS_PROXY": gate, "HTTP_PROXY": gate,
+           "https_proxy": gate, "http_proxy": gate, "NO_PROXY": ""}
+    ca = "/root/.ccr/ca-bundle.crt"
+    if os.path.exists(ca):
+        env["NODE_EXTRA_CA_CERTS"] = ca
     with tempfile.TemporaryDirectory() as d:
         path = f"{d}/snippet.js"
         open(path, "w").write(code[:4000])
-        # Node's permission model: reads and writes only inside the temp folder, no child processes, no workers.
+        # Node's permission model: file access only inside the temp folder, no child processes, no workers.
         try:
-            # No network: every request goes to a proxy address that does not exist (the hive's keys are added by
-            # the machine's network proxy, so test code must never reach it).
-            dead = "http://127.0.0.1:9"
-            env = {"PATH": "/usr/bin:/bin", "NODE_USE_ENV_PROXY": "1", "HTTPS_PROXY": dead, "HTTP_PROXY": dead,
-                   "https_proxy": dead, "http_proxy": dead, "NO_PROXY": ""}
             p = subprocess.run([node, "--permission", f"--allow-fs-read={d}", f"--allow-fs-write={d}", path],
                                capture_output=True, text=True, timeout=timeout, cwd=d, env=env)
         except subprocess.TimeoutExpired:
