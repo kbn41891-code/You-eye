@@ -2865,6 +2865,20 @@
    "date": "2026-12-10",
    "strict": true,
    "gguf_repo": "lmstudio-community/Olmo-3-1025-7B-GGUF"
+  },
+  "Qwen/Qwen2.5-Coder-7B-Instruct": {
+   "passed": false,
+   "summary": "ValueError: Failed to load model from file: /root/models/Qwen__Qwen2.5-Coder-7B-Instruct-GGUF/qwen2.5-coder-7b-instruct-",
+   "gguf_repo": "Qwen/Qwen2.5-Coder-7B-Instruct-GGUF",
+   "strict": true,
+   "date": "2026-12-10"
+  },
+  "ibm-granite/granite-8b-code-instruct-128k": {
+   "passed": false,
+   "summary": "no trusted GGUF build found",
+   "gguf_repo": null,
+   "strict": true,
+   "date": "2026-12-10"
   }
  },
  "discovered": [

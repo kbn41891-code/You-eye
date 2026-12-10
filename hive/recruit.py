@@ -311,17 +311,31 @@ TESTS = [("What is 17 + 25? Reply with only the number.", lambda t: "42" in t),
           lambda t: bool(re.search(r"function\s+add|add\s*=\s*\(|const add", t)))]
 
 
+def gguf_builds(files) -> dict:
+    """Group GGUF files into builds: a split build (name-00001-of-00002.gguf, ...) is one build, parts in order."""
+    builds: dict[str, list] = {}
+    for f in files:
+        key = re.sub(r"-\d{5}-of-\d{5}(?=\.gguf$)", "", f.rfilename)
+        builds.setdefault(key, []).append(f)
+    return {k: sorted(v, key=lambda f: f.rfilename) for k, v in builds.items()}
+
+
 def activate(gguf_repo: str, quant: str = "Q4_K_M", max_gb: float = 6.0) -> dict:
     """Download a small GGUF build and run it in-process (no server, no API interface, no key)."""
     import resource
     from huggingface_hub import hf_hub_download
     api = _api()
     files = [s for s in api.model_info(gguf_repo, files_metadata=True).siblings if s.rfilename.endswith(".gguf")]
-    pick = [s for s in files if quant.lower() in s.rfilename.lower()] or files
-    pick = sorted(pick, key=lambda s: s.size or 0)[0]
-    if (pick.size or 0) / 1e9 > max_gb:
-        raise SystemExit(f"{pick.rfilename} is {(pick.size or 0) / 1e9:.1f} GB; over the {max_gb} GB limit for this machine")
-    path = hf_hub_download(gguf_repo, pick.rfilename, local_dir=str(Path.home() / "models" / gguf_repo.replace("/", "__")))
+    builds = gguf_builds(files)
+    choice = {k: v for k, v in builds.items() if quant.lower() in k.lower()} or builds
+    name, parts = min(choice.items(), key=lambda kv: sum(s.size or 0 for s in kv[1]))
+    size = sum(s.size or 0 for s in parts)
+    if size / 1e9 > max_gb:
+        raise SystemExit(f"{name} is {size / 1e9:.1f} GB; over the {max_gb} GB limit for this machine")
+    local = str(Path.home() / "models" / gguf_repo.replace("/", "__"))
+    # A split build is several files; llama.cpp opens the first and finds the rest beside it.
+    path = [hf_hub_download(gguf_repo, s.rfilename, local_dir=local) for s in parts][0]
+    pick = type("Pick", (), {"rfilename": parts[0].rfilename, "size": size})()
     from llama_cpp import Llama
     t0 = time.time()
     llm = Llama(model_path=path, n_ctx=2048, n_threads=os.cpu_count(), verbose=False, use_mmap=True)

@@ -91,3 +91,13 @@ def test_discover_spreads_across_publishers_checks_and_records(tmp_path, monkeyp
     led = L.Ledger(tmp_path / "led.sqlite")
     assert led.entries("evidence")[0].title.startswith("Recruiter discovery")
     led.close()
+
+
+def test_split_gguf_is_one_build_and_opens_part_one():
+    from types import SimpleNamespace as F
+    from hive.recruit import gguf_builds
+    files = [F(rfilename="m-q4_k_m-00002-of-00002.gguf", size=3), F(rfilename="m-q4_k_m-00001-of-00002.gguf", size=4),
+             F(rfilename="m-q8_0.gguf", size=9)]
+    b = gguf_builds(files)
+    assert set(b) == {"m-q4_k_m.gguf", "m-q8_0.gguf"}
+    assert [f.rfilename for f in b["m-q4_k_m.gguf"]] == ["m-q4_k_m-00001-of-00002.gguf", "m-q4_k_m-00002-of-00002.gguf"]
