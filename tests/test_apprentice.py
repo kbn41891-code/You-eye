@@ -20,3 +20,15 @@ def test_lessons_rewards_and_pairs(tmp_path):
     assert [e["messages"][-1]["content"] for e in data["sft"]] == ["Test touch input on a real phone."]
     assert len(data["pairs"]) == 1 and data["pairs"][0]["chosen"].startswith("Test touch")
     assert "Make a runner." in data["sft"][0]["messages"][1]["content"]
+
+
+def test_apprentice_sits_as_observer_with_its_adapter(tmp_path, monkeypatch):
+    from hive import seats
+    base, lora = tmp_path / "smol.gguf", tmp_path / "apprentice-v1-lora.gguf"
+    base.write_bytes(b"x"); lora.write_bytes(b"y")
+    led = Ledger(tmp_path / "l.sqlite")
+    led.grant_seat(apprentice.NAME, "observer", "test")
+    monkeypatch.setattr(seats, "model_path", lambda repo: base if repo == apprentice.FOUNDATION else None)
+    monkeypatch.setattr(apprentice, "current_adapter", lambda: lora)
+    (name, m), = seats.local_members(led, "observer")
+    assert name == apprentice.NAME and m.path == str(base) and m.lora == str(lora)

@@ -40,13 +40,15 @@ class LocalModel(Provider):
     name = "local"
     _lock = threading.Lock()  # one local generation at a time: they share the CPU
 
-    def __init__(self, repo: str, path: str | Path, n_ctx: int = 8192):
+    def __init__(self, repo: str, path: str | Path, n_ctx: int = 8192, lora: str | Path | None = None):
         self.model, self.path, self.n_ctx, self._llm = repo, str(path), n_ctx, None
+        self.lora = str(lora) if lora else None  # the apprentice: foundation GGUF + its trained adapter
 
     def _load(self):
         if self._llm is None:
             from llama_cpp import Llama
-            self._llm = Llama(model_path=self.path, n_ctx=self.n_ctx, n_threads=os.cpu_count(), verbose=False)
+            self._llm = Llama(model_path=self.path, n_ctx=self.n_ctx, n_threads=os.cpu_count(), verbose=False,
+                              **({"lora_path": self.lora} if self.lora else {}))
         return self._llm
 
     def unload(self) -> None:
@@ -92,8 +94,14 @@ def members(ledger) -> dict[str, list[str]]:
 
 def local_members(ledger, seat: str) -> list[tuple[str, LocalModel]]:
     """Local models that hold `seat` and are present on this machine."""
+    from . import apprentice
     out = []
     for repo in members(ledger)[seat]:
+        if repo == apprentice.NAME:  # the hive's own model: foundation + newest trained adapter
+            base, lora = model_path(apprentice.FOUNDATION), apprentice.current_adapter()
+            if base and lora:
+                out.append((repo, LocalModel(repo, base, lora=lora)))
+            continue
         p = model_path(repo)
         if p:
             out.append((repo, LocalModel(repo, p)))
