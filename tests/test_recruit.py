@@ -107,3 +107,14 @@ def test_failure_reason_names_the_cause():
     from hive.recruit import failure_reason
     assert failure_reason(-9, "llama_context: setting yarn\n") == "killed by signal 9 (likely out of memory); last log line: llama_context: setting yarn"
     assert failure_reason(1, "x\nValueError: Failed to load model\nmore noise\n") == "ValueError: Failed to load model (exit code 1)"
+
+
+def test_pick_build_never_takes_a_crude_version():
+    from hive.recruit import pick_build
+    names = ["phi-4-TQ1_0.gguf", "phi-4-Q2_K.gguf", "phi-4-Q4_K.gguf", "phi-4-Q4_K_S.gguf", "phi-4-Q8_0.gguf"]
+    assert pick_build({n: [n] for n in names})[0] == "phi-4-Q4_K.gguf"
+    b = {"m-Q4_K_M.gguf (split)": ["a", "b"], "m-Q4_K_M.gguf": ["c"]}
+    assert pick_build(b)[0] == "m-Q4_K_M.gguf"
+    import pytest
+    with pytest.raises(SystemExit):
+        pick_build({"m-TQ1_0.gguf": ["x"], "m-Q2_K.gguf": ["y"]})

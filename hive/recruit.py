@@ -321,6 +321,23 @@ def gguf_builds(files) -> dict:
     return {k: sorted(v, key=lambda f: f.rfilename) for k, v in builds.items()}
 
 
+# Good 4-bit-class versions first. Never fall back to crude 1-3 bit versions (TQ1_0, Q2_K ...): they
+# test a damaged copy of the model, not the model.
+QUANT_ORDER = ("Q4_K_M", "Q4_K", "Q4_K_S", "IQ4_XS", "IQ4_NL", "Q4_0", "Q5_K_M", "Q5_K", "Q5_K_S", "Q5_0", "Q6_K", "Q8_0")
+
+
+def pick_build(builds: dict, quant: str = "Q4_K_M"):
+    """The requested version, else the best acceptable one; single file preferred over split."""
+    def tag(name):
+        return re.sub(r"\.gguf( \(split\))?$", "", name).upper()
+    order = (quant.upper(),) + tuple(q for q in QUANT_ORDER if q != quant.upper())
+    for q in order:
+        hits = [kv for kv in builds.items() if tag(kv[0]).endswith(q)]
+        if hits:
+            return min(hits, key=lambda kv: (len(kv[1]), kv[0]))
+    raise SystemExit("no acceptable GGUF version (4-bit or better) in this repo: " + ", ".join(sorted(builds))[:300])
+
+
 def activate(gguf_repo: str, quant: str = "Q4_K_M", max_gb: float = 6.0, max_tokens: int = 1200) -> dict:
     """Download a small GGUF build and run it in-process (no server, no API interface, no key)."""
     import resource
@@ -328,8 +345,7 @@ def activate(gguf_repo: str, quant: str = "Q4_K_M", max_gb: float = 6.0, max_tok
     api = _api()
     files = [s for s in api.model_info(gguf_repo, files_metadata=True).siblings if s.rfilename.endswith(".gguf")]
     builds = gguf_builds(files)
-    choice = {k: v for k, v in builds.items() if quant.lower() in k.lower()} or builds
-    name, parts = min(choice.items(), key=lambda kv: (sum(s.size or 0 for s in kv[1]), len(kv[1])))
+    name, parts = pick_build(builds, quant)
     size = sum(s.size or 0 for s in parts)
     if size / 1e9 > max_gb:
         raise SystemExit(f"{name} is {size / 1e9:.1f} GB; over the {max_gb} GB limit for this machine")
