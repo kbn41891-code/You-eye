@@ -1,7 +1,10 @@
 """Backups with verified restoration (audit finding B-1, creator requirement 9).
 
 What is backed up: every SQLite database the platform keeps outside git (the ledger, memory index,
-memory manifest, Gemini state, each project's record and artifacts) and the council sessions.
+memory manifest, Gemini state, each project's record and artifacts), the council sessions, each
+git-ignored project folder (as one deterministic .tar.gz per project), and the hive's own trained
+files kept outside the repository (the apprentice adapters: they exist nowhere else, unlike public
+model weights, which can be downloaded again). See `items()`.
 
 How:
 1. Snapshot each database with SQLite's online backup API (consistent even while in use).
@@ -26,11 +29,14 @@ hash chain; `restore` puts back the newest verified backup, moving the damaged f
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
+import io
 import json
 import shutil
 import sqlite3
 import sys
+import tarfile
 import tempfile
 import time
 from pathlib import Path
@@ -47,6 +53,40 @@ def targets(root: Path = ROOT) -> list[Path]:
     found = sorted((root / ".memory").glob("*.sqlite")) + sorted((root / "projects").glob("*/*.sqlite"))
     found += sorted((root / ".memory" / "council").glob("*.json"))
     return [p for p in found if p.is_file()]
+
+
+APPRENTICE_DIR = Path.home() / "models" / "youeye-apprentice"
+EXTERNAL_PREFIX = "external/"
+
+
+def external(models: Path | None = APPRENTICE_DIR) -> dict[str, Path]:
+    """Files the hive made that live outside the repository: backup name -> real location."""
+    if models is None or not models.is_dir():
+        return {}
+    return {f"{EXTERNAL_PREFIX}apprentice/{p.name}": p for p in sorted(models.iterdir()) if p.is_file()}
+
+
+def pack(folder: Path) -> bytes:
+    """A deterministic .tar.gz of a folder: same files, same bytes, so unchanged folders are not re-uploaded."""
+    buf = io.BytesIO()
+    with gzip.GzipFile(fileobj=buf, mode="wb", mtime=0) as gz, tarfile.open(fileobj=gz, mode="w") as tar:
+        for p in sorted(folder.rglob("*")):
+            if p.is_file() and not p.is_symlink():
+                info = tarfile.TarInfo(str(p.relative_to(folder.parent)))
+                info.size, info.mtime, info.mode = p.stat().st_size, 0, 0o644
+                with open(p, "rb") as f:
+                    tar.addfile(info, f)
+    return buf.getvalue()
+
+
+def items(root: Path = ROOT, models: Path | None = APPRENTICE_DIR) -> list[tuple[str, callable]]:
+    """(backup name, function returning the bytes to store) for everything that must survive the container."""
+    out = [(str(p.relative_to(root)), (lambda p=p: snapshot(p))) for p in targets(root)]
+    proj = root / "projects"
+    if proj.is_dir():
+        out += [(f"projects/{d.name}.tar.gz", (lambda d=d: pack(d))) for d in sorted(proj.iterdir()) if d.is_dir()]
+    out += [(rel, (lambda p=p: p.read_bytes())) for rel, p in external(models).items()]
+    return out
 
 
 def is_sqlite(path: Path) -> bool:
@@ -141,19 +181,23 @@ def restore_check(store: ObjectStore, digest: str, expected: dict) -> dict:
     return results
 
 
-def run(root: Path = ROOT, local_only: bool = False, ledger=None, force: bool = False) -> dict:
+def run(root: Path = ROOT, local_only: bool = False, ledger=None, force: bool = False,
+        models: Path | None = None) -> dict:
+    """`models`: folder of the hive's own trained files outside the repository; by default the real one, but only
+    when backing up the real project (a test's temporary root never picks up the machine's files)."""
+    if models is None and Path(root).resolve() == ROOT:
+        models = APPRENTICE_DIR
     from memory.ledger import default_ledger
     led = ledger or default_ledger(root / ".memory")
     store = backup_store(root, local_only)
     report = {"backed_up": {}, "unchanged": [], "problems": [], "backends": store.order}
     try:
-        for path in targets(root):
-            rel = str(path.relative_to(root))
-            if path.name == "backups.sqlite":
+        for rel, load in items(root, models):
+            if rel.endswith("backups.sqlite"):
                 continue  # the backup store's own manifest: covered by backup_manifest() below
             try:
-                data = snapshot(path)
-            except sqlite3.DatabaseError as e:
+                data = load()
+            except (sqlite3.DatabaseError, OSError) as e:
                 report["problems"].append(f"{rel}: cannot snapshot ({e}); run check")
                 continue
             fp = fingerprint(data)
@@ -231,7 +275,7 @@ def restore(rel: str, to: Path | None = None, root: Path = ROOT, local_only: boo
             except Exception:
                 continue
             if healthy(fingerprint(data)):
-                dest = Path(to) if to else root / rel
+                dest = Path(to) if to else external().get(rel, root / rel)
                 if dest.exists():
                     aside = dest.with_name(f"{dest.name}.before-restore-{time.strftime('%Y%m%dT%H%M%S')}")
                     shutil.move(str(dest), aside)

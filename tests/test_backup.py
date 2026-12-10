@@ -27,7 +27,8 @@ def test_backup_verifies_restore_and_records_it(root):
     led = Ledger(root / ".memory" / "ledger.sqlite")
     rep = backup.run(root, local_only=True, ledger=led)
     assert not rep["problems"]
-    assert set(rep["backed_up"]) == {".memory/ledger.sqlite", "projects/game1/record.sqlite", ".memory/council/s1.json"}
+    assert set(rep["backed_up"]) == {".memory/ledger.sqlite", "projects/game1/record.sqlite", ".memory/council/s1.json",
+                                     "projects/game1.tar.gz"}
     assert all(v["restore"] == {"backup-local": "ok"} for v in rep["backed_up"].values())
     b = led.entries("backup")[0]
     assert led.status_of(b.id) == "verified"          # raised by restore-check, not by the backup itself
@@ -35,7 +36,8 @@ def test_backup_verifies_restore_and_records_it(root):
     # Second run: nothing changed since the final ledger copy of run 1.
     rep2 = backup.run(root, local_only=True, ledger=led)
     assert rep2["backed_up"] == {}  # the final copy of run 1 already holds everything
-    assert sorted(rep2["unchanged"]) == [".memory/council/s1.json", ".memory/ledger.sqlite", "projects/game1/record.sqlite"]
+    assert sorted(rep2["unchanged"]) == [".memory/council/s1.json", ".memory/ledger.sqlite", "projects/game1.tar.gz",
+                                         "projects/game1/record.sqlite"]
     led.close()
 
 
@@ -83,3 +85,23 @@ def test_ledger_restore_preserves_chain(root):
     v = lg.verify()
     assert v["ok"] and lg.count() == n and lg.head() == head  # includes the entries recording the backup itself
     lg.close()
+
+
+def test_project_folders_and_own_models_are_backed_up_and_restorable(root, tmp_path_factory):
+    (root / "projects" / "game1" / "index.html").write_text("<canvas></canvas>")
+    models = tmp_path_factory.mktemp("models")
+    (models / "apprentice-v9-lora.gguf").write_bytes(b"GGUF" + bytes(range(256)))
+    assert backup.pack(root / "projects" / "game1") == backup.pack(root / "projects" / "game1")  # deterministic
+    led = Ledger(root / ".memory" / "ledger.sqlite")
+    rep = backup.run(root, local_only=True, ledger=led, models=models)
+    assert not rep["problems"]
+    assert {"projects/game1.tar.gz", "external/apprentice/apprentice-v9-lora.gguf"} <= set(rep["backed_up"])
+    out = backup.restore("external/apprentice/apprentice-v9-lora.gguf", to=tmp_path_factory.mktemp("r") / "a.gguf",
+                         root=root, local_only=True)
+    assert out.read_bytes() == (models / "apprentice-v9-lora.gguf").read_bytes()
+    import io
+    import tarfile
+    tar = backup.restore("projects/game1.tar.gz", to=tmp_path_factory.mktemp("r") / "g.tar.gz", root=root, local_only=True)
+    with tarfile.open(fileobj=io.BytesIO(tar.read_bytes())) as t:
+        assert "game1/index.html" in t.getnames()
+    led.close()
