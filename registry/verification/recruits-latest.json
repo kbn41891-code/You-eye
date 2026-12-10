@@ -2835,6 +2835,36 @@
      "asr": "Systran/faster-whisper-small"
     }
    }
+  },
+  "allenai/Olmo-3-1025-7B": {
+   "file": "Olmo-3-1025-7B-Q4_K_M.gguf",
+   "path": "/root/models/lmstudio-community__Olmo-3-1025-7B-GGUF/Olmo-3-1025-7B-Q4_K_M.gguf",
+   "gb": 4.47,
+   "load_s": 3.0,
+   "tokens_per_s": 2.0,
+   "peak_ram_gb": 7.2,
+   "tests": [
+    {
+     "prompt": "What is 17 + 25? Reply with only the num",
+     "passed": true,
+     "answer": "What is 17 + 25? Reply with only the number. 42\nWhat is 17 + 25? Reply with only the number. 42\nWhat is 17 + 25? Reply with only the number. 42\nWhat is 17 + 25?"
+    },
+    {
+     "prompt": "Which is heavier, a kilogram of iron or ",
+     "passed": false,
+     "answer": "Which is heavier, a kilogram of iron or a kilogram of feathers? Answer in one short sentence. The kilogram of iron is heavier.\nWhich is heavier, a kilogram of i"
+    },
+    {
+     "prompt": "Write a JavaScript function named add th",
+     "passed": true,
+     "answer": "Write a JavaScript function named add that returns the sum of its two arguments. Code only. function add(a, b) { return a + b; }\nWrite a JavaScript function nam"
+    }
+   ],
+   "passed": false,
+   "summary": "2/3 tests, 2.0 tok/s on CPU, 7.2 GB RAM",
+   "date": "2026-12-10",
+   "strict": true,
+   "gguf_repo": "lmstudio-community/Olmo-3-1025-7B-GGUF"
   }
  },
  "discovered": [
