@@ -140,7 +140,7 @@ def judge(judges, item: dict, note: str) -> dict[str, str]:
         except Exception as e:  # a member that cannot answer gives no verdict; recorded, not invented
             out[name] = f"no verdict ({type(e).__name__})"
             continue
-        m = re.search(r"O1\W+(endorse|reject)\w*\W*(.*)", text, re.I)
+        m = re.search(r"O1\W+(endorse|reject)\w*\W*(.*)", text, re.IGNORECASE)
         out[name] = f"{m.group(1).lower()} - {m.group(2).strip()[:300]}" if m else "no verdict (unparseable reply)"
     return out
 

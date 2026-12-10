@@ -40,7 +40,9 @@ from .providers import Provider, ProviderError, make_provider
 
 REPO = Path(__file__).resolve().parent.parent
 SESSIONS = REPO / ".memory" / "council"
-from .policy import CONTENT_RULE  # noqa: E402  (creator's content rule, in every prompt)
+from .policy import (
+    CONTENT_RULE,
+)
 
 SLOW_S = None  # if set (seconds), models slower than this in their last live check are not asked
 
@@ -100,7 +102,7 @@ class Turn:
 def default_minds(n: int = 4) -> list[tuple[str, Provider]]:
     """Up to n verified free models, one per provider first (independence), then more."""
     from .gemini_provider import DEFAULT_CHAIN
-    from .pool import load  # noqa: I001
+    from .pool import load
     # Strongest first. Slow models are kept unless SLOW_S is set (creator, 2026-12-09: do not trade
     # answer quality for speed before we know which works better).
     passed = [r for r in load() if r["status"] == "passed" and r["capability"] == "text"
@@ -147,7 +149,7 @@ def split_used(raw: str) -> tuple[str, list[str]]:
     def grab(m):
         used.extend(x.strip() for x in m.group(1).split(",") if x.strip() and x.strip().lower() != "none")
         return ""
-    body = re.sub(r"^[ \t*_]*USED[*_]*:[*_]*[ \t]*(.*)$", grab, raw, flags=re.I | re.M).strip()
+    body = re.sub(r"^[ \t*_]*USED[*_]*:[*_]*[ \t]*(.*)$", grab, raw, flags=re.IGNORECASE | re.MULTILINE).strip()
     return body, [re.sub(r"[^\w ]", "", u).strip() for u in used]
 
 
@@ -310,13 +312,13 @@ class Council:
                         continue
                     if not text:
                         continue
-                    changed += bool(re.search(r"CHANGED\W*yes", text, re.I))
-                    agree += bool(re.search(r"VERDICT\W*agree", text, re.I))
+                    changed += bool(re.search(r"CHANGED\W*yes", text, re.IGNORECASE))
+                    agree += bool(re.search(r"VERDICT\W*agree", text, re.IGNORECASE))
                     for o, lab in olabels.items():
-                        m = re.search(rf"^\W*{lab}\W+(endorse|reject)\w*\W*(.*)$", text, re.I | re.M)
+                        m = re.search(rf"^\W*{lab}\W+(endorse|reject)\w*\W*(.*)$", text, re.IGNORECASE | re.MULTILINE)
                         if m:
                             notes[o]["reviews"][name] = f"{m.group(1).lower()}: {m.group(2).strip()[:200]}"
-                    said[name] = re.sub(r"^\W*(CHANGED|VERDICT|O\d+)\b.*$", "", text, flags=re.I | re.M).strip()
+                    said[name] = re.sub(r"^\W*(CHANGED|VERDICT|O\d+)\b.*$", "", text, flags=re.IGNORECASE | re.MULTILINE).strip()
             position.update(said)
             rounds.append(said)
             if len(said) < 2:
@@ -387,6 +389,7 @@ def main(argv=None) -> int:
     minds, observers, ledger = default_minds(a.minds), [], None
     if not a.no_seats:
         from memory.ledger import default_ledger
+
         from . import seats
         ledger = default_ledger()
         minds += seats.pick_live_members(ledger)         # promoted local models are full minds

@@ -72,7 +72,7 @@ class LocalModel(Provider):
                 from llama_cpp import Llama
                 md = Llama(model_path=self.path, vocab_only=True, verbose=False).metadata
                 arch = md.get("general.architecture", "")
-                g = lambda k: int(md[f"{arch}.{k}"]) if f"{arch}.{k}" in md else None  # noqa: E731
+                g = lambda k: int(md[f"{arch}.{k}"]) if f"{arch}.{k}" in md else None
                 heads, kv, emb = g("attention.head_count"), g("attention.head_count_kv"), g("embedding_length")
                 head_dim = g("attention.key_length") or (emb // heads if emb and heads else None)
                 m["trained_ctx"] = g("context_length")
@@ -128,7 +128,7 @@ class LocalModel(Provider):
             except Exception as e:
                 raise ProviderError(f"{self.model}: {type(e).__name__}: {e}") from e
         raw = r["choices"][0]["message"]["content"] or ""
-        text = "" if ("<think>" in raw and "</think>" not in raw) else re.sub(r"<think>.*?</think>", "", raw, flags=re.S).strip()
+        text = "" if ("<think>" in raw and "</think>" not in raw) else re.sub(r"<think>.*?</think>", "", raw, flags=re.DOTALL).strip()
         return Reply(text, r["usage"]["prompt_tokens"], r["usage"]["completion_tokens"], self.model)
 
 
@@ -175,7 +175,7 @@ def _reason_impl(self, system: str, user: str) -> Reply:
         try:
             llm = self._load()
             md = llm.metadata
-            tok = lambda k: llm.detokenize([int(md[k])], special=True).decode() if k in md else ""  # noqa: E731
+            tok = lambda k: llm.detokenize([int(md[k])], special=True).decode() if k in md else ""
             fmt = Jinja2ChatFormatter(md["tokenizer.chat_template"], eos_token=tok("tokenizer.ggml.eos_token_id"),
                                       bos_token=tok("tokenizer.ggml.bos_token_id"))
             msgs = [{"role": "system", "content": system}, {"role": "user", "content": user}]
@@ -286,7 +286,7 @@ def apply_seat_rule(ledger) -> dict:
 LOCAL_SEATS_PER_QUESTION = 1  # local full members take turns in live debates (CPU: one at a time is already minutes)
 
 
-def pick_live_members(ledger, k: int = LOCAL_SEATS_PER_QUESTION) -> list[tuple[str, "LocalModel"]]:
+def pick_live_members(ledger, k: int = LOCAL_SEATS_PER_QUESTION) -> list[tuple[str, LocalModel]]:
     """Local full members fast enough for live turns, in fair rotation (fewest recorded answers first)."""
     pool = local_members(ledger, "seat", live_only=True)
     turns: dict[str, int] = {}

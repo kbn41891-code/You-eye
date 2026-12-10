@@ -48,7 +48,14 @@ def test_full_cycle_propose_stage_approve_rollback(env):
     assert "upgrade" not in git(env["root"], "worktree", "list")
     with pytest.raises(up.UpgradeError):
         up.approve(p["id"], "hive:x", "self-approval", ledger=env["ledger"], store=env["store"], root=env["root"])
-    p = up.approve(p["id"], "claude", "correct and tested", ledger=env["ledger"], store=env["store"], root=env["root"])
+    with pytest.raises(up.UpgradeError, match="final review"):
+        up.approve(p["id"], "claude", "x", store=env["store"], root=env["root"], reviews_store=env["store"] / "rv")
+    from hive import final_review
+    final_review.open_review("upgrade:1", p["diff"], "approve", "ok", store=env["store"] / "rv",
+                             provider=type("M", (), {"complete": lambda self, s, u, **k: __import__("hive.providers").providers.Reply("VERDICT: approve\nNOTES: agree", 0, 0, "m")})())
+    p = up.approve(p["id"], "claude", "correct and tested", ledger=env["ledger"], store=env["store"], root=env["root"],
+                   reviews_store=env["store"] / "rv")
+    assert p["final_review"]["with"] == "manus"
     assert p["state"] == "approved" and (env["root"] / "pkg/calc.py").read_text().endswith("a + b\n")
     assert "Hive upgrade #1" in git(env["root"], "log", "-1", "--format=%B")
     p = up.rollback(p["id"], "claude", "test rollback", ledger=env["ledger"], store=env["store"], root=env["root"])
@@ -90,7 +97,7 @@ def test_stale_when_code_moved(env):
     (env["root"] / "README").write_text("moved")
     git(env["root"], "add", "-A"); git(env["root"], "commit", "-qm", "move")
     with pytest.raises(up.UpgradeError, match="re-stage"):
-        up.approve(p["id"], "claude", "x", store=env["store"], root=env["root"])
+        up.approve(p["id"], "claude", "x", store=env["store"], root=env["root"], without_manus="test")
     assert up.load(p["id"], env["store"])["state"] == "stale"
     assert up.stage(p["id"], store=env["store"], root=env["root"], test_cmd=TESTS)["state"] == "tested"
 

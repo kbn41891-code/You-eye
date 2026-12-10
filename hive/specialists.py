@@ -92,9 +92,9 @@ def kokoro_roundtrip(voice: str = "af_heart") -> dict:
 
 
 def record_kokoro(result: dict):
-    from memory.ledger import default_ledger
     from hive import seats
     from hive.recruit import OUT, load
+    from memory.ledger import default_ledger
     data = load()
     summary = (f"speech round trip {result['word_match'] * 100:.0f}% words back; {result['audio_seconds']} s of speech "
                f"made in {result['tts_seconds']} s on CPU")
@@ -111,11 +111,11 @@ def record_kokoro(result: dict):
 
 
 def record(result: dict):
-    from memory.ledger import default_ledger
     from hive.recruit import OUT, load
+    from memory.ledger import default_ledger
     data = load()
     summary = f"speech round trip {result['word_match'] * 100:.0f}% words back, CPU"
-    for key, repo in (("tts", "rhasspy/piper-voices"), ("asr", f"Systran/faster-whisper-small")):
+    for key, repo in (("tts", "rhasspy/piper-voices"), ("asr", "Systran/faster-whisper-small")):
         data.setdefault("activations", {})[repo] = {"passed": result["passed"], "summary": summary, "strict": True,
                                                      "date": time.strftime("%Y-%m-%d"), "test": result}
     OUT.write_text(json.dumps(data, indent=1))

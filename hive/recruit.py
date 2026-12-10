@@ -306,7 +306,7 @@ def report(data: dict | None = None) -> Path:
 
 TESTS = [("What is 17 + 25? Reply with only the number.", lambda t: "42" in t),
          ("Which is heavier, a kilogram of iron or a kilogram of feathers? Answer in one short sentence.",
-          lambda t: bool(re.search(r"same|equal|neither|both", t, re.I))),
+          lambda t: bool(re.search(r"same|equal|neither|both", t, re.IGNORECASE))),
          ("Write a JavaScript function named add that returns the sum of its two arguments. Code only.",
           lambda t: bool(re.search(r"function\s+add|add\s*=\s*\(|const add", t)))]
 
@@ -341,6 +341,7 @@ def pick_build(builds: dict, quant: str = "Q4_K_M"):
 def activate(gguf_repo: str, quant: str = "Q4_K_M", max_gb: float = 6.0, max_tokens: int = 1200) -> dict:
     """Download a small GGUF build and run it in-process (no server, no API interface, no key)."""
     import resource
+
     from huggingface_hub import hf_hub_download
     api = _api()
     files = [s for s in api.model_info(gguf_repo, files_metadata=True).siblings if s.rfilename.endswith(".gguf")]
@@ -364,7 +365,7 @@ def activate(gguf_repo: str, quant: str = "Q4_K_M", max_gb: float = 6.0, max_tok
         gen_s += time.time() - t
         raw = r["choices"][0]["message"]["content"] or ""
         # Only the final answer counts: reasoning is removed, and unfinished reasoning (no closing tag) is no answer.
-        text = "" if ("<think>" in raw and "</think>" not in raw) else re.sub(r"<think>.*?</think>", "", raw, flags=re.S).strip()
+        text = "" if ("<think>" in raw and "</think>" not in raw) else re.sub(r"<think>.*?</think>", "", raw, flags=re.DOTALL).strip()
         toks += r["usage"]["completion_tokens"]
         results.append({"prompt": prompt[:40], "passed": bool(ok(text)), "answer": text[:160]})
     rss_gb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6

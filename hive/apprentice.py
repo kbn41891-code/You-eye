@@ -200,6 +200,7 @@ def current_adapter() -> Path | None:
 
 def main(argv=None):
     import argparse
+
     from memory.ledger import default_ledger
     ap = argparse.ArgumentParser(prog="python -m hive.apprentice")
     sub = ap.add_subparsers(dest="cmd", required=True)

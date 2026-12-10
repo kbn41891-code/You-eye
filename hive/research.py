@@ -49,7 +49,7 @@ def allowed_host(host: str) -> bool:
 MAX_STEPS = 4
 UA = {"User-Agent": "youeye-hive-research/1.0"}
 
-from .policy import CONTENT_RULE  # noqa: E402
+from .policy import CONTENT_RULE
 
 RESEARCH_SYSTEM = """You hold an OBSERVER seat in the You-eye hive and can do your own research before you judge.
 Each reply is exactly ONE of these:

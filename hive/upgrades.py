@@ -186,12 +186,20 @@ def pending(store: Path = STORE) -> list[dict]:
 
 
 def approve(pid: int, approver: str, note: str, *, ledger=None, store: Path = STORE, root: Path = ROOT,
-            trailer: str = "") -> dict:
+            trailer: str = "", without_manus: str = "", reviews_store: Path | None = None) -> dict:
+    """Needs a settled final review with Manus (hive/final_review.py), subject 'upgrade:<id>', unless Manus was
+    unavailable and `without_manus` states why Claude decides alone."""
+    from . import final_review
     if approver not in APPROVERS:
         raise UpgradeError(f"only {' or '.join(APPROVERS)} can approve an upgrade; the hive cannot approve its own")
     prop = load(pid, store)
     if prop["state"] != "tested" or not prop.get("tests_passed"):
         raise UpgradeError(f"#{pid} is {prop['state']}: only a proposal whose full test suite passed can be approved")
+    try:
+        cleared = final_review.clearance(f"upgrade:{pid}", without_manus=without_manus,
+                                         store=reviews_store or final_review.STORE)
+    except PermissionError as e:
+        raise UpgradeError(str(e)) from e
     head = _git(root, "rev-parse", "HEAD").strip()
     if head != prop.get("head"):
         prop["state"] = "stale"
@@ -207,7 +215,7 @@ def approve(pid: int, approver: str, note: str, *, ledger=None, store: Path = ST
            f"Approved by: {approver}: {note}\n" + (f"\n{trailer}\n" if trailer else ""))
     _git(root, "commit", "-q", "-m", msg, "--", *files)
     commit = _git(root, "rev-parse", "HEAD").strip()
-    prop.update(state="approved", commit=commit, approver=approver, approval_note=note)
+    prop.update(state="approved", commit=commit, approver=approver, approval_note=note, final_review=cleared)
     prop["history"].append({"step": "approve", "ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                             "by": approver, "commit": commit})
     if ledger is not None and prop.get("ledger_id"):
@@ -447,6 +455,8 @@ def main(argv=None):
         x.add_argument("--note", required=True)
         if name != "deny":
             x.add_argument("--trailer", default="")
+        if name == "approve":
+            x.add_argument("--without-manus", default="", help="only when Manus was unavailable: why Claude decides alone")
     a = ap.parse_args(argv)
     from memory.ledger import default_ledger
     led = default_ledger()
@@ -476,7 +486,7 @@ def main(argv=None):
         if prop.get("test_tail"):
             print("---- tests ----\n" + prop["test_tail"][-1500:])
     elif a.cmd == "approve":
-        print(summary(approve(a.id, a.by, a.note, ledger=led, trailer=a.trailer)))
+        print(summary(approve(a.id, a.by, a.note, ledger=led, trailer=a.trailer, without_manus=a.without_manus)))
     elif a.cmd == "deny":
         print(summary(deny(a.id, a.by, a.note, ledger=led)))
     elif a.cmd == "rollback":

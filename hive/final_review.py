@@ -1,0 +1,179 @@
+"""Final review: Claude and Manus check the finished work together and debate before anything is approved.
+
+The creator (2026-12-10): wherever Claude was the last check, Manus checks too; the two share their opinions
+and hold a final debate, as the hive does.
+
+  open    Claude writes its verdict and reasons on a finished piece of work (an upgrade, a work task, ...).
+          Manus gets the same material and Claude's view, checks it independently and gives its own verdict.
+  agree   both say approve (or both deny): the review is SETTLED and the decision can be made.
+  debate  they disagree: Claude answers Manus's points (`reply`), Manus gives its final word. Still split after
+          the final round: ESCALATED to the creator; nothing is approved until the creator decides.
+  Manus unavailable (its free daily share is spent, or no credits): recorded as such; Claude may decide alone
+  only with a stated reason, and that is visible in the ledger and to the creator.
+
+Manus is never asked to build anything and never causes a purchase (hive/manus.py's spending guard and
+purchase tripwire apply to every call). Its words are read-only for training, like Claude's.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+STORE = ROOT / "registry" / "reviews"
+MAX_MATERIAL = 12000
+
+MANUS_SYSTEM = """You are Manus, a senior reviewer in an AI hive, doing the final check of finished work together
+with Claude. Check the work independently: is it correct, safe, complete, and does it do what was asked? Then
+weigh Claude's view: say where you agree and where you do not, with reasons. Be specific; do not just agree.
+Reply in text only:
+VERDICT: approve | deny | changes
+NOTES: <your findings and your response to Claude's view>"""
+
+
+def _ts():
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
+def _path(rid, store):
+    return store / f"{rid:04d}.json"
+
+
+def load(rid: int, store: Path = STORE) -> dict:
+    return json.loads(_path(rid, store).read_text())
+
+
+def _save(r: dict, store: Path):
+    store.mkdir(parents=True, exist_ok=True)
+    _path(r["id"], store).write_text(json.dumps(r, indent=1, ensure_ascii=False) + "\n")
+
+
+def all_reviews(store: Path = STORE) -> list[dict]:
+    return [json.loads(p.read_text()) for p in sorted(store.glob("*.json"))] if store.exists() else []
+
+
+def parse(text: str) -> dict:
+    v = re.search(r"VERDICT:\s*(approve|deny|changes)", text, re.IGNORECASE)
+    n = re.search(r"NOTES:\s*(.+)", text, re.DOTALL)
+    return {"verdict": v.group(1).lower() if v else "unclear", "notes": (n.group(1) if n else text).strip()[:6000]}
+
+
+def _agree(a: str, b: str) -> bool:
+    return a == b or {a, b} <= {"deny", "changes"}
+
+
+def _manus(provider=None):
+    if provider is not None:
+        return provider
+    from .manus import ManusProvider
+    return ManusProvider("max", ledger=True)
+
+
+def _ask(r: dict, provider) -> dict:
+    turns = "\n\n".join(f"{t['who'].upper()} ({t['verdict']}): {t['notes']}" for t in r["turns"])
+    user = (f"SUBJECT: {r['subject']}\n\nMATERIAL:\n{r['material']}\n\nDEBATE SO FAR:\n{turns}\n\n"
+            + ("This is the FINAL round: give your final verdict." if r["round"] >= 2 else ""))
+    try:
+        text = provider.complete(MANUS_SYSTEM, user, max_tokens=3000, role="final-review").text
+    except Exception as e:  # noqa: BLE001 - Manus may be out of its daily share; that is recorded, not hidden
+        return {"who": "manus", "verdict": "unavailable", "notes": f"{type(e).__name__}: {str(e)[:300]}", "ts": _ts()}
+    return {"who": "manus", **parse(text), "ts": _ts()}
+
+
+def _settle(r: dict, ledger=None):
+    c = next(t for t in reversed(r["turns"]) if t["who"] == "claude")
+    m = r["turns"][-1]
+    if m["verdict"] == "unavailable":
+        r["state"] = "manus_unavailable"
+    elif _agree(c["verdict"], m["verdict"]):
+        r.update(state="settled", outcome="approve" if c["verdict"] == "approve" else "deny")
+    elif r["round"] >= 2:
+        r["state"] = "escalated"
+    else:
+        r["state"] = "debating"
+    if ledger is not None:
+        ledger.add("decision" if r["state"] == "settled" else "disagreement" if r["state"] in ("debating", "escalated")
+                   else "note", f"Final review #{r['id']} of {r['subject']}: {r['state']}"
+                   + (f" ({r['outcome']})" if r.get("outcome") else ""),
+                   body="\n\n".join(f"{t['who']} ({t['verdict']}): {t['notes']}" for t in r["turns"])[-8000:],
+                   division="qa", actor="claude", actor_type="ai", refs=[r["ledger_id"]] if r.get("ledger_id") else [],
+                   data={"final_review": r["id"], "subject": r["subject"], "state": r["state"]})
+
+
+def open_review(subject: str, material: str, verdict: str, notes: str, *, provider=None, ledger=None,
+                store: Path = STORE) -> dict:
+    if verdict not in ("approve", "deny", "changes"):
+        raise ValueError("verdict: approve, deny or changes")
+    rid = max([x["id"] for x in all_reviews(store)] or [0]) + 1
+    r = {"id": rid, "subject": subject, "material": material[:MAX_MATERIAL], "round": 1, "created": _ts(),
+         "turns": [{"who": "claude", "verdict": verdict, "notes": notes, "ts": _ts()}]}
+    if ledger is not None:
+        r["ledger_id"] = ledger.add("note", f"Final review #{rid} opened: {subject}", body=notes, division="qa",
+                                    actor="claude", actor_type="ai", data={"final_review": rid}).id
+    r["turns"].append(_ask(r, _manus(provider)))
+    _settle(r, ledger)
+    _save(r, store)
+    return r
+
+
+def reply(rid: int, verdict: str, notes: str, *, provider=None, ledger=None, store: Path = STORE) -> dict:
+    r = load(rid, store)
+    if r["state"] not in ("debating", "manus_unavailable"):
+        raise ValueError(f"review #{rid} is {r['state']}")
+    if r["state"] == "debating":
+        r["round"] += 1
+    r["turns"].append({"who": "claude", "verdict": verdict, "notes": notes, "ts": _ts()})
+    r["turns"].append(_ask(r, _manus(provider)))
+    _settle(r, ledger)
+    _save(r, store)
+    return r
+
+
+def clearance(subject: str, *, without_manus: str = "", store: Path = STORE) -> dict:
+    """What lets `subject` be approved: a settled 'approve' review, or Claude alone with a reason when Manus was
+    unavailable. Raises otherwise (escalated, still debating, settled as deny, or never reviewed)."""
+    rs = [r for r in all_reviews(store) if r["subject"] == subject]
+    last = rs[-1] if rs else None
+    if last and last["state"] == "settled":
+        if last["outcome"] != "approve":
+            raise PermissionError(f"final review #{last['id']} settled on deny")
+        return {"final_review": last["id"], "with": "manus"}
+    if last and last["state"] == "escalated":
+        raise PermissionError(f"final review #{last['id']} is escalated to the creator: Claude and Manus disagree")
+    if last and last["state"] == "debating":
+        raise PermissionError(f"final review #{last['id']} is still being debated")
+    if without_manus.strip() and (last is None or last["state"] == "manus_unavailable"):
+        return {"final_review": last["id"] if last else None, "with": "claude alone", "reason": without_manus}
+    raise PermissionError(f"{subject} needs a final review with Manus first (python -m hive.final_review open ...)")
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="python -m hive.final_review")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    o = sub.add_parser("open"); o.add_argument("subject"); o.add_argument("--material-file", required=True)
+    o.add_argument("--verdict", required=True); o.add_argument("--notes", required=True)
+    r = sub.add_parser("reply"); r.add_argument("id", type=int); r.add_argument("--verdict", required=True)
+    r.add_argument("--notes", required=True)
+    sub.add_parser("list")
+    s = sub.add_parser("show"); s.add_argument("id", type=int)
+    a = ap.parse_args(argv)
+    from memory.ledger import default_ledger
+    led = default_ledger()
+    if a.cmd == "open":
+        out = open_review(a.subject, Path(a.material_file).read_text(), a.verdict, a.notes, ledger=led)
+    elif a.cmd == "reply":
+        out = reply(a.id, a.verdict, a.notes, ledger=led)
+    elif a.cmd == "show":
+        out = load(a.id)
+    else:
+        for x in all_reviews():
+            print(f"#{x['id']} [{x['state']}] {x['subject']}" + (f" -> {x.get('outcome')}" if x.get("outcome") else ""))
+        return
+    print(json.dumps({k: v for k, v in out.items() if k != "material"}, indent=1))
+
+
+if __name__ == "__main__":
+    main()

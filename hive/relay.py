@@ -48,7 +48,7 @@ MODES = {"quick": 0, "hive": 0, "tank": 3}  # debate rounds per mode
 # ---- crypto (same construction as the phone app's WebCrypto code) ------------------------------
 def derive(secret_hex: str) -> dict:
     s = bytes.fromhex(secret_hex)
-    h = lambda label: hmac.new(s, label.encode(), hashlib.sha256)  # noqa: E731
+    h = lambda label: hmac.new(s, label.encode(), hashlib.sha256)
     return {"key": h("youeye-relay-key").digest(), "req": "yeh-" + h("req").hexdigest()[:32],
             "resp": "yeh-" + h("resp").hexdigest()[:32]}
 

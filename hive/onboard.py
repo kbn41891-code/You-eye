@@ -21,7 +21,6 @@ import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
-from pathlib import Path
 
 from .pool import RESULTS, check, load, save
 

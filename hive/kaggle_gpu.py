@@ -185,10 +185,14 @@ try:
     try:
         big = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", 72)
     except OSError:
-        big = ImageFont.load_default()
+        big = ImageFont.load_default(size=72)   # a tiny default font would make the "cut off" test false
     d.text((40, 40), "SCORE 42", fill="black", font=big)
     d.ellipse((260, 500, 460, 700), fill=(220, 30, 30))
     d.text((420, 1150), "GAME OVER", fill="black", font=big)   # runs off the right edge: a layout bug
+    cut_off = d.textbbox((420, 1150), "GAME OVER", font=big)[2] > img.width
+    img.save("/kaggle/working/test_screen.png")
+    if not cut_off:
+        raise RuntimeError("test image is wrong: GAME OVER is not cut off, so the third test would be unfair")
     TESTS = [("What score is shown on this game screen? Reply with only the number.", lambda t: "42" in t),
              ("What colour is the circle in the middle of the screen? One word.", lambda t: "red" in t.lower()),
              ("Is any text cut off at the edge of the screen? Answer yes or no, then name the text.",
@@ -266,6 +270,7 @@ def activate_kind(repo: str, kind: str, max_hours: float = 2.0, ledger=None, ste
     """Vision ("vision") or image-generation ("image") activation test on Kaggle, recorded like any recruit.
     Generated pictures are saved under registry/verification/images/."""
     from pathlib import Path
+
     from .recruit import record_activation
     code = VISION % {"repo": repo} if kind == "vision" else IMAGE % {"repo": repo, "steps": steps}
     fetch = None
