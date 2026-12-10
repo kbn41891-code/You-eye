@@ -492,13 +492,21 @@ Reply with JSON only: [{"title": "...", "objective": "one or two sentences", "us
     const k = await relayKeys(secretHex), t0 = Date.now();
     const id = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(36)).join("").slice(0, 20).padEnd(10, "x");
     const context = history.slice(-3).map(t => `Creator: ${t.q}\nHive: ${String(t.a).slice(0, 600)}`).join("\n").slice(0, 7000);
-    await fetch(`${RELAY}/${k.req}`, { method: "POST", body: await seal(k, { id, ts: Date.now() / 1000, type: "ask", question, mode: "tank", context }) });
+    const body = await seal(k, { id, ts: Date.now() / 1000, type: "ask", question, mode: "tank", context });
+    for (let attempt = 0; ; attempt++) {  // the free relay rate-limits busy addresses: retry, and never fail silently
+      let r = null; try { r = await fetch(`${RELAY}/${k.req}`, { method: "POST", body }); } catch (e) {}
+      if (r && r.ok) { onStatus(`Delivered to the cloud relay${attempt ? ` (after ${attempt} retr${attempt === 1 ? "y" : "ies"})` : ""}.`); break; }
+      if (attempt >= 5 || (r && ![429, 500, 502, 503, 504].includes(r.status)))
+        throw new Error(`Could not reach the cloud relay (${r ? "HTTP " + r.status : "network error"}). Try again in a minute.`);
+      onStatus(`Relay busy, retrying (${attempt + 1}/5)…`);
+      await sleep(Math.min(60000, 5000 * 2 ** attempt));
+    }
     const since = Math.floor(t0 / 1000) - 5;
     while (Date.now() - t0 < waitMin * 60e3) {
       onStatus(`Sent to the cloud hive. Waiting for its debate… (${Math.round((Date.now() - t0) / 1000)}s)`);
       await sleep(10000);
       let lines = [];
-      try { lines = (await (await fetch(`${RELAY}/${k.resp}/json?poll=1&since=${since}`)).text()).split("\n"); } catch (e) { continue; }
+      try { const r = await fetch(`${RELAY}/${k.resp}/json?poll=1&since=${since}`); if (!r.ok) continue; lines = (await r.text()).split("\n"); } catch (e) { continue; }
       for (const line of lines) {
         let ev; try { ev = JSON.parse(line); } catch { continue; }
         if (ev.event !== "message") continue;
