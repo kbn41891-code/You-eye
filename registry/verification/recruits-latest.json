@@ -3086,6 +3086,33 @@
     "live": false,
     "live_test": "2026-12-10: observer note on debate #124 on this machine: reasoning did not close within 2500 tokens after 1194 s (about 2.1 tok/s), so no note. Too slow for live debates here; reviews in Kaggle batches."
    }
+  },
+  "hexgrad/Kokoro-82M": {
+   "passed": true,
+   "summary": "speech round trip 100% words back; 6.4 s of speech made in 2.7 s on CPU",
+   "strict": true,
+   "date": "2026-12-10",
+   "path": "/root/models/kokoro-onnx/kokoro-v1.0.onnx",
+   "test": {
+    "said": "Tap to jump, collect the golden coins, and avoid the red spikes. Your best score is saved on this phone.",
+    "heard": "Tap to jump, collect the golden coins, and avoid the red spikes.  Your best score is saved on this phone.",
+    "word_match": 1.0,
+    "passed": true,
+    "audio_seconds": 6.4,
+    "tts_seconds": 2.7,
+    "asr_seconds": 21.5,
+    "voice": "af_heart",
+    "models": {
+     "tts": "hexgrad/Kokoro-82M (kokoro-onnx v1.0)",
+     "asr": "Systran/faster-whisper-small"
+    }
+   },
+   "tests": [
+    {
+     "prompt": "speech round trip",
+     "passed": true
+    }
+   ]
   }
  },
  "discovered": [
