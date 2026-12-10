@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sqlite3
 import threading
 import time
@@ -91,7 +92,7 @@ class Manus:
     @staticmethod
     def _http(method, url, body):
         req = urllib.request.Request(url, data=json.dumps(body).encode() if body is not None else None, method=method,
-                                     headers={"x-manus-api-key": PLACEHOLDER_KEY, "Content-Type": "application/json",
+                                     headers={"x-manus-api-key": os.environ.get("MANUS_API_KEY") or PLACEHOLDER_KEY, "Content-Type": "application/json",
                                               "User-Agent": "youeye-hive/1.0"})
         try:
             with urllib.request.urlopen(req, timeout=60) as r:

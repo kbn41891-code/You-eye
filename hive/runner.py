@@ -1,0 +1,232 @@
+"""Always-on runner: lets the hive keep working between development sessions (GitHub Actions, free minutes).
+
+The creator approved a scheduled GitHub Actions job (2026-12-10). Each run:
+
+1. Checks its own monthly minute budget (`registry/runner/usage.json`) and stops early if the month's
+   budget is used. GitHub's free private-repository allowance is 2,000 minutes a month; this runner keeps
+   under BUDGET_MINUTES whatever the account's billing settings are.
+2. Takes the shared lock (a small file in the private Hugging Face backup dataset). Only one writer may
+   change the hive's databases at a time: the ledger is a hash chain, and two copies written at once would
+   fork it. A development session holds the same lock while it works (`python -m hive.runner lock`), so
+   the runner skips its turn while Claude is working, and the reverse.
+3. Restores `.memory` from the newest verified backups (a fresh runner starts with nothing).
+4. Probes resources and records warnings; runs the work queue within the free limits (cloud models only:
+   local GGUF models are not on the runner).
+5. Backs everything up again with restore checks (`hive.resources.continuity`), then releases the lock.
+   The workflow then commits changed registry files to the working branch.
+
+Nothing here approves work. Approval still needs Claude and Manus (final review); the runner only does
+the hive's own work and leaves it `awaiting_approval`.
+
+  python -m hive.runner once [--minutes 15]
+  python -m hive.runner lock --holder claude-session [--minutes 240]   # at the start of a session
+  python -m hive.runner unlock --holder claude-session                  # at the end, after a backup
+  python -m hive.runner restore                                         # pull the newest .memory
+  python -m hive.runner status
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+USAGE = ROOT / "registry" / "runner" / "usage.json"
+LOCK_KEY = "locks/writer.json"
+BUDGET_MINUTES = 1500          # of the 2,000 free minutes a month for private repositories
+RUN_COST_MINUTES = 20          # the workflow's timeout: the most one run can use
+
+
+class Busy(RuntimeError):
+    """Someone else holds the writer lock."""
+
+
+def _month(t: float | None = None) -> str:
+    return time.strftime("%Y-%m", time.gmtime(t or time.time()))
+
+
+# ---- minute budget -------------------------------------------------------------------------------
+def usage(path: Path | None = None) -> dict:
+    path = path or USAGE
+    try:
+        return json.loads(path.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def budget_left(path: Path | None = None, now: float | None = None) -> float:
+    return BUDGET_MINUTES - usage(path).get(_month(now), {}).get("minutes", 0)
+
+
+def record_minutes(minutes: float, outcome: str, path: Path | None = None, now: float | None = None) -> dict:
+    path = path or USAGE
+    u = usage(path)
+    m = u.setdefault(_month(now), {"minutes": 0, "runs": 0, "last": None})
+    # Actions bills each job rounded up to the whole minute.
+    m["minutes"] = round(m["minutes"] + max(1, -(-minutes // 1)), 1)
+    m["runs"] += 1
+    m["last"] = {"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now or time.time())), "outcome": outcome}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(u, indent=1) + "\n")
+    return m
+
+
+# ---- writer lock ---------------------------------------------------------------------------------
+def _backend():
+    from storage.hf_backend import HFDatasetBackend
+    return HFDatasetBackend(name="huggingface-backups", repo="youeye-backups")
+
+
+def read_lock(backend) -> dict | None:
+    from storage.backends import ObjectNotFound
+    try:
+        return json.loads(backend.get(LOCK_KEY))
+    except ObjectNotFound:
+        return None
+
+
+def acquire(holder: str, minutes: float, backend=None, now: float | None = None) -> dict:
+    backend = backend or _backend()
+    now = now or time.time()
+    cur = read_lock(backend)
+    if cur and cur.get("holder") != holder and cur.get("until", 0) > now:
+        raise Busy(f"{cur['holder']} holds the writer lock until "
+                   f"{time.strftime('%H:%M UTC', time.gmtime(cur['until']))}")
+    lock = {"holder": holder, "since": now, "until": now + minutes * 60}
+    backend.put(LOCK_KEY, json.dumps(lock).encode())
+    return lock
+
+
+def release(holder: str, backend=None) -> bool:
+    backend = backend or _backend()
+    cur = read_lock(backend)
+    if cur and cur.get("holder") == holder:
+        backend.put(LOCK_KEY, json.dumps({"holder": None, "since": time.time(), "until": 0}).encode())
+        return True
+    return False
+
+
+# ---- state -----------------------------------------------------------------------------------------
+def _entries(fp: dict | None) -> int:
+    return ((fp or {}).get("tables") or {}).get("entries", -1)
+
+
+def restore_all(root: Path = ROOT, store=None) -> dict:
+    """Bring `.memory` up to date from the backups without ever going backwards.
+
+    A missing file is restored. Existing files are replaced only when the backed-up ledger holds more
+    entries than the local one (someone else, e.g. the runner, worked since); then every database is
+    replaced together, so they stay consistent, and the old files are moved aside, never deleted."""
+    from memory import backup
+    from storage.backends import LocalBackend
+    from storage.store import ObjectStore
+    mem = root / ".memory"
+    mem.mkdir(parents=True, exist_ok=True)
+    manifest = mem / "backups.sqlite"
+    own = store is None
+    if own:
+        if not manifest.exists():
+            ObjectStore.recover(manifest, [LocalBackend("backup-local", mem / "backups"), _backend()]).close()
+        store = backup.backup_store(root)
+    try:
+        names = [n for (n,) in store.db.execute("SELECT DISTINCT name FROM records ORDER BY name")]
+        latest = store.record(backup.PREFIX + ".memory/ledger.sqlite")
+    finally:
+        if own:
+            store.close()
+    local_ledger = mem / "ledger.sqlite"
+    remote_n = _entries((latest.provenance or {}).get("fingerprint")) if latest else -1
+    local_n = _entries(backup.fingerprint(backup.snapshot(local_ledger))) if local_ledger.exists() else -1
+    newer = remote_n > local_n
+    out = {"remote_ledger_entries": remote_n, "local_ledger_entries": local_n, "replaced": newer, "restored": []}
+    for name in names:
+        rel = name[len(backup.PREFIX):]
+        if not rel.startswith(".memory/") or rel.endswith("backups.sqlite"):
+            continue   # projects and the apprentice's files are not needed to run the queue
+        if (root / rel).exists() and not newer:
+            continue
+        backup.restore(rel, root=root)
+        out["restored"].append(rel)
+    return out
+
+
+# ---- one run ---------------------------------------------------------------------------------------
+def once(minutes: float = 15, *, holder: str = "github-actions", root: Path = ROOT, backend=None) -> dict:
+    t0 = time.time()
+    rep = {"holder": holder, "started": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t0))}
+    left = budget_left()
+    if left < RUN_COST_MINUTES:
+        rep["outcome"] = f"skipped: monthly budget used ({BUDGET_MINUTES - left:.0f}/{BUDGET_MINUTES} min)"
+        return rep
+    backend = backend or _backend()
+    try:
+        acquire(holder, minutes + 10, backend)
+    except Busy as e:
+        rep["outcome"] = f"skipped: {e}"
+        record_minutes((time.time() - t0) / 60, rep["outcome"])
+        return rep
+    try:
+        rep["restored"] = restore_all(root)
+        from hive import resources, work
+        from memory.ledger import default_ledger
+        led = default_ledger(root / ".memory")
+        try:
+            rows = resources.load()
+            rep["probe"] = {k: ("error" if "error" in v else "ok") for k, v in
+                            resources.probe(rows, ledger=led).items() if isinstance(v, dict)}
+            resources.save(rows)
+            rep["warnings"] = resources.warnings(rows)
+            done = work.run(ledger=led, max_tasks=5, max_seconds=max(60, minutes * 60 - (time.time() - t0) - 300))
+            rep["work"] = [{"id": t["id"], "state": t["state"]} for t in done]
+            led.add("evidence", f"Runner ({holder}): {len(done)} work tasks", body=json.dumps(rep, indent=1)[:20000],
+                    division="infrastructure", actor="runner", actor_type="system", status="executed")
+            cont = resources.continuity(ledger=led, root=root)
+            rep["at_risk"] = [r for r in cont["at_risk"] if "git" not in r]  # the workflow commits after this
+        finally:
+            led.close()
+        rep["outcome"] = "ok" if not rep["at_risk"] else "ok with risks"
+    except Exception as e:  # noqa: BLE001 - the run's outcome is recorded either way
+        rep["outcome"] = f"failed: {type(e).__name__}: {str(e)[:300]}"
+    finally:
+        release(holder, backend)
+        record_minutes((time.time() - t0) / 60, rep["outcome"])
+    return rep
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="python -m hive.runner")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    o = sub.add_parser("once"); o.add_argument("--minutes", type=float, default=15)
+    lk = sub.add_parser("lock"); lk.add_argument("--holder", default="claude-session")
+    lk.add_argument("--minutes", type=float, default=240)
+    ul = sub.add_parser("unlock"); ul.add_argument("--holder", default="claude-session")
+    sub.add_parser("restore"); sub.add_parser("status")
+    a = ap.parse_args(argv)
+    if a.cmd == "once":
+        rep = once(a.minutes)
+        print(json.dumps(rep, indent=1))
+        return 1 if rep["outcome"].startswith("failed") else 0
+    if a.cmd == "lock":
+        try:
+            print(json.dumps(acquire(a.holder, a.minutes)))
+            print(json.dumps(restore_all(), indent=1))   # pick up whatever the runner did since
+        except Busy as e:
+            print("BUSY:", e)
+            return 2
+        return 0
+    if a.cmd == "unlock":
+        print("released" if release(a.holder) else "not held by " + a.holder)
+        return 0
+    if a.cmd == "restore":
+        print(json.dumps(restore_all(), indent=1))
+        return 0
+    if a.cmd == "status":
+        print(json.dumps({"lock": read_lock(_backend()), "budget_left_minutes": budget_left(),
+                          "month": usage().get(_month())}, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

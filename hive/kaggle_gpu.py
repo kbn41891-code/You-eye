@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import time
 import urllib.error
@@ -29,7 +30,11 @@ class KaggleGuard(Exception):
 def _req(method: str, path: str, body: dict | None = None, raw: bool = False):
     req = urllib.request.Request(path if path.startswith("http") else API + path, method=method,
                                  data=json.dumps(body).encode() if body is not None else None,
-                                 headers={"Content-Type": "application/json", "User-Agent": "youeye-hive/1.0"})
+                                 headers={"Content-Type": "application/json", "User-Agent": "youeye-hive/1.0"}
+                                 # Outside a Claude session (the scheduled runner) the token comes from the
+                                 # environment; inside one, the network proxy adds it.
+                                 | ({"Authorization": f"Bearer {os.environ['KAGGLE_API_TOKEN']}"}
+                                    if os.environ.get("KAGGLE_API_TOKEN") else {}))
     for attempt in range(5):
         try:
             with urllib.request.urlopen(req, timeout=120) as r:

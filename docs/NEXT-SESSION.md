@@ -1,5 +1,10 @@
 # Handoff for the next session (updated 2026-12-09, after steps 1-2)
 
+> **Start every session with `python -m hive.runner lock`** (takes the writer lock and pulls anything the
+> scheduled runner did). **End with `python -m hive.resources continuity` then `python -m hive.runner unlock`.**
+> See `docs/hive/runner.md`. Work from 2026-12-10 (divisions, work queue, upgrades, final review, readiness,
+> resources, runner) is described in `docs/worklog/` and `docs/decisions.md` (21-23).
+
 Read first: `specs/01`, `specs/02`, `specs/03`, `docs/roadmap.md`, `docs/decisions.md`, `docs/storage/expansion-plan.md`.
 
 ## State

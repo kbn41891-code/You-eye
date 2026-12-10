@@ -8,8 +8,8 @@
   "capacity": {
    "cpus": 4,
    "ram_gb": 16.9,
-   "ram_available_gb": 16.3,
-   "disk_free_gb": 6.7,
+   "ram_available_gb": 16.4,
+   "disk_free_gb": 6.6,
    "disk_total_gb": 270.6
   },
   "performance": "unknown",
@@ -24,7 +24,7 @@
   "replacement": "next session's container (re-clone; restore .memory from backups; re-download public weights)",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-10T22:48:18Z",
+  "measured_at": "2026-12-10T23:54:05Z",
   "sources": [
    "measured by probe"
   ],
@@ -37,7 +37,7 @@
   "category": "compute_gpu",
   "temporary": true,
   "capacity": {
-   "gpu_hours_left": 24.53
+   "gpu_hours_left": 24.26
   },
   "performance": "unknown",
   "access": "Kaggle API, hive/kaggle_gpu.py",
@@ -51,7 +51,7 @@
   "replacement": "none free with comparable GPU found (decision log); CPU in the container as a slow fallback",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-10T22:48:18Z",
+  "measured_at": "2026-12-10T23:54:05Z",
   "sources": [
    "Kaggle API /kernels/quota (measured by probe)"
   ],
@@ -207,7 +207,7 @@
   "replacement": "none equivalent (senior council)",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-10T22:48:19Z",
+  "measured_at": "2026-12-10T23:54:06Z",
   "sources": [
    "Manus API usage.availableCredits (measured by probe)"
   ],
@@ -236,7 +236,7 @@
   "replacement": "re-download from the source repositories recorded in the registry",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-10T22:48:18Z",
+  "measured_at": "2026-12-10T23:54:05Z",
   "sources": [
    "measured by probe"
   ],
