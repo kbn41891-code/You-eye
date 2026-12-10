@@ -300,7 +300,9 @@ r = sh(sys.executable, "-m", "pip", "install", "-q", "llama-cpp-python", "--pref
 how = "prebuilt CUDA wheel"
 if not gpu_ok():
     nvcc = (glob.glob("/usr/local/cuda*/bin/nvcc") or ["nvcc"])[0]
-    env = dict(os.environ, CMAKE_ARGS="-DGGML_CUDA=on -DCMAKE_CUDA_ARCHITECTURES=75", FORCE_CMAKE="1", CUDACXX=nvcc,
+    env = dict(os.environ, CMAKE_ARGS=("-DGGML_CUDA=on -DCMAKE_CUDA_ARCHITECTURES=75 -DGGML_CUDA_NO_VMM=ON "  # VMM links the driver lib,
+                          "-DCMAKE_LIBRARY_PATH=" + os.path.dirname(os.path.dirname(nvcc)) + "/lib64/stubs"),  # absent here
+               FORCE_CMAKE="1", CUDACXX=nvcc,
                PATH=os.path.dirname(nvcc) + ":" + os.environ.get("PATH", ""))
     r = sh(sys.executable, "-m", "pip", "install", "-v", "--force-reinstall", "--no-cache-dir", "--no-binary",
            "llama-cpp-python", "llama-cpp-python", env=env)   # -v: keep the compiler's own error messages
