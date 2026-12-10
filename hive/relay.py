@@ -209,7 +209,7 @@ def default_handler(req: dict) -> dict:
                     "last_backup": last.ts if last else None}
         from .council import Council, default_minds, default_synth
         q = req["question"] + (f"\n\nCONTEXT FROM THE PHONE:\n{req['context']}" if req.get("context") else "")
-        minds = default_minds(1 if req["mode"] == "quick" else 4) + seats.local_members(led, "seat")
+        minds = default_minds(1 if req["mode"] == "quick" else 4) + seats.local_members(led, "seat", live_only=True)
         obs = [] if req["mode"] == "quick" else seats.pick_observers(led)
         senior = set()
         if req["mode"] == "tank":  # top tier only: Manus's credits go where they matter most

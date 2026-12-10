@@ -216,3 +216,18 @@ def test_models_marked_not_live_are_not_picked_for_debates(tmp_path, monkeypatch
     monkeypatch.setattr(seats, "local_members", lambda led, seat: [
         ("fast", seats.LocalModel("fast", a)), ("slow", seats.LocalModel("slow", b, opts={"live": False}))])
     assert [n for n, _ in seats.pick_observers(Ledger(tmp_path / "l.sqlite"), k=2)] == ["fast"]
+
+
+def test_slow_full_member_is_not_loaded_into_live_debates(tmp_path, monkeypatch):
+    import json
+    from hive import seats
+    from memory.ledger import Ledger
+    f = tmp_path / "slow.gguf"
+    f.write_bytes(b"x")
+    rec = tmp_path / "recruits.json"
+    rec.write_text(json.dumps({"activations": {"slow/model": {"passed": True, "local": {"path": str(f), "live": False}}}}))
+    monkeypatch.setattr(seats, "RECRUITS", rec)
+    led = Ledger(tmp_path / "l.sqlite")
+    led.grant_seat("slow/model", "seat", "test")
+    assert [n for n, _ in seats.local_members(led, "seat")] == ["slow/model"]
+    assert seats.local_members(led, "seat", live_only=True) == []

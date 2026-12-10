@@ -101,19 +101,32 @@ def record(ledger, model: str, item: dict, note: str, reviews: dict[str, str]):
                                detail=f"NOTE:\n{note[:3000]}\n\nREVIEWS BY FULL MEMBERS:\n{lines}\n\n{BATCH_TAG}")
 
 
-def run(model: str, ledger, limit: int = 6, max_tokens: int = 3000, max_hours: float = 2.0, judges=None) -> dict:
+def job_name(model: str) -> str:
+    return f"review-{model.split('/')[-1]}"
+
+
+def run(model: str, ledger, limit: int = 6, max_tokens: int = 3000, max_hours: float = 2.0, judges=None,
+        collected: dict | None = None) -> dict:
+    """Run a batch on Kaggle, or (collected) judge and record the output of a batch that already ran."""
     items = pending(ledger, model, limit)
     if not items:
         return {"model": model, "reviewed": 0, "why": "no unreviewed debates"}
-    payload = json.dumps([{"question_id": i["question_id"], "messages": messages(i)} for i in items])
-    code = JOB % {"repo": model, "max_tokens": max_tokens, "items": payload}
-    res = kaggle_gpu.run(f"review-{model.split('/')[-1]}", code, gpu=True, max_hours=max_hours, ledger=ledger)
+    if collected is not None:
+        res = collected
+    else:
+        payload = json.dumps([{"question_id": i["question_id"], "messages": messages(i)} for i in items])
+        code = JOB % {"repo": model, "max_tokens": max_tokens, "items": payload}
+        res = kaggle_gpu.run(job_name(model), code, gpu=True, max_hours=max_hours, ledger=ledger)
     if judges is None:
         from .council import default_minds
         judges = default_minds(3)
     by_id = {i["question_id"]: i for i in items}
-    out = {"model": model, "status": res.get("status"), "reviewed": 0, "unfinished": 0, "endorsed": 0, "entries": []}
-    for n in res.get("notes", []):
+    out = {"model": model, "status": res.get("status"), "job": res.get("job"), "reviewed": 0, "unfinished": 0,
+           "endorsed": 0, "entries": []}
+    notes = (res.get("result") or {}).get("notes", [])
+    if not notes:
+        out["why"] = "the job returned no notes"
+    for n in notes:
         item = by_id.get(n["question_id"])
         if not item:
             continue
@@ -137,11 +150,24 @@ def run(model: str, ledger, limit: int = 6, max_tokens: int = 3000, max_hours: f
     return out
 
 
+def collect(model: str) -> dict:
+    """Fetch the output of the model's last batch job from Kaggle (no new GPU time)."""
+    from .kaggle_gpu import USER, _req, slugify
+    slug = slugify(f"youeye-{job_name(model)}")
+    status = _req("GET", f"/kernels/status?userName={USER}&kernelSlug={slug}")
+    out = _req("GET", f"/kernels/output?userName={USER}&kernelSlug={slug}")
+    result = None
+    for f in out.get("files", []):
+        if f.get("fileName") == "result.json":
+            result = json.loads(_req("GET", f["url"], raw=True))
+    return {"job": slug, "status": status.get("status"), "result": result}
+
+
 def main(argv=None) -> int:
     from memory.ledger import default_ledger
     a = argparse.ArgumentParser(prog="python -m hive.kaggle_review")
     sub = a.add_subparsers(dest="cmd", required=True)
-    for c in ("run", "pending"):
+    for c in ("run", "pending", "collect"):
         p = sub.add_parser(c)
         p.add_argument("model")
         p.add_argument("--limit", type=int, default=6)
@@ -153,7 +179,8 @@ def main(argv=None) -> int:
         print(json.dumps([{"question_id": i["question_id"], "question": i["question"][:100]}
                           for i in pending(led, args.model, args.limit)], indent=1))
         return 0
-    print(json.dumps(run(args.model, led, args.limit, args.max_tokens, args.hours), indent=1))
+    collected = collect(args.model) if args.cmd == "collect" else None
+    print(json.dumps(run(args.model, led, args.limit, args.max_tokens, args.hours, collected=collected), indent=1))
     return 0
 
 

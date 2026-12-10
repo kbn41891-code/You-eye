@@ -385,7 +385,7 @@ def main(argv=None) -> int:
         from memory.ledger import default_ledger
         from . import seats
         ledger = default_ledger()
-        minds += seats.local_members(ledger, "seat")         # promoted local models are full minds
+        minds += seats.local_members(ledger, "seat", live_only=True)         # promoted local models are full minds
         observers = seats.pick_observers(ledger)  # trainees take turns watching and may add notes
     council = Council(minds, default_synth(), memory, a.session, debate_rounds=a.debate, observers=observers, ledger=ledger)
     print("Minds: " + ", ".join(n for n, _ in council.minds)

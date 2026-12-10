@@ -28,8 +28,9 @@ def test_batch_review_records_judged_notes(tmp_path, monkeypatch):
 
     def fake_run(name, code, gpu, max_hours, ledger):
         sent["code"] = code
-        return {"status": "complete", "notes": [{"question_id": q3.id, "note": "Cap the frame rate at 30 fps."},
-                                                {"question_id": q2.id, "note": ""}]}
+        # the shape kaggle_gpu.run really returns: the job's result.json under "result"
+        return {"status": "complete", "job": "youeye-review-model", "result": {"notes": [
+            {"question_id": q3.id, "note": "Cap the frame rate at 30 fps."}, {"question_id": q2.id, "note": ""}]}}
     monkeypatch.setattr(kaggle_review.kaggle_gpu, "run", fake_run)
     out = kaggle_review.run("big/model", led, judges=[("m1", Judge("endorse")), ("m2", Judge("reject"))])
     assert "Question C in full" in sent["code"] and "OBSERVER seat" in sent["code"]

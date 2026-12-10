@@ -165,8 +165,9 @@ def members(ledger) -> dict[str, list[str]]:
             "seat": sorted(m for m, s in seats.items() if s == "seat")}
 
 
-def local_members(ledger, seat: str) -> list[tuple[str, LocalModel]]:
-    """Local models that hold `seat` and are present on this machine."""
+def local_members(ledger, seat: str, live_only: bool = False) -> list[tuple[str, LocalModel]]:
+    """Local models that hold `seat` and are present on this machine. live_only: only those fast enough here to
+    take a turn in a live debate (a model marked "live": false works through Kaggle batch reviews instead)."""
     from . import apprentice
     out = []
     for repo in members(ledger)[seat]:
@@ -176,7 +177,7 @@ def local_members(ledger, seat: str) -> list[tuple[str, LocalModel]]:
                 out.append((repo, LocalModel(repo, base, lora=lora)))
             continue
         p = model_path(repo)
-        if p:
+        if p and not (live_only and local_opts(repo).get("live") is False):
             out.append((repo, LocalModel(repo, p, opts=local_opts(repo))))
     return out
 
