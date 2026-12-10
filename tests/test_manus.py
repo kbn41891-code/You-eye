@@ -99,3 +99,22 @@ def test_usable_from_council_worker_threads(mk):
     with ThreadPoolExecutor(2) as ex:
         outs = list(ex.map(lambda p: m.run(p), ["a", "b"]))
     assert [o["credits_used"] for o in outs] == [120, 120] and m.spent_today() == 240
+
+
+def test_provider_logs_from_worker_thread(tmp_path, monkeypatch):
+    """Live bug: the answer was lost because the relay's ledger connection was used from a council thread."""
+    from concurrent.futures import ThreadPoolExecutor
+    from memory.ledger import Ledger
+    monkeypatch.setattr(manus.time, "sleep", lambda s: None)
+    path = tmp_path / "l.sqlite"
+    monkeypatch.setattr("memory.ledger.default_ledger", lambda root=None: Ledger(path))
+    p = manus.ManusProvider("max", ledger=Ledger(path))  # made in this thread, like the relay does
+    fake = FakeManus(FREE)
+    fake_answer = lambda method, url, body: ({"ok": True, "messages": [{"type": "assistant_message",
+                                              "assistant_message": {"content": "Senior answer"}}]}
+                                             if "listMessages" in url else fake(method, url, body))
+    p.m = Manus(tmp_path / "m.sqlite", transport=fake_answer)
+    with ThreadPoolExecutor(1) as ex:
+        r = ex.submit(p.complete, "sys", "user").result()
+    assert r.text == "Senior answer"
+    assert any("Manus: task" in e.title for e in Ledger(path).entries("resource_use"))

@@ -211,16 +211,24 @@ class ManusProvider:
     name = "manus"
 
     def __init__(self, profile: str = "max", ledger=None):
-        self.model, self.profile, self.m = f"manus/{profile}", profile, Manus(ledger=ledger)
+        self.model, self.profile, self.m, self.use_ledger = f"manus/{profile}", profile, Manus(), bool(ledger)
 
     def complete(self, system: str, user: str, *, max_tokens: int = 700, role: str = ""):
         from .providers import ProviderError, Reply
         prompt = (f"{system}\n\n{user}\n\nAnswer in text only, in this reply. Do not build websites, apps or files, "
                   "and do not ask follow-up questions.")
+        # The council calls from a worker thread: open the ledger here, in that thread (SQLite connections are
+        # tied to the thread that made them; the relay's own ledger connection cannot be shared).
+        from memory.ledger import default_ledger
+        own = self.m.ledger = default_ledger() if self.use_ledger else None
         try:
             r = self.m.run(prompt, self.profile)
         except Exception as e:
             raise ProviderError(f"manus: {e}") from e
+        finally:
+            if own is not None:
+                own.close()
+            self.m.ledger = None
         if not r.get("answer"):
             raise ProviderError(f"manus: no answer (task {r.get('task_id')} {r.get('status')})")
         return Reply(r["answer"], 0, r.get("credits_used", 0), self.model)
