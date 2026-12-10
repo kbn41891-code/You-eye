@@ -63,7 +63,9 @@ def slugify(name: str) -> str:
     return re.sub(r"[^a-z0-9-]+", "-", name.lower()).strip("-")[:50]
 
 
-def run(name: str, code: str, gpu: bool = True, max_hours: float = 2.0, poll_s: float = 20, ledger=None) -> dict:
+def run(name: str, code: str, gpu: bool = True, max_hours: float = 2.0, poll_s: float = 20, ledger=None,
+        fetch: dict | None = None) -> dict:
+    """`fetch` maps output file names to local paths to download them to (besides result.json)."""
     """Run `code` on Kaggle and return its result.json (plus status and the tail of its log)."""
     q = check(max_hours) if gpu else quota()
     slug = slugify(f"youeye-{name}")
@@ -84,6 +86,10 @@ def run(name: str, code: str, gpu: bool = True, max_hours: float = 2.0, poll_s: 
     for f in out.get("files", []):
         if f.get("fileName") == "result.json":
             result = json.loads(_req("GET", f["url"], raw=True))
+        elif fetch and f.get("fileName") in fetch:
+            from pathlib import Path
+            dest = Path(fetch[f["fileName"]]); dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(_req("GET", f["url"], raw=True))
     rec = {"job": slug, "status": status.get("status"), "minutes": round((time.time() - t0) / 60, 1),
            "result": result, "log_tail": log[-3000:], "gpu_hours_left_before": q["gpu_hours_left"],
            "url": f"https://www.kaggle.com/code/{USER}/{slug}"}

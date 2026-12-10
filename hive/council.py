@@ -324,7 +324,7 @@ class Council:
         led = self.ledger
         q = led.add("evidence", f"Hive question: {turn.question[:120]}", division="think_tank", actor="hive.council",
                     actor_type="system", body=turn.answer[:8000],
-                    data={"minds": list(turn.minds), "observers": list(turn.observers), "used": turn.used,
+                    data={"question": turn.question[:6000], "minds": list(turn.minds), "observers": list(turn.observers), "used": turn.used,
                           "observer_outcomes": dict(getattr(self, "observer_outcomes", {})),
                           "rounds": len(turn.rounds), "stop": turn.stop, "seconds": turn.seconds})
         for name, first in turn.minds.items():
