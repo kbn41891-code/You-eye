@@ -3128,13 +3128,35 @@
    ]
   },
   "mistralai/Devstral-Small-2-24B-Instruct-2512": {
-   "passed": false,
-   "tests": [],
-   "error": "ValueError: The model is quantized with FineGrainedFP8Config but you are passing a BitsAndBytesConfig config. Please make sure to pass the same quantization config class to `from_pretrained` with different loading attributes.",
-   "trace": "ined\n    return model_class.from_pretrained(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        pretrained_model_name_or_path, *model_args, config=config, **hub_kwargs, **kwargs\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py\", line 4234, in from_pretrained\n    hf_quantizer, config, device_map = get_hf_quantizer(\n                                       ~~~~~~~~~~~~~~~~^\n        config, quantization_config, device_map, weights_only, user_agent, gguf_file=gguf_file\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/quantizers/auto.py\", line 359, in get_hf_quantizer\n    config.quantization_config = AutoHfQuantizer.merge_quantization_configs(\n                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        quantization_params_from_config, quantization_config\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/quantizers/auto.py\", line 263, in merge_quantization_configs\n    raise ValueError(\n    ...<2 lines>...\n    )\nValueError: The model is quantized with FineGrainedFP8Config but you are passing a BitsAndBytesConfig config. Please make sure to pass the same quantization config class to `from_pretrained` with different loading attributes.\n",
-   "summary": "load or run failed: ValueError: The model is quantized with FineGrainedFP8Config but you are passing a BitsAndBytesConfig config. Please make sure to pass the same quantization config class to",
+   "tests": [
+    {
+     "prompt": "What is 17 + 25? Reply with only the num",
+     "passed": true,
+     "answer": "42"
+    },
+    {
+     "prompt": "Which is heavier, a kilogram of iron or ",
+     "passed": true,
+     "answer": "They weigh the same."
+    },
+    {
+     "prompt": "Write a JavaScript function named add th",
+     "passed": true,
+     "answer": "```javascript\nfunction add(a, b) {\n  return a + b;\n}\n```"
+    }
+   ],
+   "passed": true,
+   "load_s": 184.3,
+   "tokens_per_s": 0.1,
+   "peak_gpu_gb": [
+    0.0,
+    0.0
+   ],
+   "where": "kaggle 2x T4, llama.cpp (built from source with CUDA), Devstral-Small-2-24B-Instruct-2512-UD-Q6_K_XL.gguf",
+   "summary": "3/3 tests, 0.1 tok/s on Kaggle 2x T4 (Devstral-Small-2-24B-Instruct-2512-UD-Q6_K_XL.gguf)",
    "strict": true,
-   "gguf_repo": "kaggle:mistralai/Devstral-Small-2-24B-Instruct-2512"
+   "gguf_file": "Devstral-Small-2-24B-Instruct-2512-UD-Q6_K_XL.gguf",
+   "gguf_repo": "kaggle-gguf:unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF"
   }
  },
  "discovered": [
