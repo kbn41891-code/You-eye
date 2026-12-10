@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import json
 import sqlite3
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -67,7 +68,9 @@ def _n(c: dict, k: str) -> int:
 
 class Manus:
     def __init__(self, state: str | Path | None = None, ledger=None, transport=None):
-        self.db = sqlite3.connect(state or ROOT / ".memory" / "manus.sqlite")
+        # The council calls members from worker threads; one lock keeps the state consistent across them.
+        self.db = sqlite3.connect(state or ROOT / ".memory" / "manus.sqlite", check_same_thread=False)
+        self._lock = threading.RLock()
         self.db.execute("CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT)")
         self.db.execute("CREATE TABLE IF NOT EXISTS spend (day TEXT, task_id TEXT, credits INTEGER)")
         self.ledger, self._transport = ledger, transport or self._http
@@ -145,6 +148,10 @@ class Manus:
 
     # ---- work -----------------------------------------------------------------------------
     def run(self, prompt: str, profile: str = "standard", wait_s: float = 1800, poll_s: float = 15) -> dict:
+        with self._lock:  # one Manus task at a time: the daily share is checked against what is really spent
+            return self._run(prompt, profile, wait_s, poll_s)
+
+    def _run(self, prompt, profile, wait_s, poll_s) -> dict:
         if profile not in PROFILES:
             raise SpendingGuard(f"profile not allowed: {profile}")
         try:

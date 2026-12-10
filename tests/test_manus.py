@@ -91,3 +91,11 @@ def test_omitted_zero_fields(mk):
     fake.credits["addon_credits"] = 50
     with pytest.raises(SpendingGuard, match="purchase"):
         m.credits()
+
+
+def test_usable_from_council_worker_threads(mk):
+    from concurrent.futures import ThreadPoolExecutor
+    m = mk(FakeManus(FREE))
+    with ThreadPoolExecutor(2) as ex:
+        outs = list(ex.map(lambda p: m.run(p), ["a", "b"]))
+    assert [o["credits_used"] for o in outs] == [120, 120] and m.spent_today() == 240
