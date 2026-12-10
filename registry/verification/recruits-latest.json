@@ -3157,6 +3157,34 @@
    "strict": true,
    "gguf_file": "Devstral-Small-2-24B-Instruct-2512-UD-Q6_K_XL.gguf",
    "gguf_repo": "kaggle-gguf:unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF"
+  },
+  "Qwen/Qwen3-VL-8B-Instruct": {
+   "tests": [
+    {
+     "prompt": "What score is shown on this game screen? Reply wit",
+     "passed": true,
+     "answer": "42"
+    },
+    {
+     "prompt": "What colour is the circle in the middle of the scr",
+     "passed": true,
+     "answer": "Red"
+    },
+    {
+     "prompt": "Is any text cut off at the edge of the screen? Ans",
+     "passed": false,
+     "answer": "Yes, SCORE 42"
+    }
+   ],
+   "passed": false,
+   "load_s": 149.7,
+   "tokens_per_s": 0.9,
+   "peak_gpu_gb": 4.1,
+   "where": "kaggle 2x T4, 4-bit",
+   "summary": "vision 2/3 game-screen tests, 4.1 GB GPU",
+   "strict": true,
+   "kind": "vision",
+   "gguf_repo": "kaggle:Qwen/Qwen3-VL-8B-Instruct"
   }
  },
  "discovered": [
