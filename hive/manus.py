@@ -1,0 +1,173 @@
+"""Manus agent API behind a strict spending guard.
+
+The creator's Manus account is linked to a card, so this module may never cause a purchase:
+
+1. Only five read/run endpoints can be called (ALLOWED). No billing, purchase, top-up or account endpoint can be
+   reached through this code, whatever a caller asks for.
+2. Tasks always use the cheapest profile ("lite"). Callers cannot change it.
+3. A task starts only if the free credits (daily/weekly refresh + free grants + event) cover a safety margin, and
+   the hive's own daily cap (DAILY_CAP) is not used up.
+4. Tripwire: if purchased credits (add-on packs) ever go UP compared with the last check, a purchase or top-up
+   happened outside the hive. The module locks itself and records it in the ledger; only the creator can unlock
+   (`python -m hive.manus unlock`).
+5. Every call, refusal and credit reading goes into the ledger.
+
+What this code cannot do: switch off auto top-up in the creator's Manus billing settings. That switch lives only in
+the Manus web app, and the creator must check it is off (see docs/services/manus.md).
+
+The key is never in code or files: the network proxy adds the x-manus-api-key header (placeholder below).
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sqlite3
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+BASE = "https://api.manus.ai"
+ALLOWED = {  # path -> method; nothing else can ever be called
+    "/v2/usage.availableCredits": "GET",
+    "/v2/usage.list": "GET",
+    "/v2/task.create": "POST",
+    "/v2/task.detail": "GET",
+    "/v2/task.listMessages": "GET",
+}
+PROFILE = "lite"
+DAILY_CAP = 300          # credits the hive may spend per UTC day (the free daily refresh)
+SAFETY_MARGIN = 150      # never start a task with fewer free credits than this left
+PLACEHOLDER_KEY = "proxy-injected"
+
+
+class SpendingGuard(Exception):
+    """A call was refused to protect the creator's card."""
+
+
+def free_credits(c: dict) -> int:
+    """Credits that cost nothing: refresh (daily/weekly), sign-up grants and live events."""
+    return int(c.get("refresh_credits", 0)) + int(c.get("free_credits", 0)) + int(c.get("event_credits", 0))
+
+
+class Manus:
+    def __init__(self, state: str | Path | None = None, ledger=None, transport=None):
+        self.db = sqlite3.connect(state or ROOT / ".memory" / "manus.sqlite")
+        self.db.execute("CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT)")
+        self.db.execute("CREATE TABLE IF NOT EXISTS spend (day TEXT, task_id TEXT, credits INTEGER)")
+        self.ledger, self._transport = ledger, transport or self._http
+
+    # ---- plumbing -------------------------------------------------------------------------
+    def _get(self, k, default=None):
+        r = self.db.execute("SELECT v FROM kv WHERE k=?", (k,)).fetchone()
+        return json.loads(r[0]) if r else default
+
+    def _set(self, k, v):
+        self.db.execute("INSERT OR REPLACE INTO kv VALUES (?,?)", (k, json.dumps(v))); self.db.commit()
+
+    def _log(self, title, **data):
+        if self.ledger is not None:
+            self.ledger.add("resource_use" if data.get("ok") else "evidence", f"Manus: {title}"[:200], division="training",
+                            actor="hive.manus", actor_type="system", data=data)
+
+    @staticmethod
+    def _http(method, url, body):
+        req = urllib.request.Request(url, data=json.dumps(body).encode() if body is not None else None, method=method,
+                                     headers={"x-manus-api-key": PLACEHOLDER_KEY, "Content-Type": "application/json",
+                                              "User-Agent": "youeye-hive/1.0"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            return {"ok": False, "error": {"code": str(e.code), "message": e.read()[:300].decode(errors="replace")}}
+
+    def call(self, path: str, body: dict | None = None, query: str = "") -> dict:
+        method = ALLOWED.get(path)
+        if method is None:
+            self._log("refused endpoint", path=path)
+            raise SpendingGuard(f"endpoint not allowed: {path}")
+        if self._get("locked"):
+            raise SpendingGuard("locked: " + self._get("locked"))
+        r = self._transport(method, BASE + path + (f"?{query}" if query else ""), body)
+        if not r.get("ok", False):
+            raise RuntimeError(f"Manus {path}: {r.get('error')}")
+        return r
+
+    # ---- guard ----------------------------------------------------------------------------
+    def credits(self) -> dict:
+        c = self.call("/v2/usage.availableCredits")
+        last = self._get("last_credits")
+        if last is not None and int(c.get("addon_credits", 0)) > int(last.get("addon_credits", 0)):
+            why = (f"purchased credits went up ({last.get('addon_credits')} -> {c.get('addon_credits')}): a purchase or "
+                   "top-up happened. Check Manus billing; auto top-up must be off.")
+            self._set("locked", why)
+            self._log("LOCKED: purchase detected", detail=why)
+            raise SpendingGuard(why)
+        self._set("last_credits", {k: c.get(k) for k in ("addon_credits", "periodic_credits", "total_credits",
+                                                          "refresh_credits", "free_credits", "event_credits")})
+        return c
+
+    def spent_today(self) -> int:
+        day = time.strftime("%Y-%m-%d", time.gmtime())
+        return self.db.execute("SELECT COALESCE(SUM(credits),0) FROM spend WHERE day=?", (day,)).fetchone()[0]
+
+    def check(self) -> dict:
+        """Why a new task may not start (raises), or the credit reading that allows it."""
+        c = self.credits()
+        free, today = free_credits(c), self.spent_today()
+        if today >= DAILY_CAP:
+            raise SpendingGuard(f"daily cap reached: {today}/{DAILY_CAP} credits used today")
+        if free < SAFETY_MARGIN:
+            raise SpendingGuard(f"only {free} free credits left (need {SAFETY_MARGIN}); paid credits are never used")
+        return c
+
+    # ---- work -----------------------------------------------------------------------------
+    def run(self, prompt: str, wait_s: float = 1800, poll_s: float = 15) -> dict:
+        try:
+            before = self.check()
+        except SpendingGuard as e:
+            self._log("refused task", reason=str(e))
+            raise
+        t = self.call("/v2/task.create", {"message": {"content": prompt[:15000]}, "agent_profile": PROFILE,
+                                          "share_visibility": "private", "hide_in_task_list": False})
+        tid, end, task = t["task_id"], time.time() + wait_s, {}
+        while time.time() < end:
+            time.sleep(poll_s)
+            task = self.call("/v2/task.detail", query=f"task_id={tid}")["task"]
+            if task.get("status") in ("stopped", "error", "deleted", "waiting"):
+                break
+        used = int(task.get("credit_usage") or 0)
+        self.db.execute("INSERT INTO spend VALUES (?,?,?)", (time.strftime("%Y-%m-%d", time.gmtime()), tid, used))
+        self.db.commit()
+        msgs = self.call("/v2/task.listMessages", query=f"task_id={tid}")
+        after = self.credits()  # also runs the purchase tripwire
+        out = {"task_id": tid, "status": task.get("status"), "credits_used": used, "messages": msgs,
+               "free_before": free_credits(before), "free_after": free_credits(after)}
+        self._log(f"task {tid} {task.get('status')}, {used} credits", ok=True, task_id=tid, credits=used,
+                  free_before=out["free_before"], free_after=out["free_after"])
+        return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="python -m hive.manus")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("credits"); sub.add_parser("unlock")
+    r = sub.add_parser("run"); r.add_argument("prompt")
+    args = ap.parse_args(argv)
+    from memory.ledger import default_ledger
+    m = Manus(ledger=default_ledger())
+    if args.cmd == "credits":
+        c = m.credits()
+        print(json.dumps({**{k: v for k, v in c.items() if k not in ("ok", "request_id")}, "free_now": free_credits(c),
+                          "hive_spent_today": m.spent_today(), "daily_cap": DAILY_CAP}, indent=1))
+    elif args.cmd == "unlock":  # creator only, after checking Manus billing
+        m._log("unlocked by creator", detail=str(m._get("locked")))
+        m._set("locked", None); m._set("last_credits", None)
+        print("unlocked")
+    else:
+        print(json.dumps(m.run(args.prompt), indent=1)[:6000])
+
+
+if __name__ == "__main__":
+    main()
