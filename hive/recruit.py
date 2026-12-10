@@ -315,7 +315,8 @@ def gguf_builds(files) -> dict:
     """Group GGUF files into builds: a split build (name-00001-of-00002.gguf, ...) is one build, parts in order."""
     builds: dict[str, list] = {}
     for f in files:
-        key = re.sub(r"-\d{5}-of-\d{5}(?=\.gguf$)", "", f.rfilename)
+        split = re.search(r"-\d{5}-of-\d{5}(?=\.gguf$)", f.rfilename)
+        key = f.rfilename.replace(split.group(0), "") + " (split)" if split else f.rfilename  # same build can ship both ways
         builds.setdefault(key, []).append(f)
     return {k: sorted(v, key=lambda f: f.rfilename) for k, v in builds.items()}
 
@@ -328,7 +329,7 @@ def activate(gguf_repo: str, quant: str = "Q4_K_M", max_gb: float = 6.0) -> dict
     files = [s for s in api.model_info(gguf_repo, files_metadata=True).siblings if s.rfilename.endswith(".gguf")]
     builds = gguf_builds(files)
     choice = {k: v for k, v in builds.items() if quant.lower() in k.lower()} or builds
-    name, parts = min(choice.items(), key=lambda kv: sum(s.size or 0 for s in kv[1]))
+    name, parts = min(choice.items(), key=lambda kv: (sum(s.size or 0 for s in kv[1]), len(kv[1])))
     size = sum(s.size or 0 for s in parts)
     if size / 1e9 > max_gb:
         raise SystemExit(f"{name} is {size / 1e9:.1f} GB; over the {max_gb} GB limit for this machine")
