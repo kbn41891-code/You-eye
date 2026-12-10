@@ -52,8 +52,9 @@ class LocalModel(Provider):
 
     def _load(self):
         if self._llm is None:
-            need = self.opts.get("mem_gb") or ((Path(self.path).stat().st_size + (Path(self.lora).stat().st_size
-                                                                                  if self.lora else 0)) / 1e9 + MEM_HEADROOM_GB)
+            size = Path(self.path).stat().st_size + (Path(self.lora).stat().st_size if self.lora else 0)
+            kv = self._meta().get("kv_bytes_per_token", 0) * self.n_ctx
+            need = max(self.opts.get("mem_gb") or 0, (size + kv) / 1e9 + headroom_gb(size))
             free = free_memory_gb()
             if free is not None and free < need:
                 raise ProviderError(f"{self.model}: not enough free memory to load (needs {need:.1f} GB, {free:.1f} GB free); "
@@ -63,6 +64,39 @@ class LocalModel(Provider):
                               **({"lora_path": self.lora} if self.lora else {}))
         return self._llm
 
+    def _meta(self) -> dict:
+        """The model's trained context and cache cost per token, read from the GGUF header (no weights loaded)."""
+        if getattr(self, "_meta_cache", None) is None:
+            m = {}
+            try:
+                from llama_cpp import Llama
+                md = Llama(model_path=self.path, vocab_only=True, verbose=False).metadata
+                arch = md.get("general.architecture", "")
+                g = lambda k: int(md[f"{arch}.{k}"]) if f"{arch}.{k}" in md else None  # noqa: E731
+                heads, kv, emb = g("attention.head_count"), g("attention.head_count_kv"), g("embedding_length")
+                head_dim = g("attention.key_length") or (emb // heads if emb and heads else None)
+                m["trained_ctx"] = g("context_length")
+                if g("block_count") and head_dim:
+                    m["kv_bytes_per_token"] = 2 * g("block_count") * (kv or heads) * head_dim * 2  # K and V, f16
+            except Exception:
+                pass
+            self._meta_cache = m
+        return self._meta_cache
+
+    def context_tokens(self) -> int:
+        """The most this model can read here: its trained maximum, limited by memory free right now."""
+        meta = self._meta()
+        trained = meta.get("trained_ctx") or self.n_ctx
+        kv = meta.get("kv_bytes_per_token")
+        free = free_memory_gb()
+        if not kv or free is None:
+            return min(trained, self.n_ctx)
+        loaded = self._llm is not None
+        size = Path(self.path).stat().st_size
+        spare = free * 1e9 - (0 if loaded else size) - headroom_gb(size) * 1e9
+        mem_ctx = int(spare / kv) + (self.n_ctx if loaded else 0)
+        return max(2048, min(trained, mem_ctx, self.opts.get("max_ctx", trained)))
+
     def unload(self) -> None:
         """Free the model's RAM (observers run one after another, so only one is held at a time)."""
         with self._lock:
@@ -71,7 +105,15 @@ class LocalModel(Provider):
             gc.collect()
 
     def complete(self, system: str, user: str, *, max_tokens: int = 700, role: str = "") -> Reply:
-        budget = (self.n_ctx - max_tokens - 200) * 3  # ~3 characters per token, keep room for the reply
+        from .fit import tokens
+        reply = self.opts.get("max_tokens") or min(max_tokens, 1200)
+        needed = tokens(system) + tokens(user) + reply + 256
+        if needed > self.n_ctx:  # grow the window to fit everything, as far as the model and free memory allow
+            grown = min(self.context_tokens(), -(-needed // 1024) * 1024)
+            if grown > self.n_ctx:
+                self.unload()
+                self.n_ctx = grown
+        budget = (self.n_ctx - max_tokens - 200) * 3  # last resort only: callers use hive/fit.py to avoid this
         if len(system) + len(user) > budget:
             user = user[: max(0, budget - len(system) - 200)] + "\n[... cut to fit this model's context ...]\n" + user[-200:]
         if self.opts.get("reasoning"):
@@ -90,7 +132,13 @@ class LocalModel(Provider):
         return Reply(text, r["usage"]["prompt_tokens"], r["usage"]["completion_tokens"], self.model)
 
 
-MEM_HEADROOM_GB = 2.0  # context cache and runtime on top of the model file
+MEM_HEADROOM_GB = 2.0  # runtime on top of the model file and its context cache (small models)
+
+
+def headroom_gb(file_bytes: float) -> float:
+    """Compute buffers grow with model size: Phi-4-reasoning (9.05 GB file, 6144 context) peaked 3.6 GB above its file
+    and cache on this machine, so the margin is 1.5 GB plus a quarter of the file size (3.8 GB for it)."""
+    return max(MEM_HEADROOM_GB, 1.5 + 0.25 * file_bytes / 1e9)
 
 
 def free_memory_gb() -> float | None:

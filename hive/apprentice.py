@@ -20,6 +20,8 @@ from pathlib import Path
 FOUNDATION = "HuggingFaceTB/SmolLM3-3B"
 NAME = "youeye-apprentice"
 GOOD = 1.0          # minimum reward for a note to be imitated
+TRAIN_TOKENS = 8192  # longest training example (one T4, 3B QLoRA with gradient checkpointing)
+PROMPT_TOKENS = 6400  # room for the question and answers; the rest is for the note
 PAIR_GAP = 1.0      # minimum reward difference for a preference pair
 
 
@@ -66,7 +68,9 @@ def lessons(ledger) -> list[dict]:
 def prompt(lesson: dict) -> list[dict]:
     """What the apprentice sees: exactly what an observer sees in a debate."""
     from .council import OBSERVER_SYSTEM
-    shown = "\n\n".join(f"--- Mind {i + 1} ---\n{a[:1500]}" for i, a in enumerate(lesson["answers"]))
+    from .fit import pack
+    # Every answer in full when the example fits the training length; otherwise a fair share each, cuts marked.
+    shown = pack(lesson["question"], {f"Mind {i + 1}": a for i, a in enumerate(lesson["answers"])}, PROMPT_TOKENS)
     return [{"role": "system", "content": OBSERVER_SYSTEM},
             {"role": "user", "content": f"{lesson['question']}\n\nTHE SENIOR MINDS' ANSWERS:\n{shown}"}]
 
@@ -112,7 +116,8 @@ model = AutoModelForCausalLM.from_pretrained(BASE, quantization_config=q4, torch
 lora = LoraConfig(r=16, lora_alpha=32, lora_dropout=0.05, task_type="CAUSAL_LM",
                   target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"])
 common = dict(per_device_train_batch_size=1, gradient_accumulation_steps=2, learning_rate=1e-4, fp16=True, bf16=False,
-              logging_steps=1, save_strategy="no", report_to=[], max_length=3072)
+              logging_steps=1, save_strategy="no", report_to=[], max_length=8192,
+              gradient_checkpointing=True)
 sft = SFTTrainer(model=model, processing_class=tok, peft_config=lora, train_dataset=Dataset.from_list(
     # prompt/completion form: the loss is on the note only, not on the senior minds' answers shown in the prompt
     [{"prompt": e["messages"][:-1], "completion": e["messages"][-1:]} for e in DATA["sft"]]),
@@ -124,7 +129,8 @@ if DATA["pairs"]:
     pairs = Dataset.from_list([{"prompt": tok_chat(p["prompt"]), "chosen": p["chosen"], "rejected": p["rejected"]}
                                for p in DATA["pairs"]])
     dpo = DPOTrainer(model=model, ref_model=None, processing_class=tok, train_dataset=pairs,
-                     args=DPOConfig(output_dir="dpo", num_train_epochs=2, beta=0.1, **{**common, "learning_rate": 5e-6}))
+                     args=DPOConfig(output_dir="dpo", num_train_epochs=2, beta=0.1, max_prompt_length=7000,
+                                    **{**common, "learning_rate": 5e-6}))
     log["dpo"] = dpo.train().metrics
     model = dpo.model
 os.makedirs("adapter", exist_ok=True)

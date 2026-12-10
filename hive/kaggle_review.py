@@ -19,42 +19,74 @@ import sys
 
 from . import kaggle_gpu
 from .council import OBSERVER_SYSTEM
+from .fit import READ_SYSTEM
 
 BATCH_TAG = "BATCH: written after the debate in a Kaggle GPU batch review"
 
 JOB = r"""
+# Batch review on Kaggle's GPU. Every answer is read in full: in one prompt when it all fits the model's context,
+# otherwise each answer (in parts if needed) is read separately for findings, and the note is written from them.
 import json, os, re, subprocess, sys, time
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "transformers", "accelerate", "bitsandbytes"], check=True)
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
-REPO, MAX_TOKENS, ITEMS = %(repo)r, %(max_tokens)d, json.loads(%(items)r)
+REPO, MAX_TOKENS, ITEMS, READ_SYSTEM = %(repo)r, %(max_tokens)d, json.loads(%(items)r), %(read_system)r
 t0 = time.time()
 tok = AutoTokenizer.from_pretrained(REPO)
 model = AutoModelForCausalLM.from_pretrained(REPO, device_map="auto", torch_dtype=torch.float16,
     quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.float16, bnb_4bit_quant_type="nf4"))
-gc = model.generation_config
-dec = {} if getattr(gc, "do_sample", False) else {"do_sample": False}
-notes = []
+CTX = getattr(model.config, "max_position_embeddings", 8192)
+gcfg = model.generation_config
+dec = {} if getattr(gcfg, "do_sample", False) else {"do_sample": False}
 # Some templates (Phi-4-reasoning) always insert their own system prompt and drop ours: then our instructions go
 # at the top of the user turn, or the model never sees them.
 _probe = tok.apply_chat_template([{"role": "system", "content": "ZZ_SYS_MARK"}, {"role": "user", "content": "x"}],
                                  tokenize=False, add_generation_prompt=True)
 KEEPS_SYSTEM = "ZZ_SYS_MARK" in _probe
-def fit(msgs):
-    if KEEPS_SYSTEM or msgs[0]["role"] != "system":
-        return msgs
-    return [{"role": "user", "content": "INSTRUCTIONS:\n" + msgs[0]["content"] + "\n\n" + msgs[1]["content"]}] + msgs[2:]
-for it in ITEMS:
-    enc = tok.apply_chat_template(fit(it["messages"]), add_generation_prompt=True, return_tensors="pt", return_dict=True).to(model.device)
-    t = time.time()
-    out = model.generate(**enc, max_new_tokens=MAX_TOKENS, **dec)
-    new = out[0][enc["input_ids"].shape[1]:]
+def msgs(system, user):
+    if KEEPS_SYSTEM:
+        return [{"role": "system", "content": system}, {"role": "user", "content": user}]
+    return [{"role": "user", "content": "INSTRUCTIONS:\n" + system + "\n\n" + user}]
+def enc_of(system, user):
+    return tok.apply_chat_template(msgs(system, user), add_generation_prompt=True, return_tensors="pt", return_dict=True)
+def gen(system, user, budget):
+    enc = enc_of(system, user).to(model.device)
+    o = model.generate(**enc, max_new_tokens=budget, **dec)
+    new = o[0][enc["input_ids"].shape[1]:]
     raw = tok.decode(new, skip_special_tokens=True)
-    note = "" if ("<think>" in raw and "</think>" not in raw) else re.sub(r"<think>.*?</think>", "", raw, flags=re.S).strip()
-    notes.append({"question_id": it["question_id"], "note": note, "tokens": len(new), "seconds": round(time.time() - t),
-                  "finished": bool(note)})
+    text = "" if ("<think>" in raw and "</think>" not in raw) else re.sub(r"<think>.*?</think>", "", raw, flags=re.S).strip()
+    return text, len(new), int(enc["input_ids"].shape[1])
+def block(answers):
+    return "\n\n".join(f"--- {k} ---\n{v}" for k, v in answers.items())
+def parts(text, max_tokens):
+    ids = tok(text, add_special_tokens=False)["input_ids"]
+    return [tok.decode(ids[i:i + max_tokens]) for i in range(0, len(ids), max_tokens)] or [text]
+notes = []
+for it in ITEMS:
+    t = time.time()
+    head, answers, system = it["head"], it["answers"], it["system"]
+    user = head + "\n\nTHE SENIOR MINDS' ANSWERS:\n" + block(answers)
+    n_prompt = enc_of(system, user)["input_ids"].shape[1]
+    read, passes, toks = "full", 0, 0
+    if n_prompt + MAX_TOKENS > CTX:
+        read_budget = min(MAX_TOKENS, 6000)  # thinking room for each reading pass
+        room = CTX - read_budget - enc_of(READ_SYSTEM, head)["input_ids"].shape[1] - 200
+        findings = []
+        for k, v in answers.items():
+            ps = parts(v, room)
+            for i, part in enumerate(ps):
+                tag = k + (f" (part {i + 1} of {len(ps)})" if len(ps) > 1 else "")
+                f, n, _ = gen(READ_SYSTEM, head + "\n\n--- " + tag + " ---\n" + part, read_budget)
+                passes += 1; toks += n
+                findings.append("--- " + tag + ": your findings after reading it in full ---\n" + (f or "(no findings)"))
+        user = (head + "\n\nTHE SENIOR MINDS' ANSWERS were too long to show together, so you read each one in full, "
+                "separately. Your findings from each:\n\n" + "\n\n".join(findings))
+        read = "read in parts"
+    note, n, n_prompt = gen(system, user, MAX_TOKENS)
+    notes.append({"question_id": it["question_id"], "note": note, "tokens": n + toks, "prompt_tokens": n_prompt,
+                  "read": read, "read_passes": passes, "seconds": round(time.time() - t), "finished": bool(note)})
     json.dump({"notes": notes, "partial": True}, open("result.json", "w"))
-json.dump({"notes": notes, "load_and_run_s": round(time.time() - t0), "where": "kaggle T4, 4-bit",
+json.dump({"notes": notes, "load_and_run_s": round(time.time() - t0), "where": "kaggle T4, 4-bit", "context": CTX,
            "keeps_system": KEEPS_SYSTEM}, open("result.json", "w"))
 """
 
@@ -76,6 +108,12 @@ def pending(ledger, model: str, limit: int = 6) -> list[dict]:
     return out
 
 
+def job_item(item: dict) -> dict:
+    """Everything the Kaggle job needs to show the model every answer in full."""
+    return {"question_id": item["question_id"], "system": OBSERVER_SYSTEM, "head": item["question"],
+            "answers": {f"Mind {i + 1}": a for i, a in enumerate(item["answers"])}}
+
+
 def messages(item: dict, per_answer: int = 1500) -> list[dict]:
     """What a live observer sees (per_answer: characters kept of each mind's answer)."""
     shown = "\n\n".join(f"--- Mind {i + 1} ---\n{a[:per_answer]}" for i, a in enumerate(item["answers"]))
@@ -90,8 +128,8 @@ O1: endorse|reject - <one-sentence reason>"""
 
 def judge(judges, item: dict, note: str) -> dict[str, str]:
     """Each full member's verdict on the note, as in a live debate."""
-    user = (f"QUESTION:\n{item['question'][:3000]}\n\nTHE HIVE'S FINAL ANSWER:\n{item['final'][:2500]}\n\n"
-            f"OBSERVER NOTE (O1):\n{note[:2500]}")
+    user = (f"QUESTION:\n{item['question']}\n\nTHE HIVE'S FINAL ANSWER:\n{item['final']}\n\n"
+            f"OBSERVER NOTE (O1):\n{note}")
     out = {}
     for name, prov in judges:
         try:
@@ -108,7 +146,7 @@ def record(ledger, model: str, item: dict, note: str, reviews: dict[str, str]):
     endorsed = sorted(n for n, r in reviews.items() if r.startswith("endorse"))
     lines = "\n".join(f"- {n}: {r}" for n, r in reviews.items()) or "(not reviewed)"
     return ledger.contribution(model, item["question_id"], used=False, endorsed_by=endorsed, seat="observer",
-                               detail=f"NOTE:\n{note[:3000]}\n\nREVIEWS BY FULL MEMBERS:\n{lines}\n\n{BATCH_TAG}")
+                               detail=f"NOTE:\n{note}\n\nREVIEWS BY FULL MEMBERS:\n{lines}\n\n{BATCH_TAG}")
 
 
 def job_name(model: str) -> str:
@@ -124,8 +162,8 @@ def run(model: str, ledger, limit: int = 6, max_tokens: int = 3000, max_hours: f
     if collected is not None:
         res = collected
     else:
-        payload = json.dumps([{"question_id": i["question_id"], "messages": messages(i)} for i in items])
-        code = JOB % {"repo": model, "max_tokens": max_tokens, "items": payload}
+        payload = json.dumps([job_item(i) for i in items])
+        code = JOB % {"repo": model, "max_tokens": max_tokens, "items": payload, "read_system": READ_SYSTEM}
         res = kaggle_gpu.run(job_name(model), code, gpu=True, max_hours=max_hours, ledger=ledger)
     if judges is None:
         from .council import default_minds

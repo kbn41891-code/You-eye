@@ -256,10 +256,14 @@ class Council:
         notes, self.observer_outcomes = {}, {}
         if not self.observers:
             return notes
-        shown = "\n\n".join(f"--- {labels[n]} ---\n{a[:1500]}" for n, a in answers.items())
+        from .fit import prepare
+        full = {labels[n]: a for n, a in answers.items()}  # every answer in full (hive/fit.py: fit or read in parts)
         for name, prov in self.observers:
             trail = []
             try:
+                # room for the note, plus the research trail for observers that research first
+                seen = prepare(prov, OBSERVER_SYSTEM, user, full, 4500 if getattr(prov, "researcher", False) else 1500)
+                shown = seen["block"]
                 if getattr(prov, "researcher", False):  # independent research before judging (hive/research.py)
                     from .research import observe
                     r = observe(prov, f"{user}\n\nTHE SENIOR MINDS' ANSWERS:\n{shown}")
@@ -279,7 +283,7 @@ class Council:
             else:
                 self.observer_outcomes[name] = "note"
                 notes[name] = {"note": text, "endorsed_by": [], "rejected_by": [], "reviews": {}, "used": False,
-                               "research": trail}
+                               "research": trail, "read": seen["mode"], "read_passes": seen["passes"]}
         return notes
 
     def _debate(self, user: str, answers: dict, notes: dict):
@@ -336,16 +340,16 @@ class Council:
         led = self.ledger
         q = led.add("evidence", f"Hive question: {turn.question[:120]}", division="think_tank", actor="hive.council",
                     actor_type="system", body=turn.answer[:8000],
-                    data={"question": turn.question[:6000], "minds": list(turn.minds), "observers": list(turn.observers), "used": turn.used,
+                    data={"question": turn.question, "minds": list(turn.minds), "observers": list(turn.observers), "used": turn.used,
                           "observer_outcomes": dict(getattr(self, "observer_outcomes", {})),
                           "rounds": len(turn.rounds), "stop": turn.stop, "seconds": turn.seconds})
         for name, first in turn.minds.items():
-            led.contribution(name, q.id, used=labels[name] in turn.used, seat="seat", detail=first[:4000])
+            led.contribution(name, q.id, used=labels[name] in turn.used, seat="seat", detail=first)
         for o, info in turn.observers.items():
             reviews = "\n".join(f"- {m}: {r}" for m, r in info["reviews"].items()) or "(not reviewed)"
             research = "".join(f"\n- {t['tool']}: {t['input'][:200]} -> {t['result'][:300]}" for t in info.get("research", []))
             led.contribution(o, q.id, used=info["used"], endorsed_by=info["endorsed_by"], seat="observer",
-                             detail=f"NOTE:\n{info['note'][:3000]}\n\nREVIEWS BY FULL MEMBERS:\n{reviews}"
+                             detail=f"NOTE:\n{info['note']}\n\nREVIEWS BY FULL MEMBERS:\n{reviews}"
                                     + (f"\n\nRESEARCH:{research}" if research else ""))
         seats.evaluate_all(led)
 
