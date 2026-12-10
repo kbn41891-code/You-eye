@@ -321,7 +321,7 @@ def gguf_builds(files) -> dict:
     return {k: sorted(v, key=lambda f: f.rfilename) for k, v in builds.items()}
 
 
-def activate(gguf_repo: str, quant: str = "Q4_K_M", max_gb: float = 6.0) -> dict:
+def activate(gguf_repo: str, quant: str = "Q4_K_M", max_gb: float = 6.0, max_tokens: int = 1200) -> dict:
     """Download a small GGUF build and run it in-process (no server, no API interface, no key)."""
     import resource
     from huggingface_hub import hf_hub_download
@@ -339,12 +339,12 @@ def activate(gguf_repo: str, quant: str = "Q4_K_M", max_gb: float = 6.0) -> dict
     pick = type("Pick", (), {"rfilename": parts[0].rfilename, "size": size})()
     from llama_cpp import Llama
     t0 = time.time()
-    llm = Llama(model_path=path, n_ctx=2048, n_threads=os.cpu_count(), verbose=False, use_mmap=True)
+    llm = Llama(model_path=path, n_ctx=max(2048, max_tokens + 512), n_threads=os.cpu_count(), verbose=False, use_mmap=True)
     load_s = time.time() - t0
     results, toks, gen_s = [], 0, 0.0
     for prompt, ok in TESTS:
         t = time.time()
-        r = llm.create_chat_completion(messages=[{"role": "user", "content": prompt}], max_tokens=1200, temperature=0)
+        r = llm.create_chat_completion(messages=[{"role": "user", "content": prompt}], max_tokens=max_tokens, temperature=0)
         gen_s += time.time() - t
         raw = r["choices"][0]["message"]["content"] or ""
         # Only the final answer counts: reasoning is removed, and unfinished reasoning (no closing tag) is no answer.
@@ -502,6 +502,8 @@ def main(argv=None):
     dv = sub.add_parser("discover"); dv.add_argument("--max-new", type=int, default=25); dv.add_argument("--activate", type=int, default=2)
     ao = sub.add_parser("activate-one"); ao.add_argument("gguf"); ao.add_argument("--max-gb", type=float, default=9.0)
     a = sub.add_parser("activate"); a.add_argument("base_repo"); a.add_argument("--gguf"); a.add_argument("--quant", default="Q4_K_M")
+    a.add_argument("--max-gb", type=float, default=6.0)
+    a.add_argument("--max-tokens", type=int, default=1200, help="reasoning models think at length before answering")
     args = ap.parse_args(argv)
     if args.cmd == "scan":
         data = scan()
@@ -519,8 +521,8 @@ def main(argv=None):
         gguf = args.gguf or next((m.get("gguf") for m in load().get("models", []) if m.get("repo") == args.base_repo), None)
         if not gguf:
             sys.exit("no GGUF build known for this repo; pass --gguf")
-        rec = activate(gguf, args.quant)
-        rec["strict"] = True
+        rec = activate(gguf, args.quant, max_gb=args.max_gb, max_tokens=args.max_tokens)
+        rec["strict"], rec["max_tokens"] = True, args.max_tokens  # the thinking budget is part of the result
         print(json.dumps(rec, indent=1))
         record_activation(args.base_repo, gguf, rec)
         report()
