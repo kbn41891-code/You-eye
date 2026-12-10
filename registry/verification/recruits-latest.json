@@ -2939,6 +2939,36 @@
    "date": "2026-12-10",
    "strict": true,
    "gguf_repo": "internlm/internlm3-8b-instruct-GGUF"
+  },
+  "Qwen/Qwen3.5-9B": {
+   "file": "Qwen3.5-9B-Q4_K_M.gguf",
+   "path": "/root/models/unsloth__Qwen3.5-9B-GGUF/Qwen3.5-9B-Q4_K_M.gguf",
+   "gb": 5.68,
+   "load_s": 1.6,
+   "tokens_per_s": 3.2,
+   "peak_ram_gb": 10.7,
+   "tests": [
+    {
+     "prompt": "What is 17 + 25? Reply with only the num",
+     "passed": true,
+     "answer": "42"
+    },
+    {
+     "prompt": "Which is heavier, a kilogram of iron or ",
+     "passed": true,
+     "answer": "They weigh exactly the same, as both are one kilogram."
+    },
+    {
+     "prompt": "Write a JavaScript function named add th",
+     "passed": true,
+     "answer": "function add(a, b) {\n  return a + b;\n}"
+    }
+   ],
+   "passed": true,
+   "summary": "3/3 tests, 3.2 tok/s on CPU, 10.7 GB RAM",
+   "date": "2026-12-10",
+   "strict": true,
+   "gguf_repo": "unsloth/Qwen3.5-9B-GGUF"
   }
  },
  "discovered": [
