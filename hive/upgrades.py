@@ -146,6 +146,7 @@ def stage(pid: int, *, ledger=None, store: Path = STORE, root: Path = ROOT, test
     wt = tmp / "wt"
     try:
         _git(root, "worktree", "add", "-q", "--detach", str(wt), head)
+        (wt / ".memory").mkdir(exist_ok=True)   # git-ignored working folder some code expects to exist
         if problems:
             raise UpgradeError("; ".join(problems))
         apply_edits(wt, prop["edits"])

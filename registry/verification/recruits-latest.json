@@ -3215,6 +3215,36 @@
    "strict": true,
    "kind": "image",
    "gguf_repo": "kaggle:black-forest-labs/FLUX.2-klein-base-4B"
+  },
+  "Tongyi-MAI/Z-Image": {
+   "tests": [
+    {
+     "prompt": "a single red apple on a plain white background, ga",
+     "passed": true,
+     "clip_prob": 0.776,
+     "seconds": 116.6
+    },
+    {
+     "prompt": "a small blue spaceship on a black starry backgroun",
+     "passed": false,
+     "clip_prob": 0.216,
+     "seconds": 114.7
+    },
+    {
+     "prompt": "a green treasure chest full of gold coins, cartoon",
+     "passed": false,
+     "clip_prob": 0.008,
+     "seconds": 112.7
+    }
+   ],
+   "passed": false,
+   "load_s": 157.6,
+   "peak_gpu_gb": 13.0,
+   "where": "kaggle T4, fp16 + CPU offload",
+   "summary": "image 1/3 recognised by CLIP, 115 s per 768px image",
+   "strict": true,
+   "kind": "image",
+   "gguf_repo": "kaggle:Tongyi-MAI/Z-Image"
   }
  },
  "discovered": [
