@@ -141,3 +141,41 @@ def test_senior_answers_once_and_is_weighted(led):
     import re
     label = re.search(r"SENIOR MEMBER: (Mind \d)", seen["u"]).group(1)  # minds are numbered in finishing order
     assert f"--- {label} first answer ---\nSenior view: canvas 2D." in seen["u"]
+
+
+def test_big_observer_skipped_when_memory_is_short(tmp_path, monkeypatch):
+    from hive import seats
+    from hive.providers import ProviderError
+    f = tmp_path / "big.gguf"
+    f.write_bytes(b"x" * 1000)
+    monkeypatch.setattr(seats, "free_memory_gb", lambda: 1.0)  # less than file + headroom
+    m = seats.LocalModel("big/model", f)
+    try:
+        m.complete("s", "u")
+        raise AssertionError("should have refused")
+    except ProviderError as e:
+        assert "not enough free memory" in str(e) and m._llm is None
+
+
+def test_local_copy_of_gpu_verified_model_uses_its_settings(tmp_path, monkeypatch):
+    import json
+    from hive import seats
+    f = tmp_path / "phi.gguf"
+    f.write_bytes(b"x")
+    rec = tmp_path / "recruits.json"
+    rec.write_text(json.dumps({"activations": {"big/reasoner": {"passed": True, "gguf_repo": "kaggle:big/reasoner",
+        "local": {"path": str(f), "n_ctx": 6144, "max_tokens": 2500, "temperature": 0.8, "top_p": 0.95, "top_k": 50}}}}))
+    monkeypatch.setattr(seats, "RECRUITS", rec)
+    assert seats.model_path("big/reasoner") == f
+    m = seats.LocalModel("big/reasoner", f, opts=seats.local_opts("big/reasoner"))
+    seen = {}
+
+    class FakeLlama:
+        def create_chat_completion(self, **kw):
+            seen.update(kw)
+            return {"choices": [{"message": {"content": "<think>hmm</think>Cap at 30 fps."}}],
+                    "usage": {"prompt_tokens": 1, "completion_tokens": 2}}
+    m._llm = FakeLlama()
+    r = m.complete("s", "u", max_tokens=600)
+    assert r.text == "Cap at 30 fps." and m.n_ctx == 6144
+    assert seen["max_tokens"] == 2500 and seen["temperature"] == 0.8 and seen["top_p"] == 0.95 and seen["top_k"] == 50

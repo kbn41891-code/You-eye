@@ -40,13 +40,23 @@ class LocalModel(Provider):
     name = "local"
     _lock = threading.Lock()  # one local generation at a time: they share the CPU
 
-    def __init__(self, repo: str, path: str | Path, n_ctx: int = 8192, lora: str | Path | None = None):
+    def __init__(self, repo: str, path: str | Path, n_ctx: int = 8192, lora: str | Path | None = None,
+                 opts: dict | None = None):
+        # opts (from the model's activation record, "local"): its recommended sampling, a larger token budget for
+        # reasoning models (they think before answering), and a smaller context to fit this machine's RAM.
+        self.opts = dict(opts or {})
+        n_ctx = self.opts.get("n_ctx", n_ctx)
         self.model, self.path, self.n_ctx, self._llm = repo, str(path), n_ctx, None
         self.lora = str(lora) if lora else None  # the apprentice: foundation GGUF + its trained adapter
         self.researcher = bool(lora)  # the apprentice researches before it judges (hive/research.py)
 
     def _load(self):
         if self._llm is None:
+            need = (Path(self.path).stat().st_size + (Path(self.lora).stat().st_size if self.lora else 0)) / 1e9 + MEM_HEADROOM_GB
+            free = free_memory_gb()
+            if free is not None and free < need:
+                raise ProviderError(f"{self.model}: not enough free memory to load (needs {need:.1f} GB, {free:.1f} GB free); "
+                                    "skipped so the machine is not overloaded")
             from llama_cpp import Llama
             self._llm = Llama(model_path=self.path, n_ctx=self.n_ctx, n_threads=os.cpu_count(), verbose=False,
                               **({"lora_path": self.lora} if self.lora else {}))
@@ -67,7 +77,9 @@ class LocalModel(Provider):
             try:
                 r = self._load().create_chat_completion(
                     messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
-                    max_tokens=min(max_tokens, 1200), temperature=0.2)
+                    max_tokens=self.opts.get("max_tokens") or min(max_tokens, 1200),
+                    **{k: self.opts[k] for k in ("temperature", "top_p", "top_k") if k in self.opts}
+                    | ({} if "temperature" in self.opts else {"temperature": 0.2}))
             except Exception as e:
                 raise ProviderError(f"{self.model}: {type(e).__name__}: {e}") from e
         raw = r["choices"][0]["message"]["content"] or ""
@@ -75,15 +87,41 @@ class LocalModel(Provider):
         return Reply(text, r["usage"]["prompt_tokens"], r["usage"]["completion_tokens"], self.model)
 
 
+MEM_HEADROOM_GB = 2.0  # context cache and runtime on top of the model file
+
+
+def free_memory_gb() -> float | None:
+    """Memory free for a new model right now (the container's limit, else the machine's)."""
+    try:
+        cg = Path("/sys/fs/cgroup")
+        if (cg / "memory.max").exists() and (cg / "memory.max").read_text().strip() != "max":
+            return (int((cg / "memory.max").read_text()) - int((cg / "memory.current").read_text())) / 1e9
+        for line in Path("/proc/meminfo").read_text().splitlines():
+            if line.startswith("MemAvailable:"):
+                return int(line.split()[1]) / 1e6
+    except (OSError, ValueError):
+        pass
+    return None
+
+
+def _activation(repo: str) -> dict:
+    try:
+        return json.loads(RECRUITS.read_text()).get("activations", {}).get(repo, {})
+    except (OSError, ValueError):
+        return {}
+
+
+def local_opts(repo: str) -> dict:
+    return dict(_activation(repo).get("local") or {})
+
+
 def model_path(repo: str) -> Path | None:
     """Where the activation test put this model's GGUF file (only models that passed are kept)."""
-    try:
-        act = json.loads(RECRUITS.read_text()).get("activations", {}).get(repo, {})
-    except (OSError, ValueError):
-        return None
+    act = _activation(repo)
     if not act.get("passed"):
         return None
-    p = act.get("path") or (Path.home() / "models" / act.get("gguf_repo", "").replace("/", "__") / act.get("file", ""))
+    # A model verified on the Kaggle GPU may also have a local copy, tested on this machine ("local").
+    p = (act.get("local") or {}).get("path") or act.get("path") or (Path.home() / "models" / act.get("gguf_repo", "").replace("/", "__") / act.get("file", ""))
     return Path(p) if p and Path(p).is_file() else None
 
 
@@ -105,7 +143,7 @@ def local_members(ledger, seat: str) -> list[tuple[str, LocalModel]]:
             continue
         p = model_path(repo)
         if p:
-            out.append((repo, LocalModel(repo, p)))
+            out.append((repo, LocalModel(repo, p, opts=local_opts(repo))))
     return out
 
 
