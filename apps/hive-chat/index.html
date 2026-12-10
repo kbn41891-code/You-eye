@@ -589,13 +589,13 @@ if (typeof module !== "undefined") module.exports = HIVE;
     const d = bubble("hive", md(t.a)
       + (t.remember ? `<div class="note">💾 Saved to project memory: ${esc(t.remember)}</div>` : "")
       + (t.gap ? `<div class="note">🔎 Gap found, added to Missions: ${esc(t.gap)}</div>` : "")
-      + `<div class="meta">${MODE_NAME[t.mode] || "hive"} · ${minds.length} mind${minds.length === 1 ? "" : "s"} answered`
+      + `<div class="meta">${MODE_NAME[t.mode] || "hive"} · ${minds.filter(([n]) => !n.startsWith("👁")).length} mind${minds.filter(([n]) => !n.startsWith("👁")).length === 1 ? "" : "s"} answered`
       + (debate.length ? ` · ${debate.length} debate round${debate.length === 1 ? "" : "s"}: ${esc(t.stop)}` : "")
       + (t.mode === "cloud" && t.stop ? ` · ${esc(t.stop)}` : "") + ` · ${t.seconds}s`
       + (fails.length ? ` · not answering: ${esc(fails.map(([n]) => n).join(", "))}` : "") + `</div>`
       + `<div class="tools"><button type="button" data-act="speak">🔊 Read</button><button type="button" data-act="copy">Copy</button></div>`
       + (minds.length ? `<details><summary>Evidence: each mind's own answer</summary>${minds.map(([n, a]) =>
-        `<div class="mind"><b>${esc(n)}</b> <small>(${esc(models[n] || "")})</small>${md(a)}`
+        `<div class="mind"><b>${esc(n)}</b> ${models[n] ? `<small>(${esc(models[n])})</small>` : ""}${md(a)}`
         + debate.filter(d => d.said[n]).map(d => `<div style="margin-top:6px"><b>Round ${d.round}:</b>${md(d.said[n])}</div>`).join("") + `</div>`).join("")}`
         + (debate.length ? `<div class="mind">${debate.map(d => `Round ${d.round}: ${d.replied} argued, ${d.changed} changed position, ${d.agree} agreed`).join("<br>")}</div>` : "")
         + fails.map(([n, e]) => `<div class="mind bad"><b>${esc(n)}</b>: ${esc(e)}</div>`).join("") + `</details>` : ""));
