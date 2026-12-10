@@ -79,7 +79,7 @@ def mem(tmp_path):
 def test_long_term_sync_only_sends_changes_and_replaces_old_versions(mem):
     fake = FakeGemini()
     gm = GeminiMemory(mem, client=fake)
-    assert gm.sync() == {"sent": 1, "unchanged": 0, "no_text": 0}
+    assert gm.sync() == {"sent": 1, "unchanged": 0, "no_text": 0, "failed": {}}
     assert gm.sync()["sent"] == 0
     mem.remember("design.md", "Player has 5 lives.")
     assert gm.sync()["sent"] == 1

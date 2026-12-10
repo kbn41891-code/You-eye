@@ -291,6 +291,7 @@ class GeminiMemory:
     def sync(self, domain: str = "development", names: list[str] | None = None) -> dict:
         """Index every current document of `domain` in long-term memory (only changed ones are sent)."""
         sent = skipped = empty = 0
+        failed: dict[str, str] = {}
         indexed = self.long.indexed(domain)
         for name, version, sha, kind, project in self._current(domain, names):
             if indexed.get(name, (None, None))[1] == sha:
@@ -300,9 +301,13 @@ class GeminiMemory:
             if not text.strip():
                 empty += 1
                 continue
-            self.long.remember(name, text, domain=domain, version=version, sha=sha, kind=kind or "", project=project or "")
-            sent += 1
-        return {"sent": sent, "unchanged": skipped, "no_text": empty}
+            try:
+                self.long.remember(name, text, domain=domain, version=version, sha=sha, kind=kind or "",
+                                   project=project or "")
+                sent += 1
+            except Exception as e:  # one refused upload must not stop the rest; reported, retried next sync
+                failed[name] = f"{type(e).__name__}: {str(e)[:160]}"
+        return {"sent": sent, "unchanged": skipped, "no_text": empty, "failed": failed}
 
     def stage(self, names: list[str], domain: str = "development") -> list[dict]:
         """Put documents in short-term memory (re-sent from the originals when expired or changed)."""
