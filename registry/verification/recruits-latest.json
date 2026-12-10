@@ -3310,6 +3310,43 @@
    "summary": "3/3 tests, 5.5 tok/s on Kaggle T4 (4-bit), 11.7 GB GPU",
    "strict": true,
    "gguf_repo": "kaggle:deepseek-ai/DeepSeek-R1-Distill-Qwen-32B"
+  },
+  "mistralai/Mistral-Small-3.1-24B-Instruct-2503": {
+   "tests": [
+    {
+     "prompt": "What is 17 + 25? Reply with only the num",
+     "passed": true,
+     "answer": "42",
+     "new_tokens": 3,
+     "sampled": false,
+     "raw_tail": "42"
+    },
+    {
+     "prompt": "Which is heavier, a kilogram of iron or ",
+     "passed": true,
+     "answer": "They weigh the same.",
+     "new_tokens": 6,
+     "sampled": false,
+     "raw_tail": "They weigh the same."
+    },
+    {
+     "prompt": "Write a JavaScript function named add th",
+     "passed": true,
+     "answer": "```javascript\nfunction add(a, b) {\n    return a + b;\n}\n```",
+     "new_tokens": 19,
+     "sampled": false,
+     "raw_tail": "```javascript\nfunction add(a, b) {\n    return a + b;\n}\n```"
+    }
+   ],
+   "passed": true,
+   "load_s": 426.2,
+   "tokens_per_s": 3.3,
+   "peak_gpu_gb": 9.5,
+   "where": "kaggle 2x T4, 4-bit",
+   "max_tokens": 4096,
+   "summary": "3/3 tests, 3.3 tok/s on Kaggle T4 (4-bit), 9.5 GB GPU",
+   "strict": true,
+   "gguf_repo": "kaggle:mistralai/Mistral-Small-3.1-24B-Instruct-2503"
   }
  },
  "discovered": [
