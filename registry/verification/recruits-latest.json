@@ -2867,11 +2867,34 @@
    "gguf_repo": "lmstudio-community/Olmo-3-1025-7B-GGUF"
   },
   "Qwen/Qwen2.5-Coder-7B-Instruct": {
-   "passed": false,
-   "summary": "ValueError: Failed to load model from file: /root/models/Qwen__Qwen2.5-Coder-7B-Instruct-GGUF/qwen2.5-coder-7b-instruct-",
-   "gguf_repo": "Qwen/Qwen2.5-Coder-7B-Instruct-GGUF",
+   "file": "qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+   "path": "/root/models/Qwen__Qwen2.5-Coder-7B-Instruct-GGUF/qwen2.5-coder-7b-instruct-q4_k_m.gguf",
+   "gb": 4.68,
+   "load_s": 2.1,
+   "tokens_per_s": 3.4,
+   "peak_ram_gb": 8.5,
+   "tests": [
+    {
+     "prompt": "What is 17 + 25? Reply with only the num",
+     "passed": true,
+     "answer": "42"
+    },
+    {
+     "prompt": "Which is heavier, a kilogram of iron or ",
+     "passed": true,
+     "answer": "A kilogram of iron and a kilogram of feathers weigh the same."
+    },
+    {
+     "prompt": "Write a JavaScript function named add th",
+     "passed": true,
+     "answer": "```javascript\nfunction add(a, b) {\n  return a + b;\n}\n```"
+    }
+   ],
+   "passed": true,
+   "summary": "3/3 tests, 3.4 tok/s on CPU, 8.5 GB RAM",
+   "date": "2026-12-10",
    "strict": true,
-   "date": "2026-12-10"
+   "gguf_repo": "Qwen/Qwen2.5-Coder-7B-Instruct-GGUF"
   },
   "ibm-granite/granite-8b-code-instruct-128k": {
    "passed": false,

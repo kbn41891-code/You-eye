@@ -37,14 +37,13 @@ Live checks of the relay:
 
 ## 2. Partially completed
 
-- **Promotion has not happened live yet.** SmolLM3 is closest: 2 counted contributions over 2 questions. It needs one more. The rules are tested; the outcome isn't in yet.
+- **Promotion has not happened live yet.** SmolLM3 and Granite-4 are closest: 2 counted contributions each over 2 questions. Each needs one more. The rules are tested; the outcome isn't in yet.
 - **The phone → cloud live test (Node, using the app's own code):**
   - First try: the send was lost silently; the app now checks it.
   - Second try: no reply within 40 minutes, because all 7 observers ran.
-  - Third try, with the 2-observer limit: RESULT_PENDING.
+  - Third try, with the 2-observer limit: **passed**. The app's own code sent an encrypted request; 4 members plus the Granite-4 observer debated; verdict in round 1; the answer came back in 34 minutes (#124, #134). This is complete but slow, so it's listed here.
 - **Class A coverage:** 69 are class A, but only 17 are text or coding models small enough for this machine.
-  - 14 of those 17 have been tried, plus 2 CPU speech models.
-  - The other 3 are 12–15B: Mistral-Nemo passed; Ministral-14B and Phi-4 failed (see 3).
+  - All 17 have been tried, plus 2 CPU speech models. 8 passed, 4 scored 2/3, 2 had no trusted build, and 3 failed on this machine's limits (see 3).
   - Vision, image, video, 3D and audio models (beyond speech) need a GPU.
 - **The from-scratch apprentice model** (`youeye-apprentice`) holds an observer seat, but there is no training loop yet.
 
@@ -54,7 +53,7 @@ Live checks of the relay:
 |---|---|---|
 | Phi-4-mini, OLMo-2 1B, SmolLM2-135M, Olmo-3-7B | 2/3 | Wrong on the iron-or-feathers question (or Olmo's reasoning ran out) |
 | Mamba-Codestral-7B, granite-8b-code | not run | No GGUF from a trusted publisher; untrusted copies are refused by design |
-| Qwen2.5-Coder-7B | failed to load, then QWEN_RETEST | Our bug: split GGUF, part 2 opened. Fixed and tested. |
+| Qwen2.5-Coder-7B | failed to load | Our bug (split GGUF), corrected in the ledger. **Retest 3/3**; now an observer. |
 | Ministral-3-14B | failed | Cause unknown, probably out of memory (#107). The tester now records the exit code or signal. Retest with the machine idle. |
 | Phi-4 (14B) | timed out after 60 minutes | CPU shared with a live debate. Retest idle. |
 | Phi-4-reasoning | not run | 9.1 GB, over this machine's 9 GB limit |
@@ -80,6 +79,7 @@ Live checks of the relay:
 | InternLM3-8B | 3/3 | 3.9 tok/s | 10.5 GB | observer |
 | Qwen3.5-9B | 3/3 | 3.2 tok/s | 10.7 GB | observer |
 | Mistral-Nemo 12B | 3/3 | 2.4 tok/s | 11.7 GB | observer |
+| Qwen2.5-Coder-7B | 3/3 | 3.4 tok/s | 8.5 GB | observer |
 | Piper + Faster-Whisper small | 100% speech round trip | | | observer |
 
 Leaderboard (`python -m memory.ledger leaderboard`): it ranks members and observers by the same contribution score.

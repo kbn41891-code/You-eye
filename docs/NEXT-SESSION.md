@@ -134,3 +134,17 @@ history, no console errors). Redeploy: upload apps/hive-chat to the Space (check
     - OLMo-2 1B: 2/3.
 - GPU: Kaggle (about 30 GPU hours a week, no card) is waiting for the creator to sign up and send "Kaggle done". Then ask for the API token with request_credential.
 - Not done yet: stage 3 (defects M-1 and C-1), approvals UI, app memory joining the ledger, from-scratch apprentice training.
+
+## Recruitment and integration finished (2026-12-10)
+
+- Report: `docs/recruitment/2026-12-10-final-report.md`. GPU plan: `docs/recruitment/gpu-plan.md`.
+- Observers take part in live debates:
+  - `hive/council.py` and `hive/seats.py`.
+  - At most 2 observers per question, chosen by fair rotation.
+  - Every observer outcome is recorded, and promotion checks run after every question.
+- Phone to cloud: `hive/relay.py`, plus the app's ☁ Cloud mode.
+  - Start the worker each session: `HF_TOKEN=proxy-injected python3 -m hive.relay serve --hours 3`.
+  - Without it, Cloud mode gets no answer.
+- 9 local observers (8 text models plus speech). No full seats yet: SmolLM3 and Granite-4 each need one more counted contribution.
+- Retest when the machine is idle: Ministral-3-14B (probably ran out of memory) and Phi-4 (timed out).
+- End of session: `python -m memory.backup run`.
