@@ -27,7 +27,11 @@ def status() -> list[dict]:
 def next_item(hours: float = 2.5) -> dict | None:
     from memory.ledger import default_ledger
     from . import kaggle_gpu
-    todo = [it for it in status() if not it["tested"]]
+    from .recruit import load
+    acts = load().get("activations", {})
+    # backups run only if the first choice failed (creator: no duplicate models)
+    todo = [it for it in status() if not it["tested"]
+            and not (it.get("only_if_failed") and acts.get(it["only_if_failed"], {}).get("passed", True))]
     if not todo:
         return None
     it = todo[0]
