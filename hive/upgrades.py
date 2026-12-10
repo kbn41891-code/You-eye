@@ -378,7 +378,10 @@ def peer_review(pid: int, *, minds=None, n: int = 2, ledger=None, store: Path = 
     reviews = prop.setdefault("peer_reviews", [])
     for name, provider in reviewers:
         try:
-            text = provider.complete(REVIEW_SYSTEM, user, max_tokens=8000, role="upgrade-review").text
+            from .work import reviewer_system
+            guide = reviewer_system().split("THE HIVE'S REVIEWER GUIDE:", 1)
+            text = provider.complete(REVIEW_SYSTEM + (f"\n\nTHE HIVE'S REVIEWER GUIDE:{guide[1]}" if len(guide) > 1 else ""),
+                                     user, max_tokens=8000, role="upgrade-review").text
         except Exception as e:  # noqa: BLE001 - a reviewer failing must not stop the others
             reviews.append({"reviewer": f"hive:{name}", "verdict": "error", "notes": f"{type(e).__name__}: {str(e)[:150]}"})
             continue

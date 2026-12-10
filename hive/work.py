@@ -126,6 +126,14 @@ NOTES: <specific findings>
 If you can make it clearly better, add the complete improved work after a line that says IMPROVED:"""
 
 
+GUIDE = ROOT / "docs" / "hive" / "reviewer-guide.md"
+
+
+def reviewer_system() -> str:
+    """The review instructions plus the hive's own approved reviewer guide (work task #1), when present."""
+    return REVIEW_SYSTEM + (f"\n\nTHE HIVE'S REVIEWER GUIDE:\n{GUIDE.read_text()}" if GUIDE.exists() else "")
+
+
 def ask(m: dv.Member, system: str, user: str, *, ledger=None, max_tokens: int = 6000, cooldown: Path = COOLDOWN):
     """(text, error). A free-limit error rests the member."""
     try:
@@ -207,7 +215,7 @@ def do_text_task(task: dict, ms: list[dv.Member], *, ledger=None, cooldown: Path
     for stage_name in ("peers", "checkers", "open_floor"):
         names = chain[stage_name] if stage_name != "open_floor" else [chain["open_floor"]] if chain["open_floor"] else []
         for name in names:
-            text, err = ask(by[name], REVIEW_SYSTEM, f"{user}\n\nWORK BY {current_by}:\n{current}", ledger=ledger,
+            text, err = ask(by[name], reviewer_system(), f"{user}\n\nWORK BY {current_by}:\n{current}", ledger=ledger,
                             cooldown=cooldown)
             if not text:
                 task["reviews"].append({"reviewer": name, "stage": stage_name, "round": rnd, "verdict": "error", "notes": err})
