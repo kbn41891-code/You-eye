@@ -1,10 +1,10 @@
 {
  "2026-12": {
-  "minutes": 15.0,
-  "runs": 4,
+  "minutes": 16.0,
+  "runs": 5,
   "last": {
-   "at": "2026-12-11T02:31:51Z",
-   "outcome": "ok"
+   "at": "2026-12-11T05:53:17Z",
+   "outcome": "skipped: claude-session holds the writer lock until 06:32 UTC"
   }
  }
 }
