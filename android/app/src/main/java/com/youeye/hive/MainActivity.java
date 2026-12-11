@@ -337,6 +337,11 @@ public class MainActivity extends Activity {
                     .putInt("blue", blue).putLong("checked", System.currentTimeMillis()).putString("error", null).apply();
             ui.post(() -> Hive.updateWidgets(MainActivity.this));
         }
+        /** How many resources are running low (the orange pop-up). */
+        @JavascriptInterface public void low(int orange) {
+            Hive.prefs(MainActivity.this).edit().putInt("orange", orange).apply();
+            ui.post(() -> Hive.updateWidgets(MainActivity.this));
+        }
         @JavascriptInterface public void camera() { ui.post(MainActivity.this::takePhoto); }
         @JavascriptInterface public void photo() { ui.post(MainActivity.this::pickPhoto); }
         @JavascriptInterface public void speak(String text) {

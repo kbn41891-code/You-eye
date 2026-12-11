@@ -190,7 +190,12 @@ def once(minutes: float = 15, *, holder: str = "github-actions", root: Path = RO
                 rep["phone_requests_applied"] = inbox.process(secret, led)
             except Exception as e:  # noqa: BLE001 - recorded; the run continues
                 rep["phone_requests_applied"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
-            done = work.run(ledger=led, max_tasks=5, max_seconds=max(60, minutes * 60 - (time.time() - t0) - 300))
+            try:   # never let the queue run dry: top it up with the most important work first (hive/feeder.py)
+                from hive import feeder
+                rep["fed"] = feeder.top_up(ledger=led)["added"]
+            except Exception as e:   # noqa: BLE001
+                rep["fed"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
+            done = work.run(ledger=led, max_tasks=8, max_seconds=max(60, minutes * 60 - (time.time() - t0) - 300))
             rep["work"] = [{"id": t["id"], "state": t["state"]} for t in done]
             if secret:
                 try:

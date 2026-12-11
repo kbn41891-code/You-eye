@@ -92,3 +92,32 @@ def test_continuity_reports_what_is_still_at_risk(tmp_path):
     assert rep2["at_risk"] == []
     assert led.entries("evidence")[0].title == "Continuity check: nothing at risk"
     led.close()
+
+
+def test_storage_total_counts_only_safe_places_and_shortages_rank_lowest_first():
+    from hive import resources
+    rows = [
+        {"id": "hf", "name": "HF", "category": "storage", "temporary": False, "status": "integrated",
+         "capacity": {"safe_gb": 100, "used_gb": 10}},
+        {"id": "gh", "name": "GH", "category": "storage", "temporary": False, "status": "integrated",
+         "capacity": {"safe_gb": 1, "used_gb": 0.5}},
+        {"id": "box", "name": "Box", "category": "compute_cpu", "temporary": True, "status": "integrated",
+         "capacity": {"disk_free_gb": 5, "disk_total_gb": 100}},
+        {"id": "m", "name": "Manus", "category": "agent", "temporary": False, "status": "integrated",
+         "capacity": {"total_credits": 500, "today_allowance": 300, "spent_today": 150}},
+    ]
+    st = resources.storage_total(rows)
+    assert st["safe_gb"] == 101 and st["used_gb"] == 10.5 and st["free_gb"] == 90.5   # the work disk is not safe storage
+    short = resources.shortages(rows, resting={})
+    assert [s["id"] for s in short] == ["box", "gh", "m", "hf"] and short[0]["left"] == 0.05
+
+
+def test_orange_notice_counts_resources_under_half(monkeypatch):
+    from hive import inbox, resources
+    rows = [{"id": "box", "name": "Box", "category": "compute_cpu", "temporary": True, "status": "integrated",
+             "capacity": {"disk_free_gb": 5, "disk_total_gb": 100}}]
+    low = inbox.low_resources(rows, resting={})
+    assert len(low["orange"]) == 1 and low["storage"]["safe_gb"] == 0
+    snap = {"pending": [], "alerts": {"yellow": [], "green": [], "blue": []}, "resources": low}
+    assert inbox.notice_text(snap).endswith("· 1 running low")
+    assert resources.shortages([], resting={"a": "x", "b": "y"})[0]["title"] == "2 models resting at a free limit"

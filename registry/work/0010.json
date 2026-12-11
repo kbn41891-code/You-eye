@@ -1,0 +1,16 @@
+{
+ "id": 10,
+ "title": "Next steps for the audit's 9 unresolved items",
+ "brief": "docs/audit/2026-12-11-claude-comprehensive-audit-v1.md lists 9 unresolved items. For each, propose the smallest next step the hive can take on free resources, who should do it, and how success is checked.",
+ "division": "reasoning",
+ "files": [],
+ "state": "open",
+ "added_by": "hive:feeder",
+ "created": "2026-12-11T06:38:07Z",
+ "attempts": [],
+ "reviews": [],
+ "history": [],
+ "ledger_id": 411,
+ "priority": 6,
+ "source": "backlog:audit-unresolved"
+}

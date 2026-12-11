@@ -257,7 +257,8 @@ def run(*, ledger=None, store: Path = STORE, cooldown: Path = COOLDOWN, ms: list
     """Work through open tasks until done, out of quota, or out of time. Image tasks wait for a Kaggle batch."""
     ms = dv.members() if ms is None else ms
     done, t0 = [], NOW()
-    for task in tasks(store):
+    # Highest priority first (hive/feeder.py sets it; unset counts as 5), then oldest first.
+    for task in sorted(tasks(store), key=lambda t: (-t.get("priority", 5), t["id"])):
         if len(done) >= max_tasks or NOW() - t0 > max_seconds:
             break
         if task["state"] not in ("open", "waiting_for_quota"):

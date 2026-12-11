@@ -92,7 +92,8 @@ def main(argv: list[str]) -> int:
         # Every branch in the copy (including ones GitHub had) becomes a real local branch, then tags.
         b = str(out / "repo.bundle")
         sh(["git", "init", "-q", str(repo)], out)
-        for spec in ("+refs/remotes/origin/*:refs/heads/*", "+refs/heads/*:refs/heads/*", "+refs/tags/*:refs/tags/*",
+        for spec in ("+refs/heads/*:refs/heads/*", "+refs/remotes/origin/*:refs/remotes/github/*",
+                     "+refs/tags/*:refs/tags/*",
                      "+refs/keep/*:refs/keep/*"):   # keep: staged work no branch points to (upgrades awaiting review)
             rc, log = sh(["git", "fetch", "-q", "--update-head-ok", b, spec], repo)
             if rc and "couldn't find remote ref" not in log:
@@ -117,6 +118,10 @@ def main(argv: list[str]) -> int:
                 got["tag:" + ref[10:]] = sha
             elif ref.startswith("refs/keep/"):
                 got["keep:" + ref[10:]] = sha
+            elif ref.startswith("refs/remotes/github/"):
+                got["github:" + ref[20:]] = sha
+                if f"branch:{ref[20:]}" not in got:   # a branch only GitHub had becomes a local branch too
+                    sh(["git", "branch", "-q", ref[20:], sha], repo)
         diff = {k for k, v in meta["refs"].items() if got.get(k) != v}
         commits = int(sh(["git", "rev-list", "--all", "--count"], repo)[1].strip() or 0)
         if diff or commits != meta["commits"]:

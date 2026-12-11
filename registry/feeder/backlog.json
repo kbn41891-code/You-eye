@@ -1,0 +1,65 @@
+[
+ {
+  "key": "always-on-worker",
+  "priority": 9,
+  "division": "reasoning",
+  "title": "Design an always-on hive worker on free compute",
+  "brief": "The hive works only when the scheduled runner starts (every few hours, a few minutes each). Compare free, no-card options for running the work loop continuously: a Hugging Face CPU Space, Kaggle CPU sessions, GitHub Actions, others you can verify. For each: hours available, how it sleeps or stops, how API keys would be stored safely, how it would share the single writer lock, and what could go wrong. Recommend one with a step-by-step plan. Judged on: every limit cited from an official page, and no paid or card-required service."
+ },
+ {
+  "key": "manus-long-material",
+  "priority": 8,
+  "division": "reasoning",
+  "title": "Let Manus read material longer than 15,000 characters",
+  "brief": "hive/manus.py cuts prompts at 15,000 characters, so Manus reviewed only part of the trial material and of upgrade #2. Find from Manus's API documentation how to give it long material (file attachments, uploads, several messages). Produce a concrete design: the calls, limits, credit cost, and how to confirm Manus saw everything (for example, asking it to quote the last line). Judged on: cited documentation and a check that would catch truncation."
+ },
+ {
+  "key": "real-model-limits",
+  "priority": 7,
+  "division": "reasoning",
+  "title": "Measure each free model's real request limits",
+  "brief": "The planner (hive/planner.py) assumes Groq models take about 8,000 tokens per request until measured. For every model in the verified pool, find the per-request and per-minute token limits and context window from official pages, and propose a cheap safe test that measures them. Output a table: model, limit, source, how to test."
+ },
+ {
+  "key": "apprentice-eval-set",
+  "priority": 7,
+  "division": "writing",
+  "title": "Write a held-out test set for the hive's own trained model",
+  "brief": "The apprentice (a small model the hive trains on Kaggle) was trained but never evaluated. Write 40 questions from the hive's real work (planning, reviewing code, judging answers, its own rules), each with an answer that can be checked without opinion, and a scoring rule. None may be copied from Claude, Manus or Gemini outputs. These must never be used for training."
+ },
+ {
+  "key": "training-data-sources",
+  "priority": 7,
+  "division": "reasoning",
+  "title": "Find training data the hive may legally use to keep training",
+  "brief": "The hive may never train on Claude, Manus or Gemini outputs. List free sources it may use: its own graded results (which ones qualify), open datasets with licences that allow training, and open-weight models whose licences allow training on their outputs. For each: licence, size, how it would improve the apprentice, and the risk. Judged on: every licence cited."
+ },
+ {
+  "key": "audit-unresolved",
+  "priority": 6,
+  "division": "reasoning",
+  "title": "Next steps for the audit's 9 unresolved items",
+  "brief": "docs/audit/2026-12-11-claude-comprehensive-audit-v1.md lists 9 unresolved items. For each, propose the smallest next step the hive can take on free resources, who should do it, and how success is checked."
+ },
+ {
+  "key": "judgement-record",
+  "priority": 6,
+  "division": "reasoning",
+  "title": "Make the disagreement record learn faster",
+  "brief": "hive/dissent.py scores a member's position only when a final outcome arrives (creator decisions, final reviews, upgrades), which is rare. Propose more outcomes that could fairly settle disagreements sooner (tests, later rollbacks, measurements), how each would be scored, and how to avoid rewarding members who simply agree with the majority."
+ },
+ {
+  "key": "widget-guide",
+  "priority": 5,
+  "division": "writing",
+  "title": "One-page guide to the phone app and widget for the creator",
+  "brief": "Plain language for a phone user: what the four coloured bubbles mean, what each key does (talk, camera, photo, voice), how to approve, deny or send back work, and what to do if something looks wrong. Short sentences, no jargon."
+ },
+ {
+  "key": "more-safe-storage",
+  "priority": 7,
+  "division": "reasoning",
+  "title": "Find more free, permanent storage for the hive's backups",
+  "brief": "The hive's safe long-term storage today is about 101 GB: Hugging Face private datasets (100 GB, official docs) plus the GitHub repository (about 1 GB recommended). List other free, no-card, permanent places that could hold encrypted backup copies (for example Kaggle datasets, Zenodo, Internet Archive, Codeberg): for each give the size limit, whether files can be private, how long files are kept, and the official page that says so. Judged on: every limit cited from an official page, no trial or card-required service, and no place that would make private data public."
+ }
+]

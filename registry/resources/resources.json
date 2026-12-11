@@ -63,7 +63,11 @@
   "provider": "Hugging Face (free account, cannot pay)",
   "category": "storage",
   "temporary": false,
-  "capacity": "100 GB private storage (official docs, 2026-12-09)",
+  "capacity": {
+   "safe_gb": 100,
+   "used_gb": 0.105,
+   "source": "official docs, 2026-12-09: 100 GB private storage on a free account"
+  },
   "performance": "unknown",
   "access": "storage/hf_backend.py (refuses an account that can be billed)",
   "cost": "free",
@@ -76,7 +80,7 @@
   "replacement": "GitHub repository for small files; other providers need the creator's accounts",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "unknown",
+  "measured_at": "2026-12-11T06:36:08Z",
   "sources": [
    "storage/hf_backend.py docstring",
    "backup restore checks in the ledger"
@@ -89,7 +93,11 @@
   "provider": "GitHub",
   "category": "storage",
   "temporary": false,
-  "capacity": "unknown",
+  "capacity": {
+   "safe_gb": 1,
+   "used_gb": 0.002,
+   "source": "GitHub docs: keep repositories ideally under 1 GB, strongly under 5 GB; files under 100 MB"
+  },
   "performance": "unknown",
   "access": "git push to the session branch",
   "cost": "free",
@@ -102,7 +110,7 @@
   "replacement": "hf-datasets",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "unknown",
+  "measured_at": "2026-12-11T06:36:16Z",
   "sources": [
    "used every session"
   ],

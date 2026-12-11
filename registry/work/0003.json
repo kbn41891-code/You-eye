@@ -1,0 +1,16 @@
+{
+ "id": 3,
+ "title": "Design an always-on hive worker on free compute",
+ "brief": "The hive works only when the scheduled runner starts (every few hours, a few minutes each). Compare free, no-card options for running the work loop continuously: a Hugging Face CPU Space, Kaggle CPU sessions, GitHub Actions, others you can verify. For each: hours available, how it sleeps or stops, how API keys would be stored safely, how it would share the single writer lock, and what could go wrong. Recommend one with a step-by-step plan. Judged on: every limit cited from an official page, and no paid or card-required service.",
+ "division": "reasoning",
+ "files": [],
+ "state": "open",
+ "added_by": "hive:feeder",
+ "created": "2026-12-11T06:38:07Z",
+ "attempts": [],
+ "reviews": [],
+ "history": [],
+ "ledger_id": 404,
+ "priority": 9,
+ "source": "backlog:always-on-worker"
+}

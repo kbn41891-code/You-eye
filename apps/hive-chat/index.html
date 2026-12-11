@@ -75,12 +75,20 @@
   @keyframes pulse { 50% { opacity:.55; } }
   #mic[hidden] { display:none; }
   #send { background:var(--accent); color:var(--on-accent); }
-  /* Four coloured pop-ups (the creator's design): red decisions, yellow problems, green done, blue updates */
+  /* Coloured pop-ups (the creator's design): red decisions, yellow problems, green done, blue updates, orange running low */
   #dots { display:flex; justify-content:space-around; padding:4px 16px 6px; }
   .dot { width:40px; height:40px; border-radius:50%; color:#fff; font-weight:700; font-size:16px; display:grid; place-items:center;
     box-shadow:0 2px 6px #0006; }
   .dot.zero { opacity:.4; }
-  .c-red { background:#e53935; } .c-yellow { background:#f9a825; } .c-green { background:#43a047; } .c-blue { background:#1e88e5; }
+  .c-red { background:#e53935; } .c-yellow { background:#f9a825; } .c-green { background:#43a047; } .c-blue { background:#1e88e5; } .c-orange { background:#fb8c00; }
+  .meter { height:6px; border-radius:3px; background:#0003; margin-top:4px; overflow:hidden; }
+  .meter i { display:block; height:100%; background:#fb8c00; }
+  #work { margin:0 12px 6px; padding:10px 14px; border-radius:16px; background:var(--surface); font-size:14px; }
+  #work[hidden] { display:none; }
+  #work .h { display:flex; justify-content:space-between; color:var(--dim); font-size:12px; margin-bottom:4px; }
+  #work .t { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pri { display:inline-block; min-width:26px; padding:1px 6px; margin-right:6px; border-radius:8px; background:var(--me);
+    color:var(--accent); font-size:12px; font-weight:700; text-align:center; }
   #alerts-list ol { padding-left:22px; } #alerts-list li { margin:0 0 12px; } #alerts-list li small { color:var(--dim); display:block; white-space:pre-wrap; }
   #keys { display:flex; gap:8px; margin:0 0 6px; } #keys[hidden] { display:none; }
   #keys button { flex:1; height:42px; border-radius:16px; background:var(--surface2); display:grid; place-items:center; color:var(--text); }
@@ -145,7 +153,9 @@
   <button class="dot c-yellow zero" type="button" data-alert="yellow" aria-label="Problems">0</button>
   <button class="dot c-green zero" type="button" data-alert="green" aria-label="Done">0</button>
   <button class="dot c-blue zero" type="button" data-alert="blue" aria-label="Hive updates">0</button>
+  <button class="dot c-orange zero" type="button" data-alert="orange" aria-label="Resources running low">0</button>
 </div>
+<button id="work" type="button" hidden aria-label="What the hive is working on"></button>
 <main id="log"></main>
 <form id="ask">
   <div id="att" hidden><img id="att-img" alt="Photo to send"><span class="grow">Photo attached</span><button type="button" id="att-x">Remove</button></div>
@@ -892,11 +902,12 @@ if (typeof module !== "undefined") module.exports = HIVE;
     $("badge").textContent = n || ""; $("bell").classList.toggle("has", n > 0);
     $("popup").classList.toggle("show", n > 0);
     $("popup-text").innerHTML = n ? `<b>${n} decision${n === 1 ? "" : "s"}</b> waiting for you` : "";
-    renderDots();
+    renderDots(); renderWork();
   }
-  const COLOURS = { red: "🔴 Decisions for you", yellow: "🟡 Problems", green: "🟢 Done", blue: "🔵 Hive updates" };
+  const COLOURS = { red: "🔴 Decisions for you", yellow: "🟡 Problems", green: "🟢 Done", blue: "🔵 Hive updates", orange: "🟠 Running low" };
   function alertItems(c) {
     if (c === "red") return waiting().map(p => ({ title: `#${p.id} ${p.title}`, summary: p.final_review?.text || "" }));
+    if (c === "orange") return box?.resources?.orange || [];
     return (box?.alerts || {})[c] || [];
   }
   function renderDots() {
@@ -905,8 +916,20 @@ if (typeof module !== "undefined") module.exports = HIVE;
     // Inside the phone app: give the widget the exact counts right away (it otherwise waits for a notice).
     const W = window.HiveNative;
     if (W && W.counts && box) try { W.counts(...["red", "yellow", "green", "blue"].map(c => alertItems(c).length)); } catch {}
+    if (W && W.low && box) try { W.low(alertItems("orange").length); } catch {}
+  }
+  function openLow() {
+    const r = box?.resources || { all: [] }, st = r.storage;
+    const pct = x => Math.round(x * 100);
+    $("alerts-title").textContent = COLOURS.orange + (r.orange?.length ? ` (${r.orange.length})` : "");
+    $("alerts-list").innerHTML = (st ? `<p><b>Safe long-term storage: ${st.free_gb.toFixed(1)} GB free of ${st.safe_gb} GB</b> `
+        + `(${st.places.map(p => `${esc(p.id)} ${p.safe_gb ?? "?"} GB`).join(" + ")}). Free, permanent places only; the cloud work disk is not counted.</p>` : "")
+      + `<p>Most lacking first. Orange count = under half left.</p><ol>${(r.all || []).map(i => `<li>${esc(i.title)}`
+        + `<div class="meter"><i style="width:${pct(i.left)}%"></i></div><small>${pct(i.left)}% left · ${esc(i.summary)}</small></li>`).join("")}</ol>`;
+    open("s-alerts");
   }
   function openAlerts(c) {
+    if (c === "orange") return openLow();
     const items = alertItems(c);
     $("alerts-title").textContent = COLOURS[c] + (items.length ? ` (${items.length})` : "");
     const since = c === "red" ? "" : `<p>From the last 48 hours.</p>`;
@@ -917,6 +940,26 @@ if (typeof module !== "undefined") module.exports = HIVE;
     open("s-alerts");
   }
   document.querySelectorAll("#dots .dot").forEach(d => d.onclick = () => openAlerts(d.dataset.alert));
+  // "Hive at work": the hive's queue in the order it will do it, highest priority first.
+  const STATE = { open: "next", waiting_for_quota: "waiting for free limits", waiting_for_kaggle: "waiting for the GPU",
+                  awaiting_approval: "done, waiting for you", approved: "approved", denied: "denied" };
+  function renderWork() {
+    const a = box?.activity; if (!a) return;
+    const w = $("work"); w.hidden = false;
+    const top = a.queued.slice(0, 3);
+    w.innerHTML = `<div class="h"><span>🐝 Hive at work: ${a.queued_total} task${a.queued_total === 1 ? "" : "s"} queued</span><span>see all ›</span></div>`
+      + (top.length ? top.map(t => `<div class="t"><span class="pri">P${t.priority}</span>${esc(t.title)}</div>`).join("")
+         : `<div class="t">Queue empty: the hive adds new work at its next run.</div>`);
+  }
+  $("work").onclick = () => {
+    const a = box?.activity || { queued: [], finished: [] };
+    $("alerts-title").textContent = "🐝 Hive at work";
+    $("alerts-list").innerHTML = `<p>Highest priority first (P10 most important). The hive works through these at every run and adds more so it never stops.</p>`
+      + `<h3>Queued (${a.queued_total || 0})</h3><ol>${a.queued.map(t => `<li><span class="pri">P${t.priority}</span>${esc(t.title)}`
+        + `<small>${esc(t.division)} · ${esc(STATE[t.state] || t.state)} · from ${esc(t.from)}</small></li>`).join("")}</ol>`
+      + `<h3>Recently finished</h3><ol>${a.finished.map(t => `<li>${esc(t.title)}<small>${esc(STATE[t.state] || t.state)}</small></li>`).join("")}</ol>`;
+    open("s-alerts");
+  };
   async function loadInbox() {
     try { const b = await HIVE.inbox(secret()); if (b) { box = b; showPopup(); if ($("s-inbox").classList.contains("open")) renderInbox(); } } catch {}
   }

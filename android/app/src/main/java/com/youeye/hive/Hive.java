@@ -34,9 +34,9 @@ final class Hive {
     static final String APP_URL = "https://huggingface.co/spaces/Kory9366/youeye-hive";
     static final String CHANNEL = "decisions";
     private static final Pattern COUNT = Pattern.compile("^(\\d+) decision");
-    static final String[] COLOURS = {"yellow", "green", "blue"};
+    static final String[] COLOURS = {"yellow", "green", "blue", "orange"};
     private static final Pattern[] OTHER = {Pattern.compile("(\\d+) problem"), Pattern.compile("(\\d+) done"),
-            Pattern.compile("(\\d+) update")};
+            Pattern.compile("(\\d+) update"), Pattern.compile("(\\d+) running low")};
 
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("hive", Context.MODE_PRIVATE); }
 
@@ -113,10 +113,11 @@ final class Hive {
                     : checked == 0 ? "Connected" : "Checked " + DateFormat.getTimeInstance(DateFormat.SHORT).format(new Date(checked));
         }
         v.setTextViewText(R.id.status, status);
-        // Four coloured pop-ups: the number is how many; a tap opens the app on that colour's numbered summary.
-        int[] dots = {R.id.dot_red, R.id.dot_yellow, R.id.dot_green, R.id.dot_blue};
-        String[] names = {"red", "yellow", "green", "blue"};
-        for (int k = 0; k < 4; k++) {
+        // Coloured pop-ups: the number is how many; a tap opens the app on that colour's numbered summary.
+        // Orange is the fifth set: resources the hive is running low on, most lacking first.
+        int[] dots = {R.id.dot_red, R.id.dot_yellow, R.id.dot_green, R.id.dot_blue, R.id.dot_orange};
+        String[] names = {"red", "yellow", "green", "blue", "orange"};
+        for (int k = 0; k < dots.length; k++) {
             int n = k == 0 ? p.getInt("count", 0) : p.getInt(names[k], 0);
             v.setTextViewText(dots[k], n > 9 ? "9+" : String.valueOf(n));
             v.setOnClickPendingIntent(dots[k], openHive(c, "alerts:" + names[k], 10 + k));

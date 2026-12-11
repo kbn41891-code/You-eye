@@ -1,0 +1,16 @@
+{
+ "id": 8,
+ "title": "Write a held-out test set for the hive's own trained model",
+ "brief": "The apprentice (a small model the hive trains on Kaggle) was trained but never evaluated. Write 40 questions from the hive's real work (planning, reviewing code, judging answers, its own rules), each with an answer that can be checked without opinion, and a scoring rule. None may be copied from Claude, Manus or Gemini outputs. These must never be used for training.",
+ "division": "writing",
+ "files": [],
+ "state": "open",
+ "added_by": "hive:feeder",
+ "created": "2026-12-11T06:38:07Z",
+ "attempts": [],
+ "reviews": [],
+ "history": [],
+ "ledger_id": 409,
+ "priority": 7,
+ "source": "backlog:apprentice-eval-set"
+}

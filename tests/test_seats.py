@@ -159,6 +159,7 @@ def test_big_observer_skipped_when_memory_is_short(tmp_path, monkeypatch):
 
 def test_local_copy_of_gpu_verified_model_uses_its_settings(tmp_path, monkeypatch):
     import json
+
     from hive import seats
     f = tmp_path / "phi.gguf"
     f.write_bytes(b"x")
@@ -182,6 +183,7 @@ def test_local_copy_of_gpu_verified_model_uses_its_settings(tmp_path, monkeypatc
 
 
 def test_reasoning_model_answer_is_text_after_think(tmp_path):
+    pytest.importorskip("llama_cpp")
     from hive import seats
     f = tmp_path / "r.gguf"
     f.write_bytes(b"x")
@@ -220,6 +222,7 @@ def test_models_marked_not_live_are_not_picked_for_debates(tmp_path, monkeypatch
 
 def test_slow_full_member_is_not_loaded_into_live_debates(tmp_path, monkeypatch):
     import json
+
     from hive import seats
     from memory.ledger import Ledger
     f = tmp_path / "slow.gguf"
@@ -235,6 +238,7 @@ def test_slow_full_member_is_not_loaded_into_live_debates(tmp_path, monkeypatch)
 
 def test_seat_rule_pass_is_full_seat_fail_must_beat_observers(tmp_path, monkeypatch):
     import json
+
     from hive import seats
     from memory.ledger import Ledger
     rec = tmp_path / "recruits.json"

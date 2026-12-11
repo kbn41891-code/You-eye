@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The creator's design (2026-12-11): four coloured pop-ups with counts on top, then a dark panel with the
-     type bar and four keys. red = decisions for you, yellow = problems, green = done, blue = hive updates. -->
+     type bar and four keys. red = decisions for you, yellow = problems, green = done, blue = hive updates,
+     orange (added 2026-12-11 at the creator's request) = resources running low. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
@@ -16,6 +17,9 @@
         </FrameLayout>
         <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
             <TextView android:id="@+id/dot_blue" style="@style/Dot" android:background="@drawable/dot_blue" android:text="0" />
+        </FrameLayout>
+        <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
+            <TextView android:id="@+id/dot_orange" style="@style/Dot" android:background="@drawable/dot_orange" android:text="0" />
         </FrameLayout>
     </LinearLayout>
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"

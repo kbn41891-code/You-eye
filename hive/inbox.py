@@ -84,6 +84,32 @@ def alerts(items: list[dict], ledger=None, now: float | None = None) -> dict:
     return out
 
 
+LOW = 0.5   # a resource with less than half left counts toward the orange pop-up
+
+
+def low_resources(rows=None, resting=None) -> dict:
+    """orange: what the hive is running low on, most lacking first, plus the safe storage total."""
+    from . import resources
+    rows = rows if rows is not None else resources.load()
+    short = resources.shortages(rows, resting=resting)
+    items = [{"title": s["title"], "summary": s["summary"], "left": s["left"]} for s in short]
+    return {"orange": [i for i in items if i["left"] < LOW], "all": items, "storage": resources.storage_total(rows)}
+
+
+def activity(store=None, limit: int = 12) -> dict:
+    """What the hive is working on, in the order it will do it (shown in the app as "Hive at work")."""
+    from . import work
+    ts = work.tasks(store or work.STORE)
+    queued = sorted([t for t in ts if t["state"] in ("open", "waiting_for_quota", "waiting_for_kaggle")],
+                    key=lambda t: (-t.get("priority", 5), t["id"]))
+    finished = sorted([t for t in ts if t["state"] in ("awaiting_approval", "approved", "denied")],
+                      key=lambda t: t["id"], reverse=True)
+    row = lambda t: {"id": t["id"], "title": t["title"], "priority": t.get("priority", 5), "state": t["state"],
+                     "division": t["division"], "from": (t.get("source") or "creator/claude").split(":")[0]}
+    return {"queued": [row(t) for t in queued[:limit]], "queued_total": len(queued),
+            "finished": [row(t) for t in finished[:6]], "total": len(ts)}
+
+
 def notice_text(snap: dict) -> str:
     """The plain notice: counts only, never content. Starts with the decisions count (older widgets read it)."""
     n = len(snap["pending"])
@@ -92,12 +118,20 @@ def notice_text(snap: dict) -> str:
     if a:
         y, g, b = len(a["yellow"]), len(a["green"]), len(a["blue"])
         text += f" · {y} problem{'s' if y != 1 else ''} · {g} done · {b} update{'s' if b != 1 else ''}"
+    low = snap.get("resources")
+    if low is not None:
+        text += f" · {len(low['orange'])} running low"
     return text
 
 
 def snapshot(store=None, ledger=None, reviews=None) -> dict:
     snap = {"type": "inbox", "ts": time.time(), "pending": pending(store, reviews)}
     snap["alerts"] = alerts(snap["pending"], ledger)
+    snap["activity"] = activity(store)
+    try:
+        snap["resources"] = low_resources()
+    except Exception as e:  # noqa: BLE001 - a missing registry must not stop the inbox
+        snap["resources"] = {"orange": [], "all": [], "storage": None, "error": str(e)[:200]}
     if ledger is not None:
         recent = sorted(ledger.entries("approval") + ledger.entries("rejection"), key=lambda e: e.id)[-8:]
         snap["recent_decisions"] = [{"title": e.title, "by": e.actor, "at": e.ts} for e in reversed(recent)]

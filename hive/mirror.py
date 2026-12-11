@@ -53,9 +53,11 @@ def inventory(repo: Path) -> dict:
         sha, ref = line.split(" ", 1)
         if ref.endswith("/HEAD"):
             continue
-        name = (ref.replace("refs/remotes/origin/", "branch:").replace("refs/heads/", "branch:")
-                .replace("refs/tags/", "tag:").replace("refs/keep/", "keep:"))
-        refs.setdefault(name, sha)
+        # GitHub's copy of a branch ("github:x") is kept apart from this machine's ("branch:x"): either may be
+        # ahead (found by the second recovery rehearsal: an older local main hid two of GitHub's commits).
+        name = (ref.replace("refs/remotes/origin/", "github:").replace("refs/remotes/github/", "github:")
+                .replace("refs/heads/", "branch:").replace("refs/tags/", "tag:").replace("refs/keep/", "keep:"))
+        refs[name] = sha
     commits = int(_git(repo, "rev-list", "--all", "--count").strip() or 0)
     return {"refs": dict(sorted(refs.items())), "commits": commits}
 

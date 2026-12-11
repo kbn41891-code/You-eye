@@ -1,0 +1,16 @@
+{
+ "id": 4,
+ "title": "Find the cause and a fix: Z-Image-Turbo on Kaggle T4: bfloat16 runs out of GPU memory (768 and 512 px); fp16 gave bl",
+ "brief": "The hive recorded this failure (ledger entry 393):\nZ-Image-Turbo on Kaggle T4: bfloat16 runs out of GPU memory (768 and 512 px); fp16 gave black images earlier\n\nTwo bf16 runs (2026-12-11) failed with CUDA out-of-memory: T4 has no fast bf16 attention kernel, so attention falls back to a memory-hungry path. fp16 (2026-12-10) ran but produced blank pictures (1/3). Not retried further: FLUX.2-klein already passes 3/3 on the same GPU, so more GPU hours here are low value. Possible later fixes: split across both T4s (device_map='balanced') or sequential CPU offload.\n\nFind the most likely cause, say how sure you are and why, and propose the smallest change that would prevent it, with how to check that the fix works.",
+ "division": "reasoning",
+ "files": [],
+ "state": "open",
+ "added_by": "hive:feeder",
+ "created": "2026-12-11T06:38:07Z",
+ "attempts": [],
+ "reviews": [],
+ "history": [],
+ "ledger_id": 405,
+ "priority": 8,
+ "source": "failure:393"
+}

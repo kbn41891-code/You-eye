@@ -274,7 +274,26 @@ def probe_openrouter() -> dict:
     return out
 
 
-PROBES = {"container": probe_container, "local-models": probe_local_models, "kaggle-gpu": probe_kaggle,
+HF_BACKUPS = "Kory9366/youeye-backups"
+
+
+def probe_hf_storage(repo: str = HF_BACKUPS) -> dict:
+    """How much of the free Hugging Face allowance the backups use (sums file sizes; reads only)."""
+    from huggingface_hub import HfApi
+    used = sum(getattr(f, "size", 0) or 0 for f in HfApi().list_repo_tree(repo, repo_type="dataset", recursive=True))
+    return {"capacity": {"safe_gb": 100, "used_gb": round(used / 1e9, 3),
+                         "source": "official docs, 2026-12-09: 100 GB private storage on a free account"}}
+
+
+def probe_github_storage(repo: str = "kbn41891-code/You-eye") -> dict:
+    """Repository size as GitHub reports it (kilobytes); read-only, uses the gh command."""
+    kb = int(subprocess.run(["gh", "api", f"repos/{repo}", "--jq", ".size"], capture_output=True, text=True,
+                            check=True, timeout=60).stdout.strip())
+    return {"capacity": {"safe_gb": 1, "used_gb": round(kb / 1e6, 3),
+                         "source": "GitHub docs: keep repositories ideally under 1 GB, strongly under 5 GB; files under 100 MB"}}
+
+
+PROBES = {"container": probe_container, "hf-datasets": probe_hf_storage, "github-repo": probe_github_storage, "local-models": probe_local_models, "kaggle-gpu": probe_kaggle,
           "manus-credits": probe_manus, "gemini-free": probe_gemini, "groq-free": probe_groq,
           "openrouter-free": probe_openrouter}
 
@@ -505,6 +524,57 @@ def research_task(focus: str, *, rows: list[dict] | None = None, by: str = "clau
     return work.add(f"Resource research: {focus}", brief, "reasoning", by=by, ledger=ledger)
 
 
+# ---- what the hive is shortest of ---------------------------------------------------------------------------
+def storage_total(rows: list[dict]) -> dict:
+    """Safe long-term storage: permanent, free and integrated places only. A container disk is not safe."""
+    places, total, used = [], 0.0, 0.0
+    for r in rows:
+        cap = r.get("capacity")
+        if r["category"] != "storage" or r.get("temporary") is not False or r["status"] != "integrated":
+            continue
+        if isinstance(cap, dict) and cap.get("safe_gb") is not None:
+            total += cap["safe_gb"]
+            used += cap.get("used_gb") or 0
+            places.append({"id": r["id"], "safe_gb": cap["safe_gb"], "used_gb": cap.get("used_gb")})
+        else:
+            places.append({"id": r["id"], "safe_gb": None, "note": "size not documented"})
+    return {"safe_gb": total, "used_gb": round(used, 3), "free_gb": round(total - used, 3), "places": places}
+
+
+def shortages(rows: list[dict], resting: dict | None = None, now: float | None = None) -> list[dict]:
+    """Resources ranked by how little is left (left = fraction 0..1, lowest first): the most lacking come first."""
+    out = []
+
+    def add(rid, title, left, summary):
+        out.append({"id": rid, "title": title, "left": round(max(0.0, min(1.0, left)), 3), "summary": summary})
+    for r in rows:
+        cap = r.get("capacity") if isinstance(r.get("capacity"), dict) else {}
+        if r["status"] != "integrated" or not cap:
+            continue
+        at = r.get("measured_at", UNKNOWN)
+        if cap.get("disk_free_gb") is not None and cap.get("disk_total_gb"):
+            add(r["id"], f"Work disk: {cap['disk_free_gb']} GB free", cap["disk_free_gb"] / cap["disk_total_gb"],
+                f"Temporary working space in the cloud machine (not safe storage). Measured {at}.")
+        if cap.get("today_allowance"):
+            left = cap["today_allowance"] - (cap.get("spent_today") or 0)
+            add(r["id"], f"Manus: {left} of {cap['today_allowance']} credits left today",
+                left / cap["today_allowance"], f"{cap.get('total_credits')} credits in total. Measured {at}.")
+        elif cap.get("total_credits") is not None:
+            add(r["id"], f"Manus: {cap['total_credits']} credits", 0.0 if not cap["total_credits"] else 1.0, f"Measured {at}.")
+        if cap.get("gpu_hours_left") is not None:
+            add(r["id"], f"Kaggle GPU: {cap['gpu_hours_left']} of 30 hours left this week", cap["gpu_hours_left"] / 30,
+                f"Refreshes {r.get('expires_at')}. Measured {at}.")
+        if cap.get("safe_gb"):
+            free = cap["safe_gb"] - (cap.get("used_gb") or 0)
+            add(r["id"], f"{r['name']}: {round(free, 1)} of {cap['safe_gb']} GB free", free / cap["safe_gb"], f"Measured {at}.")
+    resting = probe_cooldowns(now=now) if resting is None else resting
+    if resting:
+        names = sorted(resting)
+        add("resting-models", f"{len(names)} model{'s' if len(names) != 1 else ''} resting at a free limit",
+            1 - min(1.0, len(names) / 10), ", ".join(names)[:400])
+    return sorted(out, key=lambda x: x["left"])
+
+
 def status_lines(rows: list[dict]) -> list[str]:
     out = []
     for r in rows:
@@ -521,6 +591,7 @@ def main(argv=None) -> int:
     sub.add_parser("status")
     sub.add_parser("probe")
     sub.add_parser("warn")
+    sub.add_parser("short")
     c = sub.add_parser("continuity"); c.add_argument("--local-only", action="store_true")
     p = sub.add_parser("plan"); p.add_argument("kind", choices=sorted(WORKLOADS))
     pr = sub.add_parser("propose")
@@ -544,6 +615,8 @@ def main(argv=None) -> int:
             save(rows)
             for w in warnings(rows):
                 print("WARNING:", w)
+        elif a.cmd == "short":
+            print(json.dumps({"storage": storage_total(rows), "shortest": shortages(rows)}, indent=1))
         elif a.cmd == "warn":
             ws = warnings(rows)
             print("\n".join(ws) or "no warnings")

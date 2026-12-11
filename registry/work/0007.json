@@ -1,0 +1,16 @@
+{
+ "id": 7,
+ "title": "Measure each free model's real request limits",
+ "brief": "The planner (hive/planner.py) assumes Groq models take about 8,000 tokens per request until measured. For every model in the verified pool, find the per-request and per-minute token limits and context window from official pages, and propose a cheap safe test that measures them. Output a table: model, limit, source, how to test.",
+ "division": "reasoning",
+ "files": [],
+ "state": "open",
+ "added_by": "hive:feeder",
+ "created": "2026-12-11T06:38:07Z",
+ "attempts": [],
+ "reviews": [],
+ "history": [],
+ "ledger_id": 408,
+ "priority": 7,
+ "source": "backlog:real-model-limits"
+}
