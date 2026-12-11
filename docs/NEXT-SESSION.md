@@ -185,3 +185,11 @@ history, no console errors). Redeploy: upload apps/hive-chat to the Space (check
 - Creator's condition: "I want to be able to see your code and check your work myself". Put everything in
   lab/scratch_model/: code with plain comments, data manifest (source, author, included or excluded and why), Kaggle
   notebook and logs, loss curve, held-out results and sample outputs good and bad, plain-language README.
+
+## Backup guard (2026-12-11): kbn41891-code/youeye-backup-guard
+- Built and running on GitHub (every 6 h); plain-code backup/verify/restore, Qwen2.5-0.5B supervisor via llama.cpp, no
+  Claude/Manus. Run 1 exposed a false "OK" (empty path backed up its own folder: snapshot 20261211T075653Z-nocommit,
+  kept because the vault is append-only); fixed, run 2 correctly FAILED for lack of the read key.
+- NOT complete until the owner: adds SOURCE_READ_TOKEN (read-only, You-eye Contents) and GUARD_NTFY_TOPIC secrets,
+  protects branches vault+main (no force push/deletion), removes Claude's GitHub App access to the guard repo; then
+  verify: new file copied, old version restored, restore from GitHub alone (dev environment not involved).
