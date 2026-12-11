@@ -104,6 +104,8 @@
   .jobs button { padding:14px 6px; border-radius:16px; background:var(--surface2); color:var(--text); font-size:14px; }
   .jobs button b { display:block; font-size:26px; }
   #jobtext { width:100%; min-height:110px; margin-top:10px; border-radius:14px; padding:12px; background:var(--surface2); color:var(--text); border:0; font:inherit; }
+  #upd { width:34px; height:34px; border-radius:17px; background:#8E24AA; color:#fff; font-weight:700; flex:none; }
+  #upd[hidden] { display:none; }
   #keys { display:flex; gap:8px; margin:0 0 6px; } #keys[hidden] { display:none; }
   #keys button { flex:1; height:42px; border-radius:16px; background:var(--surface2); display:grid; place-items:center; color:var(--text); }
   #keys button.on { background:#3a1f1c; color:var(--bad); animation:pulse 1.2s infinite; }
@@ -169,6 +171,7 @@
   <button class="dot c-green zero" type="button" data-alert="green" aria-label="Done">0</button>
   <button class="dot c-blue zero" type="button" data-alert="blue" aria-label="Hive updates">0</button>
   <button class="dot c-orange zero" type="button" data-alert="orange" aria-label="Resources running low">0</button>
+  <button id="upd" class="c-update" type="button" hidden aria-label="A new version of the phone app is ready: tap to download">⬆</button>
 </div>
 <button id="work" type="button" hidden aria-label="What the hive is working on"></button>
 <main id="log"></main>
@@ -940,6 +943,22 @@ if (typeof module !== "undefined") module.exports = HIVE;
     if (c === "orange") return box?.resources?.orange || [];
     return (box?.alerts || {})[c] || [];
   }
+  // Update bubble (creator, 2026-12-11): the app's build writes app-version.json into this private Space.
+  // If it is newer than the phone app (or the phone app is too old to say its version), show the purple bubble.
+  async function checkAppUpdate() {
+    const W = window.HiveNative; if (!W) return;
+    try {
+      const v = (await (await fetch("app-version.json", { cache: "no-store" })).json()).version;
+      const newest = +String(v).split(".")[1], mine = W.version ? +String(W.version()).split(".")[1] : 0;
+      if (!(newest > mine)) { $("upd").hidden = true; return; }
+      $("upd").hidden = false; $("upd").title = `Version ${v} is ready (you have ${W.version ? W.version() : "an older one"})`;
+      if (W.appUpdate) W.appUpdate(newest);
+    } catch { /* no version file yet */ }
+  }
+  $("upd").onclick = () => { const W = window.HiveNative;
+    if (W && W.download) W.download(); else location.href = "https://github.com/kbn41891-code/You-eye/releases/tag/hive-widget"; };
+  checkAppUpdate();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) checkAppUpdate(); });
   function renderDots() {
     // True totals from the hive (the lists hold at most 9 items each); red counts what is still waiting here.
     const total = c => c === "red" || c === "orange" ? alertItems(c).length : (box?.alerts?.counts?.[c] ?? alertItems(c).length);

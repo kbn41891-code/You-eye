@@ -19,7 +19,9 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import re
 import time
+from pathlib import Path
 
 SNAPSHOT_FILE = "inbox.json"
 APP_URL = "https://huggingface.co/spaces/Kory9366/youeye-hive"
@@ -145,7 +147,21 @@ def notice_text(snap: dict) -> str:
     low = snap.get("resources")
     if low is not None:
         text += f" · {len(low['orange'])} running low"
+    if snap.get("app_version"):   # the widget compares this with its own version: a newer one shows the update bubble
+        text += f" · app {snap['app_version']}"
     return text
+
+
+def app_version() -> str | None:
+    """The newest phone app version (written into the private Space by the app's build). None if unknown."""
+    try:
+        from huggingface_hub import hf_hub_download
+
+        from .relay import SPACE
+        v = json.loads(Path(hf_hub_download(SPACE, "app-version.json", repo_type="space", force_download=True)).read_text())["version"]
+        return v if re.fullmatch(r"1\.\d{1,6}", v) else None
+    except Exception:   # noqa: BLE001 - no file yet or offline: just no update bubble
+        return None
 
 
 def snapshot(store=None, ledger=None, reviews=None) -> dict:
@@ -273,7 +289,9 @@ def sync(ledger) -> dict:
     from .relay import pairing_secret
     secret = pairing_secret()
     applied = process(secret, ledger)
-    return {"applied": applied, **publish(secret, snapshot(ledger=ledger))}
+    snap = snapshot(ledger=ledger)
+    snap["app_version"] = app_version()
+    return {"applied": applied, **publish(secret, snap)}
 
 
 if __name__ == "__main__":

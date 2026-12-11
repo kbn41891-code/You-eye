@@ -121,3 +121,21 @@ jobs:
           done
           gh release upload hive-widget hive-widget.apk "hive-$V.apk" --clobber
           gh release edit hive-widget --notes "Newest version: $V. On the phone, download hive-$V.apk and install it. The app shows its version under the bee while opening."
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - name: Tell the phone app a new version is out (private Space file read by the app and the hive's notice)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          pip install -q huggingface_hub
+          python - <<PY
+          import io, json, time
+          from huggingface_hub import HfApi
+          api = HfApi()
+          space = api.whoami()["name"] + "/youeye-hive"
+          if not api.space_info(space).private:
+              raise SystemExit("Space is not private: not writing to it")
+          body = json.dumps({"version": "1.${{ github.run_number }}", "published": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+          api.upload_file(path_or_fileobj=io.BytesIO(body.encode()), path_in_repo="app-version.json", repo_id=space,
+                          repo_type="space", commit_message="phone app 1.${{ github.run_number }} published")
+          PY

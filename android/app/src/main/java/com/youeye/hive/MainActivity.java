@@ -375,6 +375,18 @@ public class MainActivity extends Activity {
                     .putInt("blue", blue).putLong("checked", System.currentTimeMillis()).putString("error", null).apply();
             ui.post(() -> Hive.updateWidgets(MainActivity.this));
         }
+        /** This app's version, so the page can tell whether a newer one is out. */
+        @JavascriptInterface public String version() { return MainActivity.this.version(); }
+        /** The page saw a newer app version: show the widget's update bubble too. */
+        @JavascriptInterface public void appUpdate(int build) {
+            Hive.newest(MainActivity.this, build);
+            ui.post(() -> Hive.updateWidgets(MainActivity.this));
+        }
+        /** Download the newest app in the phone's browser (fixed address; Android then asks you to install it). */
+        @JavascriptInterface public void download() {
+            ui.post(() -> { try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(Hive.DOWNLOAD))); }
+                            catch (ActivityNotFoundException e) { toast("No browser found"); } });
+        }
         /** How many resources are running low (the orange pop-up). */
         @JavascriptInterface public void low(int orange) {
             Hive.prefs(MainActivity.this).edit().putInt("orange", orange).apply();

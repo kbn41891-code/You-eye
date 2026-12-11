@@ -145,3 +145,9 @@ def test_game_job_from_the_phone_becomes_a_work_task(tmp_path):
     assert "task" not in pic and [e for e in led.entries("note") if e.id == pic["entry"]][0].data["job"] == "picture"
     odd = inbox.handle({"type": "note", "id": "abcdefgh3", "job": "../evil", "text": "x"}, led, store=store)
     assert "task" not in odd
+
+
+def test_notice_tells_the_widget_the_newest_app_version():
+    snap = {"pending": [], "app_version": "1.16"}
+    assert inbox.notice_text(snap).endswith(" · app 1.16")
+    assert "app" not in inbox.notice_text({"pending": []})

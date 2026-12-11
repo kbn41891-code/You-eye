@@ -37,6 +37,21 @@ final class Hive {
     static final String[] COLOURS = {"yellow", "green", "blue", "orange"};
     private static final Pattern[] OTHER = {Pattern.compile("(\\d+) problem"), Pattern.compile("(\\d+) done"),
             Pattern.compile("(\\d+) update"), Pattern.compile("(\\d+) running low")};
+    private static final Pattern APP = Pattern.compile("app 1\\.(\\d+)");
+    /** The newest app, always under the same name on the release page (the browser downloads it straight away). */
+    static final String DOWNLOAD = "https://github.com/kbn41891-code/You-eye/releases/download/hive-widget/hive-widget.apk";
+
+    /** This app's own build number (1.N -> N). */
+    static int build(Context c) {
+        try { String v = c.getPackageManager().getPackageInfo(c.getPackageName(), 0).versionName;
+              return Integer.parseInt(v.substring(v.indexOf('.') + 1)); }
+        catch (Exception e) { return 0; }
+    }
+
+    /** Remember the newest version heard of (from the hive's notice or the app); the widget shows a bubble if it is newer. */
+    static void newest(Context c, int n) {
+        if (n > prefs(c).getInt("newest", 0)) prefs(c).edit().putInt("newest", n).apply();
+    }
 
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("hive", Context.MODE_PRIVATE); }
 
@@ -68,6 +83,8 @@ final class Hive {
                     Matcher o = OTHER[k].matcher(last);
                     e.putInt(COLOURS[k], o.find() ? Integer.parseInt(o.group(1)) : 0);
                 }
+                Matcher a = APP.matcher(last);
+                if (a.find()) newest(c, Integer.parseInt(a.group(1)));
                 if (count > before) notifyNew(c, last);
             }
             e.putString("error", null).apply();
@@ -128,6 +145,13 @@ final class Hive {
         v.setOnClickPendingIntent(R.id.k_photo, openHive(c, "photo", 22));
         v.setOnClickPendingIntent(R.id.k_voice, openHive(c, "voice", 23));
         v.setOnClickPendingIntent(R.id.status, openHive(c, "", 6));
+        // Update bubble (creator, 2026-12-11): shown only when a newer app is out; a tap downloads it.
+        int newest = p.getInt("newest", 0);
+        v.setViewVisibility(R.id.dot_update, newest > build(c) ? android.view.View.VISIBLE : android.view.View.GONE);
+        v.setTextViewText(R.id.dot_update, "⬆");
+        v.setOnClickPendingIntent(R.id.dot_update, PendingIntent.getActivity(c, 40,
+                new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(DOWNLOAD)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT));
         int[] jobs = {R.id.j_game, R.id.j_app, R.id.j_song, R.id.j_write, R.id.j_picture, R.id.j_research};
         String[] jobNames = {"game", "app", "song", "write", "picture", "research"};
         for (int k = 0; k < jobs.length; k++) v.setOnClickPendingIntent(jobs[k], openHive(c, "job:" + jobNames[k], 30 + k));
