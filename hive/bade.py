@@ -95,9 +95,17 @@ COUNCIL_SYSTEM = """You are on the independent integration council of an AI hive
 from opposite ends; their layers were combined in every way and tested. You belong to neither team. Choose the
 candidate to integrate using the evidence only: tests, security findings, regressions, size, speed and the
 reviews. Only candidates marked ELIGIBLE (passed every gate) can be chosen. Do not prefer a team, a direction,
-a model or whichever was built first. Reply:
-CHOICE: <candidate name>
+a model or whichever was built first. If every eligible candidate falls clearly short of what a capable team should
+produce (sloppy, fragile, slow, or only barely meeting the requirements), you may reject them all: the council
+then writes its own version as a worked example, and the teams must build the final version themselves from it.
+Reply:
+CHOICE: <candidate name, or REJECT ALL>
 REASON: <the evidence that decides it, in two or three lines>"""
+
+REDO_NOTE = """The independent council REJECTED every candidate. Its reasons, and a version the council wrote as a
+worked example, follow. Learn from it: understand why your version fell short, then write YOUR OWN final version
+that meets every requirement and is at least as good as the example. Reuse its ideas where they are right; fix
+anything in it that is wrong. Reply with the full files in the same format, and a LEARNED line."""
 
 
 class BadeError(Exception):
@@ -234,9 +242,10 @@ class Workspace:
              "--allow-empty", "-m", message)
         return _git(self.path, "rev-parse", "HEAD").strip()
 
-    def pytest(self, paths: list[str]) -> dict:
+    def pytest(self, paths: list[str], deselect: list[str] = ()) -> dict:
         t0 = time.time()
-        cmd = [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", *paths]
+        cmd = [sys.executable, "-m", "pytest", "-q", "-rfE", "-p", "no:cacheprovider", *paths,
+               *[x for d in deselect for x in ("--deselect", d)]]
         try:
             r = subprocess.run(cmd, cwd=self.path, capture_output=True, text=True, timeout=TEST_TIMEOUT_S, check=False)
             out, rc = r.stdout + r.stderr, r.returncode
@@ -245,6 +254,7 @@ class Workspace:
         return {"ok": rc == 0, "rc": rc, "seconds": round(time.time() - t0, 2), "summary": _summary(out),
                 "failed": sorted(set(re.findall(r"^FAILED (\S+?)::", out, re.MULTILINE)) |
                                  set(re.findall(r"^ERROR (\S+)", out, re.MULTILINE))),
+                "failed_ids": sorted(set(re.findall(r"^(?:FAILED|ERROR) (\S+::\S+)", out, re.MULTILINE))),
                 "tail": out[-2500:]}
 
     def security(self, files: list[str]) -> dict:
@@ -338,7 +348,8 @@ def build(task: dict, team: str, minds: dict, *, rounds: int = 3, ledger=None, s
                 continue
             files, why, learned = _parse(task, team, text)
             if files is None:
-                t["versions"].append({"round": r, "by": name, "error": why})
+                t["versions"].append({"round": r, "by": name, "error": why, "reply_head": text[:400],
+                                      "reply_chars": len(text)})
                 task["metrics"]["defects"] += 1
                 continue
             res = _team_tests(task, ws, team, files)
@@ -472,14 +483,14 @@ def evaluate(task: dict, cand: dict, root: Path, *, regression: bool = True) -> 
         v = best_version(t)
         if v and _test_file(task, k) in v["files"]:
             tests[_test_file(task, k)] = v["files"][_test_file(task, k)]
-    ev = {"name": cand["name"]}
+    ev = {"name": cand["name"], "excluded_tests": invalid_tests(task)}
     with Workspace(root, "converge-" + cand["name"].replace(":", "-").replace("+", "_")) as ws:
         ws.write({**tests, **cand["files"]})
         ev["contract"] = ws.pytest([task["contract_path"]])
-        ev["cross"] = {p: ws.pytest([p]) for p in tests if p != task["contract_path"]}
+        ev["cross"] = {p: ws.pytest([p], ev["excluded_tests"]) for p in tests if p != task["contract_path"]}
         ev["security"] = ws.security(task["layers"]["foundation"] + task["layers"]["top"])
         passed_tests = ev["contract"]["ok"] and all(r["ok"] for r in ev["cross"].values())
-        ev["regression"] = ws.pytest(["tests"]) if regression and passed_tests else None
+        ev["regression"] = ws.pytest(["tests"], ev["excluded_tests"]) if regression and passed_tests else None
     ev["eligible"] = bool(passed_tests and ev["security"]["ok"] and (ev["regression"] or {"ok": not regression})["ok"])
     ev["tests_passed"] = sum(_counts(r["summary"])[0] for r in [ev["contract"], *ev["cross"].values()])
     ev["tests_failed"] = sum(_counts(r["summary"])[1] for r in [ev["contract"], *ev["cross"].values()])
@@ -514,6 +525,18 @@ def attribute(evs: list[dict], cands: list[dict]) -> list[dict]:
             e["blame"], why = sorted({f, t}), "not separable by comparison; both owning teams are told"
         e["causes"].append("integration cause: " + why)
     return evs
+
+
+def invalid_tests(task: dict) -> list[str]:
+    """A team test that fails on its own team's code is a defect of that team (wrong test or wrong code), not
+    evidence against the other team. It is left out of cross-testing (and recorded) so it cannot veto a
+    combination; the contract tests are never left out."""
+    out = []
+    for k, t in task["teams"].items():
+        v = best_version(t)
+        if v and v.get("tests"):
+            out += [i for i in v["tests"].get("failed_ids", []) if i.startswith(_test_file(task, k) + "::")]
+    return sorted(out)
 
 
 def _slim(ev: dict) -> dict:
@@ -594,7 +617,7 @@ def evidence_order(evs: list[dict]) -> list[dict]:
                                       e["contract_seconds"]))
 
 
-def select(task: dict, minds: dict, *, ledger=None, store: Path = STORE) -> dict:
+def select(task: dict, minds: dict, *, ledger=None, store: Path = STORE, allow_reject: bool = False) -> dict:
     t0 = time.time()
     evs = task["convergence"]["candidates"]
     eligible = [e["name"] for e in evs if e["eligible"]]
@@ -620,8 +643,22 @@ def select(task: dict, minds: dict, *, ledger=None, store: Path = STORE) -> dict
         ch = re.search(r"^CHOICE:\s*(.+)$", text, re.MULTILINE)
         rs = re.search(r"^REASON:\s*(.+)", text, re.MULTILINE | re.DOTALL)
         choice = ch.group(1).strip().strip("`*") if ch else None
-        votes.append({"by": name, "choice": choice if choice in eligible else None, "said": choice,
+        if choice and choice.upper().startswith("REJECT") and allow_reject:
+            choice = "REJECT ALL"
+        votes.append({"by": name, "choice": choice if choice in eligible or choice == "REJECT ALL" else None,
+                      "said": choice,
                       "reason": (rs.group(1).strip() if rs else text.strip())[:1200]})
+    rejects = sum(v["choice"] == "REJECT ALL" for v in votes)
+    valid = sum(v["choice"] is not None for v in votes)
+    if allow_reject and rejects and rejects * 2 > valid:
+        task["council_rejection"] = {"votes": votes, "ts": _now(),
+                                     "reasons": [v["reason"] for v in votes if v["choice"] == "REJECT ALL"]}
+        task["state"] = "council_rejected"
+        _metric(task, "select", time.time() - t0, rejected=True)
+        _note(ledger, task, "council rejected every candidate", "\n".join(task["council_rejection"]["reasons"]),
+              kind="rejection")
+        save(task, store)
+        return task
     tally = {n: sum(v["choice"] == n for v in votes) for n in eligible}
     order = [e["name"] for e in evidence_order(evs) if e["eligible"]]
     top = max(tally.values()) if tally else 0
@@ -641,6 +678,76 @@ def select(task: dict, minds: dict, *, ledger=None, store: Path = STORE) -> dict
     return task
 
 
+# ---- council redo (creator's idea, 2026-12-11: an experiment, measured) -----------------------------
+def council_redo(task: dict, minds: dict, *, ledger=None, store: Path = STORE, root: Path = ROOT,
+                 regression: bool = True) -> dict:
+    """The council writes its own version as a worked example; each team then writes its own final version
+    from it. Only team versions are candidates: the hive produces the result, the council teaches."""
+    t0 = time.time()
+    reasons = (task.get("council_rejection") or {}).get("reasons") or [
+        "No candidate passed every gate:\n" + "\n".join(f"{e['name']}: {'; '.join(e['causes'])[:500]}"
+                                                       for e in task.get("convergence", {}).get("candidates", []))]
+    system = BUILD_SYSTEM.format(team="the integration council", direction="Write the best version you can.",
+                                 files=", ".join(task["layers"]["foundation"] + task["layers"]["top"]),
+                                 test_file=f"tests/test_bade_{task['id']:04d}_council.py")
+    design, by = None, None
+    for name in task["council"]:
+        try:
+            text = _call(task, minds[name], system, _spec(task) + "\n\nWHY THE TEAMS' WORK FELL SHORT:\n" +
+                         "\n".join(reasons), "bade-council-design")
+        except Exception as e:  # noqa: BLE001 - the next council member tries
+            task.setdefault("redo_misses", []).append(f"{name}: {type(e).__name__}: {str(e)[:150]}")
+            continue
+        obj = up.parse_draft(text)
+        files = {e["path"]: e["create"] for e in (obj or {}).get("edits", []) if "create" in e and e["path"] in
+                 task["layers"]["foundation"] + task["layers"]["top"]}
+        if len(files) == len(task["layers"]["foundation"] + task["layers"]["top"]):
+            design, by = files, name
+            break
+    if design is None:
+        task["state"] = "failed"
+        task["redo"] = {"error": "no council member wrote a usable example", "reasons": reasons}
+        save(task, store)
+        return task
+    with Workspace(root, f"bade/{task['id']}/council") as ws:
+        ws.write({task["contract_path"]: task["contract_tests"], **design})
+        dres = ws.pytest([task["contract_path"]])
+    example = "\n\n".join(f"=== {p} ===\n{s}" for p, s in design.items())
+    before = {k: (best_version(t) or {}).get("tests", {}).get("summary") for k, t in task["teams"].items()}
+    for k, t in task["teams"].items():
+        name = t["members"][0]
+        sysk = BUILD_SYSTEM.format(team=f"team {k}", direction=FORWARD if t["direction"] == "forward" else BACKWARD,
+                                   files=", ".join(task["layers"]["foundation"] + task["layers"]["top"]),
+                                   test_file=_test_file(task, k))
+        cur = best_version(t)
+        user = (_spec(task) + "\n\n" + REDO_NOTE + "\n\nCOUNCIL'S REASONS:\n" + "\n".join(reasons) +
+                f"\n\nCOUNCIL'S EXAMPLE (contract tests: {dres['summary']}):\n{example}\n\nYOUR PREVIOUS VERSION:\n" +
+                ("\n\n".join(f"=== {p} ===\n{s}" for p, s in cur["files"].items()) if cur else "(none)"))
+        try:
+            files, why, learned = _parse(task, k, _call(task, minds[name], sysk, user, f"bade-relearn-{k}"))
+        except Exception as e:  # noqa: BLE001
+            files, why, learned = None, f"{type(e).__name__}: {str(e)[:200]}", ""
+        if files is None:
+            t["versions"].append({"by": name, "kind": "relearn", "error": why})
+            continue
+        with Workspace(root, t["branch"] + "-relearn") as ws:
+            res = _team_tests(task, ws, k, files)
+            commit = ws.commit(f"BADE #{task['id']} team {k} rebuilt from the council's example: {res['summary']}")
+        t["versions"].append({"by": name, "kind": "relearn", "why": why, "files": files, "tests": res, "commit": commit})
+        if learned:
+            t["learned"].append(f"{name} (from the council's example): {learned}")
+        task["metrics"]["rework_rounds"] += 1
+    task["redo"] = {"by": by, "reasons": reasons, "example_contract": dres["summary"], "teams_before": before,
+                    "teams_after": {k: (best_version(t) or {}).get("tests", {}).get("summary")
+                                    for k, t in task["teams"].items()},
+                    "example_lines": sum(s.count("\n") + 1 for s in design.values()), "ts": _now()}
+    _metric(task, "council-redo", time.time() - t0)
+    _note(ledger, task, f"council example by {by} ({dres['summary']}); teams rebuilt",
+          json.dumps(task["redo"]["teams_after"]), kind="evidence")
+    save(task, store)
+    return converge(task, minds, repair=False, ledger=ledger, store=store, root=root, regression=regression)
+
+
 # ---- integrate --------------------------------------------------------------------------------------
 def integrate(task: dict, *, ledger=None, store: Path = STORE, root: Path = ROOT, upgrades_store: Path = up.STORE,
               test_cmd: list[str] | None = None) -> dict:
@@ -649,7 +756,9 @@ def integrate(task: dict, *, ledger=None, store: Path = STORE, root: Path = ROOT
     chosen = task["selection"]["chosen"]
     cand = next(c for c in candidates(task) if c["name"] == chosen)
     ev = next(e for e in task["convergence"]["candidates"] if e["name"] == chosen)
-    keep = [p for p, r in ev["cross"].items() if r["ok"]]
+    # a team test file that holds a test which failed on its own team's code is not shipped
+    bad_files = {i.split("::")[0] for i in ev.get("excluded_tests", [])}
+    keep = [p for p, r in ev["cross"].items() if r["ok"] and p not in bad_files]
     tests = {task["contract_path"]: task["contract_tests"]}
     for k, t in task["teams"].items():
         v = best_version(t)
@@ -674,14 +783,25 @@ def integrate(task: dict, *, ledger=None, store: Path = STORE, root: Path = ROOT
 
 # ---- the whole run and the acceptance record --------------------------------------------------------
 def run(task: dict, minds: dict, *, ledger=None, store: Path = STORE, root: Path = ROOT, rounds: int = 3,
-        regression: bool = True, integrate_after: bool = True, test_cmd: list[str] | None = None) -> dict:
+        regression: bool = True, integrate_after: bool = True, test_cmd: list[str] | None = None,
+        council_redo_on_shortfall: bool = False) -> dict:
+    """`council_redo_on_shortfall`: the creator's experiment. The council may reject everything (or nothing passed);
+    it then writes a worked example and the teams rebuild from it. Once per task."""
+    task["council_redo_enabled"] = council_redo_on_shortfall
     for team in task["teams"]:
         task = build(task, team, minds, rounds=rounds, ledger=ledger, store=store, root=root)
     task = review(task, minds, ledger=ledger, store=store, root=root)
     task = converge(task, minds, ledger=ledger, store=store, root=root, regression=regression)
+    if task["state"] == "failed" and council_redo_on_shortfall:
+        task = council_redo(task, minds, ledger=ledger, store=store, root=root, regression=regression)
     if task["state"] != "converged":
         return task
-    task = select(task, minds, ledger=ledger, store=store)
+    task = select(task, minds, ledger=ledger, store=store, allow_reject=council_redo_on_shortfall and "redo" not in task)
+    if task["state"] == "council_rejected":
+        task = council_redo(task, minds, ledger=ledger, store=store, root=root, regression=regression)
+        if task["state"] != "converged":
+            return task
+        task = select(task, minds, ledger=ledger, store=store)
     if integrate_after:
         task = integrate(task, ledger=ledger, store=store, root=root, test_cmd=test_cmd)
     return task
@@ -715,14 +835,20 @@ def report(task: dict) -> str:
         singles = [e for e in conv if e["name"].split("+")[0].split(":")[1] == e["name"].split(":")[-1]]
         mixed = [e for e in conv if e not in singles]
         best_single = evidence_order(singles)[0]["name"] if singles else None
+        if conv[0].get("excluded_tests"):
+            L.append("  team tests left out (they failed on their own team's code): " + ", ".join(conv[0]["excluded_tests"]))
         L.append(f"  best single-team candidate by evidence: {best_single}; "
                  f"mixed candidates eligible: {sum(e['eligible'] for e in mixed)}/{len(mixed)}")
     if sel:
         L.append(f"\nselected: {sel['chosen']} by {sel['decided_by']}; tally {sel['tally']}")
         for v in sel["votes"]:
             L.append(f"  {v['by']}: {v.get('said')} - {v['reason'][:200]}")
-    kept = [f"team {k} revision" for k, t in task["teams"].items()
-            if (best_version(t) or {}).get("kind") in ("revision", "repair")]
+    if task.get("redo"):
+        r = task["redo"]
+        L.append(f"council redo: example by {r.get('by')} ({r.get('example_contract', r.get('error'))}); teams before "
+                 f"{r.get('teams_before')} -> after {r.get('teams_after')}")
+    kept = [f"team {k} {(best_version(t) or {}).get('kind')}" for k, t in task["teams"].items()
+            if (best_version(t) or {}).get("kind") in ("revision", "repair", "relearn")]
     L.append(f"improvements retained from review/repair: {', '.join(kept) or 'none'}")
     if task.get("integration"):
         i = task["integration"]
@@ -747,6 +873,7 @@ def main(argv=None):
     s.add_argument("--council", type=int, default=2)
     s.add_argument("--seed", type=int)
     s.add_argument("--no-regression", action="store_true")
+    s.add_argument("--council-redo", action="store_true", help="experiment: council may reject all and teach")
     for name in ("report", "show"):
         x = sub.add_parser(name)
         x.add_argument("id", type=int)
@@ -769,7 +896,7 @@ def main(argv=None):
     task = create(spec["title"], spec["goal"], spec["requirements"], spec["interface"], spec["foundation"],
                   spec["top"], Path(spec["contract_tests_file"]).read_text(), ledger=ledger)
     task = assign(task, pool, pairs=a.pairs, team_size=a.team_size, council=a.council, seed=a.seed, ledger=ledger)
-    task = run(task, dict(pool), ledger=ledger, regression=not a.no_regression)
+    task = run(task, dict(pool), ledger=ledger, regression=not a.no_regression, council_redo_on_shortfall=a.council_redo)
     print(report(task))
 
 

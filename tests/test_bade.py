@@ -155,3 +155,61 @@ def test_teams_cannot_write_outside_their_files(repo, tmp_path):
     files, why, _ = bade._parse(task, "A", reply(GOOD_F, GOOD_T, "tests/test_bade_0001_team_b.py"))
     assert "tests/test_bade_0001_team_b.py" not in files   # the other team's test file is not yours
     assert bade._parse(task, "A", "TITLE: x\n@@@ CREATE mathf.py\nx\n@@@ END\n")[0] is None   # top layer missing
+
+
+def test_a_team_test_that_fails_on_its_own_code_cannot_veto(repo, tmp_path):
+    wrong = "\ndef test_wrong_idea():\n    assert double(1) == 3\n"
+
+    def script(role, system, user):
+        if role == "bade-build-A":
+            return reply(GOOD_F, GOOD_T, "tests/test_bade_0001_team_a.py")
+        if role == "bade-build-B":
+            return reply(GOOD_F, GOOD_T, "tests/test_bade_0001_team_b.py", extra_test=wrong)
+        if role.startswith("bade-review"):
+            return "OVERLOOKED: none"
+        if role.startswith(("bade-revise", "bade-repair")):
+            return "NO CHANGE"
+        return "CHOICE: foundation:A+top:B\nREASON: r"
+
+    task, minds = make_task(repo, tmp_path, script)
+    task = bade.run(task, minds, store=tmp_path / "bade", root=repo, rounds=1, integrate_after=False)
+    conv = {e["name"]: e for e in task["convergence"]["candidates"]}
+    assert conv["foundation:A+top:B"]["excluded_tests"] == ["tests/test_bade_0001_team_b.py::test_wrong_idea"]
+    assert all(e["eligible"] for e in conv.values())
+    assert task["selection"]["chosen"] == "foundation:A+top:B"
+    assert "left out" in bade.report(task)
+    task = bade.integrate(task, store=tmp_path / "bade", root=repo, upgrades_store=tmp_path / "up")
+    assert task["state"] == "staged" and "tests/test_bade_0001_team_b.py" not in task["integration"]["files"]
+
+
+def test_council_rejects_and_teams_rebuild_from_its_example(repo, tmp_path):
+    seen = {}
+
+    def script(role, system, user):
+        if role.startswith("bade-build"):
+            return reply(GOOD_F, GOOD_T, f"tests/test_bade_0001_team_{role[-1].lower()}.py")
+        if role.startswith("bade-review"):
+            return "OVERLOOKED: none"
+        if role.startswith("bade-revise"):
+            return "NO CHANGE"
+        if role == "bade-council":
+            seen["votes"] = seen.get("votes", 0) + 1
+            return ("CHOICE: REJECT ALL\nREASON: barely meets it" if seen["votes"] == 1
+                    else "CHOICE: foundation:B+top:B\nREASON: rebuilt well")
+        if role == "bade-council-design":
+            return reply(GOOD_F, GOOD_T, "tests/x.py")
+        if role.startswith("bade-relearn"):
+            seen.setdefault("relearn", []).append(role)
+            assert "COUNCIL'S EXAMPLE" in user and "barely meets it" in user
+            return reply(GOOD_F, GOOD_T, f"tests/test_bade_0001_team_{role[-1].lower()}.py", learned="from example")
+        raise AssertionError(role)
+
+    task, minds = make_task(repo, tmp_path, script)
+    task = bade.run(task, minds, store=tmp_path / "bade", root=repo, rounds=1, integrate_after=False,
+                    council_redo_on_shortfall=True)
+    assert sorted(seen["relearn"]) == ["bade-relearn-A", "bade-relearn-B"]
+    assert task["council_rejection"]["reasons"] == ["barely meets it"]
+    assert task["redo"]["by"] in task["council"] and "passed" in task["redo"]["example_contract"]
+    assert task["state"] == "selected" and task["selection"]["chosen"] == "foundation:B+top:B"
+    assert all(bade.best_version(t)["kind"] == "relearn" for t in task["teams"].values())   # the hive produced it
+    assert "council redo" in bade.report(task)
