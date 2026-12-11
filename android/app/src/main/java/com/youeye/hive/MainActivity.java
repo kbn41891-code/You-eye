@@ -48,8 +48,6 @@ public class MainActivity extends Activity {
         super.onCreate(b);
         getWindow().setStatusBarColor(Color.parseColor("#111214"));
         getWindow().setNavigationBarColor(Color.parseColor("#111214"));
-        if (Build.VERSION.SDK_INT >= 30 && getWindow().getInsetsController() != null)
-            getWindow().getInsetsController().setSystemBarsAppearance(0, WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS);
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
 
@@ -72,7 +70,11 @@ public class MainActivity extends Activity {
         splash.setGravity(Gravity.CENTER);
         root.addView(web, new FrameLayout.LayoutParams(-1, -1));
         root.addView(splash, new FrameLayout.LayoutParams(-1, -1));
+        root.setFitsSystemWindows(true);   // Android 15 draws apps edge to edge: keep clear of the status bar
         setContentView(root);
+        // Only after setContentView: before it the window has no decor view and this crashed on start (Android 15).
+        if (Build.VERSION.SDK_INT >= 30 && getWindow().getInsetsController() != null)
+            getWindow().getInsetsController().setSystemBarsAppearance(0, WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS);
         tts = new TextToSpeech(this, st -> { if (st == TextToSpeech.SUCCESS) tts.setLanguage(Locale.getDefault()); });
         pendingAction = getIntent().getStringExtra("action");
         web.loadUrl(SPACE_PAGE);
