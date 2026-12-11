@@ -198,7 +198,11 @@ public class MainActivity extends Activity {
             String src = v == null ? "" : v.replace("\"", "");
             if (src.startsWith("http")) web.loadUrl(src);
             else if (tries > 0) ui.postDelayed(() -> findApp(tries - 1), 500);
-            else show(true);   // not found (signed out, or the page changed): show the page so the creator can act
+            else web.evaluateJavascript("document.title", t -> {
+                // The Space is private: signed out, Hugging Face answers 404. Go to its sign-in page, then come back.
+                if (t != null && t.contains("404")) web.loadUrl("https://huggingface.co/login?next=" + Uri.encode("/spaces/Kory9366/youeye-hive"));
+                else show(true);   // the page changed: show it so the creator can act
+            });
         });
     }
 
@@ -218,7 +222,7 @@ public class MainActivity extends Activity {
                 v.evaluateJavascript("window.HIVE&&window.HIVE_RELAY&&HIVE.relayKeys(HIVE_RELAY.secret).then(function(k){HiveNative.pair(k.notify)})", null);
                 runPending();
             } else if (url.startsWith(SPACE_PAGE)) {
-                findApp(30);
+                findApp(20);
             } else {
                 show(true);    // Hugging Face sign-in (only the first time)
             }
