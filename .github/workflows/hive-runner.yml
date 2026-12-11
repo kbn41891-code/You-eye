@@ -7,7 +7,7 @@
 # Keys come from the repository's Actions secrets (Settings > Secrets and variables > Actions).
 # They are never written to files or logs. Required: HF_TOKEN (write access; holds the backups and the
 # writer lock), GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY. Optional: MANUS_API_KEY,
-# KAGGLE_API_TOKEN (used only to read credit and GPU-hour figures).
+# KAGGLE_API_TOKEN (reads GPU-hour figures; starts the AI lab's free trial jobs, hive/lab.py, never paid ones).
 name: hive-runner
 
 on:
@@ -59,7 +59,7 @@ jobs:
         run: |
           git config user.name "hive-runner"
           git config user.email "hive-runner@users.noreply.github.com"
-          git add registry team-memory
+          git add registry team-memory docs/lab
           if git diff --cached --quiet; then echo "nothing to save"; exit 0; fi
           git commit -m "Hive runner: work and resource updates"
           for i in 1 2 3; do

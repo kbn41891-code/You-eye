@@ -1,0 +1,33 @@
+{
+ "id": "lab-001",
+ "family": "qwen2.5-1.5b",
+ "method": "ties",
+ "parents": [
+  {
+   "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+   "weight": 0.33,
+   "density": 0.6
+  },
+  {
+   "repo": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+   "weight": 0.33,
+   "density": 0.6
+  },
+  {
+   "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+   "weight": 0.33,
+   "density": 0.6
+  }
+ ],
+ "layers": 28,
+ "status": "on trial",
+ "created": "2026-12-11T22:55:46+00:00",
+ "sessions": [],
+ "reasoning": "The hive's weakest skills on the latest test: memory (62.5), coding (76.9), reasoning (82.1). qwen2.5-1.5b parents covering them: 3 skill matches across Qwen/Qwen2.5-1.5B-Instruct, Qwen/Qwen2.5-Math-1.5B-Instruct, Qwen/Qwen2.5-Coder-1.5B-Instruct. Method ties: 0 wins in 0 finished trials so far. Smaller families are tried first (1.5B). Parent weights follow how well each covers the weak skills (from their stated purpose; no lab data yet).",
+ "licences": {
+  "Qwen/Qwen2.5-1.5B-Instruct": "apache-2.0",
+  "Qwen/Qwen2.5-Math-1.5B-Instruct": "apache-2.0",
+  "Qwen/Qwen2.5-Coder-1.5B-Instruct": "apache-2.0",
+  "Qwen/Qwen2.5-1.5B": "apache-2.0"
+ }
+}

@@ -226,6 +226,11 @@ def once(minutes: float = 15, *, holder: str = "github-actions", root: Path = RO
                         deadline_s=max(60, min(360, minutes * 60 - (time.time() - t0) - 120)))
             except Exception as e:   # noqa: BLE001
                 rep["lessons"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
+            try:   # the AI lab (hive/lab.py): collect a finished Kaggle trial job or start the next one; never waits
+                from hive import lab
+                rep["lab"] = lab.step()
+            except Exception as e:   # noqa: BLE001
+                rep["lab"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
             from hive import team_memory   # the creator's daily audit of all the hive's work
             rep["team_memory"] = team_memory.safe_update(led)
             if secret:
