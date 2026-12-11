@@ -8,8 +8,8 @@
   "capacity": {
    "cpus": 4,
    "ram_gb": 16.9,
-   "ram_available_gb": 16.4,
-   "disk_free_gb": 6.3,
+   "ram_available_gb": 16.3,
+   "disk_free_gb": 18.3,
    "disk_total_gb": 270.6
   },
   "performance": "unknown",
@@ -24,7 +24,7 @@
   "replacement": "next session's container (re-clone; restore .memory from backups; re-download public weights)",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-11T04:18:15Z",
+  "measured_at": "2026-12-11T07:20:17Z",
   "sources": [
    "measured by probe"
   ],
@@ -252,7 +252,7 @@
   "replacement": "re-download from the source repositories recorded in the registry",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-11T04:18:15Z",
+  "measured_at": "2026-12-11T07:20:17Z",
   "sources": [
    "measured by probe"
   ],

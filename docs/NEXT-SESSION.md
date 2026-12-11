@@ -16,9 +16,9 @@ Read first: `specs/01`, `specs/02`, `specs/03`, `docs/roadmap.md`, `docs/decisio
 - Built and tested (52 tests): registry (478 entries), storage subsystem incl. GitHub branch backend (live PASSED),
   persistent shared memory (Phase 4, local embedding model), dev swarm `hive/` (think tank -> competing builds ->
   headless-Chromium QA -> repair -> review -> release candidate), free providers by default.
-- Free local AI: Qwen3-Coder-30B-A3B via `python -m hive.local_server` (needs ~13 GB RAM; do not run the test
-  suite at the same time), Qwen3-Embedding-0.6B for memory search. Models in `models/` beside the repo
-  (setup script downloads them).
+- Free local AI: Qwen3-Embedding-0.6B for memory search (setup script downloads it). The 2-bit Qwen3-Coder-30B copy was
+  removed on 2026-12-11 (creator approved; too big for this 16 GB machine, never seated). The model itself runs on
+  Kaggle's GPUs at good quality and is in the seat try-out queue.
 - Environment "You-eye": the creator added `GEMINI_API_KEY` as an environment variable. Host
   generativelanguage.googleapis.com is allowed. Network access may be Full (creator's choice, for autonomous
   discovery).
