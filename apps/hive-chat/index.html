@@ -70,6 +70,19 @@
   .row small { color:var(--dim); display:block; }
   .ok { color:var(--ok); } .bad { color:var(--bad); }
   a { color:var(--accent); }
+  #bell { background:none; border:1px solid var(--line); border-radius:8px; padding:6px 10px; color:var(--dim); }
+  #bell.has { border-color:var(--accent); color:var(--accent); font-weight:600; }
+  #popup { display:none; margin:8px 12px 0; padding:10px 14px; border-radius:12px; background:#3a2e12; border:1px solid var(--accent);
+    color:var(--text); font-size:15px; }
+  #popup.show { display:flex; gap:10px; align-items:center; } #popup b { color:var(--accent); } #popup .grow { flex:1; }
+  .card { border:1px solid var(--line); border-radius:12px; padding:12px; margin:12px 0; }
+  .card h3 { margin:0 0 4px; font-size:16px; } .card .sub { color:var(--dim); font-size:13px; }
+  .warn { background:#3a2e12; border-left:3px solid var(--accent); padding:6px 10px; margin:8px 0; font-size:14px; border-radius:6px; }
+  .checked { background:#1c3020; border-left:3px solid var(--ok); padding:6px 10px; margin:8px 0; font-size:14px; border-radius:6px; }
+  .card .work { white-space:pre-wrap; background:var(--bg); padding:8px; border-radius:8px; font-size:14px; max-height:40vh; overflow-y:auto; }
+  .card .acts { display:flex; gap:8px; margin-top:10px; } .card .acts button { flex:1; padding:10px 4px; border-radius:10px; border:1px solid var(--line); background:none; font-weight:600; }
+  .card .acts .yes { background:#245c33; border-color:#2f7a44; } .card .acts .no { background:#5c2a24; border-color:#7a372f; }
+  .queued { color:var(--accent); font-size:14px; margin-top:8px; }
   .empty { color:var(--dim); text-align:center; margin:auto; max-width:340px; font-size:15px; }
 </style>
 </head>
@@ -77,14 +90,17 @@
 <header>
   <h1>You-eye <span>hive</span></h1>
   <button id="proj" type="button" aria-label="Projects">General</button>
+  <button id="bell" type="button" aria-label="Decisions waiting">🔔</button>
   <button id="menu" type="button" aria-label="Menu">☰</button>
 </header>
+<div id="popup" role="status"><div class="grow" id="popup-text"></div><button class="chip" type="button" id="popup-go">Review</button></div>
 <main id="log"></main>
 <div id="modes" role="group" aria-label="How the hive thinks">
   <button type="button" data-mode="tank">Think tank</button>
   <button type="button" data-mode="hive">Hive</button>
   <button type="button" data-mode="quick">Quick</button>
   <button type="button" data-mode="cloud">☁ Cloud</button>
+  <button type="button" data-mode="note">✉ Tell</button>
 </div>
 <div id="modehint"></div>
 <form id="ask">
@@ -99,9 +115,25 @@
   <button class="big" data-open="s-missions">🎯 Missions: work the hive proposes</button>
   <button class="big" data-open="s-minds">🧠 Minds: who's in the hive, live test, usage</button>
   <button class="big" data-open="s-projects">📁 Projects and project memory</button>
+  <button class="big" data-open="s-inbox">🔔 Decisions waiting for you</button>
+  <button class="big" data-open="s-notify">📳 Pop-up notifications on this phone</button>
   <button class="big" data-open="s-keys">🔑 Keys</button>
 </div></div>
 
+<div class="sheetwrap" id="s-inbox"><div class="sheet">
+  <h2>Decisions <button class="x" type="button">Close</button></h2>
+  <p>Work the hive finished. Your decision is final. The hive acts on it at its next run (every 4 hours).</p>
+  <div id="inbox-list"></div>
+  <p id="inbox-meta"></p>
+</div></div>
+<div class="sheetwrap" id="s-notify"><div class="sheet">
+  <h2>Pop-up notifications <button class="x" type="button">Close</button></h2>
+  <p>Get a phone notification when the hive has work waiting for your decision. Tapping it opens this app.</p>
+  <p><b>1.</b> Install the free <b>ntfy</b> app from the Play Store (by Philipp Heckel).</p>
+  <p><b>2.</b> Tap the button below and choose to open it with ntfy, then tap <b>Subscribe</b>.</p>
+  <a class="big primary" id="notify-link" target="_blank" rel="noopener">Subscribe to hive notifications</a>
+  <p class="hint">The notification only says how many decisions are waiting. The work itself stays encrypted and is shown only in this app.</p>
+</div></div>
 <div class="sheetwrap" id="s-rules"><div class="sheet">
   <h2>Creator rules <button class="x" type="button">Close</button></h2>
   <p>Every mind reads these before every answer. They outrank anything an AI suggests.</p>
@@ -198,6 +230,7 @@ const HIVE = (() => {
     hive: "All minds answer, then reply as one.",
     quick: "One fast mind. For simple things.",
     cloud: "The cloud hive: its minds plus the recruited models with observer seats. Encrypted. Answers only while a cloud session is running.",
+    note: "Tell the hive and Claude something: an instruction, idea or correction. Encrypted, recorded as yours, picked up at the next run (every 4 hours).",
   };
 
   const usage = { calls: {}, tokens: {}, failures: {} };
@@ -484,7 +517,29 @@ Reply with JSON only: [{"title": "...", "objective": "one or two sentences", "us
     const hk = await crypto.subtle.importKey("raw", raw, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
     const mac = (label) => crypto.subtle.sign("HMAC", hk, enc.encode(label));
     const key = await crypto.subtle.importKey("raw", await mac("youeye-relay-key"), "AES-GCM", false, ["encrypt", "decrypt"]);
-    return { key, req: "yeh-" + hex(await mac("req")).slice(0, 32), resp: "yeh-" + hex(await mac("resp")).slice(0, 32) };
+    return { key, req: "yeh-" + hex(await mac("req")).slice(0, 32), resp: "yeh-" + hex(await mac("resp")).slice(0, 32),
+             notify: "yeh-" + hex(await mac("notify")).slice(0, 32) };
+  }
+  const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(36)).join("").slice(0, 20).padEnd(10, "x");
+  // Queued requests (decisions, notes): sealed, sent to the relay, applied by the hive at its next run.
+  async function relaySend(secretHex, payload) {
+    if (!secretHex) throw new Error("This app copy has no cloud pairing yet.");
+    const k = await relayKeys(secretHex), id = newId();
+    const body = await seal(k, { id, ts: Date.now() / 1000, ...payload });
+    for (let attempt = 0; ; attempt++) {
+      let r = null; try { r = await fetch(`${RELAY}/${k.req}`, { method: "POST", body }); } catch (e) {}
+      if (r && r.ok) return id;
+      if (attempt >= 4 || (r && ![429, 500, 502, 503, 504].includes(r.status)))
+        throw new Error(`Could not reach the relay (${r ? "HTTP " + r.status : "no connection"}). Try again in a minute.`);
+      await sleep(Math.min(30000, 4000 * 2 ** attempt));
+    }
+  }
+  // The hive's inbox: sealed by the hive, stored in this private Space as inbox.json.
+  async function inbox(secretHex) {
+    if (!secretHex) return null;
+    const r = await fetch("inbox.json?t=" + Date.now(), { cache: "no-store", credentials: "include" });
+    if (!r.ok) return null;
+    return unseal(await relayKeys(secretHex), await r.text());
   }
   async function seal(k, payload) {
     const iv = crypto.getRandomValues(new Uint8Array(12));
@@ -537,7 +592,7 @@ Reply with JSON only: [{"title": "...", "objective": "one or two sentences", "us
     throw new Error("No answer from the cloud hive. It answers only while a cloud session is running its relay.");
   }
 
-  return { ask, test, missions, available, cloudAsk, seal, unseal, relayKeys, MINDS, MODES, usage, splitTail };
+  return { ask, test, missions, available, cloudAsk, relaySend, inbox, seal, unseal, relayKeys, MINDS, MODES, usage, splitTail };
 })();
 if (typeof module !== "undefined") module.exports = HIVE;
 </script>
@@ -599,7 +654,7 @@ if (typeof module !== "undefined") module.exports = HIVE;
   }
   function bubble(cls, html) { const d = document.createElement("div"); d.className = `msg ${cls}`; d.innerHTML = html; log.appendChild(d);
     log.scrollTop = log.scrollHeight; return d; }
-  const MODE_NAME = { tank: "think tank", hive: "hive", quick: "quick", cloud: "cloud hive" };
+  const MODE_NAME = { tank: "think tank", hive: "hive", quick: "quick", cloud: "cloud hive", note: "message to the hive" };
   function renderTurn(t) {
     bubble("me", esc(t.q));
     const minds = Object.entries(t.minds || {});
@@ -630,6 +685,7 @@ if (typeof module !== "undefined") module.exports = HIVE;
     proj().history.forEach(renderTurn);
     for (const b of document.querySelectorAll("#modes button")) b.classList.toggle("on", b.dataset.mode === mode);
     $("modehint").textContent = HIVE.MODES[mode];
+    q.placeholder = mode === "note" ? "Tell the hive…" : "Ask the hive…"; send.textContent = mode === "note" ? "Send" : "Ask";
   }
 
   // Sheets
@@ -651,6 +707,8 @@ if (typeof module !== "undefined") module.exports = HIVE;
     if (id === "s-minds") renderMinds();
     if (id === "s-missions") renderMissions();
     if (id === "s-projects") renderProjects();
+    if (id === "s-inbox") renderInbox();
+    if (id === "s-notify") notifyLink();
   }
   $("r-save").onclick = () => { for (const k of ["goals", "req", "never", "budget", "style"]) rules[k] = $(`r-${k}`).value; store.set("hive.rules", rules); closeAll(); };
   $("k-save").onclick = () => { keys = {}; for (const k of ["gemini", "groq", "openrouter"]) { const v = $(`k-${k}`).value.trim(); if (v) keys[k] = v; }
@@ -730,6 +788,65 @@ if (typeof module !== "undefined") module.exports = HIVE;
     proj().notes.push({ text: t, by: "you", at: Date.now() }); $("n-add").value = ""; saveProjects(); renderProjects(); };
   $("p-clear").onclick = () => { if (confirm("Clear this project's chat? Its memory stays.")) { proj().history = []; saveProjects(); closeAll(); render(); } };
 
+  // ---- Decisions (the hive's inbox) ----
+  const secret = () => (window.HIVE_RELAY || {}).secret;
+  let box = null;                                   // last inbox the hive published
+  let sent = store.get("hive.decisions", {});        // task id -> {decision, note, at} sent from this phone
+  const VERB = { approve: "Approved", deny: "Denied", send_back: "Sent back" };
+  const waiting = () => (box?.pending || []).filter(p => !sent[p.id] || sent[p.id].round !== p.round);
+  function showPopup() {
+    const n = waiting().length;
+    $("bell").textContent = n ? `🔔 ${n}` : "🔔"; $("bell").classList.toggle("has", n > 0);
+    $("popup").classList.toggle("show", n > 0);
+    $("popup-text").innerHTML = n ? `<b>${n} decision${n === 1 ? "" : "s"}</b> waiting for you` : "";
+  }
+  async function loadInbox() {
+    try { const b = await HIVE.inbox(secret()); if (b) { box = b; showPopup(); if ($("s-inbox").classList.contains("open")) renderInbox(); } } catch {}
+  }
+  function renderInbox() {
+    const items = box?.pending || [];
+    $("inbox-meta").textContent = box ? `Updated by the hive ${new Date(box.ts * 1000).toLocaleString()}.` : "No inbox from the hive yet.";
+    if (!items.length) { $("inbox-list").innerHTML = `<p>Nothing is waiting for you.</p>`; return; }
+    $("inbox-list").innerHTML = items.map(p => {
+      const done = sent[p.id] && sent[p.id].round === p.round ? sent[p.id] : null, fr = p.final_review || {};
+      return `<div class="card" data-task="${p.id}"><h3>#${p.id} ${esc(p.title)}</h3>`
+        + `<div class="sub">${esc(p.division)} · by ${esc(p.author || "?")} · round ${p.round}</div>`
+        + `<div class="${fr.checked ? "checked" : "warn"}">${fr.checked ? "✅" : "⚠️"} ${esc(fr.text || "")}</div>`
+        + `<details><summary>Read the work</summary><div class="work">${esc(p.work || "(no text)")}</div></details>`
+        + `<details><summary>What the hive's reviewers said (${p.reviews.length})</summary>${p.reviews.map(r =>
+            `<div class="mind"><b>${esc(r.by)}</b>: ${esc(r.verdict)}<br><small>${esc(r.notes)}</small></div>`).join("")}</details>`
+        + (done ? `<div class="queued">⏳ ${VERB[done.decision]} by you ${new Date(done.at).toLocaleString()}. The hive applies it at its next run.</div>`
+          : `<textarea placeholder="Note (needed to send back; optional otherwise)" data-note></textarea>`
+          + `<div class="acts"><button class="yes" type="button" data-d="approve">✅ Approve</button>`
+          + `<button class="no" type="button" data-d="deny">✖ Deny</button><button type="button" data-d="send_back">↩ Send back</button></div>`)
+        + `</div>`;
+    }).join("");
+    $("inbox-list").querySelectorAll("[data-d]").forEach(b => b.onclick = async () => {
+      const card = b.closest(".card"), tid = Number(card.dataset.task), d = b.dataset.d;
+      const item = items.find(p => p.id === tid);
+      let note = card.querySelector("[data-note]").value.trim();
+      if (d === "send_back" && !note) { alert("Write what should change, then tap Send back."); return; }
+      if (d === "approve" && !item.final_review?.checked && !confirm("Claude and Manus haven't checked this yet. Approve anyway?")) return;
+      note = note || `${VERB[d]} by the creator from the phone`;
+      card.querySelectorAll("button").forEach(x => x.disabled = true); b.textContent = "Sending…";
+      try {
+        await HIVE.relaySend(secret(), { type: "decide", task: tid, decision: d, note });
+        sent[tid] = { decision: d, note, at: Date.now(), round: item.round }; store.set("hive.decisions", sent);
+        renderInbox(); showPopup();
+      } catch (e) { alert(e.message); card.querySelectorAll("button").forEach(x => x.disabled = false); b.textContent = VERB[d]; }
+    });
+  }
+  async function notifyLink() {
+    const a = $("notify-link");
+    if (!secret()) { a.textContent = "This app copy has no cloud pairing yet"; a.removeAttribute("href"); return; }
+    a.href = `https://ntfy.sh/${(await HIVE.relayKeys(secret())).notify}`;
+  }
+  $("bell").onclick = () => open("s-inbox");
+  $("popup-go").onclick = () => open("s-inbox");
+  loadInbox(); setInterval(loadInbox, 120000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) loadInbox(); });
+  if (location.hash === "#inbox") setTimeout(() => open("s-inbox"), 400);
+
   document.querySelectorAll("#modes button").forEach(b => b.onclick = () => { mode = b.dataset.mode; store.set("hive.mode", mode); render(); });
   q.addEventListener("input", () => { q.style.height = "auto"; q.style.height = q.scrollHeight + "px"; });
   let busy = false;
@@ -782,6 +899,14 @@ if (typeof module !== "undefined") module.exports = HIVE;
     if (!p.history.length) log.innerHTML = "";
     q.value = ""; q.style.height = "auto"; send.disabled = true; busy = true;
     bubble("me", esc(text));
+    if (mode === "note") {
+      const st = bubble("hive", `<span class="status">Sending to the hive…</span>`);
+      try { await HIVE.relaySend(secret(), { type: "note", text });
+            st.innerHTML = `<span class="note">✉ Sent, encrypted. The hive and Claude get it at the next run and it is recorded as yours.</span>`;
+            p.history.push({ q: text, a: "✉ Sent to the hive (picked up at its next run).", mode: "note", minds: {}, seconds: 0, at: Date.now() }); saveProjects();
+      } catch (err) { st.innerHTML = `<span class="status">${esc(err.message)}</span>`; }
+      send.disabled = false; busy = false; return;
+    }
     const status = bubble("hive", `<span class="status">Starting…</span><div class="meta">Keep this page open until the answer arrives.</div>`);
     try {
       const turn = mode === "cloud" ? await HIVE.cloudAsk((window.HIVE_RELAY || {}).secret, text, p.history,
