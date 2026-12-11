@@ -134,3 +134,11 @@ def test_sparse_content_rule(tmp_path):
     w = np.full((512, 512, 3), 255)
     w[(idx * 37) % 512, (idx * 101) % 512] = 0   # dark marks on white count too
     assert judge_image(img(tmp_path, "ink.png", w))["ok"] is True
+
+
+def test_luminance_comes_from_the_source_mode(tmp_path):
+    p = tmp_path / "y.tif"
+    Image.new("YCbCr", (64, 64), (0, 0, 0)).save(p)   # Y=0: black luminance, though not black once made RGB
+    s = image_stats(str(p))
+    assert s["mean"] < 1 and s["dark_fraction"] == 1.0
+    assert judge_image(str(p))["problems"] == ["all_black"]
