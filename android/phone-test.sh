@@ -41,7 +41,9 @@ adb logcat -d > "$OUT/logcat.txt"
 grep -E "FATAL EXCEPTION|ANR in com.youeye|AndroidRuntime" "$OUT/logcat.txt" | head -80 > "$OUT/problems.txt"
 cat "$OUT/start.txt"; echo "--- pid:"; cat "$OUT/pid.txt"; echo "--- problems:"; cat "$OUT/problems.txt"
 echo "--- last screen text:"; grep -oE 'text="[^"]+"' "$OUT/ui-final.xml" | head -20
-grep -qE "FATAL EXCEPTION|ANR in com.youeye" "$OUT/logcat.txt" && fail=1
+# Only the Hive app's own crashes count (the test tool, uiautomator, sometimes crashes by itself: run 48791053247).
+grep -A2 "FATAL EXCEPTION" "$OUT/logcat.txt" | grep -q "Process: com.youeye.hive" && { echo "Hive crashed"; fail=1; }
+grep -q "ANR in com.youeye" "$OUT/logcat.txt" && { echo "Hive froze"; fail=1; }
 grep -q "reason=6 (ANR)\|reason=4 (APP CRASH" "$OUT/exit-info.txt" && { echo "exit-info records an ANR or crash"; fail=1; }
 [ -s "$OUT/pid.txt" ] || { echo "app not running"; fail=1; }
 # Our own screen must be showing: the splash ("version"), the Hugging Face page, or the hive app.
