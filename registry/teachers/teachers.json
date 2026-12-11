@@ -1,0 +1,38 @@
+{
+ "teachers": [
+  "openrouter:recursive/flint-v1.1:free",
+  "groq:openai/gpt-oss-20b"
+ ],
+ "since": "2026-12-11T23:38:19+00:00",
+ "evidence": "registry/teachers/tryouts/2026-12-11T2252.json",
+ "scores": [
+  {
+   "teacher": "openrouter:recursive/flint-v1.1:free",
+   "hints": 11,
+   "fixed": 2,
+   "fixed_without_hint": 2,
+   "leaked": 1,
+   "errors": 0,
+   "teaching_gain": 0.0,
+   "fix_rate": 0.182,
+   "leak_rate": 0.091,
+   "own_accuracy": 0.0,
+   "eligible": true
+  },
+  {
+   "teacher": "groq:openai/gpt-oss-20b",
+   "hints": 11,
+   "fixed": 1,
+   "fixed_without_hint": 2,
+   "leaked": 2,
+   "errors": 0,
+   "teaching_gain": -0.091,
+   "fix_rate": 0.091,
+   "leak_rate": 0.182,
+   "own_accuracy": 1.0,
+   "eligible": true
+  }
+ ],
+ "how": "highest teaching gain in the tryout (hint fixes minus no-hint fixes)",
+ "history": []
+}

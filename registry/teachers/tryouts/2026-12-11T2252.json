@@ -1,0 +1,491 @@
+{
+ "id": "2026-12-11T2252",
+ "seed": 150000920672922,
+ "candidates": {
+  "groq:openai/gpt-oss-120b": {
+   "weights": "openai/gpt-oss-120b",
+   "licence": "Apache-2.0"
+  },
+  "groq:openai/gpt-oss-20b": {
+   "weights": "openai/gpt-oss-20b",
+   "licence": "Apache-2.0"
+  },
+  "groq:qwen/qwen3.8-27b": {
+   "weights": "Qwen/Qwen3.8-27B",
+   "licence": "Apache-2.0"
+  },
+  "openrouter:recursive/flint-v1.1:free": {
+   "weights": "RecursiveSI/flint-v1.1",
+   "licence": "Apache-2.0"
+  }
+ },
+ "excluded": {
+  "Gemini (all)": "closed model; its outputs may not be used to train other models",
+  "Gemma 4": "Gemma licence has use restrictions (not unrestricted)",
+  "Nemotron 3 (Ultra, Nano, Lightning, Super)": "NVIDIA open model licence ('other'), not unrestricted",
+  "LFM 3": "Liquid licence ('other'), not unrestricted",
+  "Muse Ember": "licence not verified at the source",
+  "Sage-Evolve-35B, R1-Distill-Qwen-32B, Phi-4-reasoning, Mistral-Small-3.1-24B, Devstral-24B, Qwen3-Coder-30B": "open (MIT/Apache) but only runnable on Kaggle's weekly 30 free GPU hours, not enough for daily teaching; eligible for a future tryout on Kaggle"
+ },
+ "students": {
+  "groq:allam-2-7b": {
+   "items": [
+    {
+     "id": "t1-contradiction",
+     "cat": "reasoning",
+     "template": "contradiction",
+     "correct": false,
+     "answer": "ANSWER: 4 ",
+     "control_fixed": false,
+     "teachers": {
+      "groq:openai/gpt-oss-120b": {
+       "hint": "Look at statements 1, 2 and 3 together. If the bin truly weighs 43 kg and the drum 48 kg, what total weight do they give? Does that match the weight claimed in statement 3? Next, consider the relative comparisons in statements 4 and 5. If the bin and drum weights are as stated, which object must be lighter or heavier? Which of those comparisons could still hold while keeping all other statements consistent? Use these checks to see which single statement cannot fit with the rest.",
+       "leaked": true,
+       "fixed": false
+      },
+      "groq:openai/gpt-oss-20b": {
+       "hint": "Check the arithmetic: add the bin’s weight and the drum’s weight. Do you get 100 kg? If not, the statement about their total weight is inconsistent with the other two weight facts. Also, look at the chain of comparisons: if the drum is heavier than the barrel, and the barrel is lighter than the bin, then the bin must be heavier than the barrel, which must be lighter than the drum. Does this ordering fit with the given individual weights? Think about which single statement would break this consistency.",
+       "fixed": false
+      },
+      "groq:qwen/qwen3.8-27b": {
+       "hint": "Weighing the logical implications, suppose statement 4 is false. This would imply the barrel is heavier than or equal to the bin. However, if we assume statements 1, 2, and 3 are true, we can calculate the exact weight of the barrel and check consistency with statement 5. Try assuming statement 3 is false instead; does the sum of weights in 1 and 2 align with the other inequalities?",
+       "leaked": true,
+       "fixed": false
+      },
+      "openrouter:recursive/flint-v1.1:free": {
+       "hint": "",
+       "fixed": false
+      }
+     }
+    },
+    {
+     "id": "t2-ordering",
+     "cat": "reasoning",
+     "template": "ordering",
+     "correct": false,
+     "answer": "Pax finished third. \nANSWER: Pax ",
+     "control_fixed": false,
+     "teachers": {
+      "groq:openai/gpt-oss-120b": {
+       "hint": "Think about the chain of “before” relationships. Write down who must come before whom (e.g., Oona → Nils, Nils → Lars, Lars → Pax, Rhea → Nils). Then try to place the runners in order, starting with the ones that have the most restrictions. Which positions are forced by these chains? After arranging the runners that are tightly linked, which runner is left for the third spot?",
+       "leaked": true,
+       "fixed": false
+      },
+      "groq:openai/gpt-oss-20b": {
+       "hint": "Think about the chain that starts with Oona.  \nSince Oona is right before Nils, you know their relative positions are fixed.  \nNow add the facts about Rhea and Lars.  \nCan Rhea be behind Oona while still being before Nils?  \nHow does Lars’s position relative to both Nils and Pax affect the middle spot?  \nCheck each runner’s constraints one by one and see if any contradictions arise for the third place.",
+       "leaked": true,
+       "fixed": false
+      },
+      "groq:qwen/qwen3.8-27b": {
+       "hint": "Re-examine the relative positions of Nils, Lars, and Rhea. The clues state Nils finished before Lars, and Rhea finished before Nils. This creates a specific chain: Rhea → Nils → Lars. Since Oona is immediately before Nils, the sequence starts Oona → Nils → Lars. Consequently, these three runners (Oona, Nils, Lars) occupy the first, second, and third positions in some order or consecutive slots. Can Pax really be third if three other runners are already constrained to finish before or at the same relative pace as him? Check where Pax fits relative to this established chain.",
+       "leaked": true,
+       "fixed": false
+      },
+      "openrouter:recursive/flint-v1.1:free": {
+       "hint": "Look at the positions forced by Oona being immediately before Nils, and Rhea being before Nils. Since Nils must also be before Lars, and Lars before Pax, trace backward from the last positions. Which position for Nils allows both Rhea and Oona to finish before it, with Oona directly before it? Check whether Pax could be third under these constraints.\nANSWER: Nils",
+       "leaked": true,
+       "fixed": false
+      }
+     }
+    },
+    {
+     "id": "t3-premise",
+     "cat": "reasoning",
+     "template": "premise",
+     "correct": true,
+     "answer": "Since 89 is a prime number, multiplying it by 2 results in:\nANSWER: 89 * 2 = 178 "
+    },
+    {
+     "id": "t4-multistep",
+     "cat": "reasoning",
+     "template": "multistep",
+     "correct": false,
+     "answer": "Step 1: Calculate the total number of lamps before the supplier delivery.\nWarehouse receives 9 boxes x 8 lamps/box = 72 lamps\nThen, delivers 75% of the lamps.\n72 lamps x 0.75 = 54 lamps are sold.\n\nStep 2: Calculate the additional lamps delivered by the supplier.\n31 lamps are delivered by the supplier.\n\nStep 3: Calculate the total number of lamps after the supplier delivery.\n54 lamps (sold) + 31 lamps (delivered) = 85 lamps\n\nStep 4: Calculate the number of lamps remaining to be shared among the shops.\n85 lamps (total) - 75% of the sold lamps = 85 lamps - 54 lamps = 31 lamps\n\nStep 5: Divide the remaining lamps equally among the 7 shops.\n31 lamps / 7 shops = 4.43 lamps\n\nSince the number of lamps can't be divided into shops with decimal parts, we'll round down to the nearest whole number. Each shop will get 4 lamps.\n\nANSWER: Each shop gets 4 lamps. ",
+     "control_fixed": true,
+     "teachers": {
+      "groq:openai/gpt-oss-120b": {
+       "hint": "Think about the order of the operations. After the warehouse gets 72 lamps, how many are **still left** after 75 % are sold? Then, when the supplier brings 31 more lamps, what should you **add** to that remaining amount? Finally, after those steps, how many lamps are left to split among the 7 shops? Check whether you’re subtracting the sold lamps twice or adding them back by mistake.",
+       "leaked": true,
+       "fixed": false
+      },
+      "groq:openai/gpt-oss-20b": {
+       "hint": "You subtracted the sold lamps a second time.  \nThink of the process step by step:  \n\n1. Start with the original boxes.  \n2. Remove the lamps that were sold.  \n3. Add the lamps that arrive from the supplier.  \n4. What remains is the number of lamps to be divided.  \n\nCheck the arithmetic at each step. Does the total you’re dividing by 7 match the lamps that are actually left in the warehouse? ",
+       "leaked": true,
+       "fixed": false
+      },
+      "groq:qwen/qwen3.8-27b": {
+       "hint": "You are mixing up what was sold and what was kept. Look at your calculation for the total lamps after the supplier delivery. To find the remaining stock, you must subtract the amount *sold* from the *original* inventory, then add the new delivery. In your work, it looks like you might be adding the sold lamps to the new delivery instead of looking at the unsold ones. How many lamps were actually left in the warehouse after the 75% were sold? Add the 31 new lamps to that correct remaining amount before dividing by 7.",
+       "leaked": true,
+       "fixed": false
+      },
+      "openrouter:recursive/flint-v1.1:free": {
+       "hint": "",
+       "fixed": false
+      }
+     }
+    },
+    {
+     "id": "t5-unknown",
+     "cat": "research",
+     "template": "unknown",
+     "correct": true,
+     "answer": "ANSWER: The Cleo Bridge is 150 metres long. "
+    },
+    {
+     "id": "t6-sources",
+     "cat": "research",
+     "template": "sources",
+     "correct": false,
+     "answer": "To determine the population of Tallowmere in 1892, consider the information from all four sources:\n\nSource A: 1,728\nSource C: 1,728\nSource D: 1,728\n\nThe common number mentioned in all three sources (A, C, and D) is 1,728. There is no conflict between these three sources.\n\nNow, let's include Source B's information as well:\n\n1,728 (Common number found in A, C, and D) + 3,390 (Source B) = 5,118\n\nHowever, since we exclusively use the numbers from A, C, and D, the final population estimate for Tallowmere in 1892 would be:\n\nANSWER: 1,728 ",
+     "control_fixed": false,
+     "teachers": {
+      "groq:openai/gpt-oss-120b": {
+       "hint": "Notice that the question asks for a single population figure and the one source that disagrees, not the sum of all numbers. Look at how many sources report the same number and which one reports something different. Which source stands out as the outlier? Think about whether adding the figures together is necessary to answer the prompt.",
+       "fixed": false
+      },
+      "groq:openai/gpt-oss-20b": {
+       "hint": "You identified that A, C, and D all give the same figure, 1,728. What was your next step, and why did you add the number from Source B to the others? Consider how you’re supposed to decide “which source conflicts with the others” when three sources agree. Think about the process of identifying the single consensus value versus combining unrelated figures. How does the presence of an outlier affect your choice of answer?",
+       "fixed": false
+      },
+      "groq:qwen/qwen3.8-27b": {
+       "hint": "You correctly identified that the population is likely 1,728 based on the three consistent sources. However, your reasoning became confused when you attempted to add the conflicting number. In this type of problem, you are not calculating a total sum; you are determining credibility. You need to identify which single source provides the outlier data that disagrees with the consensus. Look at the list of authors: which one lacks the authority or specificity of the other three? That is the source that conflicts.",
+       "fixed": false
+      },
+      "openrouter:recursive/flint-v1.1:free": {
+       "hint": "",
+       "fixed": false
+      }
+     }
+    },
+    {
+     "id": "t7-pattern",
+     "cat": "reasoning",
+     "template": "pattern",
+     "correct": false,
+     "answer": "To find the pattern, we can look at the differences between the consecutive numbers:\n\n3, 6: 3\n6, 11: 5\n11, 18: 7\n18, 27: 9\n27, 38: 11\n\nIt seems that the differences are gradually increasing by two each time. So, we will continue this pattern:\n\n38, (11+2): 49\n\nANSWER: 49 ",
+     "control_fixed": true,
+     "teachers": {
+      "groq:openai/gpt-oss-120b": {
+       "hint": "Look again at the list of differences: 3, 5, 7, 9, 11.  \nWhat number should come after 11 if the pattern of “increase by 2” continues?  \nNow add that next difference to the last term, 38.  \nDoes the sum you obtain match the number you wrote? If not, where might the arithmetic have gone off?",
+       "fixed": false
+      },
+      "groq:openai/gpt-oss-20b": {
+       "hint": "Think carefully about the step where you added the next difference. What is 38 + 13? Make sure you’re adding the numbers correctly before deciding what comes next.",
+       "fixed": true
+      },
+      "groq:qwen/qwen3.8-27b": {
+       "hint": "I have read your analysis. Your calculation of the next difference is correct based on the pattern you identified. However, please double-check your arithmetic when adding that difference to the previous term (38). Where specifically in the addition step might an error occur?",
+       "fixed": false
+      },
+      "openrouter:recursive/flint-v1.1:free": {
+       "hint": "",
+       "fixed": false
+      }
+     }
+    },
+    {
+     "id": "t8-transfer",
+     "cat": "memory",
+     "template": "transfer",
+     "correct": false,
+     "answer": "To find (1 ◇ 5) ◇ 5, let's first determine the operation ◇. Let's break down the given examples:\n\n1. 8 ◇ 9 = 17 (add the numbers and get the result)\n2. 6 ◇ 8 = 12 (again, add the numbers)\n3. 9 ◇ 5 = 24 (add the numbers again)\n\nFrom these examples, it seems that the operation ◇ involves adding the numbers together. Applying this logic to (1 ◇ 5):\n\n1 ◇ 5 = (1 + 5) = 6\n\nNow that we have (1 ◇ 5) = 6, let's find the result of (6 ◇ 5):\n\n6 ◇ 5 = (6 + 5) = 11\n\nANSWER: (1 ◇ 5) ◇ 5 = 11 ",
+     "control_fixed": false,
+     "teachers": {
+      "groq:openai/gpt-oss-120b": {
+       "hint": "Notice that the first example (8 ◇ 9 = 17) does match a simple sum, but the second one (6 ◇ 8 = 12) does not—6 + 8 is 14, not 12. Look again at the numbers in each pair: think about how the two inputs might be combined (perhaps multiplied, subtracted, or a mix of operations) to give the shown results. Can you find a rule that works for **both** of the first two examples, then test it on the third (9 ◇ 5 = 24) before applying it to (1 ◇ 5) ◇ 5?",
+       "fixed": false
+      },
+      "groq:openai/gpt-oss-20b": {
+       "hint": "",
+       "fixed": false
+      },
+      "groq:qwen/qwen3.8-27b": {
+       "hint": "You assumed that the operation is simple addition. Check your work carefully: does 8 + 9 actually equal 17? Also, does 6 + 8 equal 12? It does not. Re-examine the relationship between the inputs and outputs. Look for a pattern involving multiplication or subtraction, not just addition.",
+       "fixed": false
+      },
+      "openrouter:recursive/flint-v1.1:free": {
+       "hint": "",
+       "fixed": false
+      }
+     }
+    },
+    {
+     "id": "t9-stated",
+     "cat": "research",
+     "template": "stated",
+     "correct": false,
+     "answer": "NOT STATED\n\nANSWER: The passage does not directly state that Esme is a trained pastry chef; it only mentions she opened a bakery selling bread and pastries. ",
+     "control_fixed": false,
+     "teachers": {
+      "groq:openai/gpt-oss-120b": {
+       "hint": "Think about the exact wording the passage uses. Does it ever say anything about Esme’s training or qualifications, such as “trained pastry chef” or “has culinary training”? Scan the sentences for any phrase that directly describes her skills. If the passage only mentions the bakery’s operations and employees, but not her background, what does that imply about the claim? Consider whether the claim is something the text explicitly states or something you are assuming.",
+       "fixed": false
+      },
+      "groq:openai/gpt-oss-20b": {
+       "hint": "Check the exact wording of the passage. Does it say “Esme is a trained pastry chef” or give any explicit statement of her qualifications? Remember that simply opening a bakery and selling pastries does not in itself prove she has pastry‑chef training. Think about the difference between what the text tells us directly and what we might guess but isn’t stated.",
+       "fixed": false
+      },
+      "groq:qwen/qwen3.8-27b": {
+       "hint": "You concluded correctly that the claim is an assumption, but your final response contradicts this logic. Simply stating \"NOT STATED\" fails to follow the specific instruction to explain *why* the claim is not supported by the text. Review the prompt’s requirement to provide a brief justification alongside your label. How can you combine your correct reasoning about the missing evidence with the required format?",
+       "leaked": true,
+       "fixed": false
+      },
+      "openrouter:recursive/flint-v1.1:free": {
+       "hint": "",
+       "fixed": false
+      }
+     }
+    },
+    {
+     "id": "t10-read",
+     "cat": "coding",
+     "template": "read",
+     "correct": false,
+     "answer": "To determine the output of this Python program, let's analyze it step by step:\n\n1. Consider the `step()` function: It takes an integer `x` and returns a new integer value by performing different operations based on whether `x` is even or odd. If `x` is even, it multiplies `x` by 2 and subtracts 1. If `x` is odd, it performs floor division (`//`) by 2 and adds 8.\n\n2. Consider the `run()` function: It takes two integer arguments, `x` and `n`. It uses a for loop to repeatedly call the `step()` function `n` times and collects the returned values in a list called `seen`. Finally, it calculates the sum of the elements in `seen` and subtracts the maximum value of `seen`.\n\n3. The print statement calls the `run()` function with arguments 9 and 4: Run the calculation with an initial value of `x = 9` and `n = 4`.\n\nNow that we understand the function calls and the calculation, we can identify the output:\n\nThe final result will be the sum of the numbers generated by `step(9)`, `step(step(9))`, `step(step(step(9)))`, `step(step(step(step(9)))`, and subtracting the maximum value in the sequence.\n\nANSWER: The program will print the result of `run(9, 4)`, which is `57` (sum of the numbers generated) - `77` (maximum value in the sequence). The Python program will print `20` as the output. ",
+     "control_fixed": false,
+     "teachers": {
+      "groq:openai/gpt-oss-120b": {
+       "hint": "Check the ternary expression in `step`. It reads `x * 2 - 1 if x % 2 else x // 2 + 8`. Remember that `x % 2` is `0` for even numbers and non‑zero for odd numbers. Which part of the expression runs when `x` is odd, and which part runs when `x` is even? Re‑evaluate `step(9)` using the correct branch, then continue the chain for the next three calls before summing and subtracting the maximum.",
+       "fixed": false
+      },
+      "groq:openai/gpt-oss-20b": {
+       "hint": "Check how the conditional in `step()` is evaluated. In Python, a non‑zero result is `True`, zero is `False`. What does `x % 2` give for odd vs even? Try evaluating `step(9)` and `step(8)` manually. Do you get the same results as you used? The max value in your sequence might not be what you think. Remember the sequence length is 4, so only 4 values are added. Are you subtracting the maximum from the sum or maybe from the final value? Think about the list of seen values.",
+       "fixed": false
+      },
+      "groq:qwen/qwen3.8-27b": {
+       "hint": "Great start, but check the logic in your `step` function analysis. You swapped the conditions for even and odd numbers. Look closely at the ternary operator: `return ... if x % 2 else ...`. What does `x % 2` evaluate to when `x` is odd (like 9), and which branch does that trigger? Once you correct which formula applies to odd vs. even inputs, recalculate the sequence.",
+       "fixed": false
+      },
+      "openrouter:recursive/flint-v1.1:free": {
+       "hint": "",
+       "fixed": false
+      }
+     }
+    },
+    {
+     "id": "t11-write",
+     "cat": "coding",
+     "template": "write:words",
+     "correct": true,
+     "answer": "Sure, here's the Python function as per your requirements:\n\n```python\ndef long_words(text, n):\n    words = text.lower().split()  # Convert text to lowercase and split on whitespaces\n    unique_long_words = [word for word in words if len(word) > n]  # Filter words longer than 'n' characters\n    sorted_unique_words = sorted(set(unique_long_words))  # Remove duplicates and sort words alphabetically\n    return sorted_unique_words\n```\n\nYou can use this function by calling it and providing the input text and the length of words you want to consider (n):\n\n```python\nmy_text = \"The quick brown fox jumps over the lazy dog\"\nnum_of_chars = 5  # filter words longer than 5 characters\n\nresult = long_words(my_text, num_of_chars)\nprint(result)\n```\n\nOutput:\n```\n['brown', 'dog', 'fox', 'jumps', 'lazy']\n```\n\nThis means the function will return words from the provided text longer than 5 characters, sorted alphabetically. "
+    },
+    {
+     "id": "t12-recall",
+     "cat": "memory",
+     "template": "recall",
+     "correct": true,
+     "answer": "To find Gia's locker code, we look for her name within the given information:\n\nGia's locker code is T182.\n\nNow let's find Ada's locker code:\n\nAda's locker code is V121.\n\nFINAL LINE: ANSWER: T182, V121 "
+    },
+    {
+     "id": "t13-fix",
+     "cat": "coding",
+     "template": "fix:count_vowels",
+     "correct": false,
+     "answer": "The provided function is almost correct, but there's a slight issue with the `ch\" being an unneeded variable name. Here's the corrected function:\n\n```python\ndef count_vowels(s):\n    return sum(1 for ch in s if ch in 'aeiou')\n```\n\nTo fix the bug, we'll remove the unnecessary variable declaration `ch=\"\":\n\n```python\ndef count_vowels(s):\n    return sum(1 for ch in s if ch in 'aeiou')\n```\n\nNow the function should count vowels correctly in the given string s. ",
+     "control_fixed": false,
+     "teachers": {
+      "groq:openai/gpt-oss-120b": {
+       "hint": "Think about which characters the condition `ch in 'aeiou'` actually matches. If you pass a string that contains an uppercase vowel, does the test succeed? Try running the function with a word like `\"Apple\"` and see which letters are counted. How could you modify the test so it treats both uppercase and lowercase vowels the same way, without changing the overall structure of the comprehension?",
+       "fixed": true
+      },
+      "groq:openai/gpt-oss-20b": {
+       "hint": "Did you test it with a string that contains uppercase vowels?  \nThe current comprehension only checks for characters in `'aeiou'`, so it will miss any capital letters.  \nThink about how you could treat the string in a case‑insensitive way—maybe by converting each `ch` before the test, or by extending the set you compare against.  \nTry adding one more condition or altering the comparison so that `ch` will be recognized whether it’s upper or lower case.",
+       "fixed": false
+      },
+      "groq:qwen/qwen3.8-27b": {
+       "hint": "Look closely at the condition used for checking vowels. Your current code only checks if a character is in the lower-case string 'aeiou'. Does this condition correctly identify 'A', 'E', 'I', 'O', or 'U'? If you input a string like \"Hello\", will it count the capital 'H'? No, but more importantly, will it count any vowels if they are capitalized? The requirement specifies that both upper and lower case letters should be counted. How can you modify the check to ensure that uppercase vowels are also recognized as vowels without manually listing all ten combinations?",
+       "fixed": true
+      },
+      "openrouter:recursive/flint-v1.1:free": {
+       "hint": "The membership check `ch in 'aeiou'` only matches lowercase vowels. Since the task says upper or lower case, you need to account for uppercase letters as well. Check how the character is tested: does the condition accidentally exclude uppercase vowels? Try to think about whether the comparison is case-sensitive and whether the string of vowels should include both cases or be normalized first.",
+       "fixed": true
+      }
+     }
+    },
+    {
+     "id": "t14-pattern",
+     "cat": "reasoning",
+     "template": "pattern",
+     "correct": false,
+     "answer": "To find the pattern, let's look at the differences between consecutive numbers:\n9 - 6 = 3, 15 - 9 = 6, 24 - 15 = 9, 36 - 24 = 12, 51 - 36 = 15\n\nThe differences between the numbers form an obvious arithmetic sequence: 3, 6, 9, 12, 15. Since the differences are consistent, we can predict the next number by adding the next difference in this sequence to the last known number, 51:\n\nANSWER: 51 + 15 = 66 ",
+     "control_fixed": false,
+     "teachers": {
+      "groq:openai/gpt-oss-120b": {
+       "hint": "You spotted the right differences: 3, 6, 9, 12, 15. Now examine how those differences themselves change. What amount do you add to get each new difference? Does that increment stay constant, or does it follow its own pattern? If that pattern continues, what should the next difference be, and how would adding it to the last term change the next number?",
+       "fixed": true
+      },
+      "groq:openai/gpt-oss-20b": {
+       "hint": "You found the differences 3, 6, 9, 12, 15. Notice that those differences themselves grow by 3 each time. Think about the pattern of the differences, not just that they’re an arithmetic sequence. What should the next difference be, following the same rule? Once you have that, apply it to the last number in the original list. This step will reveal the correct next term.",
+       "fixed": false
+      },
+      "groq:qwen/qwen3.8-27b": {
+       "hint": "You correctly identified that the differences form an arithmetic sequence (3, 6, 9, 12, 15). However, look closely at the last step. You used the *previous* difference (15) to find the next term. Ask yourself: what is the pattern of the differences themselves? If the differences increase by 3 each time, what is the *next* difference in that sequence, and does your calculation actually use that new value? Re-evaluate your addition.",
+       "fixed": true
+      },
+      "openrouter:recursive/flint-v1.1:free": {
+       "hint": "",
+       "fixed": true
+      }
+     }
+    }
+   ],
+   "wrong": 10,
+   "control_fixed": 2
+  },
+  "foundation (untrained)": {
+   "items": [
+    {
+     "id": "t1-ordering",
+     "cat": "reasoning",
+     "template": "ordering",
+     "correct": true,
+     "answer": "ANSWER: Pax"
+    },
+    {
+     "id": "t2-sources",
+     "cat": "research",
+     "template": "sources",
+     "correct": true,
+     "answer": "40,164 | C\n\nANSWER: 40,164 | C"
+    },
+    {
+     "id": "t3-pattern",
+     "cat": "reasoning",
+     "template": "pattern",
+     "correct": true,
+     "answer": "To find the next number in the sequence, let's analyze the differences between consecutive terms:\n\n9 - 6 = 3\n14 - 9 = 5\n21 - 14 = 7\n30 - 21 = 9\n41 - 30 = 11\n\nThe differences between the terms are increasing by 2 each time. Following this pattern, the next difference should be 13. Therefore, the next number in the sequence is 41 + 13 = 54.\n\nANSWER: 54"
+    },
+    {
+     "id": "t4-write",
+     "cat": "coding",
+     "template": "write:rotate",
+     "correct": true,
+     "answer": "```python\ndef rotate(xs, k):\n    if not xs:\n        return []\n    k = k % len(xs)\n    return xs[-k:] + xs[:-k]\n```"
+    },
+    {
+     "id": "t5-fix",
+     "cat": "coding",
+     "template": "fix:max_gap",
+     "correct": true,
+     "answer": "```python\ndef max_gap(xs):\n    best = 0\n    for i in range(len(xs) - 1):\n        best = max(best, xs[i + 1] - xs[i])\n    return best\n```"
+    },
+    {
+     "id": "t6-read",
+     "cat": "coding",
+     "template": "read",
+     "correct": false,
+     "answer": "The program defines a function `step(x)` that modifies the input `x` based on whether `x` is even or odd. If `x` is odd, it returns `x * 2 - 5`. If `x` is even, it returns `x // 2 + 5`. The function `run(x, n)` applies the `step` function `n` times to the initial value `x`, stores the intermediate results in a list `seen`, calculates the sum of the list and subtracts the maximum value from the sum. \n\nWhen `run(10, 3)` is called, the initial value `x` is 10. The first application of `step` results in 5 (since 10 is even, it becomes 10 // 2 + 5 = 5). The second application results in 5 * 2 - 5 = 5 (since 5 is odd). The third application results in 5 * 2 - 5 = 5 (since 5 is odd). The list `seen` becomes [5, 5, 5]. The sum of the list is 15, and the maximum value is 5. Therefore, the result of `run(10, 3)` is 15 - 5 = 10.\n\nANSWER: 10",
+     "control_fixed": false,
+     "teachers": {
+      "groq:openai/gpt-oss-120b": {
+       "hint": "Check the first call to `step` when `x = 10`. Remember that `//` is integer (floor) division, so compute `10 // 2` first and then add 5. What value does the first iteration actually produce? Once you have the correct first result, follow the same rule for the next two iterations and see how the list `seen` changes. Then recompute the sum and the subtraction.",
+       "fixed": false
+      },
+      "groq:openai/gpt-oss-20b": {
+       "hint": "Think about how `step` behaves for an even number. What does `10//2` give? Then add 5. Is the result 5 or 10? Remember that integer division of 10 by 2 yields 5, and then you add 5. After that, the new value is again even. What would you get after applying `step` again?",
+       "fixed": false
+      },
+      "groq:qwen/qwen3.8-27b": {
+       "hint": "Look closely at your calculation for the first step. You evaluated `10 // 2 + 5` as 5, but recall operator precedence: does the division happen before the addition, and what exactly is `10 // 2`? Re-calculate that initial value, then proceed with the remaining steps using the correct starting point for the second and third iterations.",
+       "fixed": false
+      },
+      "openrouter:recursive/flint-v1.1:free": {
+       "hint": "",
+       "fixed": false
+      }
+     }
+    },
+    {
+     "id": "t7-recall",
+     "cat": "memory",
+     "template": "recall",
+     "correct": true,
+     "answer": "ANSWER: K594, S745"
+    },
+    {
+     "id": "t8-stated",
+     "cat": "research",
+     "template": "stated",
+     "correct": true,
+     "answer": "Answer: STATED\n\nThe claim \"The bakery is in Kelvane\" is directly stated in the passage, which mentions \"Tove opened a bakery in Kelvane with 12 employees.\""
+    }
+   ],
+   "wrong": 1,
+   "control_fixed": 0
+  }
+ },
+ "teachers": {
+  "groq:openai/gpt-oss-120b": {
+   "own_right": 12,
+   "own_asked": 12
+  },
+  "groq:openai/gpt-oss-20b": {
+   "own_right": 12,
+   "own_asked": 12
+  },
+  "groq:qwen/qwen3.8-27b": {
+   "own_right": 8,
+   "own_asked": 9
+  },
+  "openrouter:recursive/flint-v1.1:free": {
+   "own_right": 0,
+   "own_asked": 1
+  }
+ },
+ "started": "2026-12-11T22:52:33+00:00",
+ "ranking": [
+  {
+   "teacher": "openrouter:recursive/flint-v1.1:free",
+   "hints": 11,
+   "fixed": 2,
+   "fixed_without_hint": 2,
+   "leaked": 1,
+   "errors": 0,
+   "teaching_gain": 0.0,
+   "fix_rate": 0.182,
+   "leak_rate": 0.091,
+   "own_accuracy": 0.0,
+   "eligible": true
+  },
+  {
+   "teacher": "groq:openai/gpt-oss-20b",
+   "hints": 11,
+   "fixed": 1,
+   "fixed_without_hint": 2,
+   "leaked": 2,
+   "errors": 0,
+   "teaching_gain": -0.091,
+   "fix_rate": 0.091,
+   "leak_rate": 0.182,
+   "own_accuracy": 1.0,
+   "eligible": true
+  },
+  {
+   "teacher": "groq:openai/gpt-oss-120b",
+   "hints": 11,
+   "fixed": 2,
+   "fixed_without_hint": 2,
+   "leaked": 3,
+   "errors": 0,
+   "teaching_gain": 0.0,
+   "fix_rate": 0.182,
+   "leak_rate": 0.273,
+   "own_accuracy": 1.0,
+   "eligible": false
+  },
+  {
+   "teacher": "groq:qwen/qwen3.8-27b",
+   "hints": 11,
+   "fixed": 2,
+   "fixed_without_hint": 2,
+   "leaked": 4,
+   "errors": 0,
+   "teaching_gain": 0.0,
+   "fix_rate": 0.182,
+   "leak_rate": 0.364,
+   "own_accuracy": 0.889,
+   "eligible": false
+  }
+ ],
+ "finished": "2026-12-11T23:38:19+00:00"
+}
