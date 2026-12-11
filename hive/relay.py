@@ -41,7 +41,9 @@ MAX_AGE_S = 15 * 60
 MAX_QUESTION = 4000
 MAX_CONTEXT = 8000
 MAX_PER_HOUR = 20
-TYPES = ("ask", "status")
+TYPES = ("ask", "status", "decide", "note")
+QUEUED_TYPES = ("decide", "note")   # handled at the runner's next run, so they may wait hours
+MAX_QUEUED_AGE_S = 26 * 3600
 MODES = {"quick": 0, "hive": 0, "tank": 3}  # debate rounds per mode
 
 
@@ -50,7 +52,7 @@ def derive(secret_hex: str) -> dict:
     s = bytes.fromhex(secret_hex)
     h = lambda label: hmac.new(s, label.encode(), hashlib.sha256)
     return {"key": h("youeye-relay-key").digest(), "req": "yeh-" + h("req").hexdigest()[:32],
-            "resp": "yeh-" + h("resp").hexdigest()[:32]}
+            "resp": "yeh-" + h("resp").hexdigest()[:32], "notify": "yeh-" + h("notify").hexdigest()[:32]}
 
 
 def seal(keys: dict, payload: dict) -> str:
@@ -85,8 +87,8 @@ def _http(method: str, url: str, data: bytes | None = None, headers: dict | None
     raise RuntimeError("unreachable")
 
 
-def publish(topic: str, body: str):
-    _http("POST", f"{RELAY}/{topic}", body.encode(), {"Content-Type": "text/plain"})
+def publish(topic: str, body: str, headers: dict | None = None):
+    _http("POST", f"{RELAY}/{topic}", body.encode(), {"Content-Type": "text/plain", **(headers or {})})
 
 
 def poll(topic: str, since: str = "15m") -> list[dict]:
@@ -149,7 +151,8 @@ class Worker:
             return f"type not allowed: {req.get('type')!r}"
         if not isinstance(req.get("id"), str) or not re.fullmatch(r"[A-Za-z0-9_-]{8,64}", req["id"]):
             return "bad id"
-        if abs(time.time() - float(req.get("ts", 0))) > MAX_AGE_S:
+        age = MAX_QUEUED_AGE_S if req.get("type") in QUEUED_TYPES else MAX_AGE_S
+        if abs(time.time() - float(req.get("ts", 0))) > age:
             return "too old (or clock wrong)"
         if self.db.execute("SELECT 1 FROM seen WHERE id=?", (req["id"],)).fetchone():
             return "replayed id"
@@ -157,6 +160,13 @@ class Worker:
             return "too long"
         if req.get("type") == "ask" and (not str(req.get("question", "")).strip() or req.get("mode", "hive") not in MODES):
             return "ask needs a question and a mode of " + "/".join(MODES)
+        if req.get("type") == "decide":
+            if not isinstance(req.get("task"), int) or req.get("decision") not in ("approve", "deny", "send_back"):
+                return "decide needs a task number and a decision of approve/deny/send_back"
+            if not str(req.get("note", "")).strip() or len(str(req["note"])) > MAX_QUESTION:
+                return "decide needs a short note"
+        if req.get("type") == "note" and not (0 < len(str(req.get("text", "")).strip()) <= MAX_QUESTION):
+            return "note needs text"
         recent = self.db.execute("SELECT COUNT(*) FROM seen WHERE ts > ?", (time.time() - 3600,)).fetchone()[0]
         if recent >= MAX_PER_HOUR:
             return "rate limit: too many requests this hour"
@@ -203,6 +213,9 @@ def default_handler(req: dict) -> dict:
     from . import seats
     led = default_ledger()
     try:
+        if req["type"] in QUEUED_TYPES:
+            from . import inbox
+            return inbox.handle(req, led)
         if req["type"] == "status":
             last = next(iter(led.entries("backup", limit=1)), None)
             return {"members": seats.members(led), "leaderboard": led.leaderboard()[:10],

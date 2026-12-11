@@ -283,10 +283,16 @@ def decide(tid: int, approve: bool, by: str, note: str, *, final_text: str | Non
     task = load(tid, store)
     if task["state"] != "awaiting_approval":
         raise ValueError(f"task #{tid} is {task['state']}")
-    if approve:   # Claude and Manus check the final work together first (hive/final_review.py)
-        from . import final_review
+    from . import final_review
+    if approve and by != "creator":   # Claude and Manus check the final work together first (hive/final_review.py)
         task["final_review"] = final_review.clearance(f"work:{tid}", without_manus=without_manus,
                                                       store=reviews_store or final_review.STORE)
+    elif by == "creator":   # the creator's decision is final; record whether Claude and Manus had checked it
+        try:
+            task["final_review"] = {**final_review.clearance(f"work:{tid}", store=reviews_store or final_review.STORE),
+                                    "decided_by_creator": True}
+        except PermissionError as e:
+            task["final_review"] = {"decided_by_creator": True, "claude_manus": f"not cleared: {e}"}
     task.update(state="approved" if approve else "denied", decided_by=by, decision_note=note)
     if final_text is not None:
         task.update(final=final_text, improved_by=by)

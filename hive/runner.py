@@ -183,8 +183,20 @@ def once(minutes: float = 15, *, holder: str = "github-actions", root: Path = RO
                             resources.probe(rows, ledger=led).items() if isinstance(v, dict)}
             resources.save(rows)
             rep["warnings"] = resources.warnings(rows)
+            secret = None
+            try:   # the creator's decisions and notes from the phone come first: a send-back reopens work
+                from hive import inbox, relay
+                secret = relay.pairing_secret()
+                rep["phone_requests_applied"] = inbox.process(secret, led)
+            except Exception as e:  # noqa: BLE001 - recorded; the run continues
+                rep["phone_requests_applied"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
             done = work.run(ledger=led, max_tasks=5, max_seconds=max(60, minutes * 60 - (time.time() - t0) - 300))
             rep["work"] = [{"id": t["id"], "state": t["state"]} for t in done]
+            if secret:
+                try:
+                    rep["inbox"] = inbox.publish(secret, inbox.snapshot(ledger=led))
+                except Exception as e:  # noqa: BLE001
+                    rep["inbox"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
             led.add("evidence", f"Runner ({holder}): {len(done)} work tasks", body=json.dumps(rep, indent=1)[:20000],
                     division="infrastructure", actor="runner", actor_type="system", status="executed")
             cont = resources.continuity(ledger=led, root=root)

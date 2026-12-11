@@ -1,0 +1,85 @@
+import json
+
+from hive import inbox, relay, work
+from memory.ledger import Ledger
+
+SECRET = "ab" * 32
+
+
+def finished(store, led, title="Guide"):
+    t = work.add(title, "write it", "writing", ledger=led, store=store)
+    t.update(state="awaiting_approval", author="a", final="the work", final_by="a", round=1,
+             reviews=[{"reviewer": "b", "stage": "peers", "round": 1, "verdict": "approve", "notes": "good"}])
+    work.save(t, store)
+    return t
+
+
+def test_snapshot_shows_work_reviews_and_missing_final_review(tmp_path):
+    led = Ledger(tmp_path / "l.sqlite")
+    finished(tmp_path / "w", led)
+    snap = inbox.snapshot(tmp_path / "w", led, reviews=tmp_path / "r")
+    [p] = snap["pending"]
+    assert p["work"] == "the work" and p["reviews"][0]["verdict"] == "approve"
+    assert p["final_review"]["checked"] is False and "not checked" in p["final_review"]["text"]
+    led.close()
+
+
+def test_creator_decisions_are_final_and_recorded_as_human(tmp_path):
+    led = Ledger(tmp_path / "l.sqlite")
+    a = finished(tmp_path / "w", led, "A")
+    b = finished(tmp_path / "w", led, "B")
+    c = finished(tmp_path / "w", led, "C")
+    req = {"type": "decide", "id": "x" * 10, "decision": "approve", "task": a["id"], "note": "looks right"}
+    out = inbox.handle(req, led, store=tmp_path / "w", reviews=tmp_path / "r")
+    assert out["state"] == "approved"                       # no Claude/Manus review needed for the creator
+    ta = work.load(a["id"], tmp_path / "w")
+    assert ta["decided_by"] == "creator" and "not cleared" in ta["final_review"]["claude_manus"]
+    appr = led.entries("approval")[0]
+    assert appr.actor == "creator" and appr.actor_type == "human"
+    inbox.handle({**req, "decision": "deny", "task": b["id"]}, led, store=tmp_path / "w", reviews=tmp_path / "r")
+    assert work.load(b["id"], tmp_path / "w")["state"] == "denied"
+    inbox.handle({**req, "decision": "send_back", "task": c["id"], "note": "add sources"}, led, store=tmp_path / "w")
+    tc = work.load(c["id"], tmp_path / "w")
+    assert tc["state"] == "open" and tc["feedback"] == ["add sources"]
+    n = inbox.handle({"type": "note", "id": "y" * 10, "text": "focus on storage next"}, led)
+    assert led.get(n["entry"]).actor == "creator"
+    led.close()
+
+
+def test_relay_accepts_queued_decisions_hours_later_but_validates_them(tmp_path):
+    import time
+    w = relay.Worker(SECRET, handler=lambda r: {"ok": True}, state=tmp_path / "s.sqlite")
+    base = {"type": "decide", "id": "abcdefghij", "ts": time.time() - 5 * 3600, "task": 1, "decision": "approve",
+            "note": "ok"}
+    assert w.check(base) is None                            # 5 hours old is fine for a queued decision
+    assert "too old" in w.check({**base, "ts": time.time() - 30 * 3600})
+    assert "decision" in w.check({**base, "decision": "delete everything"})
+    assert "note" in w.check({**base, "note": " "})
+    assert "too old" in w.check({"type": "ask", "id": "abcdefghij", "ts": time.time() - 3600, "question": "q",
+                                 "mode": "hive"})          # live questions keep the 15-minute window
+
+
+class FakeApi:
+    def __init__(self):
+        self.uploads = []
+
+    def space_info(self, space):
+        return type("I", (), {"private": True})()
+
+    def upload_file(self, **kw):
+        self.uploads.append(kw)
+
+
+def test_publish_seals_uploads_only_changes_and_notifies_new_items(tmp_path, monkeypatch):
+    sent = []
+    monkeypatch.setattr(relay, "publish", lambda topic, body, headers=None: sent.append((topic, body, headers)))
+    api, st = FakeApi(), tmp_path / "st.json"
+    snap = {"type": "inbox", "ts": 1, "pending": [{"id": 2, "title": "secret title"}]}
+    r1 = inbox.publish(SECRET, snap, api=api, state=st)
+    assert r1 == {"changed": True, "notified": True}
+    blob = api.uploads[0]["path_or_fileobj"].getvalue().decode()
+    assert "secret title" not in blob                       # sealed
+    assert relay.unseal(relay.derive(SECRET), blob)["pending"][0]["title"] == "secret title"
+    assert sent[0][1] == "1 decision waiting for you" and "secret" not in json.dumps(sent)
+    r2 = inbox.publish(SECRET, {**snap, "ts": 2}, api=api, state=st)
+    assert r2 == {"changed": False, "notified": False} and len(api.uploads) == 1 and len(sent) == 1
