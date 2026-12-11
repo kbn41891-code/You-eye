@@ -83,3 +83,13 @@ def test_publish_seals_uploads_only_changes_and_notifies_new_items(tmp_path, mon
     assert sent[0][1] == "1 decision waiting for you" and "secret" not in json.dumps(sent)
     r2 = inbox.publish(SECRET, {**snap, "ts": 2}, api=api, state=st)
     assert r2 == {"changed": False, "notified": False} and len(api.uploads) == 1 and len(sent) == 1
+
+
+def test_count_drop_is_published_quietly(tmp_path, monkeypatch):
+    sent = []
+    monkeypatch.setattr(relay, "publish", lambda topic, body, headers=None: sent.append((body, headers)))
+    api, st = FakeApi(), tmp_path / "st.json"
+    inbox.publish(SECRET, {"type": "inbox", "ts": 1, "pending": [{"id": 2}]}, api=api, state=st)
+    inbox.publish(SECRET, {"type": "inbox", "ts": 2, "pending": []}, api=api, state=st)
+    assert sent[0][1]["Priority"] == "4" and sent[1] == ("No decisions waiting", sent[1][1])
+    assert sent[1][1]["Priority"] == "1"

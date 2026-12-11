@@ -114,10 +114,12 @@ def publish(secret: str, snap: dict, *, api=None, state=None, notify=True) -> di
         st["digest"] = digest
     ids = sorted(p["id"] for p in snap["pending"])
     new = [i for i in ids if i not in st.get("notified_ids", [])]
-    if notify and new:
-        n = len(ids)
-        ntfy_publish(keys["notify"], f"{n} decision{'s' if n != 1 else ''} waiting for you",
-                     {"Title": "Hive", "Click": APP_URL, "Tags": "bee"})
+    n = len(ids)
+    if notify and (new or n != len(st.get("notified_ids", []))):
+        # Every change of the count goes out (the widget shows it); only new work makes the phone buzz.
+        text = f"{n} decision{'s' if n != 1 else ''} waiting for you" if n else "No decisions waiting"
+        ntfy_publish(keys["notify"], text, {"Title": "Hive", "Click": APP_URL, "Tags": "bee",
+                                            "Priority": "4" if new else "1"})
         out["notified"] = True
     st["notified_ids"] = ids
     _save_state(st, state)

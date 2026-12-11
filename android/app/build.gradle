@@ -1,0 +1,26 @@
+plugins { id "com.android.application" }
+
+android {
+    namespace "com.youeye.hive"
+    compileSdk 35
+    defaultConfig {
+        applicationId "com.youeye.hive"
+        minSdk 26
+        targetSdk 35
+        versionCode (System.getenv("VERSION_CODE") ?: "1").toInteger()
+        versionName "1." + (System.getenv("VERSION_CODE") ?: "1")
+    }
+    signingConfigs {
+        release {
+            // The signing key lives in the creator's private Hugging Face dataset, never in git.
+            storeFile file(System.getenv("KEYSTORE") ?: "missing.jks")
+            storePassword System.getenv("KEYSTORE_PASS") ?: ""
+            keyAlias "hive"
+            keyPassword System.getenv("KEYSTORE_PASS") ?: ""
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.release }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
