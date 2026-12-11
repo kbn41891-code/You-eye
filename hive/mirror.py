@@ -53,19 +53,38 @@ def inventory(repo: Path) -> dict:
         sha, ref = line.split(" ", 1)
         if ref.endswith("/HEAD"):
             continue
-        name = ref.replace("refs/remotes/origin/", "branch:").replace("refs/heads/", "branch:").replace("refs/tags/", "tag:")
+        name = (ref.replace("refs/remotes/origin/", "branch:").replace("refs/heads/", "branch:")
+                .replace("refs/tags/", "tag:").replace("refs/keep/", "keep:"))
         refs.setdefault(name, sha)
     commits = int(_git(repo, "rev-list", "--all", "--count").strip() or 0)
     return {"refs": dict(sorted(refs.items())), "commits": commits}
 
 
+def keep_worktrees(root: Path = ROOT) -> list[str]:
+    """Staged work (BADE builds, upgrades awaiting review) lives in worktrees on detached commits that no branch
+    points to; a bundle of branches would silently leave it out (found by the first recovery rehearsal).
+    Give each such commit a ref under refs/keep/, so it is copied and restored too."""
+    kept = []
+    for block in _git(root, "worktree", "list", "--porcelain", check=False).split("\n\n"):
+        lines = block.splitlines()
+        head = next((x.split()[1] for x in lines if x.startswith("HEAD ")), None)
+        if head and "detached" in lines:   # on a branch: already copied with the branch
+            sha = head
+            if _git(root, "cat-file", "-t", sha, check=False).strip() == "commit":
+                _git(root, "update-ref", f"refs/keep/{sha[:12]}", sha, check=False)
+                kept.append(sha)
+    return kept
+
+
 def bundle(root: Path = ROOT) -> tuple[bytes, dict]:
+    keep_worktrees(root)
     with tempfile.TemporaryDirectory() as d:
         f = Path(d) / "repo.bundle"
         _git(root, "bundle", "create", str(f), "--all")
         data = f.read_bytes()
     inv = inventory(root)
-    return data, {"sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data), **inv,
+    branch = _git(root, "rev-parse", "--abbrev-ref", "HEAD", check=False).strip()
+    return data, {"branch": branch if branch != "HEAD" else None, "sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data), **inv,
                   "made": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
 
 
@@ -126,6 +145,8 @@ def run(root: Path = ROOT, *, ledger=None, local_only: bool = False, force: bool
     from memory.backup import backup_store, fetch_fresh
     from storage.store import ObjectStore, object_key
     report = {"fetch": refresh(root)}
+    if not local_only:
+        report["carried_over"] = carry_over(root)
     data, meta = bundle(root)
     if not local_only and not force:
         try:   # nothing new since the last checked copy: do not store the same history again
@@ -161,6 +182,8 @@ def run(root: Path = ROOT, *, ledger=None, local_only: bool = False, force: bool
                                 commit_message="code mirror")
             api.upload_file(path_or_fileobj=json.dumps(meta, indent=1).encode(), path_in_repo=PLAIN_META,
                             repo_id=repo, repo_type="dataset", commit_message="code mirror inventory")
+            api.upload_file(path_or_fileobj=(root / "scripts" / "recover.py").read_bytes(), path_in_repo="mirror/recover.py",
+                            repo_id=repo, repo_type="dataset", commit_message="recovery script")
             checks["huggingface (plain path)"] = verify(meta)
         except Exception as e:   # noqa: BLE001
             checks["huggingface (plain path)"] = f"failed: {type(e).__name__}: {str(e)[:160]}"
@@ -177,6 +200,27 @@ def run(root: Path = ROOT, *, ledger=None, local_only: bool = False, force: bool
             ledger.set_status(e.id, "verified", "every copy cloned, fsck-clean, all branches and tags matched",
                               actor="restore-check", actor_type="system")
     return report
+
+
+def carry_over(root: Path = ROOT) -> int:
+    """Staged work kept in the previous copy (refs/keep/) but not on this machine (e.g. the scheduled runner,
+    which never had those worktrees) is fetched from that copy, so a new copy never drops it."""
+    try:
+        api, repo = _hf()
+        with tempfile.TemporaryDirectory() as d:
+            last = json.loads(Path(api.hf_hub_download(repo, PLAIN_META, repo_type="dataset", local_dir=d,
+                                                       force_download=True)).read_text())
+            have = inventory(root)["refs"]
+            need = [k for k in last.get("refs", {}) if k.startswith("keep:") and k not in have]
+            if not need:
+                return 0
+            p = Path(api.hf_hub_download(repo, PLAIN_BUNDLE, repo_type="dataset", local_dir=d, force_download=True))
+            b = Path(d) / "prev.bundle"
+            b.write_bytes(decode(p.read_bytes()))
+            _git(root, "fetch", "-q", str(b), "+refs/keep/*:refs/keep/*", check=False)
+            return len(need)
+    except Exception:   # noqa: BLE001 - nothing to carry over (first copy, or unreachable): reported as 0
+        return 0
 
 
 def verify(expected: dict | None = None) -> str:
