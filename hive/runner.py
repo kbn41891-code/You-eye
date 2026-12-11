@@ -127,8 +127,13 @@ def restore_all(root: Path = ROOT, store=None) -> dict:
     manifest = mem / "backups.sqlite"
     own = store is None
     if own:
-        if not manifest.exists():
-            ObjectStore.recover(manifest, [LocalBackend("backup-local", mem / "backups"), _backend()]).close()
+        # Always start from the NEWEST backup index on any back end: another writer (the runner, or a
+        # session in another container) may have backed up since this copy's index was written.
+        newest = mem / "backups.newest.sqlite"
+        ObjectStore.recover(newest, [LocalBackend("backup-local", mem / "backups"), _backend()]).close()
+        if manifest.exists():
+            manifest.rename(mem / f"backups.sqlite.before-sync-{time.strftime('%Y%m%dT%H%M%S')}")
+        newest.rename(manifest)
         store = backup.backup_store(root)
     try:
         names = [n for (n,) in store.db.execute("SELECT DISTINCT name FROM records ORDER BY name")]
@@ -184,6 +189,8 @@ def once(minutes: float = 15, *, holder: str = "github-actions", root: Path = RO
                     division="infrastructure", actor="runner", actor_type="system", status="executed")
             cont = resources.continuity(ledger=led, root=root)
             rep["at_risk"] = [r for r in cont["at_risk"] if "git" not in r]  # the workflow commits after this
+            from memory import backup
+            backup.run(root)   # one more copy so the continuity entry itself is not lost (no new entry if unchanged)
         finally:
             led.close()
         rep["outcome"] = "ok" if not rep["at_risk"] else "ok with risks"
