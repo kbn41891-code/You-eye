@@ -71,8 +71,10 @@ final class Hive {
         return true;
     }
 
-    static PendingIntent openHive(Context c, String fragment, int code) {
-        Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(APP_URL + fragment)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+    /** Opens the full-screen hive app; action "inbox" opens Decisions, "type" puts the cursor in the bar. */
+    static PendingIntent openHive(Context c, String action, int code) {
+        Intent i = new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        if (action != null && !action.isEmpty()) i.putExtra("action", action);
         return PendingIntent.getActivity(c, code, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
     }
 
@@ -83,8 +85,8 @@ final class Hive {
                 .setSmallIcon(R.drawable.ic_stat_hive)
                 .setContentTitle("Hive")
                 .setContentText(text)
-                .setContentIntent(openHive(c, "#inbox", 1))
-                .addAction(new Notification.Action.Builder(null, "Review", openHive(c, "#inbox", 2)).build())
+                .setContentIntent(openHive(c, "inbox", 1))
+                .addAction(new Notification.Action.Builder(null, "Review", openHive(c, "inbox", 2)).build())
                 .setAutoCancel(true)
                 .build();
         nm.notify(1, n);
@@ -98,19 +100,18 @@ final class Hive {
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget);
         String status;
         if (topic(c) == null) {
-            status = "Tap here to pair with your hive";
-            Intent pair = new Intent(c, PairActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            v.setOnClickPendingIntent(R.id.status, PendingIntent.getActivity(c, 3, pair, PendingIntent.FLAG_IMMUTABLE));
+            status = "Open the Hive app once to connect";
+            v.setOnClickPendingIntent(R.id.status, openHive(c, "", 3));
         } else {
             int n = p.getInt("count", 0);
             long checked = p.getLong("checked", 0);
             String when = checked == 0 ? "" : " · " + DateFormat.getTimeInstance(DateFormat.SHORT).format(new Date(checked));
             status = (n > 0 ? "🔔 " + n + " decision" + (n == 1 ? "" : "s") + " waiting" : "✓ Nothing waiting")
                     + (p.getString("error", null) != null ? " · offline" : when);
-            v.setOnClickPendingIntent(R.id.status, openHive(c, "#inbox", 4));
+            v.setOnClickPendingIntent(R.id.status, openHive(c, "inbox", 4));
         }
         v.setTextViewText(R.id.status, status);
-        v.setOnClickPendingIntent(R.id.bar, openHive(c, "", 5));
+        v.setOnClickPendingIntent(R.id.bar, openHive(c, "type", 5));
         v.setOnClickPendingIntent(R.id.title, openHive(c, "", 6));
         m.updateAppWidget(ids, v);
     }
