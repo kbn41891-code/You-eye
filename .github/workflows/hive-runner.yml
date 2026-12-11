@@ -12,7 +12,7 @@ name: hive-runner
 
 on:
   schedule:
-    - cron: "17 */8 * * *"      # three times a day
+    - cron: "17 */4 * * *"      # six times a day (about 5 min each: well inside the free minutes)
   workflow_dispatch: {}
 
 permissions:
