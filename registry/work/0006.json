@@ -1,7 +1,7 @@
 {
  "id": 6,
- "title": "Let Manus read material longer than 15,000 characters",
- "brief": "hive/manus.py cuts prompts at 15,000 characters, so Manus reviewed only part of the trial material and of upgrade #2. Find from Manus's API documentation how to give it long material (file attachments, uploads, several messages). Produce a concrete design: the calls, limits, credit cost, and how to confirm Manus saw everything (for example, asking it to quote the last line). Judged on: cited documentation and a check that would catch truncation.",
+ "title": "Check the fix that lets Manus read long material (attached as a file)",
+ "brief": "Claude implemented this on 2026-12-11 (hive/manus.py message_content): material over 15,000 characters now goes whole as an attached file, per Manus's official API docs (text capped near 5,000 tokens; inline files up to 20 MB). Review the change for anything that could still lose material or cost extra credits, and say how to confirm on the next real long Manus review that Manus read the END of the material (for example, ask it to quote the last line). Judged on: concrete risks with line references, and a verification step that would catch a silent cut.",
  "division": "reasoning",
  "files": [],
  "state": "open",
