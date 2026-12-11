@@ -6,11 +6,11 @@
   "category": "compute_cpu",
   "temporary": true,
   "capacity": {
-   "cpus": 4,
-   "ram_gb": 16.9,
-   "ram_available_gb": 16.3,
-   "disk_free_gb": 18.3,
-   "disk_total_gb": 270.6
+   "cpus": 2,
+   "ram_gb": 8.3,
+   "ram_available_gb": 7.4,
+   "disk_free_gb": 14.7,
+   "disk_total_gb": 76.9
   },
   "performance": "unknown",
   "access": "the development session itself",
@@ -24,7 +24,7 @@
   "replacement": "next session's container (re-clone; restore .memory from backups; re-download public weights)",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-11T07:20:17Z",
+  "measured_at": "2026-12-11T17:45:42Z",
   "sources": [
    "measured by probe"
   ],
@@ -55,7 +55,7 @@
   "sources": [
    "Kaggle API /kernels/quota (measured by probe)"
   ],
-  "notes": "unknown"
+  "notes": "probe failed 2026-12-11T17:45:42Z: RuntimeError: Kaggle /kernels/quota: HTTP 401 b'{\"code\":401,\"message\":\"Unauthenticated\"}'"
  },
  {
   "id": "hf-datasets",
@@ -80,7 +80,7 @@
   "replacement": "GitHub repository for small files; other providers need the creator's accounts",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-11T06:36:08Z",
+  "measured_at": "2026-12-11T17:45:42Z",
   "sources": [
    "storage/hf_backend.py docstring",
    "backup restore checks in the ledger"
@@ -114,7 +114,7 @@
   "sources": [
    "used every session"
   ],
-  "notes": "GitHub Actions minutes are not used yet (always-on runner awaits the creator's decision)"
+  "notes": "probe failed 2026-12-11T17:45:42Z: CalledProcessError: Command '['gh', 'api', 'repos/kbn41891-code/You-eye', '--jq', '.size']' returned non-zero exit status 4."
  },
  {
   "id": "gemini-free",
@@ -135,7 +135,7 @@
   "replacement": "groq-free, openrouter-free, local GGUF models",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-11T04:18:16Z",
+  "measured_at": "2026-12-11T17:45:43Z",
   "sources": [
    "live use; quota errors recorded in work_cooldown.json"
   ],
@@ -162,13 +162,13 @@
   "replacement": "gemini-free, openrouter-free",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-11T04:18:16Z",
+  "measured_at": "2026-12-11T17:45:43Z",
   "sources": [
    "onboarding connection check"
   ],
   "notes": "unknown",
   "key_check": "ok (HTTP 200)",
-  "key_source": "proxy"
+  "key_source": "environment"
  },
  {
   "id": "openrouter-free",
@@ -189,13 +189,13 @@
   "replacement": "gemini-free, groq-free",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-11T04:18:18Z",
+  "measured_at": "2026-12-11T17:45:44Z",
   "sources": [
    "onboarding connection check"
   ],
   "notes": "unknown",
   "key_check": "ok (HTTP 200)",
-  "key_source": "proxy",
+  "key_source": "environment",
   "free_model_call": "ok",
   "free_model": "meta/muse-ember-1.1:free"
  },
@@ -227,7 +227,7 @@
   "sources": [
    "Manus API usage.availableCredits (measured by probe)"
   ],
-  "notes": "unknown"
+  "notes": "probe failed 2026-12-11T17:45:42Z: RuntimeError: Manus /v2/usage.availableCredits: {'code': '401', 'message': '{\"error\":{\"code\":\"unauthenticated\",\"message\":\"invalid api key\"},\"ok\":false,\"request_id\":\"799be6ab-"
  },
  {
   "id": "local-models",
@@ -236,9 +236,9 @@
   "category": "model_access",
   "temporary": true,
   "capacity": {
-   "models": 17,
-   "files": 74,
-   "gb": 44.0
+   "models": 0,
+   "files": 0,
+   "gb": 0.0
   },
   "performance": "unknown",
   "access": "llama.cpp on the container CPU",
@@ -252,7 +252,7 @@
   "replacement": "re-download from the source repositories recorded in the registry",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-11T07:20:17Z",
+  "measured_at": "2026-12-11T17:45:42Z",
   "sources": [
    "measured by probe"
   ],

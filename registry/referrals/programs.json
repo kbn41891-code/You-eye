@@ -77,19 +77,19 @@
   },
   {
    "bonus": "$10 Canva credit for both inviter and invitee after first purchase",
-   "checked": 1797000012.6245313,
+   "checked": 1797011144.9973996,
    "found": 1797000003.6033335,
    "found_by": "hive search: referral program you and your friend both get free credits",
    "name": "Canva",
    "quote": "When a friend signs up with your link and makes their first purchase, you both get $10 in Canva credits.",
    "site": "canva.com",
-   "status": "candidate",
+   "status": "rejected",
    "terms_url": "https://www.canva.com/referral",
-   "why": "could not open the terms page: HTTPError"
+   "why": "the bonus needs the friend to pay or subscribe: not a free sign-up bonus"
   },
   {
    "bonus": "$15 credit for each after the invited user becomes a paid subscriber",
-   "checked": 1797000012.6245313,
+   "checked": 1797011144.9973996,
    "found": 1797000003.6033335,
    "found_by": "hive search: referral program you and your friend both get free credits",
    "name": "Figma",
@@ -113,15 +113,15 @@
   },
   {
    "bonus": "$20 credit for each after the referral\u2019s first paid workflow",
-   "checked": 1797000012.6245313,
+   "checked": 1797011144.9973996,
    "found": 1797000003.6033335,
    "found_by": "hive search: referral program you and your friend both get free credits",
    "name": "Zapier",
    "quote": "Both you and the person you refer will receive $20 in credit after they complete their first paid workflow.",
    "site": "zapier.com",
-   "status": "candidate",
+   "status": "rejected",
    "terms_url": "https://zapier.com/referrals",
-   "why": "could not open the terms page: HTTPError"
+   "why": "the bonus needs the friend to pay or subscribe: not a free sign-up bonus"
   },
   {
    "bonus": "$50 credit added to both accounts when the friend signs up and uses Sidekick",
@@ -150,15 +150,15 @@
   },
   {
    "bonus": "Automatic subscription credits for both the referrer and the referred user",
-   "checked": 1797000012.6245313,
+   "checked": 1797011144.9973996,
    "found": 1797000012.6245313,
    "found_by": "hive search: referral program both get account credit when friend signs up",
    "name": "Practice Better",
    "quote": "When your friend signs up and maintains a paid subscription for at least 31 days, you and your referral receive automatic credits that apply to future subscription payments.",
    "site": "practicebetter.io",
-   "status": "candidate",
+   "status": "rejected",
    "terms_url": "https://help.practicebetter.io/hc/en-us/articles/39775414603675-Practice-Better-s-Customer-Advocate-Referral-Program",
-   "why": "could not open the terms page: HTTPError"
+   "why": "the bonus needs the friend to pay or subscribe: not a free sign-up bonus"
   },
   {
    "bonus": "Free call credits awarded to both the inviter and the invited friend",

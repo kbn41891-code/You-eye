@@ -1,10 +1,10 @@
 {
  "2026-12": {
-  "minutes": 18.0,
-  "runs": 7,
+  "minutes": 20.0,
+  "runs": 8,
   "last": {
-   "at": "2026-12-11T13:53:44Z",
-   "outcome": "skipped: claude-session holds the writer lock until 17:26 UTC"
+   "at": "2026-12-11T17:46:18Z",
+   "outcome": "failed: PermissionError: [Errno 13] Permission denied: '/root/models/ibm-granite__granite-4.0-h-micro-GGUF/granite-4.0-h-micro-Q4_K_M.gguf'"
   }
  }
 }
