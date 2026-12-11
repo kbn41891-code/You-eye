@@ -68,8 +68,48 @@ def next_item(hours: float = 2.5) -> dict | None:
         r = kaggle_gpu.activate(it["repo"], 4096, hours, ledger=led)
     else:
         r = kaggle_gpu.activate_kind(it["repo"], it["kind"], hours, ledger=led)
+    if not r.get("passed") and not it.get("gguf") and too_big(r.get("summary") or ""):
+        retry = larger_route(it)
+        led.add("note", f"Too big for the first route: {it['repo']}" + (f"; retrying as {retry}" if retry else
+                "; no GGUF build found, waiting for bigger hardware"), division="training",
+                actor="hive.recruit_queue", actor_type="system",
+                body="Creator, 2026-12-11: never reject a model just because it is bigger than our system; find a way.")
     return {"repo": it["repo"], "kind": it["kind"], "passed": r.get("passed"), "summary": r.get("summary"),
             "seat": led.seats().get(it["repo"])}
+
+
+TOO_BIG = ("out of memory", "dispatched on the cpu", "not enough gpu", "cuda error: out", "too big")
+
+
+def too_big(summary: str) -> bool:
+    return any(k in summary.lower() for k in TOO_BIG)
+
+
+def larger_route(it: dict) -> str | None:
+    """A model that did not fit loaded whole on the GPUs gets a second route: a GGUF build run with llama.cpp,
+    which splits layers across both GPUs and can spill the rest to the 29 GB of RAM. Returns the GGUF repo queued,
+    or None (then the model waits in hardware_wanted until the hive finds bigger hardware)."""
+    from huggingface_hub import HfApi
+    name = it["repo"].split("/")[-1]
+    found = None
+    try:
+        for pub in ("unsloth", "bartowski", "mradermacher"):
+            ids = [m.id for m in HfApi().list_models(author=pub, search=name, limit=10)]
+            if f"{pub}/{name}-GGUF" in ids:
+                found = f"{pub}/{name}-GGUF"
+                break
+    except Exception:   # noqa: BLE001 - no network: the model waits for hardware instead of being dropped
+        found = None
+    q = json.loads(QUEUE.read_text())
+    for i in q["items"]:
+        if i["repo"] == it["repo"]:
+            if found:
+                i["gguf"] = found
+                i["note"] = f"retry as {found}: the first route ran out of GPU memory"
+            else:
+                i["hardware_wanted"] = "more GPU memory than 2x T4 (30 GB)"
+    QUEUE.write_text(json.dumps(q, indent=1))
+    return found
 
 
 AUTO_KINDS = {"reasoning": "text", "vision": "vision"}

@@ -47,7 +47,9 @@
    "repo": "internlm/Sage-Evolve-35B",
    "kind": "text",
    "why": "newest strong reasoning model (2026-12-08); big-model council candidate",
-   "added": "2026-12-11 (creator: continuous tryouts, fill more seats)"
+   "added": "2026-12-11 (creator: continuous tryouts, fill more seats)",
+   "gguf": "bartowski/Sage-Evolve-35B-GGUF",
+   "note": "2026-12-11: 4-bit transformers load did not split across both T4s (\"dispatched on the CPU\"); retried as GGUF with llama.cpp across both GPUs (creator: do not reject models for being bigger than our system)"
   },
   {
    "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
