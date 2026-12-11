@@ -168,6 +168,11 @@ def snapshot(store=None, ledger=None, reviews=None) -> dict:
     snap = {"type": "inbox", "ts": time.time(), "pending": pending(store, reviews)}
     snap["alerts"] = alerts(snap["pending"], ledger)
     snap["activity"] = activity(store)
+    try:   # invite programs the hive has confirmed (both people get a bonus), shown in the app's invites sheet
+        from . import referrals
+        snap["referrals"] = referrals.confirmed()
+    except Exception:   # noqa: BLE001
+        snap["referrals"] = []
     try:
         snap["resources"] = low_resources()
     except Exception as e:  # noqa: BLE001 - a missing registry must not stop the inbox

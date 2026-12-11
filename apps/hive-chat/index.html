@@ -205,6 +205,7 @@
   <h2>Share my invites <button class="x" type="button">Close</button></h2>
   <p class="note">Add each invite link where you both get credits (Manus and any others). Then one share sends them all:
   the person gets one page with a button for each sign-up. Your links stay on this phone and inside the shared link only.</p>
+  <div id="inv-found"></div>
   <div id="inv-list"></div>
   <input id="inv-name" placeholder="Service name, e.g. Manus" style="width:100%;margin-top:8px;padding:12px;border-radius:12px;border:0;background:var(--surface2);color:var(--text)">
   <input id="inv-url" placeholder="Your invite link (https://…)" inputmode="url" style="width:100%;margin-top:8px;padding:12px;border-radius:12px;border:0;background:var(--surface2);color:var(--text)">
@@ -846,6 +847,7 @@ if (typeof module !== "undefined") module.exports = HIVE;
   $("proj").onclick = () => open("s-projects");
 
   function renderSheet(id) {
+    if (id === "s-invites" && typeof renderInvites === "function") renderInvites();
     if (id === "s-rules") { for (const k of ["goals", "req", "never", "budget", "style"]) $(`r-${k}`).value = rules[k] || ""; }
     if (id === "s-keys") {
       for (const k of ["gemini", "groq", "openrouter"]) $(`k-${k}`).value = keys[k] || "";
@@ -1101,7 +1103,17 @@ if (typeof module !== "undefined") module.exports = HIVE;
   // Invites (creator, 2026-12-11): one share carries every invite link; the public page shows a button for each.
   const INVITE_PAGE = "https://kory9366-youeye-invite.static.hf.space/";
   let invites = store.get("hive.invites", []);
+  // Programs the hive has confirmed from each service's own terms page (both people get a bonus).
+  function renderFound() {
+    const found = (box && box.referrals) || [], mine = new Set(invites.map(v => { try { return new URL(v.u).hostname.replace(/^www\./, ""); } catch { return ""; } }));
+    $("inv-found").innerHTML = found.length ? `<p class="note"><b>Found by the hive: both people get a bonus</b> (checked on each service's own terms page)</p>`
+      + found.map(f => { const have = [...mine].some(h => h === f.site || h.endsWith("." + f.site));
+          return `<div class="mind"><b>${esc(f.name)}</b> ${have ? "✓ in your invites" : ""}<br><small>${esc(f.bonus || "")}</small><br>`
+            + (have ? "" : `<a href="${esc(f.signup_url || "https://" + f.site)}" target="_blank" rel="noopener">Sign up, then copy your invite link and add it below</a>`)
+            + ` · <a href="${esc(f.terms_url || "")}" target="_blank" rel="noopener">terms</a></div>`; }).join("") : "";
+  }
   function renderInvites() {
+    renderFound();
     $("inv-list").innerHTML = invites.length ? invites.map((v, i) => `<div class="mind"><b>${esc(v.n)}</b> <small>${esc(v.u)}</small>
       <button type="button" data-del="${i}" style="float:right">Remove</button></div>`).join("") : `<p class="note">No invites yet.</p>`;
     $("inv-list").querySelectorAll("[data-del]").forEach(b => b.onclick = () => { invites.splice(+b.dataset.del, 1); store.set("hive.invites", invites); renderInvites(); });

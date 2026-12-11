@@ -195,6 +195,13 @@ def once(minutes: float = 15, *, holder: str = "github-actions", root: Path = RO
                 rep["fed"] = feeder.top_up(ledger=led)["added"]
             except Exception as e:   # noqa: BLE001
                 rep["fed"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
+            try:   # keep finding invite programs where both people get a bonus (weekly; confirmed from official pages)
+                from hive import referrals
+                d = referrals.load()
+                rep["referrals"] = {k: v for k, v in referrals.discover(d, ledger=led).items() if k != "programs"}
+                referrals.save(d)
+            except Exception as e:   # noqa: BLE001
+                rep["referrals"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
             done = work.run(ledger=led, max_tasks=8, max_seconds=max(60, minutes * 60 - (time.time() - t0) - 300))
             rep["work"] = [{"id": t["id"], "state": t["state"]} for t in done]
             if secret:
