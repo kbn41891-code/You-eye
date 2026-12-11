@@ -20,18 +20,31 @@ for t in 5 15 30 45; do
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
   adb shell cat /sdcard/ui.xml > "$OUT/ui-$t.xml" 2>/dev/null
   adb exec-out screencap -p > "$OUT/screen-$t.png" 2>/dev/null
-  if grep -qiE "Hive (isn.t responding|keeps stopping|has stopped)" "$OUT/ui-$t.xml"; then echo "at ${t}s: Hive dialog on screen"; fail=1; fi
+  if grep -qiE "Hive (isn.t responding|keeps stopping|has stopped)" "$OUT/ui-$t.xml"; then echo "at ${t}s: Hive dialog on screen"; fail=1
+  elif grep -qiE "isn.t responding" "$OUT/ui-$t.xml"; then
+    # The emulator's own system or another app froze (seen on slow CI machines): tap Wait, bring Hive back.
+    echo "at ${t}s: $(grep -oiE 'text="[^"]*isn.t responding"' "$OUT/ui-$t.xml" | head -1) (not Hive): tapping Wait"
+    b=$(grep -oE 'text="Wait"[^>]*bounds="\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]"' "$OUT/ui-$t.xml" | grep -oE '[0-9]+' | tail -4 | tr '\n' ' ')
+    set -- $b; [ $# = 4 ] && adb shell input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 ))
+    sleep 3; adb shell am start -n com.youeye.hive/.MainActivity >/dev/null 2>&1
+  fi
 done
+# Final look after any system dialogs were dismissed.
+sleep 10
+adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
+adb shell cat /sdcard/ui.xml > "$OUT/ui-final.xml" 2>/dev/null
+adb exec-out screencap -p > "$OUT/screen-final.png" 2>/dev/null
+grep -qiE "Hive (isn.t responding|keeps stopping|has stopped)" "$OUT/ui-final.xml" && { echo "final: Hive dialog on screen"; fail=1; }
 adb shell pidof com.youeye.hive > "$OUT/pid.txt" 2>&1
 adb shell dumpsys activity exit-info com.youeye.hive > "$OUT/exit-info.txt" 2>&1
 adb logcat -d > "$OUT/logcat.txt"
 grep -E "FATAL EXCEPTION|ANR in com.youeye|AndroidRuntime" "$OUT/logcat.txt" | head -80 > "$OUT/problems.txt"
 cat "$OUT/start.txt"; echo "--- pid:"; cat "$OUT/pid.txt"; echo "--- problems:"; cat "$OUT/problems.txt"
-echo "--- last screen text:"; grep -oE 'text="[^"]+"' "$OUT/ui-45.xml" | head -20
+echo "--- last screen text:"; grep -oE 'text="[^"]+"' "$OUT/ui-final.xml" | head -20
 grep -qE "FATAL EXCEPTION|ANR in com.youeye" "$OUT/logcat.txt" && fail=1
 grep -q "reason=6 (ANR)\|reason=4 (APP CRASH" "$OUT/exit-info.txt" && { echo "exit-info records an ANR or crash"; fail=1; }
 [ -s "$OUT/pid.txt" ] || { echo "app not running"; fail=1; }
 # Our own screen must be showing: the splash ("version"), the Hugging Face page, or the hive app.
-grep -qE 'package="com.youeye.hive"' "$OUT/ui-45.xml" || { echo "Hive's screen is not in front"; fail=1; }
+grep -qE 'package="com.youeye.hive"' "$OUT/ui-final.xml" || { echo "Hive's screen is not in front"; fail=1; }
 [ $fail = 0 ] || { echo "APP CRASHED, FROZE OR IS NOT SHOWING"; exit 1; }
 echo "app is running and showing its own screen"
