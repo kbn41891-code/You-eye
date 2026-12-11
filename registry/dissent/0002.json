@@ -1,0 +1,26 @@
+{
+ "id": 2,
+ "subject": "upgrade:2:council",
+ "category": "council",
+ "about": "Blank-image detector for recruit image tests",
+ "asked": "2026-12-11T05:55:44Z",
+ "positions": {
+  "openrouter:nvidia/nemotron-3.5-super-vl:free": {
+   "position": "foundation:A+top:A",
+   "at": "2026-12-11T05:55:44Z",
+   "result": "wrong"
+  },
+  "gemini/gemini-3.8-flash": {
+   "position": "foundation:A+top:A",
+   "at": "2026-12-11T05:55:44Z",
+   "result": "wrong"
+  }
+ },
+ "outcome": {
+  "what": "foundation:A+top:A denied",
+  "by": "claude",
+  "evidence": "",
+  "at": "2026-12-11T05:55:44Z"
+ },
+ "disagreement": false
+}

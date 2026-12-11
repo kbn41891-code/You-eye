@@ -319,6 +319,12 @@ def decide(tid: int, approve: bool, by: str, note: str, *, final_text: str | Non
                     ledger.contribution(r["reviewer"], task["ledger_id"], used=approve and r["reviewer"] == task.get("final_by"),
                                         detail=f"review of work task #{tid}: {r['verdict']}", division="qa")
     task["history"].append({"step": "decide", "ts": _ts(), "by": by, "approved": approve})
+    try:   # score the reviewers' calls against this outcome; their recorded verdicts are never changed
+        from . import dissent
+        dissent.from_work_decision(task, approve, by, ledger=ledger,
+                                   store=dissent.STORE if store == STORE else Path(store).parent / "dissent")
+    except Exception:   # noqa: BLE001, S110 - learning must never stop a decision
+        pass
     save(task, store)
     return task
 

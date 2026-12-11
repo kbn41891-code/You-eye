@@ -63,6 +63,15 @@ def _save(prop: dict, store: Path = STORE):
     _path(prop["id"], store).write_text(json.dumps(prop, indent=1, ensure_ascii=False) + "\n")
 
 
+def _learn(pid: int, approved: bool, by: str, ledger) -> None:
+    """Score the council's votes on this upgrade against the outcome (hive/dissent.py). Never blocks a decision."""
+    try:
+        from . import dissent
+        dissent.from_upgrade_decision(pid, approved, by, ledger=ledger)
+    except Exception:   # noqa: BLE001, S110 - learning must never stop an approval or denial
+        pass
+
+
 def all_proposals(store: Path = STORE) -> list[dict]:
     return [json.loads(p.read_text()) for p in sorted(store.glob("*.json"))] if store.exists() else []
 
@@ -224,6 +233,7 @@ def approve(pid: int, approver: str, note: str, *, ledger=None, store: Path = ST
                        refs=[prop["ledger_id"]], data={"commit": commit})
         ledger.set_status(prop["ledger_id"], "implemented", f"Applied as commit {commit[:12]} (approval #{a.id})",
                           actor=approver, actor_type="human" if approver == "creator" else "ai")
+    _learn(pid, True, approver, ledger)
     _save(prop, store)
     return prop
 
@@ -241,6 +251,7 @@ def deny(pid: int, reviewer: str, reason: str, *, ledger=None, store: Path = STO
     if ledger is not None and prop.get("ledger_id"):
         ledger.add("rejection", f"Upgrade #{pid} denied: {prop['title']}", body=reason, division="development",
                    actor=reviewer, actor_type="human" if reviewer == "creator" else "ai", refs=[prop["ledger_id"]])
+    _learn(pid, False, reviewer, ledger)
     _save(prop, store)
     return prop
 

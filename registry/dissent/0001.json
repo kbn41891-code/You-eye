@@ -1,0 +1,26 @@
+{
+ "id": 1,
+ "subject": "work:1:round2",
+ "category": "review:writing",
+ "about": "Reviewer guide for hive members",
+ "asked": "2026-12-11T05:55:44Z",
+ "positions": {
+  "ibm-granite/granite-4.0-h-micro": {
+   "position": "approve",
+   "at": "2026-12-11T05:55:44Z",
+   "result": "right"
+  },
+  "groq:openai/gpt-oss-120b": {
+   "position": "approve",
+   "at": "2026-12-11T05:55:44Z",
+   "result": "right"
+  }
+ },
+ "outcome": {
+  "what": "approved",
+  "by": "claude",
+  "evidence": "",
+  "at": "2026-12-11T05:55:44Z"
+ },
+ "disagreement": false
+}

@@ -125,6 +125,23 @@ def record(bade_dir: Path = ROOT / "registry" / "bade") -> dict:
     for cat in out.values():
         for s in cat.values():
             s["score"] = round(s.pop("total") / s["n"], 3)
+    # Judgement: whose calls held up when members disagreed (hive/dissent.py). "review" and "council" roles
+    # are planned from these; each kind of review also counts toward the general "review" record.
+    try:
+        from . import dissent
+        tr = dissent.track_record(dissent.STORE)
+    except Exception:   # noqa: BLE001 - no record yet
+        tr = {}
+    agg: dict[str, dict] = {}
+    for cat, members in tr.items():
+        out[cat] = {m: {"score": s["score"], "n": s["n"]} for m, s in members.items()}
+        if cat.startswith("review:"):
+            for m, s in members.items():
+                a = agg.setdefault(m, {"right": 0, "n": 0})
+                a["right"] += s["right"]
+                a["n"] += s["n"]
+    if agg:
+        out["review"] = {m: {"score": round((a["right"] + 1) / (a["n"] + 2), 3), "n": a["n"]} for m, a in agg.items()}
     return out
 
 
