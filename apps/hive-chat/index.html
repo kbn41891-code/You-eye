@@ -201,6 +201,18 @@
   <div id="modehint"></div>
 </div></div>
 
+<div class="sheetwrap" id="s-invites"><div class="sheet">
+  <h2>Share my invites <button class="x" type="button">Close</button></h2>
+  <p class="note">Add each invite link where you both get credits (Manus and any others). Then one share sends them all:
+  the person gets one page with a button for each sign-up. Your links stay on this phone and inside the shared link only.</p>
+  <div id="inv-list"></div>
+  <input id="inv-name" placeholder="Service name, e.g. Manus" style="width:100%;margin-top:8px;padding:12px;border-radius:12px;border:0;background:var(--surface2);color:var(--text)">
+  <input id="inv-url" placeholder="Your invite link (https://…)" inputmode="url" style="width:100%;margin-top:8px;padding:12px;border-radius:12px;border:0;background:var(--surface2);color:var(--text)">
+  <button class="big" type="button" id="inv-add">➕ Add this invite</button>
+  <input id="inv-msg" placeholder="Your message (optional), e.g. Try this, we both get free credits" style="width:100%;margin-top:12px;padding:12px;border-radius:12px;border:0;background:var(--surface2);color:var(--text)">
+  <button class="big" type="button" id="inv-share">📤 Share all my invites in one link</button>
+  <div id="inv-status" class="note"></div>
+</div></div>
 <div class="sheetwrap" id="s-jobs"><div class="sheet">
   <h2>What should the hive make? <button class="x" type="button">Close</button></h2>
   <div class="jobs">
@@ -217,6 +229,7 @@
 </div></div>
 <div class="sheetwrap" id="s-menu"><div class="sheet">
   <h2>Menu <button class="x" type="button">Close</button></h2>
+  <button class="big" data-open="s-invites">🎁 Share my invites: you both get free credits</button>
   <button class="big" data-open="s-jobs">🧰 Jobs: games, apps, songs, writing, pictures, research</button>
   <button class="big" data-open="s-rules">📜 Creator rules: goals, must-never-change, budget</button>
   <button class="big" data-open="s-missions">🎯 Missions: work the hive proposes</button>
@@ -1084,7 +1097,33 @@ if (typeof module !== "undefined") module.exports = HIVE;
     if (!R.parts.length) R.parts.push({ start: 0, end: clean.length });
     $("player").hidden = false; playFrom(0);
   }
-  window.hiveSay = say;   // lets the phone app (and checks) start a reading
+  window.hiveSay = say;
+  // Invites (creator, 2026-12-11): one share carries every invite link; the public page shows a button for each.
+  const INVITE_PAGE = "https://kory9366-youeye-invite.static.hf.space/";
+  let invites = store.get("hive.invites", []);
+  function renderInvites() {
+    $("inv-list").innerHTML = invites.length ? invites.map((v, i) => `<div class="mind"><b>${esc(v.n)}</b> <small>${esc(v.u)}</small>
+      <button type="button" data-del="${i}" style="float:right">Remove</button></div>`).join("") : `<p class="note">No invites yet.</p>`;
+    $("inv-list").querySelectorAll("[data-del]").forEach(b => b.onclick = () => { invites.splice(+b.dataset.del, 1); store.set("hive.invites", invites); renderInvites(); });
+  }
+  $("inv-add").onclick = () => {
+    const n = $("inv-name").value.trim(), u = $("inv-url").value.trim();
+    try { if (new URL(u).protocol !== "https:") throw 0; } catch { $("inv-status").textContent = "That isn't a full https:// link."; return; }
+    invites.push({ n: n || new URL(u).hostname, u, s: /(^|\.)manus\.im$/.test(new URL(u).hostname) ? "manus" : "" });
+    store.set("hive.invites", invites); $("inv-name").value = $("inv-url").value = ""; $("inv-status").textContent = ""; renderInvites();
+  };
+  $("inv-share").onclick = async () => {
+    if (!invites.length) { $("inv-status").textContent = "Add at least one invite first."; return; }
+    const data = { links: invites.map(v => ({ s: v.s, n: v.n, u: v.u })), from: $("inv-msg").value.trim() };
+    const b64 = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(data)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    const url = INVITE_PAGE + "#" + b64, text = (data.from || "Join with my invite and we both get free credits:") + " " + url;
+    const W = window.HiveNative;
+    if (W && W.share) { W.share(text); return; }
+    if (navigator.share) { try { await navigator.share({ text }); return; } catch { /* cancelled */ } }
+    try { await navigator.clipboard.writeText(text); $("inv-status").textContent = "Copied: paste it into any message."; }
+    catch { $("inv-status").textContent = url; }
+  };
+  renderInvites();   // lets the phone app (and checks) start a reading
   function stopAudio() { R.gen++; if (NATIVE && NATIVE.speakPart) NATIVE.stopSpeaking(); else if ("speechSynthesis" in window) speechSynthesis.cancel(); }
   function playFrom(pos) {
     stopAudio();

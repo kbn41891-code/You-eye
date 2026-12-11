@@ -387,6 +387,11 @@ public class MainActivity extends Activity {
             ui.post(() -> { try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(Hive.DOWNLOAD))); }
                             catch (ActivityNotFoundException e) { toast("No browser found"); } });
         }
+        /** Share text through the phone's own share sheet (messages, email, social apps): the creator picks where. */
+        @JavascriptInterface public void share(String text) {
+            ui.post(() -> { try { startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain")
+                    .putExtra(Intent.EXTRA_TEXT, text), "Share your invites")); } catch (ActivityNotFoundException e) { toast("Nothing to share with"); } });
+        }
         /** How many resources are running low (the orange pop-up). */
         @JavascriptInterface public void low(int orange) {
             Hive.prefs(MainActivity.this).edit().putInt("orange", orange).apply();
