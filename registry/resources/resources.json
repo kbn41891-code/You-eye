@@ -24,7 +24,7 @@
   "replacement": "next session's container (re-clone; restore .memory from backups; re-download public weights)",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-11T02:08:11Z",
+  "measured_at": "2026-12-11T02:29:20Z",
   "sources": [
    "measured by probe"
   ],
@@ -55,7 +55,7 @@
   "sources": [
    "Kaggle API /kernels/quota (measured by probe)"
   ],
-  "notes": "probe failed 2026-12-11T02:08:11Z: RuntimeError: Kaggle /kernels/quota: HTTP 401 b'{\"code\":401,\"message\":\"Unauthenticated\"}'"
+  "notes": "probe failed 2026-12-11T02:29:20Z: RuntimeError: Kaggle /kernels/quota: HTTP 401 b'{\"code\":401,\"message\":\"Unauthenticated\"}'"
  },
  {
   "id": "hf-datasets",
@@ -127,7 +127,7 @@
   "replacement": "groq-free, openrouter-free, local GGUF models",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-11T02:08:12Z",
+  "measured_at": "2026-12-11T02:29:20Z",
   "sources": [
    "live use; quota errors recorded in work_cooldown.json"
   ],
@@ -154,7 +154,7 @@
   "replacement": "gemini-free, openrouter-free",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-11T02:08:12Z",
+  "measured_at": "2026-12-11T02:29:20Z",
   "sources": [
    "onboarding connection check"
   ],
@@ -181,11 +181,15 @@
   "replacement": "gemini-free, groq-free",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "unknown",
+  "measured_at": "2026-12-11T02:29:22Z",
   "sources": [
    "onboarding connection check"
   ],
-  "notes": "probe failed 2026-12-11T02:08:12Z: RuntimeError: key rejected or missing: HTTP 401"
+  "notes": "probe failed 2026-12-11T02:08:12Z: RuntimeError: key rejected or missing: HTTP 401",
+  "key_check": "ok (HTTP 200)",
+  "key_source": "environment",
+  "free_model_call": "ok",
+  "free_model": "meta/muse-ember-1.1:free"
  },
  {
   "id": "manus-credits",
@@ -215,7 +219,7 @@
   "sources": [
    "Manus API usage.availableCredits (measured by probe)"
   ],
-  "notes": "probe failed 2026-12-11T02:08:12Z: RuntimeError: Manus /v2/usage.availableCredits: {'code': '401', 'message': '{\"error\":{\"code\":\"unauthenticated\",\"message\":\"invalid api key\"},\"ok\":false,\"request_id\":\"79e9c7ff-"
+  "notes": "probe failed 2026-12-11T02:29:20Z: RuntimeError: Manus /v2/usage.availableCredits: {'code': '401', 'message': '{\"error\":{\"code\":\"unauthenticated\",\"message\":\"invalid api key\"},\"ok\":false,\"request_id\":\"e082be78-"
  },
  {
   "id": "local-models",
@@ -240,7 +244,7 @@
   "replacement": "re-download from the source repositories recorded in the registry",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-11T02:08:11Z",
+  "measured_at": "2026-12-11T02:29:20Z",
   "sources": [
    "measured by probe"
   ],
