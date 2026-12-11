@@ -5,6 +5,11 @@
 > See `docs/hive/runner.md`. Work from 2026-12-10 (divisions, work queue, upgrades, final review, readiness,
 > resources, runner) is described in `docs/worklog/` and `docs/decisions.md` (21-23).
 
+> **2026-12-11 BADE (two-team development, `docs/hive/bade.md`).** Creator asked: run the council
+> reject-and-teach experiment on one of the next few BADE tasks, starting 2026-12-12:
+> `python -m hive.bade run <spec.json> --council-redo`. Report the measured before/after to the creator.
+> Send Manus the COMPLETE material in final reviews (task 1's was truncated at 30k chars; Manus flagged it).
+
 Read first: `specs/01`, `specs/02`, `specs/03`, `docs/roadmap.md`, `docs/decisions.md`, `docs/storage/expansion-plan.md`.
 
 ## State
