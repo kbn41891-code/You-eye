@@ -139,6 +139,12 @@ class OpenAICompatibleProvider(Provider):
             req = urllib.request.Request(f"{self.base_url}/chat/completions", data=body, headers=headers)
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout) as r:
+                    if r.headers.get("x-ratelimit-limit-tokens"):   # the provider states its real ceiling: keep it
+                        try:
+                            from .planner import learn_from_headers
+                            learn_from_headers(f"{self.name}:{self.model}", r.headers)
+                        except Exception:   # noqa: BLE001, S110 - learning a limit must never break a reply
+                            pass
                     return json.load(r)
             except urllib.error.HTTPError as e:
                 detail = e.read()[:300]

@@ -69,3 +69,12 @@ def test_record_scores_first_attempts_from_bade(tmp_path):
         {"tests": "5 failed, 15 passed"}, {"tests": "20 passed"}]}}}))
     r = planner.record(tmp_path)
     assert r["code"]["m1"] == {"n": 1, "score": 0.75}
+
+
+def test_limits_learned_from_reply_headers(tmp_path):
+    from hive import planner
+    p = tmp_path / "limits.json"
+    h = {"x-ratelimit-limit-tokens": "6000", "x-ratelimit-limit-requests": "7000"}
+    assert planner.learn_from_headers("groq:allam-2-7b", h, path=p) == {"request_tokens": 6000, "requests_per_day": 7000}
+    assert planner.learn_from_headers("groq:allam-2-7b", h, path=p) is None      # unchanged: not rewritten
+    assert planner.limits(p)["groq:allam-2-7b"]["request_tokens"] == 6000

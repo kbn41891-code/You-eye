@@ -68,7 +68,8 @@ def provider_of(name: str) -> str:
 
 
 # ---- learned limits ---------------------------------------------------------------------------------
-def limits(path: Path = LIMITS) -> dict:
+def limits(path: Path | None = None) -> dict:
+    path = path or LIMITS
     out = {k: dict(v) for k, v in SEED_LIMITS.items()}
     try:
         for k, v in json.loads(path.read_text()).items():
@@ -78,8 +79,9 @@ def limits(path: Path = LIMITS) -> dict:
     return out
 
 
-def learn_from_error(member: str, message: str, path: Path = LIMITS) -> dict | None:
+def learn_from_error(member: str, message: str, path: Path | None = None) -> dict | None:
     """Store a ceiling a provider just told us about. Returns what was learned, or None."""
+    path = path or LIMITS
     learned = {}
     m = re.search(r"Limit (\d+), Requested (\d+)", message)
     if m:
@@ -96,6 +98,32 @@ def learn_from_error(member: str, message: str, path: Path = LIMITS) -> dict | N
     entry = cur.setdefault(member, {})
     entry.update(learned)
     entry["source"] = f"learned from a refusal {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())}: {message[:160]}"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(cur, indent=1, sort_keys=True) + "\n")
+    return learned
+
+
+def learn_from_headers(member: str, headers, path: Path | None = None, now: float | None = None) -> dict | None:
+    """Store the per-minute token and daily request ceilings a provider states in its reply headers (Groq does).
+    Written only when they change, so normal traffic costs nothing."""
+    path = path or LIMITS
+    learned = {}
+    for key, name in (("x-ratelimit-limit-tokens", "request_tokens"), ("x-ratelimit-limit-requests", "requests_per_day")):
+        v = headers.get(key)
+        if v and str(v).isdigit():
+            learned[name] = int(v)
+    if not learned:
+        return None
+    try:
+        cur = json.loads(path.read_text())
+    except (OSError, ValueError):
+        cur = {}
+    entry = cur.setdefault(member, {})
+    if all(entry.get(k) == v for k, v in learned.items()):
+        return None
+    entry.update(learned)
+    entry["source"] = (f"measured from the provider's rate-limit headers "
+                       f"{time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime(now))}")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(cur, indent=1, sort_keys=True) + "\n")
     return learned
