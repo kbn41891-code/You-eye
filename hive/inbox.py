@@ -57,8 +57,47 @@ def pending(store=None, reviews=None) -> list[dict]:
     return out
 
 
+# The widget's four coloured pop-ups (the creator's design, 2026-12-11). Counts only travel in plain text;
+# the summaries stay sealed in the snapshot and are shown only inside the app.
+ALERT_HOURS = 48
+ALERT_MAX = 9
+
+
+def alerts(items: list[dict], ledger=None, now: float | None = None) -> dict:
+    """red: decisions waiting for you; yellow: problems; green: finished and approved; blue: hive updates."""
+    out = {"red": [{"title": f"#{p['id']} {p['title']}", "summary": (p.get("final_review") or {}).get("text", "")}
+                   for p in items][:ALERT_MAX],
+           "yellow": [], "green": [], "blue": []}
+    if ledger is None:
+        return out
+    import datetime as dt
+    cutoff = (now or time.time()) - ALERT_HOURS * 3600
+
+    def recent(kinds):
+        es = [e for k in kinds for e in ledger.entries(k)]
+        es = [e for e in es if dt.datetime.fromisoformat(e.ts.replace("Z", "+00:00")).timestamp() >= cutoff]
+        return [{"title": e.title[:140], "summary": e.body[:400], "at": e.ts, "by": e.actor}
+                for e in sorted(es, key=lambda e: e.id, reverse=True)[:ALERT_MAX]]
+    out["yellow"] = recent(["failure"])
+    out["green"] = recent(["approval", "code_change"])
+    out["blue"] = recent(["decision"])
+    return out
+
+
+def notice_text(snap: dict) -> str:
+    """The plain notice: counts only, never content. Starts with the decisions count (older widgets read it)."""
+    n = len(snap["pending"])
+    text = f"{n} decision{'s' if n != 1 else ''} waiting for you" if n else "No decisions waiting"
+    a = snap.get("alerts")
+    if a:
+        y, g, b = len(a["yellow"]), len(a["green"]), len(a["blue"])
+        text += f" · {y} problem{'s' if y != 1 else ''} · {g} done · {b} update{'s' if b != 1 else ''}"
+    return text
+
+
 def snapshot(store=None, ledger=None, reviews=None) -> dict:
     snap = {"type": "inbox", "ts": time.time(), "pending": pending(store, reviews)}
+    snap["alerts"] = alerts(snap["pending"], ledger)
     if ledger is not None:
         recent = sorted(ledger.entries("approval") + ledger.entries("rejection"), key=lambda e: e.id)[-8:]
         snap["recent_decisions"] = [{"title": e.title, "by": e.actor, "at": e.ts} for e in reversed(recent)]
@@ -114,10 +153,15 @@ def publish(secret: str, snap: dict, *, api=None, state=None, notify=True) -> di
         st["digest"] = digest
     ids = sorted(p["id"] for p in snap["pending"])
     new = [i for i in ids if i not in st.get("notified_ids", [])]
-    n = len(ids)
-    if notify and (new or n != len(st.get("notified_ids", []))):
-        # Every change of the count goes out (the widget shows it); only new work makes the phone buzz.
-        text = f"{n} decision{'s' if n != 1 else ''} waiting for you" if n else "No decisions waiting"
+    text = notice_text(snap)
+    prev = st.get("notice")
+    # States saved before the colour counts existed only know the decisions count.
+    changed = text != prev if prev is not None else len(ids) != len(st.get("notified_ids", []))
+    if prev is None and not changed:
+        st["notice"] = text
+    if notify and (new or changed):
+        # Every change of the counts goes out (the widget shows them); only new decisions make the phone buzz.
+        st["notice"] = text
         ntfy_publish(keys["notify"], text, {"Title": "Hive", "Click": APP_URL, "Tags": "bee",
                                             "Priority": "4" if new else "1"})
         out["notified"] = True

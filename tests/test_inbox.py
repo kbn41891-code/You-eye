@@ -93,3 +93,26 @@ def test_count_drop_is_published_quietly(tmp_path, monkeypatch):
     inbox.publish(SECRET, {"type": "inbox", "ts": 2, "pending": []}, api=api, state=st)
     assert sent[0][1]["Priority"] == "4" and sent[1] == ("No decisions waiting", sent[1][1])
     assert sent[1][1]["Priority"] == "1"
+
+
+def test_colour_alerts_and_notice_carry_counts_only(tmp_path, monkeypatch):
+    from memory.ledger import Ledger
+    led = Ledger(tmp_path / "l.db")
+    led.add("failure", "secret failure title", body="secret body", division="qa")
+    led.add("approval", "approved thing", body="", division="qa")
+    led.add("decision", "hive chose X", body="", division="qa")
+    led.add("decision", "hive chose Y", body="", division="qa")
+    items = [{"id": 4, "title": "t", "final_review": {"text": "not checked"}}]
+    a = inbox.alerts(items, led)
+    assert [len(a[c]) for c in ("red", "yellow", "green", "blue")] == [1, 1, 1, 2]
+    assert a["red"][0] == {"title": "#4 t", "summary": "not checked"}
+    text = inbox.notice_text({"pending": items, "alerts": a})
+    assert text == "1 decision waiting for you · 1 problem · 1 done · 2 updates" and "secret" not in text
+    sent = []
+    monkeypatch.setattr(relay, "publish", lambda topic, body, headers=None: sent.append((body, headers)))
+    api, st = FakeApi(), tmp_path / "st.json"
+    snap = {"type": "inbox", "ts": 1, "pending": items, "alerts": a}
+    inbox.publish(SECRET, snap, api=api, state=st)
+    a2 = {**a, "yellow": []}   # a problem cleared: counts change, no new decision -> quiet notice
+    inbox.publish(SECRET, {**snap, "alerts": a2}, api=api, state=st)
+    assert sent[1][0].startswith("1 decision waiting for you · 0 problems") and sent[1][1]["Priority"] == "1"

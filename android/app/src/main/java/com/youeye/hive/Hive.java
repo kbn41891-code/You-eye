@@ -34,6 +34,9 @@ final class Hive {
     static final String APP_URL = "https://huggingface.co/spaces/Kory9366/youeye-hive";
     static final String CHANNEL = "decisions";
     private static final Pattern COUNT = Pattern.compile("^(\\d+) decision");
+    static final String[] COLOURS = {"yellow", "green", "blue"};
+    private static final Pattern[] OTHER = {Pattern.compile("(\\d+) problem"), Pattern.compile("(\\d+) done"),
+            Pattern.compile("(\\d+) update")};
 
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("hive", Context.MODE_PRIVATE); }
 
@@ -61,6 +64,10 @@ final class Hive {
                 Matcher m = COUNT.matcher(last);
                 int count = m.find() ? Integer.parseInt(m.group(1)) : 0;
                 e.putInt("count", count).putLong("seen", when);
+                for (int k = 0; k < OTHER.length; k++) {
+                    Matcher o = OTHER[k].matcher(last);
+                    e.putInt(COLOURS[k], o.find() ? Integer.parseInt(o.group(1)) : 0);
+                }
                 if (count > before) notifyNew(c, last);
             }
             e.putString("error", null).apply();
@@ -85,8 +92,8 @@ final class Hive {
                 .setSmallIcon(R.drawable.ic_stat_hive)
                 .setContentTitle("Hive")
                 .setContentText(text)
-                .setContentIntent(openHive(c, "inbox", 1))
-                .addAction(new Notification.Action.Builder(null, "Review", openHive(c, "inbox", 2)).build())
+                .setContentIntent(openHive(c, "alerts:red", 1))
+                .addAction(new Notification.Action.Builder(null, "Review", openHive(c, "alerts:red", 2)).build())
                 .setAutoCancel(true)
                 .build();
         nm.notify(1, n);
@@ -99,20 +106,27 @@ final class Hive {
         SharedPreferences p = prefs(c);
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget);
         String status;
-        if (topic(c) == null) {
-            status = "Open the Hive app once to connect";
-            v.setOnClickPendingIntent(R.id.status, openHive(c, "", 3));
-        } else {
-            int n = p.getInt("count", 0);
+        if (topic(c) == null) status = "Open the Hive app once to connect";
+        else {
             long checked = p.getLong("checked", 0);
-            String when = checked == 0 ? "" : " · " + DateFormat.getTimeInstance(DateFormat.SHORT).format(new Date(checked));
-            status = (n > 0 ? "🔔 " + n + " decision" + (n == 1 ? "" : "s") + " waiting" : "✓ Nothing waiting")
-                    + (p.getString("error", null) != null ? " · offline" : when);
-            v.setOnClickPendingIntent(R.id.status, openHive(c, "inbox", 4));
+            status = p.getString("error", null) != null ? "Offline · tap a colour to open the hive"
+                    : checked == 0 ? "Connected" : "Checked " + DateFormat.getTimeInstance(DateFormat.SHORT).format(new Date(checked));
         }
         v.setTextViewText(R.id.status, status);
+        // Four coloured pop-ups: the number is how many; a tap opens the app on that colour's numbered summary.
+        int[] dots = {R.id.dot_red, R.id.dot_yellow, R.id.dot_green, R.id.dot_blue};
+        String[] names = {"red", "yellow", "green", "blue"};
+        for (int k = 0; k < 4; k++) {
+            int n = k == 0 ? p.getInt("count", 0) : p.getInt(names[k], 0);
+            v.setTextViewText(dots[k], n > 9 ? "9+" : String.valueOf(n));
+            v.setOnClickPendingIntent(dots[k], openHive(c, "alerts:" + names[k], 10 + k));
+        }
         v.setOnClickPendingIntent(R.id.bar, openHive(c, "type", 5));
-        v.setOnClickPendingIntent(R.id.title, openHive(c, "", 6));
+        v.setOnClickPendingIntent(R.id.k_talk, openHive(c, "talk", 20));
+        v.setOnClickPendingIntent(R.id.k_camera, openHive(c, "camera", 21));
+        v.setOnClickPendingIntent(R.id.k_photo, openHive(c, "photo", 22));
+        v.setOnClickPendingIntent(R.id.k_voice, openHive(c, "voice", 23));
+        v.setOnClickPendingIntent(R.id.status, openHive(c, "", 6));
         m.updateAppWidget(ids, v);
     }
 

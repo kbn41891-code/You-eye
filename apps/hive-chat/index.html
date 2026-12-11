@@ -75,6 +75,20 @@
   @keyframes pulse { 50% { opacity:.55; } }
   #mic[hidden] { display:none; }
   #send { background:var(--accent); color:var(--on-accent); }
+  /* Four coloured pop-ups (the creator's design): red decisions, yellow problems, green done, blue updates */
+  #dots { display:flex; justify-content:space-around; padding:4px 16px 6px; }
+  .dot { width:40px; height:40px; border-radius:50%; color:#fff; font-weight:700; font-size:16px; display:grid; place-items:center;
+    box-shadow:0 2px 6px #0006; }
+  .dot.zero { opacity:.4; }
+  .c-red { background:#e53935; } .c-yellow { background:#f9a825; } .c-green { background:#43a047; } .c-blue { background:#1e88e5; }
+  #alerts-list ol { padding-left:22px; } #alerts-list li { margin:0 0 12px; } #alerts-list li small { color:var(--dim); display:block; white-space:pre-wrap; }
+  #keys { display:flex; gap:8px; margin:0 0 6px; } #keys[hidden] { display:none; }
+  #keys button { flex:1; height:42px; border-radius:16px; background:var(--surface2); display:grid; place-items:center; color:var(--text); }
+  #keys button.on { background:#3a1f1c; color:var(--bad); animation:pulse 1.2s infinite; }
+  #keys svg { width:22px; height:22px; fill:currentColor; }
+  #att { display:flex; align-items:center; gap:10px; margin:0 0 6px; } #att[hidden] { display:none; }
+  #att img { height:56px; border-radius:10px; } #att button { color:var(--dim); }
+  .bubble img.photo { max-width:60%; border-radius:12px; display:block; margin-bottom:6px; }
   #send:disabled { opacity:.45; }
   /* Mode picker */
   #modes { display:flex; flex-direction:column; gap:8px; }
@@ -126,8 +140,20 @@
   <button id="menu" class="iconbtn" type="button" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></button>
 </header>
 <div id="popup" role="status"><div class="grow" id="popup-text"></div><button type="button" id="popup-go">Review</button></div>
+<div id="dots">
+  <button class="dot c-red zero" type="button" data-alert="red" aria-label="Decisions for you">0</button>
+  <button class="dot c-yellow zero" type="button" data-alert="yellow" aria-label="Problems">0</button>
+  <button class="dot c-green zero" type="button" data-alert="green" aria-label="Done">0</button>
+  <button class="dot c-blue zero" type="button" data-alert="blue" aria-label="Hive updates">0</button>
+</div>
 <main id="log"></main>
 <form id="ask">
+  <div id="att" hidden><img id="att-img" alt="Photo to send"><span class="grow">Photo attached</span><button type="button" id="att-x">Remove</button></div>
+  <div id="keys" hidden>
+    <button type="button" id="k-talk" aria-label="Talk with the hive"><svg viewBox="0 0 24 24"><path d="M7 18h2V6H7v12zm4 4h2V2h-2v20zm-8-8h2v-4H3v4zm12 4h2V6h-2v12zm4-8v4h2v-4h-2z"/></svg></button>
+    <button type="button" id="k-camera" aria-label="Take a photo"><svg viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM9 2 7.17 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3.17L15 2H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/></svg></button>
+    <button type="button" id="k-photo" aria-label="Send a photo"><svg viewBox="0 0 24 24"><path d="M21 19V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2zM8.5 13.5l2.5 3 3.5-4.5 4.5 6H5l3.5-4.5z"/></svg></button>
+  </div>
   <div class="composer">
     <button id="modechip" type="button" aria-label="How the hive thinks">Think tank ▾</button>
     <textarea id="q" rows="1" placeholder="Ask the hive…" aria-label="Message"></textarea>
@@ -163,6 +189,10 @@
   <p>Work the hive finished. Your decision is final. The hive acts on it at its next run (every 4 hours).</p>
   <div id="inbox-list"></div>
   <p id="inbox-meta"></p>
+</div></div>
+<div class="sheetwrap" id="s-alerts"><div class="sheet">
+  <h2><span id="alerts-title"></span> <button class="x" type="button">Close</button></h2>
+  <div id="alerts-list"></div>
 </div></div>
 <div class="sheetwrap" id="s-notify"><div class="sheet">
   <h2>Widget and pop-ups <button class="x" type="button">Close</button></h2>
@@ -316,7 +346,7 @@ const HIVE = (() => {
             method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": keys.gemini },
             body: JSON.stringify({
               systemInstruction: system ? { parts: [{ text: system }] } : undefined,
-              contents: [{ role: "user", parts: [{ text: user }] }],
+              contents: [{ role: "user", parts: (extra.image ? [{ inlineData: { mimeType: "image/jpeg", data: extra.image } }] : []).concat([{ text: user }]) }],
               generationConfig: { maxOutputTokens: 4000, ...(extra.json ? { responseMimeType: "application/json" } : {}) },
               tools: extra.tools,
             }) });
@@ -641,7 +671,14 @@ Reply with JSON only: [{"title": "...", "objective": "one or two sentences", "us
     throw new Error("No answer from the cloud hive. It answers only while a cloud session is running its relay.");
   }
 
-  return { ask, test, missions, available, cloudAsk, relaySend, inbox, seal, unseal, relayKeys, MINDS, MODES, usage, splitTail };
+  // A photo from the creator: Gemini looks at it once and describes it, so every mind can work with it.
+  async function see(keys, dataUrl, question) {
+    if (!keys.gemini) throw new Error("Photos need Gemini, which is not set up in this copy.");
+    const r = await gemini(keys, "Describe this photo for a team of AI helpers who cannot see it. Be concrete and complete: what is in it, any text (copy it exactly), numbers, layout, problems. Then say what the creator most likely wants to know about it.",
+      `The creator's message with the photo: ${question}`, "gemini-3.8-flash", { image: dataUrl.split(",")[1] });
+    return r.text.trim();
+  }
+  return { see, ask, test, missions, available, cloudAsk, relaySend, inbox, seal, unseal, relayKeys, MINDS, MODES, usage, splitTail };
 })();
 if (typeof module !== "undefined") module.exports = HIVE;
 </script>
@@ -854,7 +891,28 @@ if (typeof module !== "undefined") module.exports = HIVE;
     $("badge").textContent = n || ""; $("bell").classList.toggle("has", n > 0);
     $("popup").classList.toggle("show", n > 0);
     $("popup-text").innerHTML = n ? `<b>${n} decision${n === 1 ? "" : "s"}</b> waiting for you` : "";
+    renderDots();
   }
+  const COLOURS = { red: "🔴 Decisions for you", yellow: "🟡 Problems", green: "🟢 Done", blue: "🔵 Hive updates" };
+  function alertItems(c) {
+    if (c === "red") return waiting().map(p => ({ title: `#${p.id} ${p.title}`, summary: p.final_review?.text || "" }));
+    return (box?.alerts || {})[c] || [];
+  }
+  function renderDots() {
+    document.querySelectorAll("#dots .dot").forEach(d => { const n = alertItems(d.dataset.alert).length;
+      d.textContent = n > 9 ? "9+" : n; d.classList.toggle("zero", !n); });
+  }
+  function openAlerts(c) {
+    const items = alertItems(c);
+    $("alerts-title").textContent = COLOURS[c] + (items.length ? ` (${items.length})` : "");
+    const since = c === "red" ? "" : `<p>From the last 48 hours.</p>`;
+    $("alerts-list").innerHTML = (items.length ? since + `<ol>${items.map(i => `<li>${esc(i.title)}<small>${esc(i.summary || "")}`
+        + `${i.at ? ` · ${new Date(i.at).toLocaleString()}` : ""}</small></li>`).join("")}</ol>` : `<p>Nothing here right now.</p>`)
+      + (c === "red" && items.length ? `<button class="big primary" type="button" id="alerts-go">Open the decisions</button>` : "");
+    if ($("alerts-go")) $("alerts-go").onclick = () => { closeAll(); open("s-inbox"); };
+    open("s-alerts");
+  }
+  document.querySelectorAll("#dots .dot").forEach(d => d.onclick = () => openAlerts(d.dataset.alert));
   async function loadInbox() {
     try { const b = await HIVE.inbox(secret()); if (b) { box = b; showPopup(); if ($("s-inbox").classList.contains("open")) renderInbox(); } } catch {}
   }
@@ -924,10 +982,30 @@ if (typeof module !== "undefined") module.exports = HIVE;
   }
   const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
   const mic = $("mic"); let rec = null, spoken = false;
+  // Talk mode (the wave key): listen, answer aloud, listen again; saying nothing ends it.
+  let talking = false;
+  function setTalking(on) { talking = on; $("k-talk").classList.toggle("on", on); }
+  // Photos (camera and photo keys): the phone's own camera app or picker; the app never gets camera access.
+  let image = null;
+  window.hiveImage = (url) => { image = url; $("att-img").src = url; $("att").hidden = false; q.focus(); };
+  $("att-x").onclick = () => { image = null; $("att").hidden = true; };
+  window.hiveAction = (a) => {
+    if (a.startsWith("alerts:")) openAlerts(a.slice(7));
+    else if (a === "type") q.focus();
+    else if (a === "voice" && NATIVE) { NATIVE.stopSpeaking(); NATIVE.listen(); }
+    else if (a === "talk" && NATIVE) { setTalking(true); NATIVE.stopSpeaking(); NATIVE.listen(); }
+    else if (a === "camera" && NATIVE) NATIVE.camera();
+    else if (a === "photo" && NATIVE) NATIVE.photo();
+  };
+  window.hiveSpoke = () => { if (talking && !busy) NATIVE.listen(); };
   if (NATIVE) {
-    mic.hidden = false;
+    mic.hidden = false; $("keys").hidden = !NATIVE.camera;
+    $("k-talk").onclick = () => talking ? (setTalking(false), NATIVE.stopSpeaking()) : window.hiveAction("talk");
+    $("k-camera").onclick = () => NATIVE.camera();
+    $("k-photo").onclick = () => NATIVE.photo();
     mic.onclick = () => { NATIVE.stopSpeaking(); NATIVE.listen(); };
-    window.hiveHeard = (text) => { q.value = (q.value ? q.value.trim() + " " : "") + text; q.dispatchEvent(new Event("input"));
+    window.hiveHeard = (text) => { if (!text || !text.trim()) { setTalking(false); return; }
+      q.value = (q.value ? q.value.trim() + " " : "") + text; q.dispatchEvent(new Event("input"));
       if (!busy) { spoken = true; $("ask").requestSubmit(); } };
   } else if (Rec) {
     mic.hidden = false;
@@ -963,11 +1041,18 @@ if (typeof module !== "undefined") module.exports = HIVE;
   window.addEventListener("beforeunload", e => { if (busy) { e.preventDefault(); e.returnValue = ""; } });
   $("ask").onsubmit = async (e) => {
     e.preventDefault();
-    const text = q.value.trim(); if (!text || busy) return;
+    let text = q.value.trim(); if ((!text && !image) || busy) return;
+    if (!text) text = "What can you tell me about this photo?";
     const p = proj();
     if (!p.history.length) log.innerHTML = "";
     q.value = ""; q.style.height = "auto"; send.disabled = true; busy = true;
-    bubble("me", esc(text));
+    const photo = image; image = null; $("att").hidden = true;
+    bubble("me", (photo ? `<img class="photo" src="${photo}" alt="Your photo">` : "") + esc(text));
+    if (photo) {
+      const st = bubble("hive", `<span class="status">Looking at your photo…</span>`);
+      try { text += `\n\nPHOTO THE CREATOR SENT (described by Gemini, which saw it):\n${await HIVE.see(effKeys(), photo, text)}`; st.remove(); }
+      catch (err) { st.innerHTML = `<span class="status">Could not read the photo: ${esc(err.message)}</span>`; send.disabled = false; busy = false; setTalking(false); return; }
+    }
     if (mode === "note") {
       const st = bubble("hive", `<span class="status">Sending to the hive…</span>`);
       try { await HIVE.relaySend(secret(), { type: "note", text });
@@ -986,7 +1071,7 @@ if (typeof module !== "undefined") module.exports = HIVE;
       p.history.push(turn); p.history = p.history.slice(-60); saveProjects();
       status.remove(); log.lastChild.remove(); renderTurn(turn);
       if (spoken) say(turn.a);
-    } catch (err) { status.innerHTML = `<span class="status">${esc(err.message)}</span>`; }
+    } catch (err) { status.innerHTML = `<span class="status">${esc(err.message)}</span>`; setTalking(false); }
     saveUsage(); send.disabled = false; busy = false; spoken = false;
     if (updatePending) setTimeout(() => location.reload(), 8000);
   };

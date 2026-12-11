@@ -37,7 +37,8 @@ import java.util.Locale;
  */
 public class MainActivity extends Activity {
     private static final String SPACE_PAGE = Hive.APP_URL;
-    private static final int SPEECH = 7;
+    private static final int SPEECH = 7, CAMERA = 8, PICK = 9;
+    private String pendingImage;    // a photo waiting for the app to finish loading
     private WebView web;
     private TextView splash;
     private TextToSpeech tts;
@@ -139,6 +140,13 @@ public class MainActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 30 && getWindow().getInsetsController() != null)
             getWindow().getInsetsController().setSystemBarsAppearance(0, WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS);
         pendingAction = getIntent().getStringExtra("action");
+        // Keep the 30-minute check scheduled (the same call the widget makes; it crashed 1.8 on Android 16).
+        // Running it on every start also means the phone test covers it.
+        if (Hive.topic(this) != null || !Hive.prefs(this).getBoolean("scheduledOnce", false)) {
+            Hive.schedule(this);
+            Hive.prefs(this).edit().putBoolean("scheduledOnce", true).apply();
+        }
+        startNativeAction();
         // The web view is heavy to start: do it after the splash has been drawn, so the screen never looks frozen.
         ui.postDelayed(() -> {
             try { startWeb(root); } catch (RuntimeException e) {
@@ -165,13 +173,23 @@ public class MainActivity extends Activity {
         web.loadUrl(SPACE_PAGE);
         // Read-aloud is optional: start it later so it never slows the first screen.
         ui.postDelayed(() -> { try {
-            tts = new TextToSpeech(this, st -> { if (st == TextToSpeech.SUCCESS && tts != null) tts.setLanguage(Locale.getDefault()); });
+            tts = new TextToSpeech(this, st -> {
+                if (st != TextToSpeech.SUCCESS || tts == null) return;
+                tts.setLanguage(Locale.getDefault());
+                // Tell the app when reading aloud has finished (talk mode then listens again).
+                tts.setOnUtteranceProgressListener(new android.speech.tts.UtteranceProgressListener() {
+                    @Override public void onStart(String id) { }
+                    @Override public void onDone(String id) { ui.post(() -> { if (web != null) web.evaluateJavascript("window.hiveSpoke&&window.hiveSpoke()", null); }); }
+                    @Override public void onError(String id) { onDone(id); }
+                });
+            });
         } catch (RuntimeException ignored) { } }, 3000);
     }
 
     @Override protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
         pendingAction = i.getStringExtra("action");
+        startNativeAction();
         if (web == null) return;   // still starting: the page load will run it
         runPending();
     }
@@ -183,10 +201,74 @@ public class MainActivity extends Activity {
         splash.setVisibility(visible ? View.GONE : View.VISIBLE);
     }
 
+    /** The camera and photo keys open the phone's own camera app or photo picker straight away. */
+    private void startNativeAction() {
+        if ("camera".equals(pendingAction)) { pendingAction = null; takePhoto(); }
+        else if ("photo".equals(pendingAction)) { pendingAction = null; pickPhoto(); }
+    }
+
+    private void takePhoto() {
+        Intent i = new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE)
+                .putExtra(android.provider.MediaStore.EXTRA_OUTPUT, ShotProvider.SHOT)
+                .addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        i.setClipData(android.content.ClipData.newRawUri("", ShotProvider.SHOT));
+        try { startActivityForResult(i, CAMERA); } catch (ActivityNotFoundException e) { toast("No camera app found"); }
+    }
+
+    private void pickPhoto() {
+        Intent i = Build.VERSION.SDK_INT >= 33 ? new Intent(android.provider.MediaStore.ACTION_PICK_IMAGES)
+                : new Intent(Intent.ACTION_GET_CONTENT).setType("image/*").addCategory(Intent.CATEGORY_OPENABLE);
+        try { startActivityForResult(i, PICK); } catch (ActivityNotFoundException e) { toast("No photo picker found"); }
+    }
+
+    private void toast(String t) { android.widget.Toast.makeText(this, t, android.widget.Toast.LENGTH_LONG).show(); }
+
+    /** Shrink the photo (longest side 1280 px, upright) and hand it to the app as a data URL. */
+    private void deliverPhoto(Uri uri) {
+        new Thread(() -> {
+            String url = null;
+            try {
+                android.graphics.BitmapFactory.Options o = new android.graphics.BitmapFactory.Options();
+                o.inJustDecodeBounds = true;
+                try (java.io.InputStream in = getContentResolver().openInputStream(uri)) { android.graphics.BitmapFactory.decodeStream(in, null, o); }
+                int sample = 1;
+                while (Math.max(o.outWidth, o.outHeight) / (sample * 2) >= 1280) sample *= 2;
+                android.graphics.BitmapFactory.Options d = new android.graphics.BitmapFactory.Options();
+                d.inSampleSize = sample;
+                android.graphics.Bitmap bm;
+                try (java.io.InputStream in = getContentResolver().openInputStream(uri)) { bm = android.graphics.BitmapFactory.decodeStream(in, null, d); }
+                if (bm == null) throw new java.io.IOException("not a picture");
+                int rot = 0;
+                try (java.io.InputStream in = getContentResolver().openInputStream(uri)) {
+                    int ori = new android.media.ExifInterface(in).getAttributeInt(android.media.ExifInterface.TAG_ORIENTATION, 1);
+                    rot = ori == 6 ? 90 : ori == 3 ? 180 : ori == 8 ? 270 : 0;
+                } catch (Exception ignored) { }
+                float scale = Math.min(1f, 1280f / Math.max(bm.getWidth(), bm.getHeight()));
+                android.graphics.Matrix mx = new android.graphics.Matrix();
+                mx.postScale(scale, scale);
+                mx.postRotate(rot);
+                android.graphics.Bitmap out = android.graphics.Bitmap.createBitmap(bm, 0, 0, bm.getWidth(), bm.getHeight(), mx, true);
+                java.io.ByteArrayOutputStream b = new java.io.ByteArrayOutputStream();
+                out.compress(android.graphics.Bitmap.CompressFormat.JPEG, 82, b);
+                url = "data:image/jpeg;base64," + android.util.Base64.encodeToString(b.toByteArray(), android.util.Base64.NO_WRAP);
+            } catch (Exception e) {
+                ui.post(() -> toast("Could not read that photo"));
+            }
+            ShotProvider.file(this).delete();
+            final String u = url;
+            if (u != null) ui.post(() -> { pendingImage = u; runPending(); });
+        }).start();
+    }
+
     private void runPending() {
-        if (pendingAction == null || !onApp()) return;
-        String js = "inbox".equals(pendingAction) ? "document.getElementById('bell')&&document.getElementById('bell').click()"
-                : "document.getElementById('q')&&document.getElementById('q').focus()";
+        if (web == null || !onApp()) return;
+        if (pendingImage != null) {
+            String js = "window.hiveImage&&window.hiveImage(" + JSONObject.quote(pendingImage) + ")";
+            pendingImage = null;
+            ui.postDelayed(() -> web.evaluateJavascript(js, null), 600);
+        }
+        if (pendingAction == null) return;
+        String js = "window.hiveAction&&window.hiveAction(" + JSONObject.quote(pendingAction) + ")";
         pendingAction = null;
         ui.postDelayed(() -> web.evaluateJavascript(js, null), 600);
     }
@@ -246,6 +328,8 @@ public class MainActivity extends Activity {
                 try { startActivityForResult(i, SPEECH); } catch (ActivityNotFoundException ignored) { }
             });
         }
+        @JavascriptInterface public void camera() { ui.post(MainActivity.this::takePhoto); }
+        @JavascriptInterface public void photo() { ui.post(MainActivity.this::pickPhoto); }
         @JavascriptInterface public void speak(String text) {
             if (tts != null) tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "hive");
         }
@@ -254,7 +338,12 @@ public class MainActivity extends Activity {
 
     @Override protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
-        if (req != SPEECH || res != RESULT_OK || data == null || web == null) return;
+        if (req == CAMERA) { if (res == RESULT_OK && ShotProvider.file(this).length() > 0) deliverPhoto(ShotProvider.SHOT); return; }
+        if (req == PICK) { if (res == RESULT_OK && data != null && data.getData() != null) deliverPhoto(data.getData()); return; }
+        if (req != SPEECH || web == null) return;
+        if (res != RESULT_OK || data == null) {   // nothing heard: let talk mode stop
+            web.evaluateJavascript("window.hiveHeard&&window.hiveHeard('')", null); return;
+        }
         ArrayList<String> r = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
         if (r == null || r.isEmpty()) return;
         web.evaluateJavascript("window.hiveHeard&&window.hiveHeard(" + JSONObject.quote(r.get(0)) + ")", null);
