@@ -3375,6 +3375,37 @@
    "summary": "load or run failed: ValueError: Some modules are dispatched on the CPU or the disk. Make sure you have enough GPU RAM to fit the quantized model. If you want to dispatch the model on the CPU o",
    "strict": true,
    "gguf_repo": "kaggle:internlm/Sage-Evolve-35B"
+  },
+  "Qwen/Qwen3-Coder-30B-A3B-Instruct": {
+   "tests": [
+    {
+     "prompt": "What is 17 + 25? Reply with only the num",
+     "passed": true,
+     "answer": "42"
+    },
+    {
+     "prompt": "Which is heavier, a kilogram of iron or ",
+     "passed": true,
+     "answer": "They weigh exactly the same - a kilogram of iron and a kilogram of feathers both weigh 1 kilogram."
+    },
+    {
+     "prompt": "Write a JavaScript function named add th",
+     "passed": true,
+     "answer": "```javascript\nfunction add(a, b) {\n    return a + b;\n}\n```"
+    }
+   ],
+   "passed": true,
+   "load_s": 203.2,
+   "tokens_per_s": 27.6,
+   "peak_gpu_gb": [
+    12.4,
+    11.9
+   ],
+   "where": "kaggle 2x T4, llama.cpp (built from source with CUDA (/usr/local/cuda-13.0/bin/nvcc)), Qwen3-Coder-30B-A3B-Instruct-UD-Q5_K_XL.gguf",
+   "summary": "3/3 tests, 27.6 tok/s on Kaggle 2x T4 (Qwen3-Coder-30B-A3B-Instruct-UD-Q5_K_XL.gguf)",
+   "strict": true,
+   "gguf_file": "Qwen3-Coder-30B-A3B-Instruct-UD-Q5_K_XL.gguf",
+   "gguf_repo": "kaggle-gguf:unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF"
   }
  },
  "discovered": [
