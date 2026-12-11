@@ -81,7 +81,30 @@ def alerts(items: list[dict], ledger=None, now: float | None = None) -> dict:
     out["yellow"] = recent(["failure"])
     out["green"] = recent(["approval", "code_change"])
     out["blue"] = recent(["decision"])
+    # True totals (the lists above hold at most ALERT_MAX items; the widget shows "9+" from these totals).
+    out["counts"] = {"red": len(items), **{c: len(recent_all(ledger, k, cutoff)) for c, k in
+                                          (("yellow", ["failure"]), ("green", ["approval", "code_change"]),
+                                           ("blue", ["decision"]))}}
     return out
+
+
+def recent_all(ledger, kinds, cutoff) -> list:
+    import datetime as dt
+    return [e for k in kinds for e in ledger.entries(k)
+            if dt.datetime.fromisoformat(e.ts.replace("Z", "+00:00")).timestamp() >= cutoff]
+
+
+def refresh() -> dict | None:
+    """Send the phone the current counts right away (called whenever work changes them). Never raises."""
+    try:
+        from memory.ledger import default_ledger
+        led = default_ledger()
+        try:
+            return sync(led)
+        finally:
+            led.close()
+    except Exception as e:   # noqa: BLE001 - the phone update must never break the work that triggered it
+        return {"error": f"{type(e).__name__}: {str(e)[:160]}"}
 
 
 LOW = 0.5   # a resource with less than half left counts toward the orange pop-up
@@ -116,7 +139,8 @@ def notice_text(snap: dict) -> str:
     text = f"{n} decision{'s' if n != 1 else ''} waiting for you" if n else "No decisions waiting"
     a = snap.get("alerts")
     if a:
-        y, g, b = len(a["yellow"]), len(a["green"]), len(a["blue"])
+        n = a.get("counts") or {c: len(a[c]) for c in ("yellow", "green", "blue")}
+        y, g, b = n["yellow"], n["green"], n["blue"]
         text += f" · {y} problem{'s' if y != 1 else ''} · {g} done · {b} update{'s' if b != 1 else ''}"
     low = snap.get("resources")
     if low is not None:

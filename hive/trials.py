@@ -314,4 +314,8 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    finally:   # whatever changed, the phone's counts are updated now, not at the next scheduled run
+        from .inbox import refresh
+        refresh()

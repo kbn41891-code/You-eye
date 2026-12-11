@@ -3368,13 +3368,35 @@
    "gguf_repo": "kaggle:Tongyi-MAI/Z-Image-Turbo"
   },
   "internlm/Sage-Evolve-35B": {
-   "passed": false,
-   "tests": [],
-   "error": "ValueError: Some modules are dispatched on the CPU or the disk. Make sure you have enough GPU RAM to fit the quantized model. If you want to dispatch the model on the CPU or the disk while keeping these modules in 32-bit, you need to set `llm_int8_enable_fp32_cpu_offload=True` and pass a custom `device_map` to `from_pretrained`. Check https://huggingface.co/docs/transformers/main/en/main_classes/quantization#",
-   "trace": "pe=torch.float16, quantization_config=Q4)\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/auto/auto_factory.py\", line 411, in from_pretrained\n    return model_class.from_pretrained(\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        pretrained_model_name_or_path, *model_args, config=config, **hub_kwargs, **kwargs\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/modeling_utils.py\", line 4327, in from_pretrained\n    device_map = _get_device_map(model, device_map, max_memory, hf_quantizer)\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/integrations/accelerate.py\", line 374, in _get_device_map\n    hf_quantizer.validate_environment(device_map=device_map)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/transformers/quantizers/quantizer_bnb_4bit.py\", line 74, in validate_environment\n    raise ValueError(\n    ...<6 lines>...\n    )\nValueError: Some modules are dispatched on the CPU or the disk. Make sure you have enough GPU RAM to fit the quantized model. If you want to dispatch the model on the CPU or the disk while keeping these modules in 32-bit, you need to set `llm_int8_enable_fp32_cpu_offload=True` and pass a custom `device_map` to `from_pretrained`. Check https://huggingface.co/docs/transformers/main/en/main_classes/quantization#offload-between-cpu-and-gpu for more details. \n",
-   "summary": "load or run failed: ValueError: Some modules are dispatched on the CPU or the disk. Make sure you have enough GPU RAM to fit the quantized model. If you want to dispatch the model on the CPU o",
+   "tests": [
+    {
+     "prompt": "What is 17 + 25? Reply with only the num",
+     "passed": true,
+     "answer": "1.  **Analyze the Request:** The user is asking for the sum of 17 and 25, with the strict constraint to reply with *only* the number.\n2.  **Perform the Calculat"
+    },
+    {
+     "prompt": "Which is heavier, a kilogram of iron or ",
+     "passed": true,
+     "answer": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Question: Which is heavier, a kilogram of iron or a kilogram of feathers?\n    *   Constraint: Answer in "
+    },
+    {
+     "prompt": "Write a JavaScript function named add th",
+     "passed": true,
+     "answer": "Thinking Process:\n\n1.  **Analyze the Request:**\n    *   Task: Write a JavaScript function.\n    *   Function Name: `add`.\n    *   Behavior: Returns the sum of it"
+    }
+   ],
+   "passed": true,
+   "load_s": 211.2,
+   "tokens_per_s": 52.4,
+   "peak_gpu_gb": [
+    11.6,
+    10.7
+   ],
+   "where": "kaggle 2x T4, llama.cpp (built from source with CUDA (/usr/local/cuda-13.0/bin/nvcc)), Sage-Evolve-35B-IQ4_NL.gguf",
+   "summary": "3/3 tests, 52.4 tok/s on Kaggle 2x T4 (Sage-Evolve-35B-IQ4_NL.gguf)",
    "strict": true,
-   "gguf_repo": "kaggle:internlm/Sage-Evolve-35B"
+   "gguf_file": "Sage-Evolve-35B-IQ4_NL.gguf",
+   "gguf_repo": "kaggle-gguf:bartowski/Sage-Evolve-35B-GGUF"
   },
   "Qwen/Qwen3-Coder-30B-A3B-Instruct": {
    "tests": [

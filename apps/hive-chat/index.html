@@ -911,11 +911,13 @@ if (typeof module !== "undefined") module.exports = HIVE;
     return (box?.alerts || {})[c] || [];
   }
   function renderDots() {
-    document.querySelectorAll("#dots .dot").forEach(d => { const n = alertItems(d.dataset.alert).length;
+    // True totals from the hive (the lists hold at most 9 items each); red counts what is still waiting here.
+    const total = c => c === "red" || c === "orange" ? alertItems(c).length : (box?.alerts?.counts?.[c] ?? alertItems(c).length);
+    document.querySelectorAll("#dots .dot").forEach(d => { const n = total(d.dataset.alert);
       d.textContent = n > 9 ? "9+" : n; d.classList.toggle("zero", !n); });
     // Inside the phone app: give the widget the exact counts right away (it otherwise waits for a notice).
     const W = window.HiveNative;
-    if (W && W.counts && box) try { W.counts(...["red", "yellow", "green", "blue"].map(c => alertItems(c).length)); } catch {}
+    if (W && W.counts && box) try { W.counts(...["red", "yellow", "green", "blue"].map(total)); } catch {}
     if (W && W.low && box) try { W.low(alertItems("orange").length); } catch {}
   }
   function openLow() {

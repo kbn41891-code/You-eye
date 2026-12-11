@@ -113,6 +113,24 @@ def test_colour_alerts_and_notice_carry_counts_only(tmp_path, monkeypatch):
     api, st = FakeApi(), tmp_path / "st.json"
     snap = {"type": "inbox", "ts": 1, "pending": items, "alerts": a}
     inbox.publish(SECRET, snap, api=api, state=st)
-    a2 = {**a, "yellow": []}   # a problem cleared: counts change, no new decision -> quiet notice
+    a2 = {**a, "yellow": [], "counts": {**a["counts"], "yellow": 0}}   # a problem cleared: counts change, no new decision -> quiet notice
     inbox.publish(SECRET, {**snap, "alerts": a2}, api=api, state=st)
     assert sent[1][0].startswith("1 decision waiting for you · 0 problems") and sent[1][1]["Priority"] == "1"
+
+
+def test_widget_gets_true_totals_not_the_capped_lists(tmp_path):
+    """The app shows at most 9 items per colour, but the widget's numbers are the real totals."""
+    led = Ledger(tmp_path / "l.db")
+    for i in range(12):
+        led.add("failure", f"problem {i}", body="", division="qa")
+    items = [{"id": i, "title": f"t{i}"} for i in range(11)]
+    a = inbox.alerts(items, led)
+    assert len(a["yellow"]) == inbox.ALERT_MAX and len(a["red"]) == inbox.ALERT_MAX
+    assert a["counts"]["yellow"] == 12 and a["counts"]["red"] == 11
+    text = inbox.notice_text({"pending": items, "alerts": a})
+    assert text.startswith("11 decisions waiting for you · 12 problems")
+
+
+def test_refresh_never_breaks_the_work_that_called_it(monkeypatch):
+    monkeypatch.setattr(inbox, "sync", lambda led: (_ for _ in ()).throw(RuntimeError("offline")))
+    assert "offline" in inbox.refresh()["error"]

@@ -93,8 +93,11 @@ def next_item(hours: float = 2.5) -> dict | None:
                 if i["repo"] == it["repo"]:
                     i["hardware_wanted"] = "more memory than 2x T4 GPUs + RAM"
             QUEUE.write_text(json.dumps(q, indent=1))
-    return {"repo": it["repo"], "kind": it["kind"], "passed": r.get("passed"), "summary": r.get("summary"),
-            "seat": led.seats().get(it["repo"])}
+    out = {"repo": it["repo"], "kind": it["kind"], "passed": r.get("passed"), "summary": r.get("summary"),
+           "seat": led.seats().get(it["repo"])}
+    from .inbox import refresh
+    refresh()   # a new seat or failure changes the phone's counts: send them now
+    return out
 
 
 ROUTES = ROOT / "registry" / "recruitment" / "routes.json"
@@ -273,6 +276,8 @@ def loop(hours: float = 2.5, max_items: int = 20) -> list[dict]:
         if r is None:
             continue
         done.append(r)
+        from .inbox import refresh
+        refresh()   # a new seat or failure changes the phone's counts: send them now
         print(json.dumps(r), flush=True)
     return done
 
@@ -286,3 +291,5 @@ if __name__ == "__main__":
         print(json.dumps(loop(), indent=1))
     else:
         print(json.dumps(next_item(), indent=1))
+        from hive.inbox import refresh
+        refresh()
