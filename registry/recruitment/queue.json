@@ -50,6 +50,13 @@
    "added": "2026-12-11 (creator: continuous tryouts, fill more seats)"
   },
   {
+   "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+   "kind": "text",
+   "gguf": "unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF",
+   "why": "best self-hosted builder in the Kaggle trial (2026-12-11): 3/3 strict, 43.5 tok/s, team A build 24/24; had no seat because it was only ever run by hand on this CPU machine",
+   "added": "2026-12-11 (creator asked why it was unused)"
+  },
+  {
    "repo": "01-ai/Yi-1.5-34B-Chat",
    "kind": "text",
    "why": "strong general model from a publisher not yet in the hive (independent opinions)",
