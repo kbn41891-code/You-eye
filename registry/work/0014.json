@@ -1,0 +1,16 @@
+{
+ "id": 14,
+ "title": "Find the cause and a fix: Devstral GPU re-run: llama.cpp could not be built with CUDA on Kaggle",
+ "brief": "The hive recorded this failure (ledger entry 294):\nDevstral GPU re-run: llama.cpp could not be built with CUDA on Kaggle\n\nThe prebuilt cu124 wheel did not give GPU offload (Kaggle now runs Python 3.13) and the source build failed with no visible output. The GPU guard stopped the run, so no false CPU speed was recorded. Next attempt captures the full build log and environment. Devstral keeps its seat (3/3 correct); only its GPU speed is unknown.\n\nFind the most likely cause, say how sure you are and why, and propose the smallest change that would prevent it, with how to check that the fix works.",
+ "division": "reasoning",
+ "files": [],
+ "state": "open",
+ "added_by": "hive:feeder",
+ "created": "2026-12-11T17:45:44Z",
+ "attempts": [],
+ "reviews": [],
+ "history": [],
+ "ledger_id": 357,
+ "priority": 8,
+ "source": "failure:294"
+}
