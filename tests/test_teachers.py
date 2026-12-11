@@ -22,7 +22,17 @@ def test_leak_check():
     assert not T.leaks("Think about the empty list case.", code)
 
 
-def test_tryout_ranks_by_gain_over_no_hint(tmp_path):
+def test_numbers_from_the_question_are_not_leaks():
+    it = {"grade": "exact", "answer": 7, "template": "multistep", "prompt": "... shared among 7 shops ..."}
+    assert not T.leaks("How many lamps are left to split among the 7 shops?", it)
+    assert T.leaks("So the answer is 7.", it) and T.leaks("ANSWER: 7", it)
+    name = {"grade": "exact", "answer": "Nils", "template": "ordering", "prompt": "Oona is right before Nils."}
+    assert not T.leaks("Think about the chain that starts with Oona before Nils.", name)
+    assert T.leaks("The correct answer is Nils", name)
+
+
+def test_tryout_ranks_by_gain_over_no_hint(tmp_path, monkeypatch):
+    monkeypatch.setattr(T, "OWN_MIN", 0)
     items = T.tryout_items(7, T.ITEMS["cloud"])
     exact = [it for it in items if it["grade"] == "exact"]
 

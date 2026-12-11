@@ -62,8 +62,12 @@ EXCLUDED = {
         "open (MIT/Apache) but only runnable on Kaggle's weekly 30 free GPU hours, not enough for daily teaching; "
         "eligible for a future tryout on Kaggle",
 }
-STUDENTS = ["groq:allam-2-7b", "foundation (untrained)"]   # the weakest cloud member and the apprentice's foundation
-ITEMS = {"cloud": 14, "local": 8}
+STUDENTS = ["groq:allam-2-7b"]   # the weakest member on the tests (26%); the apprentice's foundation got 7 of 8
+                                 # right in the first tryout, too few mistakes to teach
+ITEMS = {"cloud": 40, "local": 8}
+MIN_HINTS = 20                   # fewer wrong answers than this: inconclusive, nobody is assigned
+MIN_OWN = 6                      # a teacher must show it knows the material: at least this many of its own answers
+OWN_MIN = 0.8                    # checked, and at least this share right
 LEAK_MAX = 0.2
 HINT_WORDS = 120
 PACE_S = {"groq": 2.5, "openrouter": 4.0, "gemini": 7.0, "local": 0.0}
@@ -144,6 +148,12 @@ def leaks(hint: str, it: dict) -> bool:
     if not ans:
         return False
     norm = eb._norm(h)
+    if ans in eb._norm(it.get("prompt", "")):
+        # the answer also appears in the question (a number or a name from it): mentioning it is not a leak;
+        # stating it AS the answer is
+        a = re.escape(ans)
+        return bool(re.search(rf"(ANSWER|ANSWER IS|SHOULD BE|CORRECT (ANSWER|RESULT) IS|=)\s*:?\s*\**\s*{a}(?![\w.])", norm)
+                    or re.search(rf"{a}\s*(IS|WAS) (THE )?(CORRECT|RIGHT) ANSWER", norm))
     if re.fullmatch(r"-?\d+(\.\d+)?", ans):
         return bool(re.search(rf"(?<![\d.]){re.escape(ans)}(?![\d.])", norm))
     if len(ans) <= 2:
@@ -244,7 +254,7 @@ def tryout(*, student_calls: dict, teacher_calls: dict, seed: int | None = None,
         right = asked = 0
         for s in student_calls:
             items = tryout_items(seed + list(student_calls).index(s), ITEMS["local" if provider_of(s) == "local" else "cloud"])
-            for it in items[:6]:
+            for it in items[:8]:
                 if time.time() > t_end:
                     break
                 text, err = call(tfn, t, STUDENT_SYSTEM, it["prompt"])
@@ -280,7 +290,8 @@ def rank(rec: dict) -> list[dict]:
                      "fix_rate": round(fixed / taught, 3) if taught else None,
                      "leak_rate": round(leaked / taught, 3) if taught else None,
                      "own_accuracy": round(own["own_right"] / own["own_asked"], 3) if own["own_asked"] else None,
-                     "eligible": bool(taught >= 3 and leaked / taught <= LEAK_MAX)})
+                     "eligible": bool(taught >= MIN_HINTS and leaked / taught <= LEAK_MAX and own["own_asked"] >= MIN_OWN
+                                      and own["own_right"] / own["own_asked"] >= OWN_MIN)})
     rows.sort(key=lambda r: (not r["eligible"], -(r["teaching_gain"] if r["teaching_gain"] is not None else -9),
                              -(r["own_accuracy"] or 0)))
     return rows
