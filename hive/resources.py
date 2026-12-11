@@ -215,8 +215,35 @@ def probe_cooldowns(path: Path = ROOT / ".memory" / "work_cooldown.json", now: f
     return {k: _ts(v) for k, v in cd.items() if isinstance(v, (int, float)) and v > now}
 
 
+def _key_check(url: str, env: str, header: str = "Authorization", prefix: str = "Bearer ") -> dict:
+    """A free request that only proves the key works (lists models; uses no quota)."""
+    import urllib.error
+    import urllib.request
+    key = os.environ.get(env) or "injected-by-proxy"   # inside a Claude session the proxy supplies it
+    req = urllib.request.Request(url, headers={header: prefix + key, "User-Agent": "youeye-hive/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return {"key_check": f"ok (HTTP {r.status})", "key_source": "environment" if os.environ.get(env) else "proxy"}
+    except urllib.error.HTTPError as e:
+        raise RuntimeError(f"key rejected or missing: HTTP {e.code}") from e
+
+
+def probe_gemini() -> dict:
+    return _key_check("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1", "GEMINI_API_KEY",
+                      header="x-goog-api-key", prefix="")
+
+
+def probe_groq() -> dict:
+    return _key_check("https://api.groq.com/openai/v1/models", "GROQ_API_KEY")
+
+
+def probe_openrouter() -> dict:
+    return _key_check("https://openrouter.ai/api/v1/key", "OPENROUTER_API_KEY")
+
+
 PROBES = {"container": probe_container, "local-models": probe_local_models, "kaggle-gpu": probe_kaggle,
-          "manus-credits": probe_manus}
+          "manus-credits": probe_manus, "gemini-free": probe_gemini, "groq-free": probe_groq,
+          "openrouter-free": probe_openrouter}
 
 
 def probe(rows: list[dict] | None = None, *, probes: dict | None = None, ledger=None) -> dict:
