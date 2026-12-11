@@ -57,7 +57,8 @@ def tasks(store: Path = STORE) -> list[dict]:
     return [json.loads(p.read_text()) for p in sorted(store.glob("*.json"))] if store.exists() else []
 
 
-TEST_PATHS = ("registry/evals", "hive/evalbank.py", "hive/evals.py", "tests/test_evals.py")
+TEST_PATHS = ("registry/evals", "hive/evalbank.py", "hive/evals.py", "tests/test_evals.py",
+              "apps/identity-vault", "tests/identity_vault", "tests/test_identity_vault.py")
 
 
 def add(title: str, brief: str, division: str, *, files: list[str] | None = None, by: str = "claude",
@@ -68,7 +69,7 @@ def add(title: str, brief: str, division: str, *, files: list[str] | None = None
         raise ValueError("a code task names the files it changes")
     hidden = [f for f in files or [] if f.startswith(TEST_PATHS)]
     if hidden:   # the hive's own tests are kept away from the members they test (hive/evals.py)
-        raise ValueError(f"work tasks may not read or change the hive's test files: {hidden}")
+        raise ValueError(f"work tasks may not read or change the hive's tests or the owner's private registry: {hidden}")
     tid = max([t["id"] for t in tasks(store)] or [0]) + 1
     task = {"id": tid, "title": title, "brief": brief, "division": division, "files": files or [], "state": "open",
             "added_by": by, "created": _ts(), "attempts": [], "reviews": [], "history": []}

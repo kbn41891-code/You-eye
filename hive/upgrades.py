@@ -35,7 +35,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 STORE = ROOT / "registry" / "upgrades"
 PROTECTED = ("hive/upgrades.py", "hive/policy.py", "memory/ledger.py", "memory/backup.py", "tests/test_upgrades.py",
-             "apps/hive-chat/config.js", "apps/hive-chat/deploy.py", ".github/", ".claude/", ".gitignore")
+             "apps/hive-chat/config.js", "apps/hive-chat/deploy.py", ".github/", ".claude/", ".gitignore",
+             # the owner-only identity registry: the hive may never change its code (it could grant itself access)
+             "apps/identity-vault/", "tests/identity_vault.test.mjs", "tests/identity_vault_browser.test.cjs",
+             "tests/test_identity_vault.py",
+             # the hive's own tests: a member must not be able to change how it is graded
+             "hive/evals.py", "hive/evalbank.py", "registry/evals/", "tests/test_evals.py")
 SECRETISH = re.compile(r"(?i)(api[_-]?key|secret|token|password)\s*[:=]\s*['\"][^'\"]{12,}|"
                        r"\b(sk-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{30,}|hf_[A-Za-z0-9]{30,}|gsk_[A-Za-z0-9]{30,})")
 APPROVERS = ("claude", "creator")
