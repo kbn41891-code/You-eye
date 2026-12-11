@@ -1,0 +1,47 @@
+{
+ "job": "BADE: Burst: slingshot physics game core (real physics test)",
+ "ts": "2026-12-11T06:50:26Z",
+ "seed": 517275852,
+ "category": "code",
+ "estimate": {
+  "input_tokens": 6339,
+  "output_tokens": 8000,
+  "calls_per_member": 4,
+  "note": "token counts are estimates (about 4 characters a token)"
+ },
+ "assignments": {
+  "builder": [
+   "gemini/gemini-3.8-flash",
+   "gemini/gemini-3.5-flash",
+   "openrouter:nvidia/nemotron-3.5-super-vl:free",
+   "gemini/gemma-4-31b-it"
+  ],
+  "council": [
+   "openrouter:liquid/lfm-3-1.7b:free"
+  ]
+ },
+ "why": {
+  "gemini/gemini-3.8-flash": "best measured record in code: 100% over 1 run(s)",
+  "gemini/gemini-3.5-flash": "best measured record in code: 83% over 1 run(s)",
+  "openrouter:nvidia/nemotron-3.5-super-vl:free": "exploration seat (random)",
+  "gemini/gemma-4-31b-it": "exploration seat (random)",
+  "openrouter:liquid/lfm-3-1.7b:free": "no record here yet; ranked by listed strength"
+ },
+ "excluded": {
+  "groq:openai/gpt-oss-120b": "needs about 14,339 tokens per request; its limit is 8,000 (Groq HTTP 413 on 2026-12-11: TPM limit 8000)",
+  "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": "resting after a rate limit until 2026-12-11T09:54:20Z",
+  "groq:qwen/qwen3.8-27b": "needs about 14,339 tokens per request; its limit is 8,000 (assumed free-tier limit until measured)",
+  "groq:allam-2-7b": "needs about 14,339 tokens per request; its limit is 8,000 (assumed free-tier limit until measured)"
+ },
+ "warnings": [],
+ "status": {
+  "resting": {
+   "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": "2026-12-11T09:54:20Z"
+  },
+  "checked": "2026-12-11 06:50 UTC"
+ },
+ "feasible": true,
+ "verdict": "ready to start",
+ "id": 2,
+ "ledger_id": 415
+}
