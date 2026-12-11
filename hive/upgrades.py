@@ -39,6 +39,8 @@ PROTECTED = ("hive/upgrades.py", "hive/policy.py", "memory/ledger.py", "memory/b
              # the owner-only identity registry: the hive may never change its code (it could grant itself access)
              "apps/identity-vault/", "tests/identity_vault.test.mjs", "tests/identity_vault_browser.test.cjs",
              "tests/test_identity_vault.py",
+             # who teaches is decided by the tryout, never by the hive changing the rules or the record
+             "hive/teachers.py", "registry/teachers/teachers.json", "registry/teachers/tryouts/", "tests/test_teachers.py",
              # the hive's own tests: a member must not be able to change how it is graded
              "hive/evals.py", "hive/evalbank.py", "registry/evals/", "tests/test_evals.py")
 SECRETISH = re.compile(r"(?i)(api[_-]?key|secret|token|password)\s*[:=]\s*['\"][^'\"]{12,}|"

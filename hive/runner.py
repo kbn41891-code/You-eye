@@ -219,6 +219,13 @@ def once(minutes: float = 15, *, holder: str = "github-actions", root: Path = RO
                 rep["tests_recorded"] = evals.sync_ledger(led)
             except Exception as e:   # noqa: BLE001
                 rep["tests_recorded"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
+            try:   # once a day the two teachers (hive/teachers.py) give every member lessons in its weakest areas
+                from hive import teachers
+                if teachers.lessons_due():
+                    rep["lessons"] = teachers.daily_lessons(
+                        deadline_s=max(60, min(360, minutes * 60 - (time.time() - t0) - 120)))
+            except Exception as e:   # noqa: BLE001
+                rep["lessons"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
             from hive import team_memory   # the creator's daily audit of all the hive's work
             rep["team_memory"] = team_memory.safe_update(led)
             if secret:

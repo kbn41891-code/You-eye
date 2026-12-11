@@ -58,7 +58,8 @@ def tasks(store: Path = STORE) -> list[dict]:
 
 
 TEST_PATHS = ("registry/evals", "hive/evalbank.py", "hive/evals.py", "tests/test_evals.py",
-              "apps/identity-vault", "tests/identity_vault", "tests/test_identity_vault.py")
+              "apps/identity-vault", "tests/identity_vault", "tests/test_identity_vault.py",
+              "registry/teachers/teachers.json", "registry/teachers/tryouts", "hive/teachers.py")
 
 
 def add(title: str, brief: str, division: str, *, files: list[str] | None = None, by: str = "claude",
@@ -160,7 +161,8 @@ def ask(m: dv.Member, system: str, user: str, *, ledger=None, max_tokens: int = 
         if p is None:
             return None, "not a text member here"
         from .policy import CONTENT_RULE
-        return p.complete(system + "\n" + CONTENT_RULE, user, max_tokens=max_tokens, role="work").text, None
+        from .teachers import with_notes
+        return p.complete(with_notes(system, m.name) + "\n" + CONTENT_RULE, user, max_tokens=max_tokens, role="work").text, None
     except Exception as e:  # noqa: BLE001 - one member failing must not stop the queue
         if is_limit(e):
             rest(m.name, str(e), cooldown)

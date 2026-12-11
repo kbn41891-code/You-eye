@@ -398,7 +398,8 @@ def ask(name: str, prompt: str, *, prov=None, max_tokens: int = 2500) -> dict:
     t0 = time.time()
     try:
         p = prov or provider(name)
-        rep = p.complete(SYSTEM, prompt, max_tokens=max_tokens, role="eval")
+        from .teachers import with_notes
+        rep = p.complete(with_notes(SYSTEM, name), prompt, max_tokens=max_tokens, role="eval")
         return {"text": rep.text or "", "in": rep.input_tokens, "out": rep.output_tokens, "s": round(time.time() - t0, 1)}
     except Exception as e:  # noqa: BLE001 - recorded as an error, never as a wrong answer
         return {"error": f"{type(e).__name__}: {str(e)[:240]}", "s": round(time.time() - t0, 1)}
@@ -728,7 +729,7 @@ def run(*, slot: str = "auto", local: bool | None = None, store: Path = STORE, n
            "seconds": round(time.time() - t0, 1), "seed": run_seed, "tested": sorted(results),
            "rotation_waiting": waiting, "forms": {n: form[n] for n in tested}, "graders": graders, "bank_sha256": (_read(store / "bank.json") or {}).get("sha256"),
            "hive": hive_scores(models), "collective": collective(items, results), "revisions": revisions,
-           "models": models, "problems": problems, "changes_since_last": software_changes(prev[-1]["started"] if prev else None),
+           "models": models, "study_notes": _notes_versions(models), "problems": problems, "changes_since_last": software_changes(prev[-1]["started"] if prev else None),
            "resources": resources_snapshot(), "apprentice_version": apprentice_version()}
     rec["problems"] += detect_problems(rec, prev)
     write_once(store / "runs" / f"{run_id}.json", rec)
@@ -940,11 +941,23 @@ def track_experiments(rec: dict, prev: list[dict], store: Path = STORE):
     path.write_text(json.dumps(exps, indent=1, ensure_ascii=False) + "\n")
 
 
-SOFTWARE_KINDS = [("prompts", ("hive/prompts.py", "hive/policy.py", "docs/hive/reviewer-guide.md")),
+SOFTWARE_KINDS = [("prompts", ("hive/prompts.py", "hive/policy.py", "docs/hive/reviewer-guide.md",
+                              "registry/teachers/notes/")),   # teachers' study notes are read in every answer
                   ("retrieval and memory", ("hive/research.py", "memory/")),
                   ("tools", ("hive/qa", "hive/workspace.py", "hive/specialists.py")),
                   ("orchestration and collaboration", ("hive/council.py", "hive/work.py", "hive/divisions.py",
                                                        "hive/bade.py", "hive/planner.py", "hive/dissent.py"))]
+
+
+def _notes_versions(models: dict) -> dict:
+    """Which version of each member's study notes (hive/teachers.py) it had in this test: a prompt, not learning."""
+    from .teachers import notes_for
+    out = {}
+    for n in models:
+        v = notes_for(n)[1]
+        if v:
+            out[n] = v
+    return out
 
 
 def software_changes(since: str | None) -> dict:
@@ -1092,6 +1105,8 @@ def write_report(rec: dict, store: Path = STORE) -> str:
         for k, cs in rec["changes_since_last"].items():
             if isinstance(cs, list):
                 L.append(f"- {k}: " + "; ".join(cs[:5]) + (f" (+{len(cs) - 5} more)" if len(cs) > 5 else ""))
+    if rec.get("study_notes"):
+        L.append(f"- Teachers' study notes in use (a prompt change, not learning): {len(rec['study_notes'])} members")
     L.append("\n## 12. Problems found\n")
     L.extend([f"- **{p['what']}** ({p['type']}). Likely cause: {p.get('cause', '-')}." for p in rec["problems"]]
              or ["- None."])
