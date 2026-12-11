@@ -6,11 +6,11 @@
   "category": "compute_cpu",
   "temporary": true,
   "capacity": {
-   "cpus": 4,
-   "ram_gb": 16.9,
-   "ram_available_gb": 16.4,
-   "disk_free_gb": 6.6,
-   "disk_total_gb": 270.6
+   "cpus": 2,
+   "ram_gb": 8.3,
+   "ram_available_gb": 7.4,
+   "disk_free_gb": 14.8,
+   "disk_total_gb": 76.9
   },
   "performance": "unknown",
   "access": "the development session itself",
@@ -24,7 +24,7 @@
   "replacement": "next session's container (re-clone; restore .memory from backups; re-download public weights)",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-10T23:58:52Z",
+  "measured_at": "2026-12-11T01:06:20Z",
   "sources": [
    "measured by probe"
   ],
@@ -55,7 +55,7 @@
   "sources": [
    "Kaggle API /kernels/quota (measured by probe)"
   ],
-  "notes": "unknown"
+  "notes": "probe failed 2026-12-11T01:06:20Z: RuntimeError: Kaggle /kernels/quota: HTTP 401 b'{\"code\":401,\"message\":\"Unauthenticated\"}'"
  },
  {
   "id": "hf-datasets",
@@ -211,7 +211,7 @@
   "sources": [
    "Manus API usage.availableCredits (measured by probe)"
   ],
-  "notes": "unknown"
+  "notes": "probe failed 2026-12-11T01:06:20Z: RuntimeError: Manus /v2/usage.availableCredits: {'code': '401', 'message': '{\"error\":{\"code\":\"unauthenticated\",\"message\":\"invalid api key\"},\"ok\":false,\"request_id\":\"efce92fc-"
  },
  {
   "id": "local-models",
@@ -220,9 +220,9 @@
   "category": "model_access",
   "temporary": true,
   "capacity": {
-   "models": 17,
-   "files": 74,
-   "gb": 44.0
+   "models": 0,
+   "files": 0,
+   "gb": 0.0
   },
   "performance": "unknown",
   "access": "llama.cpp on the container CPU",
@@ -236,7 +236,7 @@
   "replacement": "re-download from the source repositories recorded in the registry",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-10T23:58:52Z",
+  "measured_at": "2026-12-11T01:06:20Z",
   "sources": [
    "measured by probe"
   ],
