@@ -1,0 +1,81 @@
+{
+ "id": 3,
+ "title": "Blank-image detector v2 (after final review)",
+ "goal": "Image models are graded by whether CLIP recognises their pictures. A model that returns all-black or empty pictures (Z-Image did) should be caught before grading, and any saved picture should be checkable from the command line. Read-only: never change the image files.",
+ "requirements": [
+  "image_stats(path) returns a dict with exactly these keys: width, height, mode, mean, std, unique_colors, dark_fraction, bright_fraction, content_fraction, readable, error.",
+  "mean, std, dark_fraction, bright_fraction and content_fraction are of the luminance taken directly from the source image with PIL's convert('L') (NOT via RGB first: for YCbCr that would be wrong; convert('L') ignores any alpha channel). unique_colors is counted separately on convert('RGB'). Stats may be computed on a copy downscaled so its longest side is at most 512 px.",
+  "unique_colors counts distinct RGB colours (capped at 4096); dark_fraction is the share of pixels with luminance < 16; bright_fraction the share > 239.",
+  "image_stats never raises, whatever it is given (str, Path, None, a number, any object, a folder): for a missing, unreadable or invalid input readable is False, error is a short message and every number (and width, height, mode) is None.",
+  "judge_image(path, *, min_side=64) returns {'path': str(path), 'ok': bool, 'problems': [codes]} (path is always a str, so the result is JSON-serialisable) with codes in this order where they apply: 'unreadable' (alone), 'too_small' (shorter side < min_side), then one of 'all_black' (mean < 8 and std < 4), 'all_white' (mean > 247 and std < 4), 'flat' (std < 3 otherwise) - except that a picture with REAL CONTENT (requirement 6) is never all_black, all_white or flat.",
+  "REAL CONTENT: content_fraction is the share of pixels whose luminance differs from the image's median luminance by at least 48; a picture has real content when content_fraction >= 0.001 (0.1%). image_stats returns 'content_fraction' (0-1, None when unreadable). Ten stray bright pixels in a 512x512 black picture are NOT real content; a flat grey picture has none.",
+  "judge_images(paths, *, min_side=64) returns {'verdict': 'ok'|'suspect'|'failed', 'images': [judge_image results], 'bad': count with problems, 'summary': one-line text}. verdict: ok when none are bad, failed when all are bad or the list is empty, suspect otherwise.",
+  "python -m hive.imagejudge FILE... prints the judge_images result as JSON and exits 1 when the verdict is failed, else 0.",
+  "Standard library, PIL and numpy only. Files are opened read-only and never changed."
+ ],
+ "interface": "FOUNDATION hive/imagestats.py:\n  image_stats(path: str) -> dict  # keys and meaning in requirements 1-4 and 6\nTOP hive/imagejudge.py:\n  judge_image(path: str, *, min_side: int = 64) -> dict\n  judge_images(paths: list[str], *, min_side: int = 64) -> dict\n  main(argv=None) -> int  and  if __name__ == '__main__': sys.exit(main())\nThe TOP layer must get every number from hive.imagestats.image_stats (import it as: from hive.imagestats import image_stats); it must not open images itself except through that function.",
+ "layers": {
+  "foundation": [
+   "hive/imagestats.py"
+  ],
+  "top": [
+   "hive/imagejudge.py"
+  ]
+ },
+ "contract_tests": "\"\"\"Shared contract tests for BADE task: blank-image detector (both teams must pass these; neither may edit them).\"\"\"\nimport json\nimport subprocess\nimport sys\n\nimport numpy as np\nfrom PIL import Image\n\nfrom hive.imagejudge import judge_image, judge_images\nfrom hive.imagestats import image_stats\n\n\ndef img(tmp_path, name, arr, mode=None):\n    p = tmp_path / name\n    Image.fromarray(np.asarray(arr, dtype=np.uint8), mode).save(p)\n    return str(p)\n\n\ndef noise(tmp_path, name=\"noise.png\", size=128, seed=0):\n    rng = np.random.default_rng(seed)\n    return img(tmp_path, name, rng.integers(0, 256, (size, size, 3)))\n\n\ndef test_stats_black(tmp_path):\n    s = image_stats(img(tmp_path, \"b.png\", np.zeros((100, 120, 3))))\n    assert s[\"readable\"] is True and s[\"error\"] is None\n    assert (s[\"width\"], s[\"height\"]) == (120, 100)\n    assert s[\"mean\"] < 1 and s[\"std\"] < 1 and s[\"unique_colors\"] == 1\n    assert s[\"dark_fraction\"] == 1.0 and s[\"bright_fraction\"] == 0.0\n\n\ndef test_stats_noise_and_colours(tmp_path):\n    s = image_stats(noise(tmp_path))\n    assert 100 < s[\"mean\"] < 155 and s[\"std\"] > 30 and s[\"unique_colors\"] > 1000\n    three = np.zeros((90, 90, 3))\n    three[:30] = (255, 0, 0)\n    three[30:60] = (0, 0, 255)\n    assert image_stats(img(tmp_path, \"3.png\", three))[\"unique_colors\"] == 3\n\n\ndef test_stats_other_modes(tmp_path):\n    g = image_stats(img(tmp_path, \"g.png\", np.full((64, 64), 128), \"L\"))\n    assert abs(g[\"mean\"] - 128) <= 1 and g[\"std\"] < 1 and g[\"mode\"] == \"L\"\n    rgba = np.zeros((64, 64, 4))\n    rgba[..., 3] = 255\n    rgba[:32, :, :3] = 255\n    s = image_stats(img(tmp_path, \"a.png\", rgba, \"RGBA\"))\n    assert s[\"readable\"] and abs(s[\"mean\"] - 127.5) <= 2 and s[\"unique_colors\"] == 2\n\n\ndef test_stats_never_raises(tmp_path):\n    missing = image_stats(str(tmp_path / \"nope.png\"))\n    assert missing[\"readable\"] is False and missing[\"error\"]\n    fake = tmp_path / \"fake.png\"\n    fake.write_text(\"not an image\")\n    s = image_stats(str(fake))\n    assert s[\"readable\"] is False and s[\"error\"] and s[\"mean\"] is None and s[\"width\"] is None\n\n\ndef test_judge_problems(tmp_path):\n    assert judge_image(noise(tmp_path))[\"ok\"] is True\n    assert judge_image(noise(tmp_path))[\"problems\"] == []\n    assert judge_image(img(tmp_path, \"b.png\", np.zeros((128, 128, 3))))[\"problems\"] == [\"all_black\"]\n    nearly = np.random.default_rng(1).integers(0, 5, (128, 128, 3))\n    assert judge_image(img(tmp_path, \"nb.png\", nearly))[\"problems\"] == [\"all_black\"]\n    assert judge_image(img(tmp_path, \"w.png\", np.full((128, 128, 3), 255)))[\"problems\"] == [\"all_white\"]\n    assert judge_image(img(tmp_path, \"f.png\", np.full((128, 128, 3), 90)))[\"problems\"] == [\"flat\"]\n    assert judge_image(noise(tmp_path, \"t.png\", size=16))[\"problems\"] == [\"too_small\"]\n    assert judge_image(noise(tmp_path, \"t.png\", size=16), min_side=8)[\"ok\"] is True\n    assert judge_image(str(tmp_path / \"missing.png\"))[\"problems\"] == [\"unreadable\"]\n    r = judge_image(img(tmp_path, \"tb.png\", np.zeros((16, 16, 3))))\n    assert r[\"ok\"] is False and set(r[\"problems\"]) == {\"too_small\", \"all_black\"}\n    assert r[\"path\"].endswith(\"tb.png\")\n\n\ndef test_dark_but_real_picture_is_not_blank(tmp_path):\n    \"\"\"A spaceship on a black starry background is mostly black but is a real picture.\"\"\"\n    a = np.zeros((256, 256, 3))\n    rng = np.random.default_rng(2)\n    ys, xs = rng.integers(0, 256, 600), rng.integers(0, 256, 600)\n    a[ys, xs] = 255\n    a[110:150, 100:160] = (40, 80, 220)\n    assert judge_image(img(tmp_path, \"space.png\", a))[\"ok\"] is True\n\n\ndef test_judge_images_verdicts(tmp_path):\n    good, black = noise(tmp_path), img(tmp_path, \"b.png\", np.zeros((128, 128, 3)))\n    ok = judge_images([good, noise(tmp_path, \"n2.png\", seed=3)])\n    assert ok[\"verdict\"] == \"ok\" and ok[\"bad\"] == 0 and len(ok[\"images\"]) == 2\n    mixed = judge_images([good, black])\n    assert mixed[\"verdict\"] == \"suspect\" and mixed[\"bad\"] == 1 and isinstance(mixed[\"summary\"], str)\n    assert judge_images([black, black])[\"verdict\"] == \"failed\"\n    empty = judge_images([])\n    assert empty[\"verdict\"] == \"failed\" and empty[\"bad\"] == 0 and empty[\"images\"] == []\n\n\ndef test_files_are_not_changed(tmp_path):\n    p = noise(tmp_path)\n    before = open(p, \"rb\").read()\n    judge_images([p])\n    assert open(p, \"rb\").read() == before\n\n\ndef test_command_line(tmp_path):\n    good, black = noise(tmp_path), img(tmp_path, \"b.png\", np.zeros((128, 128, 3)))\n    r = subprocess.run([sys.executable, \"-m\", \"hive.imagejudge\", good], capture_output=True, text=True)\n    assert r.returncode == 0 and json.loads(r.stdout)[\"verdict\"] == \"ok\"\n    r = subprocess.run([sys.executable, \"-m\", \"hive.imagejudge\", black], capture_output=True, text=True)\n    assert r.returncode == 1 and json.loads(r.stdout)[\"verdict\"] == \"failed\"\n\n\n# ---- v2 (after the final review of upgrade #2: Manus found these; the spec was at fault for the third) ----\ndef test_path_objects_and_bad_inputs(tmp_path):\n    from pathlib import Path\n    r = judge_image(Path(noise(tmp_path)))\n    assert isinstance(r[\"path\"], str) and r[\"ok\"] is True\n    json.dumps(judge_images([Path(tmp_path / \"missing.png\")]))   # must be JSON-serialisable\n    for bad in (None, 42, object(), b\"\\0bad\", str(tmp_path)):   # never raises, whatever it is given\n        s = image_stats(bad)\n        assert s[\"readable\"] is False and s[\"error\"]\n        assert judge_image(bad)[\"problems\"] == [\"unreadable\"]\n\n\ndef test_sparse_content_rule(tmp_path):\n    \"\"\"Real content = at least 0.1% of pixels differ from the median luminance by 48 or more. A dark picture with it is never blank;\n    without it, 10 stray bright pixels in 512x512 do not stop a black picture being all_black.\"\"\"\n    a = np.zeros((512, 512, 3))\n    a[np.arange(10) * 40, np.arange(10) * 40] = 255\n    assert judge_image(img(tmp_path, \"ten.png\", a))[\"problems\"] == [\"all_black\"]\n    b = np.zeros((512, 512, 3))\n    idx = np.arange(300)\n    b[(idx * 37) % 512, (idx * 101) % 512] = 255   # 300 stars = 0.11% of pixels\n    assert judge_image(img(tmp_path, \"stars.png\", b))[\"ok\"] is True\n    w = np.full((512, 512, 3), 255)\n    w[(idx * 37) % 512, (idx * 101) % 512] = 0   # dark marks on white count too\n    assert judge_image(img(tmp_path, \"ink.png\", w))[\"ok\"] is True\n\n\ndef test_luminance_comes_from_the_source_mode(tmp_path):\n    p = tmp_path / \"y.tif\"\n    Image.new(\"YCbCr\", (64, 64), (0, 0, 0)).save(p)   # Y=0: black luminance, though not black once made RGB\n    s = image_stats(str(p))\n    assert s[\"mean\"] < 1 and s[\"dark_fraction\"] == 1.0\n    assert judge_image(str(p))[\"problems\"] == [\"all_black\"]\n",
+ "contract_path": "tests/test_bade_0003_contract.py",
+ "author": "claude",
+ "state": "assigned",
+ "created": "2026-12-11T03:53:07Z",
+ "teams": {
+  "A": {
+   "direction": "forward",
+   "members": [
+    "groq:qwen/qwen3.8-27b",
+    "gemini/gemini-3.5-flash"
+   ],
+   "branch": "bade/3/A",
+   "versions": [],
+   "learned": [],
+   "reviews_given": {}
+  },
+  "B": {
+   "direction": "backward",
+   "members": [
+    "groq:openai/gpt-oss-120b",
+    "gemini/gemini-3.8-flash"
+   ],
+   "branch": "bade/3/B",
+   "versions": [],
+   "learned": [],
+   "reviews_given": {}
+  }
+ },
+ "council": [
+  "openrouter:nvidia/nemotron-3.5-super-vl:free",
+  "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free"
+ ],
+ "history": [
+  {
+   "step": "assign",
+   "ts": "2026-12-11T03:53:07Z",
+   "seed": 931761970
+  }
+ ],
+ "metrics": {
+  "steps": [
+   {
+    "step": "create",
+    "seconds": 0
+   }
+  ],
+  "model_calls": 0,
+  "chars_in": 0,
+  "chars_out": 0,
+  "defects": 0,
+  "integration_failures": 0,
+  "rework_rounds": 0
+ },
+ "ledger_id": 378,
+ "seed": 931761970
+}
