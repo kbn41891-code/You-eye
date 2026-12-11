@@ -234,7 +234,7 @@ IMAGE = r"""
 # (CLIP, openai/clip-vit-base-patch32, MIT) as what was asked for, among the other prompts. Saves the pictures.
 import json, subprocess, sys, time, traceback
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "diffusers", "transformers", "accelerate"], check=False)
-REPO, STEPS = %(repo)r, %(steps)d
+REPO, STEPS, DTYPE = %(repo)r, %(steps)d, %(dtype)r
 PROMPTS = ["a single red apple on a plain white background, game sprite",
            "a small blue spaceship on a black starry background, pixel art game sprite",
            "a green treasure chest full of gold coins, cartoon game icon"]
@@ -243,7 +243,7 @@ try:
     from diffusers import DiffusionPipeline
     from transformers import CLIPModel, CLIPProcessor
     t0 = time.time()
-    pipe = DiffusionPipeline.from_pretrained(REPO, torch_dtype=torch.float16)
+    pipe = DiffusionPipeline.from_pretrained(REPO, torch_dtype=getattr(torch, DTYPE))
     try:
         pipe.enable_model_cpu_offload()   # fits a 16 GB T4 by keeping idle parts in RAM
     except Exception:
@@ -257,12 +257,18 @@ try:
         im.save(f"image_{i}.png"); images.append(im)
     clip = CLIPModel.from_pretrained("openai/clip-vit-base-patch32"); cp = CLIPProcessor.from_pretrained("openai/clip-vit-base-patch32")
     sims = clip(**cp(text=PROMPTS, images=images, return_tensors="pt", padding=True)).logits_per_image.softmax(-1)
-    results = [{"prompt": PROMPTS[i][:50], "passed": int(sims[i].argmax()) == i, "clip_prob": round(float(sims[i][i]), 3),
-                "seconds": secs[i]} for i in range(len(PROMPTS))]
+    import numpy as np
+    def blank(im):   # an all-black, all-white or flat picture never passes, whatever CLIP says (bug B1: Z-Image)
+        L = np.asarray(im.convert("L"), dtype=float)
+        m, s = float(L.mean()), float(L.std())
+        return {"mean": round(m, 1), "std": round(s, 1), "blank": bool(s < 4 and (m < 8 or m > 247)) or s < 3}
+    stats = [blank(im) for im in images]
+    results = [{"prompt": PROMPTS[i][:50], "passed": int(sims[i].argmax()) == i and not stats[i]["blank"],
+                "clip_prob": round(float(sims[i][i]), 3), "seconds": secs[i], **stats[i]} for i in range(len(PROMPTS))]
     passed = sum(r["passed"] for r in results)
     gpu = round(max(torch.cuda.max_memory_allocated(i) for i in range(torch.cuda.device_count())) / 1e9, 1)
     json.dump({"tests": results, "passed": passed == len(results), "load_s": round(load_s, 1), "peak_gpu_gb": gpu,
-               "where": "kaggle T4, fp16 + CPU offload",
+               "where": f"kaggle T4, {DTYPE} + CPU offload, {STEPS} steps",
                "summary": f"image {passed}/{len(results)} recognised by CLIP, {sum(secs) / len(secs):.0f} s per 768px image"},
               open("result.json", "w"))
 except Exception as e:
@@ -271,13 +277,14 @@ except Exception as e:
 """
 
 
-def activate_kind(repo: str, kind: str, max_hours: float = 2.0, ledger=None, steps: int = 28) -> dict:
+def activate_kind(repo: str, kind: str, max_hours: float = 2.0, ledger=None, steps: int = 28,
+                  dtype: str = "float16") -> dict:
     """Vision ("vision") or image-generation ("image") activation test on Kaggle, recorded like any recruit.
     Generated pictures are saved under registry/verification/images/."""
     from pathlib import Path
 
     from .recruit import record_activation
-    code = VISION % {"repo": repo} if kind == "vision" else IMAGE % {"repo": repo, "steps": steps}
+    code = VISION % {"repo": repo} if kind == "vision" else IMAGE % {"repo": repo, "steps": steps, "dtype": dtype}
     fetch = None
     if kind == "image":
         out = Path(__file__).resolve().parent.parent / "registry" / "verification" / "images" / repo.split("/")[-1]
