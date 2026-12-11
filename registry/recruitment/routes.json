@@ -1,0 +1,10 @@
+{
+ "gguf": {
+  "passes": 2,
+  "tries": 2
+ },
+ "transformers": {
+  "passes": 3,
+  "tries": 6
+ }
+}

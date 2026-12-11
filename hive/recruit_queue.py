@@ -8,6 +8,7 @@ A model counts as tested once registry/verification/recruits-latest.json has a s
 from __future__ import annotations
 
 import json
+import time
 import sys
 from pathlib import Path
 
@@ -19,6 +20,8 @@ def status() -> list[dict]:
     from .recruit import load
     acts = load().get("activations", {})
     def tested(it):
+        if "route" in it:          # retries name their route and are marked once tried
+            return bool(it.get("attempted"))
         a = acts.get(it["repo"], {})
         return bool(a.get("strict")) and (not it.get("gguf") or a.get("gguf_repo") == f"kaggle-gguf:{it['gguf']}")
     return [{**it, "tested": tested(it),
@@ -62,20 +65,126 @@ def next_item(hours: float = 2.5) -> dict | None:
         return None
     it = todo[0]
     led = default_ledger()
-    if it.get("gguf"):
+    if "route" not in it and not it.get("gguf") and it["kind"] == "text" and better_route() == "gguf":
+        g = _find_gguf(it["repo"])          # the GGUF route has the better measured record: start there
+        if g:
+            it = {**it, "gguf": g}
+    if it.get("route") == "transformers":
+        r = kaggle_gpu.activate(it["repo"], 4096, hours, ledger=led)
+    elif it.get("gguf"):
         r = kaggle_gpu.activate_gguf(it["repo"], it["gguf"], 4096, hours, ledger=led)
     elif it["kind"] == "text":
         r = kaggle_gpu.activate(it["repo"], 4096, hours, ledger=led)
     else:
         r = kaggle_gpu.activate_kind(it["repo"], it["kind"], hours, ledger=led)
-    if not r.get("passed") and not it.get("gguf") and too_big(r.get("summary") or ""):
-        retry = larger_route(it)
-        led.add("note", f"Too big for the first route: {it['repo']}" + (f"; retrying as {retry}" if retry else
-                "; no GGUF build found, waiting for bigger hardware"), division="training",
-                actor="hive.recruit_queue", actor_type="system",
-                body="Creator, 2026-12-11: never reject a model just because it is bigger than our system; find a way.")
+    route = route_of(it)
+    learn_route(route, failure_kind(r), bool(r.get("passed")))
+    _mark_attempted(it, r)
+    if not r.get("passed") and it["kind"] == "text":
+        alt = other_route(it)
+        if alt:
+            led.add("note", f"Retrying {it['repo']} on the {alt['route']} route after the {route} route failed",
+                    division="training", actor="hive.recruit_queue", actor_type="system",
+                    body=(r.get("summary") or "")[:400] + "\nCreator, 2026-12-11: retry failed models another way; "
+                    "use whichever way works better.")
+        elif failure_kind(r) == "too_big":   # every route tried: wait for bigger hardware, never reject for size
+            q = json.loads(QUEUE.read_text())
+            for i in q["items"]:
+                if i["repo"] == it["repo"]:
+                    i["hardware_wanted"] = "more memory than 2x T4 GPUs + RAM"
+            QUEUE.write_text(json.dumps(q, indent=1))
     return {"repo": it["repo"], "kind": it["kind"], "passed": r.get("passed"), "summary": r.get("summary"),
             "seat": led.seats().get(it["repo"])}
+
+
+ROUTES = ROOT / "registry" / "recruitment" / "routes.json"
+
+
+def route_of(it: dict) -> str:
+    return it.get("route") or ("gguf" if it.get("gguf") else "transformers" if it["kind"] == "text" else it["kind"])
+
+
+def failure_kind(r: dict) -> str:
+    s = (r.get("summary") or "").lower()
+    if r.get("passed"):
+        return "passed"
+    if too_big(s):
+        return "too_big"
+    if "timed out" in s:
+        return "timeout"
+    if "load or run failed" in s or "error" in s:
+        return "load_error"
+    return "failed_tests"
+
+
+def learn_route(route: str, kind: str, passed: bool) -> dict:
+    """Keep score of each way of running a model: tries and passes, overall and after each kind of failure."""
+    try:
+        rec = json.loads(ROUTES.read_text())
+    except (OSError, ValueError):
+        rec = {}
+    r = rec.setdefault(route, {"tries": 0, "passes": 0})
+    r["tries"] += 1
+    r["passes"] += int(passed)
+    ROUTES.write_text(json.dumps(rec, indent=1, sort_keys=True))
+    return rec
+
+
+def better_route(a: str = "gguf", b: str = "transformers", min_tries: int = 3) -> str | None:
+    """The route with the better measured pass rate, once both have enough tries; None until then."""
+    try:
+        rec = json.loads(ROUTES.read_text())
+    except (OSError, ValueError):
+        return None
+    ra, rb = rec.get(a, {}), rec.get(b, {})
+    if ra.get("tries", 0) < min_tries or rb.get("tries", 0) < min_tries:
+        return None
+    rate = lambda x: (x["passes"] + 1) / (x["tries"] + 2)   # noqa: E731
+    return a if rate(ra) >= rate(rb) else b
+
+
+def _mark_attempted(it: dict, r: dict) -> None:
+    q = json.loads(QUEUE.read_text())
+    for i in q["items"]:
+        if i is not None and i["repo"] == it["repo"] and i.get("route") == it.get("route") and i.get("gguf") == it.get("gguf"):
+            i["attempted"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+            i["outcome"] = (r.get("summary") or "")[:200]
+    QUEUE.write_text(json.dumps(q, indent=1))
+
+
+def other_route(it: dict) -> dict | None:
+    """Queue the same model on the route not tried yet (GGUF on the GPUs <-> standard 4-bit load). None if both
+    were tried or no other route exists."""
+    q = json.loads(QUEUE.read_text())
+    # tried: every earlier attempt of this model (original queue items count once tested; retries once attempted)
+    tried = {route_of(i) for i in q["items"]
+             if i["repo"] == it["repo"] and (i.get("attempted") or "route" not in i)} | {route_of(it)}
+    new = None
+    if "gguf" not in tried:
+        found = it.get("gguf") or _find_gguf(it["repo"])
+        if found:
+            new = {"repo": it["repo"], "kind": "text", "route": "gguf", "gguf": found}
+    elif "transformers" not in tried:
+        new = {"repo": it["repo"], "kind": "text", "route": "transformers"}
+    if new:
+        new.update(why=f"retry: the {route_of(it)} route failed", added="auto (recruit_queue.other_route)")
+        q["items"].insert(0, new)
+        QUEUE.write_text(json.dumps(q, indent=1))
+    return new
+
+
+def _find_gguf(repo: str) -> str | None:
+    from huggingface_hub import HfApi
+    name = repo.split("/")[-1]
+    try:
+        for pub in ("unsloth", "bartowski", "mradermacher", "lmstudio-community"):
+            ids = {m.id for m in HfApi().list_models(author=pub, search=name, limit=10)}
+            for cand in (f"{pub}/{name}-GGUF", f"{pub}/{repo.split('/')[0]}_{name}-GGUF"):
+                if cand in ids:
+                    return cand
+    except Exception:   # noqa: BLE001 - offline: no GGUF route this time
+        return None
+    return None
 
 
 TOO_BIG = ("out of memory", "dispatched on the cpu", "not enough gpu", "cuda error: out", "too big")

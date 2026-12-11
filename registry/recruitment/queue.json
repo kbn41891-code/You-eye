@@ -101,6 +101,68 @@
    "kind": "vision",
    "why": "reads app screens: UI testing alternative",
    "added": "2026-12-11 (creator: continuous tryouts, fill more seats)"
+  },
+  {
+   "repo": "microsoft/Phi-4-mini-instruct",
+   "kind": "text",
+   "route": "gguf",
+   "why": "retry on the Kaggle GPUs (earlier result was on the CPU or had no GPU route)",
+   "added": "2026-12-11 (creator: retry the failed models the same way)",
+   "gguf": "unsloth/Phi-4-mini-instruct-GGUF"
+  },
+  {
+   "repo": "allenai/OLMo-2-0425-1B",
+   "kind": "text",
+   "route": "gguf",
+   "why": "retry on the Kaggle GPUs (earlier result was on the CPU or had no GPU route)",
+   "added": "2026-12-11 (creator: retry the failed models the same way)",
+   "gguf": "allenai/OLMo-2-0425-1B-Instruct-GGUF"
+  },
+  {
+   "repo": "HuggingFaceTB/SmolLM2-135M",
+   "kind": "text",
+   "route": "gguf",
+   "why": "retry on the Kaggle GPUs (earlier result was on the CPU or had no GPU route)",
+   "added": "2026-12-11 (creator: retry the failed models the same way)",
+   "gguf": "bartowski/SmolLM2-135M-Instruct-GGUF"
+  },
+  {
+   "repo": "allenai/Olmo-3-1025-7B",
+   "kind": "text",
+   "route": "gguf",
+   "why": "retry on the Kaggle GPUs (earlier result was on the CPU or had no GPU route)",
+   "added": "2026-12-11 (creator: retry the failed models the same way)",
+   "gguf": "lmstudio-community/Olmo-3-1025-7B-GGUF"
+  },
+  {
+   "repo": "mistralai/Ministral-3-14B-Reasoning-2512",
+   "kind": "text",
+   "route": "gguf",
+   "why": "retry on the Kaggle GPUs (earlier result was on the CPU or had no GPU route)",
+   "added": "2026-12-11 (creator: retry the failed models the same way)",
+   "gguf": "mistralai/Ministral-3-14B-Reasoning-2512-GGUF"
+  },
+  {
+   "repo": "microsoft/phi-4",
+   "kind": "text",
+   "route": "gguf",
+   "why": "retry on the Kaggle GPUs (earlier result was on the CPU or had no GPU route)",
+   "added": "2026-12-11 (creator: retry the failed models the same way)",
+   "gguf": "microsoft/phi-4-gguf"
+  },
+  {
+   "repo": "mistralai/Mamba-Codestral-7B-v0.1",
+   "kind": "text",
+   "route": "transformers",
+   "why": "retry on the Kaggle GPUs (earlier result was on the CPU or had no GPU route)",
+   "added": "2026-12-11 (creator: retry the failed models the same way)"
+  },
+  {
+   "repo": "ibm-granite/granite-8b-code-instruct-128k",
+   "kind": "text",
+   "route": "transformers",
+   "why": "retry on the Kaggle GPUs (earlier result was on the CPU or had no GPU route)",
+   "added": "2026-12-11 (creator: retry the failed models the same way)"
   }
  ]
 }

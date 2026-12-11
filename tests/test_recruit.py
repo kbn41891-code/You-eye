@@ -118,3 +118,25 @@ def test_pick_build_never_takes_a_crude_version():
     import pytest
     with pytest.raises(SystemExit):
         pick_build({"m-TQ1_0.gguf": ["x"], "m-Q2_K.gguf": ["y"]})
+
+
+def test_failed_model_gets_the_other_route_and_routes_are_scored(tmp_path, monkeypatch):
+    import json
+
+    from hive import recruit_queue as rq
+    monkeypatch.setattr(rq, "QUEUE", tmp_path / "q.json")
+    monkeypatch.setattr(rq, "ROUTES", tmp_path / "routes.json")
+    monkeypatch.setattr(rq, "_find_gguf", lambda repo: "pub/M-GGUF")
+    it = {"repo": "org/M", "kind": "text"}
+    rq.QUEUE.write_text(json.dumps({"items": [it]}))
+    alt = rq.other_route(it)                                  # standard route failed -> GGUF route queued
+    assert alt["route"] == "gguf" and alt["gguf"] == "pub/M-GGUF"
+    q = json.loads(rq.QUEUE.read_text())
+    q["items"][0]["attempted"] = "x"                          # the GGUF retry also failed
+    rq.QUEUE.write_text(json.dumps(q))
+    assert rq.other_route(q["items"][0]) is None              # both routes tried: no endless retries
+    for _ in range(3):
+        rq.learn_route("gguf", "passed", True)
+        rq.learn_route("transformers", "too_big", False)
+    assert rq.better_route() == "gguf"
+    assert rq.failure_kind({"summary": "load or run failed: CUDA out of memory"}) == "too_big"
