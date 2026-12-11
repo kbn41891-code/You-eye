@@ -1,0 +1,66 @@
+{
+ "model": "groq:allam-2-7b",
+ "run": "2026-12-11T2206-manual",
+ "at": "2026-12-11T22:06:40Z",
+ "scores": {
+  "reasoning": {
+   "score": 0.0,
+   "k": 0,
+   "n": 5
+  },
+  "coding": {
+   "score": 0.0,
+   "k": 0,
+   "n": 3
+  },
+  "research": {
+   "score": 66.7,
+   "k": 2,
+   "n": 3
+  },
+  "memory": {
+   "score": 0.0,
+   "k": 0,
+   "n": 2
+  },
+  "creativity": {
+   "score": 53.3,
+   "k": null,
+   "n": 1
+  },
+  "retention": {
+   "score": 33.3,
+   "k": 2,
+   "n": 6
+  },
+  "generalization": {
+   "score": 33.3,
+   "k": 1,
+   "n": 3
+  },
+  "efficiency": {
+   "score": 22.7,
+   "k": null,
+   "n": 22
+  },
+  "collaboration": {
+   "score": null,
+   "k": null,
+   "n": 0
+  },
+  "overall": {
+   "score": 26.2,
+   "k": null,
+   "n": 8
+  }
+ },
+ "usage": {
+  "calls": 23,
+  "errors": 0,
+  "not_reached": 0,
+  "tokens_in": 4009,
+  "tokens_out": 4287,
+  "median_s": 0.5,
+  "format_misses": 0
+ }
+}

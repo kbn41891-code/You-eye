@@ -1,0 +1,66 @@
+{
+ "model": "groq:qwen/qwen3.8-27b",
+ "run": "2026-12-11T2206-manual",
+ "at": "2026-12-11T22:06:40Z",
+ "scores": {
+  "reasoning": {
+   "score": 100.0,
+   "k": 4,
+   "n": 4
+  },
+  "coding": {
+   "score": null,
+   "k": 0,
+   "n": 0
+  },
+  "research": {
+   "score": null,
+   "k": 0,
+   "n": 0
+  },
+  "memory": {
+   "score": null,
+   "k": 0,
+   "n": 0
+  },
+  "creativity": {
+   "score": null,
+   "k": null,
+   "n": 0
+  },
+  "retention": {
+   "score": null,
+   "k": 0,
+   "n": 0
+  },
+  "generalization": {
+   "score": null,
+   "k": 0,
+   "n": 0
+  },
+  "efficiency": {
+   "score": 98.4,
+   "k": null,
+   "n": 4
+  },
+  "collaboration": {
+   "score": null,
+   "k": null,
+   "n": 0
+  },
+  "overall": {
+   "score": 99.2,
+   "k": null,
+   "n": 2
+  }
+ },
+ "usage": {
+  "calls": 5,
+  "errors": 1,
+  "not_reached": 18,
+  "tokens_in": 514,
+  "tokens_out": 1407,
+  "median_s": 1.8,
+  "format_misses": 0
+ }
+}

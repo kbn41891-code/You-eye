@@ -1,0 +1,70 @@
+{
+ "run": "2026-12-11T2206-manual",
+ "at": "2026-12-11T22:06:40Z",
+ "tested": [
+  "foundation (untrained)",
+  "gemini-3.5-flash",
+  "gemini-3.8-flash",
+  "gemini-flash-latest",
+  "groq:allam-2-7b",
+  "groq:openai/gpt-oss-120b",
+  "groq:openai/gpt-oss-20b",
+  "groq:qwen/qwen3.8-27b",
+  "youeye-apprentice"
+ ],
+ "hive": {
+  "reasoning": {
+   "score": 82.1,
+   "k": 23,
+   "n": 28
+  },
+  "coding": {
+   "score": 76.9,
+   "k": 10,
+   "n": 13
+  },
+  "research": {
+   "score": 92.3,
+   "k": 12,
+   "n": 13
+  },
+  "memory": {
+   "score": 62.5,
+   "k": 5,
+   "n": 8
+  },
+  "creativity": {
+   "score": 53.3,
+   "k": null,
+   "n": 1,
+   "sd": 0.0
+  },
+  "collaboration": {
+   "score": null,
+   "k": null,
+   "n": 0
+  },
+  "efficiency": {
+   "score": 83.6,
+   "k": null,
+   "n": 8,
+   "sd": 25.2
+  },
+  "retention": {
+   "score": 70.8,
+   "k": 17,
+   "n": 24
+  },
+  "generalization": {
+   "score": 80.0,
+   "k": 8,
+   "n": 10
+  },
+  "overall": {
+   "score": 86.6,
+   "k": null,
+   "n": 8,
+   "sd": 25.4
+  }
+ }
+}
