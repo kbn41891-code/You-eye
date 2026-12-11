@@ -116,7 +116,7 @@
   <button class="big" data-open="s-minds">🧠 Minds: who's in the hive, live test, usage</button>
   <button class="big" data-open="s-projects">📁 Projects and project memory</button>
   <button class="big" data-open="s-inbox">🔔 Decisions waiting for you</button>
-  <button class="big" data-open="s-notify">📳 Pop-up notifications on this phone</button>
+  <button class="big" data-open="s-notify">📳 Home-screen widget and pop-ups</button>
   <button class="big" data-open="s-keys">🔑 Keys</button>
 </div></div>
 
@@ -127,12 +127,19 @@
   <p id="inbox-meta"></p>
 </div></div>
 <div class="sheetwrap" id="s-notify"><div class="sheet">
-  <h2>Pop-up notifications <button class="x" type="button">Close</button></h2>
-  <p>Get a phone notification when the hive has work waiting for your decision. Tapping it opens this app.</p>
-  <p><b>1.</b> Install the free <b>ntfy</b> app from the Play Store (by Philipp Heckel).</p>
-  <p><b>2.</b> Tap the button below and choose to open it with ntfy, then tap <b>Subscribe</b>.</p>
-  <a class="big primary" id="notify-link" target="_blank" rel="noopener">Subscribe to hive notifications</a>
-  <p class="hint">The notification only says how many decisions are waiting. The work itself stays encrypted and is shown only in this app.</p>
+  <h2>Widget and pop-ups <button class="x" type="button">Close</button></h2>
+  <p>The Hive widget sits on your home screen: a bar to talk to the hive, how many decisions are waiting, and a
+    pop-up notification when new work arrives. Tapping it opens this app.</p>
+  <p><b>1.</b> Install the widget app (one time):</p>
+  <a class="big primary" href="https://github.com/kbn41891-code/You-eye/releases/download/hive-widget/hive-widget.apk" target="_blank" rel="noopener">⬇ Download the Hive widget app</a>
+  <p class="hint">Open the downloaded file and tap Install. If the phone asks, allow your browser to install apps.</p>
+  <p><b>2.</b> Pair it with your hive:</p>
+  <button class="big primary" id="pair-copy" type="button">📋 Copy pairing code</button>
+  <p class="hint">Then open the Hive app on your phone and tap <b>Paste and pair</b>.</p>
+  <p><b>3.</b> Long-press your home screen → <b>Widgets</b> → <b>Hive</b>, and drag it onto the screen.</p>
+  <details><summary>Prefer the ntfy app instead?</summary>
+    <p>Install <b>ntfy</b> from the Play Store, then <a id="notify-link" target="_blank" rel="noopener">subscribe here</a>.</p></details>
+  <p class="hint">Notices only say how many decisions are waiting. The work itself stays encrypted and is shown only in this app.</p>
 </div></div>
 <div class="sheetwrap" id="s-rules"><div class="sheet">
   <h2>Creator rules <button class="x" type="button">Close</button></h2>
@@ -838,8 +845,13 @@ if (typeof module !== "undefined") module.exports = HIVE;
   }
   async function notifyLink() {
     const a = $("notify-link");
-    if (!secret()) { a.textContent = "This app copy has no cloud pairing yet"; a.removeAttribute("href"); return; }
-    a.href = `https://ntfy.sh/${(await HIVE.relayKeys(secret())).notify}`;
+    if (!secret()) { a.textContent = "(no cloud pairing in this app copy)"; a.removeAttribute("href"); $("pair-copy").disabled = true; return; }
+    const topic = (await HIVE.relayKeys(secret())).notify;
+    a.href = `https://ntfy.sh/${topic}`;
+    $("pair-copy").onclick = async () => {
+      try { await navigator.clipboard.writeText(topic); $("pair-copy").textContent = "✓ Copied. Now open the Hive app and tap Paste and pair"; }
+      catch { prompt("Copy this pairing code:", topic); }
+    };
   }
   $("bell").onclick = () => open("s-inbox");
   $("popup-go").onclick = () => open("s-inbox");
