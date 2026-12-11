@@ -170,7 +170,7 @@ class OpenAICompatibleProvider(Provider):
 FREE_PRESETS = {
     "gemini-openai": ("https://generativelanguage.googleapis.com/v1beta/openai", "gemini-4-hydrogen", "GEMINI_API_KEY"),
     "groq": ("https://api.groq.com/openai/v1", "openai/gpt-oss-120b", "GROQ_API_KEY"),
-    "openrouter": ("https://openrouter.ai/api/v1", "qwen/qwen3-coder:free", "OPENROUTER_API_KEY"),
+    "openrouter": ("https://openrouter.ai/api/v1", "google/gemma-4-31b-it:free", "OPENROUTER_API_KEY"),
     "cerebras": ("https://api.cerebras.ai/v1", "qwen-3-coder-480b", "CEREBRAS_API_KEY"),
     "mistral": ("https://api.mistral.ai/v1", "codestral-latest", "MISTRAL_API_KEY"),
     "ollama": ("http://localhost:11434/v1", "qwen2.5-coder:7b", None),

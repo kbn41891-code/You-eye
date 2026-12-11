@@ -237,8 +237,41 @@ def probe_groq() -> dict:
     return _key_check("https://api.groq.com/openai/v1/models", "GROQ_API_KEY")
 
 
+def free_openrouter_models(prefer: str = "google/gemma-4-31b-it:free") -> list[str]:
+    """Models that are free right now (price 0 for input and output). Free lists change: models move to paid."""
+    import urllib.request
+    with urllib.request.urlopen("https://openrouter.ai/api/v1/models", timeout=30) as r:
+        data = json.loads(r.read())["data"]
+    free = [m["id"] for m in data if m["id"].endswith(":free")
+            and float(m["pricing"].get("prompt", 1)) == 0 and float(m["pricing"].get("completion", 1)) == 0]
+    if not free:
+        raise RuntimeError("OpenRouter lists no free models right now")
+    return sorted(free, key=lambda m: m != prefer)
+
+
 def probe_openrouter() -> dict:
-    return _key_check("https://openrouter.ai/api/v1/key", "OPENROUTER_API_KEY")
+    """Key check, plus one tiny call to a free model: proves a key with a $0 credit limit still serves the
+    free models (the creator set the limit to 0 so nothing can ever be spent). Uses 1 of 50 daily requests."""
+    import urllib.error
+    import urllib.request
+    out = _key_check("https://openrouter.ai/api/v1/key", "OPENROUTER_API_KEY")
+    key = os.environ.get("OPENROUTER_API_KEY") or "injected-by-proxy"
+    for model in free_openrouter_models()[:3]:
+        body = json.dumps({"model": model, "max_tokens": 5,
+                           "messages": [{"role": "user", "content": "Reply with: ok"}]}).encode()
+        req = urllib.request.Request("https://openrouter.ai/api/v1/chat/completions", data=body, method="POST",
+                                     headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json",
+                                              "User-Agent": "youeye-hive/1.0"})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                json.loads(r.read())
+            out["free_model_call"], out["free_model"] = "ok", model
+            break
+        except urllib.error.HTTPError as e:
+            out["free_model_call"] = f"failed: HTTP {e.code} {e.read()[:160].decode(errors='replace')}"
+            if e.code != 429:
+                break          # 429 = that model is busy upstream: try the next free one
+    return out
 
 
 PROBES = {"container": probe_container, "local-models": probe_local_models, "kaggle-gpu": probe_kaggle,
