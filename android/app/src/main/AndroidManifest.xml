@@ -8,7 +8,7 @@
         <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>
     </queries>
 
-    <application android:label="Hive" android:icon="@drawable/ic_hive" android:allowBackup="false">
+    <application android:name=".HiveApp" android:label="Hive" android:icon="@drawable/ic_hive" android:allowBackup="false">
         <!-- The hive, full screen. -->
         <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask"
             android:theme="@android:style/Theme.DeviceDefault.NoActionBar" android:windowSoftInputMode="adjustResize"

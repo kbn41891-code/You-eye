@@ -46,6 +46,35 @@ public class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
+        String crash = Hive.prefs(this).getString("crash", null);
+        if (crash != null) {   // the app crashed last time: show why, once, so it can be screenshotted and fixed
+            Hive.prefs(this).edit().remove("crash").apply();
+            TextView t = new TextView(this);
+            t.setText("Hive " + version() + " stopped last time. Please send Claude a screenshot of this screen.\n\n"
+                    + crash + "\n\n(Open Hive again to try once more.)");
+            t.setTextIsSelectable(true);
+            t.setTextSize(12);
+            t.setPadding(32, 96, 32, 32);
+            android.widget.ScrollView sv = new android.widget.ScrollView(this);
+            sv.addView(t);
+            setContentView(sv);
+            return;
+        }
+        try { start(); } catch (RuntimeException e) {   // never close silently: show the error instead
+            TextView t = new TextView(this);
+            t.setText("Hive " + version() + " could not start. Please send Claude a screenshot.\n\n" + android.util.Log.getStackTraceString(e));
+            t.setTextIsSelectable(true);
+            t.setPadding(32, 96, 32, 32);
+            setContentView(t);
+        }
+    }
+
+    private String version() {
+        try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; }
+        catch (Exception e) { return "?"; }
+    }
+
+    private void start() {
         getWindow().setStatusBarColor(Color.parseColor("#111214"));
         getWindow().setNavigationBarColor(Color.parseColor("#111214"));
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
@@ -64,7 +93,7 @@ public class MainActivity extends Activity {
         web.addJavascriptInterface(new Bridge(), "HiveNative");
         web.setWebViewClient(new Client());
         splash = new TextView(this);
-        splash.setText("🐝\n\nOpening your hive…");
+        splash.setText("🐝\n\nOpening your hive…\n\nversion " + version());
         splash.setTextColor(Color.parseColor("#A3A29C"));
         splash.setTextSize(18);
         splash.setGravity(Gravity.CENTER);
@@ -82,6 +111,7 @@ public class MainActivity extends Activity {
 
     @Override protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
+        if (web == null) return;
         pendingAction = i.getStringExtra("action");
         runPending();
     }
@@ -160,13 +190,14 @@ public class MainActivity extends Activity {
 
     @Override protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
-        if (req != SPEECH || res != RESULT_OK || data == null) return;
+        if (req != SPEECH || res != RESULT_OK || data == null || web == null) return;
         ArrayList<String> r = data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
         if (r == null || r.isEmpty()) return;
         web.evaluateJavascript("window.hiveHeard&&window.hiveHeard(" + JSONObject.quote(r.get(0)) + ")", null);
     }
 
     @Override public void onBackPressed() {
+        if (web == null) { super.onBackPressed(); return; }
         if (onApp()) {
             web.evaluateJavascript("(function(){var o=document.querySelector('.sheetwrap.open');if(o){o.classList.remove('open');return 1}return 0})()",
                     v -> { if (!"1".equals(v)) MainActivity.super.onBackPressed(); });
