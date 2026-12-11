@@ -39,7 +39,8 @@ PLANS = DIR / "plans"
 # Known ceilings, each with where it came from. Learned ones are added to limits.json at run time.
 SEED_LIMITS = {
     "groq:openai/gpt-oss-120b": {"request_tokens": 8000, "source": "Groq HTTP 413 on 2026-12-11: TPM limit 8000"},
-    "manus": {"prompt_chars": 15000, "source": "hive/manus.py cuts prompts at 15,000 characters"},
+    "manus": {"prompt_chars": 20_000_000, "source": "long material goes whole as an attached file, up to 20 MB "
+              "(open.manus.ai/docs/v2/task.create; hive/manus.message_content, 2026-12-11)"},
 }
 DEFAULT_CONTEXT = {"gemini": 1_000_000, "groq": 128_000, "openrouter": 128_000, "local": 32_000}
 # Groq's free tier limits tokens per minute per model (6,000-12,000 on most). Until a model's own ceiling is
@@ -222,7 +223,7 @@ def feasibility(name: str, *, input_tokens: int, output_tokens: int, calls: int,
             return False, f"Manus has {m.get('credits_left_today', 0)} credits left today; this job needs about {need}"
         cut = lim.get("manus", {}).get("prompt_chars")
         if cut and input_tokens * 4 > cut:
-            return False, f"input is about {input_tokens * 4:,} characters; Manus prompts are cut at {cut:,}"
+            return False, f"input is about {input_tokens * 4:,} characters; Manus accepts at most {cut:,}"
         return True, "ok"
     model = name.split("/", 1)[1] if prov == "gemini" and "/" in name else name.split(":", 1)[-1]
     for k, until in (status.get("resting") or {}).items():

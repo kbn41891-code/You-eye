@@ -57,6 +57,25 @@ def allowance(c: dict, now: float | None = None) -> int:
     return _n(c, "refresh_credits") + int(rest / days_left)
 
 
+TEXT_LIMIT = 15000   # Manus caps message text at about 5,000 tokens (docs: task.create); file parts do not count
+
+
+def message_content(prompt: str):
+    """Short prompts go as plain text. Longer ones are never cut: the complete material goes as an attached file
+    (inline file_data, up to 20 MB; docs: open.manus.ai/docs/v2/task.create, ContentPart "File") with a short
+    text part that says so, and repeats the start so the task is clear even before the file is opened."""
+    if len(prompt) <= TEXT_LIMIT:
+        return prompt
+    import base64
+    data = base64.b64encode(prompt.encode()).decode()
+    intro = (f"The COMPLETE task and material are in the attached file material.md ({len(prompt):,} characters). "
+             "Nothing in it is cut: read ALL of it before answering, and answer in text in this reply.\n\n"
+             "It begins:\n" + prompt[:4000] + "\n[... continues in material.md ...]")
+    return [{"type": "text", "text": intro},
+            {"type": "file", "file_data": f"data:text/markdown;base64,{data}", "filename": "material.md",
+             "mime_type": "text/markdown"}]
+
+
 def free_credits(c: dict) -> int:
     """Credits that cost nothing: refresh (daily/weekly), sign-up grants and live events."""
     return _n(c, "refresh_credits") + _n(c, "free_credits") + _n(c, "event_credits")
@@ -160,7 +179,7 @@ class Manus:
         except SpendingGuard as e:
             self._log("refused task", reason=str(e))
             raise
-        t = self.call("/v2/task.create", {"message": {"content": prompt[:15000]}, "agent_profile": profile,
+        t = self.call("/v2/task.create", {"message": {"content": message_content(prompt)}, "agent_profile": profile,
                                           "share_visibility": "private", "hide_in_task_list": False})
         tid, end, task = t["task_id"], time.time() + wait_s, {}
         while time.time() < end:

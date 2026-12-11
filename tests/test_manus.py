@@ -118,3 +118,16 @@ def test_provider_logs_from_worker_thread(tmp_path, monkeypatch):
         r = ex.submit(p.complete, "sys", "user").result()
     assert r.text == "Senior answer"
     assert any("Manus: task" in e.title for e in Ledger(path).entries("resource_use"))
+
+
+def test_long_material_is_attached_whole_never_cut():
+    import base64
+
+    from hive.manus import TEXT_LIMIT, message_content
+    assert message_content("short") == "short"
+    long = "B1 " + "x" * 40_000 + " B8 end"
+    parts = message_content(long)
+    text, file = parts
+    assert text["type"] == "text" and len(text["text"]) < TEXT_LIMIT and "material.md" in text["text"]
+    assert file["type"] == "file" and file["filename"] == "material.md"
+    assert base64.b64decode(file["file_data"].split(",", 1)[1]).decode() == long   # the whole thing, end included
