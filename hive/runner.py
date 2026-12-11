@@ -35,7 +35,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 USAGE = ROOT / "registry" / "runner" / "usage.json"
 LOCK_KEY = "locks/writer.json"
-BUDGET_MINUTES = 1500          # of the 2,000 free minutes a month for private repositories
+BUDGET_MINUTES = 1250          # of the 2,000 free minutes a month for private repositories (about 250 left for the backup guard)
 RUN_COST_MINUTES = 20          # the workflow's timeout: the most one run can use
 
 
