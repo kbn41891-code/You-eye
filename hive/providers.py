@@ -147,6 +147,12 @@ class OpenAICompatibleProvider(Provider):
                     time.sleep(min(wait, 120))
                     delay = min(delay * 2, 120)
                     continue
+                if e.code in (400, 413):   # too large for this member: remember its ceiling for the planner
+                    try:
+                        from .planner import learn_from_error
+                        learn_from_error(f"{self.name}:{self.model}", detail.decode(errors="replace"))
+                    except Exception:   # noqa: BLE001, S110 - learning a limit must never hide the real error
+                        pass
                 raise ProviderError(f"{self.name}: HTTP {e.code}: {detail!r}") from e
             except urllib.error.URLError as e:
                 raise ProviderError(f"{self.name}: connection failed: {e.reason}") from e

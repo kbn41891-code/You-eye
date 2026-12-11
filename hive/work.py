@@ -95,6 +95,15 @@ def available(ms: list[dv.Member], path: Path = COOLDOWN) -> list[dv.Member]:
     return [m for m in ms if m.name not in cd]
 
 
+def fits(ms: list, material: str, output_tokens: int) -> list:
+    """Creator's standing rule: only members whose known limits can take this job (hive/planner.py).
+    A member left out here is never sent a request it would refuse."""
+    from . import planner
+    lim, need = planner.limits(), planner.est_tokens(material)
+    return [m for m in ms if planner.feasibility(m.name, input_tokens=need, output_tokens=output_tokens, calls=1,
+                                                 status={}, lim=lim, pool={})[0]]
+
+
 def is_limit(e: Exception) -> bool:
     s = str(e)
     return "429" in s or "RESOURCE_EXHAUSTED" in s or "quota" in s.lower() or "rate limit" in s.lower()
@@ -195,7 +204,7 @@ def do_text_task(task: dict, ms: list[dv.Member], *, ledger=None, cooldown: Path
         user += (f"\n\nYOUR PREVIOUS VERSION:\n{task['previous']}\n\nREQUIRED CHANGES FROM THE FINAL REVIEW "
                  f"(Claude and Manus):\n{task['feedback'][-1]}\n\nHand in the complete revised work.")
     tried = {a["member"] for a in task["attempts"] if a.get("round", 1) == rnd}
-    order = dv.roster(available(ms, cooldown))[div]
+    order = fits(dv.roster(available(ms, cooldown))[div], WORK_SYSTEM + user, 6000)
     if task.get("feedback") and task.get("previous_by"):
         order = sorted(order, key=lambda m: m.name != task["previous_by"])
     for m in [m for m in order if m.name not in tried]:

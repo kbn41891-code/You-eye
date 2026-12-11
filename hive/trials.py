@@ -289,10 +289,24 @@ def main(argv=None):
             for m, why in c["objections"].items():
                 print(f"  OBJECTION ({m}): {why}")
         return
+    from . import planner
     from .council import default_minds
     from .manus import ManusProvider
-    cn = council(default_minds(9), None if a.no_manus else ManusProvider("max", ledger=True), size=a.size)
     baseline = "\n\n".join(f"===== {p} =====\n{Path(p).read_text()}" for p in a.baseline)
+    # Plan first (creator's standing rule): only members whose limits and credits can take this material.
+    # Seats are all random among feasible members (explore=1), so no one chooses the graders.
+    minds = default_minds(12)
+    names = [n for n, _ in minds if not is_claude(n)] + ([] if a.no_manus else ["manus"])
+    pl = planner.plan("trials: design criteria", names, {"evaluator": a.size + (0 if a.no_manus else 1)},
+                      category="review", input_tokens=planner.est_tokens(baseline) + 3000, output_tokens=12000,
+                      calls=2, explore=1.0, ledger=led)
+    print(planner.summary(pl))
+    picked = pl["assignments"]["evaluator"]
+    manus_ok = "manus" in picked
+    if not a.no_manus and not manus_ok:
+        print("Manus cannot take part this time:", pl["excluded"].get("manus", "not picked"))
+    cn = council([(n, p) for n, p in minds if n in picked], ManusProvider("max", ledger=True) if manus_ok else None,
+                 size=a.size)
     f = design(baseline, cn["members"], seed=cn["seed"], ledger=led)
     print(json.dumps({"version": f["version"], "council": f["council"], "chair": f["chair"],
                       "sha256": f["criteria_sha256"], "objections": {k: v["objections"] for k, v in f["criteria"].items()

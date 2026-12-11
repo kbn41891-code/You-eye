@@ -892,7 +892,18 @@ def main(argv=None):
     from .council import default_minds
     ledger = default_ledger(ROOT / ".memory")
     spec = json.loads(Path(a.spec).read_text())
-    pool = default_minds(a.pairs * 2 * a.team_size + a.council)
+    # Plan first (creator's standing rule): every member's live status, limits and record are checked and the
+    # job only starts if it can be staffed safely. Roles are then split at random among the planned members.
+    from . import planner
+    pool = default_minds(max(12, a.pairs * 2 * a.team_size + a.council))
+    material = json.dumps(spec) + Path(spec["contract_tests_file"]).read_text()
+    pl = planner.require(planner.plan(f"BADE: {spec['title']}", [n for n, _ in pool],
+                                      {"builder": a.pairs * 2 * a.team_size, "council": a.council}, category="code",
+                                      input_tokens=planner.est_tokens(material) * 3, output_tokens=8000, calls=4,
+                                      distinct_providers=False, ledger=ledger))
+    print(planner.summary(pl))
+    chosen = {m for ms in pl["assignments"].values() for m in ms}
+    pool = [(n, p) for n, p in pool if n in chosen]
     task = create(spec["title"], spec["goal"], spec["requirements"], spec["interface"], spec["foundation"],
                   spec["top"], Path(spec["contract_tests_file"]).read_text(), ledger=ledger)
     task = assign(task, pool, pairs=a.pairs, team_size=a.team_size, council=a.council, seed=a.seed, ledger=ledger)

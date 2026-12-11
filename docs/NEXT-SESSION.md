@@ -24,6 +24,8 @@ Read first: `specs/01`, `specs/02`, `specs/03`, `docs/roadmap.md`, `docs/decisio
   discovery).
 
 ## Creator's priorities and rules (from the conversation)
+- **Plan before every task or test** (2026-12-11, standing rule): check all resources and each member's exact limits, credits and record, assign accordingly, record the plan, then start. `hive/planner.py`; `python -m hive.planner check ...` for a dry run. Wired into BADE, the trials council and the work queue; anything new must use it too.
+- **Phone app**: the creator's widget design (four coloured pop-ups: red decisions, yellow problems, green done, blue updates; type bar; talk, camera, photo, voice keys) is in 1.11. The app holds no camera or microphone permission; the keys open the phone's own camera, picker and voice typing.
 - Never suggest anything that asks for a card to sign up, or whose free use is a one-time credit pool that does
   not renew (decision 21). Cerebras asked for a card: excluded.
 - Free first, never push paid services. The creator expects Claude to use the free AI ecosystem, not ask for money.
