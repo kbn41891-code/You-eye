@@ -3356,6 +3356,16 @@
    "summary": "load or run failed: OSError: [Errno 30] Read-only file system: '/root/.cache/huggingface/hub/models--Qwen--Qwen3-Next-80B-A3B-Instruct/blobs/e81006eeaa1152c67798640be46b710e87d44a307effca60",
    "strict": true,
    "gguf_repo": "kaggle:Qwen/Qwen3-Next-80B-A3B-Instruct"
+  },
+  "Tongyi-MAI/Z-Image-Turbo": {
+   "passed": false,
+   "tests": [],
+   "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 1.19 GiB. GPU 0 has a total capacity of 14.56 GiB of which 888.81 MiB is free. Including non-PyTorch memory, this process has 13.69 GiB memory in use. Of the allocated memory 13.20 GiB is allocated by PyTorch, and 378.02 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segmen",
+   "trace": "tion_processor.py\", line 607, in forward\n    return self.processor(\n           ~~~~~~~~~~~~~~^\n        self,\n        ^^^^^\n    ...<3 lines>...\n        **cross_attention_kwargs,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/diffusers/models/transformers/transformer_z_image.py\", line 135, in __call__\n    hidden_states = dispatch_attention_fn(\n        query,\n    ...<6 lines>...\n        parallel_config=self._parallel_config,\n    )\n  File \"/usr/local/lib/python3.13/dist-packages/diffusers/models/attention_dispatch.py\", line 439, in dispatch_attention_fn\n    return backend_fn(**kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/diffusers/models/attention_dispatch.py\", line 3850, in _native_attention\n    out = torch.nn.functional.scaled_dot_product_attention(\n        query=query,\n    ...<6 lines>...\n        enable_gqa=enable_gqa,\n    )\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 1.19 GiB. GPU 0 has a total capacity of 14.56 GiB of which 888.81 MiB is free. Including non-PyTorch memory, this process has 13.69 GiB memory in use. Of the allocated memory 13.20 GiB is allocated by PyTorch, and 378.02 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n",
+   "summary": "load or run failed: OutOfMemoryError: CUDA out of memory. Tried to allocate 1.19 GiB. GPU 0 has a total capacity of 14.56 GiB of which 888.81 MiB is free. Including non-PyTorch memory, this process ",
+   "strict": true,
+   "kind": "image",
+   "gguf_repo": "kaggle:Tongyi-MAI/Z-Image-Turbo"
   }
  },
  "discovered": [
