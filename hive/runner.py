@@ -199,6 +199,12 @@ def once(minutes: float = 15, *, holder: str = "github-actions", root: Path = RO
                     rep["inbox"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
             led.add("evidence", f"Runner ({holder}): {len(done)} work tasks", body=json.dumps(rep, indent=1)[:20000],
                     division="infrastructure", actor="runner", actor_type="system", status="executed")
+            try:   # the code itself, with full history, copied outside GitHub and restore-checked (hive/mirror.py)
+                from hive import mirror
+                m = mirror.run(root, ledger=led)
+                rep["code_copy"] = "unchanged" if m.get("unchanged") else ("ok" if m["ok"] else f"problem: {m['restore_checks']}")
+            except Exception as e:   # noqa: BLE001
+                rep["code_copy"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
             cont = resources.continuity(ledger=led, root=root)
             rep["at_risk"] = [r for r in cont["at_risk"] if "git" not in r]  # the workflow commits after this
             from memory import backup
