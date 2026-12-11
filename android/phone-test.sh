@@ -38,6 +38,11 @@ grep -qiE "Hive (isn.t responding|keeps stopping|has stopped)" "$OUT/ui-final.xm
 adb shell pidof com.youeye.hive > "$OUT/pid.txt" 2>&1
 adb shell dumpsys activity exit-info com.youeye.hive > "$OUT/exit-info.txt" 2>&1
 adb logcat -d > "$OUT/logcat.txt"
+# On a freeze, keep Android's own report of what every thread was doing (the main thread's stack shows the cause).
+adb root >/dev/null 2>&1; sleep 2
+adb shell 'ls /data/anr/ 2>/dev/null' > "$OUT/anr-files.txt" 2>&1
+for f in $(adb shell 'ls /data/anr/ 2>/dev/null' | tr -d '\r' | grep -E '^(anr_|traces)'); do adb shell "cat /data/anr/$f" > "$OUT/$f.txt" 2>/dev/null; done
+uptime > "$OUT/host-load.txt"; nproc >> "$OUT/host-load.txt"
 grep -E "FATAL EXCEPTION|ANR in com.youeye|AndroidRuntime" "$OUT/logcat.txt" | head -80 > "$OUT/problems.txt"
 cat "$OUT/start.txt"; echo "--- pid:"; cat "$OUT/pid.txt"; echo "--- problems:"; cat "$OUT/problems.txt"
 echo "--- last screen text:"; grep -oE 'text="[^"]+"' "$OUT/ui-final.xml" | head -20
