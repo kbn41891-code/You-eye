@@ -232,7 +232,8 @@ except Exception as e:
 IMAGE = r"""
 # Image-generation activation test on Kaggle's GPU: each picture must be recognised by an independent judge
 # (CLIP, openai/clip-vit-base-patch32, MIT) as what was asked for, among the other prompts. Saves the pictures.
-import json, subprocess, sys, time, traceback
+import json, os, subprocess, sys, time, traceback
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")   # less fragmentation on a 16 GB T4
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "diffusers", "transformers", "accelerate"], check=False)
 REPO, STEPS, DTYPE = %(repo)r, %(steps)d, %(dtype)r
 PROMPTS = ["a single red apple on a plain white background, game sprite",
@@ -249,11 +250,18 @@ try:
     except Exception:
         pipe.to("cuda")
     load_s = time.time() - t0
-    images, secs = [], []
+    images, secs, sizes = [], [], []
     for i, pr in enumerate(PROMPTS):
         t = time.time()
-        im = pipe(prompt=pr, num_inference_steps=STEPS, height=768, width=768).images[0]
-        secs.append(round(time.time() - t, 1))
+        for size in (768, 512):   # out of GPU memory at 768: try 512, and say so in the result
+            try:
+                im = pipe(prompt=pr, num_inference_steps=STEPS, height=size, width=size).images[0]
+                break
+            except torch.OutOfMemoryError:
+                torch.cuda.empty_cache()
+                if size == 512:
+                    raise
+        secs.append(round(time.time() - t, 1)); sizes.append(size)
         im.save(f"image_{i}.png"); images.append(im)
     clip = CLIPModel.from_pretrained("openai/clip-vit-base-patch32"); cp = CLIPProcessor.from_pretrained("openai/clip-vit-base-patch32")
     sims = clip(**cp(text=PROMPTS, images=images, return_tensors="pt", padding=True)).logits_per_image.softmax(-1)
@@ -264,12 +272,13 @@ try:
         return {"mean": round(m, 1), "std": round(s, 1), "blank": bool(s < 4 and (m < 8 or m > 247)) or s < 3}
     stats = [blank(im) for im in images]
     results = [{"prompt": PROMPTS[i][:50], "passed": int(sims[i].argmax()) == i and not stats[i]["blank"],
-                "clip_prob": round(float(sims[i][i]), 3), "seconds": secs[i], **stats[i]} for i in range(len(PROMPTS))]
+                "clip_prob": round(float(sims[i][i]), 3), "seconds": secs[i], "size": sizes[i], **stats[i]} for i in range(len(PROMPTS))]
     passed = sum(r["passed"] for r in results)
     gpu = round(max(torch.cuda.max_memory_allocated(i) for i in range(torch.cuda.device_count())) / 1e9, 1)
     json.dump({"tests": results, "passed": passed == len(results), "load_s": round(load_s, 1), "peak_gpu_gb": gpu,
                "where": f"kaggle T4, {DTYPE} + CPU offload, {STEPS} steps",
-               "summary": f"image {passed}/{len(results)} recognised by CLIP, {sum(secs) / len(secs):.0f} s per 768px image"},
+               "summary": f"image {passed}/{len(results)} recognised by CLIP and not blank, {sum(secs) / len(secs):.0f} s per image "
+                          f"({'/'.join(str(x) for x in sorted(set(sizes)))} px)"},
               open("result.json", "w"))
 except Exception as e:
     json.dump({"passed": False, "tests": [], "error": f"{type(e).__name__}: {str(e)[:400]}", "trace": traceback.format_exc()[-1500:],
