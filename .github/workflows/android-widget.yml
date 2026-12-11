@@ -113,4 +113,11 @@ jobs:
           cp app-release.apk hive-widget.apk
           gh release view hive-widget >/dev/null 2>&1 || gh release create hive-widget --title "Hive widget" \
             --notes "Home-screen widget for the hive. Download hive-widget.apk on the phone and install it." --target "$GITHUB_SHA"
-          gh release upload hive-widget hive-widget.apk --clobber
+          V="1.${{ github.run_number }}"
+          cp app-release.apk "hive-$V.apk"
+          # drop older numbered copies so only the newest version is offered
+          for a in $(gh release view hive-widget --json assets --jq '.assets[].name' | grep -E '^hive-1\.[0-9]+\.apk$' || true); do
+            [ "$a" = "hive-$V.apk" ] || gh release delete-asset hive-widget "$a" -y
+          done
+          gh release upload hive-widget hive-widget.apk "hive-$V.apk" --clobber
+          gh release edit hive-widget --notes "Newest version: $V. On the phone, download hive-$V.apk and install it. The app shows its version under the bee while opening."

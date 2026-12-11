@@ -60,6 +60,19 @@ public class MainActivity extends Activity {
             setContentView(sv);
             return;
         }
+        String exit = lastBadExit();
+        if (exit != null) {   // Android says the app froze or crashed last time: show its own report once
+            TextView t = new TextView(this);
+            t.setText("Hive " + version() + " froze or stopped last time. Please send Claude a screenshot of this screen.\n\n"
+                    + exit + "\n\n(Open Hive again to try once more.)");
+            t.setTextIsSelectable(true);
+            t.setTextSize(12);
+            t.setPadding(32, 96, 32, 32);
+            android.widget.ScrollView sv = new android.widget.ScrollView(this);
+            sv.addView(t);
+            setContentView(sv);
+            return;
+        }
         try { start(); } catch (RuntimeException e) {   // never close silently: show the error instead
             TextView t = new TextView(this);
             t.setText("Hive " + version() + " could not start. Please send Claude a screenshot.\n\n" + android.util.Log.getStackTraceString(e));
@@ -67,6 +80,38 @@ public class MainActivity extends Activity {
             t.setPadding(32, 96, 32, 32);
             setContentView(t);
         }
+    }
+
+    /** Android 11+ keeps the reason the app last ended. Report a freeze (ANR) or crash not yet shown. */
+    private String lastBadExit() {
+        if (Build.VERSION.SDK_INT < 30) return null;
+        try {
+            android.app.ActivityManager am = getSystemService(android.app.ActivityManager.class);
+            java.util.List<android.app.ApplicationExitInfo> l = am.getHistoricalProcessExitReasons(null, 0, 1);
+            if (l.isEmpty()) return null;
+            android.app.ApplicationExitInfo x = l.get(0);
+            int r = x.getReason();
+            if (r != android.app.ApplicationExitInfo.REASON_ANR && r != android.app.ApplicationExitInfo.REASON_CRASH
+                    && r != android.app.ApplicationExitInfo.REASON_CRASH_NATIVE) return null;
+            if (x.getTimestamp() <= Hive.prefs(this).getLong("exitShown", 0)) return null;
+            Hive.prefs(this).edit().putLong("exitShown", x.getTimestamp()).apply();
+            StringBuilder b = new StringBuilder();
+            b.append(r == android.app.ApplicationExitInfo.REASON_ANR ? "FROZE (not responding)" : "CRASHED")
+             .append("\nAndroid ").append(Build.VERSION.RELEASE).append(" (API ").append(Build.VERSION.SDK_INT).append("), ")
+             .append(Build.MODEL).append("\n").append(x.getDescription()).append("\n");
+            try (java.io.InputStream in = x.getTraceInputStream()) {
+                if (in != null) {
+                    java.io.BufferedReader rd = new java.io.BufferedReader(new java.io.InputStreamReader(in));
+                    boolean main = false; int n = 0;
+                    for (String line; (line = rd.readLine()) != null && n < 60; ) {
+                        if (line.startsWith("\"main\"")) main = true;
+                        else if (main && line.trim().isEmpty()) break;
+                        if (main) { b.append(line).append("\n"); n++; }
+                    }
+                }
+            }
+            return b.toString();
+        } catch (Exception e) { return null; }
     }
 
     private String version() {
@@ -82,6 +127,30 @@ public class MainActivity extends Activity {
 
         FrameLayout root = new FrameLayout(this);
         root.setBackgroundColor(Color.parseColor("#111214"));
+        splash = new TextView(this);
+        splash.setText("🐝\n\nOpening your hive…\n\nversion " + version());
+        splash.setTextColor(Color.parseColor("#A3A29C"));
+        splash.setTextSize(18);
+        splash.setGravity(Gravity.CENTER);
+        root.addView(splash, new FrameLayout.LayoutParams(-1, -1));
+        root.setFitsSystemWindows(true);   // Android 15 draws apps edge to edge: keep clear of the status bar
+        setContentView(root);
+        // Only after setContentView: before it the window has no decor view and this crashed on start (Android 15).
+        if (Build.VERSION.SDK_INT >= 30 && getWindow().getInsetsController() != null)
+            getWindow().getInsetsController().setSystemBarsAppearance(0, WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS);
+        pendingAction = getIntent().getStringExtra("action");
+        // The web view is heavy to start: do it after the splash has been drawn, so the screen never looks frozen.
+        ui.postDelayed(() -> {
+            try { startWeb(root); } catch (RuntimeException e) {
+                splash.setText("Hive " + version() + " could not open the web view. Please send Claude a screenshot.\n\n"
+                        + android.util.Log.getStackTraceString(e));
+                splash.setTextSize(12);
+                splash.setGravity(Gravity.START);
+            }
+        }, 150);
+    }
+
+    private void startWeb(FrameLayout root) {
         web = new WebView(this);
         web.setBackgroundColor(Color.parseColor("#111214"));
         web.setVisibility(View.INVISIBLE);
@@ -92,27 +161,18 @@ public class MainActivity extends Activity {
         CookieManager.getInstance().setAcceptThirdPartyCookies(web, true);
         web.addJavascriptInterface(new Bridge(), "HiveNative");
         web.setWebViewClient(new Client());
-        splash = new TextView(this);
-        splash.setText("🐝\n\nOpening your hive…\n\nversion " + version());
-        splash.setTextColor(Color.parseColor("#A3A29C"));
-        splash.setTextSize(18);
-        splash.setGravity(Gravity.CENTER);
-        root.addView(web, new FrameLayout.LayoutParams(-1, -1));
-        root.addView(splash, new FrameLayout.LayoutParams(-1, -1));
-        root.setFitsSystemWindows(true);   // Android 15 draws apps edge to edge: keep clear of the status bar
-        setContentView(root);
-        // Only after setContentView: before it the window has no decor view and this crashed on start (Android 15).
-        if (Build.VERSION.SDK_INT >= 30 && getWindow().getInsetsController() != null)
-            getWindow().getInsetsController().setSystemBarsAppearance(0, WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS);
-        tts = new TextToSpeech(this, st -> { if (st == TextToSpeech.SUCCESS) tts.setLanguage(Locale.getDefault()); });
-        pendingAction = getIntent().getStringExtra("action");
+        root.addView(web, 0, new FrameLayout.LayoutParams(-1, -1));
         web.loadUrl(SPACE_PAGE);
+        // Read-aloud is optional: start it later so it never slows the first screen.
+        ui.postDelayed(() -> { try {
+            tts = new TextToSpeech(this, st -> { if (st == TextToSpeech.SUCCESS && tts != null) tts.setLanguage(Locale.getDefault()); });
+        } catch (RuntimeException ignored) { } }, 3000);
     }
 
     @Override protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
-        if (web == null) return;
         pendingAction = i.getStringExtra("action");
+        if (web == null) return;   // still starting: the page load will run it
         runPending();
     }
 
