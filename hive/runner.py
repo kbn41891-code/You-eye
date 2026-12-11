@@ -204,6 +204,8 @@ def once(minutes: float = 15, *, holder: str = "github-actions", root: Path = RO
                 rep["referrals"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
             done = work.run(ledger=led, max_tasks=8, max_seconds=max(60, minutes * 60 - (time.time() - t0) - 300))
             rep["work"] = [{"id": t["id"], "state": t["state"]} for t in done]
+            from hive import team_memory   # the creator's daily audit of all the hive's work
+            rep["team_memory"] = team_memory.safe_update(led)
             if secret:
                 try:
                     rep["inbox"] = inbox.publish(secret, inbox.snapshot(ledger=led))

@@ -209,7 +209,10 @@ def model_path(repo: str) -> Path | None:
         return None
     # A model verified on the Kaggle GPU may also have a local copy, tested on this machine ("local").
     p = (act.get("local") or {}).get("path") or act.get("path") or (Path.home() / "models" / act.get("gguf_repo", "").replace("/", "__") / act.get("file", ""))
-    return Path(p) if p and Path(p).is_file() else None
+    try:   # a path recorded on another machine may be unreadable here (the runner cannot read /root): not present
+        return Path(p) if p and Path(p).is_file() else None
+    except OSError:
+        return None
 
 
 def members(ledger) -> dict[str, list[str]]:

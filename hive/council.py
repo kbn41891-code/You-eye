@@ -354,6 +354,9 @@ class Council:
                              detail=f"NOTE:\n{info['note']}\n\nREVIEWS BY FULL MEMBERS:\n{reviews}"
                                     + (f"\n\nRESEARCH:{research}" if research else ""))
         seats.evaluate_all(led)
+        from .team_memory import is_real_ledger, safe_update
+        if is_real_ledger(led):   # the creator's team memory, after every real debate (hive/team_memory.py)
+            safe_update(led)
 
     def _save(self, turn: Turn) -> None:
         if self.session_file:

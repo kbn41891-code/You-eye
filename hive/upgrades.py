@@ -61,6 +61,9 @@ def load(pid: int, store: Path = STORE) -> dict:
 def _save(prop: dict, store: Path = STORE):
     store.mkdir(parents=True, exist_ok=True)
     _path(prop["id"], store).write_text(json.dumps(prop, indent=1, ensure_ascii=False) + "\n")
+    if store == STORE:   # the creator's team memory is refreshed after every saved step (hive/team_memory.py)
+        from .team_memory import safe_update
+        safe_update()
 
 
 def _learn(pid: int, approved: bool, by: str, ledger) -> None:

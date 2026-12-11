@@ -1,0 +1,43 @@
+# Team memory index
+
+Newest activity: 2026-12-11. 30 records over 2 days.
+
+| Day | Records active | Audit | Whole day |
+|---|---|---|---|
+| 2026-12-11 | 22 | [00-DAILY-AUDIT.md](2026-12-11/00-DAILY-AUDIT.md) | [ALL.md](2026-12-11/ALL.md) |
+| 2026-12-10 | 9 | [00-DAILY-AUDIT.md](2026-12-10/00-DAILY-AUDIT.md) | [ALL.md](2026-12-10/ALL.md) |
+
+## All records
+
+| Record | Type | Started | Title | Outcome |
+|---|---|---|---|---|
+| [work-13](2026-12-11/work-0013-find-the-cause-and-a-fix-devstral-gpu-re-run-2-c.md) | Work task | 2026-12-11 | Find the cause and a fix: Devstral GPU re-run #2 (CUDA 13 build flags): no result | open |
+| [work-14](2026-12-11/work-0014-find-the-cause-and-a-fix-devstral-gpu-re-run-lla.md) | Work task | 2026-12-11 | Find the cause and a fix: Devstral GPU re-run: llama.cpp could not be built with CUDA on Kaggle | open |
+| [council-462](2026-12-11/council-0462-the-creator-wants-the-hive-to-debate-the-best-wa.md) | Council debate | 2026-12-11 | The creator wants the hive to debate the best ways to IMPROVE and MODERNIZE the hive's pho | answered after 3 round(s) (stopped at the 3-round cap) |
+| [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Work task | 2026-12-11 | Find free hardware for models bigger than two T4 GPUs | open |
+| [upgrade-4](2026-12-11/upgrade-0004-bade-4-burst-slingshot-physics-game-core-real-ph.md) | Code upgrade | 2026-12-11 | BADE #4: Burst: slingshot physics game core (real physics test) | tested |
+| [work-11](2026-12-11/work-0011-find-more-free-ai-model-capacity-bigger-request.md) | Work task | 2026-12-11 | Find more free AI model capacity (bigger request limits, more daily calls) | awaiting_approval (final version by Qwen/Qwen3-4B) |
+| [build-4](2026-12-11/build-0004-burst-slingshot-physics-game-core-real-physics-t.md) | Team build (two teams, one task) | 2026-12-11 | Burst: slingshot physics game core (real physics test) | staged |
+| [work-3](2026-12-11/work-0003-design-an-always-on-hive-worker-on-free-compute.md) | Work task | 2026-12-11 | Design an always-on hive worker on free compute | awaiting_approval (final version by gemini-3.1-flash-lite) |
+| [work-4](2026-12-11/work-0004-find-the-cause-and-a-fix-z-image-turbo-on-kaggle.md) | Work task | 2026-12-11 | Find the cause and a fix: Z-Image-Turbo on Kaggle T4: bfloat16 runs out of GPU memory (768 and 512 px); fp16 gave bl | awaiting_approval (final version by gemini-3.1-flash-lite) |
+| [work-5](2026-12-11/work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md) | Work task | 2026-12-11 | Find the cause and a fix: BADE #1: integration failure foundation:B+top:B | open |
+| [work-6](2026-12-11/work-0006-check-the-fix-that-lets-manus-read-long-material.md) | Work task | 2026-12-11 | Check the fix that lets Manus read long material (attached as a file) | open |
+| [work-7](2026-12-11/work-0007-measure-each-free-model-s-real-request-limits.md) | Work task | 2026-12-11 | Measure each free model's real request limits | awaiting_approval (final version by HuggingFaceTB/SmolLM3-3B) |
+| [work-8](2026-12-11/work-0008-write-a-held-out-test-set-for-the-hive-s-own-tra.md) | Work task | 2026-12-11 | Write a held-out test set for the hive's own trained model | open |
+| [work-9](2026-12-11/work-0009-find-training-data-the-hive-may-legally-use-to-k.md) | Work task | 2026-12-11 | Find training data the hive may legally use to keep training | open |
+| [work-10](2026-12-11/work-0010-next-steps-for-the-audit-s-9-unresolved-items.md) | Work task | 2026-12-11 | Next steps for the audit's 9 unresolved items | open |
+| [upgrade-3](2026-12-11/upgrade-0003-bade-3-blank-image-detector-v2-after-final-revie.md) | Code upgrade | 2026-12-11 | BADE #3: Blank-image detector v2 (after final review) | tested |
+| [build-3](2026-12-11/build-0003-blank-image-detector-v2-after-final-review.md) | Team build (two teams, one task) | 2026-12-11 | Blank-image detector v2 (after final review) | staged |
+| [build-2](2026-12-11/build-0002-blank-image-detector-v2-after-final-review.md) | Team build (two teams, one task) | 2026-12-11 | Blank-image detector v2 (after final review) | aborted |
+| [upgrade-2](2026-12-11/upgrade-0002-bade-1-blank-image-detector-for-recruit-image-te.md) | Code upgrade | 2026-12-11 | BADE #1: Blank-image detector for recruit image tests | denied |
+| [build-1](2026-12-11/build-0001-blank-image-detector-for-recruit-image-tests.md) | Team build (two teams, one task) | 2026-12-11 | Blank-image detector for recruit image tests | staged |
+| [debate-2026-12-11-app-modernize](2026-12-11/debate-2026-12-11-app-moder-council-debate-improving-and-modernizing-the-pho.md) | Council debate (saved transcript) | 2026-12-11 | Council debate: improving and modernizing the phone app (2026-12-11) | saved transcript |
+| [work-2](2026-12-10/work-0002-resource-research-free-renewable-gpu-compute-and.md) | Work task | 2026-12-10 | Resource research: free renewable GPU compute and free durable storage (no card, renewing allowances) | awaiting_approval (final version by gemini-3-flash-preview) |
+| [work-1](2026-12-10/work-0001-reviewer-guide-for-hive-members.md) | Work task | 2026-12-10 | Reviewer guide for hive members | approved (final version by Qwen/Qwen3.5-9B) |
+| [upgrade-1](2026-12-10/upgrade-0001-add-errored-field-to-recruit-queue-status.md) | Code upgrade | 2026-12-10 | Add 'errored' field to recruit queue status | denied |
+| [council-161](2026-12-10/council-0161-hive-question-plan-our-first-small-2d-browser-ga.md) | Council debate | 2026-12-10 | Hive question: Plan our first small 2D browser game for phones: pick the game idea, the co | answered after 3 round(s) (stopped at the 3-round cap) |
+| [council-148](2026-12-10/council-0148-hive-question-plan-our-first-small-2d-browser-ga.md) | Council debate | 2026-12-10 | Hive question: Plan our first small 2D browser game for phones: pick the game idea, the co | answered after 3 round(s) (stopped at the 3-round cap) |
+| [council-124](2026-12-10/council-0124-hive-question-in-one-short-paragraph-should-our.md) | Council debate | 2026-12-10 | Hive question: In one short paragraph: should our first game save progress in localStorage | answered after 1 round(s) (verdict reached in round 1) |
+| [council-108](2026-12-10/council-0108-hive-question-in-one-short-paragraph-should-our.md) | Council debate | 2026-12-10 | Hive question: In one short paragraph: should our first game save progress in localStorage | answered after 1 round(s) (verdict reached in round 1) |
+| [council-86](2026-12-10/council-0086-hive-question-we-want-our-first-small-2d-browser.md) | Council debate | 2026-12-10 | Hive question: We want our first small 2D browser game to run smoothly on older phones. Wh | answered after 3 round(s) (verdict reached in round 3) |
+| [council-72](2026-12-10/council-0072-hive-question-in-one-sentence-what-is-the-you-ey.md) | Council debate | 2026-12-10 | Hive question: In one sentence: what is the You-eye hive? | answered after 0 round(s) (finished) |

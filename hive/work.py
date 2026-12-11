@@ -48,6 +48,9 @@ def load(tid: int, store: Path = STORE) -> dict:
 def save(task: dict, store: Path = STORE):
     store.mkdir(parents=True, exist_ok=True)
     _path(task["id"], store).write_text(json.dumps(task, indent=1, ensure_ascii=False) + "\n")
+    if store == STORE:   # the creator's team memory is refreshed after every saved step (hive/team_memory.py)
+        from .team_memory import safe_update
+        safe_update()
 
 
 def tasks(store: Path = STORE) -> list[dict]:
