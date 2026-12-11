@@ -159,9 +159,12 @@ def publish(secret: str, snap: dict, *, api=None, state=None, notify=True) -> di
     changed = text != prev if prev is not None else len(ids) != len(st.get("notified_ids", []))
     if prev is None and not changed:
         st["notice"] = text
-    if notify and (new or changed):
+    # ntfy keeps a notice only 12 hours, and the widget reads counts from it: repeat the current counts quietly
+    # every 6 hours, so the widget stays right even when nothing changed.
+    stale = time.time() - st.get("notice_at", 0) > 6 * 3600
+    if notify and (new or changed or stale):
         # Every change of the counts goes out (the widget shows them); only new decisions make the phone buzz.
-        st["notice"] = text
+        st["notice"], st["notice_at"] = text, time.time()
         ntfy_publish(keys["notify"], text, {"Title": "Hive", "Click": APP_URL, "Tags": "bee",
                                             "Priority": "4" if new else "1"})
         out["notified"] = True

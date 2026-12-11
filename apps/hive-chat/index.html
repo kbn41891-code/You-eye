@@ -902,6 +902,9 @@ if (typeof module !== "undefined") module.exports = HIVE;
   function renderDots() {
     document.querySelectorAll("#dots .dot").forEach(d => { const n = alertItems(d.dataset.alert).length;
       d.textContent = n > 9 ? "9+" : n; d.classList.toggle("zero", !n); });
+    // Inside the phone app: give the widget the exact counts right away (it otherwise waits for a notice).
+    const W = window.HiveNative;
+    if (W && W.counts && box) try { W.counts(...["red", "yellow", "green", "blue"].map(c => alertItems(c).length)); } catch {}
   }
   function openAlerts(c) {
     const items = alertItems(c);

@@ -169,6 +169,9 @@ public class MainActivity extends Activity {
         CookieManager.getInstance().setAcceptThirdPartyCookies(web, true);
         web.addJavascriptInterface(new Bridge(), "HiveNative");
         web.setWebViewClient(new Client());
+        // Without this, the page's "Approve anyway?" and other questions are silently answered "no" (1.12 bug:
+        // Approve did nothing). The default client shows them; it still refuses any camera or mic request.
+        web.setWebChromeClient(new android.webkit.WebChromeClient());
         root.addView(web, 0, new FrameLayout.LayoutParams(-1, -1));
         web.loadUrl(SPACE_PAGE);
         // Read-aloud is optional: start it later so it never slows the first screen.
@@ -328,6 +331,12 @@ public class MainActivity extends Activity {
                 try { startActivityForResult(i, SPEECH); } catch (ActivityNotFoundException ignored) { }
             });
         }
+        /** The app knows the exact counts the moment it loads the inbox: put them on the widget at once. */
+        @JavascriptInterface public void counts(int red, int yellow, int green, int blue) {
+            Hive.prefs(MainActivity.this).edit().putInt("count", red).putInt("yellow", yellow).putInt("green", green)
+                    .putInt("blue", blue).putLong("checked", System.currentTimeMillis()).putString("error", null).apply();
+            ui.post(() -> Hive.updateWidgets(MainActivity.this));
+        }
         @JavascriptInterface public void camera() { ui.post(MainActivity.this::takePhoto); }
         @JavascriptInterface public void photo() { ui.post(MainActivity.this::pickPhoto); }
         @JavascriptInterface public void speak(String text) {
@@ -357,6 +366,9 @@ public class MainActivity extends Activity {
         } else if (web.canGoBack()) web.goBack();
         else super.onBackPressed();
     }
+
+    /** Save the Hugging Face sign-in to storage now, so it is still there next time (no signing in again). */
+    @Override protected void onPause() { super.onPause(); CookieManager.getInstance().flush(); }
 
     @Override protected void onDestroy() { if (tts != null) tts.shutdown(); super.onDestroy(); }
 }
