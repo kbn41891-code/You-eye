@@ -56,8 +56,18 @@ def usage(path: Path | None = None) -> dict:
         return {}
 
 
+SHARED_CAP_MINUTES = 1800   # runner + hive tests together (registry/evals/usage.json), under the 2,000 free minutes
+
+
 def budget_left(path: Path | None = None, now: float | None = None) -> float:
-    return BUDGET_MINUTES - usage(path).get(_month(now), {}).get("minutes", 0)
+    own = usage(path).get(_month(now), {}).get("minutes", 0)
+    tests = 0.0
+    if path is None:   # the real budget also counts the hive tests' minutes
+        try:
+            tests = json.loads((ROOT / "registry" / "evals" / "usage.json").read_text()).get(_month(now), {}).get("minutes", 0)
+        except (OSError, ValueError):
+            tests = 0.0
+    return min(BUDGET_MINUTES - own, SHARED_CAP_MINUTES - own - tests)
 
 
 def record_minutes(minutes: float, outcome: str, path: Path | None = None, now: float | None = None) -> dict:

@@ -59,8 +59,9 @@ POOLED = {"openrouter": 50}               # OpenRouter's free models share one d
 CALL_TIMEOUT_S = 150
 PACE_S = {"gemini": 7.0, "openrouter": 4.0, "groq": 2.5, "local": 0.0}   # stay under each free per-minute limit
 RUN_DEADLINE_S = 11 * 60                  # cloud part of a run; local models get their own time on --local runs
-EVAL_BUDGET_MIN = 600                     # GitHub minutes a month for tests (the runner and backup guard keep the rest)
-SHARED_CAP_MIN = 1750                     # tests are skipped if runner + tests would pass this (2,000 free)
+EVAL_BUDGET_MIN = 1100                    # GitHub minutes a month for tests (measured: ~10 min a day run, ~22 min evening)
+SHARED_CAP_MIN = 1800                     # tests are skipped if runner + tests would pass this (2,000 free; the
+                                          # backup guard keeps the rest); the runner checks the same total
 PRIVATE_REPO, PRIVATE_BANK = "Kory9366/youeye-storage", "evals/private-bank.json"
 FIXED_GENS = ["multistep", "ordering", "read", "sources", "recall", "transfer"]
 VARIANTS_PER_RUN = 3
@@ -205,8 +206,23 @@ def provider_of(name: str) -> str:
     return "local"
 
 
+LEARNED = STORE / "learned_limits.json"
+
+
 def daily_limit(name: str, limits: dict) -> int:
-    return int((limits.get(name) or {}).get("requests_per_day") or DEFAULT_RPD[provider_of(name)])
+    """Known free requests a day; lowered when a test ran into the model's limit (registry/evals/learned_limits.json)."""
+    base = int((limits.get(name) or {}).get("requests_per_day") or DEFAULT_RPD[provider_of(name)])
+    learned = (_read(LEARNED, {}) or {}).get(name)
+    return min(base, learned) if learned else base
+
+
+def learn_limit(name: str, limits: dict, path: Path | None = None):
+    """A test hit this model's free limit: assume half the allowance from now on (never below 10)."""
+    path = path or LEARNED
+    d = _read(path, {}) or {}
+    d[name] = max(10, daily_limit(name, limits) // 2)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(d, indent=1, sort_keys=True) + "\n")
 
 
 def calls_per_test(form: str = "full") -> int:
@@ -356,7 +372,7 @@ def panel_grade(task: dict, answers: dict[str, str], graders: list[str], *, seed
     for g in graders:
         if any(x in g.lower() for x in NEVER_GRADE):
             continue
-        mine = [a for a in answers if family(a) != family(g) and answers[a]]
+        mine = [a for a in answers if family(a) != family(g) and answers[a] and len(got[a]) < 2]
         if not mine:
             continue
         r.shuffle(mine)
@@ -413,6 +429,9 @@ def test_model(name: str, items: list[dict], *, deadline: float, prov=None, aske
             time.sleep(PACE_S.get(provider_of(name), 0))
         a = asker(name, it["prompt"], prov=prov) if asker is ask else asker(name, it["prompt"])
         rec.update({k: a.get(k) for k in ("in", "out", "s")})
+        if "error" in a and _limit_error(a["error"]) and asker is ask:
+            time.sleep(65)   # per-minute limits reset within a minute: one patient retry before giving up
+            a = asker(name, it["prompt"], prov=prov)
         if "error" in a:
             rec.update(status="error", error=a["error"])
             if _limit_error(a["error"]):
@@ -513,8 +532,12 @@ def model_scores(recs: list[dict], panel: dict | None = None, revisions: list[di
         out["collaboration"] = {"score": round(50 + 50 * net / len(rv), 1), "k": net, "n": len(rv)}
     else:
         out["collaboration"] = {"score": None, "k": None, "n": 0}
+    core = [c for c in ("reasoning", "coding", "research", "memory", "retention", "generalization")
+            if out[c]["score"] is not None]
     vals = [v["score"] for c, v in out.items() if v["score"] is not None]
-    out["overall"] = {"score": round(sum(vals) / len(vals), 1) if vals else None, "k": None, "n": len(vals)}
+    # an overall score from a handful of answers would rank a member unfairly: it needs most of the core skills
+    out["overall"] = {"score": round(sum(vals) / len(vals), 1) if vals and len(core) >= MIN_CORE else None,
+                      "k": None, "n": len(vals), "partial": len(core) < MIN_CORE}
     return out
 
 
@@ -557,6 +580,7 @@ def collective(items: list[dict], results: dict[str, list[dict]]) -> dict:
             "best_member": max(best, key=best.get) if best else None}
 
 
+MIN_CORE = 4
 CONTROLS = ("foundation (untrained)",)   # tested for comparison only; not hive members, never in the hive's scores
 
 
@@ -564,7 +588,7 @@ def hive_scores(models: dict[str, dict], names: list[str] | None = None) -> dict
     """The hive's scores, pooled over the given members (counts are added, so the result can be tested for chance)."""
     names = [n for n in (names or list(models)) if n in models and n not in CONTROLS]
     out = {}
-    for c in CATS + ["overall"]:
+    for c in CATS:
         ks = [models[n]["scores"][c] for n in names if models[n]["scores"].get(c, {}).get("score") is not None]
         if not ks:
             out[c] = {"score": None, "k": None, "n": 0}
@@ -574,6 +598,9 @@ def hive_scores(models: dict[str, dict], names: list[str] | None = None) -> dict
         else:
             out[c] = {"score": round(sum(x["score"] for x in ks) / len(ks), 1), "k": None, "n": len(ks),
                       "sd": round(_sd([x["score"] for x in ks]), 1)}
+    vals = [out[c]["score"] for c in CATS if out[c]["score"] is not None]
+    out["overall"] = {"score": round(sum(vals) / len(vals), 1) if vals else None, "k": None, "n": len(vals),
+                      "sd": round(_sd(vals), 1)}
     return out
 
 
@@ -680,12 +707,18 @@ def run(*, slot: str = "auto", local: bool | None = None, store: Path = STORE, n
     task = next(it for it in items if it["grade"] == "panel")
     answers = {n: next((x.get("reply") for x in rs if x["id"] == task["id"] and x.get("status") == "answered"), None)
                for n, rs in results.items()}
-    graders = pick_graders(names, limits)
+    # judges: members that answered this run without hitting a limit first, then the rest, one per family at a time
+    healthy = [n for n in tested if not any(x.get("status") == "error" or "free limit" in str(x.get("status"))
+                                            for x in results.get(n, []))]
+    graders = pick_graders(healthy, limits, k=8) + [g for g in pick_graders(names, limits, k=8) if g not in healthy]
     panel = panel_grade(task, {n: a for n, a in answers.items() if a}, graders, seed=run_seed,
                         call=panel_call) if any(answers.values()) else {}
     cloud = {n: r for n, r in results.items() if n in tested and form[n] == "full"}
     revisions = revision_round(items, cloud, asker=asker and (lambda n, p: asker(n, p)), deadline=deadline + 120) \
         if len(cloud) >= 3 else []
+    for n, rs in results.items():
+        if n in tested and any("free limit" in str(x.get("status")) for x in rs) and store == STORE:
+            learn_limit(n, limits)
     models = {}
     for n, rs in results.items():
         models[n] = {"scores": model_scores(rs, panel.get(n), [x for x in revisions if x["model"] == n]),
@@ -1008,6 +1041,8 @@ def write_report(rec: dict, store: Path = STORE) -> str:
         L.append(f"| {n} | " + " | ".join(_f(s[c]["score"]) for c in ("overall", "reasoning", "coding", "research",
                  "memory", "creativity", "retention", "generalization", "efficiency"))
                  + f" | {u['calls']} | {u['errors']} | {_f(u['median_s'])} | {u['tokens_out']} |")
+    L.append("\nA dash for Overall means too few answers this time for a fair overall score (it needs at least "
+             f"{MIN_CORE} of: reasoning, coding, research, memory, retention, generalization).")
     if rec["rotation_waiting"]:
         L.append("\nNot tested this time (their free daily limits are shared with the hive's real work, so they are "
                  "tested every N runs): " + ", ".join(f"{n} (every {k})" for n, k in sorted(rec["rotation_waiting"].items())))
@@ -1048,7 +1083,8 @@ def write_report(rec: dict, store: Path = STORE) -> str:
     toks = sum(m["usage"]["tokens_in"] + m["usage"]["tokens_out"] for m in rec["models"].values())
     r = rec["resources"]
     L.append(f"- Test requests: {calls} (all free tiers; at most {int(EVAL_SHARE * 100)}% of each model's daily allowance)\n"
-             f"- Tokens: {toks:,}\n- Test machine minutes this month: {_f(r['minutes'].get('tests'))} of {EVAL_BUDGET_MIN}; "
+             f"- Tokens: {toks:,}\n- This test: {rec['seconds'] / 60:.1f} minutes. Test machine minutes this month before it: "
+             f"{_f(r['minutes'].get('tests'))} of {EVAL_BUDGET_MIN}; "
              f"hive runner: {_f(r['minutes'].get('runner'))}\n- Kaggle GPU hours left this week: "
              f"{_f(r.get('kaggle_gpu_hours_left'))}\n- Peak memory of the test machine: {_f(r.get('peak_ram_mb'))} MB\n- Money spent: $0")
     if rec.get("changes_since_last"):
