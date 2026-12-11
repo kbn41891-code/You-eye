@@ -291,6 +291,8 @@ def probe(rows: list[dict] | None = None, *, probes: dict | None = None, ledger=
             got = fn()
             r.update(got)
             r["measured_at"] = _ts()
+            if str(r.get("notes", "")).startswith("probe failed"):
+                r["notes"] = UNKNOWN   # the old failure no longer applies
             report[rid] = got
         except Exception as e:  # noqa: BLE001 - an unreachable resource is itself a measurement
             report[rid] = {"error": f"{type(e).__name__}: {str(e)[:160]}"}
