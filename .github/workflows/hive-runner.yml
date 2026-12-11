@@ -1,0 +1,69 @@
+# The hive's always-on runner (approved by the creator 2026-12-10). See hive/runner.py.
+#
+# Free-only: private repositories get 2,000 free Actions minutes a month. Each run is capped at
+# 20 minutes and the runner stops itself once 1,500 minutes are used in a month
+# (registry/runner/usage.json), so it stays inside the free allowance.
+#
+# Keys come from the repository's Actions secrets (Settings > Secrets and variables > Actions).
+# They are never written to files or logs. Required: HF_TOKEN (write access; holds the backups and the
+# writer lock), GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY. Optional: MANUS_API_KEY,
+# KAGGLE_API_TOKEN (used only to read credit and GPU-hour figures).
+name: hive-runner
+
+on:
+  schedule:
+    - cron: "17 */8 * * *"      # three times a day
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hive-runner
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      WORK_BRANCH: ccr-8f4846f1-u3sjcf
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.WORK_BRANCH }}
+          fetch-depth: 50
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-runner.txt
+
+      - name: Install
+        run: pip install -r requirements-runner.txt
+
+      - name: Run the hive once
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MANUS_API_KEY: ${{ secrets.MANUS_API_KEY }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          YOUEYE_REMOTE: hf
+        run: python -m hive.runner once --minutes 15
+
+      - name: Save registry changes to the working branch
+        if: always()
+        run: |
+          git config user.name "hive-runner"
+          git config user.email "hive-runner@users.noreply.github.com"
+          git add registry
+          if git diff --cached --quiet; then echo "nothing to save"; exit 0; fi
+          git commit -m "Hive runner: work and resource updates"
+          for i in 1 2 3; do
+            git pull --rebase origin "$WORK_BRANCH" && git push origin "HEAD:$WORK_BRANCH" && exit 0
+            sleep $((i * 10))
+          done
+          exit 1
