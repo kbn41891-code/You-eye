@@ -105,3 +105,20 @@ def test_project_folders_and_own_models_are_backed_up_and_restorable(root, tmp_p
     with tarfile.open(fileobj=io.BytesIO(tar.read_bytes())) as t:
         assert "game1/index.html" in t.getnames()
     led.close()
+
+
+def test_fresh_machine_does_not_trust_copies_it_does_not_have(root):
+    import shutil
+    led = Ledger(root / ".memory" / "ledger.sqlite")
+    backup.run(root, local_only=True, ledger=led)
+    led.close()
+    shutil.rmtree(root / ".memory" / "backups" / "objects")      # the index survives, the local copies do not
+    rep = backup.run(root, local_only=True)
+    assert rep["stale_local_copies_dropped"] > 0 and not rep["problems"]
+    store = backup.backup_store(root, local_only=True)
+    try:
+        rec = store.record(backup.PREFIX + ".memory/council/s1.json")
+        assert store._placements(rec.hash) == ["backup-local"]
+        assert store.backends["backup-local"].get(object_key(rec.hash))   # a real copy again
+    finally:
+        store.close()

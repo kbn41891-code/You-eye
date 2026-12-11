@@ -154,6 +154,25 @@ def backup_store(root: Path = ROOT, local_only: bool = False) -> ObjectStore:
     return ObjectStore(root / ".memory" / "backups.sqlite", backends, replicas=len(backends))
 
 
+def reconcile_local(store: ObjectStore) -> int:
+    """Forget local copies that are not on this machine's disk.
+
+    A backup index restored on a fresh machine (the scheduled runner, a new session container) still lists
+    copies on the old machine's local disk. Left alone, new backups would trust those copies and never make
+    real ones. Returns how many stale entries were dropped; nothing is deleted from any back end."""
+    dropped = 0
+    for name, b in store.backends.items():
+        if not isinstance(b, LocalBackend):
+            continue
+        present = set(b.keys())
+        for (digest,) in store.db.execute("SELECT hash FROM placements WHERE backend=?", (name,)).fetchall():
+            if object_key(digest) not in present:
+                store._drop_placement(digest, name, "backup", "missing_on_this_machine")
+                dropped += 1
+    store.db.commit()
+    return dropped
+
+
 def fetch_fresh(backend, key: str) -> bytes:
     """Download a copy straight from the back end, bypassing any local download cache."""
     api = getattr(backend, "api", None)
@@ -190,7 +209,8 @@ def run(root: Path = ROOT, local_only: bool = False, ledger=None, force: bool = 
     from memory.ledger import default_ledger
     led = ledger or default_ledger(root / ".memory")
     store = backup_store(root, local_only)
-    report = {"backed_up": {}, "unchanged": [], "problems": [], "backends": store.order}
+    report = {"backed_up": {}, "unchanged": [], "problems": [], "backends": store.order,
+              "stale_local_copies_dropped": reconcile_local(store)}
     try:
         for rel, load in items(root, models):
             if rel.endswith("backups.sqlite"):
@@ -206,6 +226,8 @@ def run(root: Path = ROOT, local_only: bool = False, ledger=None, force: bool = 
                 continue
             latest = store.record(PREFIX + rel)
             if latest and latest.hash == hashlib.sha256(data).hexdigest() and not force:
+                if len(store._placements(latest.hash)) < store.replicas:   # e.g. after reconcile_local
+                    store._place(latest.hash, data, "backup")
                 report["unchanged"].append(rel)
                 continue
             rec = store.put(PREFIX + rel, data, project="platform", source="backup", provenance={"fingerprint": fp})
