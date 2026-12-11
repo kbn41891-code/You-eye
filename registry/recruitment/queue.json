@@ -2,6 +2,35 @@
  "note": "Recruitment queue (creator, 2026-12-10: test every promising free model; pass = full seat). Run: python -m hive.recruit_queue next Creator, 2026-12-10: different models that do the same job are welcome; never the same model twice (re-uploads, other quantizations or fine-tune copies of a member's base model).",
  "items": [
   {
+   "repo": "Qwen/Qwen2.5-VL-7B-Instruct",
+   "kind": "vision",
+   "route": "vision-fp16",
+   "options": {
+    "precision": "fp16"
+   },
+   "why": "retry: the first way scored 2/3 or ran out of memory (creator 2026-12-11: retry vision and image models too)",
+   "added": "2026-12-11"
+  },
+  {
+   "repo": "Qwen/Qwen3-VL-8B-Instruct",
+   "kind": "vision",
+   "route": "vision-fp16",
+   "options": {
+    "precision": "fp16"
+   },
+   "why": "retry: the first way scored 2/3 or ran out of memory (creator 2026-12-11: retry vision and image models too)",
+   "added": "2026-12-11"
+  },
+  {
+   "repo": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+   "kind": "text",
+   "route": "transformers",
+   "why": "retry: the gguf route failed",
+   "added": "auto (recruit_queue.other_route)",
+   "attempted": "2026-12-11T16:36:25Z",
+   "outcome": "load or run failed: OSError: [Errno 30] Read-only file system: '/root/.cache/huggingface/hub/models--Qwen--Qwen3-Next-80B-A3B-Instruct/blobs/e81006eeaa1152c67798640be46b710e87d44a307effca60"
+  },
+  {
    "repo": "Tongyi-MAI/Z-Image",
    "kind": "image",
    "route": "image-sequential",
@@ -29,31 +58,12 @@
    "outcome": "image 3/3 recognised by CLIP and not blank, 351 s per image (768 px)"
   },
   {
-   "repo": "Qwen/Qwen2.5-VL-7B-Instruct",
-   "kind": "vision",
-   "route": "vision-fp16",
-   "options": {
-    "precision": "fp16"
-   },
-   "why": "retry: the first way scored 2/3 or ran out of memory (creator 2026-12-11: retry vision and image models too)",
-   "added": "2026-12-11"
-  },
-  {
-   "repo": "Qwen/Qwen3-VL-8B-Instruct",
-   "kind": "vision",
-   "route": "vision-fp16",
-   "options": {
-    "precision": "fp16"
-   },
-   "why": "retry: the first way scored 2/3 or ran out of memory (creator 2026-12-11: retry vision and image models too)",
-   "added": "2026-12-11"
-  },
-  {
    "repo": "Qwen/Qwen3-Next-80B-A3B-Instruct",
    "kind": "text",
    "why": "too big for 2x T4 at 4-bit: expected to fail; test to confirm",
    "gguf": "unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF",
-   "note": "2026-12-11 retry (creator): first run failed writing the download (read-only disk). Now GGUF IQ4_XS 42.6 GB, about 24 GB on the GPUs and the rest in RAM; download goes to the roomiest writable disk."
+   "note": "2026-12-11: the first GGUF try was cut off by a 27-minute limit set by mistake (too short to download 43 GB); retry with the normal time",
+   "outcome": "job ended cancelAcknowledged without a result"
   },
   {
    "repo": "mistralai/Devstral-Small-2-24B-Instruct-2512",

@@ -9,6 +9,6 @@
  },
  "transformers": {
   "passes": 3,
-  "tries": 6
+  "tries": 7
  }
 }
