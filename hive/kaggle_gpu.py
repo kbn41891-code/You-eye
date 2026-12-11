@@ -310,6 +310,7 @@ ACTIVATE_GGUF = r"""
 # cannot load (e.g. FP8). Same three strict tests. The largest build that fits the GPUs with room to work is used.
 import json, os, re, subprocess, sys, time, traceback
 GGUF_REPO, FILE, MAX_TOKENS, N_CTX = %(gguf_repo)r, %(file)r, %(max_tokens)d, %(n_ctx)d
+PARTS, TOTAL_GB, GPU_GB = %(parts)r, %(total_gb)r, %(gpu_gb)r   # big builds: several parts, some layers in RAM
 def sh(*a, **k):
     return subprocess.run(list(a), capture_output=True, text=True, **k)
 import glob
@@ -348,8 +349,19 @@ try:
              ("Write a JavaScript function named add that returns the sum of its two arguments. Code only.",
               lambda t: bool(re.search(r"function\s+add|add\s*=\s*\(|const add", t)))]
     t0 = time.time()
-    path = hf_hub_download(GGUF_REPO, FILE)
-    llm = Llama(model_path=path, n_gpu_layers=-1, n_ctx=N_CTX, tensor_split=[0.5, 0.5], verbose=False)
+    import shutil
+    disks = {d: shutil.disk_usage(d).free / 1e9 for d in ("/kaggle/tmp", "/tmp", "/kaggle/working", os.path.expanduser("~"))
+             if os.path.isdir(d) and os.access(d, os.W_OK)}
+    cache = max(disks, key=disks.get) + "/hf"   # big downloads go to the writable disk with the most room
+    paths = [hf_hub_download(GGUF_REPO, f, cache_dir=cache) for f in (PARTS or [FILE])]
+    path = paths[0]   # llama.cpp finds the other parts beside the first
+    ngl = -1
+    if TOTAL_GB and TOTAL_GB > GPU_GB:   # bigger than the GPUs: as many layers on them as fit, the rest in RAM
+        meta = Llama(model_path=path, vocab_only=True, verbose=False).metadata
+        blocks = next((int(v) for k, v in meta.items() if k.endswith(".block_count")), 48)
+        ngl = max(1, int(blocks * GPU_GB / TOTAL_GB))
+    llm = Llama(model_path=path, n_gpu_layers=ngl, n_ctx=N_CTX, tensor_split=[0.5, 0.5], verbose=False)
+    FILE = FILE + (f" ({ngl} layers on GPU, rest in RAM)" if ngl != -1 else "")
     load_s = time.time() - t0
     results, toks, gen_s = [], 0, 0.0
     for prompt, ok in TESTS:
@@ -364,7 +376,7 @@ try:
     smi = sh("nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits").stdout.split()
     json.dump({"tests": results, "passed": passed == len(results), "load_s": round(load_s, 1),
                "tokens_per_s": round(toks / gen_s, 1) if gen_s else None,
-               "peak_gpu_gb": [round(int(x) / 1024, 1) for x in smi], "where": f"kaggle 2x T4, llama.cpp ({how}), {FILE}",
+               "peak_gpu_gb": [round(int(x) / 1024, 1) for x in smi], "disks_free_gb": {k: round(v) for k, v in disks.items()}, "where": f"kaggle 2x T4, llama.cpp ({how}), {FILE}",
                "summary": f"{passed}/{len(results)} tests, {round(toks / gen_s, 1) if gen_s else '?'} tok/s on Kaggle 2x T4 ({FILE})"},
               open("result.json", "w"))
 except Exception as e:
@@ -389,11 +401,42 @@ def pick_gpu_gguf(gguf_repo: str) -> str:
     return max(fit)[1]
 
 
+RAM_SPILL_GB = 20.0   # of Kaggle's 29 GB RAM, for layers that do not fit the GPUs (creator: never reject for size)
+
+
+def pick_big_gguf(gguf_repo: str, budget_gb: float = GPU_GGUF_MAX_GB + RAM_SPILL_GB) -> tuple[list[str], float]:
+    """For models no single build of which fits the GPUs: the highest-quality build (single file or split into
+    parts) that fits GPUs + RAM together. 1-bit builds are skipped: too damaged to judge the model fairly."""
+    import os
+    import re
+    os.environ.setdefault("HF_TOKEN", "proxy-injected")
+    from huggingface_hub import HfApi
+    builds: dict[str, list] = {}
+    for f in HfApi().model_info(gguf_repo, files_metadata=True).siblings:
+        n = f.rfilename
+        if not n.endswith(".gguf") or "mmproj" in n.lower() or "imatrix" in n.lower() or re.search(r"(IQ1|TQ1|Q1_)", n):
+            continue
+        key = re.sub(r"-\d{5}-of-\d{5}\.gguf$", "", n)
+        builds.setdefault(key, []).append((n, f.size or 0))
+    fit = [(sum(s for _, s in v) / 1e9, sorted(n for n, _ in v)) for v in builds.values()
+           if sum(s for _, s in v) <= budget_gb * 1e9]
+    if not fit:
+        raise RuntimeError(f"no build of {gguf_repo} fits {budget_gb} GB of GPU + RAM")
+    gb, parts = max(fit)
+    return parts, round(gb, 1)
+
+
 def activate_gguf(repo: str, gguf_repo: str, max_tokens: int = 4096, max_hours: float = 2.0, ledger=None,
                   n_ctx: int = 16384) -> dict:
     from .recruit import record_activation
-    file = pick_gpu_gguf(gguf_repo)
-    code = ACTIVATE_GGUF % {"gguf_repo": gguf_repo, "file": file, "max_tokens": max_tokens, "n_ctx": n_ctx}
+    parts, total = [], None
+    try:
+        file = pick_gpu_gguf(gguf_repo)
+    except RuntimeError:            # bigger than the GPUs: GPUs + RAM route
+        parts, total = pick_big_gguf(gguf_repo)
+        file, n_ctx = parts[0], min(n_ctx, 8192)
+    code = ACTIVATE_GGUF % {"gguf_repo": gguf_repo, "file": file, "max_tokens": max_tokens, "n_ctx": n_ctx,
+                            "parts": parts, "total_gb": total, "gpu_gb": GPU_GGUF_MAX_GB}
     rec = run("gguf-" + repo.split("/")[-1], code, max_hours=max_hours, ledger=ledger)
     r = rec["result"] or {"passed": False, "tests": [], "summary": f"job ended {rec['status']} without a result"}
     if r.get("error") == "no CUDA build of llama.cpp":

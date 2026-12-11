@@ -2,6 +2,13 @@
  "note": "Recruitment queue (creator, 2026-12-10: test every promising free model; pass = full seat). Run: python -m hive.recruit_queue next Creator, 2026-12-10: different models that do the same job are welcome; never the same model twice (re-uploads, other quantizations or fine-tune copies of a member's base model).",
  "items": [
   {
+   "repo": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+   "kind": "text",
+   "why": "too big for 2x T4 at 4-bit: expected to fail; test to confirm",
+   "gguf": "unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF",
+   "note": "2026-12-11 retry (creator): first run failed writing the download (read-only disk). Now GGUF IQ4_XS 42.6 GB, about 24 GB on the GPUs and the rest in RAM; download goes to the roomiest writable disk."
+  },
+  {
    "repo": "mistralai/Devstral-Small-2-24B-Instruct-2512",
    "kind": "text",
    "why": "coding agent; open-licence teacher for the apprentice",
@@ -37,11 +44,6 @@
    "repo": "mistralai/Mistral-Small-3.1-24B-Instruct-2503",
    "kind": "text",
    "why": "strong all-rounder that also sees images"
-  },
-  {
-   "repo": "Qwen/Qwen3-Next-80B-A3B-Instruct",
-   "kind": "text",
-   "why": "too big for 2x T4 at 4-bit: expected to fail; test to confirm"
   },
   {
    "repo": "internlm/Sage-Evolve-35B",
