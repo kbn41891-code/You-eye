@@ -6,11 +6,11 @@
   "category": "compute_cpu",
   "temporary": true,
   "capacity": {
-   "cpus": 2,
-   "ram_gb": 8.3,
-   "ram_available_gb": 7.4,
-   "disk_free_gb": 14.8,
-   "disk_total_gb": 76.9
+   "cpus": 4,
+   "ram_gb": 16.9,
+   "ram_available_gb": 16.4,
+   "disk_free_gb": 6.3,
+   "disk_total_gb": 270.6
   },
   "performance": "unknown",
   "access": "the development session itself",
@@ -24,7 +24,7 @@
   "replacement": "next session's container (re-clone; restore .memory from backups; re-download public weights)",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-11T02:29:20Z",
+  "measured_at": "2026-12-11T04:18:15Z",
   "sources": [
    "measured by probe"
   ],
@@ -51,11 +51,11 @@
   "replacement": "none free with comparable GPU found (decision log); CPU in the container as a slow fallback",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-10T23:58:52Z",
+  "measured_at": "2026-12-11T04:18:16Z",
   "sources": [
    "Kaggle API /kernels/quota (measured by probe)"
   ],
-  "notes": "probe failed 2026-12-11T02:29:20Z: RuntimeError: Kaggle /kernels/quota: HTTP 401 b'{\"code\":401,\"message\":\"Unauthenticated\"}'"
+  "notes": "unknown"
  },
  {
   "id": "hf-datasets",
@@ -127,7 +127,7 @@
   "replacement": "groq-free, openrouter-free, local GGUF models",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-11T02:29:20Z",
+  "measured_at": "2026-12-11T04:18:16Z",
   "sources": [
    "live use; quota errors recorded in work_cooldown.json"
   ],
@@ -154,13 +154,13 @@
   "replacement": "gemini-free, openrouter-free",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-11T02:29:20Z",
+  "measured_at": "2026-12-11T04:18:16Z",
   "sources": [
    "onboarding connection check"
   ],
-  "notes": "probe failed 2026-12-11T01:50:32Z: RuntimeError: key rejected or missing: HTTP 401",
+  "notes": "unknown",
   "key_check": "ok (HTTP 200)",
-  "key_source": "environment"
+  "key_source": "proxy"
  },
  {
   "id": "openrouter-free",
@@ -181,13 +181,13 @@
   "replacement": "gemini-free, groq-free",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-11T02:29:22Z",
+  "measured_at": "2026-12-11T04:18:18Z",
   "sources": [
    "onboarding connection check"
   ],
-  "notes": "probe failed 2026-12-11T02:08:12Z: RuntimeError: key rejected or missing: HTTP 401",
+  "notes": "unknown",
   "key_check": "ok (HTTP 200)",
-  "key_source": "environment",
+  "key_source": "proxy",
   "free_model_call": "ok",
   "free_model": "meta/muse-ember-1.1:free"
  },
@@ -198,10 +198,10 @@
   "category": "agent",
   "temporary": true,
   "capacity": {
-   "total_credits": 681,
-   "free_credits": 681,
-   "today_allowance": 314,
-   "spent_today": 85
+   "total_credits": 557,
+   "free_credits": 557,
+   "today_allowance": 309,
+   "spent_today": 124
   },
   "performance": "unknown",
   "access": "hive/manus.py (spending guard, purchase tripwire)",
@@ -215,11 +215,11 @@
   "replacement": "none equivalent (senior council)",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-10T23:58:52Z",
+  "measured_at": "2026-12-11T04:18:16Z",
   "sources": [
    "Manus API usage.availableCredits (measured by probe)"
   ],
-  "notes": "probe failed 2026-12-11T02:29:20Z: RuntimeError: Manus /v2/usage.availableCredits: {'code': '401', 'message': '{\"error\":{\"code\":\"unauthenticated\",\"message\":\"invalid api key\"},\"ok\":false,\"request_id\":\"e082be78-"
+  "notes": "unknown"
  },
  {
   "id": "local-models",
@@ -228,9 +228,9 @@
   "category": "model_access",
   "temporary": true,
   "capacity": {
-   "models": 0,
-   "files": 0,
-   "gb": 0.0
+   "models": 17,
+   "files": 74,
+   "gb": 44.0
   },
   "performance": "unknown",
   "access": "llama.cpp on the container CPU",
@@ -244,7 +244,7 @@
   "replacement": "re-download from the source repositories recorded in the registry",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-11T02:29:20Z",
+  "measured_at": "2026-12-11T04:18:15Z",
   "sources": [
    "measured by probe"
   ],
