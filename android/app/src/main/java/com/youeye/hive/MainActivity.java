@@ -181,8 +181,17 @@ public class MainActivity extends Activity {
                 tts.setLanguage(Locale.getDefault());
                 // Tell the app when reading aloud has finished (talk mode then listens again).
                 tts.setOnUtteranceProgressListener(new android.speech.tts.UtteranceProgressListener() {
-                    @Override public void onStart(String id) { }
-                    @Override public void onDone(String id) { ui.post(() -> { if (web != null) web.evaluateJavascript("window.hiveSpoke&&window.hiveSpoke()", null); }); }
+                    private void tell(String ev, String id, int at) {
+                        ui.post(() -> { if (web != null) web.evaluateJavascript("window.hiveTts&&window.hiveTts(" + JSONObject.quote(ev) + ","
+                                + JSONObject.quote(id) + "," + at + ")", null); });
+                    }
+                    @Override public void onStart(String id) { tell("start", id, 0); }
+                    @Override public void onRangeStart(String id, int start, int end, int frame) { tell("range", id, start); }
+                    @Override public void onDone(String id) {
+                        tell("done", id, 0);
+                        if ("hive".equals(id) || id.endsWith(":end"))
+                            ui.post(() -> { if (web != null) web.evaluateJavascript("window.hiveSpoke&&window.hiveSpoke()", null); });
+                    }
                     @Override public void onError(String id) { onDone(id); }
                 });
             });
@@ -206,9 +215,37 @@ public class MainActivity extends Activity {
 
     /** The camera and photo keys open the phone's own camera app or photo picker straight away. */
     private void startNativeAction() {
-        if ("camera".equals(pendingAction)) { pendingAction = null; takePhoto(); }
+        if ("camera".equals(pendingAction)) { pendingAction = null; askCamera(); }
         else if ("photo".equals(pendingAction)) { pendingAction = null; pickPhoto(); }
     }
+
+    /** Creator, 2026-12-11: always ask before the camera opens or the microphone starts listening. */
+    private void ask(String title, String text, String yes, Runnable go) {
+        new android.app.AlertDialog.Builder(this).setTitle(title).setMessage(text)
+                .setPositiveButton(yes, (d, w) -> go.run()).setNegativeButton("Not now", (d, w) -> cancelListen())
+                .setOnCancelListener(d -> cancelListen()).show();
+    }
+
+    private void cancelListen() { if (web != null) web.evaluateJavascript("window.hiveHeard&&window.hiveHeard('')", null); }
+
+    private void askCamera() {
+        ask("Use the camera?", "The phone's camera app will open so you can take one photo for the hive.", "Open camera",
+                this::takePhoto);
+    }
+
+    private void askMic() {
+        ask("Use the microphone?", "The phone's voice typing will listen until you stop talking, then send what you said to the hive.",
+                "Start listening", this::listenNow);
+    }
+
+    private void listenNow() {
+        Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
+                .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                .putExtra(RecognizerIntent.EXTRA_PROMPT, "Talk to the hive");
+        try { startActivityForResult(i, SPEECH); } catch (ActivityNotFoundException ignored) { }
+    }
+
+    private boolean micAllowedForTalk;   // in talk mode, ask once when it starts, not before every turn
 
     private void takePhoto() {
         Intent i = new Intent(android.provider.MediaStore.ACTION_IMAGE_CAPTURE)
@@ -323,14 +360,15 @@ public class MainActivity extends Activity {
                 ui.post(() -> Hive.updateWidgets(MainActivity.this));
             }
         }
-        @JavascriptInterface public void listen() {
-            ui.post(() -> {
-                Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
-                        .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                        .putExtra(RecognizerIntent.EXTRA_PROMPT, "Talk to the hive");
-                try { startActivityForResult(i, SPEECH); } catch (ActivityNotFoundException ignored) { }
-            });
+        /** Every new use of the microphone asks first. */
+        @JavascriptInterface public void listen() { ui.post(() -> { micAllowedForTalk = false; askMic(); }); }
+        /** Talk mode: asked once when it starts (talkStart), then listens again after each answer until it ends. */
+        @JavascriptInterface public void talkStart() {
+            ui.post(() -> ask("Use the microphone?", "Talk mode: the phone's voice typing listens, the hive answers aloud, then it listens again. Say nothing to stop.",
+                    "Start talking", () -> { micAllowedForTalk = true; listenNow(); }));
         }
+        @JavascriptInterface public void talkAgain() { ui.post(() -> { if (micAllowedForTalk) listenNow(); }); }
+        @JavascriptInterface public void talkEnd() { micAllowedForTalk = false; }
         /** The app knows the exact counts the moment it loads the inbox: put them on the widget at once. */
         @JavascriptInterface public void counts(int red, int yellow, int green, int blue) {
             Hive.prefs(MainActivity.this).edit().putInt("count", red).putInt("yellow", yellow).putInt("green", green)
@@ -342,12 +380,16 @@ public class MainActivity extends Activity {
             Hive.prefs(MainActivity.this).edit().putInt("orange", orange).apply();
             ui.post(() -> Hive.updateWidgets(MainActivity.this));
         }
-        @JavascriptInterface public void camera() { ui.post(MainActivity.this::takePhoto); }
+        @JavascriptInterface public void camera() { ui.post(MainActivity.this::askCamera); }
         @JavascriptInterface public void photo() { ui.post(MainActivity.this::pickPhoto); }
         @JavascriptInterface public void speak(String text) {
             if (tts != null) tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "hive");
         }
         @JavascriptInterface public void stopSpeaking() { if (tts != null) tts.stop(); }
+        /** Read-aloud player: one part at a time, so it can pause, resume and jump; progress goes back to the app. */
+        @JavascriptInterface public void speakPart(String text, String id, boolean first) {
+            if (tts != null) tts.speak(text, first ? TextToSpeech.QUEUE_FLUSH : TextToSpeech.QUEUE_ADD, null, id);
+        }
     }
 
     @Override protected void onActivityResult(int req, int res, Intent data) {

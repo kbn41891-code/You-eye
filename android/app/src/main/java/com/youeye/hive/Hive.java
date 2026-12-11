@@ -128,6 +128,9 @@ final class Hive {
         v.setOnClickPendingIntent(R.id.k_photo, openHive(c, "photo", 22));
         v.setOnClickPendingIntent(R.id.k_voice, openHive(c, "voice", 23));
         v.setOnClickPendingIntent(R.id.status, openHive(c, "", 6));
+        int[] jobs = {R.id.j_game, R.id.j_app, R.id.j_song, R.id.j_write, R.id.j_picture, R.id.j_research};
+        String[] jobNames = {"game", "app", "song", "write", "picture", "research"};
+        for (int k = 0; k < jobs.length; k++) v.setOnClickPendingIntent(jobs[k], openHive(c, "job:" + jobNames[k], 30 + k));
         m.updateAppWidget(ids, v);
     }
 

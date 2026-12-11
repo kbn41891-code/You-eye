@@ -165,13 +165,31 @@ def snapshot(store=None, ledger=None, reviews=None) -> dict:
 
 
 # ---- requests from the phone -------------------------------------------------------------------
+# Job keys on the phone (creator, 2026-12-11). division None: recorded for the hive, not yet automatic.
+JOBS = {
+    "game": ("reasoning", "Make a game", "Design this game and write its complete, working code as one HTML file that "
+             "runs on a phone (touch controls), then say how to play it. No outside downloads."),
+    "app": ("reasoning", "Make an app", "Plan this app and write its complete, working code as one HTML file that runs "
+            "on a phone, then say how to use it. No outside downloads, no accounts, nothing paid."),
+    "picture": (None, "Picture request", ""),
+}
 def handle(req: dict, ledger, store=None, reviews=None) -> dict:
     from . import final_review, work
     store = store or work.STORE
     if req["type"] == "note":
-        e = ledger.add("note", "Message from the creator (phone)", body=str(req["text"]), division="app",
-                       actor="creator", actor_type="human", data={"via": "phone", "request": req["id"]})
-        return {"ok": True, "entry": e.id}
+        job = req.get("job") if req.get("job") in JOBS else None
+        e = ledger.add("note", f"{JOBS[job][1]} (creator, phone)" if job else "Message from the creator (phone)",
+                       body=str(req["text"]), division="app", actor="creator", actor_type="human",
+                       data={"via": "phone", "request": req["id"], **({"job": job} if job else {})})
+        out = {"ok": True, "entry": e.id}
+        if job and JOBS[job][0]:   # a job the work queue can do: it becomes a task, first in line after urgent work
+            division, title, brief = JOBS[job]
+            t = work.add(f"{title}: {str(req['text'])[:80]}", brief + "\n\nThe creator asked for:\n" + str(req["text"]),
+                         division, by="creator", ledger=ledger, store=store)
+            t["priority"] = 8
+            work.save(t, store)
+            out["task"] = t["id"]
+        return out
     tid, decision, note = req["task"], req["decision"], str(req["note"]).strip()
     if decision == "send_back":
         work.send_back(tid, note, by="creator", ledger=ledger, store=store)

@@ -134,3 +134,14 @@ def test_widget_gets_true_totals_not_the_capped_lists(tmp_path):
 def test_refresh_never_breaks_the_work_that_called_it(monkeypatch):
     monkeypatch.setattr(inbox, "sync", lambda led: (_ for _ in ()).throw(RuntimeError("offline")))
     assert "offline" in inbox.refresh()["error"]
+
+
+def test_game_job_from_the_phone_becomes_a_work_task(tmp_path):
+    led, store = Ledger(tmp_path / "l.db"), tmp_path / "work"
+    out = inbox.handle({"type": "note", "id": "abcdefgh1", "job": "game", "text": "a bee that collects honey"}, led, store=store)
+    t = [x for x in work.tasks(store) if x["id"] == out["task"]][0]
+    assert t["division"] == "reasoning" and t["priority"] == 8 and "bee that collects honey" in t["brief"]
+    pic = inbox.handle({"type": "note", "id": "abcdefgh2", "job": "picture", "text": "a skull"}, led, store=store)
+    assert "task" not in pic and [e for e in led.entries("note") if e.id == pic["entry"]][0].data["job"] == "picture"
+    odd = inbox.handle({"type": "note", "id": "abcdefgh3", "job": "../evil", "text": "x"}, led, store=store)
+    assert "task" not in odd

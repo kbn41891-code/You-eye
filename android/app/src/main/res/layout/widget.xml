@@ -30,6 +30,16 @@
         <TextView android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:paddingStart="4dp" android:paddingTop="4dp" android:text="Open the Hive app once to connect"
             android:textColor="#8A8880" android:textSize="11sp" android:maxLines="1" android:ellipsize="end" />
+        <!-- Jobs (creator, 2026-12-11): each key opens the app straight into that kind of job. -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
+            android:orientation="horizontal">
+            <ImageView android:id="@+id/j_game" style="@style/Job" android:src="@drawable/ic_job_game" android:contentDescription="Make a game" />
+            <ImageView android:id="@+id/j_app" style="@style/Job" android:src="@drawable/ic_job_app" android:contentDescription="Make an app" />
+            <ImageView android:id="@+id/j_song" style="@style/Job" android:src="@drawable/ic_job_song" android:contentDescription="Write a song" />
+            <ImageView android:id="@+id/j_write" style="@style/Job" android:src="@drawable/ic_job_write" android:contentDescription="Write something" />
+            <ImageView android:id="@+id/j_picture" style="@style/Job" android:src="@drawable/ic_job_picture" android:contentDescription="Make a picture" />
+            <ImageView android:id="@+id/j_research" style="@style/Job" android:src="@drawable/ic_job_research" android:contentDescription="Research something" />
+        </LinearLayout>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
             android:orientation="horizontal">
             <ImageView android:id="@+id/k_talk" style="@style/Key" android:src="@drawable/ic_talk" android:contentDescription="Talk with the hive" />

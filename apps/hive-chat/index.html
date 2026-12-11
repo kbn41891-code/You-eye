@@ -90,6 +90,20 @@
   .pri { display:inline-block; min-width:26px; padding:1px 6px; margin-right:6px; border-radius:8px; background:var(--me);
     color:var(--accent); font-size:12px; font-weight:700; text-align:center; }
   #alerts-list ol { padding-left:22px; } #alerts-list li { margin:0 0 12px; } #alerts-list li small { color:var(--dim); display:block; white-space:pre-wrap; }
+  /* Read-aloud player (creator, 2026-12-11): one button pauses and resumes; tap anywhere on the bar to jump there. */
+  #player { position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:10px; padding:8px 12px; background:var(--surface2); border-radius:0 0 16px 16px; }
+  #player[hidden] { display:none; }
+  #player button { width:40px; height:40px; border-radius:20px; background:var(--surface); color:var(--text); font-size:18px; flex:none; }
+  #track { flex:1; height:28px; display:flex; align-items:center; cursor:pointer; touch-action:none; }
+  #track div { height:6px; width:100%; border-radius:3px; background:var(--surface); overflow:hidden; }
+  #fill { height:100%; width:0; background:#f2b21c; }
+  #pline { font-size:12px; color:var(--muted, #aaa); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; flex-basis:100%; }
+  #player { flex-wrap:wrap; }
+  ::highlight(reading) { background:#f2b21c55; }
+  .jobs { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-top:8px; }
+  .jobs button { padding:14px 6px; border-radius:16px; background:var(--surface2); color:var(--text); font-size:14px; }
+  .jobs button b { display:block; font-size:26px; }
+  #jobtext { width:100%; min-height:110px; margin-top:10px; border-radius:14px; padding:12px; background:var(--surface2); color:var(--text); border:0; font:inherit; }
   #keys { display:flex; gap:8px; margin:0 0 6px; } #keys[hidden] { display:none; }
   #keys button { flex:1; height:42px; border-radius:16px; background:var(--surface2); display:grid; place-items:center; color:var(--text); }
   #keys button.on { background:#3a1f1c; color:var(--bad); animation:pulse 1.2s infinite; }
@@ -147,6 +161,7 @@
   <button id="bell" class="iconbtn" type="button" aria-label="Decisions waiting"><svg viewBox="0 0 24 24"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11c0-3.07-1.64-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg><span class="badge" id="badge"></span></button>
   <button id="menu" class="iconbtn" type="button" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></button>
 </header>
+<div id="player" hidden><button type="button" id="pp" aria-label="Pause">⏸</button><div id="track" aria-label="Jump to a part of the reading"><div><div id="fill"></div></div></div><button type="button" id="px" aria-label="Stop reading">✕</button><div id="pline"></div></div>
 <div id="popup" role="status"><div class="grow" id="popup-text"></div><button type="button" id="popup-go">Review</button></div>
 <div id="dots">
   <button class="dot c-red zero" type="button" data-alert="red" aria-label="Decisions for you">0</button>
@@ -183,8 +198,23 @@
   <div id="modehint"></div>
 </div></div>
 
+<div class="sheetwrap" id="s-jobs"><div class="sheet">
+  <h2>What should the hive make? <button class="x" type="button">Close</button></h2>
+  <div class="jobs">
+    <button type="button" data-job="game"><b>🎮</b>Game</button><button type="button" data-job="app"><b>📱</b>App</button>
+    <button type="button" data-job="song"><b>🎵</b>Song</button><button type="button" data-job="write"><b>✍</b>Writing</button>
+    <button type="button" data-job="picture"><b>🎨</b>Picture</button><button type="button" data-job="research"><b>🔍</b>Research</button>
+  </div>
+</div></div>
+<div class="sheetwrap" id="s-job"><div class="sheet">
+  <h2 id="jobtitle">Job <button class="x" type="button">Close</button></h2>
+  <div id="jobhow" class="note"></div>
+  <textarea id="jobtext"></textarea>
+  <button class="big" type="button" id="jobgo">Send to the hive</button>
+</div></div>
 <div class="sheetwrap" id="s-menu"><div class="sheet">
   <h2>Menu <button class="x" type="button">Close</button></h2>
+  <button class="big" data-open="s-jobs">🧰 Jobs: games, apps, songs, writing, pictures, research</button>
   <button class="big" data-open="s-rules">📜 Creator rules: goals, must-never-change, budget</button>
   <button class="big" data-open="s-missions">🎯 Missions: work the hive proposes</button>
   <button class="big" data-open="s-minds">🧠 Minds: who's in the hive, live test, usage</button>
@@ -770,7 +800,7 @@ if (typeof module !== "undefined") module.exports = HIVE;
         + debate.filter(d => d.said[n]).map(d => `<div style="margin-top:6px"><b>Round ${d.round}:</b>${md(d.said[n])}</div>`).join("") + `</div>`).join("")}`
         + (debate.length ? `<div class="mind">${debate.map(d => `Round ${d.round}: ${d.replied} argued, ${d.changed} changed position, ${d.agree} agreed`).join("<br>")}</div>` : "")
         + fails.map(([n, e]) => `<div class="mind bad"><b>${esc(n)}</b>: ${esc(e)}</div>`).join("") + `</details>` : ""));
-    d.querySelector('[data-act="speak"]').onclick = () => say(t.a);
+    d.querySelector('[data-act="speak"]').onclick = () => say(t.a, d);
     d.querySelector('[data-act="copy"]').onclick = (e) => { navigator.clipboard?.writeText(t.a); e.target.textContent = "Copied"; };
   }
   function render() {
@@ -1021,19 +1051,73 @@ if (typeof module !== "undefined") module.exports = HIVE;
   let busy = false;
   // Voice: tap 🎤, speak, the question is sent; answers to spoken questions are read aloud.
   const NATIVE = window.HiveNative;   // inside the Hive phone app: the phone's own voice typing and read-aloud
-  function say(text) {
-    if (NATIVE) { NATIVE.speak(text.replace(/```[\s\S]*?```/g, " (code shown on screen) ").replace(/[*#`_>|]/g, "")); return; }
-    if (!("speechSynthesis" in window)) return;
-    speechSynthesis.cancel();
+  // Read-aloud player: speaks sentence by sentence (phones cut off long speech), shows a bar at the top,
+  // one button pauses and resumes, and a tap on the bar jumps to that part of the text.
+  const R = { text: "", parts: [], pos: 0, gen: 0, playing: false, el: null };
+  const canSpeak = () => (NATIVE && NATIVE.speakPart) || "speechSynthesis" in window;
+  function say(text, el) {
     const clean = text.replace(/```[\s\S]*?```/g, " (code shown on screen) ").replace(/[*#`_>|]/g, "").replace(/\[(.*?)\]\(.*?\)/g, "$1");
-    // Phones cut off long utterances, so speak sentence by sentence.
-    for (const part of clean.match(/[^.!?\n]+[.!?]*\s*/g) || [clean]) if (part.trim()) speechSynthesis.speak(new SpeechSynthesisUtterance(part.trim()));
+    if (NATIVE && !NATIVE.speakPart) { NATIVE.speak(clean); return; }   // older phone app: plain read-aloud
+    if (!canSpeak()) return;
+    R.text = clean; R.el = el || null; R.parts = [];
+    const re = /[^.!?\n]+[.!?]*\s*/g; let m;
+    while ((m = re.exec(clean))) if (m[0].trim()) R.parts.push({ start: m.index, end: m.index + m[0].length });
+    if (!R.parts.length) R.parts.push({ start: 0, end: clean.length });
+    $("player").hidden = false; playFrom(0);
   }
+  window.hiveSay = say;   // lets the phone app (and checks) start a reading
+  function stopAudio() { R.gen++; if (NATIVE && NATIVE.speakPart) NATIVE.stopSpeaking(); else if ("speechSynthesis" in window) speechSynthesis.cancel(); }
+  function playFrom(pos) {
+    stopAudio();
+    const g = R.gen;
+    let k = R.parts.findIndex(p => pos < p.end); if (k < 0) k = 0, pos = 0;
+    let start = Math.max(pos, R.parts[k].start);
+    while (start > R.parts[k].start && /\S/.test(R.text[start - 1])) start--;   // start at the beginning of a word
+    R.pos = start; R.playing = true; showPlayer();
+    for (let j = k; j < R.parts.length; j++) {
+      const off = j === k ? start : R.parts[j].start, chunk = R.text.slice(off, R.parts[j].end).trim();
+      if (!chunk) continue;
+      const last = j === R.parts.length - 1;
+      if (NATIVE && NATIVE.speakPart) NATIVE.speakPart(chunk, `${g}:${j}:${off}${last ? ":end" : ""}`, j === k);
+      else {
+        const u = new SpeechSynthesisUtterance(chunk);
+        u.onstart = () => window.hiveTts("start", `${g}:${j}:${off}`, 0);
+        u.onboundary = (e) => window.hiveTts("range", `${g}:${j}:${off}`, e.charIndex);
+        if (last) u.onend = () => window.hiveTts("done", `${g}:${j}:${off}:end`, 0);
+        speechSynthesis.speak(u);
+      }
+    }
+  }
+  window.hiveTts = (ev, id, at) => {
+    const [g, , off, end] = String(id).split(":");
+    if (+g !== R.gen) return;   // from a reading that was paused or replaced
+    if (ev === "start") R.pos = +off; else if (ev === "range") R.pos = +off + (+at || 0);
+    else if (ev === "done" && end) { R.playing = false; R.pos = R.text.length; }
+    showPlayer();
+  };
+  function showPlayer() {
+    $("pp").textContent = R.playing ? "⏸" : "▶"; $("pp").setAttribute("aria-label", R.playing ? "Pause" : "Resume");
+    $("fill").style.width = (R.text.length ? 100 * R.pos / R.text.length : 0) + "%";
+    const p = R.parts.find(p => R.pos < p.end) || R.parts[R.parts.length - 1];
+    const line = p ? R.text.slice(p.start, p.end).trim() : ""; $("pline").textContent = line;
+    try {   // mark the sentence being read in the answer itself, and keep it in view
+      if (!R.el || !window.CSS || !CSS.highlights || !line) return;
+      CSS.highlights.delete("reading");
+      const want = line.slice(0, 40), w = document.createTreeWalker(R.el, NodeFilter.SHOW_TEXT);
+      for (let n; (n = w.nextNode());) { const i = n.textContent.indexOf(want.slice(0, Math.min(want.length, n.textContent.length)));
+        if (i >= 0 && want.length >= 4) { const r = new Range(); r.setStart(n, i); r.setEnd(n, Math.min(n.textContent.length, i + line.length));
+          CSS.highlights.set("reading", new Highlight(r)); n.parentElement.scrollIntoView({ block: "center", behavior: "smooth" }); break; } }
+    } catch { /* highlighting is a nicety */ }
+  }
+  $("pp").onclick = () => { if (R.playing) { stopAudio(); R.playing = false; showPlayer(); } else playFrom(R.pos >= R.text.length ? 0 : R.pos); };
+  $("px").onclick = () => { stopAudio(); R.playing = false; $("player").hidden = true; try { CSS.highlights.delete("reading"); } catch {} };
+  $("track").onclick = (e) => { const b = e.currentTarget.getBoundingClientRect();
+    playFrom(Math.floor(Math.min(1, Math.max(0, (e.clientX - b.left) / b.width)) * R.text.length)); };
   const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
   const mic = $("mic"); let rec = null, spoken = false;
   // Talk mode (the wave key): listen, answer aloud, listen again; saying nothing ends it.
   let talking = false;
-  function setTalking(on) { talking = on; $("k-talk").classList.toggle("on", on); }
+  function setTalking(on) { talking = on; $("k-talk").classList.toggle("on", on); if (!on && NATIVE && NATIVE.talkEnd) NATIVE.talkEnd(); }
   // Photos (camera and photo keys): the phone's own camera app or picker; the app never gets camera access.
   let image = null;
   window.hiveImage = (url) => { image = url; $("att-img").src = url; $("att").hidden = false; q.focus(); };
@@ -1042,11 +1126,46 @@ if (typeof module !== "undefined") module.exports = HIVE;
     if (a.startsWith("alerts:")) openAlerts(a.slice(7));
     else if (a === "type") q.focus();
     else if (a === "voice" && NATIVE) { NATIVE.stopSpeaking(); NATIVE.listen(); }
-    else if (a === "talk" && NATIVE) { setTalking(true); NATIVE.stopSpeaking(); NATIVE.listen(); }
+    else if (a === "talk" && NATIVE) { setTalking(true); NATIVE.stopSpeaking(); NATIVE.talkStart ? NATIVE.talkStart() : NATIVE.listen(); }
+    else if (a.startsWith("job:")) openJob(a.slice(4));
     else if (a === "camera" && NATIVE) NATIVE.camera();
     else if (a === "photo" && NATIVE) NATIVE.photo();
   };
-  window.hiveSpoke = () => { if (talking && !busy) NATIVE.listen(); };
+  window.hiveSpoke = () => { if (talking && !busy) (NATIVE.talkAgain ? NATIVE.talkAgain() : NATIVE.listen()); };
+  // Jobs (creator, 2026-12-11): each opens straight into that kind of work. Said plainly what happens with each.
+  const JOBS = {
+    game: { t: "🎮 Make a game", ph: "What game? Who plays, how you win, what makes it fun…", queued: true,
+            how: "The hive's free builders design it and write the code at their next run (within 4 hours). It comes back to you in Decisions to approve." },
+    app: { t: "📱 Make an app", ph: "What should the app do, and for whom?", queued: true,
+           how: "The hive's free builders plan it and write the code at their next run (within 4 hours). It comes back to you in Decisions to approve." },
+    song: { t: "🎵 Write a song", ph: "What is it about? Mood, style, any lines you want in it…",
+            how: "The hive writes the lyrics, chords and a melody guide now. It can't make the audio yet: it has no music model." },
+    write: { t: "✍ Writing", ph: "What should it write? A story, letter, post, guide…", how: "The hive writes it now, in this chat." },
+    picture: { t: "🎨 Make a picture", ph: "What should the picture show? Style, colours, size…", queued: true,
+               how: "Saved for the hive. Its picture model (FLUX.2 klein) runs on the free Kaggle graphics cards; making pictures straight from this button is not connected yet." },
+    research: { t: "🔍 Research", ph: "What do you want to find out?", how: "The hive's minds look into it now, compare answers and say what is certain and what isn't." },
+  };
+  let job = null;
+  function openJob(k) {
+    if (!JOBS[k]) { open("s-jobs"); return; }
+    job = k; open("s-job"); $("jobtitle").firstChild.textContent = JOBS[k].t + " ";
+    $("jobhow").textContent = JOBS[k].how; $("jobtext").placeholder = JOBS[k].ph; setTimeout(() => $("jobtext").focus(), 250);
+  }
+  document.querySelectorAll("[data-job]").forEach(b => b.onclick = () => openJob(b.dataset.job));
+  $("jobgo").onclick = async () => {
+    const text = $("jobtext").value.trim(); if (!text || !job) return;
+    const J = JOBS[job];
+    if (J.queued) {
+      $("jobgo").disabled = true;
+      try { await HIVE.relaySend(secret(), { type: "note", job, text }); $("jobtext").value = ""; closeAll();
+            bubble("hive", `<span class="note">${esc(J.t)}: sent, encrypted. ${esc(J.how)}</span>`); }
+      catch (err) { $("jobhow").textContent = err.message; }
+      $("jobgo").disabled = false; return;
+    }
+    const lead = { song: "Write a song. Give the title, lyrics marked by section (verse, chorus, bridge), the chords above the lyrics, and a short melody and tempo guide. The song is about: ",
+                   write: "Write this, ready to use: ", research: "Research this carefully. Compare what you know, say what is certain and what isn't, and end with a short answer: " }[job];
+    $("jobtext").value = ""; closeAll(); q.value = lead + text; q.dispatchEvent(new Event("input")); $("ask").requestSubmit();
+  };
   if (NATIVE) {
     mic.hidden = false; $("keys").hidden = !NATIVE.camera;
     $("k-talk").onclick = () => talking ? (setTalking(false), NATIVE.stopSpeaking()) : window.hiveAction("talk");
@@ -1119,7 +1238,7 @@ if (typeof module !== "undefined") module.exports = HIVE;
       if (turn.gap) { missions.push({ title: "Research: " + turn.gap.slice(0, 80), objective: turn.gap, score: 0, status: "proposed" }); store.set("hive.missions", missions); }
       p.history.push(turn); p.history = p.history.slice(-60); saveProjects();
       status.remove(); log.lastChild.remove(); renderTurn(turn);
-      if (spoken) say(turn.a);
+      if (spoken) say(turn.a, log.lastChild);
     } catch (err) { status.innerHTML = `<span class="status">${esc(err.message)}</span>`; setTalking(false); }
     saveUsage(); send.disabled = false; busy = false; spoken = false;
     if (updatePending) setTimeout(() => location.reload(), 8000);
