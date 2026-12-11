@@ -175,3 +175,13 @@ history, no console errors). Redeploy: upload apps/hive-chat to the Space (check
 - Tested headless (Pixel 7): mic → question sent → answer read aloud; SW + manifest load; new version reloads
   the app and keeps the chat; update during an answer waits for it. Real-phone mic not yet tried.
 - Always run deploy.py after changing apps/hive-chat.
+
+## Approved 2026-12-11 (creator): experimental from-scratch model
+- Small model trained from random start (about 20-50M parameters) on Kaggle's free GPUs, after the try-outs; observer
+  only: no seat, no vote, no say.
+- Data: ONLY material the creator wrote, open-licence members' outputs where the licence allows training, and openly
+  licensed public code/text. NEVER Claude, Manus or Gemini outputs (their terms forbid training other models on them),
+  so most repo code and much of the memory are excluded. Filter every item by author; keep a manifest.
+- Creator's condition: "I want to be able to see your code and check your work myself". Put everything in
+  lab/scratch_model/: code with plain comments, data manifest (source, author, included or excluded and why), Kaggle
+  notebook and logs, loss curve, held-out results and sample outputs good and bad, plain-language README.
