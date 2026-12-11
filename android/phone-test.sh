@@ -11,6 +11,11 @@ sleep 20
 adb shell pm grant com.youeye.hive android.permission.POST_NOTIFICATIONS 2>/dev/null || true
 adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true
 adb logcat -c
+# The widget runs in the same process as the app: act as if it was placed on the home screen and booted,
+# so its code runs too (version 1.8 crashed here on a real Android 16 phone).
+adb shell am broadcast -a android.appwidget.action.APPWIDGET_UPDATE -n com.youeye.hive/.HiveWidget --eia appWidgetIds 1 > "$OUT/widget.txt" 2>&1
+adb shell am broadcast -a android.intent.action.BOOT_COMPLETED -n com.youeye.hive/.BootReceiver >> "$OUT/widget.txt" 2>&1 || true
+sleep 5
 adb shell am start -W -n com.youeye.hive/.MainActivity > "$OUT/start.txt" 2>&1
 fail=0
 for t in 5 15 30 45; do

@@ -6,7 +6,7 @@ import android.content.Context;
 
 public class HiveWidget extends AppWidgetProvider {
     @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
-        Hive.updateWidgets(c);
+        try { Hive.updateWidgets(c); } catch (RuntimeException ignored) { }
         Hive.schedule(c);
     }
 }

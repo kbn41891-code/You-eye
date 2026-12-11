@@ -119,12 +119,17 @@ final class Hive {
     /** Check every 30 minutes while the phone has a connection (Android may stretch this to save battery). */
     static void schedule(Context c) {
         JobScheduler js = c.getSystemService(JobScheduler.class);
-        js.schedule(new JobInfo.Builder(1, new ComponentName(c, CheckJob.class))
-                .setPeriodic(30 * 60 * 1000L)
-                .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
-                .setPersisted(true).build());
-        js.schedule(new JobInfo.Builder(2, new ComponentName(c, CheckJob.class))   // and once now
-                .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).build());
+        try {
+            js.schedule(new JobInfo.Builder(1, new ComponentName(c, CheckJob.class))
+                    .setPeriodic(30 * 60 * 1000L)
+                    .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+                    .setPersisted(true).build());
+            js.schedule(new JobInfo.Builder(2, new ComponentName(c, CheckJob.class))   // and once now
+                    .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).build());
+        } catch (RuntimeException e) {
+            // Never let the background check take the app down (it did on Android 16): note it and carry on.
+            prefs(c).edit().putString("error", "check not scheduled").apply();
+        }
     }
 
     private Hive() {}
