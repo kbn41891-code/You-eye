@@ -2,6 +2,49 @@
  "note": "Recruitment queue (creator, 2026-12-10: test every promising free model; pass = full seat). Run: python -m hive.recruit_queue next Creator, 2026-12-10: different models that do the same job are welcome; never the same model twice (re-uploads, other quantizations or fine-tune copies of a member's base model).",
  "items": [
   {
+   "repo": "Tongyi-MAI/Z-Image",
+   "kind": "image",
+   "route": "image-sequential",
+   "options": {
+    "offload": "sequential",
+    "steps": 50
+   },
+   "why": "retry: the first way scored 2/3 or ran out of memory (creator 2026-12-11: retry vision and image models too)",
+   "added": "2026-12-11"
+  },
+  {
+   "repo": "Tongyi-MAI/Z-Image-Turbo",
+   "kind": "image",
+   "route": "image-sequential",
+   "options": {
+    "offload": "sequential",
+    "dtype": "bfloat16",
+    "steps": 9
+   },
+   "why": "retry: the first way scored 2/3 or ran out of memory (creator 2026-12-11: retry vision and image models too)",
+   "added": "2026-12-11"
+  },
+  {
+   "repo": "Qwen/Qwen2.5-VL-7B-Instruct",
+   "kind": "vision",
+   "route": "vision-fp16",
+   "options": {
+    "precision": "fp16"
+   },
+   "why": "retry: the first way scored 2/3 or ran out of memory (creator 2026-12-11: retry vision and image models too)",
+   "added": "2026-12-11"
+  },
+  {
+   "repo": "Qwen/Qwen3-VL-8B-Instruct",
+   "kind": "vision",
+   "route": "vision-fp16",
+   "options": {
+    "precision": "fp16"
+   },
+   "why": "retry: the first way scored 2/3 or ran out of memory (creator 2026-12-11: retry vision and image models too)",
+   "added": "2026-12-11"
+  },
+  {
    "repo": "Qwen/Qwen3-Next-80B-A3B-Instruct",
    "kind": "text",
    "why": "too big for 2x T4 at 4-bit: expected to fail; test to confirm",

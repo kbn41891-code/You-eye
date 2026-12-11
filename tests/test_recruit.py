@@ -140,3 +140,21 @@ def test_failed_model_gets_the_other_route_and_routes_are_scored(tmp_path, monke
         rq.learn_route("transformers", "too_big", False)
     assert rq.better_route() == "gguf"
     assert rq.failure_kind({"summary": "load or run failed: CUDA out of memory"}) == "too_big"
+
+
+def test_picture_models_get_their_second_way_once(tmp_path, monkeypatch):
+    import json
+
+    from hive import recruit_queue as rq
+    monkeypatch.setattr(rq, "QUEUE", tmp_path / "q.json")
+    monkeypatch.setattr(rq, "_find_gguf", lambda repo: (_ for _ in ()).throw(AssertionError("no GGUF for pictures")))
+    for kind, route, opt in (("vision", "vision-fp16", {"precision": "fp16"}),
+                             ("image", "image-sequential", {"offload": "sequential"})):
+        it = {"repo": f"org/{kind}", "kind": kind}
+        rq.QUEUE.write_text(json.dumps({"items": [it]}))
+        alt = rq.other_route(it)
+        assert alt["route"] == route and alt["options"] == opt and alt["kind"] == kind
+        q = json.loads(rq.QUEUE.read_text())
+        q["items"][0]["attempted"] = "x"
+        rq.QUEUE.write_text(json.dumps(q))
+        assert rq.other_route(q["items"][0]) is None

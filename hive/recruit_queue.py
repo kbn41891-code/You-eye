@@ -75,12 +75,12 @@ def next_item(hours: float = 2.5) -> dict | None:
         r = kaggle_gpu.activate_gguf(it["repo"], it["gguf"], 4096, hours, ledger=led)
     elif it["kind"] == "text":
         r = kaggle_gpu.activate(it["repo"], 4096, hours, ledger=led)
-    else:
-        r = kaggle_gpu.activate_kind(it["repo"], it["kind"], hours, ledger=led)
+    else:   # vision / image; a retry item carries the other way of running it
+        r = kaggle_gpu.activate_kind(it["repo"], it["kind"], hours, ledger=led, **it.get("options", {}))
     route = route_of(it)
     learn_route(route, failure_kind(r), bool(r.get("passed")))
     _mark_attempted(it, r)
-    if not r.get("passed") and it["kind"] == "text":
+    if not r.get("passed"):
         alt = other_route(it)
         if alt:
             led.add("note", f"Retrying {it['repo']} on the {alt['route']} route after the {route} route failed",
@@ -163,17 +163,31 @@ def other_route(it: dict) -> dict | None:
     tried = {route_of(i) for i in q["items"]
              if i["repo"] == it["repo"] and (i.get("attempted") or "route" not in i)} | {route_of(it)}
     new = None
-    if "gguf" not in tried:
+    if it["kind"] != "text":
+        pass   # picture models: see below
+    elif "gguf" not in tried:
         found = it.get("gguf") or _find_gguf(it["repo"])
         if found:
             new = {"repo": it["repo"], "kind": "text", "route": "gguf", "gguf": found}
     elif "transformers" not in tried:
         new = {"repo": it["repo"], "kind": "text", "route": "transformers"}
+    if it["kind"] != "text":
+        new = None
+        alt = OTHER_KIND_ROUTES.get(it["kind"])
+        if alt and alt[0] not in tried:
+            new = {"repo": it["repo"], "kind": it["kind"], "route": alt[0], "options": dict(alt[1])}
     if new:
         new.update(why=f"retry: the {route_of(it)} route failed", added="auto (recruit_queue.other_route)")
         q["items"].insert(0, new)
         QUEUE.write_text(json.dumps(q, indent=1))
     return new
+
+
+# Second ways of running picture models (creator, 2026-12-11: "retry the vision and image models too"):
+# vision: full half precision over both GPUs instead of 4-bit; image: one layer at a time on the GPU, with the
+# picture decoder kept in full precision (an fp16 decoder made black pictures).
+OTHER_KIND_ROUTES = {"vision": ("vision-fp16", {"precision": "fp16"}),
+                     "image": ("image-sequential", {"offload": "sequential"})}
 
 
 def _find_gguf(repo: str) -> str | None:

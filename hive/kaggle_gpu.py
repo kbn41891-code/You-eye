@@ -180,7 +180,7 @@ VISION = r"""
 # Vision activation test on Kaggle's GPU: a drawn game screen with known content; the model must read it like a tester.
 import json, re, subprocess, sys, time, traceback
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "transformers", "accelerate", "bitsandbytes", "qwen-vl-utils"], check=False)
-REPO = %(repo)r
+REPO, PRECISION = %(repo)r, %(precision)r
 try:
     import torch
     from PIL import Image, ImageDraw, ImageFont
@@ -204,8 +204,11 @@ try:
               lambda t: t.lower().lstrip().startswith("yes") and ("game" in t.lower() or "over" in t.lower()))]
     t0 = time.time()
     proc = AutoProcessor.from_pretrained(REPO)
-    model = AutoModelForImageTextToText.from_pretrained(REPO, device_map="auto", torch_dtype=torch.float16,
-        quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.float16, bnb_4bit_quant_type="nf4"))
+    if PRECISION == "fp16":   # full half precision split over both T4s: 4-bit can blur small text in pictures
+        model = AutoModelForImageTextToText.from_pretrained(REPO, device_map="auto", torch_dtype=torch.float16)
+    else:
+        model = AutoModelForImageTextToText.from_pretrained(REPO, device_map="auto", torch_dtype=torch.float16,
+            quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.float16, bnb_4bit_quant_type="nf4"))
     load_s = time.time() - t0
     results, toks, gen_s = [], 0, 0.0
     for prompt, ok in TESTS:
@@ -222,7 +225,7 @@ try:
     passed = sum(r["passed"] for r in results)
     gpu = round(max(torch.cuda.max_memory_allocated(i) for i in range(torch.cuda.device_count())) / 1e9, 1)
     json.dump({"tests": results, "passed": passed == len(results), "load_s": round(load_s, 1),
-               "tokens_per_s": round(toks / gen_s, 1) if gen_s else None, "peak_gpu_gb": gpu, "where": "kaggle 2x T4, 4-bit",
+               "tokens_per_s": round(toks / gen_s, 1) if gen_s else None, "peak_gpu_gb": gpu, "where": "kaggle 2x T4, " + ("fp16" if PRECISION == "fp16" else "4-bit"),
                "summary": f"vision {passed}/{len(results)} game-screen tests, {gpu} GB GPU"}, open("result.json", "w"))
 except Exception as e:
     json.dump({"passed": False, "tests": [], "error": f"{type(e).__name__}: {str(e)[:400]}", "trace": traceback.format_exc()[-1500:],
@@ -235,7 +238,7 @@ IMAGE = r"""
 import json, os, subprocess, sys, time, traceback
 os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")   # less fragmentation on a 16 GB T4
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "diffusers", "transformers", "accelerate"], check=False)
-REPO, STEPS, DTYPE = %(repo)r, %(steps)d, %(dtype)r
+REPO, STEPS, DTYPE, OFFLOAD = %(repo)r, %(steps)d, %(dtype)r, %(offload)r
 PROMPTS = ["a single red apple on a plain white background, game sprite",
            "a small blue spaceship on a black starry background, pixel art game sprite",
            "a green treasure chest full of gold coins, cartoon game icon"]
@@ -245,8 +248,13 @@ try:
     from transformers import CLIPModel, CLIPProcessor
     t0 = time.time()
     pipe = DiffusionPipeline.from_pretrained(REPO, torch_dtype=getattr(torch, DTYPE))
+    if DTYPE == "float16" and getattr(pipe, "vae", None) is not None:
+        pipe.vae.to(torch.float32)   # an fp16 VAE can overflow and decode black pictures (Z-Image, 2026-12-10)
     try:
-        pipe.enable_model_cpu_offload()   # fits a 16 GB T4 by keeping idle parts in RAM
+        if OFFLOAD == "sequential":   # one layer at a time on the GPU: slow, but fits models a T4 cannot hold
+            pipe.enable_sequential_cpu_offload()
+        else:
+            pipe.enable_model_cpu_offload()   # fits a 16 GB T4 by keeping idle parts in RAM
     except Exception:
         pipe.to("cuda")
     load_s = time.time() - t0
@@ -276,7 +284,7 @@ try:
     passed = sum(r["passed"] for r in results)
     gpu = round(max(torch.cuda.max_memory_allocated(i) for i in range(torch.cuda.device_count())) / 1e9, 1)
     json.dump({"tests": results, "passed": passed == len(results), "load_s": round(load_s, 1), "peak_gpu_gb": gpu,
-               "where": f"kaggle T4, {DTYPE} + CPU offload, {STEPS} steps",
+               "where": f"kaggle T4, {DTYPE} + {OFFLOAD} CPU offload, {STEPS} steps",
                "summary": f"image {passed}/{len(results)} recognised by CLIP and not blank, {sum(secs) / len(secs):.0f} s per image "
                           f"({'/'.join(str(x) for x in sorted(set(sizes)))} px)"},
               open("result.json", "w"))
@@ -287,13 +295,14 @@ except Exception as e:
 
 
 def activate_kind(repo: str, kind: str, max_hours: float = 2.0, ledger=None, steps: int = 28,
-                  dtype: str = "float16") -> dict:
+                  dtype: str = "float16", precision: str = "4bit", offload: str = "model") -> dict:
     """Vision ("vision") or image-generation ("image") activation test on Kaggle, recorded like any recruit.
     Generated pictures are saved under registry/verification/images/."""
     from pathlib import Path
 
     from .recruit import record_activation
-    code = VISION % {"repo": repo} if kind == "vision" else IMAGE % {"repo": repo, "steps": steps, "dtype": dtype}
+    code = (VISION % {"repo": repo, "precision": precision} if kind == "vision" else
+            IMAGE % {"repo": repo, "steps": steps, "dtype": dtype, "offload": offload})
     fetch = None
     if kind == "image":
         out = Path(__file__).resolve().parent.parent / "registry" / "verification" / "images" / repo.split("/")[-1]
