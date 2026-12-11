@@ -3220,28 +3220,40 @@
    "tests": [
     {
      "prompt": "a single red apple on a plain white background, ga",
-     "passed": true,
+     "passed": false,
      "clip_prob": 0.776,
-     "seconds": 116.6
+     "seconds": 314.7,
+     "size": 768,
+     "mean": 0.0,
+     "std": 0.0,
+     "blank": true
     },
     {
      "prompt": "a small blue spaceship on a black starry backgroun",
      "passed": false,
      "clip_prob": 0.216,
-     "seconds": 114.7
+     "seconds": 312.6,
+     "size": 768,
+     "mean": 0.0,
+     "std": 0.0,
+     "blank": true
     },
     {
      "prompt": "a green treasure chest full of gold coins, cartoon",
      "passed": false,
      "clip_prob": 0.008,
-     "seconds": 112.7
+     "seconds": 312.7,
+     "size": 768,
+     "mean": 0.0,
+     "std": 0.0,
+     "blank": true
     }
    ],
    "passed": false,
-   "load_s": 157.6,
-   "peak_gpu_gb": 13.0,
-   "where": "kaggle T4, fp16 + CPU offload",
-   "summary": "image 1/3 recognised by CLIP, 115 s per 768px image",
+   "load_s": 178.1,
+   "peak_gpu_gb": 1.8,
+   "where": "kaggle T4, float16 + sequential CPU offload, 50 steps",
+   "summary": "image 0/3 recognised by CLIP and not blank, 313 s per image (768 px)",
    "strict": true,
    "kind": "image",
    "gguf_repo": "kaggle:Tongyi-MAI/Z-Image"

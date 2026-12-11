@@ -3,6 +3,10 @@
   "passes": 2,
   "tries": 2
  },
+ "image-sequential": {
+  "passes": 0,
+  "tries": 1
+ },
  "transformers": {
   "passes": 3,
   "tries": 6

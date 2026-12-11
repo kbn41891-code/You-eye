@@ -10,7 +10,9 @@
     "steps": 50
    },
    "why": "retry: the first way scored 2/3 or ran out of memory (creator 2026-12-11: retry vision and image models too)",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "attempted": "2026-12-11T13:30:37Z",
+   "outcome": "image 0/3 recognised by CLIP and not blank, 313 s per image (768 px)"
   },
   {
    "repo": "Tongyi-MAI/Z-Image-Turbo",
