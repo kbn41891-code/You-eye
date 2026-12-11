@@ -4,8 +4,8 @@
   "tries": 2
  },
  "image-sequential": {
-  "passes": 0,
-  "tries": 1
+  "passes": 1,
+  "tries": 2
  },
  "transformers": {
   "passes": 3,

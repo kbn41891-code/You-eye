@@ -3370,11 +3370,43 @@
    "gguf_repo": "kaggle:Qwen/Qwen3-Next-80B-A3B-Instruct"
   },
   "Tongyi-MAI/Z-Image-Turbo": {
-   "passed": false,
-   "tests": [],
-   "error": "OutOfMemoryError: CUDA out of memory. Tried to allocate 48.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 12.81 MiB is free. Including non-PyTorch memory, this process has 14.55 GiB memory in use. Of the allocated memory 14.41 GiB is allocated by PyTorch, and 14.43 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segment",
-   "trace": "ch/nn/modules/module.py\", line 934, in _apply\n    module._apply(fn)\n    ~~~~~~~~~~~~~^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 934, in _apply\n    module._apply(fn)\n    ~~~~~~~~~~~~~^^^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 934, in _apply\n    module._apply(fn)\n    ~~~~~~~~~~~~~^^^^\n  [Previous line repeated 1 more time]\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 965, in _apply\n    param_applied = fn(param)\n  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py\", line 1370, in convert\n    return t.to(\n           ~~~~^\n        device,\n        ^^^^^^^\n        dtype if t.is_floating_point() or t.is_complex() else None,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        non_blocking,\n        ^^^^^^^^^^^^^\n    )\n    ^\ntorch.OutOfMemoryError: CUDA out of memory. Tried to allocate 48.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 12.81 MiB is free. Including non-PyTorch memory, this process has 14.55 GiB memory in use. Of the allocated memory 14.41 GiB is allocated by PyTorch, and 14.43 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)\n",
-   "summary": "load or run failed: OutOfMemoryError: CUDA out of memory. Tried to allocate 48.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 12.81 MiB is free. Including non-PyTorch memory, this process ",
+   "tests": [
+    {
+     "prompt": "a single red apple on a plain white background, ga",
+     "passed": true,
+     "clip_prob": 1.0,
+     "seconds": 383.4,
+     "size": 768,
+     "mean": 174.6,
+     "std": 85.8,
+     "blank": false
+    },
+    {
+     "prompt": "a small blue spaceship on a black starry backgroun",
+     "passed": true,
+     "clip_prob": 1.0,
+     "seconds": 334.6,
+     "size": 768,
+     "mean": 7.3,
+     "std": 25.7,
+     "blank": false
+    },
+    {
+     "prompt": "a green treasure chest full of gold coins, cartoon",
+     "passed": true,
+     "clip_prob": 1.0,
+     "seconds": 335.7,
+     "size": 768,
+     "mean": 197.1,
+     "std": 60.5,
+     "blank": false
+    }
+   ],
+   "passed": true,
+   "load_s": 240.4,
+   "peak_gpu_gb": 3.6,
+   "where": "kaggle T4, bfloat16 + sequential CPU offload, 9 steps",
+   "summary": "image 3/3 recognised by CLIP and not blank, 351 s per image (768 px)",
    "strict": true,
    "kind": "image",
    "gguf_repo": "kaggle:Tongyi-MAI/Z-Image-Turbo"
