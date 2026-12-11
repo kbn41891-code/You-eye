@@ -2,6 +2,7 @@
 
     python -m hive.recruit_queue next     # test the first untested item and record it (pass = full seat)
     python -m hive.recruit_queue status
+    python -m hive.recruit_queue loop     # continuous: keep testing while GPU hours last, refill from discovery
 A model counts as tested once registry/verification/recruits-latest.json has a strict activation for it.
 """
 from __future__ import annotations
@@ -71,8 +72,68 @@ def next_item(hours: float = 2.5) -> dict | None:
             "seat": led.seats().get(it["repo"])}
 
 
+AUTO_KINDS = {"reasoning": "text", "vision": "vision"}
+
+
+def refill(max_add: int = 4, max_gb_4bit: float = 24.0, min_downloads: int = 500) -> list[str]:
+    """Queue the most promising discovered models not tried yet: class A (open licence, not gated), text or vision,
+    fits the two Kaggle T4s at 4-bit, used by others (downloads), newest first. Duplicates are skipped at try-out."""
+    import re
+
+    from .recruit import load
+    data = load()
+    acts = data.get("activations", {})
+    q = json.loads(QUEUE.read_text())
+    have = {i["repo"] for i in q["items"]} | set(acts)
+
+    def gb(x):
+        m = re.search(r"~([\d.]+) GB at 4-bit", x.get("hardware") or "")
+        return float(m.group(1)) if m else None
+    pool = [x for x in data.get("models", []) + data.get("discovered", [])
+            if x.get("class") == "A" and x.get("category") in AUTO_KINDS and x.get("repo") not in have
+            and gb(x) is not None and gb(x) <= max_gb_4bit and (x.get("downloads") or 0) >= min_downloads]
+    pool.sort(key=lambda x: x.get("updated") or "", reverse=True)
+    added = []
+    for x in pool[:max_add]:
+        q["items"].append({"repo": x["repo"], "kind": AUTO_KINDS[x["category"]], "why": f"auto-queued: {x['category']},"
+                           f" {x.get('params_b')}B, {x.get('downloads')} downloads, updated {x.get('updated')}",
+                           "added": "auto (recruit_queue.refill)"})
+        added.append(x["repo"])
+    if added:
+        QUEUE.write_text(json.dumps(q, indent=1))
+    return added
+
+
+def loop(hours: float = 2.5, max_items: int = 20) -> list[dict]:
+    """Continuous try-outs (creator, 2026-12-11): test the next model while the Kaggle GPU quota lasts; when the
+    queue is empty, discover new models and refill it. Stops when the quota or the candidates run out."""
+    from . import kaggle_gpu
+    from .recruit import discover
+    done = []
+    for _ in range(max_items):
+        left = (kaggle_gpu.quota() or {}).get("gpu_hours_left")
+        if left is not None and left < hours:
+            done.append({"stopped": f"only {left} GPU hours left"})
+            break
+        if not [it for it in status() if not it["tested"]] and not refill():
+            discover(max_new=25, activate_n=0)
+            if not refill():
+                done.append({"stopped": "no promising untested models found"})
+                break
+        r = next_item(hours)
+        if r is None:
+            continue
+        done.append(r)
+        print(json.dumps(r), flush=True)
+    return done
+
+
 if __name__ == "__main__":
     if sys.argv[1:] == ["status"]:
         print(json.dumps(status(), indent=1))
+    elif sys.argv[1:] == ["refill"]:
+        print(json.dumps(refill(), indent=1))
+    elif sys.argv[1:] == ["loop"]:
+        print(json.dumps(loop(), indent=1))
     else:
         print(json.dumps(next_item(), indent=1))

@@ -42,6 +42,54 @@
    "repo": "Qwen/Qwen3-Next-80B-A3B-Instruct",
    "kind": "text",
    "why": "too big for 2x T4 at 4-bit: expected to fail; test to confirm"
+  },
+  {
+   "repo": "internlm/Sage-Evolve-35B",
+   "kind": "text",
+   "why": "newest strong reasoning model (2026-12-08); big-model council candidate",
+   "added": "2026-12-11 (creator: continuous tryouts, fill more seats)"
+  },
+  {
+   "repo": "01-ai/Yi-1.5-34B-Chat",
+   "kind": "text",
+   "why": "strong general model from a publisher not yet in the hive (independent opinions)",
+   "added": "2026-12-11 (creator: continuous tryouts, fill more seats)"
+  },
+  {
+   "repo": "Efficient-Large-Model/Agentic-LongLive-Planner-Qwen3-8B",
+   "kind": "text",
+   "why": "planning agent: splitting work for the swarm controller",
+   "added": "2026-12-11 (creator: continuous tryouts, fill more seats)"
+  },
+  {
+   "repo": "01-ai/Yi-Coder-9B-Chat",
+   "kind": "text",
+   "why": "coder from a new publisher: builder seat for BADE",
+   "added": "2026-12-11 (creator: continuous tryouts, fill more seats)"
+  },
+  {
+   "repo": "ByteDance-Seed/Stable-DiffCoder-8B-Instruct",
+   "kind": "text",
+   "why": "different kind of coder (diffusion language model): independent second opinion",
+   "added": "2026-12-11 (creator: continuous tryouts, fill more seats)"
+  },
+  {
+   "repo": "allenai/Molmo3-4B",
+   "kind": "vision",
+   "why": "newest open vision model (2026-12-10): game screenshot tester",
+   "added": "2026-12-11 (creator: continuous tryouts, fill more seats)"
+  },
+  {
+   "repo": "microsoft/Sico-GUI-9B",
+   "kind": "vision",
+   "why": "reads app and game screens: UI testing",
+   "added": "2026-12-11 (creator: continuous tryouts, fill more seats)"
+  },
+  {
+   "repo": "Tongyi-MAI/MAI-UI-8B",
+   "kind": "vision",
+   "why": "reads app screens: UI testing alternative",
+   "added": "2026-12-11 (creator: continuous tryouts, fill more seats)"
   }
  ]
 }

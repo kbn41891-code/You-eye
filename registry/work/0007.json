@@ -11,6 +11,7 @@
  "reviews": [],
  "history": [],
  "ledger_id": 408,
- "priority": 7,
- "source": "backlog:real-model-limits"
+ "priority": 10,
+ "source": "backlog:real-model-limits",
+ "note": "Raised to P10 on 2026-12-11 (creator: acquire more of the most lacking resources): Groq's 8,000-token request cap kept 3 models out of the Burst build test."
 }
