@@ -82,7 +82,13 @@ def run(name: str, code: str, gpu: bool = True, max_hours: float = 2.0, poll_s: 
     t0, status = time.time(), {}
     while time.time() - t0 < max_hours * 3600 + 900:
         time.sleep(poll_s)
-        status = _req("GET", f"/kernels/status?userName={USER}&kernelSlug={slug}")
+        try:
+            status = _req("GET", f"/kernels/status?userName={USER}&kernelSlug={slug}")
+        except RuntimeError as e:   # Kaggle busy ("too many requests"): the job keeps running there, so keep waiting
+            if "HTTP 429" not in str(e) and "HTTP 5" not in str(e):
+                raise
+            time.sleep(120)
+            continue
         if status.get("status") in ("complete", "error", "cancelAcknowledged", "cancelRequested"):
             break
     out = _req("GET", f"/kernels/output?userName={USER}&kernelSlug={slug}")

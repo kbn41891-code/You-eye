@@ -13,8 +13,9 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
   /* Material-style dark theme, honey accent. Built to feel like a phone app, not a web page. */
-  :root { --bg:#111214; --surface:#1a1c1f; --surface2:#23262a; --line:#2e3237; --text:#ecebe7; --dim:#a3a29c;
-    --accent:#f5b72f; --on-accent:#241a00; --me:#3b3220; --ok:#86d29a; --bad:#f08b7d; --radius:22px; }
+  /* New look (council debate 2026-12-11, chosen by the creator): deeper black, honey gold, thin brass edges. */
+  :root { --bg:#0b0b0c; --surface:#16150f; --surface2:#211f17; --line:#3a3220; --text:#efe9da; --dim:#a8a08c;
+    --accent:#ffb300; --on-accent:#221800; --me:#3b3220; --ok:#86d29a; --bad:#f08b7d; --radius:22px; }
   * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html, body { margin:0; height:100%; background:var(--bg); color:var(--text);
     font:16px/1.5 Roboto, "Google Sans", system-ui, -apple-system, sans-serif; overscroll-behavior:none; }
@@ -45,6 +46,23 @@
   /* Conversation */
   #log { flex:1; overflow-y:auto; padding:8px 12px 16px; display:flex; flex-direction:column; gap:12px; }
   .msg { max-width:88%; padding:10px 14px; border-radius:20px; overflow-wrap:anywhere; animation:rise .2s ease-out; }
+  .msg.hive { border:1px solid var(--line); }
+  .big, .sheet, #composer, .composer { transition:background .2s ease, transform .15s ease; }
+  .big:active { transform:scale(.98); }
+  /* The hive is thinking or listening: a soft amber breathing glow */
+  .status { animation:breathe 2.4s ease-in-out infinite; }
+  @keyframes breathe { 50% { text-shadow:0 0 12px #ffb30088; opacity:.75; } }
+  #mic.on, #k-talk.on { color:var(--accent) !important; background:#2a1f05 !important; box-shadow:0 0 0 3px #ffb30055, 0 0 18px #ffb30066;
+    animation:ring 1.4s ease-in-out infinite !important; }
+  @keyframes ring { 50% { box-shadow:0 0 0 7px #ffb30022, 0 0 26px #ffb30088; } }
+  /* Answer first: where the minds still disagree stands out under the answer */
+  .clash { margin-top:10px; padding:10px 12px; border-radius:14px; border:1px solid #ffb30066; background:#2a2108; }
+  .clash b.h { color:var(--accent); display:block; margin-bottom:4px; }
+  .agreed { display:inline-block; margin:0 0 6px; padding:2px 10px; border-radius:10px; background:#1f2a1a; color:var(--ok); font-size:12px; }
+  .agreed.split { background:#2a2108; color:var(--accent); }
+  .queued { color:var(--accent); font-size:13px; }
+  .menuhead { margin:14px 4px 0; font-size:13px; letter-spacing:.06em; text-transform:uppercase; color:var(--dim); }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
   @keyframes rise { from { opacity:0; transform:translateY(6px); } }
   .me { align-self:flex-end; background:var(--me); border-bottom-right-radius:6px; white-space:pre-wrap; }
   .hive { align-self:flex-start; background:var(--surface); border-bottom-left-radius:6px; }
@@ -230,13 +248,16 @@
 </div></div>
 <div class="sheetwrap" id="s-menu"><div class="sheet">
   <h2>Menu <button class="x" type="button">Close</button></h2>
-  <button class="big" data-open="s-invites">🎁 Share my invites: you both get free credits</button>
+  <div class="menuhead">Make and share</div>
   <button class="big" data-open="s-jobs">🧰 Jobs: games, apps, songs, writing, pictures, research</button>
-  <button class="big" data-open="s-rules">📜 Creator rules: goals, must-never-change, budget</button>
+  <button class="big" data-open="s-invites">🎁 Share my invites: you both get free credits</button>
+  <div class="menuhead">Your hive</div>
+  <button class="big" data-open="s-inbox">🔔 Decisions waiting for you</button>
   <button class="big" data-open="s-missions">🎯 Missions: work the hive proposes</button>
   <button class="big" data-open="s-minds">🧠 Minds: who's in the hive, live test, usage</button>
   <button class="big" data-open="s-projects">📁 Projects and project memory</button>
-  <button class="big" data-open="s-inbox">🔔 Decisions waiting for you</button>
+  <div class="menuhead">Rules and settings</div>
+  <button class="big" data-open="s-rules">📜 Creator rules: goals, must-never-change, budget</button>
   <button class="big" data-open="s-notify">📳 Home-screen widget and pop-ups</button>
   <button class="big" data-open="s-keys">🔑 Keys</button>
 </div></div>
@@ -804,7 +825,13 @@ if (typeof module !== "undefined") module.exports = HIVE;
     const minds = Object.entries(t.minds || {});
     const fails = Object.entries(t.failed || {});
     const models = t.models || {}, debate = t.debate || [];
-    const d = bubble("hive", md(t.a)
+    // Answer first (council debate, chosen by the creator): the agreed answer, then where the minds still disagree.
+    const split = String(t.a || "").split(/\n\s*(?:#+\s*)?\*{0,2}Where we disagree\*{0,2}:?\s*\n/i);
+    const last = debate[debate.length - 1];
+    const chip = last && last.replied ? `<span class="agreed${last.agree < last.replied ? " split" : ""}">${last.agree === last.replied
+      ? `All ${last.replied} minds agree` : `${last.agree} of ${last.replied} minds agree`}</span>` : "";
+    const d = bubble("hive", chip + md(split[0])
+      + (split[1] ? `<div class="clash"><b class="h">⚖ Where the minds still disagree</b>${md(split[1])}</div>` : "")
       + (t.remember ? `<div class="note">💾 Saved to project memory: ${esc(t.remember)}</div>` : "")
       + (t.gap ? `<div class="note">🔎 Gap found, added to Missions: ${esc(t.gap)}</div>` : "")
       + `<div class="meta">${MODE_NAME[t.mode] || "hive"} · ${minds.filter(([n]) => !n.startsWith("👁")).length} mind${minds.filter(([n]) => !n.startsWith("👁")).length === 1 ? "" : "s"} answered`
@@ -1100,6 +1127,9 @@ if (typeof module !== "undefined") module.exports = HIVE;
     $("player").hidden = false; playFrom(0);
   }
   window.hiveSay = say;
+  // You start talking or typing: the reading stops, ready to resume from the same place.
+  function hush() { if (R.playing) { stopAudio(); R.playing = false; showPlayer(); } else if (NATIVE) NATIVE.stopSpeaking(); }
+  q.addEventListener("focus", hush);
   // Invites (creator, 2026-12-11): one share carries every invite link; the public page shows a button for each.
   const INVITE_PAGE = "https://kory9366-youeye-invite.static.hf.space/";
   let invites = store.get("hive.invites", []);
@@ -1195,7 +1225,7 @@ if (typeof module !== "undefined") module.exports = HIVE;
   window.hiveAction = (a) => {
     if (a.startsWith("alerts:")) openAlerts(a.slice(7));
     else if (a === "type") q.focus();
-    else if (a === "voice" && NATIVE) { NATIVE.stopSpeaking(); NATIVE.listen(); }
+    else if (a === "voice" && NATIVE) { hush(); mic.classList.add("on"); NATIVE.listen(); }
     else if (a === "talk" && NATIVE) { setTalking(true); NATIVE.stopSpeaking(); NATIVE.talkStart ? NATIVE.talkStart() : NATIVE.listen(); }
     else if (a.startsWith("job:")) openJob(a.slice(4));
     else if (a === "camera" && NATIVE) NATIVE.camera();
@@ -1241,8 +1271,9 @@ if (typeof module !== "undefined") module.exports = HIVE;
     $("k-talk").onclick = () => talking ? (setTalking(false), NATIVE.stopSpeaking()) : window.hiveAction("talk");
     $("k-camera").onclick = () => NATIVE.camera();
     $("k-photo").onclick = () => NATIVE.photo();
-    mic.onclick = () => { NATIVE.stopSpeaking(); NATIVE.listen(); };
-    window.hiveHeard = (text) => { if (!text || !text.trim()) { setTalking(false); return; }
+    mic.onclick = () => { hush(); mic.classList.add("on"); NATIVE.listen(); };
+    window.hiveHeard = (text) => {   // (listening ended)
+    mic.classList.remove("on"); if (!text || !text.trim()) { setTalking(false); return; }
       q.value = (q.value ? q.value.trim() + " " : "") + text; q.dispatchEvent(new Event("input"));
       if (!busy) { spoken = true; $("ask").requestSubmit(); } };
   } else if (Rec) {
@@ -1277,9 +1308,31 @@ if (typeof module !== "undefined") module.exports = HIVE;
   checkUpdate(); setInterval(checkUpdate, 120000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) checkUpdate(); });
   window.addEventListener("beforeunload", e => { if (busy) { e.preventDefault(); e.returnValue = ""; } });
+  // Offline queue (council debate, chosen by the creator): no signal -> the question waits on this phone
+  // and is sent by itself when the connection returns. Nothing goes anywhere new.
+  let outbox = store.get("hive.outbox", []);
+  const offlineError = (err) => !navigator.onLine || /failed to fetch|network|load failed|timed? ?out/i.test(String(err && err.message));
+  function queueQuestion(text, m) {
+    outbox.push({ text, mode: m, at: Date.now() }); store.set("hive.outbox", outbox);
+    bubble("hive", `<span class="queued">📥 No connection. Saved on this phone; it will be sent by itself when you're back online.</span>`);
+  }
+  async function flushOutbox() {
+    if (!outbox.length || busy || !navigator.onLine) return;
+    const next = outbox.shift(); store.set("hive.outbox", outbox);
+    const before = mode; mode = next.mode || mode;
+    q.value = next.text; q.dispatchEvent(new Event("input")); $("ask").requestSubmit();
+    mode = before;
+  }
+  window.addEventListener("online", () => setTimeout(flushOutbox, 1500));
+  setTimeout(flushOutbox, 4000);
+  // A long answer finished while the app was in the background: a notice on this phone (no outside servers).
+  function doneAlert(turn) {
+    try { if (document.hidden && NATIVE && NATIVE.done) NATIVE.done(String(turn.q || "").slice(0, 80)); } catch {}
+  }
   $("ask").onsubmit = async (e) => {
     e.preventDefault();
     let text = q.value.trim(); if ((!text && !image) || busy) return;
+    if (!navigator.onLine && !image && mode !== "note") { q.value = ""; bubble("me", esc(text)); queueQuestion(text, mode); return; }
     if (!text) text = "What can you tell me about this photo?";
     const p = proj();
     if (!p.history.length) log.innerHTML = "";
@@ -1309,8 +1362,14 @@ if (typeof module !== "undefined") module.exports = HIVE;
       p.history.push(turn); p.history = p.history.slice(-60); saveProjects();
       status.remove(); log.lastChild.remove(); renderTurn(turn);
       if (spoken) say(turn.a, log.lastChild);
-    } catch (err) { status.innerHTML = `<span class="status">${esc(err.message)}</span>`; setTalking(false); }
+      doneAlert(turn);
+    } catch (err) {
+      if (offlineError(err) && mode !== "cloud") { status.remove(); queueQuestion(text, mode); }
+      else status.innerHTML = `<span class="status">${esc(err.message)}</span>`;
+      setTalking(false);
+    }
     saveUsage(); send.disabled = false; busy = false; spoken = false;
+    setTimeout(flushOutbox, 1500);
     if (updatePending) setTimeout(() => location.reload(), 8000);
   };
   render();

@@ -102,6 +102,20 @@ final class Hive {
         return PendingIntent.getActivity(c, code, i, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
     }
 
+    /** A long answer finished while the app was in the background (council debate, chosen by the creator). On the phone only. */
+    static void notifyAnswer(Context c, String question) {
+        NotificationManager nm = c.getSystemService(NotificationManager.class);
+        nm.createNotificationChannel(new NotificationChannel("answers", "Answers ready", NotificationManager.IMPORTANCE_DEFAULT));
+        Notification n = new Notification.Builder(c, "answers")
+                .setSmallIcon(R.drawable.ic_stat_hive)
+                .setContentTitle("The hive has answered")
+                .setContentText(question == null || question.isEmpty() ? "Tap to read it" : question)
+                .setContentIntent(openHive(c, "", 3))
+                .setAutoCancel(true)
+                .build();
+        nm.notify(2, n);
+    }
+
     static void notifyNew(Context c, String text) {
         NotificationManager nm = c.getSystemService(NotificationManager.class);
         nm.createNotificationChannel(new NotificationChannel(CHANNEL, "Decisions waiting", NotificationManager.IMPORTANCE_HIGH));

@@ -392,6 +392,10 @@ public class MainActivity extends Activity {
             ui.post(() -> { try { startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain")
                     .putExtra(Intent.EXTRA_TEXT, text), "Share your invites")); } catch (ActivityNotFoundException e) { toast("Nothing to share with"); } });
         }
+        /** The answer is ready and the app is in the background: tell the creator with a notice on this phone. */
+        @JavascriptInterface public void done(String question) {
+            try { Hive.notifyAnswer(MainActivity.this, question); } catch (RuntimeException ignored) { }
+        }
         /** How many resources are running low (the orange pop-up). */
         @JavascriptInterface public void low(int orange) {
             Hive.prefs(MainActivity.this).edit().putInt("orange", orange).apply();
