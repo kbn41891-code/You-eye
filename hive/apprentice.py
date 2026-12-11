@@ -193,8 +193,11 @@ def current_adapter() -> Path | None:
     if not VERSIONS.exists():
         return None
     for v in reversed(json.loads(VERSIONS.read_text())):
-        if v.get("adapter") and Path(v["adapter"]).is_file():
-            return Path(v["adapter"])
+        try:   # a path from another machine may be unreadable here: not present
+            if v.get("adapter") and Path(v["adapter"]).is_file():
+                return Path(v["adapter"])
+        except OSError:
+            continue
     return None
 
 

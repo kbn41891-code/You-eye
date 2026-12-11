@@ -232,6 +232,12 @@
   <button class="big" type="button" id="inv-share">📤 Share all my invites in one link</button>
   <div id="inv-status" class="note"></div>
 </div></div>
+<div class="sheetwrap" id="s-scores"><div class="sheet">
+  <h2>Is the hive getting better? <button class="x" type="button">Close</button></h2>
+  <p class="note">Tested at 6 AM, 2 PM and 10 PM (Central) with new questions every time, graded by code or by other
+  models, never by the model itself. "Better" or "worse" only when the numbers are beyond chance.</p>
+  <div id="sc-body"><p class="note">Loading…</p></div>
+</div></div>
 <div class="sheetwrap" id="s-jobs"><div class="sheet">
   <h2>What should the hive make? <button class="x" type="button">Close</button></h2>
   <div class="jobs">
@@ -252,6 +258,7 @@
   <button class="big" data-open="s-jobs">🧰 Jobs: games, apps, songs, writing, pictures, research</button>
   <button class="big" data-open="s-invites">🎁 Share my invites: you both get free credits</button>
   <div class="menuhead">Your hive</div>
+  <button class="big" data-open="s-scores">📈 Scoreboard: is the hive learning?</button>
   <button class="big" data-open="s-inbox">🔔 Decisions waiting for you</button>
   <button class="big" data-open="s-missions">🎯 Missions: work the hive proposes</button>
   <button class="big" data-open="s-minds">🧠 Minds: who's in the hive, live test, usage</button>
@@ -699,6 +706,12 @@ Reply with JSON only: [{"title": "...", "objective": "one or two sentences", "us
     if (!r.ok) return null;
     return unseal(await relayKeys(secretHex), await r.text());
   }
+  async function sealedFile(secretHex, name) {   // any file the hive sealed with this phone's key (e.g. scoreboard.json)
+    if (!secretHex) return null;
+    const r = await fetch(name + "?t=" + Date.now(), { cache: "no-store", credentials: "include" });
+    if (!r.ok) return null;
+    return unseal(await relayKeys(secretHex), await r.text());
+  }
   async function seal(k, payload) {
     const iv = crypto.getRandomValues(new Uint8Array(12));
     const ct = await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: enc.encode("youeye-v1") }, k.key, enc.encode(JSON.stringify(payload)));
@@ -757,7 +770,7 @@ Reply with JSON only: [{"title": "...", "objective": "one or two sentences", "us
       `The creator's message with the photo: ${question}`, "gemini-3.8-flash", { image: dataUrl.split(",")[1] });
     return r.text.trim();
   }
-  return { see, ask, test, missions, available, cloudAsk, relaySend, inbox, seal, unseal, relayKeys, MINDS, MODES, usage, splitTail };
+  return { see, ask, test, missions, available, cloudAsk, relaySend, inbox, sealedFile, seal, unseal, relayKeys, MINDS, MODES, usage, splitTail };
 })();
 if (typeof module !== "undefined") module.exports = HIVE;
 </script>
@@ -875,6 +888,7 @@ if (typeof module !== "undefined") module.exports = HIVE;
 
   function renderSheet(id) {
     if (id === "s-invites" && typeof renderInvites === "function") renderInvites();
+    if (id === "s-scores") renderScores();
     if (id === "s-rules") { for (const k of ["goals", "req", "never", "budget", "style"]) $(`r-${k}`).value = rules[k] || ""; }
     if (id === "s-keys") {
       for (const k of ["gemini", "groq", "openrouter"]) $(`k-${k}`).value = keys[k] || "";
@@ -1166,6 +1180,34 @@ if (typeof module !== "undefined") module.exports = HIVE;
     catch { $("inv-status").textContent = url; }
   };
   renderInvites();   // lets the phone app (and checks) start a reading
+
+  // Scoreboard (hive/evals.py publishes it sealed after every test)
+  function spark(vals, w = 120, h = 28) {
+    const v = vals.map((x, i) => [i, x]).filter(p => p[1] != null);
+    if (v.length < 2) return "";
+    const n = vals.length - 1 || 1, pts = v.map(([i, x]) => `${(i / n * w).toFixed(1)},${(h - x / 100 * h).toFixed(1)}`).join(" ");
+    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline fill="none" stroke="var(--accent)" stroke-width="2" points="${pts}"/></svg>`;
+  }
+  async function renderScores() {
+    const el = $("sc-body");
+    let b = null;
+    try { b = await HIVE.sealedFile(secret(), "scoreboard.json"); } catch {}
+    if (!b) { el.innerHTML = `<p class="note">No test results yet. The first test runs at the next 6 AM, 2 PM or 10 PM (Central).</p>`; return; }
+    const L = b.labels || {}, H = b.hive || {}, f = x => x == null ? "–" : (+x).toFixed(1);
+    const last = k => (H[k] || []).slice(-1)[0], prev = k => (H[k] || []).slice(-2)[0];
+    const rows = Object.keys(H).map(k => `<tr><td>${esc(L[k] || k)}</td><td><b>${f(last(k))}</b></td><td>${spark(H[k] || [])}</td></tr>`).join("");
+    const mem = Object.entries(b.latest || {}).sort((a, c) => (c[1].overall ?? -1) - (a[1].overall ?? -1))
+      .map(([n, s]) => `<tr><td>${esc(n)}</td><td><b>${f(s.overall)}</b></td><td><small>R ${f(s.reasoning)} · C ${f(s.coding)} · Re ${f(s.research)} · M ${f(s.memory)}</small></td></tr>`).join("");
+    const probs = (b.problems || []).map(p => `<li><b>${esc(p.what)}</b> (${esc(p.type)}). ${esc(p.action || "")}</li>`).join("");
+    el.innerHTML = `<div class="status" style="margin:6px 0 12px">Latest test: <b>${esc(b.report || "")}</b> · overall <b>${f(last("overall"))}</b>`
+      + (prev("overall") != null && (H.overall || []).length > 1 ? ` (previous ${f(prev("overall"))})` : "") + `</div>`
+      + `<table style="width:100%;border-collapse:collapse">${rows}</table>`
+      + `<h3 style="margin:16px 0 6px">Every member (latest test)</h3><table style="width:100%;font-size:14px">${mem}</table>`
+      + `<h3 style="margin:16px 0 6px">Problems found</h3>${probs ? `<ul>${probs}</ul>` : `<p class="note">None.</p>`}`
+      + `<button class="big" type="button" id="sc-copy">📋 Copy the full report</button>`
+      + `<details><summary>Full report</summary><pre style="white-space:pre-wrap;font-size:12px">${esc(b.report_text || "")}</pre></details>`;
+    $("sc-copy").onclick = async () => { try { await navigator.clipboard.writeText(b.report_text || ""); $("sc-copy").textContent = "✅ Copied"; } catch { $("sc-copy").textContent = "Open the full report below and copy it"; } };
+  }
   function stopAudio() { R.gen++; if (NATIVE && NATIVE.speakPart) NATIVE.stopSpeaking(); else if ("speechSynthesis" in window) speechSynthesis.cancel(); }
   function playFrom(pos) {
     stopAudio();

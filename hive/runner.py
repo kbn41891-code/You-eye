@@ -204,6 +204,11 @@ def once(minutes: float = 15, *, holder: str = "github-actions", root: Path = RO
                 rep["referrals"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
             done = work.run(ledger=led, max_tasks=8, max_seconds=max(60, minutes * 60 - (time.time() - t0) - 300))
             rep["work"] = [{"id": t["id"], "state": t["state"]} for t in done]
+            try:   # finished hive tests (hive/evals.py) into the permanent ledger; their problems become tasks
+                from hive import evals
+                rep["tests_recorded"] = evals.sync_ledger(led)
+            except Exception as e:   # noqa: BLE001
+                rep["tests_recorded"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
             from hive import team_memory   # the creator's daily audit of all the hive's work
             rep["team_memory"] = team_memory.safe_update(led)
             if secret:

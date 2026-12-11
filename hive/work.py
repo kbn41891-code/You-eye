@@ -57,12 +57,18 @@ def tasks(store: Path = STORE) -> list[dict]:
     return [json.loads(p.read_text()) for p in sorted(store.glob("*.json"))] if store.exists() else []
 
 
+TEST_PATHS = ("registry/evals", "hive/evalbank.py", "hive/evals.py", "tests/test_evals.py")
+
+
 def add(title: str, brief: str, division: str, *, files: list[str] | None = None, by: str = "claude",
         ledger=None, store: Path = STORE) -> dict:
     if division not in dv.DIVISIONS:
         raise ValueError(f"division must be one of {list(dv.DIVISIONS)}")
     if division == "code" and not files:
         raise ValueError("a code task names the files it changes")
+    hidden = [f for f in files or [] if f.startswith(TEST_PATHS)]
+    if hidden:   # the hive's own tests are kept away from the members they test (hive/evals.py)
+        raise ValueError(f"work tasks may not read or change the hive's test files: {hidden}")
     tid = max([t["id"] for t in tasks(store)] or [0]) + 1
     task = {"id": tid, "title": title, "brief": brief, "division": division, "files": files or [], "state": "open",
             "added_by": by, "created": _ts(), "attempts": [], "reviews": [], "history": []}
