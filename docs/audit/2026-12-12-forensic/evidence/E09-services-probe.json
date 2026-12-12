@@ -1,0 +1,70 @@
+{
+ "kaggle_quota": {
+  "pay_to_scale": false,
+  "gpu_hours_left": 30.0,
+  "refresh": "2026-12-19T00:00:00Z"
+ },
+ "kaggle_kernels": {
+  "count": 26,
+  "slugs": [
+   "youeye-app-icon",
+   "youeye-gguf-qwen3-next-80b-a3b-instruct",
+   "youeye-image-z-image-turbo",
+   "youeye-image-z-image",
+   "youeye-gguf-sage-evolve-35b",
+   "youeye-activate-yi-1-5-34b-chat",
+   "youeye-gguf-qwen3-coder-30b-a3b-instruct",
+   "youeye-activate-sage-evolve-35b",
+   "youeye-selfhost-trial-3",
+   "youeye-gguf-devstral-small-2-24b-instruct-2512",
+   "youeye-activate-qwen3-next-80b-a3b-instruct",
+   "youeye-activate-mistral-small-3-1-24b-instruct-250",
+   "youeye-activate-deepseek-r1-distill-qwen-32b",
+   "youeye-vision-qwen2-5-vl-7b-instruct",
+   "youeye-image-flux-2-klein-base-4b",
+   "youeye-vision-qwen3-vl-8b-instruct",
+   "youeye-activate-devstral-small-2-24b-instruct-2512",
+   "youeye-calibrate-phi-4-reasoning",
+   "youeye-review-phi-4-reasoning",
+   "youeye-apprentice-train-v3",
+   "youeye-gpu-check",
+   "youeye-lab-002-s1",
+   "youeye-lab-001-s1",
+   "youeye-apprentice-train-v2",
+   "youeye-apprentice-train-v1",
+   "youeye-activate-phi-4-reasoning"
+  ]
+ },
+ "manus": {
+  "capacity": {
+   "total_credits": 353,
+   "free_credits": 353,
+   "today_allowance": 300,
+   "spent_today": 2
+  }
+ },
+ "probe_gemini": {
+  "key_check": "ok (HTTP 200)",
+  "key_source": "environment"
+ },
+ "probe_groq": {
+  "key_check": "ok (HTTP 200)",
+  "key_source": "proxy"
+ },
+ "probe_openrouter": {
+  "key_check": "ok (HTTP 200)",
+  "key_source": "proxy",
+  "free_model_call": "ok",
+  "free_model": "meta/muse-ember-1.1:free"
+ },
+ "probe_container": {
+  "capacity": {
+   "cpus": 4,
+   "ram_gb": 16.9,
+   "ram_available_gb": 16.5,
+   "disk_free_gb": 8.4,
+   "disk_total_gb": 270.6
+  }
+ },
+ "probe_cooldowns": {}
+}

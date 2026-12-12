@@ -1,0 +1,40 @@
+{
+ "memory.sqlite": {
+  "documents": 339,
+  "chunks": 2990,
+  "chunks_fts": 2990,
+  "chunks_fts_data": 278,
+  "chunks_fts_idx": 275,
+  "chunks_fts_docsize": 2990,
+  "chunks_fts_config": 1,
+  "vectors": 2990,
+  "links": 0,
+  "access_log": 349
+ },
+ "originals.sqlite": {
+  "objects": 338,
+  "placements": 676,
+  "records": 339,
+  "sqlite_sequence": 2,
+  "audit": 3413
+ },
+ "gemini-state.sqlite": {
+  "staged": 1,
+  "stores": 1,
+  "docs": 322
+ },
+ "backups.sqlite": {
+  "objects": 84,
+  "placements": 122,
+  "records": 115,
+  "sqlite_sequence": 2,
+  "audit": 530
+ },
+ "manus.sqlite": {
+  "kv": 1,
+  "spend": 10
+ },
+ "relay.sqlite": {
+  "seen": 12
+ }
+}

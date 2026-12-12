@@ -1,0 +1,270 @@
+{
+ "work": {
+  "tasks": 14,
+  "states": {
+   "approved": 1,
+   "awaiting_approval": 5,
+   "open": 8
+  },
+  "divisions": {
+   "writing": 2,
+   "reasoning": 12
+  },
+  "list": [
+   {
+    "id": 1,
+    "title": "Reviewer guide for hive members",
+    "state": "approved",
+    "division": "writing",
+    "author": "Qwen/Qwen3.5-9B",
+    "attempts": 2,
+    "errors": 0,
+    "reviews": 10,
+    "round": 2,
+    "priority": null
+   },
+   {
+    "id": 2,
+    "title": "Resource research: free renewable GPU compute and free durable storage (no card, renewing allowances)",
+    "state": "awaiting_approval",
+    "division": "reasoning",
+    "author": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "attempts": 2,
+    "errors": 0,
+    "reviews": 14,
+    "round": 2,
+    "priority": null
+   },
+   {
+    "id": 3,
+    "title": "Design an always-on hive worker on free compute",
+    "state": "awaiting_approval",
+    "division": "reasoning",
+    "author": "Qwen/Qwen3.5-9B",
+    "attempts": 1,
+    "errors": 0,
+    "reviews": 7,
+    "round": 1,
+    "priority": 9
+   },
+   {
+    "id": 4,
+    "title": "Find the cause and a fix: Z-Image-Turbo on Kaggle T4: bfloat16 runs out of GPU memory (768 and 512 px); fp16 gave bl",
+    "state": "awaiting_approval",
+    "division": "reasoning",
+    "author": "Qwen/Qwen3.5-9B",
+    "attempts": 1,
+    "errors": 0,
+    "reviews": 7,
+    "round": 1,
+    "priority": 8
+   },
+   {
+    "id": 5,
+    "title": "Find the cause and a fix: BADE #1: integration failure foundation:B+top:B",
+    "state": "open",
+    "division": "reasoning",
+    "author": null,
+    "attempts": 0,
+    "errors": 0,
+    "reviews": 0,
+    "round": 1,
+    "priority": 8
+   },
+   {
+    "id": 6,
+    "title": "Check the fix that lets Manus read long material (attached as a file)",
+    "state": "open",
+    "division": "reasoning",
+    "author": null,
+    "attempts": 0,
+    "errors": 0,
+    "reviews": 0,
+    "round": 1,
+    "priority": 8
+   },
+   {
+    "id": 7,
+    "title": "Measure each free model's real request limits",
+    "state": "awaiting_approval",
+    "division": "reasoning",
+    "author": "Qwen/Qwen3.5-9B",
+    "attempts": 1,
+    "errors": 0,
+    "reviews": 7,
+    "round": 1,
+    "priority": 10
+   },
+   {
+    "id": 8,
+    "title": "Write a held-out test set for the hive's own trained model",
+    "state": "open",
+    "division": "writing",
+    "author": null,
+    "attempts": 0,
+    "errors": 0,
+    "reviews": 0,
+    "round": 1,
+    "priority": 7
+   },
+   {
+    "id": 9,
+    "title": "Find training data the hive may legally use to keep training",
+    "state": "open",
+    "division": "reasoning",
+    "author": null,
+    "attempts": 0,
+    "errors": 0,
+    "reviews": 0,
+    "round": 1,
+    "priority": 7
+   },
+   {
+    "id": 10,
+    "title": "Next steps for the audit's 9 unresolved items",
+    "state": "open",
+    "division": "reasoning",
+    "author": null,
+    "attempts": 0,
+    "errors": 0,
+    "reviews": 0,
+    "round": 1,
+    "priority": 6
+   },
+   {
+    "id": 11,
+    "title": "Find more free AI model capacity (bigger request limits, more daily calls)",
+    "state": "awaiting_approval",
+    "division": "reasoning",
+    "author": "Qwen/Qwen3.5-9B",
+    "attempts": 1,
+    "errors": 0,
+    "reviews": 7,
+    "round": 1,
+    "priority": 10
+   },
+   {
+    "id": 12,
+    "title": "Find free hardware for models bigger than two T4 GPUs",
+    "state": "open",
+    "division": "reasoning",
+    "author": null,
+    "attempts": 0,
+    "errors": 0,
+    "reviews": 0,
+    "round": 1,
+    "priority": 10
+   },
+   {
+    "id": 13,
+    "title": "Find the cause and a fix: Devstral GPU re-run #2 (CUDA 13 build flags): no result",
+    "state": "open",
+    "division": "reasoning",
+    "author": null,
+    "attempts": 0,
+    "errors": 0,
+    "reviews": 0,
+    "round": 1,
+    "priority": 8
+   },
+   {
+    "id": 14,
+    "title": "Find the cause and a fix: Devstral GPU re-run: llama.cpp could not be built with CUDA on Kaggle",
+    "state": "open",
+    "division": "reasoning",
+    "author": null,
+    "attempts": 0,
+    "errors": 0,
+    "reviews": 0,
+    "round": 1,
+    "priority": 8
+   }
+  ]
+ },
+ "upgrades": {
+  "n": 4,
+  "list": [
+   {
+    "id": 1,
+    "title": "Add 'errored' field to recruit queue status",
+    "state": "denied",
+    "status": null,
+    "author": "hive:gemini/gemini-3.5-flash",
+    "tests": null,
+    "verdict": null
+   },
+   {
+    "id": 2,
+    "title": "BADE #1: Blank-image detector for recruit image tests",
+    "state": "denied",
+    "status": null,
+    "author": "hive:bade",
+    "tests": null,
+    "verdict": null
+   },
+   {
+    "id": 3,
+    "title": "BADE #3: Blank-image detector v2 (after final review)",
+    "state": "tested",
+    "status": null,
+    "author": "hive:bade",
+    "tests": null,
+    "verdict": null
+   },
+   {
+    "id": 4,
+    "title": "BADE #4: Burst: slingshot physics game core (real physics test)",
+    "state": "tested",
+    "status": null,
+    "author": "hive:bade",
+    "tests": null,
+    "verdict": null
+   }
+  ]
+ },
+ "bade": {
+  "n": 4,
+  "list": [
+   {
+    "id": 1,
+    "title": "Blank-image detector for recruit image tests",
+    "state": "staged",
+    "teams": [
+     "A",
+     "B"
+    ],
+    "selection": "{'chosen': 'foundation:A+top:A', 'decided_by': 'council vote', 'votes': [{'by': 'openrouter:nvidia/nemotron-3.5-super-vl:free', 'choice': 'foundation:A+top:A', 'said': 'foundation:A+top:A', 'reason': "
+   },
+   {
+    "id": 2,
+    "title": "Blank-image detector v2 (after final review)",
+    "state": "aborted",
+    "teams": [
+     "A",
+     "B"
+    ],
+    "selection": "None"
+   },
+   {
+    "id": 3,
+    "title": "Blank-image detector v2 (after final review)",
+    "state": "staged",
+    "teams": [
+     "A",
+     "B"
+    ],
+    "selection": "{'chosen': 'foundation:A+top:A', 'decided_by': 'council vote', 'votes': [{'by': 'openrouter:nvidia/nemotron-3.5-super-vl:free', 'choice': 'foundation:A+top:A', 'said': 'foundation:A+top:A', 'reason': "
+   },
+   {
+    "id": 4,
+    "title": "Burst: slingshot physics game core (real physics test)",
+    "state": "staged",
+    "teams": [
+     "A",
+     "B"
+    ],
+    "selection": "{'chosen': 'foundation:B+top:A', 'decided_by': 'council vote', 'votes': [{'by': 'openrouter:nvidia/nemotron-3.5-super-vl:free', 'choice': 'foundation:B+top:A', 'said': 'foundation:B+top:A', 'reason': "
+   }
+  ]
+ }
+}

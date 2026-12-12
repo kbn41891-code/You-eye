@@ -1,0 +1,922 @@
+{
+ "activations": [
+  {
+   "id": "model:microsoft/Phi-4-mini-instruct",
+   "repo": "microsoft/Phi-4-mini-instruct",
+   "passed": false,
+   "where": "local-cpu",
+   "gb": 2.49,
+   "tokens_per_s": 6.6,
+   "peak_ram_gb": 5.3,
+   "file_present_here": false,
+   "summary": "2/3 tests, 6.6 tok/s on CPU, 5.3 GB RAM",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:ibm-granite/granite-4.0-h-micro",
+   "repo": "ibm-granite/granite-4.0-h-micro",
+   "passed": true,
+   "where": "local-cpu",
+   "gb": 1.94,
+   "tokens_per_s": 7.5,
+   "peak_ram_gb": 4.0,
+   "file_present_here": true,
+   "summary": "3/3 tests, 7.5 tok/s on CPU, 4.0 GB RAM",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:HuggingFaceTB/SmolLM3-3B",
+   "repo": "HuggingFaceTB/SmolLM3-3B",
+   "passed": true,
+   "where": "local-cpu",
+   "gb": 1.92,
+   "tokens_per_s": 11.6,
+   "peak_ram_gb": 4.1,
+   "file_present_here": true,
+   "summary": "3/3 tests, 11.6 tok/s on CPU, 4.1 GB RAM",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:allenai/OLMo-2-0425-1B",
+   "repo": "allenai/OLMo-2-0425-1B",
+   "passed": false,
+   "where": "local-cpu",
+   "gb": 0.94,
+   "tokens_per_s": 23.7,
+   "peak_ram_gb": 1.9,
+   "file_present_here": false,
+   "summary": "2/3 tests, 23.7 tok/s on CPU, 1.9 GB RAM",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:HuggingFaceTB/SmolLM2-135M",
+   "repo": "HuggingFaceTB/SmolLM2-135M",
+   "passed": false,
+   "where": "local-cpu",
+   "gb": 0.11,
+   "tokens_per_s": 133.7,
+   "peak_ram_gb": 0.3,
+   "file_present_here": false,
+   "summary": "2/3 tests, 133.7 tok/s on CPU, 0.3 GB RAM",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:Qwen/Qwen3-4B",
+   "repo": "Qwen/Qwen3-4B",
+   "passed": true,
+   "where": "local-cpu",
+   "gb": 2.5,
+   "tokens_per_s": 9.2,
+   "peak_ram_gb": 5.4,
+   "file_present_here": true,
+   "summary": "3/3 tests, 9.2 tok/s on CPU, 5.4 GB RAM",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:mistralai/Mamba-Codestral-7B-v0.1",
+   "repo": "mistralai/Mamba-Codestral-7B-v0.1",
+   "passed": false,
+   "where": "local-cpu",
+   "gb": null,
+   "tokens_per_s": null,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "no trusted GGUF build found",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:rhasspy/piper-voices",
+   "repo": "rhasspy/piper-voices",
+   "passed": true,
+   "where": "local-cpu",
+   "gb": null,
+   "tokens_per_s": null,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "speech round trip 100% words back, CPU",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:Systran/faster-whisper-small",
+   "repo": "Systran/faster-whisper-small",
+   "passed": true,
+   "where": "local-cpu",
+   "gb": null,
+   "tokens_per_s": null,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "speech round trip 100% words back, CPU",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:allenai/Olmo-3-1025-7B",
+   "repo": "allenai/Olmo-3-1025-7B",
+   "passed": false,
+   "where": "local-cpu",
+   "gb": 4.47,
+   "tokens_per_s": 2.0,
+   "peak_ram_gb": 7.2,
+   "file_present_here": false,
+   "summary": "2/3 tests, 2.0 tok/s on CPU, 7.2 GB RAM",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:Qwen/Qwen2.5-Coder-7B-Instruct",
+   "repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+   "passed": true,
+   "where": "local-cpu",
+   "gb": 4.68,
+   "tokens_per_s": 3.4,
+   "peak_ram_gb": 8.5,
+   "file_present_here": true,
+   "summary": "3/3 tests, 3.4 tok/s on CPU, 8.5 GB RAM",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:ibm-granite/granite-8b-code-instruct-128k",
+   "repo": "ibm-granite/granite-8b-code-instruct-128k",
+   "passed": false,
+   "where": "local-cpu",
+   "gb": null,
+   "tokens_per_s": null,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "no trusted GGUF build found",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:ibm-granite/granite-3.3-8b-instruct",
+   "repo": "ibm-granite/granite-3.3-8b-instruct",
+   "passed": true,
+   "where": "local-cpu",
+   "gb": 4.94,
+   "tokens_per_s": 4.0,
+   "peak_ram_gb": 10.2,
+   "file_present_here": true,
+   "summary": "3/3 tests, 4.0 tok/s on CPU, 10.2 GB RAM",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:internlm/internlm3-8b-instruct",
+   "repo": "internlm/internlm3-8b-instruct",
+   "passed": true,
+   "where": "local-cpu",
+   "gb": 5.36,
+   "tokens_per_s": 3.9,
+   "peak_ram_gb": 10.5,
+   "file_present_here": true,
+   "summary": "3/3 tests, 3.9 tok/s on CPU, 10.5 GB RAM",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:Qwen/Qwen3.5-9B",
+   "repo": "Qwen/Qwen3.5-9B",
+   "passed": true,
+   "where": "local-cpu",
+   "gb": 5.68,
+   "tokens_per_s": 3.2,
+   "peak_ram_gb": 10.7,
+   "file_present_here": true,
+   "summary": "3/3 tests, 3.2 tok/s on CPU, 10.7 GB RAM",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:mistralai/Mistral-Nemo-Instruct-2407",
+   "repo": "mistralai/Mistral-Nemo-Instruct-2407",
+   "passed": true,
+   "where": "local-cpu",
+   "gb": 7.48,
+   "tokens_per_s": 2.4,
+   "peak_ram_gb": 11.7,
+   "file_present_here": true,
+   "summary": "3/3 tests, 2.4 tok/s on CPU, 11.7 GB RAM",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:mistralai/Ministral-3-14B-Reasoning-2512",
+   "repo": "mistralai/Ministral-3-14B-Reasoning-2512",
+   "passed": false,
+   "where": "local-cpu",
+   "gb": null,
+   "tokens_per_s": null,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "llama_context: setting new yarn_attn_factor = 1.0000 (mscale == 1.0, mscale_all_dim = 1.0)",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:microsoft/phi-4",
+   "repo": "microsoft/phi-4",
+   "passed": false,
+   "where": "local-cpu",
+   "gb": null,
+   "tokens_per_s": null,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "timed out after 60 minutes",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:microsoft/Phi-4-reasoning",
+   "repo": "microsoft/Phi-4-reasoning",
+   "passed": true,
+   "where": "kaggle 2x T4, 4-bit",
+   "gb": null,
+   "tokens_per_s": 10.9,
+   "peak_ram_gb": null,
+   "file_present_here": true,
+   "summary": "3/3 tests, 10.9 tok/s on Kaggle T4 (4-bit), 5.7 GB GPU",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:hexgrad/Kokoro-82M",
+   "repo": "hexgrad/Kokoro-82M",
+   "passed": true,
+   "where": "local-cpu",
+   "gb": null,
+   "tokens_per_s": null,
+   "peak_ram_gb": null,
+   "file_present_here": true,
+   "summary": "speech round trip 100% words back; 6.4 s of speech made in 2.7 s on CPU",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:mistralai/Devstral-Small-2-24B-Instruct-2512",
+   "repo": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+   "passed": true,
+   "where": "kaggle 2x T4, llama.cpp (built from source with CUDA), Devstral-Small-2-24B-Instruct-2512-UD-Q6_K_XL.gguf",
+   "gb": null,
+   "tokens_per_s": 0.1,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "3/3 tests, 0.1 tok/s on Kaggle 2x T4 (Devstral-Small-2-24B-Instruct-2512-UD-Q6_K_XL.gguf)",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:Qwen/Qwen3-VL-8B-Instruct",
+   "repo": "Qwen/Qwen3-VL-8B-Instruct",
+   "passed": false,
+   "where": "kaggle 2x T4, 4-bit",
+   "gb": null,
+   "tokens_per_s": 0.9,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "vision 2/3 game-screen tests, 4.1 GB GPU",
+   "kind": "vision",
+   "seat": null
+  },
+  {
+   "id": "model:black-forest-labs/FLUX.2-klein-base-4B",
+   "repo": "black-forest-labs/FLUX.2-klein-base-4B",
+   "passed": true,
+   "where": "kaggle T4, fp16 + CPU offload",
+   "gb": null,
+   "tokens_per_s": null,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "image 3/3 recognised by CLIP, 87 s per 768px image",
+   "kind": "image",
+   "seat": null
+  },
+  {
+   "id": "model:Tongyi-MAI/Z-Image",
+   "repo": "Tongyi-MAI/Z-Image",
+   "passed": false,
+   "where": "kaggle T4, float16 + sequential CPU offload, 50 steps",
+   "gb": null,
+   "tokens_per_s": null,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "image 0/3 recognised by CLIP and not blank, 313 s per image (768 px)",
+   "kind": "image",
+   "seat": null
+  },
+  {
+   "id": "model:Qwen/Qwen2.5-VL-7B-Instruct",
+   "repo": "Qwen/Qwen2.5-VL-7B-Instruct",
+   "passed": false,
+   "where": "kaggle 2x T4, 4-bit",
+   "gb": null,
+   "tokens_per_s": 1.7,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "vision 2/3 game-screen tests, 3.9 GB GPU",
+   "kind": "vision",
+   "seat": null
+  },
+  {
+   "id": "model:deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+   "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+   "passed": true,
+   "where": "kaggle 2x T4, 4-bit",
+   "gb": null,
+   "tokens_per_s": 5.5,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "3/3 tests, 5.5 tok/s on Kaggle T4 (4-bit), 11.7 GB GPU",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:mistralai/Mistral-Small-3.1-24B-Instruct-2503",
+   "repo": "mistralai/Mistral-Small-3.1-24B-Instruct-2503",
+   "passed": true,
+   "where": "kaggle 2x T4, 4-bit",
+   "gb": null,
+   "tokens_per_s": 3.3,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "3/3 tests, 3.3 tok/s on Kaggle T4 (4-bit), 9.5 GB GPU",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:Qwen/Qwen3-Next-80B-A3B-Instruct",
+   "repo": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+   "passed": false,
+   "where": "kaggle",
+   "gb": null,
+   "tokens_per_s": null,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "load or run failed: OSError: [Errno 30] Read-only file system: '/root/.cache/huggingface/hub/models--Qwen--Qwen3-Next-80B-A3B-Instruct/blobs/e81006eeaa1152c6779",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:Tongyi-MAI/Z-Image-Turbo",
+   "repo": "Tongyi-MAI/Z-Image-Turbo",
+   "passed": true,
+   "where": "kaggle T4, bfloat16 + sequential CPU offload, 9 steps",
+   "gb": null,
+   "tokens_per_s": null,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "image 3/3 recognised by CLIP and not blank, 351 s per image (768 px)",
+   "kind": "image",
+   "seat": null
+  },
+  {
+   "id": "model:internlm/Sage-Evolve-35B",
+   "repo": "internlm/Sage-Evolve-35B",
+   "passed": true,
+   "where": "kaggle 2x T4, llama.cpp (built from source with CUDA (/usr/local/cuda-13.0/bin/nvcc)), Sage-Evolve-35B-IQ4_NL.gguf",
+   "gb": null,
+   "tokens_per_s": 52.4,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "3/3 tests, 52.4 tok/s on Kaggle 2x T4 (Sage-Evolve-35B-IQ4_NL.gguf)",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:Qwen/Qwen3-Coder-30B-A3B-Instruct",
+   "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+   "passed": true,
+   "where": "kaggle 2x T4, llama.cpp (built from source with CUDA (/usr/local/cuda-13.0/bin/nvcc)), Qwen3-Coder-30B-A3B-Instruct-UD-Q5_K_XL.gguf",
+   "gb": null,
+   "tokens_per_s": 27.6,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "3/3 tests, 27.6 tok/s on Kaggle 2x T4 (Qwen3-Coder-30B-A3B-Instruct-UD-Q5_K_XL.gguf)",
+   "kind": null,
+   "seat": null
+  }
+ ],
+ "members": {
+  "gemini-2.5-flash-preview-tts": {
+   "where": "cloud:gemini:gemini-2.5-flash-preview-tts",
+   "divisions": [
+    "speech_out"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "gemini-3.1-flash-tts-preview": {
+   "where": "cloud:gemini:gemini-3.1-flash-tts-preview",
+   "divisions": [
+    "speech_out"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "gemini-3.8-flash-lite-tts": {
+   "where": "cloud:gemini:gemini-3.8-flash-lite-tts",
+   "divisions": [
+    "speech_out"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "gemini-3.8-flash-tts": {
+   "where": "cloud:gemini:gemini-3.8-flash-tts",
+   "divisions": [
+    "speech_out"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "gemini-3-flash-preview": {
+   "where": "cloud:gemini:gemini-3-flash-preview",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code",
+    "vision"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "gemini-3.1-flash-lite": {
+   "where": "cloud:gemini:gemini-3.1-flash-lite",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code",
+    "vision"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "gemini-3.1-flash-lite-preview": {
+   "where": "cloud:gemini:gemini-3.1-flash-lite-preview",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code",
+    "vision"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "gemini-3.5-flash": {
+   "where": "cloud:gemini:gemini-3.5-flash",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code",
+    "vision"
+   ],
+   "proven_in": [
+    "reasoning",
+    "writing"
+   ],
+   "score": 0.25
+  },
+  "gemini-3.5-flash-lite": {
+   "where": "cloud:gemini:gemini-3.5-flash-lite",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code",
+    "vision"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "gemini-3.6-flash": {
+   "where": "cloud:gemini:gemini-3.6-flash",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code",
+    "vision"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "gemini-3.7-flash": {
+   "where": "cloud:gemini:gemini-3.7-flash",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code",
+    "vision"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "gemini-3.8-flash": {
+   "where": "cloud:gemini:gemini-3.8-flash",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code",
+    "vision"
+   ],
+   "proven_in": [
+    "reasoning",
+    "writing"
+   ],
+   "score": 1.0
+  },
+  "gemini-flash-latest": {
+   "where": "cloud:gemini:gemini-flash-latest",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code",
+    "vision"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "gemini-flash-lite-latest": {
+   "where": "cloud:gemini:gemini-flash-lite-latest",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code",
+    "vision"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "gemma-4-31b-it": {
+   "where": "cloud:gemini:gemma-4-31b-it",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "groq:allam-2-7b": {
+   "where": "cloud:groq:groq:allam-2-7b",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "groq:openai/gpt-oss-120b": {
+   "where": "cloud:groq:groq:openai/gpt-oss-120b",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code"
+   ],
+   "proven_in": [
+    "reasoning",
+    "writing"
+   ],
+   "score": 1.0
+  },
+  "groq:openai/gpt-oss-20b": {
+   "where": "cloud:groq:groq:openai/gpt-oss-20b",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "groq:qwen/qwen3.8-27b": {
+   "where": "cloud:groq:groq:qwen/qwen3.8-27b",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "openrouter:liquid/lfm-3-1.7b:free": {
+   "where": "cloud:openrouter:openrouter:liquid/lfm-3-1.7b:free",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "openrouter:meta/muse-ember-1.1:free": {
+   "where": "cloud:openrouter:openrouter:meta/muse-ember-1.1:free",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+   "where": "cloud:openrouter:openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
+   "where": "cloud:openrouter:openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code"
+   ],
+   "proven_in": [
+    "reasoning",
+    "writing"
+   ],
+   "score": 1.0
+  },
+  "openrouter:nvidia/nemotron-3.5-lightning:free": {
+   "where": "cloud:openrouter:openrouter:nvidia/nemotron-3.5-lightning:free",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "openrouter:nvidia/nemotron-3.5-super-vl:free": {
+   "where": "cloud:openrouter:openrouter:nvidia/nemotron-3.5-super-vl:free",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code",
+    "vision"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "openrouter:recursive/flint-v1.1:free": {
+   "where": "cloud:openrouter:openrouter:recursive/flint-v1.1:free",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "openrouter:~recursive/flint-latest:free": {
+   "where": "cloud:openrouter:openrouter:~recursive/flint-latest:free",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "ibm-granite/granite-4.0-h-micro": {
+   "where": "local:ibm-granite/granite-4.0-h-micro",
+   "divisions": [
+    "writing",
+    "reasoning"
+   ],
+   "proven_in": [
+    "writing",
+    "reasoning"
+   ],
+   "score": 1.5
+  },
+  "HuggingFaceTB/SmolLM3-3B": {
+   "where": "local:HuggingFaceTB/SmolLM3-3B",
+   "divisions": [
+    "writing",
+    "reasoning"
+   ],
+   "proven_in": [
+    "writing",
+    "reasoning"
+   ],
+   "score": 1.333
+  },
+  "Qwen/Qwen3-4B": {
+   "where": "local:Qwen/Qwen3-4B",
+   "divisions": [
+    "writing",
+    "reasoning"
+   ],
+   "proven_in": [
+    "writing"
+   ],
+   "score": 1.0
+  },
+  "rhasspy/piper-voices": {
+   "where": "local:rhasspy/piper-voices",
+   "divisions": [
+    "speech_out"
+   ],
+   "proven_in": [
+    "speech_out"
+   ],
+   "score": 1.0
+  },
+  "Systran/faster-whisper-small": {
+   "where": "local:Systran/faster-whisper-small",
+   "divisions": [
+    "speech_in"
+   ],
+   "proven_in": [
+    "speech_in"
+   ],
+   "score": 1.0
+  },
+  "Qwen/Qwen2.5-Coder-7B-Instruct": {
+   "where": "local:Qwen/Qwen2.5-Coder-7B-Instruct",
+   "divisions": [
+    "code",
+    "reasoning"
+   ],
+   "proven_in": [
+    "code",
+    "reasoning"
+   ],
+   "score": 1.5
+  },
+  "ibm-granite/granite-3.3-8b-instruct": {
+   "where": "local:ibm-granite/granite-3.3-8b-instruct",
+   "divisions": [
+    "writing",
+    "reasoning"
+   ],
+   "proven_in": [
+    "writing"
+   ],
+   "score": 1.0
+  },
+  "internlm/internlm3-8b-instruct": {
+   "where": "local:internlm/internlm3-8b-instruct",
+   "divisions": [
+    "writing",
+    "reasoning"
+   ],
+   "proven_in": [
+    "writing"
+   ],
+   "score": 1.0
+  },
+  "Qwen/Qwen3.5-9B": {
+   "where": "local:Qwen/Qwen3.5-9B",
+   "divisions": [
+    "writing",
+    "reasoning"
+   ],
+   "proven_in": [
+    "writing",
+    "reasoning"
+   ],
+   "score": 2.0
+  },
+  "mistralai/Mistral-Nemo-Instruct-2407": {
+   "where": "local:mistralai/Mistral-Nemo-Instruct-2407",
+   "divisions": [
+    "writing",
+    "reasoning"
+   ],
+   "proven_in": [
+    "writing"
+   ],
+   "score": 1.0
+  },
+  "microsoft/Phi-4-reasoning": {
+   "where": "kaggle:microsoft/Phi-4-reasoning",
+   "divisions": [
+    "reasoning",
+    "code"
+   ],
+   "proven_in": [
+    "reasoning"
+   ],
+   "score": 1.0
+  },
+  "hexgrad/Kokoro-82M": {
+   "where": "local:hexgrad/Kokoro-82M",
+   "divisions": [
+    "speech_out"
+   ],
+   "proven_in": [
+    "speech_out"
+   ],
+   "score": 1.0
+  },
+  "mistralai/Devstral-Small-2-24B-Instruct-2512": {
+   "where": "kaggle:mistralai/Devstral-Small-2-24B-Instruct-2512",
+   "divisions": [
+    "code",
+    "reasoning"
+   ],
+   "proven_in": [
+    "code"
+   ],
+   "score": 1.0
+  },
+  "Qwen/Qwen3-VL-8B-Instruct": {
+   "where": "kaggle:Qwen/Qwen3-VL-8B-Instruct",
+   "divisions": [
+    "vision",
+    "reasoning"
+   ],
+   "proven_in": [],
+   "score": 0.6666666666666666
+  },
+  "black-forest-labs/FLUX.2-klein-base-4B": {
+   "where": "kaggle:black-forest-labs/FLUX.2-klein-base-4B",
+   "divisions": [
+    "image"
+   ],
+   "proven_in": [
+    "image"
+   ],
+   "score": 1.0
+  },
+  "Qwen/Qwen2.5-VL-7B-Instruct": {
+   "where": "kaggle:Qwen/Qwen2.5-VL-7B-Instruct",
+   "divisions": [
+    "vision",
+    "reasoning"
+   ],
+   "proven_in": [],
+   "score": 0.6666666666666666
+  },
+  "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B": {
+   "where": "kaggle:deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+   "divisions": [
+    "reasoning",
+    "code"
+   ],
+   "proven_in": [
+    "reasoning"
+   ],
+   "score": 1.0
+  },
+  "mistralai/Mistral-Small-3.1-24B-Instruct-2503": {
+   "where": "kaggle:mistralai/Mistral-Small-3.1-24B-Instruct-2503",
+   "divisions": [
+    "writing",
+    "reasoning"
+   ],
+   "proven_in": [
+    "writing"
+   ],
+   "score": 1.0
+  },
+  "Tongyi-MAI/Z-Image-Turbo": {
+   "where": "kaggle:Tongyi-MAI/Z-Image-Turbo",
+   "divisions": [
+    "image"
+   ],
+   "proven_in": [
+    "image"
+   ],
+   "score": 1.0
+  },
+  "internlm/Sage-Evolve-35B": {
+   "where": "kaggle:internlm/Sage-Evolve-35B",
+   "divisions": [
+    "writing",
+    "reasoning"
+   ],
+   "proven_in": [
+    "writing"
+   ],
+   "score": 1.0
+  },
+  "Qwen/Qwen3-Coder-30B-A3B-Instruct": {
+   "where": "kaggle:Qwen/Qwen3-Coder-30B-A3B-Instruct",
+   "divisions": [
+    "code",
+    "reasoning"
+   ],
+   "proven_in": [
+    "code"
+   ],
+   "score": 1.0
+  }
+ },
+ "models_scanned": 102,
+ "discovered": 85
+}

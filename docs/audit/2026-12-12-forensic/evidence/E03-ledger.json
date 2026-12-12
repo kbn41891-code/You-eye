@@ -1,0 +1,221 @@
+{
+ "entries": 474,
+ "first": "2026-12-09T00:00:00Z",
+ "last": "2026-12-12T00:43:49Z",
+ "by_kind": {
+  "decision": 41,
+  "requirement": 16,
+  "audit_finding": 8,
+  "evidence": 139,
+  "status_change": 24,
+  "permission": 36,
+  "backup": 22,
+  "restore_check": 22,
+  "solution": 1,
+  "correction": 11,
+  "contribution": 49,
+  "failure": 19,
+  "note": 27,
+  "resource_use": 38,
+  "experiment": 11,
+  "code_change": 4,
+  "rejection": 2,
+  "disagreement": 3,
+  "approval": 1
+ },
+ "by_division": {
+  "platform": 25,
+  "creator": 15,
+  "memory": 63,
+  "infrastructure": 32,
+  "development": 69,
+  "training": 183,
+  "think_tank": 57,
+  "app": 6,
+  "qa": 15,
+  "registry": 1,
+  "research": 6,
+  "swarm_controller": 2
+ },
+ "by_actor_type": {
+  "system": 319,
+  "human": 18,
+  "ai": 137
+ },
+ "by_status": {
+  "null": 354,
+  "executed": 88,
+  "verified": 21,
+  "proposed": 8,
+  "tested": 3
+ },
+ "top_actors": [
+  [
+   "system",
+   64
+  ],
+  [
+   "claude",
+   61
+  ],
+  [
+   "hive.recruit",
+   47
+  ],
+  [
+   "restore-check",
+   42
+  ],
+  [
+   "hive.seats",
+   31
+  ],
+  [
+   "hive.kaggle",
+   30
+  ],
+  [
+   "docs/decisions.md",
+   21
+  ],
+  [
+   "backup",
+   19
+  ],
+  [
+   "creator",
+   18
+  ],
+  [
+   "resources",
+   13
+  ],
+  [
+   "microsoft/Phi-4-reasoning",
+   12
+  ],
+  [
+   "hive.manus",
+   9
+  ],
+  [
+   "hive:feeder",
+   8
+  ],
+  [
+   "hive.council",
+   7
+  ],
+  [
+   "gemini/gemini-3.8-flash",
+   7
+  ],
+  [
+   "hive.relay",
+   6
+  ],
+  [
+   "groq:openai/gpt-oss-120b",
+   6
+  ],
+  [
+   "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+   6
+  ],
+  [
+   "gemini/gemini-3.5-flash",
+   6
+  ],
+  [
+   "hive.kaggle_review",
+   5
+  ],
+  [
+   "runner",
+   5
+  ],
+  [
+   "hive.recruit_queue",
+   5
+  ],
+  [
+   "hive.specialists",
+   3
+  ],
+  [
+   "HuggingFaceTB/SmolLM3-3B",
+   3
+  ],
+  [
+   "hive.apprentice",
+   3
+  ],
+  [
+   "hive:bade",
+   3
+  ],
+  [
+   "mirror",
+   3
+  ],
+  [
+   "hive.referrals",
+   3
+  ],
+  [
+   "Qwen/Qwen3.5-9B",
+   2
+  ],
+  [
+   "ibm-granite/granite-3.3-8b-instruct",
+   2
+  ],
+  [
+   "ibm-granite/granite-4.0-h-micro",
+   2
+  ],
+  [
+   "Qwen/Qwen2.5-Coder-7B-Instruct",
+   2
+  ],
+  [
+   "hive:gemini/gemini-3.5-flash",
+   2
+  ],
+  [
+   "hive:groq:openai/gpt-oss-120b",
+   2
+  ],
+  [
+   "hive:groq:qwen/qwen3.8-27b",
+   2
+  ],
+  [
+   "hive:planner",
+   2
+  ],
+  [
+   "audit-check",
+   1
+  ],
+  [
+   "hive:gemini/gemini-3.8-flash",
+   1
+  ],
+  [
+   "hive:openrouter:nvidia/nemotron-3-ultra-550b-a55b:free+gemini/gemini-3.5-flash",
+   1
+  ],
+  [
+   "hive:groq:qwen/qwen3.8-27b+groq:openai/gpt-oss-120b",
+   1
+  ]
+ ],
+ "chain_verify": "{'ok': True, 'entries': 474, 'head': '7c213f320b5f7e3a6f65dac29ad743978c2c3b1303827ef336283f2f3622da1c', 'sqlite_integrity': 'ok'}",
+ "by_day": {
+  "2026-12-09": 53,
+  "2026-12-10": 255,
+  "2026-12-11": 161,
+  "2026-12-12": 5
+ }
+}

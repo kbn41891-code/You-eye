@@ -1,0 +1,9 @@
+2026-12-11T21:22:31Z schedule failure |  "outcome": "failed: PermissionError: [Errno 13] Permission denied: '/root/models/ibm-granite__granite-4.0-h-micro-GGUF/granite-4.0-h-micro-Q4_K_M.gguf'"
+2026-12-11T17:44:27Z schedule failure |  "outcome": "failed: PermissionError: [Errno 13] Permission denied: '/root/models/ibm-granite__granite-4.0-h-micro-GGUF/granite-4.0-h-micro-Q4_K_M.gguf'"
+2026-12-11T13:53:16Z schedule success |  "outcome": "skipped: claude-session holds the writer lock until 17:26 UTC"
+2026-12-11T09:58:47Z schedule success |  "outcome": "skipped: claude-session holds the writer lock until 17:26 UTC"
+2026-12-11T05:52:58Z schedule success |  "outcome": "skipped: claude-session holds the writer lock until 06:32 UTC"
+2026-12-11T02:28:12Z workflow_dispatch success |  "work": [],
+2026-12-11T02:07:04Z workflow_dispatch success |  "work": [],
+2026-12-11T01:50:03Z workflow_dispatch success |  "work": [],
+2026-12-11T01:05:12Z workflow_dispatch success |  "work": [],
