@@ -4,7 +4,7 @@
  "brief": "You are the hive's resource research division. Find FREE resources that could add useful\ncapability to the hive for: free renewable GPU compute and free durable storage (no card, renewing allowances).\n\nRules (the creator's): free only; no service that asks for a card to sign up; no one-time credit pools or trials\nthat do not renew; no new accounts are created by the hive (the creator decides); never work around a\nprovider's limits or terms; no paid upgrades.\n\nFor each candidate give: name, provider, category (one of agent, compute_cpu, compute_gpu, credits, database, memory, model_access, network, ram, software, storage), what it claims, a source link to the\nofficial page, whether it needs a card, whether the free allowance renews, restrictions you know of, and how\nthe hive would test it. Say plainly what you are not sure about. Do not invent links or numbers.\n\nAlready in the registry (do not repeat): Claude Code cloud container, Kaggle notebooks GPU, Hugging Face private datasets, GitHub repository kbn41891-code/You-eye, Gemini API free tier, Groq free tier, OpenRouter free models, Manus credits, Local GGUF models in ~/models.\n\nAnswer as a JSON list of objects with keys name, provider, category, claim, source, needs_card, renews,\nrestrictions, test_plan.",
  "division": "reasoning",
  "files": [],
- "state": "awaiting_approval",
+ "state": "approved",
  "added_by": "claude",
  "created": "2026-12-10T22:55:02Z",
  "attempts": [
@@ -144,6 +144,12 @@
    "step": "run",
    "ts": "2026-12-11T00:14:57Z",
    "state": "awaiting_approval"
+  },
+  {
+   "step": "decide",
+   "ts": "2026-12-12T10:01:13Z",
+   "by": "creator",
+   "approved": true
   }
  ],
  "ledger_id": 303,
@@ -173,5 +179,11 @@
  ],
  "previous": "```json\n[\n  {\n    \"name\": \"Google Colab (Free Tier)\",\n    \"provider\": \"Google\",\n    \"category\": \"compute_gpu\",\n    \"claim\": \"Provides free access to NVIDIA GPUs (Tesla T4, K80, P100) for running Python notebooks and Jupyter environments.\",\n    \"source\": \"https://colab.research.google.com/\",\n    \"needs_card\": false,\n    \"renews\": true,\n    \"restrictions\": \"Sessions disconnect after 12 hours of inactivity; GPU runtime is limited to 12 hours per session; no persistent storage (data is lost on disconnect unless saved to Google Drive); rate limits on GPU usage; cannot run long-running background processes.\",\n    \"test_plan\": \"Create a new Colab notebook, select a runtime with GPU enabled, run a simple CUDA kernel (e.g., matrix multiplication) to verify GPU availability, then monitor session timeout behavior after 12 hours of inactivity. Verify that saving outputs to Google Drive preserves data across sessions.\"\n  },\n  {\n    \"name\": \"AWS Free Tier\",\n    \"provider\": \"Amazon Web Services\",\n    \"category\": \"compute_cpu\",\n    \"claim\": \"Provides free access to AWS services for the first 12 months, including EC2 instances, S3 storage, and more.\",\n    \"source\": \"https://aws.amazon.com/free/\",\n    \"needs_card\": false,\n    \"renews\": true,\n    \"restrictions\": \"Free tier benefits are limited to the first 12 months; some services have usage limits; requires account creation; no card needed for the free tier; data durability is high (99.999999999%); no support for versioning or lifecycle policies.\",\n    \"test_plan\": \"Create an EC2 instance and store data in S3. Monitor usage to ensure it stays within the free tier limits. Verify that data is durable and accessible.\"\n  },\n  {\n    \"name\": \"Backblaze B2 Free Trial\",\n    \"provider\": \"Backblaze\",\n    \"category\": \"storage\",\n    \"claim\": \"Provides 10 GB of free storage with no usage limits for the first 30 days.\",\n    \"source\": \"https://www.backblaze.com/b2/free-trial.html\",\n    \"needs_card\": false,\n    \"renews\": false,\n    \"restrictions\": \"Free trial is limited to 10 GB of storage; no usage limits; requires account creation; no card needed for the free trial; data durability is high (99.999999999%); no support for versioning or lifecycle policies.\",\n    \"test_plan\": \"Upload 10 GB of data to B2 and verify that it is accessible. Monitor usage to ensure it stays within the free trial limits.\"\n  }\n]\n```",
  "previous_by": "Qwen/Qwen2.5-Coder-7B-Instruct",
- "round": 2
+ "round": 2,
+ "final_review": {
+  "decided_by_creator": true,
+  "claude_manus": "not cleared: work:2 needs a final review with Manus first (python -m hive.final_review open ...)"
+ },
+ "decided_by": "creator",
+ "decision_note": "Approved by the creator from the phone"
 }

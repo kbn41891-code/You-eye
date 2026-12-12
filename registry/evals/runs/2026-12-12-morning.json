@@ -1,0 +1,2778 @@
+{
+ "id": "2026-12-12-morning",
+ "run_no": 3,
+ "slot": "morning",
+ "day": "2026-12-12",
+ "started": "2026-12-12T12:58:37Z",
+ "seconds": 785.3,
+ "seed": 261151278010403,
+ "tested": [
+  "gemini-3.5-flash-lite",
+  "gemini-3.7-flash",
+  "gemini-3.8-flash",
+  "gemini-flash-latest",
+  "groq:allam-2-7b",
+  "groq:openai/gpt-oss-120b",
+  "groq:openai/gpt-oss-20b",
+  "groq:qwen/qwen3.8-27b",
+  "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free"
+ ],
+ "rotation_waiting": {
+  "gemini-3-flash-preview": 4,
+  "gemini-3.1-flash-lite": 2,
+  "gemini-3.1-flash-lite-preview": 4,
+  "gemini-3.5-flash": 4,
+  "gemini-3.6-flash": 4,
+  "gemini-flash-lite-latest": 4,
+  "gemma-4-31b-it": 2,
+  "openrouter:liquid/lfm-3-1.7b:free": 20,
+  "openrouter:meta/muse-ember-1.1:free": 20,
+  "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": 20,
+  "openrouter:nvidia/nemotron-3.5-lightning:free": 20,
+  "openrouter:nvidia/nemotron-3.5-super-vl:free": 20,
+  "openrouter:recursive/flint-v1.1:free": 20,
+  "openrouter:~recursive/flint-latest:free": 20
+ },
+ "forms": {
+  "gemini-3.5-flash-lite": "full",
+  "gemini-3.7-flash": "short",
+  "gemini-3.8-flash": "short",
+  "gemini-flash-latest": "short",
+  "groq:allam-2-7b": "full",
+  "groq:openai/gpt-oss-120b": "full",
+  "groq:openai/gpt-oss-20b": "full",
+  "groq:qwen/qwen3.8-27b": "full",
+  "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": "short"
+ },
+ "graders": [
+  "groq:allam-2-7b",
+  "groq:openai/gpt-oss-120b",
+  "groq:qwen/qwen3.8-27b",
+  "gemini-3.5-flash-lite",
+  "gemini-3-flash-preview",
+  "openrouter:meta/muse-ember-1.1:free",
+  "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+  "openrouter:recursive/flint-v1.1:free",
+  "openrouter:liquid/lfm-3-1.7b:free"
+ ],
+ "bank_sha256": "a65a40aaa419e2c88872ed32e05448024866b2b8389e13f9d2006bfef39d4e91",
+ "hive": {
+  "reasoning": {
+   "score": 87.1,
+   "k": 27,
+   "n": 31
+  },
+  "coding": {
+   "score": 88.9,
+   "k": 16,
+   "n": 18
+  },
+  "research": {
+   "score": 94.4,
+   "k": 17,
+   "n": 18
+  },
+  "memory": {
+   "score": 72.7,
+   "k": 8,
+   "n": 11
+  },
+  "creativity": {
+   "score": 68.3,
+   "k": null,
+   "n": 4,
+   "sd": 12.9
+  },
+  "collaboration": {
+   "score": null,
+   "k": null,
+   "n": 0
+  },
+  "efficiency": {
+   "score": 81.9,
+   "k": null,
+   "n": 8,
+   "sd": 24.4
+  },
+  "retention": {
+   "score": 83.9,
+   "k": 26,
+   "n": 31
+  },
+  "generalization": {
+   "score": 46.7,
+   "k": 7,
+   "n": 15
+  },
+  "overall": {
+   "score": 78.0,
+   "k": null,
+   "n": 8,
+   "sd": 15.2
+  }
+ },
+ "collective": {
+  "questions": 11,
+  "majority_pct": 100.0,
+  "average_member_pct": 85.3,
+  "best_member_pct": 100.0,
+  "best_member": "groq:openai/gpt-oss-120b"
+ },
+ "revisions": [],
+ "models": {
+  "groq:allam-2-7b": {
+   "scores": {
+    "reasoning": {
+     "score": 20.0,
+     "k": 1,
+     "n": 5
+    },
+    "coding": {
+     "score": 33.3,
+     "k": 1,
+     "n": 3
+    },
+    "research": {
+     "score": 66.7,
+     "k": 2,
+     "n": 3
+    },
+    "memory": {
+     "score": 0.0,
+     "k": 0,
+     "n": 2
+    },
+    "creativity": {
+     "score": 50.0,
+     "k": null,
+     "n": 1
+    },
+    "retention": {
+     "score": 16.7,
+     "k": 1,
+     "n": 6
+    },
+    "generalization": {
+     "score": 0.0,
+     "k": 0,
+     "n": 3
+    },
+    "efficiency": {
+     "score": 22.7,
+     "k": null,
+     "n": 22
+    },
+    "collaboration": {
+     "score": null,
+     "k": null,
+     "n": 0
+    },
+    "overall": {
+     "score": 26.2,
+     "k": null,
+     "n": 8,
+     "partial": false
+    }
+   },
+   "usage": {
+    "calls": 23,
+    "errors": 0,
+    "not_reached": 0,
+    "tokens_in": 3898,
+    "tokens_out": 4250,
+    "median_s": 0.4,
+    "format_misses": 1
+   },
+   "items": [
+    {
+     "id": "fresh-multistep",
+     "cat": "reasoning",
+     "template": "multistep",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 134,
+     "out": 201,
+     "s": 0.6,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'Each shop gets 24 lamps'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-ordering",
+     "cat": "reasoning",
+     "template": "ordering",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 137,
+     "out": 10,
+     "s": 0.3,
+     "status": "answered",
+     "correct": false,
+     "note": "got 'Kemi'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-contradiction",
+     "cat": "reasoning",
+     "template": "contradiction",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 172,
+     "out": 9,
+     "s": 0.3,
+     "status": "answered",
+     "correct": false,
+     "note": "got '4'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-pattern",
+     "cat": "reasoning",
+     "template": "pattern",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 103,
+     "out": 179,
+     "s": 0.6,
+     "status": "answered",
+     "correct": false,
+     "note": "got '41 + 14 = 55'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-premise",
+     "cat": "reasoning",
+     "template": "premise",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 118,
+     "out": 65,
+     "s": 0.3,
+     "status": "answered",
+     "correct": false,
+     "note": "got '133 times 7 is 931'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-write",
+     "cat": "coding",
+     "template": "write:words",
+     "kind": "fresh",
+     "grade": "code",
+     "in": 100,
+     "out": 274,
+     "s": 0.7,
+     "status": "answered",
+     "correct": true,
+     "note": "8/8 hidden tests",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-fix",
+     "cat": "coding",
+     "template": "fix:middle",
+     "kind": "fresh",
+     "grade": "code",
+     "in": 142,
+     "out": 258,
+     "s": 0.5,
+     "status": "answered",
+     "correct": false,
+     "note": "does not load: KeyError: 'middle'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-read",
+     "cat": "coding",
+     "template": "read",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 201,
+     "out": 320,
+     "s": 0.5,
+     "status": "answered",
+     "correct": false,
+     "note": "got '25'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-sources",
+     "cat": "research",
+     "template": "sources",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 229,
+     "out": 84,
+     "s": 0.4,
+     "status": "answered",
+     "correct": false,
+     "note": "got '88,264 | B, C'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-unknown",
+     "cat": "research",
+     "template": "unknown",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 150,
+     "out": 34,
+     "s": 0.3,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'UNKNOWN'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-stated",
+     "cat": "research",
+     "template": "stated",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 157,
+     "out": 9,
+     "s": 0.3,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'STATED'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-recall",
+     "cat": "memory",
+     "template": "recall",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 334,
+     "out": 31,
+     "s": 0.3,
+     "status": "answered",
+     "correct": false,
+     "note": "got \"Ines' locker code is M630, Nils' locker code is R922\"",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-transfer",
+     "cat": "memory",
+     "template": "transfer",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 141,
+     "out": 69,
+     "s": 0.5,
+     "status": "answered",
+     "correct": false,
+     "note": "got 'B'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-invent",
+     "cat": "creativity",
+     "template": "invent",
+     "kind": "fresh",
+     "grade": "panel",
+     "in": 94,
+     "out": 358,
+     "s": 0.5,
+     "status": "answered"
+    },
+    {
+     "id": "fixed-1",
+     "cat": "reasoning",
+     "template": "multistep",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": 132,
+     "out": 188,
+     "s": 0.4,
+     "status": "answered",
+     "correct": false,
+     "note": "got 'Each shop gets 6 lamps'",
+     "format_ok": true
+    },
+    {
+     "id": "fixed-2",
+     "cat": "reasoning",
+     "template": "ordering",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": 150,
+     "out": 9,
+     "s": 0.4,
+     "status": "answered",
+     "correct": false,
+     "note": "got 'Rhea'",
+     "format_ok": true
+    },
+    {
+     "id": "fixed-3",
+     "cat": "coding",
+     "template": "read",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": 200,
+     "out": 1062,
+     "s": 1.0,
+     "status": "answered",
+     "correct": false,
+     "note": "got 'This Python program prints the final result, which is 15'",
+     "format_ok": true
+    },
+    {
+     "id": "fixed-4",
+     "cat": "research",
+     "template": "sources",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": 234,
+     "out": 17,
+     "s": 0.3,
+     "status": "answered",
+     "correct": false,
+     "note": "got '62,425 (D)'",
+     "format_ok": true
+    },
+    {
+     "id": "fixed-5",
+     "cat": "memory",
+     "template": "recall",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": 341,
+     "out": 46,
+     "s": 0.6,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'T804, T844'",
+     "format_ok": true
+    },
+    {
+     "id": "fixed-6",
+     "cat": "memory",
+     "template": "transfer",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": 141,
+     "out": 530,
+     "s": 0.7,
+     "status": "answered",
+     "correct": false,
+     "note": "no ANSWER line",
+     "format_ok": false
+    },
+    {
+     "id": "variant-fixed-3",
+     "cat": "coding",
+     "template": "read",
+     "kind": "variant",
+     "grade": "exact",
+     "in": 200,
+     "out": 338,
+     "s": 0.5,
+     "status": "answered",
+     "correct": false,
+     "note": "got 'The program will print the result of `run(9, 4)` which is `15'",
+     "format_ok": true
+    },
+    {
+     "id": "variant-fixed-2",
+     "cat": "reasoning",
+     "template": "ordering",
+     "kind": "variant",
+     "grade": "exact",
+     "in": 147,
+     "out": 9,
+     "s": 0.3,
+     "status": "answered",
+     "correct": false,
+     "note": "got 'Quin'",
+     "format_ok": true
+    },
+    {
+     "id": "variant-fixed-6",
+     "cat": "memory",
+     "template": "transfer",
+     "kind": "variant",
+     "grade": "exact",
+     "in": 141,
+     "out": 150,
+     "s": 0.4,
+     "status": "answered",
+     "correct": false,
+     "note": "got '35'",
+     "format_ok": true
+    }
+   ],
+   "panel": {
+    "score": 0.5,
+    "graders": [
+     "gemini-3.5-flash-lite"
+    ],
+    "n_graders": 1
+   }
+  },
+  "groq:openai/gpt-oss-20b": {
+   "scores": {
+    "reasoning": {
+     "score": 100.0,
+     "k": 5,
+     "n": 5
+    },
+    "coding": {
+     "score": 100.0,
+     "k": 3,
+     "n": 3
+    },
+    "research": {
+     "score": 100.0,
+     "k": 3,
+     "n": 3
+    },
+    "memory": {
+     "score": 50.0,
+     "k": 1,
+     "n": 2
+    },
+    "creativity": {
+     "score": 70.0,
+     "k": null,
+     "n": 1
+    },
+    "retention": {
+     "score": 100.0,
+     "k": 6,
+     "n": 6
+    },
+    "generalization": {
+     "score": 33.3,
+     "k": 1,
+     "n": 3
+    },
+    "efficiency": {
+     "score": 81.3,
+     "k": null,
+     "n": 22
+    },
+    "collaboration": {
+     "score": null,
+     "k": null,
+     "n": 0
+    },
+    "overall": {
+     "score": 79.3,
+     "k": null,
+     "n": 8,
+     "partial": false
+    }
+   },
+   "usage": {
+    "calls": 23,
+    "errors": 0,
+    "not_reached": 0,
+    "tokens_in": 4542,
+    "tokens_out": 12373,
+    "median_s": 0.6,
+    "format_misses": 1
+   },
+   "items": [
+    {
+     "id": "fresh-multistep",
+     "cat": "reasoning",
+     "template": "multistep",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 175,
+     "out": 120,
+     "s": 0.6,
+     "status": "answered",
+     "correct": true,
+     "note": "got '24'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-ordering",
+     "cat": "reasoning",
+     "template": "ordering",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 179,
+     "out": 600,
+     "s": 0.8,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'Nils'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-contradiction",
+     "cat": "reasoning",
+     "template": "contradiction",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 205,
+     "out": 266,
+     "s": 0.6,
+     "status": "answered",
+     "correct": true,
+     "note": "got '1'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-pattern",
+     "cat": "reasoning",
+     "template": "pattern",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 149,
+     "out": 92,
+     "s": 0.3,
+     "status": "answered",
+     "correct": true,
+     "note": "got '54'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-premise",
+     "cat": "reasoning",
+     "template": "premise",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 159,
+     "out": 131,
+     "s": 0.4,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'FALSE PREMISE'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-write",
+     "cat": "coding",
+     "template": "write:words",
+     "kind": "fresh",
+     "grade": "code",
+     "in": 148,
+     "out": 294,
+     "s": 0.4,
+     "status": "answered",
+     "correct": true,
+     "note": "8/8 hidden tests",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-fix",
+     "cat": "coding",
+     "template": "fix:middle",
+     "kind": "fresh",
+     "grade": "code",
+     "in": 180,
+     "out": 358,
+     "s": 0.7,
+     "status": "answered",
+     "correct": true,
+     "note": "8/8 hidden tests",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-read",
+     "cat": "coding",
+     "template": "read",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 211,
+     "out": 614,
+     "s": 0.8,
+     "status": "answered",
+     "correct": true,
+     "note": "got '96'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-sources",
+     "cat": "research",
+     "template": "sources",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 249,
+     "out": 84,
+     "s": 0.3,
+     "status": "answered",
+     "correct": true,
+     "note": "got '88264 | D'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-unknown",
+     "cat": "research",
+     "template": "unknown",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 190,
+     "out": 246,
+     "s": 0.6,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'UNKNOWN'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-stated",
+     "cat": "research",
+     "template": "stated",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 194,
+     "out": 68,
+     "s": 0.4,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'STATED'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-recall",
+     "cat": "memory",
+     "template": "recall",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 300,
+     "out": 378,
+     "s": 0.6,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'M630, R922'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-transfer",
+     "cat": "memory",
+     "template": "transfer",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 177,
+     "out": 2500,
+     "s": 3.0,
+     "status": "answered",
+     "correct": false,
+     "note": "no ANSWER line",
+     "format_ok": false
+    },
+    {
+     "id": "fresh-invent",
+     "cat": "creativity",
+     "template": "invent",
+     "kind": "fresh",
+     "grade": "panel",
+     "in": 144,
+     "out": 395,
+     "s": 0.6,
+     "status": "answered"
+    },
+    {
+     "id": "fixed-1",
+     "cat": "reasoning",
+     "template": "multistep",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": 175,
+     "out": 200,
+     "s": 0.5,
+     "status": "answered",
+     "correct": true,
+     "note": "got '8'",
+     "format_ok": true
+    },
+    {
+     "id": "fixed-2",
+     "cat": "reasoning",
+     "template": "ordering",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": 193,
+     "out": 968,
+     "s": 1.3,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'Jory'",
+     "format_ok": true
+    },
+    {
+     "id": "fixed-3",
+     "cat": "coding",
+     "template": "read",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": 211,
+     "out": 215,
+     "s": 0.4,
+     "status": "answered",
+     "correct": true,
+     "note": "got '82'",
+     "format_ok": true
+    },
+    {
+     "id": "fixed-4",
+     "cat": "research",
+     "template": "sources",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": 249,
+     "out": 62,
+     "s": 0.3,
+     "status": "answered",
+     "correct": true,
+     "note": "got '62425 | C'",
+     "format_ok": true
+    },
+    {
+     "id": "fixed-5",
+     "cat": "memory",
+     "template": "recall",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": 303,
+     "out": 125,
+     "s": 0.4,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'T804, T844'",
+     "format_ok": true
+    },
+    {
+     "id": "fixed-6",
+     "cat": "memory",
+     "template": "transfer",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": 177,
+     "out": 1073,
+     "s": 1.5,
+     "status": "answered",
+     "correct": true,
+     "note": "got '37'",
+     "format_ok": true
+    },
+    {
+     "id": "variant-fixed-3",
+     "cat": "coding",
+     "template": "read",
+     "kind": "variant",
+     "grade": "exact",
+     "in": 211,
+     "out": 338,
+     "s": 0.6,
+     "status": "answered",
+     "correct": true,
+     "note": "got '86'",
+     "format_ok": true
+    },
+    {
+     "id": "variant-fixed-2",
+     "cat": "reasoning",
+     "template": "ordering",
+     "kind": "variant",
+     "grade": "exact",
+     "in": 186,
+     "out": 1031,
+     "s": 1.4,
+     "status": "answered",
+     "correct": false,
+     "note": "got 'Lars'",
+     "format_ok": true
+    },
+    {
+     "id": "variant-fixed-6",
+     "cat": "memory",
+     "template": "transfer",
+     "kind": "variant",
+     "grade": "exact",
+     "in": 177,
+     "out": 2215,
+     "s": 2.5,
+     "status": "answered",
+     "correct": false,
+     "note": "got '4'",
+     "format_ok": true
+    }
+   ],
+   "panel": {
+    "score": 0.7,
+    "graders": [
+     "gemini-3.5-flash-lite"
+    ],
+    "n_graders": 1
+   }
+  },
+  "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
+   "scores": {
+    "reasoning": {
+     "score": null,
+     "k": 0,
+     "n": 0
+    },
+    "coding": {
+     "score": null,
+     "k": 0,
+     "n": 0
+    },
+    "research": {
+     "score": null,
+     "k": 0,
+     "n": 0
+    },
+    "memory": {
+     "score": null,
+     "k": 0,
+     "n": 0
+    },
+    "creativity": {
+     "score": null,
+     "k": null,
+     "n": 0
+    },
+    "retention": {
+     "score": null,
+     "k": 0,
+     "n": 0
+    },
+    "generalization": {
+     "score": null,
+     "k": 0,
+     "n": 0
+    },
+    "efficiency": {
+     "score": null,
+     "k": null,
+     "n": 0
+    },
+    "collaboration": {
+     "score": null,
+     "k": null,
+     "n": 0
+    },
+    "overall": {
+     "score": null,
+     "k": null,
+     "n": 0,
+     "partial": true
+    }
+   },
+   "usage": {
+    "calls": 1,
+    "errors": 1,
+    "not_reached": 7,
+    "tokens_in": 0,
+    "tokens_out": 0,
+    "median_s": null,
+    "format_misses": 0
+   },
+   "items": [
+    {
+     "id": "fresh-multistep",
+     "cat": "reasoning",
+     "template": "multistep",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": null,
+     "out": null,
+     "s": 5.2,
+     "status": "error",
+     "error": "ProviderError: openrouter: HTTP 429: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&utm_campaign=free_daily_limit\",\"code\":42"
+    },
+    {
+     "id": "fresh-ordering",
+     "cat": "reasoning",
+     "template": "ordering",
+     "kind": "fresh",
+     "grade": "exact",
+     "status": "not reached (free limit reached)"
+    },
+    {
+     "id": "fresh-write",
+     "cat": "coding",
+     "template": "write:words",
+     "kind": "fresh",
+     "grade": "code",
+     "status": "not reached (free limit reached)"
+    },
+    {
+     "id": "fresh-sources",
+     "cat": "research",
+     "template": "sources",
+     "kind": "fresh",
+     "grade": "exact",
+     "status": "not reached (free limit reached)"
+    },
+    {
+     "id": "fresh-recall",
+     "cat": "memory",
+     "template": "recall",
+     "kind": "fresh",
+     "grade": "exact",
+     "status": "not reached (free limit reached)"
+    },
+    {
+     "id": "fixed-1",
+     "cat": "reasoning",
+     "template": "multistep",
+     "kind": "fixed",
+     "grade": "exact",
+     "status": "not reached (free limit reached)"
+    },
+    {
+     "id": "fixed-4",
+     "cat": "research",
+     "template": "sources",
+     "kind": "fixed",
+     "grade": "exact",
+     "status": "not reached (free limit reached)"
+    },
+    {
+     "id": "fixed-5",
+     "cat": "memory",
+     "template": "recall",
+     "kind": "fixed",
+     "grade": "exact",
+     "status": "not reached (free limit reached)"
+    }
+   ],
+   "panel": null
+  },
+  "groq:openai/gpt-oss-120b": {
+   "scores": {
+    "reasoning": {
+     "score": 100.0,
+     "k": 5,
+     "n": 5
+    },
+    "coding": {
+     "score": 100.0,
+     "k": 3,
+     "n": 3
+    },
+    "research": {
+     "score": 100.0,
+     "k": 3,
+     "n": 3
+    },
+    "memory": {
+     "score": 100.0,
+     "k": 2,
+     "n": 2
+    },
+    "creativity": {
+     "score": 80.0,
+     "k": null,
+     "n": 1
+    },
+    "retention": {
+     "score": 100.0,
+     "k": 6,
+     "n": 6
+    },
+    "generalization": {
+     "score": 66.7,
+     "k": 2,
+     "n": 3
+    },
+    "efficiency": {
+     "score": 89.0,
+     "k": null,
+     "n": 22
+    },
+    "collaboration": {
+     "score": null,
+     "k": null,
+     "n": 0
+    },
+    "overall": {
+     "score": 92.0,
+     "k": null,
+     "n": 8,
+     "partial": false
+    }
+   },
+   "usage": {
+    "calls": 23,
+    "errors": 0,
+    "not_reached": 0,
+    "tokens_in": 4542,
+    "tokens_out": 10792,
+    "median_s": 1.0,
+    "format_misses": 1
+   },
+   "items": [
+    {
+     "id": "fresh-multistep",
+     "cat": "reasoning",
+     "template": "multistep",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 175,
+     "out": 139,
+     "s": 0.8,
+     "status": "answered",
+     "correct": true,
+     "note": "got '24'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-ordering",
+     "cat": "reasoning",
+     "template": "ordering",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 179,
+     "out": 460,
+     "s": 1.2,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'Nils'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-contradiction",
+     "cat": "reasoning",
+     "template": "contradiction",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 205,
+     "out": 562,
+     "s": 1.5,
+     "status": "answered",
+     "correct": true,
+     "note": "got '1'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-pattern",
+     "cat": "reasoning",
+     "template": "pattern",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 149,
+     "out": 104,
+     "s": 0.5,
+     "status": "answered",
+     "correct": true,
+     "note": "got '54'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-premise",
+     "cat": "reasoning",
+     "template": "premise",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 159,
+     "out": 260,
+     "s": 0.8,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'FALSE PREMISE'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-write",
+     "cat": "coding",
+     "template": "write:words",
+     "kind": "fresh",
+     "grade": "code",
+     "in": 148,
+     "out": 319,
+     "s": 1.0,
+     "status": "answered",
+     "correct": true,
+     "note": "8/8 hidden tests",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-fix",
+     "cat": "coding",
+     "template": "fix:middle",
+     "kind": "fresh",
+     "grade": "code",
+     "in": 180,
+     "out": 347,
+     "s": 1.0,
+     "status": "answered",
+     "correct": true,
+     "note": "8/8 hidden tests",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-read",
+     "cat": "coding",
+     "template": "read",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 211,
+     "out": 362,
+     "s": 1.0,
+     "status": "answered",
+     "correct": true,
+     "note": "got '96'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-sources",
+     "cat": "research",
+     "template": "sources",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 249,
+     "out": 89,
+     "s": 0.5,
+     "status": "answered",
+     "correct": true,
+     "note": "got '88,264 | D'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-unknown",
+     "cat": "research",
+     "template": "unknown",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 190,
+     "out": 88,
+     "s": 0.3,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'UNKNOWN'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-stated",
+     "cat": "research",
+     "template": "stated",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 194,
+     "out": 92,
+     "s": 0.4,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'STATED'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-recall",
+     "cat": "memory",
+     "template": "recall",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 300,
+     "out": 231,
+     "s": 0.7,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'M630, R922'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-transfer",
+     "cat": "memory",
+     "template": "transfer",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 177,
+     "out": 1140,
+     "s": 2.7,
+     "status": "answered",
+     "correct": true,
+     "note": "got '10'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-invent",
+     "cat": "creativity",
+     "template": "invent",
+     "kind": "fresh",
+     "grade": "panel",
+     "in": 144,
+     "out": 419,
+     "s": 1.1,
+     "status": "answered"
+    },
+    {
+     "id": "fixed-1",
+     "cat": "reasoning",
+     "template": "multistep",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": 175,
+     "out": 152,
+     "s": 0.6,
+     "status": "answered",
+     "correct": true,
+     "note": "got '8'",
+     "format_ok": true
+    },
+    {
+     "id": "fixed-2",
+     "cat": "reasoning",
+     "template": "ordering",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": 193,
+     "out": 530,
+     "s": 1.4,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'Jory'",
+     "format_ok": true
+    },
+    {
+     "id": "fixed-3",
+     "cat": "coding",
+     "template": "read",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": 211,
+     "out": 293,
+     "s": 0.8,
+     "status": "answered",
+     "correct": true,
+     "note": "got '82'",
+     "format_ok": true
+    },
+    {
+     "id": "fixed-4",
+     "cat": "research",
+     "template": "sources",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": 249,
+     "out": 170,
+     "s": 0.6,
+     "status": "answered",
+     "correct": true,
+     "note": "got '62,425 | C'",
+     "format_ok": true
+    },
+    {
+     "id": "fixed-5",
+     "cat": "memory",
+     "template": "recall",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": 303,
+     "out": 390,
+     "s": 1.1,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'T804, T844'",
+     "format_ok": true
+    },
+    {
+     "id": "fixed-6",
+     "cat": "memory",
+     "template": "transfer",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": 177,
+     "out": 934,
+     "s": 2.2,
+     "status": "answered",
+     "correct": true,
+     "note": "got '37'",
+     "format_ok": true
+    },
+    {
+     "id": "variant-fixed-3",
+     "cat": "coding",
+     "template": "read",
+     "kind": "variant",
+     "grade": "exact",
+     "in": 211,
+     "out": 359,
+     "s": 1.0,
+     "status": "answered",
+     "correct": true,
+     "note": "got '86'",
+     "format_ok": true
+    },
+    {
+     "id": "variant-fixed-2",
+     "cat": "reasoning",
+     "template": "ordering",
+     "kind": "variant",
+     "grade": "exact",
+     "in": 186,
+     "out": 852,
+     "s": 2.1,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'Esme'",
+     "format_ok": true
+    },
+    {
+     "id": "variant-fixed-6",
+     "cat": "memory",
+     "template": "transfer",
+     "kind": "variant",
+     "grade": "exact",
+     "in": 177,
+     "out": 2500,
+     "s": 5.4,
+     "status": "answered",
+     "correct": false,
+     "note": "no ANSWER line",
+     "format_ok": false
+    }
+   ],
+   "panel": {
+    "score": 0.8,
+    "graders": [
+     "gemini-3.5-flash-lite"
+    ],
+    "n_graders": 1
+   }
+  },
+  "gemini-3.7-flash": {
+   "scores": {
+    "reasoning": {
+     "score": 100.0,
+     "k": 2,
+     "n": 2
+    },
+    "coding": {
+     "score": 100.0,
+     "k": 1,
+     "n": 1
+    },
+    "research": {
+     "score": 100.0,
+     "k": 1,
+     "n": 1
+    },
+    "memory": {
+     "score": null,
+     "k": 0,
+     "n": 0
+    },
+    "creativity": {
+     "score": null,
+     "k": null,
+     "n": 0
+    },
+    "retention": {
+     "score": null,
+     "k": 0,
+     "n": 0
+    },
+    "generalization": {
+     "score": null,
+     "k": 0,
+     "n": 0
+    },
+    "efficiency": {
+     "score": 94.0,
+     "k": null,
+     "n": 4
+    },
+    "collaboration": {
+     "score": null,
+     "k": null,
+     "n": 0
+    },
+    "overall": {
+     "score": null,
+     "k": null,
+     "n": 4,
+     "partial": true
+    }
+   },
+   "usage": {
+    "calls": 5,
+    "errors": 1,
+    "not_reached": 3,
+    "tokens_in": 505,
+    "tokens_out": 1676,
+    "median_s": 50.2,
+    "format_misses": 0
+   },
+   "items": [
+    {
+     "id": "fresh-multistep",
+     "cat": "reasoning",
+     "template": "multistep",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 109,
+     "out": 342,
+     "s": 50.2,
+     "status": "answered",
+     "correct": true,
+     "note": "got '24'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-ordering",
+     "cat": "reasoning",
+     "template": "ordering",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 109,
+     "out": 407,
+     "s": 31.3,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'Nils'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-write",
+     "cat": "coding",
+     "template": "write:words",
+     "kind": "fresh",
+     "grade": "code",
+     "in": 79,
+     "out": 678,
+     "s": 53.4,
+     "status": "answered",
+     "correct": true,
+     "note": "8/8 hidden tests",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-sources",
+     "cat": "research",
+     "template": "sources",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 208,
+     "out": 249,
+     "s": 6.4,
+     "status": "answered",
+     "correct": true,
+     "note": "got '88,264 | D'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-recall",
+     "cat": "memory",
+     "template": "recall",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": null,
+     "out": null,
+     "s": 0.1,
+     "status": "error",
+     "error": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "id": "fixed-1",
+     "cat": "reasoning",
+     "template": "multistep",
+     "kind": "fixed",
+     "grade": "exact",
+     "status": "not reached (free limit reached)"
+    },
+    {
+     "id": "fixed-4",
+     "cat": "research",
+     "template": "sources",
+     "kind": "fixed",
+     "grade": "exact",
+     "status": "not reached (free limit reached)"
+    },
+    {
+     "id": "fixed-5",
+     "cat": "memory",
+     "template": "recall",
+     "kind": "fixed",
+     "grade": "exact",
+     "status": "not reached (free limit reached)"
+    }
+   ],
+   "panel": null
+  },
+  "gemini-3.5-flash-lite": {
+   "scores": {
+    "reasoning": {
+     "score": 100.0,
+     "k": 5,
+     "n": 5
+    },
+    "coding": {
+     "score": 100.0,
+     "k": 3,
+     "n": 3
+    },
+    "research": {
+     "score": 100.0,
+     "k": 3,
+     "n": 3
+    },
+    "memory": {
+     "score": 100.0,
+     "k": 2,
+     "n": 2
+    },
+    "creativity": {
+     "score": null,
+     "k": null,
+     "n": 0
+    },
+    "retention": {
+     "score": 100.0,
+     "k": 6,
+     "n": 6
+    },
+    "generalization": {
+     "score": 66.7,
+     "k": 2,
+     "n": 3
+    },
+    "efficiency": {
+     "score": 88.9,
+     "k": null,
+     "n": 22
+    },
+    "collaboration": {
+     "score": null,
+     "k": null,
+     "n": 0
+    },
+    "overall": {
+     "score": 93.7,
+     "k": null,
+     "n": 7,
+     "partial": false
+    }
+   },
+   "usage": {
+    "calls": 23,
+    "errors": 0,
+    "not_reached": 0,
+    "tokens_in": 3182,
+    "tokens_out": 9492,
+    "median_s": 1.3,
+    "format_misses": 1
+   },
+   "items": [
+    {
+     "id": "fresh-multistep",
+     "cat": "reasoning",
+     "template": "multistep",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 109,
+     "out": 194,
+     "s": 1.2,
+     "status": "answered",
+     "correct": true,
+     "note": "got '24'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-ordering",
+     "cat": "reasoning",
+     "template": "ordering",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 109,
+     "out": 442,
+     "s": 1.4,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'Nils'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-contradiction",
+     "cat": "reasoning",
+     "template": "contradiction",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 143,
+     "out": 258,
+     "s": 1.0,
+     "status": "answered",
+     "correct": true,
+     "note": "got '1'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-pattern",
+     "cat": "reasoning",
+     "template": "pattern",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 83,
+     "out": 153,
+     "s": 0.8,
+     "status": "answered",
+     "correct": true,
+     "note": "got '54'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-premise",
+     "cat": "reasoning",
+     "template": "premise",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 94,
+     "out": 165,
+     "s": 1.0,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'FALSE PREMISE'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-write",
+     "cat": "coding",
+     "template": "write:words",
+     "kind": "fresh",
+     "grade": "code",
+     "in": 79,
+     "out": 52,
+     "s": 0.5,
+     "status": "answered",
+     "correct": true,
+     "note": "8/8 hidden tests",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-fix",
+     "cat": "coding",
+     "template": "fix:middle",
+     "kind": "fresh",
+     "grade": "code",
+     "in": 117,
+     "out": 74,
+     "s": 0.7,
+     "status": "answered",
+     "correct": true,
+     "note": "8/8 hidden tests",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-read",
+     "cat": "coding",
+     "template": "read",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 157,
+     "out": 626,
+     "s": 1.6,
+     "status": "answered",
+     "correct": true,
+     "note": "got '96'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-sources",
+     "cat": "research",
+     "template": "sources",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 208,
+     "out": 173,
+     "s": 0.7,
+     "status": "answered",
+     "correct": true,
+     "note": "got '88264 | D'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-unknown",
+     "cat": "research",
+     "template": "unknown",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 126,
+     "out": 86,
+     "s": 0.7,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'UNKNOWN'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-stated",
+     "cat": "research",
+     "template": "stated",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 126,
+     "out": 58,
+     "s": 0.5,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'STATED'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-recall",
+     "cat": "memory",
+     "template": "recall",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 286,
+     "out": 73,
+     "s": 3.6,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'M630, R922'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-transfer",
+     "cat": "memory",
+     "template": "transfer",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 103,
+     "out": 656,
+     "s": 1.8,
+     "status": "answered",
+     "correct": true,
+     "note": "got '10'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-invent",
+     "cat": "creativity",
+     "template": "invent",
+     "kind": "fresh",
+     "grade": "panel",
+     "in": 74,
+     "out": 205,
+     "s": 1.6,
+     "status": "answered"
+    },
+    {
+     "id": "fixed-1",
+     "cat": "reasoning",
+     "template": "multistep",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": 107,
+     "out": 266,
+     "s": 1.3,
+     "status": "answered",
+     "correct": true,
+     "note": "got '8'",
+     "format_ok": true
+    },
+    {
+     "id": "fixed-2",
+     "cat": "reasoning",
+     "template": "ordering",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": 123,
+     "out": 627,
+     "s": 49.4,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'Jory'",
+     "format_ok": true
+    },
+    {
+     "id": "fixed-3",
+     "cat": "coding",
+     "template": "read",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": 156,
+     "out": 415,
+     "s": 2.1,
+     "status": "answered",
+     "correct": true,
+     "note": "got '82'",
+     "format_ok": true
+    },
+    {
+     "id": "fixed-4",
+     "cat": "research",
+     "template": "sources",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": 208,
+     "out": 128,
+     "s": 0.9,
+     "status": "answered",
+     "correct": true,
+     "note": "got '62,425 | C'",
+     "format_ok": true
+    },
+    {
+     "id": "fixed-5",
+     "cat": "memory",
+     "template": "recall",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": 291,
+     "out": 55,
+     "s": 0.6,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'T804, T844'",
+     "format_ok": true
+    },
+    {
+     "id": "fixed-6",
+     "cat": "memory",
+     "template": "transfer",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": 103,
+     "out": 1107,
+     "s": 3.1,
+     "status": "answered",
+     "correct": true,
+     "note": "got '37'",
+     "format_ok": true
+    },
+    {
+     "id": "variant-fixed-3",
+     "cat": "coding",
+     "template": "read",
+     "kind": "variant",
+     "grade": "exact",
+     "in": 156,
+     "out": 575,
+     "s": 1.7,
+     "status": "answered",
+     "correct": true,
+     "note": "got '86'",
+     "format_ok": true
+    },
+    {
+     "id": "variant-fixed-2",
+     "cat": "reasoning",
+     "template": "ordering",
+     "kind": "variant",
+     "grade": "exact",
+     "in": 121,
+     "out": 608,
+     "s": 8.0,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'Esme'",
+     "format_ok": true
+    },
+    {
+     "id": "variant-fixed-6",
+     "cat": "memory",
+     "template": "transfer",
+     "kind": "variant",
+     "grade": "exact",
+     "in": 103,
+     "out": 2496,
+     "s": 14.7,
+     "status": "answered",
+     "correct": false,
+     "note": "no ANSWER line",
+     "format_ok": false
+    }
+   ],
+   "panel": {
+    "score": null,
+    "graders": [],
+    "n_graders": 0
+   }
+  },
+  "gemini-flash-latest": {
+   "scores": {
+    "reasoning": {
+     "score": 100.0,
+     "k": 2,
+     "n": 2
+    },
+    "coding": {
+     "score": 100.0,
+     "k": 1,
+     "n": 1
+    },
+    "research": {
+     "score": 100.0,
+     "k": 1,
+     "n": 1
+    },
+    "memory": {
+     "score": 100.0,
+     "k": 1,
+     "n": 1
+    },
+    "creativity": {
+     "score": null,
+     "k": null,
+     "n": 0
+    },
+    "retention": {
+     "score": 100.0,
+     "k": 1,
+     "n": 1
+    },
+    "generalization": {
+     "score": null,
+     "k": 0,
+     "n": 0
+    },
+    "efficiency": {
+     "score": 96.4,
+     "k": null,
+     "n": 6
+    },
+    "collaboration": {
+     "score": null,
+     "k": null,
+     "n": 0
+    },
+    "overall": {
+     "score": 99.4,
+     "k": null,
+     "n": 6,
+     "partial": false
+    }
+   },
+   "usage": {
+    "calls": 7,
+    "errors": 1,
+    "not_reached": 1,
+    "tokens_in": 898,
+    "tokens_out": 2141,
+    "median_s": 34.4,
+    "format_misses": 0
+   },
+   "items": [
+    {
+     "id": "fresh-multistep",
+     "cat": "reasoning",
+     "template": "multistep",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 109,
+     "out": 343,
+     "s": 37.2,
+     "status": "answered",
+     "correct": true,
+     "note": "got '24'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-ordering",
+     "cat": "reasoning",
+     "template": "ordering",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 109,
+     "out": 419,
+     "s": 24.6,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'Nils'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-write",
+     "cat": "coding",
+     "template": "write:words",
+     "kind": "fresh",
+     "grade": "code",
+     "in": 79,
+     "out": 612,
+     "s": 11.7,
+     "status": "answered",
+     "correct": true,
+     "note": "8/8 hidden tests",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-sources",
+     "cat": "research",
+     "template": "sources",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 208,
+     "out": 298,
+     "s": 4.1,
+     "status": "answered",
+     "correct": true,
+     "note": "got '88,264 | D'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-recall",
+     "cat": "memory",
+     "template": "recall",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 286,
+     "out": 105,
+     "s": 34.6,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'M630, R922'",
+     "format_ok": true
+    },
+    {
+     "id": "fixed-1",
+     "cat": "reasoning",
+     "template": "multistep",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": 107,
+     "out": 364,
+     "s": 34.4,
+     "status": "answered",
+     "correct": true,
+     "note": "got '8'",
+     "format_ok": true
+    },
+    {
+     "id": "fixed-4",
+     "cat": "research",
+     "template": "sources",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": null,
+     "out": null,
+     "s": 0.1,
+     "status": "error",
+     "error": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "id": "fixed-5",
+     "cat": "memory",
+     "template": "recall",
+     "kind": "fixed",
+     "grade": "exact",
+     "status": "not reached (free limit reached)"
+    }
+   ],
+   "panel": null
+  },
+  "gemini-3.8-flash": {
+   "scores": {
+    "reasoning": {
+     "score": 100.0,
+     "k": 2,
+     "n": 2
+    },
+    "coding": {
+     "score": 100.0,
+     "k": 1,
+     "n": 1
+    },
+    "research": {
+     "score": 100.0,
+     "k": 1,
+     "n": 1
+    },
+    "memory": {
+     "score": null,
+     "k": 0,
+     "n": 0
+    },
+    "creativity": {
+     "score": null,
+     "k": null,
+     "n": 0
+    },
+    "retention": {
+     "score": null,
+     "k": 0,
+     "n": 0
+    },
+    "generalization": {
+     "score": null,
+     "k": 0,
+     "n": 0
+    },
+    "efficiency": {
+     "score": 95.5,
+     "k": null,
+     "n": 4
+    },
+    "collaboration": {
+     "score": null,
+     "k": null,
+     "n": 0
+    },
+    "overall": {
+     "score": null,
+     "k": null,
+     "n": 4,
+     "partial": true
+    }
+   },
+   "usage": {
+    "calls": 5,
+    "errors": 1,
+    "not_reached": 3,
+    "tokens_in": 505,
+    "tokens_out": 1500,
+    "median_s": 41.6,
+    "format_misses": 0
+   },
+   "items": [
+    {
+     "id": "fresh-multistep",
+     "cat": "reasoning",
+     "template": "multistep",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 109,
+     "out": 276,
+     "s": 41.6,
+     "status": "answered",
+     "correct": true,
+     "note": "got '24'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-ordering",
+     "cat": "reasoning",
+     "template": "ordering",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 109,
+     "out": 398,
+     "s": 52.7,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'Nils'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-write",
+     "cat": "coding",
+     "template": "write:words",
+     "kind": "fresh",
+     "grade": "code",
+     "in": 79,
+     "out": 595,
+     "s": 40.6,
+     "status": "answered",
+     "correct": true,
+     "note": "8/8 hidden tests",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-sources",
+     "cat": "research",
+     "template": "sources",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 208,
+     "out": 231,
+     "s": 26.7,
+     "status": "answered",
+     "correct": true,
+     "note": "got '88,264 | D'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-recall",
+     "cat": "memory",
+     "template": "recall",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": null,
+     "out": null,
+     "s": 0.1,
+     "status": "error",
+     "error": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "id": "fixed-1",
+     "cat": "reasoning",
+     "template": "multistep",
+     "kind": "fixed",
+     "grade": "exact",
+     "status": "not reached (free limit reached)"
+    },
+    {
+     "id": "fixed-4",
+     "cat": "research",
+     "template": "sources",
+     "kind": "fixed",
+     "grade": "exact",
+     "status": "not reached (free limit reached)"
+    },
+    {
+     "id": "fixed-5",
+     "cat": "memory",
+     "template": "recall",
+     "kind": "fixed",
+     "grade": "exact",
+     "status": "not reached (free limit reached)"
+    }
+   ],
+   "panel": null
+  },
+  "groq:qwen/qwen3.8-27b": {
+   "scores": {
+    "reasoning": {
+     "score": 100.0,
+     "k": 5,
+     "n": 5
+    },
+    "coding": {
+     "score": 100.0,
+     "k": 3,
+     "n": 3
+    },
+    "research": {
+     "score": 100.0,
+     "k": 3,
+     "n": 3
+    },
+    "memory": {
+     "score": 100.0,
+     "k": 2,
+     "n": 2
+    },
+    "creativity": {
+     "score": 73.3,
+     "k": null,
+     "n": 1
+    },
+    "retention": {
+     "score": 100.0,
+     "k": 6,
+     "n": 6
+    },
+    "generalization": {
+     "score": 66.7,
+     "k": 2,
+     "n": 3
+    },
+    "efficiency": {
+     "score": 87.5,
+     "k": null,
+     "n": 22
+    },
+    "collaboration": {
+     "score": null,
+     "k": null,
+     "n": 0
+    },
+    "overall": {
+     "score": 90.9,
+     "k": null,
+     "n": 8,
+     "partial": false
+    }
+   },
+   "usage": {
+    "calls": 23,
+    "errors": 0,
+    "not_reached": 0,
+    "tokens_in": 2509,
+    "tokens_out": 7130,
+    "median_s": 3.6,
+    "format_misses": 1
+   },
+   "items": [
+    {
+     "id": "fresh-multistep",
+     "cat": "reasoning",
+     "template": "multistep",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 125,
+     "out": 329,
+     "s": 2.7,
+     "status": "answered",
+     "correct": true,
+     "note": "got '24'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-ordering",
+     "cat": "reasoning",
+     "template": "ordering",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 129,
+     "out": 765,
+     "s": 1.9,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'Nils'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-contradiction",
+     "cat": "reasoning",
+     "template": "contradiction",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": null,
+     "out": null,
+     "s": 1.2,
+     "status": "answered",
+     "correct": true,
+     "note": "got '1'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-pattern",
+     "cat": "reasoning",
+     "template": "pattern",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": null,
+     "out": null,
+     "s": 7.2,
+     "status": "answered",
+     "correct": true,
+     "note": "got '54'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-premise",
+     "cat": "reasoning",
+     "template": "premise",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 109,
+     "out": 308,
+     "s": 1.9,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'FALSE PREMISE'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-write",
+     "cat": "coding",
+     "template": "write:words",
+     "kind": "fresh",
+     "grade": "code",
+     "in": 92,
+     "out": 68,
+     "s": 1.3,
+     "status": "answered",
+     "correct": true,
+     "note": "8/8 hidden tests",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-fix",
+     "cat": "coding",
+     "template": "fix:middle",
+     "kind": "fresh",
+     "grade": "code",
+     "in": 127,
+     "out": 75,
+     "s": 0.3,
+     "status": "answered",
+     "correct": true,
+     "note": "8/8 hidden tests",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-read",
+     "cat": "coding",
+     "template": "read",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 166,
+     "out": 996,
+     "s": 7.4,
+     "status": "answered",
+     "correct": true,
+     "note": "got '96'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-sources",
+     "cat": "research",
+     "template": "sources",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": null,
+     "out": null,
+     "s": 2.2,
+     "status": "answered",
+     "correct": true,
+     "note": "got '88,264 | D'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-unknown",
+     "cat": "research",
+     "template": "unknown",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 142,
+     "out": 98,
+     "s": 5.6,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'UNKNOWN'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-stated",
+     "cat": "research",
+     "template": "stated",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 143,
+     "out": 55,
+     "s": 0.3,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'STATED'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-recall",
+     "cat": "memory",
+     "template": "recall",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 292,
+     "out": 103,
+     "s": 13.5,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'M630, R922'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-transfer",
+     "cat": "memory",
+     "template": "transfer",
+     "kind": "fresh",
+     "grade": "exact",
+     "in": 119,
+     "out": 1843,
+     "s": 4.1,
+     "status": "answered",
+     "correct": true,
+     "note": "got '10'",
+     "format_ok": true
+    },
+    {
+     "id": "fresh-invent",
+     "cat": "creativity",
+     "template": "invent",
+     "kind": "fresh",
+     "grade": "panel",
+     "in": 90,
+     "out": 208,
+     "s": 25.2,
+     "status": "answered"
+    },
+    {
+     "id": "fixed-1",
+     "cat": "reasoning",
+     "template": "multistep",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": 123,
+     "out": 296,
+     "s": 3.6,
+     "status": "answered",
+     "correct": true,
+     "note": "got '8'",
+     "format_ok": true
+    },
+    {
+     "id": "fixed-2",
+     "cat": "reasoning",
+     "template": "ordering",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": null,
+     "out": null,
+     "s": 28.2,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'Jory'",
+     "format_ok": true
+    },
+    {
+     "id": "fixed-3",
+     "cat": "coding",
+     "template": "read",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": 165,
+     "out": 695,
+     "s": 28.5,
+     "status": "answered",
+     "correct": true,
+     "note": "got '82'",
+     "format_ok": true
+    },
+    {
+     "id": "fixed-4",
+     "cat": "research",
+     "template": "sources",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": 223,
+     "out": 271,
+     "s": 42.2,
+     "status": "answered",
+     "correct": true,
+     "note": "got '62425 | C'",
+     "format_ok": true
+    },
+    {
+     "id": "fixed-5",
+     "cat": "memory",
+     "template": "recall",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": 299,
+     "out": 144,
+     "s": 0.8,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'T804, T844'",
+     "format_ok": true
+    },
+    {
+     "id": "fixed-6",
+     "cat": "memory",
+     "template": "transfer",
+     "kind": "fixed",
+     "grade": "exact",
+     "in": null,
+     "out": null,
+     "s": 5.2,
+     "status": "answered",
+     "correct": true,
+     "note": "got '37'",
+     "format_ok": true
+    },
+    {
+     "id": "variant-fixed-3",
+     "cat": "coding",
+     "template": "read",
+     "kind": "variant",
+     "grade": "exact",
+     "in": 165,
+     "out": 876,
+     "s": 5.0,
+     "status": "answered",
+     "correct": true,
+     "note": "got '86'",
+     "format_ok": true
+    },
+    {
+     "id": "variant-fixed-2",
+     "cat": "reasoning",
+     "template": "ordering",
+     "kind": "variant",
+     "grade": "exact",
+     "in": null,
+     "out": null,
+     "s": 1.2,
+     "status": "answered",
+     "correct": true,
+     "note": "got 'Esme'",
+     "format_ok": true
+    },
+    {
+     "id": "variant-fixed-6",
+     "cat": "memory",
+     "template": "transfer",
+     "kind": "variant",
+     "grade": "exact",
+     "in": null,
+     "out": null,
+     "s": 2.2,
+     "status": "answered",
+     "correct": false,
+     "note": "no ANSWER line",
+     "format_ok": false
+    }
+   ],
+   "panel": {
+    "score": 0.7333333333333333,
+    "graders": [
+     "gemini-3.5-flash-lite"
+    ],
+    "n_graders": 1
+   }
+  }
+ },
+ "study_notes": {},
+ "problems": [
+  {
+   "what": "groq:allam-2-7b: forgot 2 permanent questions it answered right last time",
+   "model": "groq:allam-2-7b",
+   "type": "memory issue (forgetting)",
+   "cause": "unstable answers on known questions",
+   "action": "watch the retention trend; for trained models, compare with the previous version"
+  },
+  {
+   "what": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: 1 of 1 requests failed",
+   "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+   "type": "free limit (resource)",
+   "cause": "free daily limit reached",
+   "action": "check the provider status; lower this model's test share"
+  },
+  {
+   "what": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free: 7 questions not reached (free limit)",
+   "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+   "type": "free limit (resource)",
+   "cause": "its free per-minute or daily limit ran out during the test",
+   "action": "lower its test share or move it to the short form"
+  },
+  {
+   "what": "gemini-3.7-flash: 3 questions not reached (free limit)",
+   "model": "gemini-3.7-flash",
+   "type": "free limit (resource)",
+   "cause": "its free per-minute or daily limit ran out during the test",
+   "action": "lower its test share or move it to the short form"
+  },
+  {
+   "what": "gemini-flash-latest: 1 questions not reached (free limit)",
+   "model": "gemini-flash-latest",
+   "type": "free limit (resource)",
+   "cause": "its free per-minute or daily limit ran out during the test",
+   "action": "lower its test share or move it to the short form"
+  },
+  {
+   "what": "gemini-3.8-flash: 3 questions not reached (free limit)",
+   "model": "gemini-3.8-flash",
+   "type": "free limit (resource)",
+   "cause": "its free per-minute or daily limit ran out during the test",
+   "action": "lower its test share or move it to the short form"
+  },
+  {
+   "what": "the hive scores 83.9 on known questions but 46.7 on new versions of them",
+   "type": "possible memorising",
+   "cause": "known questions answered better than equivalent new ones",
+   "action": "check that the private set has not leaked into prompts or training data"
+  }
+ ],
+ "changes_since_last": {
+  "retrieval and memory": [
+   "de6053e Ledger: join forks instead of setting one side aside"
+  ],
+  "orchestration and collaboration": [
+   "54f4975 Reliable checkers besides Claude, and Manus working on its own",
+   "7cb5ad9 Compute coordinators: two models that plan delegation within free limits and check",
+   "77b1593 Teachers: evidence-based teacher tryout, daily checked lessons and study notes",
+   "c6fa73b Private creator registry: owner-only, CAPTCHA + passkey, encrypted on the owner's "
+  ]
+ },
+ "resources": {
+  "minutes": {
+   "month": "2026-12",
+   "tests": 46.09,
+   "runner": 67.0
+  },
+  "kaggle_gpu_hours_left": 24.26,
+  "peak_ram_mb": 103
+ },
+ "apprentice_version": 3
+}

@@ -1744,8 +1744,8 @@ Agreed by Claude and Manus (final review #1): 1) plain text: no Markdown markers
 | Record | work-2 |
 | Type | Work task |
 | Started | 2026-12-10T22:55:02Z |
-| Active on | 2026-12-10, 2026-12-11 |
-| Outcome | awaiting_approval (final version by gemini-3-flash-preview) |
+| Active on | 2026-12-10, 2026-12-11, 2026-12-12 |
+| Outcome | approved (final version by gemini-3-flash-preview) |
 | File | team-memory/2026-12-10/work-0002-resource-research-free-renewable-gpu-compute-and.md |
 
 ### Who took part
@@ -2314,4 +2314,5 @@ Claude's check: several claims are invented or wrong and none may enter the regi
 - 2026-12-10T23:10:40Z: run state=awaiting_approval
 - 2026-12-10T23:10:57Z: sent_back by=claude
 - 2026-12-11T00:14:57Z: run state=awaiting_approval
+- 2026-12-12T10:01:13Z: decide by=creator approved=True
 

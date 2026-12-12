@@ -1,0 +1,16 @@
+{
+ "id": 23,
+ "title": "Find the cause and a fix: Activation failed mistralai/Ministral-3-14B-Reasoning-2512: llama_context: setting new yar",
+ "brief": "The hive recorded this failure (ledger entry 106):\nActivation failed mistralai/Ministral-3-14B-Reasoning-2512: llama_context: setting new yarn_attn_factor = 1.0000 (mscale == 1.0, mscale_all_dim = 1.0)\n\n\n\nFind the most likely cause, say how sure you are and why, and propose the smallest change that would prevent it, with how to check that the fix works.",
+ "division": "reasoning",
+ "files": [],
+ "state": "open",
+ "added_by": "hive:feeder",
+ "created": "2026-12-12T10:01:14Z",
+ "attempts": [],
+ "reviews": [],
+ "history": [],
+ "ledger_id": 557,
+ "priority": 4,
+ "source": "failure:106"
+}

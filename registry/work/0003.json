@@ -4,7 +4,7 @@
  "brief": "The hive works only when the scheduled runner starts (every few hours, a few minutes each). Compare free, no-card options for running the work loop continuously: a Hugging Face CPU Space, Kaggle CPU sessions, GitHub Actions, others you can verify. For each: hours available, how it sleeps or stops, how API keys would be stored safely, how it would share the single writer lock, and what could go wrong. Recommend one with a step-by-step plan. Judged on: every limit cited from an official page, and no paid or card-required service.",
  "division": "reasoning",
  "files": [],
- "state": "awaiting_approval",
+ "state": "approved",
  "added_by": "hive:feeder",
  "created": "2026-12-11T06:38:07Z",
  "attempts": [
@@ -76,6 +76,12 @@
    "step": "run",
    "ts": "2026-12-11T08:17:47Z",
    "state": "awaiting_approval"
+  },
+  {
+   "step": "decide",
+   "ts": "2026-12-12T10:01:13Z",
+   "by": "creator",
+   "approved": true
   }
  ],
  "ledger_id": 404,
@@ -101,5 +107,11 @@
   "final": "claude"
  },
  "final": "**Hive Worker Design Report: Always-On Worker Implementation**\n\n**Conclusion:** A truly \"always-on\" worker on free-tier *cloud* compute is not possible due to eviction policies. However, the goal can be achieved by using **GitHub Actions** as an orchestrator and a **Hugging Face Space** as a lightweight, frequently-restarted worker, using a \"heartbeat\" pattern.\n\n### 1. The Strategy: \"Heartbeat\" Persistence\nSince we cannot guarantee 24/7 uptime, we move the logic to a **Check-and-Execute** model.\n*   **The Worker:** A Hugging Face CPU Space (Docker SDK).\n*   **The Orchestrator:** GitHub Actions with a cron schedule (every 30 mins) to perform a `curl` request to the Space's endpoint, forcing it to wake up.\n\n### 2. Service Analysis\n\n| Service | Uptime | Key Storage | Writer Lock Method |\n| :--- | :--- | :--- | :--- |\n| **HF Spaces** | Sleeps after 48h idle | Space Secrets | Redis/PostgreSQL (Supabase free tier) |\n| **GH Actions** | Batch/Scheduled | Repository Secrets | Repository Secrets |\n\n### 3. Step-by-Step Implementation Plan\n\n**Step 1: Setup Persistence Layer (The Lock)**\nCreate a free project on [Supabase](https://supabase.com/). Use a simple table `hive_lock` with a boolean `is_locked` column. This provides a central, external database to manage the worker state.\n\n**Step 2: Build the Worker (HF Space)**\n1. Create a \"Docker\" Space on Hugging Face.\n2. In the Dockerfile, add a `main.py` that polls the `hive_lock` table.\n3. If `is_locked == false`, set to `true`, perform work, then set to `false`.\n4. Store API keys in **Space Secrets** (Settings > Secrets).\n\n**Step 3: Ensure Uptime (The Heartbeat)**\n1. In your GitHub repository, create `.github/workflows/keepalive.yml`.\n2. Use a cron trigger: `cron: \"*/20 * * * *\"` (runs every 20 minutes).\n3. The job should perform a `curl -I https://your-username-your-space.hf.space`. \n4. This ensures the Space never enters the deep-sleep state that prevents execution.\n\n**Step 4: Safety & Risks**\n*   **API Key Exposure:** Only use Repository Secrets or Space Secrets. Never hardcode.\n*   **Writer Lock Contention:** If the worker dies mid-task, the `is_locked` flag will hang. Ensure your logic includes a \"Last Modified\" timestamp column; if the lock is > 1 hour old, the worker should force-override it.\n*   **Limits:** HF Space usage is free but subject to \"Inactivity\" limits. The heartbeat cron job prevents this. \n\n**Final Recommendation:** Use the **Supabase + HF Space + GH Actions** stack. It leverages the \"free tier\" of three different providers to build a resilient, pseudo-permanent worker.",
- "final_by": "gemini-3.1-flash-lite"
+ "final_by": "gemini-3.1-flash-lite",
+ "final_review": {
+  "decided_by_creator": true,
+  "claude_manus": "not cleared: work:3 needs a final review with Manus first (python -m hive.final_review open ...)"
+ },
+ "decided_by": "creator",
+ "decision_note": "Approved by the creator from the phone"
 }
