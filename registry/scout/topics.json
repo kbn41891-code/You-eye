@@ -1,0 +1,26 @@
+{
+ "topics": [
+  "room-temperature superconductor",
+  "solid-state battery electrolyte",
+  "perovskite solar cell efficiency",
+  "nuclear fusion plasma confinement",
+  "carbon capture sorbent",
+  "catalyst for green hydrogen electrolysis",
+  "antibiotic discovery machine learning",
+  "protein design de novo",
+  "quantum error correction threshold",
+  "metamaterial",
+  "thermoelectric material figure of merit",
+  "desalination membrane",
+  "battery recycling",
+  "enzyme plastic degradation",
+  "neuromorphic computing hardware",
+  "gene therapy delivery",
+  "nitrogen fixation catalyst ambient",
+  "high-entropy alloy",
+  "topological material",
+  "climate model emulator"
+ ],
+ "next": 2,
+ "note": "Edit this list to steer the scout. It rotates through it, TOPICS_PER_PASS topics a pass."
+}
