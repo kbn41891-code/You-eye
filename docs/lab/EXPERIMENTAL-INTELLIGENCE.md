@@ -18,7 +18,7 @@ underneath it and autonomous research beside it.
 | 7 | Multi-AI Research | Council review in What-If (existing); scout screens each paper with two models from different providers, independently, plus a skeptic pass | Passed live with Groq + Gemini (OpenRouter was at its daily quota) |
 | 8 | Predictive Intelligence | Every competing model's prediction with 95 % interval, failed assumptions, model disagreement vs input uncertainty, missing variables listed | Passed (tests) |
 | 9 | Validation Engine | `python -m lab validate ... range=41.2+-0.8:m`: z-scores, verdict (consistent / tension / contradiction), append-only ledger with spec hash and code commit; per-model track record | Passed (tests); no real measurements recorded yet |
-| 10 | Innovation Engine | Scout: reads arXiv and Europe PMC (journal articles marked peer reviewed, preprints not; reviews, guidelines and retractions flagged or skipped; only papers from the last 120 days). A self-growing research agenda (`hive/scout_topics.py`). Once a day a free model proposes new topics from the most promising recent papers and from gaps in the list; each must pass a harm screen, a duplicate check and an arXiv activity check before joining (max 3 a day, 60 active). Productive topics are visited more often; unproductive grown topics rest and get another chance after 60 days; the creator's own topics are permanent. Table: `docs/lab/scout-topics.md`; every change logged in `registry/scout/topic_log.jsonl` | Passed live here (Groq proposed 5, 2 passed the checks); runner: first scout pass passed live with Groq + Gemini |
+| 10 | Innovation Engine | Scout: reads arXiv, Europe PMC and, through OpenAlex, chemistry and engineering journals (ACS, RSC, Wiley, Springer Nature, IOP, IEEE, MDPI ...) and preprints (ChemRxiv, TechRxiv, engrXiv); journal articles marked peer reviewed, preprints not; at most 10 new papers per topic per pass, sources taking turns; reviews, guidelines and retractions flagged or skipped; only papers from the last 120 days). A self-growing research agenda (`hive/scout_topics.py`). Once a day a free model proposes new topics from the most promising recent papers and from gaps in the list; each must pass a harm screen, a duplicate check and an arXiv activity check before joining (max 3 a day, 60 active). Productive topics are visited more often; unproductive grown topics rest and get another chance after 60 days; the creator's own topics are permanent. Table: `docs/lab/scout-topics.md`; every change logged in `registry/scout/topic_log.jsonl` | Passed live here (Groq proposed 5, 2 passed the checks); runner: first scout pass passed live with Groq + Gemini |
 
 ## Discovery alerts 🔭
 
@@ -31,9 +31,12 @@ underneath it and autonomous research beside it.
 
 ## Honest limits
 
-- The scout reads arXiv (physics, computing, maths, materials) and Europe PMC (medicine, biology, health: PubMed
-  journals and bioRxiv/medRxiv/Research Square preprints). Chemistry journals outside PubMed (much of ACS, RSC)
-  and engineering journals are covered only where Europe PMC indexes them.
+- The scout reads arXiv (physics, computing, maths, materials), Europe PMC (medicine, biology, health: PubMed
+  journals and bioRxiv/medRxiv/Research Square preprints) and OpenAlex (chemistry, chemical engineering,
+  engineering, materials, energy and environmental journals; ChemRxiv, TechRxiv and engrXiv preprints).
+  Gaps: OpenAlex carries no abstracts for most Elsevier journals, so those papers cannot be screened and are skipped;
+  ChemRxiv's own API refuses automated clients, so its preprints arrive through OpenAlex, usually a day or more late.
+  Journal quality varies: the screeners judge the abstract, not the venue.
 
 - The models cover a small slice of physics. "Simulating reality" grows one validated model at a time, and only
   real measurements in the ledger show how well it matches the world.

@@ -3,9 +3,10 @@ ability to do independent research on the internet autonomously ... for the bett
 
 Each runner pass (`step`, time-boxed, never blocks the runner):
   1. Pick the next topics in rotation (registry/scout/topics.json; the creator can edit the list).
-  2. Fetch the newest papers on each topic from arXiv (physics, computing, maths, materials) and Europe PMC
-     (medicine, biology, health: PubMed journals and bioRxiv/medRxiv preprints), all free and keyless, skipping any
-     already seen and any review, editorial or record without an abstract.
+  2. Fetch the newest papers on each topic from arXiv (physics, computing, maths, materials), Europe PMC
+     (medicine, biology, health: PubMed journals and bioRxiv/medRxiv preprints) and OpenAlex (chemistry and
+     engineering journals; ChemRxiv, TechRxiv, engrXiv preprints), all free and keyless, skipping any already seen
+     and any review, editorial or record without an abstract; at most TOPIC_CAP per topic, sources taking turns.
   3. Screen every new abstract with two DIFFERENT free models, independently (neither sees the other's answer):
      a significance score 0-10, the specific claim, why it would matter, and red flags.
   4. Papers that pass the screen get a skeptic pass (a third call: the most likely mundane explanation, prior
@@ -61,7 +62,9 @@ Scale: 0-3 routine or incremental; 4-6 solid progress; 7-8 a notable advance a s
 solved, a new mechanism, a treatment that clearly outperforms the standard of care). Most papers are 2-5.
 Overclaiming language, no data, tiny samples, or results that would break conservation laws are red flags that
 should LOWER the score. In medicine also: results only in cells or animals presented as a human benefit, no control
-group, surrogate end points only, very small or unblinded trials."""
+group, surrogate end points only, very small or unblinded trials. In chemistry, materials and engineering also:
+efficiencies or records not independently certified, lab or milligram scale presented as industrial, stability over
+hours where years matter, a better figure of merit with the cost, energy input or toxicity left out."""
 
 SKEPTIC_SYSTEM = """You are a rigorous skeptic. A new paper claims a significant result. Give the most likely mundane
 explanation, known prior work it may repeat, and what would have to be checked. Then decide whether the claim is
@@ -85,12 +88,17 @@ def _save(path: Path, data) -> None:
 MEDICINE_SEEDS = ["cancer immunotherapy", "antimicrobial resistance", "Alzheimer disease treatment",
                   "CRISPR gene editing therapy", "mRNA vaccine", "malaria vaccine", "sepsis early detection",
                   "type 1 diabetes cell therapy"]
+# Seed batch 3 (2026-12-12): chemistry and engineering, once their journals and preprints became searchable.
+CHEM_ENG_SEEDS = ["sodium-ion battery cathode", "electrochemical ammonia synthesis", "lithium extraction from brine",
+                  "low-carbon cement", "sustainable aviation fuel", "wide-bandgap power electronics",
+                  "metal additive manufacturing fatigue", "chemical recycling of plastics"]
 
 
 def topics() -> dict:
     """The research agenda (hive/scout_topics.py): seeds, the creator's topics and topics the scout grew itself."""
     t = agenda.load(TOPICS_FILE, DEFAULT_TOPICS)
     agenda.add_seed_batch(t, 2, MEDICINE_SEEDS, TOPIC_LOG)
+    agenda.add_seed_batch(t, 3, CHEM_ENG_SEEDS, TOPIC_LOG)
     return t
 
 
@@ -189,29 +197,108 @@ def title_key(title: str) -> str:
     return "t:" + hashlib.sha1(re.sub(r"[^a-z0-9]", "", title.lower()).encode()).hexdigest()[:12]
 
 
-def fetch_new(topic: str, n: int = PAPERS_PER_TOPIC, get=None,
-              max_age_days: float | None = None) -> tuple[list[dict], list[str]]:
-    """New papers on a topic from every source: arXiv (physics, computing, maths, materials) and Europe PMC
-    (medicine, biology, health). Duplicates across sources are merged by title; reviews, overviews and protocols
-    are dropped by title too; with max_age_days, older papers are dropped. Returns (papers, errors)."""
+OPENALEX = "https://api.openalex.org/works"
+# OpenAlex fields (https://api.openalex.org/fields): 15 Chemical Engineering, 16 Chemistry, 21 Energy,
+# 22 Engineering, 23 Environmental Science, 25 Materials Science
+CHEM_ENG_FIELDS = "fields/15|fields/16|fields/21|fields/22|fields/23|fields/25"
+# OpenAlex sources: ChemRxiv, TechRxiv (IEEE), Engineering Archive (engrXiv). ChemRxiv's own API refuses automated
+# clients (HTTP 403 from the site), so preprints come through OpenAlex.
+CHEM_ENG_PREPRINTS = "S4393918830|S7407153859|S4306401210"
+
+
+def _abstract(inverted: dict | None) -> str:
+    """OpenAlex ships abstracts as an inverted index (word -> positions); rebuild the text."""
+    if not inverted:
+        return ""
+    pos = {i: w for w, idx in inverted.items() for i in idx}
+    return " ".join(pos[i] for i in sorted(pos))
+
+
+def _openalex(topic: str, n: int, get, scope: str, preprint: bool) -> list[dict]:
+    from .research import _get
+    get = get or _get
+    today = time.strftime("%Y-%m-%d", time.gmtime())
+    start = time.strftime("%Y-%m-%d", time.gmtime(time.time() - 365 * 86400))
+    words = " ".join(re.findall(r"[A-Za-z0-9][A-Za-z0-9\-+]*", ag_normalise(topic))) or topic
+    f = (f"title_and_abstract.search:{words.replace(',', ' ')},from_publication_date:{start},"
+         f"to_publication_date:{today},{scope}")
+    url = (f"{OPENALEX}?filter={urllib.parse.quote(f, safe=':,|/')}&sort=publication_date:desc"
+           f"&per-page={min(3 * n, 50)}&select=id,doi,display_name,publication_date,primary_location,"
+           "abstract_inverted_index,is_retracted,type,authorships")
+    d = json.loads(get(url))
+    out = []
+    for w in d.get("results", []):
+        abstract = _plain(_abstract(w.get("abstract_inverted_index")))
+        title = _plain(w.get("display_name") or "")
+        if len(abstract) < 200 or not title:   # e.g. Elsevier: OpenAlex no longer carries its abstracts
+            continue
+        src = (w.get("primary_location") or {}).get("source") or {}
+        venue = src.get("display_name") or "unknown"
+        if src.get("host_organization_name") and not preprint:
+            venue += f", {src['host_organization_name']}"
+        out.append({"id": "OA:" + w["id"].rsplit("/", 1)[-1], "title": title, "abstract": abstract,
+                    "url": w.get("doi") or w["id"], "published": w.get("publication_date") or "",
+                    "authors": [((a.get("author") or {}).get("display_name") or "") for a in
+                                (w.get("authorships") or [])][:6],
+                    "source": f"{'preprint server' if preprint else 'journal'}: {venue} (via OpenAlex)",
+                    "peer_reviewed": not preprint, "retracted": bool(w.get("is_retracted"))})
+        if len(out) >= n:
+            break
+    return out
+
+
+def chem_eng_journals_new(topic: str, n: int = PAPERS_PER_TOPIC, get=None) -> list[dict]:
+    """Newest peer-reviewed journal articles in chemistry, chemical engineering, engineering, materials, energy
+    and environmental science (ACS, RSC, Wiley, Springer Nature, IOP, IEEE, MDPI ...), via OpenAlex (free,
+    keyless). Articles without an abstract in OpenAlex (most of Elsevier) cannot be screened and are skipped."""
+    return _openalex(topic, n, get, f"type:article,primary_location.source.type:journal,"
+                                    f"primary_topic.field.id:{CHEM_ENG_FIELDS}", preprint=False)
+
+
+def chem_eng_preprints_new(topic: str, n: int = PAPERS_PER_TOPIC, get=None) -> list[dict]:
+    """Newest chemistry and engineering preprints (ChemRxiv, TechRxiv, engrXiv), via OpenAlex."""
+    return _openalex(topic, n, get, f"primary_location.source.id:{CHEM_ENG_PREPRINTS}", preprint=True)
+
+
+SOURCES = (("arXiv", arxiv_new), ("Europe PMC", europepmc_new),
+           ("chemistry/engineering journals", chem_eng_journals_new),
+           ("chemistry/engineering preprints", chem_eng_preprints_new))
+TOPIC_CAP = 10   # new papers screened per topic per pass, shared fairly between sources; the rest wait
+
+
+def fetch_new(topic: str, n: int = PAPERS_PER_TOPIC, get=None, max_age_days: float | None = None,
+              cap: int | None = None, skip=None) -> tuple[list[dict], list[str]]:
+    """New papers on a topic from every source: arXiv (physics, computing, maths, materials), Europe PMC
+    (medicine, biology, health) and, via OpenAlex, chemistry and engineering journals and preprints.
+    Duplicates across sources are merged by title; reviews, overviews and protocols are dropped by title too;
+    with max_age_days, older papers are dropped; `skip(paper)` drops papers already seen. With `cap`, sources
+    take turns (round robin), so no single source crowds out the others. Returns (papers, errors)."""
     import calendar
-    papers, errors, keys = [], [], set()
+    lists, errors = [], []
     cutoff = time.time() - max_age_days * 86400 if max_age_days else None
-    for name, fn in (("arXiv", arxiv_new), ("Europe PMC", europepmc_new)):
+    for name, fn in SOURCES:
         try:
             got = fn(topic, n, get=get)
-        except Exception as e:  # noqa: BLE001 - one source failing does not stop the other
+        except Exception as e:  # noqa: BLE001 - one source failing does not stop the others
             errors.append(f"{name} {topic}: {type(e).__name__}")
             continue
+        keep = []
         for p in got:
             if not p.get("published") or NOT_RESEARCH.search(p["title"]):
                 continue
-            if cutoff and calendar.timegm(time.strptime(p["published"], "%Y-%m-%d")) < cutoff:
+            if cutoff and calendar.timegm(time.strptime(p["published"][:10], "%Y-%m-%d")) < cutoff:
                 continue
-            if title_key(p["title"]) not in keys:
-                keys.add(title_key(p["title"]))
-                papers.append(p)
-    return papers, errors
+            if skip and skip(p):
+                continue
+            keep.append(p)
+        lists.append(keep)
+    papers, keys = [], set()
+    for i in range(max((len(x) for x in lists), default=0)):   # round robin across sources
+        for lst in lists:
+            if i < len(lst) and title_key(lst[i]["title"]) not in keys:
+                keys.add(title_key(lst[i]["title"]))
+                papers.append(lst[i])
+    return (papers[:cap] if cap else papers), errors
 
 
 def literature_check(title: str, get=None) -> dict:
@@ -305,13 +392,14 @@ def step(deadline_s: float = 240, *, models=None, notify_topic: str | None = Non
             break
         topic = slot["name"]
         rep["topics"].append(topic)
-        found, errors = fetch_new(topic, get=get, max_age_days=RECENT_DAYS)
+        found, errors = fetch_new(topic, get=get, max_age_days=RECENT_DAYS, cap=TOPIC_CAP,
+                                  skip=lambda p: p["id"] in seen or title_key(p["title"]) in seen)
         if errors:
             rep.setdefault("errors", []).extend(errors)
-        if not found and len(errors) == 2:   # both sources failed: not a real visit
+        if not found and len(errors) == len(SOURCES):   # every source failed: not a real visit
             agenda.record_visit(slot, [], 0, fetched=False)
             continue
-        papers = [p for p in found if p["id"] not in seen and title_key(p["title"]) not in seen]
+        papers = found
         rep["new_papers"] += len(papers)
         topic_scores, topic_cands = [], 0
         for p in papers:

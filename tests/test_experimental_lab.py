@@ -230,3 +230,49 @@ def test_scout_reads_europe_pmc_with_peer_review_retraction_and_filters():
     lancet = scout.europepmc_new("sepsis treatment", 4, get=get)[0]
     assert lancet["peer_reviewed"] and lancet["retracted"] and "The Lancet" in lancet["source"]
     assert 'TITLE_ABS:"sepsis"' in scout.epmc_query("sepsis treatment")
+
+
+def test_scout_reads_chemistry_engineering_via_openalex_and_shares_the_cap_fairly():
+    import time as _t
+    from hive import scout
+    today = _t.strftime("%Y-%m-%d", _t.gmtime())
+    words = ("We report a stable nickel iron catalyst for alkaline water electrolysis measured over 1000 hours "
+             "at industrial current density with certified efficiency and full data.").split()
+    inv = {}
+    for i, w in enumerate(words * 2):
+        inv.setdefault(w, []).append(i)
+
+    def work(i, title, **kw):
+        return {"id": f"https://openalex.org/W{i}", "doi": f"https://doi.org/10.1/{i}", "display_name": title,
+                "publication_date": today, "abstract_inverted_index": inv, "is_retracted": False,
+                "primary_location": {"source": {"display_name": "ACS Catalysis",
+                                                "host_organization_name": "American Chemical Society"}}} | kw
+
+    journals = {"results": [work(1, "NiFe anode for electrolysis", is_retracted=True),
+                            work(2, "No abstract (Elsevier)", abstract_inverted_index=None)] +
+                           [work(10 + i, f"Journal paper {i}") for i in range(8)]}
+    preprints = {"results": [work(30 + i, f"Preprint {i}",
+                                  primary_location={"source": {"display_name": "ChemRxiv"}}) for i in range(8)]}
+
+    def get(url):
+        if "openalex" in url:
+            assert "from_publication_date" in url and "to_publication_date:" + today in url
+            return json.dumps(preprints if "S4393918830" in url else journals).encode()
+        if "arxiv" in url:
+            return b'<feed xmlns="http://www.w3.org/2005/Atom"></feed>'
+        raise OSError("Europe PMC down")
+
+    papers, errors = scout.fetch_new("water electrolysis catalyst", 8, get=get, max_age_days=120, cap=10,
+                                     skip=lambda p: p["title"] == "Journal paper 0")
+    assert errors == ["Europe PMC water electrolysis catalyst: OSError"]   # one source failing stops nothing
+    assert len(papers) == 10
+    kinds = [p["peer_reviewed"] for p in papers]
+    assert kinds[:4] == [True, False, True, False]                         # sources take turns under the cap
+    nife = papers[0]
+    assert nife["title"] == "NiFe anode for electrolysis" and nife["retracted"] and nife["id"] == "OA:W1"
+    assert "ACS Catalysis, American Chemical Society (via OpenAlex)" in nife["source"]
+    assert nife["abstract"].startswith("We report a stable nickel iron catalyst")
+    pre = next(p for p in papers if not p["peer_reviewed"])
+    assert pre["source"] == "preprint server: ChemRxiv (via OpenAlex)"
+    titles = {p["title"] for p in papers}
+    assert "No abstract (Elsevier)" not in titles and "Journal paper 0" not in titles

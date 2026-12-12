@@ -51,7 +51,7 @@ food, water, transport, space, safety. You see the scout's current topics (with 
 and the most promising papers it found recently. Propose NEW topics worth watching: emerging directions next to
 the promising papers, and important areas the list does not cover yet. Each topic is a short search phrase of
 2 to 5 words that works as a literature search (arXiv for physics, computing and materials; Europe PMC for
-medicine, biology and health) and returns focused results (e.g. "sodium-ion battery cathode", not
+medicine, biology and health; chemistry and engineering journals and preprints) and returns focused results (e.g. "sodium-ion battery cathode", not
 "batteries" or "a new way to store energy"). Never weapons or other harm. Do not repeat existing topics.
 Reply with JSON only: {"topics": [{"name": "...", "why": "one sentence"}]}, at most {n} topics."""
 
@@ -218,10 +218,10 @@ def validate(name: str, t: dict, arxiv, now: float | None = None) -> str | None:
     except Exception as ex:  # noqa: BLE001
         return f"arXiv check failed ({type(ex).__name__})"
     if len(papers) < MIN_RECENT:
-        return f"too little recent research on arXiv and Europe PMC ({len(papers)} papers)"
-    newest = max(calendar.timegm(time.strptime(p["published"], "%Y-%m-%d")) for p in papers if p.get("published"))
+        return f"too little recent research in the scout's sources ({len(papers)} papers)"
+    newest = max(calendar.timegm(time.strptime(p["published"][:10], "%Y-%m-%d")) for p in papers if p.get("published"))
     if now - newest > RECENT_DAYS * 86400:
-        return f"no new paper on arXiv or Europe PMC in {RECENT_DAYS} days"
+        return f"no new paper in the scout's sources in {RECENT_DAYS} days"
     return None
 
 
