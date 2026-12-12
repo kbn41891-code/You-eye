@@ -1,0 +1,15 @@
+name: Tennis ball throw
+goal: How far does a thrown tennis ball land, which launch angle throws it farthest, and does air drag matter?
+question: projectile
+inputs:
+  speed: {value: 30, unc: 1.0, unit: m/s, source: "estimate for a strong overhand throw; measure with a radar or video"}
+  angle: {value: 45, unc: 2, unit: deg, source: "estimate"}
+  height: {value: 1.8, unc: 0.1, unit: m, source: "release height, estimate"}
+  g: {constant: g_n}
+  mass: {value: 57.7, unc: 0.5, unit: g, source: "ITF rules: 56.0-59.4 g"}
+  radius: {value: 3.35, unc: 0.05, unit: cm, source: "ITF rules: diameter 6.54-6.86 cm"}
+  fluid_density: {material: air, property: density}
+  fluid_viscosity: {material: air, property: viscosity}
+  drag_coefficient: {value: 0.55, unc: 0.06, source: "new tennis balls ~0.5-0.6 (fuzz raises it above a smooth sphere); Mehta & Pallis, Sports Engineering 4, 177 (2001)"}
+sweep: {input: angle, unit: deg, from: 20, to: 60, steps: 9, outputs: [range, flight_time]}
+optimize: {input: angle, output: range, unit: deg, lo: 10, hi: 80, goal: max}

@@ -91,8 +91,52 @@ final class Hive {
         } catch (Exception ex) {
             p.edit().putString("error", "offline").apply();
         }
+        checkDiscoveries(c, topic);
         updateWidgets(c);
         return true;
+    }
+
+    /** Discovery alerts (hive/discovery.py) have their own topic, so they never disturb the widget's counts. */
+    static void checkDiscoveries(Context c, String topic) {
+        SharedPreferences p = prefs(c);
+        try {
+            HttpURLConnection h = (HttpURLConnection) new URL("https://ntfy.sh/" + topic + "-disc/json?poll=1&since=12h").openConnection();
+            h.setConnectTimeout(20000); h.setReadTimeout(30000);
+            h.setRequestProperty("User-Agent", "youeye-hive-widget/1.0");
+            long seen = p.getLong("disc_seen", 0), newest = seen;
+            try (BufferedReader r = new BufferedReader(new InputStreamReader(h.getInputStream(), "UTF-8"))) {
+                for (String line; (line = r.readLine()) != null; ) {
+                    JSONObject ev = new JSONObject(line);
+                    if (!"message".equals(ev.optString("event")) || ev.optLong("time") <= seen) continue;
+                    newest = Math.max(newest, ev.optLong("time"));
+                    notifyDiscovery(c, ev.optString("message"), ev.optString("click", null), ev.optInt("priority", 4),
+                            (int) (ev.optLong("time") % 100000));
+                }
+            }
+            p.edit().putLong("disc_seen", newest).apply();
+        } catch (Exception ignored) {
+            // the main check already reports "offline"
+        }
+    }
+
+    /** Its own channel and its own telescope icon, so a discovery is recognisable at a glance. */
+    static void notifyDiscovery(Context c, String text, String link, int priority, int id) {
+        NotificationManager nm = c.getSystemService(NotificationManager.class);
+        nm.createNotificationChannel(new NotificationChannel("discoveries", "Discoveries 🔭", NotificationManager.IMPORTANCE_HIGH));
+        PendingIntent open = link != null && link.startsWith("https://")
+                ? PendingIntent.getActivity(c, 100 + id % 1000, new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(link))
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE)
+                : openHive(c, "", 4);
+        Notification n = new Notification.Builder(c, "discoveries")
+                .setSmallIcon(R.drawable.ic_stat_discovery)
+                .setColor(0xFFF5B301)
+                .setContentTitle(priority >= 5 ? "🔭‼️ Potentially major discovery" : "🔭 Hive discovery")
+                .setContentText(text)
+                .setStyle(new Notification.BigTextStyle().bigText(text))
+                .setContentIntent(open)
+                .setAutoCancel(true)
+                .build();
+        nm.notify(1000 + id % 1000, n);
     }
 
     /** Opens the full-screen hive app; action "inbox" opens Decisions, "type" puts the cursor in the bar. */

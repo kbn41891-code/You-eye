@@ -232,14 +232,14 @@ SOLVERS = {
 # A short, machine-readable menu the parser model is shown, so it can only pick a real solver
 # and knows which numbers to extract (all SI units).
 MENU = {
-    "projectile": "v0 (m/s), angle_deg, optional h0 (m), g",
+    "projectile": "v0 (m/s), angle_deg, optional h0 (m), g; for the air-drag check also m (kg), radius (m), Cd",
     "free_fall": "h (m), optional g",
     "kinematics_1d": "u (m/s), a (m/s^2), and one of t (s) or s (m)",
-    "ideal_gas": "any three of P (Pa), V (m^3), n (mol), T (K)",
+    "ideal_gas": "any three of P (Pa), V (m^3), n (mol), T (K); optional gas (formula, e.g. CO2) for the real-gas check",
     "ohms_law": "any two of V (volts), I (amps), R (ohms)",
     "specific_heat": "m (kg), c (J/kg/K), delta_T (K)",
     "resistive_heating": "P (W) or (V and R), plus t (s); optional m (kg), c (J/kg/K) for temp rise",
-    "pendulum": "L (m), optional g",
+    "pendulum": "L (m), optional g, optional amplitude_deg (release angle)",
     "terminal_velocity": "m (kg), Cd, A (m^2), rho (kg/m^3), optional g",
     "hookes_law": "k (N/m), and one of x (m) or F (N); optional m (kg)",
 }

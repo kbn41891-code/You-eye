@@ -11,6 +11,8 @@ A platform where many AI systems research, design, build, test and improve games
 | `specs/01-master-concept.md` | Master concept (creator's requirements) |
 | `specs/02-storage-memory-local-first.md` | Storage, AI memory and local-first performance spec |
 | `specs/03-free-ai-ecosystem-inventory.md` | Creator's AI ecosystem inventory |
+| `specs/05-hive-experimental-intelligence.md` | HIVE Experimental Intelligence System (creator's requirements) |
+| `docs/lab/EXPERIMENTAL-INTELLIGENCE.md` | What is built for spec 05, subsystem by subsystem, with evidence |
 | `docs/roadmap.md` | What is done, what is next, phase status |
 | `docs/decisions.md` | Decision log and open questions |
 | `docs/architecture/swarm-separation.md` | Development swarm vs in-game swarm design |
@@ -19,6 +21,7 @@ A platform where many AI systems research, design, build, test and improve games
 | `hive/` | Development swarm: controller, think tank, builds, QA (`qa_runner.cjs`, headless Chromium), repair, review, project record |
 | `memory/` | Shared AI memory: versioned originals, keyword + semantic search (local model), conflicts, domains |
 | `storage/` | Storage subsystem: back ends, central object store, capacity report |
+| `lab/` | Experimental intelligence core: models with checked assumptions, uncertainty and sensitivity, solvers with convergence checks, validation ledger (`python -m lab`) |
 | `tests/` | Test suite |
 
 ## Commands
@@ -29,6 +32,8 @@ python3 registry/tools/registry.py summary           # counts by category, acces
 python3 registry/tools/registry.py list --feeds 3d   # e.g. knowledge sources that help 3D work
 python3 -m pytest tests/                              # run the test suite
 python3 -m storage.capacity                           # storage capacity report (advertised vs verified)
+python3 -m lab run lab/experiments/tennis_ball.yaml   # simulated experiment: full report with uncertainty
+python3 -m hive.scout 120                             # one scout pass: new papers screened, 🔭 alerts
 python3 -m hive drill                                 # offline pipeline drill (scripted agents, no cost)
 python3 -m hive create "a lunar lander with fuel pickups" --budget 3   # real run; needs ANTHROPIC_API_KEY
 ```
