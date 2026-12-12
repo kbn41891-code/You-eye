@@ -44,6 +44,7 @@ REVIEW_MIN_CREDITS = 30
 # Measured 2026-12-12: an API task (the first independent audit) stopped with "not enough credits" the moment the
 # account's non-daily credits reached 0, although 298 daily refresh credits were left. Until shown otherwise, only
 # the non-daily credits count as usable by tasks started here.
+QUALIFY_SECONDS = 240        # one checker test per runner pass, inside the pass's time
 STALE_HOURS = 24             # a task still running after this long is recorded as lost and dropped
 WORKFLOWS = ("hive-runner", "hive-tests", "hive-evals", "hive-teachers", "android-widget")
 
@@ -268,16 +269,17 @@ def finish_review(pending: dict, result: dict, *, ledger=None, reviews_store=Non
 
 
 # ---- one pass -----------------------------------------------------------------------------------------------------
-def step(*, ledger=None, manus=None, state_path: Path = STATE, now: float | None = None, qualify: bool = True) -> dict:
+def step(*, ledger=None, manus=None, state_path: Path = STATE, now: float | None = None, qualify: bool = True,
+         qualify_seconds: float = QUALIFY_SECONDS) -> dict:
     now = now or time.time()
     st = load(state_path)
     rep: dict = {}
     if qualify:
         try:
             from . import reliability
-            spec = reliability.due()
+            spec = reliability.due() if qualify_seconds >= 60 else None
             if spec:
-                e = reliability.qualify(spec, ledger=ledger)
+                e = reliability.qualify(spec, ledger=ledger, deadline_s=qualify_seconds)
                 rep["checker_tested"] = {"spec": spec, "status": e["status"], "accuracy": e["accuracy"]}
         except Exception as ex:  # noqa: BLE001
             rep["checker_tested"] = f"failed: {type(ex).__name__}: {str(ex)[:200]}"

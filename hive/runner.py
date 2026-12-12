@@ -272,7 +272,8 @@ def once(minutes: float = 15, *, holder: str = "github-actions", root: Path = RO
                 rep["lab"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
             try:   # Manus on its own (hive/manus_duty.py): weekly independent audit, reviews with verified checkers
                 from hive import manus_duty
-                rep["manus_duty"] = manus_duty.step(ledger=led)
+                rep["manus_duty"] = manus_duty.step(   # its checker test gets only the time this pass has left
+                    ledger=led, qualify_seconds=min(manus_duty.QUALIFY_SECONDS, minutes * 60 - (time.time() - t0) - 180))
             except Exception as e:   # noqa: BLE001
                 rep["manus_duty"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
             from hive import team_memory   # the creator's daily audit of all the hive's work

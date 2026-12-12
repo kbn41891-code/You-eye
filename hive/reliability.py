@@ -223,7 +223,9 @@ def save(d: dict, path: Path = SOURCES) -> None:
 
 
 def qualify(spec: str, *, provider=None, seed: int | None = None, path: Path = SOURCES, reviews=None,
-            ledger=None) -> dict:
+            ledger=None, deadline_s: float | None = None) -> dict:
+    """deadline_s: stop asking when time is up; the cases left count as unanswered (a checker must also be quick
+    enough to use: the runner's whole pass has 20 minutes)."""
     if spec.split(":")[0] in NEVER:
         raise ValueError("Claude and Manus establish reliability; they are not candidates")
     if provider is None:
@@ -231,7 +233,14 @@ def qualify(spec: str, *, provider=None, seed: int | None = None, path: Path = S
         provider = make_provider(spec)
     seed = seed if seed is not None else random.SystemRandom().randint(1, 2**31)
     cases = objective_cases(seed) + consensus_cases(reviews)
-    results = [ask(provider, c) for c in cases]
+    end = time.time() + deadline_s if deadline_s else None
+    results = []
+    for c in cases:
+        if end and time.time() > end:
+            results.append({"kind": c["kind"], "should": c["should"], "verdict": "unavailable", "right": False,
+                            "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"})
+        else:
+            results.append(ask(provider, c))
     s = score(results)
     import fcntl
     path.parent.mkdir(parents=True, exist_ok=True)

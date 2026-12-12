@@ -181,3 +181,15 @@ def test_no_usable_credits_starts_nothing(tmp_path, monkeypatch):
     monkeypatch.setattr(manus_duty, "_waiting_task", lambda *a, **k: {"id": 1})
     rep = manus_duty.step(manus=m, state_path=tmp_path / "st.json", qualify=False)
     assert rep["manus_api_credits"] == 0 and not m.started and "started" not in rep
+
+
+def test_slow_checker_runs_out_of_time_and_fails(tmp_path):
+    import time as _t
+
+    class Slow(Fake):
+        def complete(self, system, user, **kw):
+            _t.sleep(0.05)
+            return super().complete(system, user, **kw)
+    e = reliability.qualify("groq:slow", provider=Slow("deny"), seed=1, path=tmp_path / "s.json",
+                            reviews=tmp_path / "r", deadline_s=0.2)
+    assert e["status"] == "not verified" and e["unanswered"] > 10
