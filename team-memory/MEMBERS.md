@@ -18,9 +18,13 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine |
 | peer reviewer | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
 | peer reviewer | [work-16](2026-12-12/work-0016-make-the-disagreement-record-learn-faster.md) | Make the disagreement record learn faster |
 | wrote the final version | [work-16](2026-12-12/work-0016-make-the-disagreement-record-learn-faster.md) | Make the disagreement record learn faster |
+| open_floor | [work-17](2026-12-12/work-0017-one-page-guide-to-the-phone-app-and-widget-for-t.md) | One-page guide to the phone app and widget for the creator |
+| checker | [work-18](2026-12-12/work-0018-find-the-cause-and-a-fix-upgrade-1-failed-stagin.md) | Find the cause and a fix: Upgrade #1 failed staging |
+| wrote the final version | [work-18](2026-12-12/work-0018-find-the-cause-and-a-fix-upgrade-1-failed-stagin.md) | Find the cause and a fix: Upgrade #1 failed staging |
 | peer reviewer | [work-13](2026-12-11/work-0013-find-the-cause-and-a-fix-devstral-gpu-re-run-2-c.md) | Find the cause and a fix: Devstral GPU re-run #2 (CUDA 13 build flags): no result |
 | wrote the final version | [work-13](2026-12-11/work-0013-find-the-cause-and-a-fix-devstral-gpu-re-run-2-c.md) | Find the cause and a fix: Devstral GPU re-run #2 (CUDA 13 build flags): no result |
 | peer reviewer | [work-14](2026-12-11/work-0014-find-the-cause-and-a-fix-devstral-gpu-re-run-lla.md) | Find the cause and a fix: Devstral GPU re-run: llama.cpp could not be built with CUDA on Kaggle |
@@ -39,8 +43,14 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine |
+| author (individual) | [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine |
 | peer reviewer | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
 | peer reviewer | [work-16](2026-12-12/work-0016-make-the-disagreement-record-learn-faster.md) | Make the disagreement record learn faster |
+| worker (individual) | [work-17](2026-12-12/work-0017-one-page-guide-to-the-phone-app-and-widget-for-t.md) | One-page guide to the phone app and widget for the creator |
+| author (individual) | [work-17](2026-12-12/work-0017-one-page-guide-to-the-phone-app-and-widget-for-t.md) | One-page guide to the phone app and widget for the creator |
+| worker (individual) | [work-18](2026-12-12/work-0018-find-the-cause-and-a-fix-upgrade-1-failed-stagin.md) | Find the cause and a fix: Upgrade #1 failed staging |
+| author (individual) | [work-18](2026-12-12/work-0018-find-the-cause-and-a-fix-upgrade-1-failed-stagin.md) | Find the cause and a fix: Upgrade #1 failed staging |
 | peer reviewer | [work-13](2026-12-11/work-0013-find-the-cause-and-a-fix-devstral-gpu-re-run-2-c.md) | Find the cause and a fix: Devstral GPU re-run #2 (CUDA 13 build flags): no result |
 | peer reviewer | [work-14](2026-12-11/work-0014-find-the-cause-and-a-fix-devstral-gpu-re-run-lla.md) | Find the cause and a fix: Devstral GPU re-run: llama.cpp could not be built with CUDA on Kaggle |
 | checker | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
@@ -59,8 +69,11 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine |
 | checker | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
 | checker | [work-16](2026-12-12/work-0016-make-the-disagreement-record-learn-faster.md) | Make the disagreement record learn faster |
+| peer reviewer | [work-17](2026-12-12/work-0017-one-page-guide-to-the-phone-app-and-widget-for-t.md) | One-page guide to the phone app and widget for the creator |
+| peer reviewer | [work-18](2026-12-12/work-0018-find-the-cause-and-a-fix-upgrade-1-failed-stagin.md) | Find the cause and a fix: Upgrade #1 failed staging |
 | checker | [work-13](2026-12-11/work-0013-find-the-cause-and-a-fix-devstral-gpu-re-run-2-c.md) | Find the cause and a fix: Devstral GPU re-run #2 (CUDA 13 build flags): no result |
 | checker | [work-14](2026-12-11/work-0014-find-the-cause-and-a-fix-devstral-gpu-re-run-lla.md) | Find the cause and a fix: Devstral GPU re-run: llama.cpp could not be built with CUDA on Kaggle |
 | checker | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
@@ -75,6 +88,9 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine |
+| wrote the final version | [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine |
+| checker | [work-18](2026-12-12/work-0018-find-the-cause-and-a-fix-upgrade-1-failed-stagin.md) | Find the cause and a fix: Upgrade #1 failed staging |
 | council seat member | [council-462](2026-12-11/council-0462-the-creator-wants-the-hive-to-debate-the-best-wa.md) | The creator wants the hive to debate the best ways to IMPROVE and MODERNIZE the hive's pho |
 | peer reviewer | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
 | team A (forward) member | [build-4](2026-12-11/build-0004-burst-slingshot-physics-game-core-real-physics-t.md) | Burst: slingshot physics game core (real physics test) |
@@ -97,8 +113,10 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine |
 | checker | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
 | checker | [work-16](2026-12-12/work-0016-make-the-disagreement-record-learn-faster.md) | Make the disagreement record learn faster |
+| checker | [work-18](2026-12-12/work-0018-find-the-cause-and-a-fix-upgrade-1-failed-stagin.md) | Find the cause and a fix: Upgrade #1 failed staging |
 | checker | [work-13](2026-12-11/work-0013-find-the-cause-and-a-fix-devstral-gpu-re-run-2-c.md) | Find the cause and a fix: Devstral GPU re-run #2 (CUDA 13 build flags): no result |
 | checker | [work-14](2026-12-11/work-0014-find-the-cause-and-a-fix-devstral-gpu-re-run-lla.md) | Find the cause and a fix: Devstral GPU re-run: llama.cpp could not be built with CUDA on Kaggle |
 | checker | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
@@ -129,6 +147,9 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine |
+| peer reviewer | [work-17](2026-12-12/work-0017-one-page-guide-to-the-phone-app-and-widget-for-t.md) | One-page guide to the phone app and widget for the creator |
+| peer reviewer | [work-18](2026-12-12/work-0018-find-the-cause-and-a-fix-upgrade-1-failed-stagin.md) | Find the cause and a fix: Upgrade #1 failed staging |
 | council seat member | [council-462](2026-12-11/council-0462-the-creator-wants-the-hive-to-debate-the-best-wa.md) | The creator wants the hive to debate the best ways to IMPROVE and MODERNIZE the hive's pho |
 | worker (individual) | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
 | team A (forward) member | [build-4](2026-12-11/build-0004-burst-slingshot-physics-game-core-real-physics-t.md) | Burst: slingshot physics game core (real physics test) |
@@ -177,10 +198,14 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine |
 | worker (individual) | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
 | author (individual) | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
 | worker (individual) | [work-16](2026-12-12/work-0016-make-the-disagreement-record-learn-faster.md) | Make the disagreement record learn faster |
 | author (individual) | [work-16](2026-12-12/work-0016-make-the-disagreement-record-learn-faster.md) | Make the disagreement record learn faster |
+| checker | [work-17](2026-12-12/work-0017-one-page-guide-to-the-phone-app-and-widget-for-t.md) | One-page guide to the phone app and widget for the creator |
+| wrote the final version | [work-17](2026-12-12/work-0017-one-page-guide-to-the-phone-app-and-widget-for-t.md) | One-page guide to the phone app and widget for the creator |
+| checker | [work-18](2026-12-12/work-0018-find-the-cause-and-a-fix-upgrade-1-failed-stagin.md) | Find the cause and a fix: Upgrade #1 failed staging |
 | worker (individual) | [work-13](2026-12-11/work-0013-find-the-cause-and-a-fix-devstral-gpu-re-run-2-c.md) | Find the cause and a fix: Devstral GPU re-run #2 (CUDA 13 build flags): no result |
 | author (individual) | [work-13](2026-12-11/work-0013-find-the-cause-and-a-fix-devstral-gpu-re-run-2-c.md) | Find the cause and a fix: Devstral GPU re-run #2 (CUDA 13 build flags): no result |
 | worker (individual) | [work-14](2026-12-11/work-0014-find-the-cause-and-a-fix-devstral-gpu-re-run-lla.md) | Find the cause and a fix: Devstral GPU re-run: llama.cpp could not be built with CUDA on Kaggle |
@@ -289,6 +314,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-17](2026-12-12/work-0017-one-page-guide-to-the-phone-app-and-widget-for-t.md) | One-page guide to the phone app and widget for the creator |
 | council seat member | [council-462](2026-12-11/council-0462-the-creator-wants-the-hive-to-debate-the-best-wa.md) | The creator wants the hive to debate the best ways to IMPROVE and MODERNIZE the hive's pho |
 | peer reviewer | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
 | peer reviewer | [work-8](2026-12-11/work-0008-write-a-held-out-test-set-for-the-hive-s-own-tra.md) | Write a held-out test set for the hive's own trained model |
@@ -381,6 +407,11 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| asked for this task | [work-20](2026-12-12/work-0020-find-the-cause-and-a-fix-manus-senior-answer-los.md) | Find the cause and a fix: Manus senior answer lost after spending 18 credits |
+| asked for this task | [work-21](2026-12-12/work-0021-find-the-cause-and-a-fix-activation-failed-micro.md) | Find the cause and a fix: Activation failed microsoft/Phi-4-reasoning: killed by out-of-memory |
+| asked for this task | [work-22](2026-12-12/work-0022-find-the-cause-and-a-fix-activation-failed-micro.md) | Find the cause and a fix: Activation failed microsoft/phi-4: timed out after 60 minutes |
+| asked for this task | [work-23](2026-12-12/work-0023-find-the-cause-and-a-fix-activation-failed-mistr.md) | Find the cause and a fix: Activation failed mistralai/Ministral-3-14B-Reasoning-2512: llama_context: setting new yar |
+| asked for this task | [work-24](2026-12-12/work-0024-find-the-cause-and-a-fix-activation-failed-ibm-g.md) | Find the cause and a fix: Activation failed ibm-granite/granite-8b-code-instruct-128k: no trusted GGUF build found |
 | asked for this task | [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine |
 | asked for this task | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
 | asked for this task | [work-16](2026-12-12/work-0016-make-the-disagreement-record-learn-faster.md) | Make the disagreement record learn faster |

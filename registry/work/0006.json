@@ -4,7 +4,7 @@
  "brief": "Claude implemented this on 2026-12-11 (hive/manus.py message_content): material over 15,000 characters now goes whole as an attached file, per Manus's official API docs (text capped near 5,000 tokens; inline files up to 20 MB). Review the change for anything that could still lose material or cost extra credits, and say how to confirm on the next real long Manus review that Manus read the END of the material (for example, ask it to quote the last line). Judged on: concrete risks with line references, and a verification step that would catch a silent cut.",
  "division": "reasoning",
  "files": [],
- "state": "awaiting_approval",
+ "state": "approved",
  "added_by": "hive:feeder",
  "created": "2026-12-11T06:38:07Z",
  "attempts": [
@@ -68,6 +68,12 @@
    "step": "run",
    "ts": "2026-12-12T02:39:05Z",
    "state": "awaiting_approval"
+  },
+  {
+   "step": "decide",
+   "ts": "2026-12-12T10:01:13Z",
+   "by": "creator",
+   "approved": true
   }
  ],
  "ledger_id": 407,
@@ -99,5 +105,11 @@
   "final": "claude"
  },
  "final": "(No improvements needed; the Gemini review is excellent as is. Proceed with the implementation of the recommended fixes.)",
- "final_by": "gemini-3.1-flash-lite-preview"
+ "final_by": "gemini-3.1-flash-lite-preview",
+ "final_review": {
+  "decided_by_creator": true,
+  "claude_manus": "not cleared: work:6 needs a final review with Manus first (python -m hive.final_review open ...)"
+ },
+ "decided_by": "creator",
+ "decision_note": "Approved by the creator from the phone"
 }

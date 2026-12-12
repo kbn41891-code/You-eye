@@ -9409,8 +9409,8 @@ print(f"CUDA enabled: {llama_cpp.GGML_CUDA}")
 | Record | work-2 |
 | Type | Work task |
 | Started | 2026-12-10T22:55:02Z |
-| Active on | 2026-12-10, 2026-12-11 |
-| Outcome | awaiting_approval (final version by gemini-3-flash-preview) |
+| Active on | 2026-12-10, 2026-12-11, 2026-12-12 |
+| Outcome | approved (final version by gemini-3-flash-preview) |
 | File | team-memory/2026-12-10/work-0002-resource-research-free-renewable-gpu-compute-and.md |
 
 ### Who took part
@@ -9979,6 +9979,7 @@ Claude's check: several claims are invented or wrong and none may enter the regi
 - 2026-12-10T23:10:40Z: run state=awaiting_approval
 - 2026-12-10T23:10:57Z: sent_back by=claude
 - 2026-12-11T00:14:57Z: run state=awaiting_approval
+- 2026-12-12T10:01:13Z: decide by=creator approved=True
 
 
 ---
@@ -9990,8 +9991,8 @@ Claude's check: several claims are invented or wrong and none may enter the regi
 | Record | work-3 |
 | Type | Work task |
 | Started | 2026-12-11T06:38:07Z |
-| Active on | 2026-12-11 |
-| Outcome | awaiting_approval (final version by gemini-3.1-flash-lite) |
+| Active on | 2026-12-11, 2026-12-12 |
+| Outcome | approved (final version by gemini-3.1-flash-lite) |
 | File | team-memory/2026-12-11/work-0003-design-an-always-on-hive-worker-on-free-compute.md |
 
 ### Who took part
@@ -10276,6 +10277,7 @@ Create a free project on [Supabase](https://supabase.com/). Use a simple table `
 ## Timeline
 
 - 2026-12-11T08:17:47Z: run state=awaiting_approval
+- 2026-12-12T10:01:13Z: decide by=creator approved=True
 
 
 ---
@@ -10647,7 +10649,7 @@ image = pipe("prompt", height=768, width=768).images[0]
 | Type | Work task |
 | Started | 2026-12-11T06:38:07Z |
 | Active on | 2026-12-11, 2026-12-12 |
-| Outcome | awaiting_approval (final version by groq:openai/gpt-oss-120b) |
+| Outcome | approved (final version by groq:openai/gpt-oss-120b) |
 | File | team-memory/2026-12-11/work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md |
 
 ### Who took part
@@ -10989,6 +10991,7 @@ and export:
 ## Timeline
 
 - 2026-12-12T02:38:23Z: run state=awaiting_approval
+- 2026-12-12T10:01:13Z: decide by=creator approved=True
 
 
 ---
@@ -11001,7 +11004,7 @@ and export:
 | Type | Work task |
 | Started | 2026-12-11T06:38:07Z |
 | Active on | 2026-12-11, 2026-12-12 |
-| Outcome | awaiting_approval (final version by gemini-3.1-flash-lite-preview) |
+| Outcome | approved (final version by gemini-3.1-flash-lite-preview) |
 | File | team-memory/2026-12-11/work-0006-check-the-fix-that-lets-manus-read-long-material.md |
 
 ### Who took part
@@ -11238,6 +11241,7 @@ ProviderError: gemini: every Gemini model is out of free quota or unavailable (t
 ## Timeline
 
 - 2026-12-12T02:39:05Z: run state=awaiting_approval
+- 2026-12-12T10:01:13Z: decide by=creator approved=True
 
 
 ---

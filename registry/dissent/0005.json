@@ -1,0 +1,41 @@
+{
+ "id": 5,
+ "subject": "work:5:round1",
+ "category": "review:reasoning",
+ "about": "Find the cause and a fix: BADE #1: integration failure foundation:B+top:B",
+ "asked": "2026-12-12T10:01:13Z",
+ "positions": {
+  "gemini-3-flash-preview": {
+   "position": "approve",
+   "at": "2026-12-12T10:01:13Z",
+   "result": "right"
+  },
+  "gemini-3.1-flash-lite": {
+   "position": "approve",
+   "at": "2026-12-12T10:01:13Z",
+   "result": "right"
+  },
+  "gemini-3.1-flash-lite-preview": {
+   "position": "approve",
+   "at": "2026-12-12T10:01:13Z",
+   "result": "right"
+  },
+  "gemini-3.5-flash-lite": {
+   "position": "approve",
+   "at": "2026-12-12T10:01:13Z",
+   "result": "right"
+  },
+  "gemini-3.6-flash": {
+   "position": "approve",
+   "at": "2026-12-12T10:01:13Z",
+   "result": "right"
+  }
+ },
+ "outcome": {
+  "what": "approved",
+  "by": "creator",
+  "evidence": "",
+  "at": "2026-12-12T10:01:13Z"
+ },
+ "disagreement": false
+}

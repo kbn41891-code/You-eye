@@ -1,10 +1,10 @@
 # Team memory index
 
-Newest activity: 2026-12-12. 35 records over 3 days.
+Newest activity: 2026-12-12. 40 records over 3 days.
 
 | Day | Records active | Audit | Whole day |
 |---|---|---|---|
-| 2026-12-12 | 13 | [00-DAILY-AUDIT.md](2026-12-12/00-DAILY-AUDIT.md) | [ALL.md](2026-12-12/ALL.md) |
+| 2026-12-12 | 20 | [00-DAILY-AUDIT.md](2026-12-12/00-DAILY-AUDIT.md) | [ALL.md](2026-12-12/ALL.md) |
 | 2026-12-11 | 22 | [00-DAILY-AUDIT.md](2026-12-11/00-DAILY-AUDIT.md) | [ALL.md](2026-12-11/ALL.md) |
 | 2026-12-10 | 9 | [00-DAILY-AUDIT.md](2026-12-10/00-DAILY-AUDIT.md) | [ALL.md](2026-12-10/ALL.md) |
 
@@ -12,11 +12,16 @@ Newest activity: 2026-12-12. 35 records over 3 days.
 
 | Record | Type | Started | Title | Outcome |
 |---|---|---|---|---|
-| [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Work task | 2026-12-12 | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine | open |
+| [work-20](2026-12-12/work-0020-find-the-cause-and-a-fix-manus-senior-answer-los.md) | Work task | 2026-12-12 | Find the cause and a fix: Manus senior answer lost after spending 18 credits | open |
+| [work-21](2026-12-12/work-0021-find-the-cause-and-a-fix-activation-failed-micro.md) | Work task | 2026-12-12 | Find the cause and a fix: Activation failed microsoft/Phi-4-reasoning: killed by out-of-memory | open |
+| [work-22](2026-12-12/work-0022-find-the-cause-and-a-fix-activation-failed-micro.md) | Work task | 2026-12-12 | Find the cause and a fix: Activation failed microsoft/phi-4: timed out after 60 minutes | open |
+| [work-23](2026-12-12/work-0023-find-the-cause-and-a-fix-activation-failed-mistr.md) | Work task | 2026-12-12 | Find the cause and a fix: Activation failed mistralai/Ministral-3-14B-Reasoning-2512: llama_context: setting new yar | open |
+| [work-24](2026-12-12/work-0024-find-the-cause-and-a-fix-activation-failed-ibm-g.md) | Work task | 2026-12-12 | Find the cause and a fix: Activation failed ibm-granite/granite-8b-code-instruct-128k: no trusted GGUF build found | open |
+| [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Work task | 2026-12-12 | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine | awaiting_approval (final version by gemini-3.5-flash) |
 | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Work task | 2026-12-12 | Find more free, permanent storage for the hive's backups | awaiting_approval (final version by gemini-3.7-flash) |
 | [work-16](2026-12-12/work-0016-make-the-disagreement-record-learn-faster.md) | Work task | 2026-12-12 | Make the disagreement record learn faster | awaiting_approval (final version by gemini-3-flash-preview) |
-| [work-17](2026-12-12/work-0017-one-page-guide-to-the-phone-app-and-widget-for-t.md) | Work task | 2026-12-12 | One-page guide to the phone app and widget for the creator | open |
-| [work-18](2026-12-12/work-0018-find-the-cause-and-a-fix-upgrade-1-failed-stagin.md) | Work task | 2026-12-12 | Find the cause and a fix: Upgrade #1 failed staging | open |
+| [work-17](2026-12-12/work-0017-one-page-guide-to-the-phone-app-and-widget-for-t.md) | Work task | 2026-12-12 | One-page guide to the phone app and widget for the creator | awaiting_approval (final version by groq:openai/gpt-oss-120b) |
+| [work-18](2026-12-12/work-0018-find-the-cause-and-a-fix-upgrade-1-failed-stagin.md) | Work task | 2026-12-12 | Find the cause and a fix: Upgrade #1 failed staging | awaiting_approval (final version by gemini-3-flash-preview) |
 | [work-13](2026-12-11/work-0013-find-the-cause-and-a-fix-devstral-gpu-re-run-2-c.md) | Work task | 2026-12-11 | Find the cause and a fix: Devstral GPU re-run #2 (CUDA 13 build flags): no result | awaiting_approval (final version by gemini-3-flash-preview) |
 | [work-14](2026-12-11/work-0014-find-the-cause-and-a-fix-devstral-gpu-re-run-lla.md) | Work task | 2026-12-11 | Find the cause and a fix: Devstral GPU re-run: llama.cpp could not be built with CUDA on Kaggle | awaiting_approval (final version by gemma-4-31b-it) |
 | [council-462](2026-12-11/council-0462-the-creator-wants-the-hive-to-debate-the-best-wa.md) | Council debate | 2026-12-11 | The creator wants the hive to debate the best ways to IMPROVE and MODERNIZE the hive's pho | answered after 3 round(s) (stopped at the 3-round cap) |
@@ -24,10 +29,10 @@ Newest activity: 2026-12-12. 35 records over 3 days.
 | [upgrade-4](2026-12-11/upgrade-0004-bade-4-burst-slingshot-physics-game-core-real-ph.md) | Code upgrade | 2026-12-11 | BADE #4: Burst: slingshot physics game core (real physics test) | tested |
 | [work-11](2026-12-11/work-0011-find-more-free-ai-model-capacity-bigger-request.md) | Work task | 2026-12-11 | Find more free AI model capacity (bigger request limits, more daily calls) | awaiting_approval (final version by Qwen/Qwen3-4B) |
 | [build-4](2026-12-11/build-0004-burst-slingshot-physics-game-core-real-physics-t.md) | Team build (two teams, one task) | 2026-12-11 | Burst: slingshot physics game core (real physics test) | staged |
-| [work-3](2026-12-11/work-0003-design-an-always-on-hive-worker-on-free-compute.md) | Work task | 2026-12-11 | Design an always-on hive worker on free compute | awaiting_approval (final version by gemini-3.1-flash-lite) |
+| [work-3](2026-12-11/work-0003-design-an-always-on-hive-worker-on-free-compute.md) | Work task | 2026-12-11 | Design an always-on hive worker on free compute | approved (final version by gemini-3.1-flash-lite) |
 | [work-4](2026-12-11/work-0004-find-the-cause-and-a-fix-z-image-turbo-on-kaggle.md) | Work task | 2026-12-11 | Find the cause and a fix: Z-Image-Turbo on Kaggle T4: bfloat16 runs out of GPU memory (768 and 512 px); fp16 gave bl | awaiting_approval (final version by gemini-3.1-flash-lite) |
-| [work-5](2026-12-11/work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md) | Work task | 2026-12-11 | Find the cause and a fix: BADE #1: integration failure foundation:B+top:B | awaiting_approval (final version by groq:openai/gpt-oss-120b) |
-| [work-6](2026-12-11/work-0006-check-the-fix-that-lets-manus-read-long-material.md) | Work task | 2026-12-11 | Check the fix that lets Manus read long material (attached as a file) | awaiting_approval (final version by gemini-3.1-flash-lite-preview) |
+| [work-5](2026-12-11/work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md) | Work task | 2026-12-11 | Find the cause and a fix: BADE #1: integration failure foundation:B+top:B | approved (final version by groq:openai/gpt-oss-120b) |
+| [work-6](2026-12-11/work-0006-check-the-fix-that-lets-manus-read-long-material.md) | Work task | 2026-12-11 | Check the fix that lets Manus read long material (attached as a file) | approved (final version by gemini-3.1-flash-lite-preview) |
 | [work-7](2026-12-11/work-0007-measure-each-free-model-s-real-request-limits.md) | Work task | 2026-12-11 | Measure each free model's real request limits | awaiting_approval (final version by HuggingFaceTB/SmolLM3-3B) |
 | [work-8](2026-12-11/work-0008-write-a-held-out-test-set-for-the-hive-s-own-tra.md) | Work task | 2026-12-11 | Write a held-out test set for the hive's own trained model | awaiting_approval (final version by gemini-3.5-flash) |
 | [work-9](2026-12-11/work-0009-find-training-data-the-hive-may-legally-use-to-k.md) | Work task | 2026-12-11 | Find training data the hive may legally use to keep training | awaiting_approval (final version by gemini-3-flash-preview) |
@@ -38,7 +43,7 @@ Newest activity: 2026-12-12. 35 records over 3 days.
 | [upgrade-2](2026-12-11/upgrade-0002-bade-1-blank-image-detector-for-recruit-image-te.md) | Code upgrade | 2026-12-11 | BADE #1: Blank-image detector for recruit image tests | denied |
 | [build-1](2026-12-11/build-0001-blank-image-detector-for-recruit-image-tests.md) | Team build (two teams, one task) | 2026-12-11 | Blank-image detector for recruit image tests | staged |
 | [debate-2026-12-11-app-modernize](2026-12-11/debate-2026-12-11-app-moder-council-debate-improving-and-modernizing-the-pho.md) | Council debate (saved transcript) | 2026-12-11 | Council debate: improving and modernizing the phone app (2026-12-11) | saved transcript |
-| [work-2](2026-12-10/work-0002-resource-research-free-renewable-gpu-compute-and.md) | Work task | 2026-12-10 | Resource research: free renewable GPU compute and free durable storage (no card, renewing allowances) | awaiting_approval (final version by gemini-3-flash-preview) |
+| [work-2](2026-12-10/work-0002-resource-research-free-renewable-gpu-compute-and.md) | Work task | 2026-12-10 | Resource research: free renewable GPU compute and free durable storage (no card, renewing allowances) | approved (final version by gemini-3-flash-preview) |
 | [work-1](2026-12-10/work-0001-reviewer-guide-for-hive-members.md) | Work task | 2026-12-10 | Reviewer guide for hive members | approved (final version by Qwen/Qwen3.5-9B) |
 | [upgrade-1](2026-12-10/upgrade-0001-add-errored-field-to-recruit-queue-status.md) | Code upgrade | 2026-12-10 | Add 'errored' field to recruit queue status | denied |
 | [council-161](2026-12-10/council-0161-hive-question-plan-our-first-small-2d-browser-ga.md) | Council debate | 2026-12-10 | Hive question: Plan our first small 2D browser game for phones: pick the game idea, the co | answered after 3 round(s) (stopped at the 3-round cap) |
