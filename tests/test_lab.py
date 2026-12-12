@@ -40,7 +40,10 @@ class FakeKaggle:
         raise AssertionError(path)
 
 
-OPEN = lambda url: {"cardData": {"license": "apache-2.0"}}
+def OPEN(url):
+    repo = url.split("/api/models/", 1)[1]
+    base = {"Qwen/Qwen2.5-Math-1.5B-Instruct": "Qwen/Qwen2.5-Math-1.5B"}.get(repo)
+    return {"cardData": {"license": "mit" if "deepseek" in repo else "apache-2.0", "base_model": base}}
 BOARD = {"hive": {"reasoning": [82.1], "coding": [76.9], "research": [92.3], "memory": [62.5], "creativity": [53.3]}}
 
 
@@ -62,11 +65,40 @@ def _answers(spec, good_merged=True):
 
 def test_plan_reasons_about_weak_skills(tmp_path):
     exp = lab.plan_next(BOARD, tmp_path)
-    assert exp["family"] == "qwen2.5-1.5b" and len(exp["parents"]) == 3
+    assert exp["family"] == "qwen2.5-math-1.5b" and len(exp["parents"]) == 2   # never the retired family
     assert "memory (62.5)" in exp["reasoning"] and "creativity" not in exp["reasoning"].split("Method")[0]
     assert abs(sum(p["weight"] for p in exp["parents"]) - 1) < 0.02
     cfg = lab.merge_config(exp)
-    assert "merge_method: ties" in cfg and "base_model: Qwen/Qwen2.5-1.5B" in cfg
+    assert "merge_method: ties" in cfg and "base_model: Qwen/Qwen2.5-Math-1.5B" in cfg
+
+
+def test_parents_from_different_bases_are_refused(tmp_path):
+    exp = lab.plan_next(BOARD, tmp_path)
+    exp["family"], exp["parents"] = "qwen2.5-1.5b", [{"repo": "Qwen/Qwen2.5-1.5B-Instruct", "weight": .5},
+                                                      {"repo": "Qwen/Qwen2.5-Math-1.5B-Instruct", "weight": .5}]
+    lab.save(exp, tmp_path)
+    k = FakeKaggle(lambda s: {})
+    fetch = lambda url: {"cardData": {"license": "apache-2.0", "base_model": {
+        "Qwen/Qwen2.5-1.5B-Instruct": "Qwen/Qwen2.5-1.5B"}.get(url.split("models/")[1], "Qwen/Qwen2.5-Math-1.5B")}}
+    r = lab.push(exp, tmp_path, kaggle=k, fetch=fetch)
+    assert "refused" in r and not k.pushed
+    assert "different bases" in lab.experiments(tmp_path)[0]["refused"]["why"]
+
+
+def test_unreadable_merge_stops_the_trial(tmp_path, monkeypatch):
+    def garbage(spec):
+        out = _answers(spec, good_merged=False)
+        out["replies"]["merged"] = {q: "   ro  ro roex   ro  ro  ro   roex   ro ro ro ro ro ro ro ro ro ro ro ro ro"
+                                    for q in out["replies"]["merged"]}
+        return out
+    k = FakeKaggle(garbage)
+    orig = lab.session_items
+    monkeypatch.setattr(lab, "session_items", lambda seed: (setattr(_answers, "seed", seed), orig(seed))[1])
+    lab.step(store=tmp_path, board=BOARD, kaggle=k, fetch=OPEN)
+    lab.step(store=tmp_path, board=BOARD, kaggle=k, fetch=OPEN)
+    exp = json.loads((tmp_path / "experiments" / "lab-001.json").read_text())
+    assert exp["status"] == "broken" and "unreadable" in exp["verdict"]["call"]
+    assert exp["sessions"][0]["merged_samples"]
 
 
 def test_licence_refusal(tmp_path):
@@ -100,7 +132,7 @@ def test_trial_runs_over_days_then_judges(tmp_path, monkeypatch):
     monkeypatch.setattr(lab, "session_items", spy)
     r = lab.step(store=tmp_path, board=BOARD, kaggle=k, fetch=OPEN)
     assert r["planned"] == "lab-001" and "pushed" in r["push"]
-    assert "Qwen/Qwen2.5-1.5B-Instruct" in k.pushed[0]["text"] and not k.pushed[0]["enableGpu"]
+    assert "DeepSeek-R1-Distill-Qwen-1.5B" in k.pushed[0]["text"] and not k.pushed[0]["enableGpu"]
     assert "ANSWER: " not in k.pushed[0]["text"].split("questions", 1)[1].split("prompt")[0]   # no answers sent
     k.status = "running"
     assert "waiting" in lab.step(store=tmp_path, board=BOARD, kaggle=k, fetch=OPEN)["collect"]

@@ -56,20 +56,29 @@ TRUST_PER_SESSION = 8
 REPEATS = 4                 # consistency: these questions are asked twice with some randomness
 JOB_HOURS = 6
 
-# Parents that can be combined: same architecture, size and tokenizer. "strengths" are what each parent was made
-# for (its card); the lab replaces these guesses with measured results as trials come in.
+# Parents that can be combined: same architecture, size and tokenizer, AND fine-tuned from the same base model
+# (lab-001 showed why: Qwen2.5-1.5B-Instruct, -Math- and -Coder- come from three different bases, and merging their
+# weight changes produced unreadable output). The base each parent came from must be stated by its maker: the
+# model card's base_model field (checked live by `lineage_ok`) or, where the card states it only in its text,
+# LINEAGE below with the source. "strengths" are what each parent was made for; measured results replace them.
 FAMILIES = {
-    "qwen2.5-1.5b": {"base": "Qwen/Qwen2.5-1.5B", "size_b": 1.5, "max_tokens": 700, "parents": {
+    "qwen2.5-math-1.5b": {"base": "Qwen/Qwen2.5-Math-1.5B", "size_b": 1.5, "max_tokens": 2500, "parents": {
+        "Qwen/Qwen2.5-Math-1.5B-Instruct": ["reasoning", "coding"],
+        "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B": ["reasoning", "research"]}},
+    "qwen2.5-math-7b": {"base": "Qwen/Qwen2.5-Math-7B", "size_b": 7, "max_tokens": 2500, "parents": {
+        "Qwen/Qwen2.5-Math-7B-Instruct": ["reasoning", "coding"],
+        "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B": ["reasoning", "research"]}},
+    # lab-001 (kept so its record still reads correctly; never planned again): parents from different bases
+    "qwen2.5-1.5b": {"base": "Qwen/Qwen2.5-1.5B", "size_b": 1.5, "max_tokens": 700, "retired": True, "parents": {
         "Qwen/Qwen2.5-1.5B-Instruct": ["research", "memory"],
         "Qwen/Qwen2.5-Math-1.5B-Instruct": ["reasoning"],
         "Qwen/Qwen2.5-Coder-1.5B-Instruct": ["coding"]}},
-    "qwen3-4b": {"base": "Qwen/Qwen3-4B-Base", "size_b": 4, "max_tokens": 1500, "parents": {
-        "Qwen/Qwen3-4B-Instruct-2507": ["research", "memory", "coding"],
-        "Qwen/Qwen3-4B-Thinking-2507": ["reasoning", "coding"]}},
-    "qwen2.5-7b": {"base": "Qwen/Qwen2.5-7B", "size_b": 7, "max_tokens": 900, "parents": {
-        "Qwen/Qwen2.5-7B-Instruct": ["research", "memory"],
-        "Qwen/Qwen2.5-Math-7B-Instruct": ["reasoning"],
-        "Qwen/Qwen2.5-Coder-7B-Instruct": ["coding"]}},
+}
+LINEAGE = {   # base models stated in the model card's text rather than its base_model field
+    "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B": ("Qwen/Qwen2.5-Math-1.5B",
+                                                  "model card, 'DeepSeek-R1-Distill Models' table: Base Model"),
+    "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B": ("Qwen/Qwen2.5-Math-7B",
+                                                "model card, 'DeepSeek-R1-Distill Models' table: Base Model"),
 }
 METHODS = ["ties", "dare_ties", "slerp", "linear"]
 SKILLS = ["reasoning", "coding", "research", "memory"]   # what a lab session measures by code (creativity needs a
@@ -93,6 +102,33 @@ def _write(p: Path, data):
 
 
 # ---- licences ---------------------------------------------------------------------------------------------------
+def _card(repo: str, fetch=None) -> dict:
+    if fetch is None:
+        import urllib.request
+        def fetch(url):
+            with urllib.request.urlopen(url, timeout=30) as r:
+                return json.loads(r.read())
+    try:
+        return fetch(f"https://huggingface.co/api/models/{repo}") or {}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def lineage_ok(parents: list[str], base: str, fetch=None) -> tuple[bool, dict]:
+    """Every parent must be stated by its maker to come from `base`."""
+    out = {}
+    for r in parents:
+        b = (_card(r, fetch).get("cardData") or {}).get("base_model")
+        b = b[0] if isinstance(b, list) and b else b
+        if b:
+            out[r] = {"base": b, "source": "model card base_model field"}
+        elif r in LINEAGE:
+            out[r] = {"base": LINEAGE[r][0], "source": LINEAGE[r][1]}
+        else:
+            out[r] = {"base": None, "source": "not stated"}
+    return all(v["base"] == base for v in out.values()), out
+
+
 def licence_of(repo: str, fetch=None) -> str | None:
     if fetch is None:
         import urllib.request
@@ -144,7 +180,7 @@ def merge_config(exp: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
-LAYERS = {"qwen2.5-1.5b": 28, "qwen3-4b": 36, "qwen2.5-7b": 28}
+LAYERS = {"qwen2.5-1.5b": 28, "qwen2.5-math-1.5b": 28, "qwen2.5-math-7b": 28}
 
 
 def measured(store: Path = STORE) -> dict:
@@ -181,6 +217,8 @@ def plan_next(board: dict | None, store: Path = STORE, rng: random.Random | None
     tried = {(e["family"], e["method"], tuple(sorted(p["repo"] for p in e["parents"]))) for e in exps}
     options = []
     for fam_name, fam in FAMILIES.items():
+        if fam.get("retired"):
+            continue
         repos = list(fam["parents"])
         combos = [tuple(repos)] + ([tuple(c) for c in _pairs(repos)] if len(repos) > 2 else [])
         for combo in combos:
@@ -370,6 +408,24 @@ def grade_session(items: list[dict], replies: dict) -> dict:
     return out
 
 
+def unreadable(replies: dict) -> float:
+    """Share of a model's replies that are not readable text: the same few fragments repeated, mostly blank space,
+    or very short fragments (tuned on lab-001's real output: 82% flagged for the broken merge, 0-4% for parents)."""
+    texts = [t for t in replies.values() if isinstance(t, str)]
+    if not texts:
+        return 1.0
+
+    def bad(t: str) -> bool:
+        toks = t.split()
+        if not toks:
+            return True
+        distinct = len(set(toks)) / len(toks)
+        blank = sum(c.isspace() for c in t) / len(t)
+        avg = sum(map(len, toks)) / len(toks)
+        return (len(toks) >= 20 and distinct < 0.2) or blank > 0.6 or (len(toks) >= 10 and avg < 2.5 and distinct < 0.5)
+    return sum(map(bad, texts)) / len(texts)
+
+
 def _pool(sessions: list[dict], model: str) -> dict:
     sk: dict[str, list] = {}
     tr = {"right": 0, "asked": 0, "consistent": 0, "repeats": 0}
@@ -451,6 +507,15 @@ def push(exp: dict, store: Path = STORE, kaggle=None, fetch=None) -> dict:
         exp["refused"] = {"why": "a parent's licence does not allow building on it, or could not be confirmed", "licences": lic}
         save(exp, store)
         return {"refused": lic}
+    fam = FAMILIES[exp["family"]]
+    same, lineage = lineage_ok([p["repo"] for p in exp["parents"]], fam["base"], fetch)
+    if not same:
+        exp["status"] = "refused"
+        exp["refused"] = {"why": f"not every parent is stated to come from {fam['base']} (merging different bases "
+                                 "breaks the model)", "lineage": lineage}
+        save(exp, store)
+        return {"refused": lineage}
+    exp["lineage"] = lineage
     seed = int(hashlib.sha256(f"{exp['id']}-{len(exp['sessions'])}-{_now():%Y%m%d}".encode()).hexdigest()[:12], 16)
     items = session_items(seed)
     slug = k.slugify(f"youeye-{exp['id']}-s{len(exp['sessions']) + 1}")
@@ -498,12 +563,19 @@ def collect(store: Path = STORE, kaggle=None) -> dict | None:
         sess["graded"] = grade_session(items, result["replies"])
         sess["sha256"] = result.get("sha256")
         sess["timings"] = result.get("timings")
+        sess["unreadable"] = {m: round(unreadable(r), 2) for m, r in result["replies"].items()}
+        sess["merged_samples"] = [str(t)[:300] for t in list(result["replies"].get("merged", {}).values())[:3]]
         prev = [s.get("sha256", {}).get("merged") for s in exp["sessions"] if s.get("sha256")]
         sess["same_model_as_before"] = (not prev) or prev[0] == (result.get("sha256") or {}).get("merged")
     sess["errors"] = (result or {}).get("errors") or ([] if result else ["no result.json"])
     exp["sessions"].append(sess)
     exp["verdict"] = verdict(exp)
-    if exp["verdict"]["final"]:
+    if (sess.get("unreadable") or {}).get("merged", 0) >= 0.5 and max(
+            (v for k, v in sess["unreadable"].items() if k != "merged"), default=1) < 0.5:
+        exp["status"] = "broken"
+        exp["verdict"]["call"] = ("broken: the merged model's answers were unreadable while its parents' were fine; "
+                                  "trial stopped (no point testing it for five days)")
+    elif exp["verdict"]["final"]:
         exp["status"] = "recommended" if exp["verdict"]["call"].startswith("RECOMMENDED") else "finished"
     elif sum(1 for s in exp["sessions"] if not s.get("graded")) >= 3:
         exp["status"] = "failed to build"
@@ -572,8 +644,13 @@ def notebook(store: Path = STORE) -> str:
               "Merge recipe (mergekit):", "", "```yaml", merge_config(e).rstrip(), "```"]
         if e.get("licences"):
             L.append("\nLicences checked at the source: " + ", ".join(f"{k}: {v}" for k, v in e["licences"].items()))
+        if e.get("lineage"):
+            L.append("\nBase model of each parent (as stated by its maker): "
+                     + ", ".join(f"{k}: {v['base']} ({v['source']})" for k, v in e["lineage"].items()))
         if e.get("refused"):
             L.append(f"\nRefused: {e['refused']['why']}.")
+        if e.get("lesson"):
+            L.append(f"\n**What we learned:** {e['lesson']}")
         v = e.get("verdict") or {}
         if v.get("per_skill"):
             L += ["", "| Skill | Merged | Best parent | Result |", "|---|---|---|---|"]
