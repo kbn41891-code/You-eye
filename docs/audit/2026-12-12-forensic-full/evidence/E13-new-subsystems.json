@@ -1,0 +1,226 @@
+{
+ "gathered": "2026-12-12T06:47:37Z",
+ "registry/reliability/sources.json": {
+  "sources": {
+   "gemini:gemini-3.1-flash-lite": {
+    "spec": "gemini:gemini-3.1-flash-lite",
+    "family": "gemini",
+    "tested": "2026-12-12T03:00:45Z",
+    "seed": 424242,
+    "objective_cases": 24,
+    "accuracy": 0.792,
+    "false_approvals": 2,
+    "false_denials": 3,
+    "unanswered": 0,
+    "consensus_cases": 3,
+    "consensus_agreement": 0.667,
+    "passed": false,
+    "reasons": [
+     "accuracy 0.79 below 0.85",
+     "approved 2 flawed cases (allowed 1)"
+    ],
+    "consensus_check": "pending: only 3 joint Claude-and-Manus verdicts exist (needs 5)",
+    "valid_until": null,
+    "status": "not verified",
+    "canaries": []
+   },
+   "groq:openai/gpt-oss-20b": {
+    "spec": "groq:openai/gpt-oss-20b",
+    "family": "gpt-oss",
+    "tested": "2026-12-12T03:00:58Z",
+    "seed": 424242,
+    "objective_cases": 24,
+    "accuracy": 0.917,
+    "false_approvals": 0,
+    "false_denials": 2,
+    "unanswered": 0,
+    "consensus_cases": 3,
+    "consensus_agreement": 1.0,
+    "passed": true,
+    "reasons": [],
+    "consensus_check": "pending: only 3 joint Claude-and-Manus verdicts exist (needs 5)",
+    "valid_until": "2026-12-26T03:00:58Z",
+    "status": "verified",
+    "canaries": []
+   },
+   "groq:openai/gpt-oss-120b": {
+    "spec": "groq:openai/gpt-oss-120b",
+    "family": "gpt-oss",
+    "tested": "2026-12-12T03:02:44Z",
+    "seed": 424242,
+    "objective_cases": 24,
+    "accuracy": 0.833,
+    "false_approvals": 0,
+    "false_denials": 4,
+    "unanswered": 0,
+    "consensus_cases": 3,
+    "consensus_agreement": 0.333,
+    "passed": false,
+    "reasons": [
+     "accuracy 0.83 below 0.85"
+    ],
+    "consensus_check": "pending: only 3 joint Claude-and-Manus verdicts exist (needs 5)",
+    "valid_until": null,
+    "status": "not verified",
+    "canaries": []
+   },
+   "groq:qwen/qwen3.8-27b": {
+    "spec": "groq:qwen/qwen3.8-27b",
+    "family": "qwen",
+    "tested": "2026-12-12T03:09:10Z",
+    "seed": 424242,
+    "objective_cases": 24,
+    "accuracy": 0.875,
+    "false_approvals": 0,
+    "false_denials": 3,
+    "unanswered": 0,
+    "consensus_cases": 3,
+    "consensus_agreement": 1.0,
+    "passed": true,
+    "reasons": [],
+    "consensus_check": "pending: only 3 joint Claude-and-Manus verdicts exist (needs 5)",
+    "valid_until": "2026-12-26T03:09:10Z",
+    "status": "verified",
+    "canaries": []
+   },
+   "gemini:gemini-3-flash-preview": {
+    "spec": "gemini:gemini-3-flash-preview",
+    "family": "gemini",
+    "tested": "2026-12-12T06:22:07Z",
+    "seed": 1766610071,
+    "objective_cases": 24,
+    "accuracy": 0.042,
+    "false_approvals": 0,
+    "false_denials": 11,
+    "unanswered": 25,
+    "consensus_cases": 3,
+    "consensus_agreement": 0.0,
+    "passed": false,
+    "reasons": [
+     "accuracy 0.04 below 0.85"
+    ],
+    "consensus_check": "pending: only 3 joint Claude-and-Manus verdicts exist (needs 5)",
+    "valid_until": null,
+    "status": "not verified",
+    "canaries": []
+   }
+  }
+ },
+ "registry/dispatch/coordinators.json": {
+  "chosen": "2026-12-12T01:36:45Z",
+  "tested": {
+   "gemini-3.8-flash": {
+    "accuracy": 0.0,
+    "overcommitted": 0,
+    "passed": false
+   },
+   "groq:openai/gpt-oss-20b": {
+    "accuracy": 1.0,
+    "overcommitted": 0,
+    "passed": true
+   },
+   "groq:openai/gpt-oss-120b": {
+    "accuracy": 1.0,
+    "overcommitted": 0,
+    "passed": true
+   },
+   "gemini-3.1-flash-lite": {
+    "accuracy": 1.0,
+    "overcommitted": 0,
+    "passed": true
+   },
+   "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
+    "accuracy": 1.0,
+    "overcommitted": 0,
+    "passed": true
+   },
+   "groq:qwen/qwen3.8-27b": {
+    "accuracy": 0.5,
+    "overcommitted": 0,
+    "passed": false
+   }
+  },
+  "coordinators": [
+   "gemini-3.1-flash-lite",
+   "groq:openai/gpt-oss-20b"
+  ],
+  "stand_in": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free"
+ },
+ "registry/dispatch/status.json": {
+  "at": "2026-12-12T06:21:49Z",
+  "resting": {
+   "gemini-3.8-flash": "2026-12-12T07:11:52Z",
+   "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": "2026-12-12T18:16:32Z",
+   "gemini-3.5-flash": "2026-12-12T07:17:30Z",
+   "gemini-3.6-flash": "2026-12-12T07:18:02Z",
+   "gemini-flash-latest": "2026-12-12T07:20:09Z",
+   "gemini-3.7-flash": "2026-12-12T07:20:46Z"
+  },
+  "github_minutes_left_runner": 1214.0,
+  "github_minutes_used_tests": null,
+  "work_waiting_for_quota": [],
+  "work_open": 3,
+  "recent_plans": {
+   "total": 10,
+   "agreed": 0,
+   "split": 0,
+   "code_corrected": 0
+  },
+  "estimate_accuracy": {}
+ },
+ "registry/manus_duty/state.json": {
+  "pending": null,
+  "last_audit": null,
+  "history": [
+   {
+    "kind": "audit",
+    "ts": "2026-12-12T01:33:00Z",
+    "manus_task": "E6fgqaL5CRJvtThAPBBv2q",
+    "result": "ran out of credits",
+    "credits": 55,
+    "report": "docs/audit/manus/2026-12-12/ATTEMPT-1.md"
+   }
+  ]
+ },
+ "registry/runner/inbox_state.json": {
+  "digest": "b5a95229e649efb5bda5e112dbb86d058851d14b89481530e6bfa4ae4820a85e",
+  "notified_ids": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   16
+  ],
+  "notice": "15 decisions waiting for you \u00b7 11 problems \u00b7 5 done \u00b7 21 updates \u00b7 2 running low",
+  "notice_at": 1797056528.137551
+ },
+ "evals_schedule_tail": [
+  "{\"at\": \"2026-12-11T22:28:43Z\", \"event\": \"ran\", \"run\": \"2026-12-11T2206-manual\", \"tested\": 9, \"waiting\": 16, \"seconds\": 1293.2}",
+  "{\"at\": \"2026-12-12T05:14:01Z\", \"event\": \"missed\", \"day\": \"2026-12-11\", \"slot\": \"afternoon\"}",
+  "{\"at\": \"2026-12-12T05:37:59Z\", \"event\": \"ran\", \"run\": \"2026-12-11-evening\", \"tested\": 11, \"waiting\": 14, \"seconds\": 1438.0}"
+ ],
+ "evals_runs": [
+  "2026-12-11-evening.json",
+  "2026-12-11T2206-manual.json"
+ ],
+ "evals_problems_count": 9,
+ "dispatch_jobs": [],
+ "teachers_registry": [
+  "registry/teachers/teachers.json",
+  "registry/teachers/tryouts/2026-12-11T2252.json",
+  "registry/teachers/tryouts/2026-12-12T0004.json"
+ ],
+ "trials_registry": [
+  "registry/trials/criteria-v1.json"
+ ]
+}

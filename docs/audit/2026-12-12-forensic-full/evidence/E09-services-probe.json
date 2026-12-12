@@ -1,0 +1,202 @@
+{
+ "gathered": "2026-12-12T06:47:37Z",
+ "probe_kaggle": {
+  "capacity": {
+   "gpu_hours_left": 30.0
+  },
+  "expires_at": "2026-12-19T00:00:00Z"
+ },
+ "probe_manus": {
+  "capacity": {
+   "total_credits": 300,
+   "free_credits": 300,
+   "today_allowance": 300,
+   "spent_today": 57
+  }
+ },
+ "probe_gemini": {
+  "key_check": "ok (HTTP 200)",
+  "key_source": "environment"
+ },
+ "probe_groq": {
+  "key_check": "ok (HTTP 200)",
+  "key_source": "proxy"
+ },
+ "probe_openrouter": {
+  "key_check": "ok (HTTP 200)",
+  "key_source": "proxy",
+  "free_model_call": "ok",
+  "free_model": "meta/muse-ember-1.1:free"
+ },
+ "probe_container": {
+  "capacity": {
+   "cpus": 4,
+   "ram_gb": 16.9,
+   "ram_available_gb": 16.2,
+   "disk_free_gb": 8.2,
+   "disk_total_gb": 270.6
+  }
+ },
+ "probe_cooldowns": {},
+ "probe_local_models": {
+  "capacity": {
+   "models": 17,
+   "files": 74,
+   "gb": 44.0
+  }
+ },
+ "probe_hf_storage": {
+  "capacity": {
+   "safe_gb": 100,
+   "used_gb": 0.162,
+   "source": "official docs, 2026-12-09: 100 GB private storage on a free account"
+  }
+ },
+ "probe_github_storage": {
+  "capacity": {
+   "safe_gb": 1,
+   "used_gb": 0.007,
+   "source": "GitHub docs: keep repositories ideally under 1 GB, strongly under 5 GB; files under 100 MB"
+  }
+ },
+ "kaggle_quota": {
+  "pay_to_scale": false,
+  "gpu_hours_left": 30.0,
+  "refresh": "2026-12-19T00:00:00Z"
+ },
+ "kaggle_kernels": {
+  "count": 25,
+  "kernels": [
+   {
+    "ref": "",
+    "lastRunTime": null
+   },
+   {
+    "ref": "",
+    "lastRunTime": null
+   },
+   {
+    "ref": "",
+    "lastRunTime": null
+   },
+   {
+    "ref": "",
+    "lastRunTime": null
+   },
+   {
+    "ref": "",
+    "lastRunTime": null
+   },
+   {
+    "ref": "",
+    "lastRunTime": null
+   },
+   {
+    "ref": "",
+    "lastRunTime": null
+   },
+   {
+    "ref": "",
+    "lastRunTime": null
+   },
+   {
+    "ref": "",
+    "lastRunTime": null
+   },
+   {
+    "ref": "",
+    "lastRunTime": null
+   },
+   {
+    "ref": "",
+    "lastRunTime": null
+   },
+   {
+    "ref": "",
+    "lastRunTime": null
+   },
+   {
+    "ref": "",
+    "lastRunTime": null
+   },
+   {
+    "ref": "",
+    "lastRunTime": null
+   },
+   {
+    "ref": "",
+    "lastRunTime": null
+   },
+   {
+    "ref": "",
+    "lastRunTime": null
+   },
+   {
+    "ref": "",
+    "lastRunTime": null
+   },
+   {
+    "ref": "",
+    "lastRunTime": null
+   },
+   {
+    "ref": "",
+    "lastRunTime": null
+   },
+   {
+    "ref": "",
+    "lastRunTime": null
+   },
+   {
+    "ref": "",
+    "lastRunTime": null
+   },
+   {
+    "ref": "",
+    "lastRunTime": null
+   },
+   {
+    "ref": "",
+    "lastRunTime": null
+   },
+   {
+    "ref": "",
+    "lastRunTime": null
+   },
+   {
+    "ref": "",
+    "lastRunTime": null
+   }
+  ]
+ },
+ "manus_duty_state": {
+  "pending": null,
+  "last_audit": null,
+  "history": [
+   {
+    "kind": "audit",
+    "ts": "2026-12-12T01:33:00Z",
+    "manus_task": "E6fgqaL5CRJvtThAPBBv2q",
+    "result": "ran out of credits",
+    "credits": 55,
+    "report": "docs/audit/manus/2026-12-12/ATTEMPT-1.md"
+   }
+  ]
+ },
+ "manus_spend_log_rows": 12,
+ "manus_spend_total": 468,
+ "resources_registry": [
+  "container        integrated      temp cpus=2, ram_gb=8.3, ram_available_gb=7.4, disk_free_gb=14.7, disk_total_gb=76.9 | renews: a fresh container is built for each session (repository re-cloned; ~/models and .memory are not kept) | expires: unknown",
+  "kaggle-gpu       integrated      temp gpu_hours_left=24.26 | renews: weekly quota refresh | expires: 2026-12-12T00:00:00Z",
+  "hf-datasets      integrated      keep safe_gb=100, used_gb=0.152, source=official docs, 2026-12-09: 100 GB private storage on a free account | renews: permanent free allowance | expires: unknown",
+  "github-repo      integrated      keep safe_gb=1, used_gb=0.007, source=GitHub docs: keep repositories ideally under 1 GB, strongly under 5 GB; files under 100 MB | renews: permanent | expires: unknown",
+  "gemini-free      integrated      temp unknown | renews: daily reset | expires: unknown",
+  "groq-free        integrated      temp unknown | renews: daily/minute reset | expires: unknown",
+  "openrouter-free  integrated      temp unknown | renews: daily reset | expires: unknown",
+  "manus-credits    integrated      temp total_credits=557, free_credits=557, today_allowance=309, spent_today=124 | renews: refresh credits per Manus's plan (amount read live) | expires: unknown",
+  "local-models     integrated      temp models=0, files=0, gb=0.0 | renews: re-download each session | expires: unknown"
+ ],
+ "resources_warnings": [
+  "kaggle-gpu: expired (2026-12-12T00:00:00Z); replacement: none free with comparable GPU found (decision log); CPU in the container as a slow fallback"
+ ]
+}

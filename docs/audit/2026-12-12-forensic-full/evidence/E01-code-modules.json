@@ -1,0 +1,1109 @@
+{
+ "summary": {
+  "gathered": "2026-12-12T06:47:37Z",
+  "head": "84f7c2d",
+  "modules": 69,
+  "lines": 19066,
+  "functions": 992,
+  "without_tests": [
+   "hive/__main__.py",
+   "hive/gemini_check.py",
+   "hive/prompts.py",
+   "hive/record.py",
+   "hive/repair.py",
+   "hive/selfhost_trial.py",
+   "hive/workspace.py",
+   "memory/__main__.py",
+   "scripts/recover.py"
+  ],
+  "test_files": 45,
+  "by_package": {
+   "hive": 54,
+   "memory": 8,
+   "scripts": 1,
+   "storage": 6
+  },
+  "ruff_findings": {
+   "code_only(hive,memory,storage,scripts)": 131,
+   "including_tests": 157,
+   "note": "counted from ruff's 'Found N errors' line; F1 reported 119 for code only"
+  }
+ },
+ "modules": [
+  {
+   "id": "code:hive/__init__.py",
+   "path": "hive/__init__.py",
+   "lines": 0,
+   "functions": 0,
+   "purpose": "",
+   "imports_internal": [],
+   "tests": [],
+   "last_change": "2026-12-09 01:54:41 +0000"
+  },
+  {
+   "id": "code:hive/__main__.py",
+   "path": "hive/__main__.py",
+   "lines": 87,
+   "functions": 3,
+   "purpose": "Command line.",
+   "imports_internal": [
+    "controller",
+    "drill",
+    "gemini_provider",
+    "pool",
+    "providers"
+   ],
+   "tests": [],
+   "last_change": "2026-12-09 05:25:57 +0000"
+  },
+  {
+   "id": "code:hive/anthropic_provider.py",
+   "path": "hive/anthropic_provider.py",
+   "lines": 52,
+   "functions": 3,
+   "purpose": "Claude through the official Anthropic SDK.",
+   "imports_internal": [
+    "providers"
+   ],
+   "tests": [
+    "test_hive.py"
+   ],
+   "last_change": "2026-12-09 01:54:41 +0000"
+  },
+  {
+   "id": "code:hive/apprentice.py",
+   "path": "hive/apprentice.py",
+   "lines": 230,
+   "functions": 8,
+   "purpose": "The hive's own model (the apprentice): lessons from the hive's debates, and its training data.",
+   "imports_internal": [
+    "council",
+    "fit",
+    "knowledge",
+    "ledger"
+   ],
+   "tests": [
+    "test_apprentice.py",
+    "test_kaggle_review.py",
+    "test_research.py"
+   ],
+   "last_change": "2026-12-11 22:05:33 +0000"
+  },
+  {
+   "id": "code:hive/bade.py",
+   "path": "hive/bade.py",
+   "lines": 922,
+   "functions": 44,
+   "purpose": "BADE: bidirectional development. Two teams build the same task from opposite ends and meet at a contract.",
+   "imports_internal": [
+    "council",
+    "inbox",
+    "ledger",
+    "team_memory"
+   ],
+   "tests": [
+    "test_bade.py"
+   ],
+   "last_change": "2026-12-11 21:41:53 +0000"
+  },
+  {
+   "id": "code:hive/controller.py",
+   "path": "hive/controller.py",
+   "lines": 184,
+   "functions": 5,
+   "purpose": "Swarm controller (master concept \u00a76): request -> think tank -> competing builds -> QA ->",
+   "imports_internal": [
+    "providers",
+    "qa",
+    "record",
+    "repair",
+    "tasks",
+    "thinktank",
+    "workspace"
+   ],
+   "tests": [
+    "test_hive.py"
+   ],
+   "last_change": "2026-12-10 21:30:22 +0000"
+  },
+  {
+   "id": "code:hive/council.py",
+   "path": "hive/council.py",
+   "lines": 431,
+   "functions": 15,
+   "purpose": "Hive council: talk to the whole hive, get one coherent answer.",
+   "imports_internal": [
+    "fit",
+    "gemini_provider",
+    "ledger",
+    "policy",
+    "pool",
+    "providers",
+    "research",
+    "team_memory"
+   ],
+   "tests": [
+    "test_council.py",
+    "test_knowledge.py",
+    "test_research.py",
+    "test_seats.py",
+    "test_team_memory.py"
+   ],
+   "last_change": "2026-12-11 21:41:53 +0000"
+  },
+  {
+   "id": "code:hive/dispatch.py",
+   "path": "hive/dispatch.py",
+   "lines": 591,
+   "functions": 28,
+   "purpose": "The hive's two compute coordinators (creator's request 2026-12-12).",
+   "imports_internal": [
+    "evals",
+    "kaggle_gpu",
+    "planner",
+    "runner"
+   ],
+   "tests": [
+    "test_dispatch.py"
+   ],
+   "last_change": "2026-12-12 01:40:03 +0000"
+  },
+  {
+   "id": "code:hive/dissent.py",
+   "path": "hive/dissent.py",
+   "lines": 194,
+   "functions": 12,
+   "purpose": "Disagreement is allowed and kept; outcomes decide, over time, whose judgement to trust more.",
+   "imports_internal": [
+    "ledger"
+   ],
+   "tests": [
+    "test_dissent.py"
+   ],
+   "last_change": "2026-12-11 05:56:12 +0000"
+  },
+  {
+   "id": "code:hive/divisions.py",
+   "path": "hive/divisions.py",
+   "lines": 221,
+   "functions": 13,
+   "purpose": "Hive divisions: members grouped by what they have PROVEN they do well, and who checks whose work.",
+   "imports_internal": [
+    "ledger",
+    "pool",
+    "upgrades"
+   ],
+   "tests": [
+    "test_dispatch.py",
+    "test_divisions.py",
+    "test_work.py"
+   ],
+   "last_change": "2026-12-10 21:25:52 +0000"
+  },
+  {
+   "id": "code:hive/evalbank.py",
+   "path": "hive/evalbank.py",
+   "lines": 386,
+   "functions": 24,
+   "purpose": "Test questions for the hive's training-effectiveness tests (hive/evals.py). Creator's directive 2026-12-11.",
+   "imports_internal": [],
+   "tests": [
+    "test_evals.py",
+    "test_teachers.py"
+   ],
+   "last_change": "2026-12-11 22:05:33 +0000"
+  },
+  {
+   "id": "code:hive/evals.py",
+   "path": "hive/evals.py",
+   "lines": 1383,
+   "functions": 68,
+   "purpose": "Training-effectiveness tests: is the hive really getting better? (creator's directive, 2026-12-11)",
+   "imports_internal": [
+    "ledger",
+    "planner",
+    "pool",
+    "providers",
+    "relay",
+    "teachers"
+   ],
+   "tests": [
+    "test_evals.py"
+   ],
+   "last_change": "2026-12-11 22:51:06 +0000"
+  },
+  {
+   "id": "code:hive/feeder.py",
+   "path": "hive/feeder.py",
+   "lines": 160,
+   "functions": 7,
+   "purpose": "Keep the hive working on itself: the queue is never left empty, and the most important work goes first.",
+   "imports_internal": [
+    "council",
+    "ledger"
+   ],
+   "tests": [
+    "test_feeder.py"
+   ],
+   "last_change": "2026-12-11 06:38:27 +0000"
+  },
+  {
+   "id": "code:hive/final_review.py",
+   "path": "hive/final_review.py",
+   "lines": 314,
+   "functions": 21,
+   "purpose": "Final review: Claude and Manus check the finished work together and debate before anything is approved.",
+   "imports_internal": [
+    "ledger",
+    "manus",
+    "providers"
+   ],
+   "tests": [
+    "test_final_review.py",
+    "test_reliability.py",
+    "test_upgrades.py"
+   ],
+   "last_change": "2026-12-12 01:31:13 +0000"
+  },
+  {
+   "id": "code:hive/fit.py",
+   "path": "hive/fit.py",
+   "lines": 107,
+   "functions": 7,
+   "purpose": "Give a model ALL the information within its limits (creator, 2026-12-10: never cut the minds' answers short).",
+   "imports_internal": [],
+   "tests": [
+    "test_fit.py"
+   ],
+   "last_change": "2026-12-10 17:47:56 +0000"
+  },
+  {
+   "id": "code:hive/gemini_check.py",
+   "path": "hive/gemini_check.py",
+   "lines": 69,
+   "functions": 5,
+   "purpose": "Live check of the creator's Gemini key: one generate call, one Files API round trip,",
+   "imports_internal": [
+    "gemini_provider",
+    "gemini_tiers"
+   ],
+   "tests": [],
+   "last_change": "2026-12-09 04:32:45 +0000"
+  },
+  {
+   "id": "code:hive/gemini_provider.py",
+   "path": "hive/gemini_provider.py",
+   "lines": 140,
+   "functions": 11,
+   "purpose": "Gemini through Google's official `google-genai` SDK (free tier with the creator's AI Studio key).",
+   "imports_internal": [
+    "providers"
+   ],
+   "tests": [
+    "test_gemini_tiers.py"
+   ],
+   "last_change": "2026-12-09 05:25:57 +0000"
+  },
+  {
+   "id": "code:hive/inbox.py",
+   "path": "hive/inbox.py",
+   "lines": 308,
+   "functions": 18,
+   "purpose": "The creator's inbox: hive work waiting for a decision, and the creator's decisions and notes coming back.",
+   "imports_internal": [
+    "ledger",
+    "relay"
+   ],
+   "tests": [
+    "test_inbox.py",
+    "test_resources.py"
+   ],
+   "last_change": "2026-12-11 14:41:07 +0000"
+  },
+  {
+   "id": "code:hive/kaggle_gpu.py",
+   "path": "hive/kaggle_gpu.py",
+   "lines": 491,
+   "functions": 11,
+   "purpose": "Free GPU jobs on Kaggle (2x Tesla T4, about 30 GPU hours a week, renewed weekly, no card).",
+   "imports_internal": [
+    "ledger",
+    "recruit"
+   ],
+   "tests": [
+    "test_kaggle_gpu.py"
+   ],
+   "last_change": "2026-12-11 18:31:43 +0000"
+  },
+  {
+   "id": "code:hive/kaggle_review.py",
+   "path": "hive/kaggle_review.py",
+   "lines": 403,
+   "functions": 12,
+   "purpose": "Batch reviews on Kaggle's free GPU: observers too big or slow for this machine review finished debates.",
+   "imports_internal": [
+    "apprentice",
+    "council",
+    "fit",
+    "kaggle_gpu",
+    "ledger",
+    "policy"
+   ],
+   "tests": [
+    "test_kaggle_review.py"
+   ],
+   "last_change": "2026-12-10 21:30:22 +0000"
+  },
+  {
+   "id": "code:hive/lab.py",
+   "path": "hive/lab.py",
+   "lines": 692,
+   "functions": 32,
+   "purpose": "The hive's AI lab (creator's request 2026-12-11): combine existing open models and their weights, where that is",
+   "imports_internal": [
+    "evals"
+   ],
+   "tests": [
+    "test_lab.py"
+   ],
+   "last_change": "2026-12-12 00:38:07 +0000"
+  },
+  {
+   "id": "code:hive/local_server.py",
+   "path": "hive/local_server.py",
+   "lines": 27,
+   "functions": 1,
+   "purpose": "Run a free local model as an OpenAI-compatible server (llama.cpp), memory-lean.",
+   "imports_internal": [],
+   "tests": [],
+   "last_change": "2026-12-09 02:25:06 +0000"
+  },
+  {
+   "id": "code:hive/manus.py",
+   "path": "hive/manus.py",
+   "lines": 297,
+   "functions": 21,
+   "purpose": "Manus agent API behind a strict spending guard.",
+   "imports_internal": [
+    "ledger",
+    "providers"
+   ],
+   "tests": [
+    "test_manus.py"
+   ],
+   "last_change": "2026-12-12 01:31:13 +0000"
+  },
+  {
+   "id": "code:hive/manus_duty.py",
+   "path": "hive/manus_duty.py",
+   "lines": 404,
+   "functions": 17,
+   "purpose": "Manus working on its own, on the hive's schedule, without Claude (the creator, 2026-12-12).",
+   "imports_internal": [
+    "ledger",
+    "manus",
+    "providers",
+    "relay"
+   ],
+   "tests": [
+    "test_reliability.py"
+   ],
+   "last_change": "2026-12-12 03:49:28 +0000"
+  },
+  {
+   "id": "code:hive/mirror.py",
+   "path": "hive/mirror.py",
+   "lines": 256,
+   "functions": 13,
+   "purpose": "Step 1 of the autonomy plan: a complete copy of the code and its history outside GitHub, checked by restoring it.",
+   "imports_internal": [
+    "backup",
+    "ledger",
+    "store"
+   ],
+   "tests": [
+    "test_mirror.py"
+   ],
+   "last_change": "2026-12-11 06:38:27 +0000"
+  },
+  {
+   "id": "code:hive/onboard.py",
+   "path": "hive/onboard.py",
+   "lines": 182,
+   "functions": 8,
+   "purpose": "Service onboarding: everything after the creator's sign-up is automatic.",
+   "imports_internal": [
+    "hf_backend",
+    "pool"
+   ],
+   "tests": [
+    "test_onboard.py"
+   ],
+   "last_change": "2026-12-10 21:30:22 +0000"
+  },
+  {
+   "id": "code:hive/planner.py",
+   "path": "hive/planner.py",
+   "lines": 376,
+   "functions": 15,
+   "purpose": "Plan before every task or test: check every member's live status, limits and remaining credits, then assign.",
+   "imports_internal": [
+    "council",
+    "pool"
+   ],
+   "tests": [
+    "test_dissent.py",
+    "test_planner.py"
+   ],
+   "last_change": "2026-12-11 07:29:35 +0000"
+  },
+  {
+   "id": "code:hive/policy.py",
+   "path": "hive/policy.py",
+   "lines": 7,
+   "functions": 0,
+   "purpose": "Content rule set by the creator, shared by every hive prompt (council, observers, research, apprentice).",
+   "imports_internal": [],
+   "tests": [],
+   "last_change": "2026-12-10 05:37:59 +0000"
+  },
+  {
+   "id": "code:hive/pool.py",
+   "path": "hive/pool.py",
+   "lines": 302,
+   "functions": 22,
+   "purpose": "AI module pool: find every AI this platform can reach for free, test each one live, and",
+   "imports_internal": [
+    "anthropic_provider",
+    "gemini_provider",
+    "providers"
+   ],
+   "tests": [
+    "test_onboard.py",
+    "test_pool.py"
+   ],
+   "last_change": "2026-12-10 21:30:22 +0000"
+  },
+  {
+   "id": "code:hive/prompts.py",
+   "path": "hive/prompts.py",
+   "lines": 106,
+   "functions": 0,
+   "purpose": "System prompts for each swarm role. Kept in one place so they can be versioned and improved.",
+   "imports_internal": [],
+   "tests": [],
+   "last_change": "2026-12-09 01:54:41 +0000"
+  },
+  {
+   "id": "code:hive/providers.py",
+   "path": "hive/providers.py",
+   "lines": 260,
+   "functions": 13,
+   "purpose": "Model providers and budget tracking.",
+   "imports_internal": [
+    "anthropic_provider",
+    "gemini_provider",
+    "planner"
+   ],
+   "tests": [
+    "test_bade.py",
+    "test_council.py",
+    "test_final_review.py",
+    "test_fit.py",
+    "test_hive.py",
+    "test_kaggle_review.py",
+    "test_research.py",
+    "test_seats.py",
+    "test_trials.py",
+    "test_upgrades.py",
+    "test_work.py"
+   ],
+   "last_change": "2026-12-11 07:26:44 +0000"
+  },
+  {
+   "id": "code:hive/qa.py",
+   "path": "hive/qa.py",
+   "lines": 70,
+   "functions": 9,
+   "purpose": "Python side of automated QA: runs qa_runner.cjs (headless Chromium) and scores results.",
+   "imports_internal": [],
+   "tests": [
+    "test_hive.py"
+   ],
+   "last_change": "2026-12-09 01:54:41 +0000"
+  },
+  {
+   "id": "code:hive/readiness.py",
+   "path": "hive/readiness.py",
+   "lines": 107,
+   "functions": 5,
+   "purpose": "How close is the hive to doing most of the work itself? Claude's running rating (the creator, 2026-12-10).",
+   "imports_internal": [
+    "ledger",
+    "upgrades"
+   ],
+   "tests": [
+    "test_readiness.py"
+   ],
+   "last_change": "2026-12-10 21:13:39 +0000"
+  },
+  {
+   "id": "code:hive/record.py",
+   "path": "hive/record.py",
+   "lines": 56,
+   "functions": 5,
+   "purpose": "Project record (master concept \u00a712): a permanent, append-only log of everything.",
+   "imports_internal": [],
+   "tests": [],
+   "last_change": "2026-12-09 01:54:41 +0000"
+  },
+  {
+   "id": "code:hive/recruit.py",
+   "path": "hive/recruit.py",
+   "lines": 549,
+   "functions": 20,
+   "purpose": "AI recruitment: find candidates at their source, check them, classify them, test the eligible ones.",
+   "imports_internal": [
+    "ledger"
+   ],
+   "tests": [
+    "test_recruit.py"
+   ],
+   "last_change": "2026-12-10 21:30:22 +0000"
+  },
+  {
+   "id": "code:hive/recruit_queue.py",
+   "path": "hive/recruit_queue.py",
+   "lines": 309,
+   "functions": 17,
+   "purpose": "Work through registry/recruitment/queue.json one model at a time (Kaggle runs one GPU job at a time).",
+   "imports_internal": [
+    "inbox",
+    "ledger",
+    "recruit"
+   ],
+   "tests": [
+    "test_recruit.py"
+   ],
+   "last_change": "2026-12-11 13:02:43 +0000"
+  },
+  {
+   "id": "code:hive/referrals.py",
+   "path": "hive/referrals.py",
+   "lines": 228,
+   "functions": 14,
+   "purpose": "Invite programs where BOTH people get a bonus (creator, 2026-12-11): the hive keeps looking for more.",
+   "imports_internal": [
+    "ledger",
+    "providers"
+   ],
+   "tests": [
+    "test_referrals.py"
+   ],
+   "last_change": "2026-12-11 14:41:07 +0000"
+  },
+  {
+   "id": "code:hive/relay.py",
+   "path": "hive/relay.py",
+   "lines": 311,
+   "functions": 16,
+   "purpose": "Secure phone <-> cloud hive relay (no open ports, no new account, no new key for the creator).",
+   "imports_internal": [
+    "council",
+    "knowledge",
+    "ledger",
+    "manus"
+   ],
+   "tests": [
+    "test_inbox.py",
+    "test_relay.py"
+   ],
+   "last_change": "2026-12-11 02:48:12 +0000"
+  },
+  {
+   "id": "code:hive/reliability.py",
+   "path": "hive/reliability.py",
+   "lines": 367,
+   "functions": 17,
+   "purpose": "Reliable checkers besides Claude (the creator, 2026-12-12).",
+   "imports_internal": [
+    "final_review",
+    "ledger",
+    "providers"
+   ],
+   "tests": [
+    "test_reliability.py"
+   ],
+   "last_change": "2026-12-12 03:54:32 +0000"
+  },
+  {
+   "id": "code:hive/repair.py",
+   "path": "hive/repair.py",
+   "lines": 79,
+   "functions": 4,
+   "purpose": "Repair engine and adversarial review (master concept \u00a711, \u00a713).",
+   "imports_internal": [
+    "providers",
+    "qa"
+   ],
+   "tests": [],
+   "last_change": "2026-12-09 01:54:41 +0000"
+  },
+  {
+   "id": "code:hive/research.py",
+   "path": "hive/research.py",
+   "lines": 286,
+   "functions": 14,
+   "purpose": "Independent research for observers (first of all the apprentice): look things up and test code before judging.",
+   "imports_internal": [
+    "policy"
+   ],
+   "tests": [
+    "test_research.py"
+   ],
+   "last_change": "2026-12-10 21:30:22 +0000"
+  },
+  {
+   "id": "code:hive/resources.py",
+   "path": "hive/resources.py",
+   "lines": 644,
+   "functions": 34,
+   "purpose": "Resource division: registry, expiry ledger, continuity, workload planning and research intake.",
+   "imports_internal": [
+    "ledger",
+    "manus",
+    "memory"
+   ],
+   "tests": [
+    "test_resources.py"
+   ],
+   "last_change": "2026-12-11 06:38:27 +0000"
+  },
+  {
+   "id": "code:hive/runner.py",
+   "path": "hive/runner.py",
+   "lines": 343,
+   "functions": 12,
+   "purpose": "Always-on runner: lets the hive keep working between development sessions (GitHub Actions, free minutes).",
+   "imports_internal": [
+    "backends",
+    "hf_backend",
+    "ledger",
+    "store"
+   ],
+   "tests": [
+    "test_runner.py"
+   ],
+   "last_change": "2026-12-12 03:49:28 +0000"
+  },
+  {
+   "id": "code:hive/seats.py",
+   "path": "hive/seats.py",
+   "lines": 352,
+   "functions": 22,
+   "purpose": "Hive seats: local models as hive members, observer evaluation and promotion (spec 04 \u00a7\u00a78-9;",
+   "imports_internal": [
+    "fit",
+    "providers"
+   ],
+   "tests": [
+    "test_apprentice.py",
+    "test_seats.py"
+   ],
+   "last_change": "2026-12-11 21:41:53 +0000"
+  },
+  {
+   "id": "code:hive/selfhost_trial.py",
+   "path": "hive/selfhost_trial.py",
+   "lines": 194,
+   "functions": 6,
+   "purpose": "Can a model the hive runs itself take a seat that free hosted models hold today?",
+   "imports_internal": [
+    "ledger"
+   ],
+   "tests": [],
+   "last_change": "2026-12-11 04:35:52 +0000"
+  },
+  {
+   "id": "code:hive/specialists.py",
+   "path": "hive/specialists.py",
+   "lines": 140,
+   "functions": 6,
+   "purpose": "Specialist activation tests that run on this machine's CPU (no GPU), recorded like any recruit.",
+   "imports_internal": [
+    "ledger",
+    "recruit"
+   ],
+   "tests": [
+    "test_specialists.py"
+   ],
+   "last_change": "2026-12-10 21:30:22 +0000"
+  },
+  {
+   "id": "code:hive/tasks.py",
+   "path": "hive/tasks.py",
+   "lines": 82,
+   "functions": 3,
+   "purpose": "Parallel task execution with failure and stall reassignment (master concept \u00a76, \u00a710).",
+   "imports_internal": [
+    "providers"
+   ],
+   "tests": [
+    "test_hive.py"
+   ],
+   "last_change": "2026-12-10 21:30:22 +0000"
+  },
+  {
+   "id": "code:hive/teachers.py",
+   "path": "hive/teachers.py",
+   "lines": 601,
+   "functions": 30,
+   "purpose": "The hive's teachers (creator's request 2026-12-11): the two most capable open, unrestricted models that prove they",
+   "imports_internal": [
+    "evals"
+   ],
+   "tests": [
+    "test_teachers.py"
+   ],
+   "last_change": "2026-12-12 01:40:03 +0000"
+  },
+  {
+   "id": "code:hive/team_memory.py",
+   "path": "hive/team_memory.py",
+   "lines": 458,
+   "functions": 26,
+   "purpose": "Team memory: a daily, indexed audit of ALL the hive's work, written so the creator can check it and copy it.",
+   "imports_internal": [
+    "ledger"
+   ],
+   "tests": [
+    "test_team_memory.py"
+   ],
+   "last_change": "2026-12-11 22:40:56 +0000"
+  },
+  {
+   "id": "code:hive/thinktank.py",
+   "path": "hive/thinktank.py",
+   "lines": 77,
+   "functions": 4,
+   "purpose": "Think tank (master concept \u00a77): independent proposals -> cross-critique -> synthesis.",
+   "imports_internal": [
+    "providers",
+    "tasks"
+   ],
+   "tests": [
+    "test_hive.py"
+   ],
+   "last_change": "2026-12-09 01:54:41 +0000"
+  },
+  {
+   "id": "code:hive/trials.py",
+   "path": "hive/trials.py",
+   "lines": 321,
+   "functions": 11,
+   "purpose": "Independent evaluation council and the hive independence trials (creator directive 2026-12-11).",
+   "imports_internal": [
+    "council",
+    "inbox",
+    "ledger",
+    "manus"
+   ],
+   "tests": [
+    "test_trials.py"
+   ],
+   "last_change": "2026-12-11 13:01:15 +0000"
+  },
+  {
+   "id": "code:hive/upgrades.py",
+   "path": "hive/upgrades.py",
+   "lines": 530,
+   "functions": 20,
+   "purpose": "Hive self-upgrades: the hive proposes changes to its own code; Claude reviews and approves or denies them.",
+   "imports_internal": [
+    "council",
+    "inbox",
+    "ledger",
+    "team_memory",
+    "work"
+   ],
+   "tests": [
+    "test_dispatch.py",
+    "test_identity_vault.py",
+    "test_lab.py",
+    "test_teachers.py",
+    "test_upgrades.py"
+   ],
+   "last_change": "2026-12-12 01:31:13 +0000"
+  },
+  {
+   "id": "code:hive/work.py",
+   "path": "hive/work.py",
+   "lines": 465,
+   "functions": 25,
+   "purpose": "The hive's work queue: project tasks done by the hive, checked by the hive, approved or denied by Claude.",
+   "imports_internal": [
+    "inbox",
+    "ledger",
+    "policy",
+    "providers",
+    "teachers",
+    "team_memory"
+   ],
+   "tests": [
+    "test_dispatch.py",
+    "test_evals.py",
+    "test_feeder.py",
+    "test_identity_vault.py",
+    "test_inbox.py",
+    "test_reliability.py",
+    "test_teachers.py",
+    "test_work.py"
+   ],
+   "last_change": "2026-12-12 01:31:13 +0000"
+  },
+  {
+   "id": "code:hive/workspace.py",
+   "path": "hive/workspace.py",
+   "lines": 47,
+   "functions": 6,
+   "purpose": "Project workspace: a git repository per project (master concept \u00a712, version control).",
+   "imports_internal": [],
+   "tests": [],
+   "last_change": "2026-12-09 01:54:41 +0000"
+  },
+  {
+   "id": "code:memory/__init__.py",
+   "path": "memory/__init__.py",
+   "lines": 5,
+   "functions": 0,
+   "purpose": "",
+   "imports_internal": [
+    "embed",
+    "memory"
+   ],
+   "tests": [],
+   "last_change": "2026-12-09 06:30:19 +0000"
+  },
+  {
+   "id": "code:memory/__main__.py",
+   "path": "memory/__main__.py",
+   "lines": 105,
+   "functions": 2,
+   "purpose": "Shared memory command line.",
+   "imports_internal": [
+    "gemini_tiers",
+    "knowledge",
+    "ledger"
+   ],
+   "tests": [],
+   "last_change": "2026-12-10 17:23:05 +0000"
+  },
+  {
+   "id": "code:memory/backup.py",
+   "path": "memory/backup.py",
+   "lines": 348,
+   "functions": 16,
+   "purpose": "Backups with verified restoration (audit finding B-1, creator requirement 9).",
+   "imports_internal": [
+    "backends",
+    "hf_backend",
+    "ledger",
+    "store"
+   ],
+   "tests": [
+    "test_backup.py",
+    "test_runner.py"
+   ],
+   "last_change": "2026-12-11 01:55:11 +0000"
+  },
+  {
+   "id": "code:memory/embed.py",
+   "path": "memory/embed.py",
+   "lines": 102,
+   "functions": 8,
+   "purpose": "Text embedders for semantic memory.",
+   "imports_internal": [
+    "gemini_provider"
+   ],
+   "tests": [
+    "test_memory.py"
+   ],
+   "last_change": "2026-12-09 05:25:57 +0000"
+  },
+  {
+   "id": "code:memory/gemini_tiers.py",
+   "path": "memory/gemini_tiers.py",
+   "lines": 330,
+   "functions": 32,
+   "purpose": "Gemini as AI-readable memory tiers (docs/storage/expansion-plan.md).",
+   "imports_internal": [
+    "gemini_provider",
+    "memory",
+    "providers"
+   ],
+   "tests": [
+    "test_gemini_tiers.py"
+   ],
+   "last_change": "2026-12-10 18:59:40 +0000"
+  },
+  {
+   "id": "code:memory/knowledge.py",
+   "path": "memory/knowledge.py",
+   "lines": 150,
+   "functions": 10,
+   "purpose": "The hive's knowledge base: everything every AI in the system has done, in one place (creator, 2026-12-10).",
+   "imports_internal": [],
+   "tests": [
+    "test_knowledge.py"
+   ],
+   "last_change": "2026-12-10 17:23:05 +0000"
+  },
+  {
+   "id": "code:memory/ledger.py",
+   "path": "memory/ledger.py",
+   "lines": 339,
+   "functions": 23,
+   "purpose": "Canonical ledger: the platform's permanent, append-only record (audit 2026-12-09, stage 1).",
+   "imports_internal": [],
+   "tests": [
+    "test_apprentice.py",
+    "test_backup.py",
+    "test_evals.py",
+    "test_feeder.py",
+    "test_final_review.py",
+    "test_inbox.py",
+    "test_kaggle_review.py",
+    "test_knowledge.py",
+    "test_ledger.py",
+    "test_manus.py",
+    "test_planner.py",
+    "test_readiness.py",
+    "test_recruit.py",
+    "test_referrals.py",
+    "test_reliability.py",
+    "test_research.py",
+    "test_resources.py",
+    "test_runner.py",
+    "test_seats.py",
+    "test_team_memory.py",
+    "test_trials.py",
+    "test_upgrades.py",
+    "test_work.py"
+   ],
+   "last_change": "2026-12-12 03:03:32 +0000"
+  },
+  {
+   "id": "code:memory/memory.py",
+   "path": "memory/memory.py",
+   "lines": 326,
+   "functions": 23,
+   "purpose": "Persistent shared AI memory (spec 02 \u00a7\u00a75-6, Phase 4).",
+   "imports_internal": [
+    "embed",
+    "hf_backend"
+   ],
+   "tests": [
+    "test_backup.py",
+    "test_council.py",
+    "test_gemini_tiers.py",
+    "test_knowledge.py",
+    "test_memory.py",
+    "test_research.py",
+    "test_runner.py"
+   ],
+   "last_change": "2026-12-09 06:30:19 +0000"
+  },
+  {
+   "id": "code:scripts/recover.py",
+   "path": "scripts/recover.py",
+   "lines": 174,
+   "functions": 10,
+   "purpose": "Step 2 of the autonomy plan: rebuild the hive on a bare machine from its backups alone, without GitHub.",
+   "imports_internal": [],
+   "tests": [],
+   "last_change": "2026-12-11 06:38:27 +0000"
+  },
+  {
+   "id": "code:storage/__init__.py",
+   "path": "storage/__init__.py",
+   "lines": 8,
+   "functions": 0,
+   "purpose": "Storage and memory subsystem (spec: specs/02-storage-memory-local-first.md).",
+   "imports_internal": [
+    "backends",
+    "store"
+   ],
+   "tests": [],
+   "last_change": "2026-12-09 01:04:20 +0000"
+  },
+  {
+   "id": "code:storage/backends.py",
+   "path": "storage/backends.py",
+   "lines": 187,
+   "functions": 26,
+   "purpose": "Storage back ends: the places bytes can live.",
+   "imports_internal": [],
+   "tests": [
+    "test_git_backend.py",
+    "test_hf_backend.py",
+    "test_runner.py"
+   ],
+   "last_change": "2026-12-09 01:04:20 +0000"
+  },
+  {
+   "id": "code:storage/capacity.py",
+   "path": "storage/capacity.py",
+   "lines": 97,
+   "functions": 5,
+   "purpose": "Capacity report (storage spec section 16).",
+   "imports_internal": [],
+   "tests": [
+    "test_storage.py"
+   ],
+   "last_change": "2026-12-09 01:04:20 +0000"
+  },
+  {
+   "id": "code:storage/git_backend.py",
+   "path": "storage/git_backend.py",
+   "lines": 141,
+   "functions": 12,
+   "purpose": "Remote object storage in a git repository the platform already has access to.",
+   "imports_internal": [
+    "backends"
+   ],
+   "tests": [
+    "test_git_backend.py"
+   ],
+   "last_change": "2026-12-09 02:53:23 +0000"
+  },
+  {
+   "id": "code:storage/hf_backend.py",
+   "path": "storage/hf_backend.py",
+   "lines": 107,
+   "functions": 9,
+   "purpose": "Remote object storage in a private Hugging Face dataset repository (free tier).",
+   "imports_internal": [
+    "backends"
+   ],
+   "tests": [
+    "test_hf_backend.py"
+   ],
+   "last_change": "2026-12-09 06:30:19 +0000"
+  },
+  {
+   "id": "code:storage/store.py",
+   "path": "storage/store.py",
+   "lines": 449,
+   "functions": 33,
+   "purpose": "Central object store: one interface over every back end.",
+   "imports_internal": [
+    "backends"
+   ],
+   "tests": [
+    "test_backup.py",
+    "test_storage.py"
+   ],
+   "last_change": "2026-12-09 05:25:57 +0000"
+  }
+ ]
+}

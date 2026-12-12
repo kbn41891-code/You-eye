@@ -1,0 +1,399 @@
+{
+ "gathered": "2026-12-12T06:48:58Z",
+ "local_session_copy": {
+  "entries": 502,
+  "verify": {
+   "ok": true,
+   "entries": 502,
+   "head": "7cac86d7af547e075210a5339544ea0f486242aaa4c2f43f91d850a75e533c6c",
+   "sqlite_integrity": "ok"
+  },
+  "first": "2026-12-09T00:00:00Z",
+  "last": "2026-12-12T03:51:23Z",
+  "by_kind": {
+   "decision": 42,
+   "requirement": 16,
+   "audit_finding": 8,
+   "evidence": 147,
+   "status_change": 29,
+   "permission": 36,
+   "backup": 27,
+   "restore_check": 27,
+   "solution": 1,
+   "correction": 11,
+   "contribution": 49,
+   "failure": 19,
+   "note": 27,
+   "resource_use": 38,
+   "experiment": 15,
+   "code_change": 4,
+   "rejection": 2,
+   "disagreement": 3,
+   "approval": 1
+  },
+  "by_day": {
+   "2026-12-09": 53,
+   "2026-12-10": 255,
+   "2026-12-11": 161,
+   "2026-12-12": 33
+  },
+  "recorded_late_ids": [
+   496,
+   497,
+   498,
+   499
+  ],
+  "grafted_ids": [
+   492
+  ],
+  "head": "7cac86d7af547e075210a5339544ea0f486242aaa4c2f43f91d850a75e533c6c",
+  "last_20": [
+   {
+    "id": 483,
+    "ts": "2026-12-12T02:44:24Z",
+    "kind": "restore_check",
+    "actor": "restore-check",
+    "title": "Code copy restored and matched"
+   },
+   {
+    "id": 484,
+    "ts": "2026-12-12T02:44:24Z",
+    "kind": "status_change",
+    "actor": "restore-check",
+    "title": "Code copy outside GitHub: 227 commits, 7 branches/tags -> verified"
+   },
+   {
+    "id": 485,
+    "ts": "2026-12-12T02:44:31Z",
+    "kind": "backup",
+    "actor": "backup",
+    "title": "Backup: 6 files, 3 unchanged"
+   },
+   {
+    "id": 486,
+    "ts": "2026-12-12T02:44:31Z",
+    "kind": "restore_check",
+    "actor": "restore-check",
+    "title": "All copies restored and matched"
+   },
+   {
+    "id": 487,
+    "ts": "2026-12-12T02:44:31Z",
+    "kind": "status_change",
+    "actor": "restore-check",
+    "title": "Backup: 6 files, 3 unchanged -> verified"
+   },
+   {
+    "id": 488,
+    "ts": "2026-12-12T02:45:15Z",
+    "kind": "evidence",
+    "actor": "resources",
+    "title": "Continuity check: 1 at risk"
+   },
+   {
+    "id": 489,
+    "ts": "2026-12-12T02:45:19Z",
+    "kind": "backup",
+    "actor": "backup",
+    "title": "Backup: 2 files, 7 unchanged"
+   },
+   {
+    "id": 490,
+    "ts": "2026-12-12T02:45:19Z",
+    "kind": "restore_check",
+    "actor": "restore-check",
+    "title": "All copies restored and matched"
+   },
+   {
+    "id": 491,
+    "ts": "2026-12-12T02:45:19Z",
+    "kind": "status_change",
+    "actor": "restore-check",
+    "title": "Backup: 2 files, 7 unchanged -> verified"
+   },
+   {
+    "id": 492,
+    "ts": "2026-12-12T01:36:40Z",
+    "kind": "decision",
+    "actor": "dispatch",
+    "title": "Compute coordinators chosen by test: groq:openai/gpt-oss-20b, gemini-3.1-flash-lite"
+   },
+   {
+    "id": 493,
+    "ts": "2026-12-12T03:50:36Z",
+    "kind": "backup",
+    "actor": "backup",
+    "title": "Backup: 6 files, 16 unchanged"
+   },
+   {
+    "id": 494,
+    "ts": "2026-12-12T03:50:36Z",
+    "kind": "restore_check",
+    "actor": "restore-check",
+    "title": "All copies restored and matched"
+   },
+   {
+    "id": 495,
+    "ts": "2026-12-12T03:50:36Z",
+    "kind": "status_change",
+    "actor": "restore-check",
+    "title": "Backup: 6 files, 16 unchanged -> verified"
+   },
+   {
+    "id": 496,
+    "ts": "2026-12-12T03:00:45Z",
+    "kind": "experiment",
+    "actor": "reliability",
+    "title": "Reliability test gemini:gemini-3.1-flash-lite: not verified (accuracy 0.792, 2 flawed approved)"
+   },
+   {
+    "id": 497,
+    "ts": "2026-12-12T03:00:58Z",
+    "kind": "experiment",
+    "actor": "reliability",
+    "title": "Reliability test groq:openai/gpt-oss-20b: verified (accuracy 0.917, 0 flawed approved)"
+   },
+   {
+    "id": 498,
+    "ts": "2026-12-12T03:02:44Z",
+    "kind": "experiment",
+    "actor": "reliability",
+    "title": "Reliability test groq:openai/gpt-oss-120b: not verified (accuracy 0.833, 0 flawed approved)"
+   },
+   {
+    "id": 499,
+    "ts": "2026-12-12T03:09:10Z",
+    "kind": "experiment",
+    "actor": "reliability",
+    "title": "Reliability test groq:qwen/qwen3.8-27b: verified (accuracy 0.875, 0 flawed approved)"
+   },
+   {
+    "id": 500,
+    "ts": "2026-12-12T03:51:23Z",
+    "kind": "backup",
+    "actor": "backup",
+    "title": "Backup: 2 files, 20 unchanged"
+   },
+   {
+    "id": 501,
+    "ts": "2026-12-12T03:51:23Z",
+    "kind": "restore_check",
+    "actor": "restore-check",
+    "title": "All copies restored and matched"
+   },
+   {
+    "id": 502,
+    "ts": "2026-12-12T03:51:23Z",
+    "kind": "status_change",
+    "actor": "restore-check",
+    "title": "Backup: 2 files, 20 unchanged -> verified"
+   }
+  ],
+  "integrity": "ok"
+ },
+ "offsite_index": {
+  "records": 24,
+  "ledger_record_time": "",
+  "ledger_fingerprint": {
+   "integrity": "ok",
+   "ledger_chain_ok": true,
+   "ledger_head": "25771d016434e7943e0bb10579beb4ad3238ef3c63ecaeb362510d7cac894d95",
+   "tables": {
+    "entries": 525
+   },
+   "type": "sqlite"
+  }
+ },
+ "offsite_copy": {
+  "entries": 525,
+  "verify": {
+   "ok": true,
+   "entries": 525,
+   "head": "25771d016434e7943e0bb10579beb4ad3238ef3c63ecaeb362510d7cac894d95",
+   "sqlite_integrity": "ok"
+  },
+  "first": "2026-12-09T00:00:00Z",
+  "last": "2026-12-12T06:24:18Z",
+  "by_kind": {
+   "decision": 42,
+   "requirement": 16,
+   "audit_finding": 8,
+   "evidence": 155,
+   "status_change": 32,
+   "permission": 36,
+   "backup": 30,
+   "restore_check": 30,
+   "solution": 1,
+   "correction": 11,
+   "contribution": 49,
+   "failure": 19,
+   "note": 32,
+   "resource_use": 38,
+   "experiment": 16,
+   "code_change": 4,
+   "rejection": 2,
+   "disagreement": 3,
+   "approval": 1
+  },
+  "by_day": {
+   "2026-12-09": 53,
+   "2026-12-10": 255,
+   "2026-12-11": 161,
+   "2026-12-12": 56
+  },
+  "recorded_late_ids": [
+   496,
+   497,
+   498,
+   499
+  ],
+  "grafted_ids": [
+   492
+  ],
+  "head": "25771d016434e7943e0bb10579beb4ad3238ef3c63ecaeb362510d7cac894d95",
+  "last_20": [
+   {
+    "id": 506,
+    "ts": "2026-12-12T06:11:50Z",
+    "kind": "note",
+    "actor": "hive:feeder",
+    "title": "Work task #17 (writing): One-page guide to the phone app and widget for the creator"
+   },
+   {
+    "id": 507,
+    "ts": "2026-12-12T06:11:50Z",
+    "kind": "note",
+    "actor": "hive:feeder",
+    "title": "Work task #18 (reasoning): Find the cause and a fix: Upgrade #1 failed staging"
+   },
+   {
+    "id": 508,
+    "ts": "2026-12-12T06:11:51Z",
+    "kind": "note",
+    "actor": "hive:feeder",
+    "title": "Work task #19 (reasoning): Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine"
+   },
+   {
+    "id": 509,
+    "ts": "2026-12-12T06:17:21Z",
+    "kind": "evidence",
+    "actor": "system",
+    "title": "Work task #8 done by the hive, awaiting approval"
+   },
+   {
+    "id": 510,
+    "ts": "2026-12-12T06:18:02Z",
+    "kind": "evidence",
+    "actor": "system",
+    "title": "Work task #9 done by the hive, awaiting approval"
+   },
+   {
+    "id": 511,
+    "ts": "2026-12-12T06:20:09Z",
+    "kind": "evidence",
+    "actor": "system",
+    "title": "Work task #15 done by the hive, awaiting approval"
+   },
+   {
+    "id": 512,
+    "ts": "2026-12-12T06:20:47Z",
+    "kind": "evidence",
+    "actor": "system",
+    "title": "Work task #10 done by the hive, awaiting approval"
+   },
+   {
+    "id": 513,
+    "ts": "2026-12-12T06:21:49Z",
+    "kind": "evidence",
+    "actor": "system",
+    "title": "Work task #16 done by the hive, awaiting approval"
+   },
+   {
+    "id": 514,
+    "ts": "2026-12-12T06:22:07Z",
+    "kind": "experiment",
+    "actor": "reliability",
+    "title": "Reliability test gemini:gemini-3-flash-preview: not verified (accuracy 0.042, 0 flawed approved)"
+   },
+   {
+    "id": 515,
+    "ts": "2026-12-12T06:22:08Z",
+    "kind": "evidence",
+    "actor": "runner",
+    "title": "Runner (github-actions): 5 work tasks"
+   },
+   {
+    "id": 516,
+    "ts": "2026-12-12T06:22:46Z",
+    "kind": "backup",
+    "actor": "mirror",
+    "title": "Code copy outside GitHub: 235 commits, 7 branches/tags"
+   },
+   {
+    "id": 517,
+    "ts": "2026-12-12T06:22:46Z",
+    "kind": "restore_check",
+    "actor": "restore-check",
+    "title": "Code copy restored and matched"
+   },
+   {
+    "id": 518,
+    "ts": "2026-12-12T06:22:46Z",
+    "kind": "status_change",
+    "actor": "restore-check",
+    "title": "Code copy outside GitHub: 235 commits, 7 branches/tags -> verified"
+   },
+   {
+    "id": 519,
+    "ts": "2026-12-12T06:23:21Z",
+    "kind": "backup",
+    "actor": "backup",
+    "title": "Backup: 6 files, 3 unchanged"
+   },
+   {
+    "id": 520,
+    "ts": "2026-12-12T06:23:21Z",
+    "kind": "restore_check",
+    "actor": "restore-check",
+    "title": "All copies restored and matched"
+   },
+   {
+    "id": 521,
+    "ts": "2026-12-12T06:23:21Z",
+    "kind": "status_change",
+    "actor": "restore-check",
+    "title": "Backup: 6 files, 3 unchanged -> verified"
+   },
+   {
+    "id": 522,
+    "ts": "2026-12-12T06:24:15Z",
+    "kind": "evidence",
+    "actor": "resources",
+    "title": "Continuity check: 1 at risk"
+   },
+   {
+    "id": 523,
+    "ts": "2026-12-12T06:24:18Z",
+    "kind": "backup",
+    "actor": "backup",
+    "title": "Backup: 2 files, 7 unchanged"
+   },
+   {
+    "id": 524,
+    "ts": "2026-12-12T06:24:18Z",
+    "kind": "restore_check",
+    "actor": "restore-check",
+    "title": "All copies restored and matched"
+   },
+   {
+    "id": 525,
+    "ts": "2026-12-12T06:24:18Z",
+    "kind": "status_change",
+    "actor": "restore-check",
+    "title": "Backup: 2 files, 7 unchanged -> verified"
+   }
+  ],
+  "integrity": "ok"
+ },
+ "fork_point_local_vs_offsite": 502
+}
