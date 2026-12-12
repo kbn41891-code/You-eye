@@ -10,7 +10,7 @@ underneath it and autonomous research beside it.
 | # | Subsystem | What exists | Status |
 |---|---|---|---|
 | 1 | Experiment Parser | What-If parse (free model -> solver + SI parameters); `lab` experiment files (YAML: inputs with units, uncertainty and source; materials and constants by name); unit conversion with dimension checks | Passed (tests) |
-| 2 | Knowledge Engine | CODATA 2018 constants; handbook material properties with deliberately wide uncertainty and the note "not your sample"; van der Waals data; scholarly search (arXiv, OpenAlex, Crossref, Semantic Scholar) and PubChem as research tools | Passed (live: arXiv, OpenAlex, Crossref, PubChem answered; Semantic Scholar rate-limited keyless) |
+| 2 | Knowledge Engine | CODATA 2018 constants; handbook material properties with deliberately wide uncertainty and the note "not your sample"; van der Waals data; scholarly search (arXiv, OpenAlex, Crossref, Europe PMC, Semantic Scholar) and PubChem as research tools | Passed (live: arXiv, OpenAlex, Crossref, PubChem answered; Semantic Scholar rate-limited keyless) |
 | 3 | Modeling Engine | Linear (GUM) and Monte Carlo (GUM-S1) uncertainty, compared every run (non-linearity flagged); sensitivity shares per input; assumption checks evaluated on the actual numbers | Passed (tests vs analytic results) |
 | 4 | Multiphysics | 24 models answering 14 questions (`python -m lab models`): pendulums, projectiles with drag, settling, pipe flow (Hagen-Poiseuille vs Darcy-Weisbach/Colebrook), flotation, RC circuits, solenoids, cooling with and without radiation, walls with and without surface films, ideal vs van der Waals gas, Arrhenius kinetics, beams (Euler-Bernoulli vs Timoshenko), oscillators (undamped vs damped), circular orbits. New models go in `lab/library/` (rules: `lab/library/CONTRIBUTING.md`); a daily scheduled session adds more | Passed (each model tested against a published value) |
 | 5 | Combination Discovery | Configuration sweeps and golden-section optimisation of any output over any input (e.g. best throwing angle with drag: about 38-40 deg, not 45) | Passed (tests) |
@@ -18,7 +18,7 @@ underneath it and autonomous research beside it.
 | 7 | Multi-AI Research | Council review in What-If (existing); scout screens each paper with two models from different providers, independently, plus a skeptic pass | Passed live with Groq + Gemini (OpenRouter was at its daily quota) |
 | 8 | Predictive Intelligence | Every competing model's prediction with 95 % interval, failed assumptions, model disagreement vs input uncertainty, missing variables listed | Passed (tests) |
 | 9 | Validation Engine | `python -m lab validate ... range=41.2+-0.8:m`: z-scores, verdict (consistent / tension / contradiction), append-only ledger with spec hash and code commit; per-model track record | Passed (tests); no real measurements recorded yet |
-| 10 | Innovation Engine | Scout: a self-growing research agenda (`hive/scout_topics.py`). Once a day a free model proposes new topics from the most promising recent papers and from gaps in the list; each must pass a harm screen, a duplicate check and an arXiv activity check before joining (max 3 a day, 60 active). Productive topics are visited more often; unproductive grown topics rest and get another chance after 60 days; the creator's own topics are permanent. Table: `docs/lab/scout-topics.md`; every change logged in `registry/scout/topic_log.jsonl` | Passed live here (Groq proposed 5, 2 passed the checks); runner: first scout pass passed live with Groq + Gemini |
+| 10 | Innovation Engine | Scout: reads arXiv and Europe PMC (journal articles marked peer reviewed, preprints not; reviews, guidelines and retractions flagged or skipped; only papers from the last 120 days). A self-growing research agenda (`hive/scout_topics.py`). Once a day a free model proposes new topics from the most promising recent papers and from gaps in the list; each must pass a harm screen, a duplicate check and an arXiv activity check before joining (max 3 a day, 60 active). Productive topics are visited more often; unproductive grown topics rest and get another chance after 60 days; the creator's own topics are permanent. Table: `docs/lab/scout-topics.md`; every change logged in `registry/scout/topic_log.jsonl` | Passed live here (Groq proposed 5, 2 passed the checks); runner: first scout pass passed live with Groq + Gemini |
 
 ## Discovery alerts 🔭
 
@@ -31,8 +31,9 @@ underneath it and autonomous research beside it.
 
 ## Honest limits
 
-- The scout reads arXiv, which covers physics, computing, maths and materials well but biology, medicine and
-  chemistry poorly: topics there fail the arXiv activity check. Adding Europe PMC / bioRxiv as sources is the fix.
+- The scout reads arXiv (physics, computing, maths, materials) and Europe PMC (medicine, biology, health: PubMed
+  journals and bioRxiv/medRxiv/Research Square preprints). Chemistry journals outside PubMed (much of ACS, RSC)
+  and engineering journals are covered only where Europe PMC indexes them.
 
 - The models cover a small slice of physics. "Simulating reality" grows one validated model at a time, and only
   real measurements in the ledger show how well it matches the world.

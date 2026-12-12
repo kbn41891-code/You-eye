@@ -196,3 +196,37 @@ def test_scout_screens_records_and_alerts(tmp_path, monkeypatch):
     rep2 = scout.step(60, models=models, notify_topic="yeh-x", get=get, publish=lambda *a: sent.append(a),
                       store=tmp_path / "s", docs=tmp_path / "d")
     assert rep2["new_papers"] == 0   # already seen
+
+
+def test_scout_reads_europe_pmc_with_peer_review_retraction_and_filters():
+    import time as _t
+    from hive import scout
+    today = _t.strftime("%Y-%m-%d", _t.gmtime())
+    long_abs = "We report a randomised controlled trial. " * 10
+    epmc = {"resultList": {"result": [
+        {"id": "1", "source": "MED", "doi": "10.1/x", "title": "Drug A cuts sepsis deaths", "abstractText": long_abs,
+         "firstPublicationDate": today, "pubTypeList": {"pubType": ["Journal Article", "Retracted Publication"]},
+         "journalInfo": {"journal": {"title": "The Lancet"}}},
+        {"id": "PPR9", "source": "PPR", "title": "Li&lt;sub&gt;2&lt;/sub&gt;S cathode", "abstractText": long_abs,
+         "firstPublicationDate": today, "pubTypeList": {"pubType": ["Preprint"]},
+         "bookOrReportDetails": {"publisher": "bioRxiv"}},
+        {"id": "2", "source": "MED", "title": "A review of everything", "abstractText": long_abs,
+         "firstPublicationDate": today, "pubTypeList": {"pubType": ["Review"]}},
+        {"id": "3", "source": "MED", "title": "No abstract here", "abstractText": "",
+         "firstPublicationDate": today, "pubTypeList": {"pubType": ["Journal Article"]}},
+        {"id": "4", "source": "MED", "title": "Old finding", "abstractText": long_abs,
+         "firstPublicationDate": "2020-01-01", "pubTypeList": {"pubType": ["Journal Article"]},
+         "journalInfo": {"journal": {"title": "J"}}}]}}
+    feed = f"""<feed xmlns="http://www.w3.org/2005/Atom"><entry><id>http://arxiv.org/abs/2612.1v1</id>
+      <title>Drug A cuts sepsis deaths</title><summary>dup</summary><published>{today}T00:00:00Z</published></entry></feed>"""
+    get = lambda url: feed.encode() if "arxiv" in url else json.dumps(epmc).encode()
+    papers, errors = scout.fetch_new("sepsis treatment", 4, get=get, max_age_days=120)
+    assert errors == []
+    by_title = {p["title"]: p for p in papers}
+    assert set(by_title) == {"Drug A cuts sepsis deaths", "Li2S cathode"}   # review, no-abstract, old dropped; dup merged
+    li = by_title["Li2S cathode"]
+    assert not li["peer_reviewed"] and "bioRxiv" in li["source"]
+    assert by_title["Drug A cuts sepsis deaths"]["source"] == "arXiv preprint"      # first source wins the merge
+    lancet = scout.europepmc_new("sepsis treatment", 4, get=get)[0]
+    assert lancet["peer_reviewed"] and lancet["retracted"] and "The Lancet" in lancet["source"]
+    assert 'TITLE_ABS:"sepsis"' in scout.epmc_query("sepsis treatment")

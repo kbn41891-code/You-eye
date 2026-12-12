@@ -60,7 +60,7 @@ def test_validate_rules(tmp_path):
     assert "too close" in ag.validate("solid state battery electrolytes", t, ok, NOW)
     assert "harm screen" in ag.validate("nerve agent synthesis", t, ok, NOW)
     assert "too little" in ag.validate("obscure niche phrase", t, lambda q, n: _papers(n=1), NOW)
-    assert "no new arXiv" in ag.validate("stale field topic", t, lambda q, n: _papers(days_old=400), NOW)
+    assert "no new paper" in ag.validate("stale field topic", t, lambda q, n: _papers(days_old=400), NOW)
 
 
 def test_grow_adds_checked_topics_once_a_day_and_logs_rejections(tmp_path):
@@ -100,3 +100,12 @@ def test_grow_respects_the_active_cap(tmp_path, monkeypatch):
     from hive.scout import _ask_json
     assert ag.grow(t, model, screened_log=tmp_path / "s", log=tmp_path / "l", arxiv=lambda q, n: _papers(),
                    ask_json=_ask_json, now=NOW) == []
+
+
+def test_seed_batch_is_added_once_and_skips_near_duplicates(tmp_path):
+    t = ag.load(tmp_path / "x.json", ["antimicrobial resistance phage"], NOW)
+    log = tmp_path / "l.jsonl"
+    assert ag.add_seed_batch(t, 2, ["antimicrobial resistance", "mRNA vaccine"], log, NOW) == ["mRNA vaccine"]
+    assert ag.add_seed_batch(t, 2, ["malaria vaccine"], log, NOW) == []
+    ag.save(tmp_path / "x.json", t)
+    assert ag.load(tmp_path / "x.json", [], NOW)["seed_version"] == 2

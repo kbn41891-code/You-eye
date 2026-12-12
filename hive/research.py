@@ -54,7 +54,7 @@ from .policy import CONTENT_RULE
 RESEARCH_SYSTEM = """You hold an OBSERVER seat in the You-eye hive and can do your own research before you judge.
 Each reply is exactly ONE of these:
 SEARCH: <short query>            (the whole web, plus MDN, Stack Overflow, Hacker News, Wikipedia)
-SCHOLAR: <short query>           (scientific literature: arXiv, OpenAlex, Crossref, Semantic Scholar; citations,
+SCHOLAR: <short query>           (scientific literature: arXiv, OpenAlex, Crossref, Europe PMC, Semantic Scholar; citations,
                                   peer-review status and retractions)
 COMPOUND: <chemical name>        (PubChem: formula, molar mass, structure)
 OPEN: <any web page url>
@@ -129,7 +129,7 @@ def search(query: str, n: int = 3) -> list[dict]:
 
 def scholar(query: str, n: int = 4) -> list[dict]:
     """Scientific literature, all free and keyless: arXiv (preprints), OpenAlex (250M+ works, citation counts,
-    retraction flags), Crossref (DOIs, journals) and Semantic Scholar. Each hit says whether it is peer reviewed
+    retraction flags), Crossref (DOIs, journals), Europe PMC (medicine and biology) and Semantic Scholar. Each hit says whether it is peer reviewed
     as far as the index knows; a preprint is a claim, not established science."""
     q, out = urllib.parse.quote(query[:300]), []
     try:
@@ -164,6 +164,14 @@ def scholar(query: str, n: int = 4) -> list[dict]:
                         "url": "https://doi.org/" + it.get("DOI", ""), "year": str(year or ""),
                         "snippet": f"{it.get('type')}, {(it.get('container-title') or ['?'])[0]}, "
                                    f"cited {it.get('is-referenced-by-count', 0)} times"})
+    except Exception:
+        pass
+    try:   # medicine, biology, health: PubMed journals and bioRxiv/medRxiv preprints
+        from .scout import europepmc_new
+        for p in europepmc_new(query, n):
+            out.append({"source": "Europe PMC" + (" - RETRACTED" if p["retracted"] else ""),
+                        "title": p["title"], "url": p["url"], "year": p["published"][:4],
+                        "snippet": f"{p['source']}; {'peer reviewed' if p['peer_reviewed'] else 'preprint, not peer reviewed'}"})
     except Exception:
         pass
     try:

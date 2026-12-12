@@ -12,8 +12,8 @@ How the list grows (`grow`, at most once every GROW_INTERVAL_H hours):
     scout read in the last 14 days, and proposes new topics: directions next to what looks promising, and important
     areas the list does not cover yet.
   - Each proposal must pass, automatically: a short searchable phrase; not a near-duplicate of any topic (active
-    or resting); the hive's harm screen (hive/whatif.safety_screen); and real activity on arXiv (at least
-    MIN_RECENT papers, the newest within RECENT_DAYS days). Rejections are logged with the reason.
+    or resting); the hive's harm screen (hive/whatif.safety_screen); and real research activity on arXiv or
+    Europe PMC (at least MIN_RECENT papers, the newest within RECENT_DAYS days). Rejections are logged with the reason.
   - At most GROW_PER_DAY are added a day, and never beyond MAX_ACTIVE active topics.
 
 How it is pruned (`rest`): a GROWN topic that was visited at least 4 times, had at least 15 papers screened and
@@ -50,7 +50,8 @@ advances that could benefit humanity and technology: energy, health and medicine
 food, water, transport, space, safety. You see the scout's current topics (with how productive each has been)
 and the most promising papers it found recently. Propose NEW topics worth watching: emerging directions next to
 the promising papers, and important areas the list does not cover yet. Each topic is a short search phrase of
-2 to 5 words that works as an arXiv search and returns focused results (e.g. "sodium-ion battery cathode", not
+2 to 5 words that works as a literature search (arXiv for physics, computing and materials; Europe PMC for
+medicine, biology and health) and returns focused results (e.g. "sodium-ion battery cathode", not
 "batteries" or "a new way to store energy"). Never weapons or other harm. Do not repeat existing topics.
 Reply with JSON only: {"topics": [{"name": "...", "why": "one sentence"}]}, at most {n} topics."""
 
@@ -92,7 +93,24 @@ def load(path: Path, seeds: list[str], now: float | None = None) -> dict:
             out.append(_entry(item, origin, now))
         elif isinstance(item, dict) and item.get("name"):
             out.append(item)
-    return {"version": 2, "note": NOTE, "last_growth": t.get("last_growth", 0.0), "topics": out}
+    return {"version": 2, "note": NOTE, "last_growth": t.get("last_growth", 0.0),
+            "seed_version": t.get("seed_version", 1), "topics": out}
+
+
+def add_seed_batch(t: dict, version: int, names: list[str], log: Path, now: float | None = None) -> list[str]:
+    """Add a batch of new seed topics once (tracked by seed_version), skipping any close to an existing topic."""
+    now = time.time() if now is None else now
+    if t.get("seed_version", 1) >= version:
+        return []
+    added = []
+    for n in names:
+        if not any(similar(n, e["name"]) for e in t["topics"]):
+            t["topics"].append(_entry(n, "seed", now, why=f"seed batch {version}"))
+            added.append(n)
+    t["seed_version"] = version
+    if added:
+        _log(log, {"ts": _now_iso(now), "action": "seeded", "topics": added, "reason": f"seed batch {version}"})
+    return added
 
 
 def save(path: Path, t: dict) -> None:
@@ -200,10 +218,10 @@ def validate(name: str, t: dict, arxiv, now: float | None = None) -> str | None:
     except Exception as ex:  # noqa: BLE001
         return f"arXiv check failed ({type(ex).__name__})"
     if len(papers) < MIN_RECENT:
-        return f"too little research on arXiv ({len(papers)} papers)"
+        return f"too little recent research on arXiv and Europe PMC ({len(papers)} papers)"
     newest = max(calendar.timegm(time.strptime(p["published"], "%Y-%m-%d")) for p in papers if p.get("published"))
     if now - newest > RECENT_DAYS * 86400:
-        return f"no new arXiv paper in {RECENT_DAYS} days"
+        return f"no new paper on arXiv or Europe PMC in {RECENT_DAYS} days"
     return None
 
 
