@@ -193,3 +193,27 @@ def test_slow_checker_runs_out_of_time_and_fails(tmp_path):
     e = reliability.qualify("groq:slow", provider=Slow("deny"), seed=1, path=tmp_path / "s.json",
                             reviews=tmp_path / "r", deadline_s=0.2)
     assert e["status"] == "not verified" and e["unanswered"] > 10
+
+
+def test_results_go_into_a_real_ledger(tmp_path):
+    from memory.ledger import Ledger
+    led = Ledger(tmp_path / "l.sqlite")
+    reliability.qualify("groq:z", provider=Fake("deny"), seed=2, path=tmp_path / "s.json", reviews=tmp_path / "r",
+                        ledger=led)
+    assert led.verify()["entries"] == 1
+
+
+def test_autonomous_review_ledger_entries_are_valid(tmp_path, monkeypatch):
+    from memory.ledger import Ledger
+    led = Ledger(tmp_path / "l.sqlite")
+    wstore, rstore = tmp_path / "work", tmp_path / "reviews"
+    t = work.add("Write a guide", "brief", "writing", store=wstore)
+    t.update(state="awaiting_approval", final="the guide")
+    work.save(t, wstore)
+    srcs = [{"spec": "groq:a", "family": "gpt-oss"}, {"spec": "groq:b", "family": "qwen"}]
+    monkeypatch.setattr(reliability, "canary", lambda spec, provider=None, **k: {"right": True})
+    m = FakeManus("approve")
+    out = manus_duty.start_review(m, t, reviews_store=rstore, providers={s["spec"]: Fake("approve") for s in srcs},
+                                  sources=srcs, ledger=led)
+    manus_duty.finish_review(out, m.collect(out["manus_task"]), reviews_store=rstore, work_store=wstore, ledger=led)
+    assert led.verify()["ok"] and led.verify()["entries"] >= 2

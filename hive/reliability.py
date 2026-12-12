@@ -258,7 +258,7 @@ def qualify(spec: str, *, provider=None, seed: int | None = None, path: Path = S
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({**entry, "results": results}, indent=1, ensure_ascii=False) + "\n")
     if ledger is not None:
-        ledger.add("evaluation", f"Reliability test {spec}: {entry['status']} (accuracy {s['accuracy']}, "
+        ledger.add("experiment", f"Reliability test {spec}: {entry['status']} (accuracy {s['accuracy']}, "
                    f"{s['false_approvals']} flawed approved)", body="; ".join(s["reasons"]) or "passed",
                    division="qa", actor="reliability", actor_type="system", data={"reliability": {
                        k: entry[k] for k in ("spec", "family", "seed", "accuracy", "false_approvals", "passed")}})
