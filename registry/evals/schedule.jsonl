@@ -1,3 +1,5 @@
 {"at": "2026-12-11T22:28:43Z", "event": "ran", "run": "2026-12-11T2206-manual", "tested": 9, "waiting": 16, "seconds": 1293.2}
 {"at": "2026-12-12T05:14:01Z", "event": "missed", "day": "2026-12-11", "slot": "afternoon"}
 {"at": "2026-12-12T05:37:59Z", "event": "ran", "run": "2026-12-11-evening", "tested": 11, "waiting": 14, "seconds": 1438.0}
+{"at": "2026-12-12T12:58:37Z", "event": "missed", "day": "2026-12-11", "slot": "afternoon"}
+{"at": "2026-12-12T13:12:13Z", "event": "ran", "run": "2026-12-12-morning", "tested": 9, "waiting": 14, "seconds": 785.3}
