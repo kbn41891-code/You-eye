@@ -1,0 +1,198 @@
+"""HIVE Experimental Intelligence lab (lab/) and discovery alerts (hive/discovery.py), against known results."""
+import json
+import math
+
+import pytest
+
+from lab import engine, units
+from lab.models import MODELS
+from lab.solvers import agm, golden_max, integrate
+from lab.uncertainty import propagate
+
+
+def test_units_convert_and_refuse_mixed_dimensions():
+    assert units.to_si(25, 0.1, "degC", "K") == pytest.approx((298.15, 0.1))
+    assert units.to_si(212, 1.8, "degF", "K") == pytest.approx((373.15, 1.0))
+    assert units.to_si(3.35, 0.05, "cm", "m") == pytest.approx((0.0335, 0.0005))
+    with pytest.raises(units.UnitError):
+        units.to_si(1, 0, "s", "m")
+
+
+def test_exact_pendulum_matches_elliptic_integral_values():
+    # T/T0 = 2K(sin(theta/2))/pi; at 90 deg K(1/sqrt2) = 1.854075 -> 1.180341 (Abramowitz & Stegun 17.3)
+    x = {"length": 1.0, "g": 9.80665, "amplitude": math.pi / 2}
+    t0 = 2 * math.pi * math.sqrt(1 / 9.80665)
+    assert MODELS["pendulum_exact"].compute(x)["period"] / t0 == pytest.approx(1.180341, rel=1e-6)
+    th = math.radians(20)   # independent check: the series 1 + th^2/16 + 11 th^4/3072 + 173 th^6/737280
+    series = 1 + th ** 2 / 16 + 11 * th ** 4 / 3072 + 173 * th ** 6 / 737280
+    assert 1 / agm(1, math.cos(th / 2)) == pytest.approx(series, rel=1e-6)
+
+
+def test_small_angle_flagged_only_outside_its_range():
+    r = engine.run("pendulum_period", {"length": 1.0, "g": {"constant": "g_n"},
+                                       "amplitude": {"value": 5, "unc": 0, "unit": "deg"}}, mc=False)
+    small = next(m for m in r.models if m.model == "pendulum_small_angle")
+    assert small.valid
+    r = engine.run("pendulum_period", {"length": 1.0, "g": {"constant": "g_n"},
+                                       "amplitude": {"value": 60, "unc": 0, "unit": "deg"}}, mc=False)
+    small = next(m for m in r.models if m.model == "pendulum_small_angle")
+    assert not small.valid and r.best == "pendulum_exact"
+    assert r.spread["period"]["exceeds_uncertainty"]
+
+
+def test_rk4_with_step_halving_reproduces_vacuum_projectile():
+    g, v, a = 9.80665, 20.0, math.radians(30)
+    import numpy as np
+    f = lambda t, s: np.array([s[2], s[3], 0.0, -g])
+    res = integrate(f, [0, 0, v * math.cos(a), v * math.sin(a)], 10, 0.05,
+                    lambda sol: {"range": float(sol.y_event[0])}, event=lambda t, s: s[1], rtol=1e-9)
+    assert res.converged
+    assert res.solution.y_event[0] == pytest.approx(v * v * math.sin(2 * a) / g, rel=1e-9)
+
+
+def test_drag_model_conserves_energy_and_lowers_optimum_angle():
+    raw = {"speed": 30.0, "angle": {"value": 45, "unc": 0, "unit": "deg"}, "height": 0.0, "g": 9.80665,
+           "mass": {"value": 57.7, "unit": "g"}, "radius": {"value": 3.35, "unit": "cm"},
+           "fluid_density": {"material": "air", "property": "density"},
+           "fluid_viscosity": {"material": "air", "property": "viscosity"}, "drag_coefficient": 0.55}
+    r = engine.run("projectile", raw, mc=False)
+    drag = next(m for m in r.models if m.model == "projectile_quadratic_drag")
+    assert all(c["ok"] for c in drag.checks)
+    vac = next(m for m in r.models if m.model == "projectile_vacuum")
+    assert drag.outputs["range"]["value"] < vac.outputs["range"]["value"]
+    assert engine.optimize("projectile_vacuum", raw, "angle", "range", 10, 80, "deg")["optimum"] == pytest.approx(45, abs=1e-3)
+    assert engine.optimize("projectile_quadratic_drag", raw, "angle", "range", 10, 80, "deg")["optimum"] < 43
+
+
+def test_linear_and_monte_carlo_agree_for_a_linear_model():
+    p = propagate(lambda x: {"y": 3 * x["a"] - 2 * x["b"]}, {"a": 1.0, "b": 2.0}, {"a": 0.1, "b": 0.2}, set())
+    expected = math.hypot(0.3, 0.4)
+    assert p["y"].std_linear == pytest.approx(expected, rel=1e-6)
+    assert p["y"].std_mc == pytest.approx(expected, rel=0.05)
+    assert not p["y"].nonlinear
+    assert p["y"].shares["b"] == pytest.approx(0.64, rel=1e-6)
+
+
+def test_stokes_and_schiller_naumann_agree_in_creeping_flow():
+    r = engine.run("settling", {"radius": {"value": 1, "unc": 0, "unit": "mm"},
+                                "sphere_density": {"material": "steel", "property": "density"},
+                                "fluid_density": {"material": "glycerol", "property": "density"},
+                                "fluid_viscosity": {"material": "glycerol", "property": "viscosity"},
+                                "g": {"constant": "g_n"}}, mc=False)
+    assert r.spread["terminal_velocity"]["relative"] < 0.02
+    assert any("container" in v for v in r.missing_variables)
+
+
+def test_rc_energy_balance_and_missing_inputs_reported():
+    r = engine.run("rc_discharge", {"resistance": {"value": 10, "unit": "kohm"}, "capacitance": {"value": 100, "unit": "uF"},
+                                    "v0": 5.0, "time": 1.0}, mc=False)
+    m = r.models[0]
+    assert m.outputs["voltage"]["value"] == pytest.approx(5 * math.exp(-1))
+    assert next(c for c in m.checks if c["kind"] == "conservation")["ok"]
+    r = engine.run("rc_discharge", {"resistance": 10.0, "v0": 5.0, "time": 1.0}, mc=False)
+    assert not r.models[0].ran and r.models[0].missing == ["capacitance"]
+
+
+def test_van_der_waals_vs_ideal_and_biot_check():
+    r = engine.run("gas_pressure", {"gas": "CO2", "moles": 1.0, "volume": {"value": 1, "unit": "L"}, "temperature": 300.0}, mc=False)
+    ideal = next(m for m in r.models if m.model == "gas_ideal")
+    assert ideal.outputs["pressure"]["value"] == pytest.approx(8.314462618 * 300 / 1e-3)
+    assert not ideal.valid
+    copper = {k: {"material": "copper", "property": p} for k, p in
+              (("density", "density"), ("specific_heat", "specific_heat"), ("conductivity", "conductivity"))}
+    r = engine.run("cooling", {**copper, "radius": {"value": 1, "unit": "cm"}, "h": 10.0, "t_initial": {"value": 80, "unit": "degC"},
+                               "t_ambient": {"value": 20, "unit": "degC"}, "time": {"value": 10, "unit": "min"}}, mc=False)
+    assert r.models[0].outputs["biot"]["value"] < 0.1 and r.models[0].valid
+
+
+def test_validation_verdicts():
+    r = engine.run("rc_discharge", {"resistance": 1000.0, "capacitance": 1e-3, "v0": 10.0, "time": 1.0}, mc=False)
+    pred = 10 * math.exp(-1)
+    ok = engine.compare(r, {"voltage": {"value": pred + 0.05, "unc": 0.05, "unit": "V"}})[0]
+    bad = engine.compare(r, {"voltage": {"value": pred + 0.5, "unc": 0.05, "unit": "V"}})[0]
+    assert ok["verdict"] == "consistent" and bad["verdict"] == "contradiction"
+
+
+def test_bridge_maps_whatif_parse_and_reports_missing():
+    from lab import bridge
+    lab = bridge.check({"solver": "projectile", "params": {"v0": 40, "angle_deg": 45}})
+    drag = next(m for m in lab["models"] if m["model"] == "projectile_quadratic_drag")
+    assert not drag["ran"] and set(drag["needs"]) == {"mass", "radius"}
+    assert bridge.check({"solver": "ohms_law", "params": {"V": 1, "R": 2}}) is None
+
+
+# ---- discovery alerts ----------------------------------------------------------------------------
+def _lit(**kw):
+    return {"kind": "literature", "key": "2612.00001", "title": "A claimed result", "screen_scores": [9, 9.5],
+            "screeners": ["groq:a", "openrouter:b"], "skeptic_disqualifies": False} | kw
+
+
+def test_discovery_gate_is_conservative():
+    from hive import discovery as d
+    assert d.assess(_lit()) == "major"
+    assert d.assess(_lit(screeners=["groq:a", "groq:b"])) == "interesting"   # not independent providers
+    assert d.assess(_lit(screen_scores=[9, 6])) is None                       # one screener unconvinced
+    assert d.assess(_lit(skeptic_disqualifies=True, screen_scores=[7, 7.5])) is None
+    assert d.assess(_lit(retracted=True)) is None
+    assert d.assess({"kind": "lab_anomaly", "z": 4, "model_valid": True, "measurement_source": "tape"}) == "interesting"
+    assert d.assess({"kind": "lab_anomaly", "z": 6, "model_valid": True, "measurement_source": "tape",
+                     "replications": 2}) == "major"
+    assert d.assess({"kind": "lab_anomaly", "z": 6, "model_valid": False, "measurement_source": "tape"}) is None
+
+
+def test_discovery_alert_own_topic_symbol_dedup_and_cap(tmp_path, monkeypatch):
+    from hive import discovery as d
+    sent = []
+    pub = lambda topic, body, headers: sent.append((topic, body, headers))
+    store, docs = tmp_path / "s", tmp_path / "d"
+    rec = d.record(_lit(), store=store, docs=docs)
+    assert rec["tier"] == "major" and d.record(_lit(), store=store, docs=docs) is None  # duplicate
+    assert d.alert(rec, "yeh-abc", publish=pub, store=store)
+    topic, body, headers = sent[0]
+    assert topic == "yeh-abc-disc"                      # never the widget's count topic
+    assert body.startswith("🔭‼️") and "UNVERIFIED" in body
+    assert headers["Tags"].startswith("telescope") and headers["Priority"] == "5"
+    for i in range(5):
+        r = d.record(_lit(key=f"k{i}", title=f"t{i}", screeners=["groq:a"], screen_scores=[8]), store=store, docs=docs)
+        d.alert(r, "yeh-abc", publish=pub, store=store)
+    assert len(sent) == d.MAX_PER_DAY
+    assert len(d.pending(store)) == 6 - d.MAX_PER_DAY
+    assert (docs / "README.md").exists()
+
+
+def test_lab_headline_does_not_leak_private_work():
+    from hive import discovery as d
+    h = d.headline({"kind": "lab_anomaly", "tier": "interesting", "title": "my secret rig result"})
+    assert "secret" not in h and h.startswith("🔭")
+
+
+def test_scout_screens_records_and_alerts(tmp_path, monkeypatch):
+    from hive import scout
+    from hive.providers import ScriptedProvider
+    for name, val in (("DIR", tmp_path), ("TOPICS_FILE", tmp_path / "t.json"), ("SEEN_FILE", tmp_path / "seen.json"),
+                      ("LOG", tmp_path / "log.jsonl")):
+        monkeypatch.setattr(scout, name, val)
+    feed = """<feed xmlns="http://www.w3.org/2005/Atom"><entry><id>http://arxiv.org/abs/2612.11111v1</id>
+      <title>Big claim</title><summary>We report X.</summary><published>2026-12-11T00:00:00Z</published></entry>
+      <entry><id>http://arxiv.org/abs/2612.22222v1</id><title>Small step</title><summary>Y.</summary>
+      <published>2026-12-11T00:00:00Z</published></entry></feed>"""
+
+    def get(url):
+        if "arxiv" in url:
+            return feed.encode()
+        return json.dumps({"results": [{"id": "W1", "is_retracted": False, "cited_by_count": 0}]}).encode()
+
+    def judge(role, system, user):
+        if "skeptic" in system:
+            return '{"explanation": "could be calibration", "prior_work": "none", "checks": ["c"], "disqualifies": false}'
+        return '{"score": %d, "claim": "c", "why": "w", "red_flags": []}' % (9 if "Big claim" in user else 3)
+
+    models = [ScriptedProvider("groq", judge), ScriptedProvider("openrouter", judge)]
+    sent = []
+    rep = scout.step(60, models=models, notify_topic="yeh-x", get=get,
+                     publish=lambda *a: sent.append(a), store=tmp_path / "s", docs=tmp_path / "d")
+    assert rep["screened"] == 2 and rep["candidates"] == 1 and rep["alerts"] == 1
+    assert sent[0][0] == "yeh-x-disc" and "Big claim" in sent[0][1]
+    rep2 = scout.step(60, models=models, notify_topic="yeh-x", get=get, publish=lambda *a: sent.append(a),
+                      store=tmp_path / "s", docs=tmp_path / "d")
+    assert rep2["new_papers"] == 0   # already seen

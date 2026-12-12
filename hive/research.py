@@ -54,6 +54,9 @@ from .policy import CONTENT_RULE
 RESEARCH_SYSTEM = """You hold an OBSERVER seat in the You-eye hive and can do your own research before you judge.
 Each reply is exactly ONE of these:
 SEARCH: <short query>            (the whole web, plus MDN, Stack Overflow, Hacker News, Wikipedia)
+SCHOLAR: <short query>           (scientific literature: arXiv, OpenAlex, Crossref, Semantic Scholar; citations,
+                                  peer-review status and retractions)
+COMPOUND: <chemical name>        (PubChem: formula, molar mass, structure)
 OPEN: <any web page url>
 LOOKUP: <query>                  (the hive's own knowledge base: past debates, decisions, failures, code, docs, work)
 RUN_JS:
@@ -122,6 +125,74 @@ def search(query: str, n: int = 3) -> list[dict]:
     except Exception:
         pass
     return out
+
+
+def scholar(query: str, n: int = 4) -> list[dict]:
+    """Scientific literature, all free and keyless: arXiv (preprints), OpenAlex (250M+ works, citation counts,
+    retraction flags), Crossref (DOIs, journals) and Semantic Scholar. Each hit says whether it is peer reviewed
+    as far as the index knows; a preprint is a claim, not established science."""
+    q, out = urllib.parse.quote(query[:300]), []
+    try:
+        import xml.etree.ElementTree as ET
+        ns = {"a": "http://www.w3.org/2005/Atom"}
+        feed = ET.fromstring(_get(f"https://export.arxiv.org/api/query?search_query=all:{q}&max_results={n}"
+                                  "&sortBy=relevance"))
+        for e in feed.findall("a:entry", ns):
+            out.append({"source": "arXiv (preprint, not peer reviewed)", "title": " ".join(e.findtext("a:title", "", ns).split()),
+                        "url": e.findtext("a:id", "", ns), "year": e.findtext("a:published", "", ns)[:4],
+                        "snippet": " ".join(e.findtext("a:summary", "", ns).split())[:300]})
+    except Exception:
+        pass
+    try:
+        d = json.loads(_get(f"https://api.openalex.org/works?search={q}&per-page={n}"
+                            "&select=id,doi,display_name,publication_year,cited_by_count,is_retracted,type,primary_location"))
+        for w in d.get("results", []):
+            loc = (w.get("primary_location") or {}).get("source") or {}
+            out.append({"source": "OpenAlex" + (" - RETRACTED" if w.get("is_retracted") else ""),
+                        "title": w.get("display_name") or "", "url": w.get("doi") or w.get("id", ""),
+                        "year": str(w.get("publication_year") or ""),
+                        "snippet": f"{w.get('type')}, {loc.get('display_name') or 'unknown venue'}, "
+                                   f"cited {w.get('cited_by_count', 0)} times"})
+    except Exception:
+        pass
+    try:
+        d = json.loads(_get(f"https://api.crossref.org/works?query={q}&rows={n}"
+                            "&select=DOI,title,container-title,issued,type,is-referenced-by-count"))
+        for it in d.get("message", {}).get("items", []):
+            year = ((it.get("issued") or {}).get("date-parts") or [[""]])[0][0]
+            out.append({"source": "Crossref", "title": (it.get("title") or [""])[0],
+                        "url": "https://doi.org/" + it.get("DOI", ""), "year": str(year or ""),
+                        "snippet": f"{it.get('type')}, {(it.get('container-title') or ['?'])[0]}, "
+                                   f"cited {it.get('is-referenced-by-count', 0)} times"})
+    except Exception:
+        pass
+    try:
+        d = json.loads(_get(f"https://api.semanticscholar.org/graph/v1/paper/search?query={q}&limit={n}"
+                            "&fields=title,year,citationCount,venue,externalIds,tldr"))
+        for it in d.get("data", []) or []:
+            ids = it.get("externalIds") or {}
+            url = ("https://doi.org/" + ids["DOI"]) if ids.get("DOI") else f"https://www.semanticscholar.org/paper/{it['paperId']}"
+            out.append({"source": "Semantic Scholar", "title": it.get("title", ""), "url": url,
+                        "year": str(it.get("year") or ""),
+                        "snippet": ((it.get("tldr") or {}).get("text") or "")[:200]
+                                   + f" ({it.get('venue') or 'no venue'}, cited {it.get('citationCount', 0)})"})
+    except Exception:
+        pass
+    return out
+
+
+def compound(name: str) -> str:
+    """Chemical data from PubChem (NIH, free): formula, molar mass, IUPAC name, and its GHS hazard summary link."""
+    try:
+        d = json.loads(_get("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"
+                            f"{urllib.parse.quote(name[:100])}/property/MolecularFormula,MolecularWeight,IUPACName,"
+                            "XLogP,CanonicalSMILES/JSON"))
+        p = d["PropertyTable"]["Properties"][0]
+        return (f"{name}: {p.get('MolecularFormula')}, M = {p.get('MolecularWeight')} g/mol, IUPAC {p.get('IUPACName')}, "
+                f"XLogP {p.get('XLogP')}, SMILES {p.get('CanonicalSMILES') or p.get('ConnectivitySMILES')}; "
+                f"source https://pubchem.ncbi.nlm.nih.gov/compound/{p['CID']}")
+    except Exception as e:
+        return f"PubChem has no entry for {name!r} ({type(e).__name__})"
 
 
 def open_page(url: str, limit: int = 3000) -> str:
@@ -252,7 +323,7 @@ def lookup(query: str, k: int = 5) -> str:
 def parse(reply: str) -> tuple[str, str]:
     """The tool requested in a reply, and its argument."""
     r = reply.strip()
-    m = re.match(r"(?is)^\W*(SEARCH|OPEN|RUN_JS|LOOKUP|NOTE)\s*:\s*(.*)", r)
+    m = re.match(r"(?is)^\W*(SEARCH|SCHOLAR|COMPOUND|OPEN|RUN_JS|LOOKUP|NOTE)\s*:\s*(.*)", r)
     if not m:
         return "NOTE", r  # free text counts as the final note
     tool, arg = m.group(1).upper(), m.group(2).strip()
@@ -275,6 +346,12 @@ def observe(provider, question_block: str, max_steps: int = MAX_STEPS) -> dict:
         if tool == "SEARCH":
             res = search(arg)
             result = "\n".join(f"- [{r['source']}] {r['title']} | {r['url']} | {r['snippet']}" for r in res) or "no results"
+        elif tool == "SCHOLAR":
+            res = scholar(arg)
+            result = "\n".join(f"- [{r['source']}] {r['title']} ({r['year']}) | {r['url']} | {r['snippet']}"
+                               for r in res) or "no results"
+        elif tool == "COMPOUND":
+            result = compound(arg)
         elif tool == "OPEN":
             result = open_page(arg)
         elif tool == "LOOKUP":

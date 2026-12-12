@@ -310,6 +310,13 @@ def run(text: str, *, provider=None, depth: str = "deep", with_council: bool = T
     if parsed.get("solver"):
         solved = solvers.solve(parsed["solver"], parsed.get("params", {}))
         rec["calculation"] = solved
+        try:   # lab/: competing models, assumption and conservation checks, uncertainty (where it applies)
+            from lab import bridge
+            lab_check = bridge.check(parsed)
+            if lab_check:
+                rec["lab"] = lab_check
+        except Exception as e:  # noqa: BLE001 - the What-If answers without it
+            rec["lab"] = {"error": f"{type(e).__name__}: {str(e)[:200]}"}
 
     council_text, used = (None, [])
     if with_council:
@@ -364,6 +371,9 @@ def render(rec: dict) -> str:
     elif calc and calc.get("needs"):
         L += ["## Need more detail", "", "To calculate this I still need: "
               + ", ".join(calc["needs"]), ""]
+    if rec.get("lab"):
+        from lab import bridge
+        L += bridge.render(rec["lab"])
     if rec.get("council"):
         L += ["## Panel review (multi-model)", "", rec["council"], ""]
         if rec.get("council_used"):

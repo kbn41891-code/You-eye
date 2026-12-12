@@ -276,6 +276,14 @@ def once(minutes: float = 15, *, holder: str = "github-actions", root: Path = RO
                     ledger=led, qualify_seconds=min(manus_duty.QUALIFY_SECONDS, minutes * 60 - (time.time() - t0) - 180))
             except Exception as e:   # noqa: BLE001
                 rep["manus_duty"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
+            try:   # the scout (hive/scout.py): new research screened every pass; 🔭 alerts for real finds
+                from hive import scout
+                from hive.relay import derive
+                rep["scout"] = scout.step(
+                    deadline_s=max(30, min(240, minutes * 60 - (time.time() - t0) - 180)),
+                    notify_topic=derive(secret)["notify"] if secret else None)
+            except Exception as e:   # noqa: BLE001
+                rep["scout"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
             from hive import team_memory   # the creator's daily audit of all the hive's work
             rep["team_memory"] = team_memory.safe_update(led)
             if secret:
