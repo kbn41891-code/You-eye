@@ -1,9 +1,28 @@
 {
- "updated": "2026-12-12T19:53:50Z",
- "probe": {},
+ "updated": "2026-12-12T20:26:50Z",
+ "probe": {
+  "container": "ok",
+  "hf-datasets": "ok",
+  "github-repo": "ok",
+  "local-models": "ok",
+  "kaggle-gpu": "error",
+  "manus-credits": "error",
+  "gemini-free": "ok",
+  "groq-free": "ok",
+  "openrouter-free": "ok"
+ },
  "keys": {
-  "checked": false,
-  "why": "only checked inside the scheduled runner"
+  "checked": true,
+  "missing": [
+   "KAGGLE_API_TOKEN",
+   "MANUS_API_KEY"
+  ],
+  "present": [
+   "HF_TOKEN",
+   "GEMINI_API_KEY",
+   "GROQ_API_KEY",
+   "OPENROUTER_API_KEY"
+  ]
  },
  "training": {
   "apprentice": {
@@ -35,7 +54,7 @@
     }
    ],
    "pending_job": "youeye-lab-002-s2",
-   "pending_hours": 0.7
+   "pending_hours": 1.2
   },
   "tryouts": {
    "queue": 30,
@@ -45,7 +64,7 @@
   "tests": {
    "runs": 3,
    "last": "2026-12-12T12:58:37Z",
-   "hours_since": 6.9,
+   "hours_since": 7.5,
    "overall": [
     86.6,
     73.0,
@@ -64,11 +83,11 @@
   }
  },
  "research": {
-  "screened_total": 27,
-  "screened_24h": 27,
+  "screened_total": 44,
+  "screened_24h": 36,
   "best_24h": 7.0,
   "best_ever": 7.0,
-  "last": "2026-12-12T19:34:38Z",
+  "last": "2026-12-12T20:26:50Z",
   "topics": 44,
   "topics_grown": 0,
   "discoveries": 0
@@ -82,19 +101,20 @@
   "gpu_hours_left": 24.26,
   "gpu_refresh": "2026-12-12T00:00:00Z",
   "gpu_checked": "2026-12-11T04:18:16Z",
-  "storage_gb": 0.216,
+  "storage_gb": 0.249,
   "storage_safe_gb": 100,
-  "runner_minutes_month": 143.0,
-  "runner_runs_month": 17,
-  "runner_last": "2026-12-12T19:36:45Z",
+  "runner_minutes_month": 156.0,
+  "runner_runs_month": 18,
+  "runner_last": "2026-12-12T19:50:19Z",
   "runner_last_outcome": "ok"
  },
  "work": {
-  "approved": 19,
-  "awaiting_approval": 5,
-  "open": 6
+  "awaiting_approval": 9,
+  "open": 6,
+  "approved": 19
  },
  "problems": [
+  "Add KAGGLE_API_TOKEN to GitHub",
   "The hive's own model has not improved yet",
   "No teachers: daily lessons are skipped"
  ]

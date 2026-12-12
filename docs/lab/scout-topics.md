@@ -10,6 +10,7 @@ Active: 44 · Resting: 0
 | solid-state battery electrolyte | seed | active | 1 | 10 | 7.0 | 0 | 2026-12-12 |  |
 | nuclear fusion plasma confinement | seed | active | 1 | 9 | 6.0 | 0 | 2026-12-12 |  |
 | room-temperature superconductor | seed | active | 1 | 3 | 6.0 | 0 | 2026-12-12 |  |
+| carbon capture sorbent | seed | active | 1 | 8 | 5.0 | 0 | 2026-12-12 |  |
 | Alzheimer disease treatment | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 2 |
 | CRISPR gene editing therapy | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 2 |
 | Hubble tension | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 4 |
@@ -17,7 +18,6 @@ Active: 44 · Resting: 0
 | antimicrobial resistance | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 2 |
 | battery recycling | seed | active | 0 | 0 | - | 0 | 2026-12-12 |  |
 | cancer immunotherapy | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 2 |
-| carbon capture sorbent | seed | active | 0 | 0 | - | 0 | 2026-12-12 |  |
 | catalyst for green hydrogen electrolysis | seed | active | 0 | 0 | - | 0 | 2026-12-12 |  |
 | chemical recycling of plastics | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 3 |
 | climate model emulator | seed | active | 0 | 0 | - | 0 | 2026-12-12 |  |

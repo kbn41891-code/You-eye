@@ -1,0 +1,86 @@
+{
+ "notices": [
+  {
+   "id": "Hc51195e5",
+   "kind": "action",
+   "title": "Add KAGGLE_API_TOKEN to GitHub",
+   "summary": "The scheduled runner received no KAGGLE_API_TOKEN, so this does not work: Kaggle GPUs: AI lab, try-outs, training. On GitHub: You-eye > Settings > Secrets and variables > Actions > Secrets tab > New repository secret, named exactly KAGGLE_API_TOKEN. This clears itself once it arrives.",
+   "by": "hive health check",
+   "at": "2026-12-12T20:26:50Z",
+   "key": "health:key:KAGGLE_API_TOKEN",
+   "ledger_id": 814
+  },
+  {
+   "id": "H71ae834a",
+   "kind": "update",
+   "title": "MANUS_API_KEY not set (paid, your choice)",
+   "summary": "Without it: Manus reviews and weekly audit (paid; optional). Leaving it off keeps the hive free-only.",
+   "by": "hive health check",
+   "at": "2026-12-12T20:26:50Z",
+   "key": "health:key:MANUS_API_KEY",
+   "ledger_id": 815
+  },
+  {
+   "id": "Hc9a2ffd8",
+   "kind": "problem",
+   "title": "The hive's own model has not improved yet",
+   "summary": "In its latest test the apprentice scored 42.9, its untrained base 63.1 (few questions: no measurable difference). It learned from only 7 examples and 6 pairs; it needs far more lessons.",
+   "by": "hive health check",
+   "at": "2026-12-12T20:26:50Z",
+   "key": "health:train:apprentice-flat",
+   "ledger_id": 816
+  },
+  {
+   "id": "Hd9c0b282",
+   "kind": "problem",
+   "title": "No teachers: daily lessons are skipped",
+   "summary": "2 teacher tryouts so far; none helped weaker members measurably, so no lessons are given until a tryout finds a teacher.",
+   "by": "hive health check",
+   "at": "2026-12-12T20:26:50Z",
+   "key": "health:train:no-teachers",
+   "ledger_id": 817
+  }
+ ],
+ "state": {
+  "Naf8f88bc": {
+   "ledger_id": 779,
+   "resolved": {
+    "at": "2026-12-12T20:10:00Z",
+    "how": "handed over to the runner's own key check, which posts and clears this notice itself",
+    "ledger_id": 809
+   }
+  },
+  "N5600cf01": {
+   "ledger_id": 780,
+   "resolved": {
+    "at": "2026-12-12T20:10:00Z",
+    "how": "handed over to the runner's own key check, which posts and clears this notice itself",
+    "ledger_id": 810
+   }
+  },
+  "Na34c822f": {
+   "ledger_id": 781
+  },
+  "N48a5cea0": {
+   "ledger_id": 782
+  },
+  "N6168d894": {
+   "ledger_id": 783
+  },
+  "N04f5f64a": {
+   "ledger_id": 784
+  },
+  "Ne2d22936": {
+   "ledger_id": 785
+  },
+  "Nce4391d5": {
+   "ledger_id": 811
+  },
+  "Ncf556d19": {
+   "ledger_id": 812
+  },
+  "N5cbe34d6": {
+   "ledger_id": 813
+  }
+ }
+}
