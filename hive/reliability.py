@@ -235,7 +235,7 @@ def qualify(spec: str, *, provider=None, seed: int | None = None, path: Path = S
              else "not verified", "canaries": d["sources"].get(spec, {}).get("canaries", []) if s["passed"] else []}
     d["sources"][spec] = entry
     save(d, path)
-    out = STORE / "tests" / f"{time.strftime('%Y%m%dT%H%M%S', time.gmtime())}-{re.sub(r'[^a-z0-9]+', '-', spec.lower())}.json"
+    out = path.parent / "tests" / f"{time.strftime('%Y%m%dT%H%M%S', time.gmtime())}-{re.sub(r'[^a-z0-9]+', '-', spec.lower())}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({**entry, "results": results}, indent=1, ensure_ascii=False) + "\n")
     if ledger is not None:
