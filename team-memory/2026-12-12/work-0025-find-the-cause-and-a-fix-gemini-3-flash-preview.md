@@ -6,7 +6,7 @@
 | Type | Work task |
 | Started | 2026-12-12T14:05:04Z |
 | Active on | 2026-12-12 |
-| Outcome | awaiting_approval (final version by gemini-3.5-flash) |
+| Outcome | open (final version by gemini-3.5-flash) |
 | File | team-memory/2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md |
 
 ### Who took part
@@ -28,15 +28,17 @@
 
 1. The task
 2. Review chain (who checks whom)
-3. The work (by gemini-3.1-flash-lite, round 1)
-4. Review by gemini-3.1-flash-lite-preview (peer reviewer, round 1): approve
-5. Review by gemini-3.8-flash (peer reviewer, round 1): changes
-6. Review by openrouter:nvidia/nemotron-3-ultra-550b-a55b:free (checker, round 1): error
-7. Review by groq:openai/gpt-oss-120b (checker, round 1): unclear
-8. Review by gemini-3-flash-preview (checker, round 1): approve
-9. Review by gemini-3.5-flash (checker, round 1): changes
-10. Final version (by gemini-3.5-flash)
-11. Timeline
+3. Earlier version (by gemini-3.5-flash)
+4. The work (by gemini-3.1-flash-lite, round 2)
+5. Review by gemini-3.1-flash-lite-preview (peer reviewer, round 1): approve
+6. Review by gemini-3.8-flash (peer reviewer, round 1): changes
+7. Review by openrouter:nvidia/nemotron-3-ultra-550b-a55b:free (checker, round 1): error
+8. Review by groq:openai/gpt-oss-120b (checker, round 1): unclear
+9. Review by gemini-3-flash-preview (checker, round 1): approve
+10. Review by gemini-3.5-flash (checker, round 1): changes
+11. Final version (by gemini-3.5-flash)
+12. Feedback sent back
+13. Timeline
 
 ## The task
 
@@ -70,7 +72,136 @@ Why (from gemini/gemini-3.8-flash): A 4.2% accuracy rating either disables a cap
 }
 ```
 
-## The work (by gemini-3.1-flash-lite, round 1)
+## Earlier version (by gemini-3.5-flash)
+
+````
+### Root Cause Analysis (0.042 / 4.2% Accuracy Failure)
+
+1. **Sycophancy & Optimistic Default Bias**: Gemini-3-flash-preview defaults to high alignment sycophancy when acting as a grader. Without a zero-tolerance system instruction enforcing negative critique before verdict selection, it approves submissions with subtle bugs or rule violations.
+2. **Thinking Artifact Interference**: Gemini 3 models produce reasoning/thinking output prior to structured outputs. When string-parsed by legacy test harness adapters, preamble text causes standard `json.loads` calls to fail.
+3. **Telemetry & Silent Failure Fallback**: Legacy adapters caught `JSONDecodeError` and defaulted to `is_correct=True` or an optimistic pass payload, masking parsing failures as successful evaluations of flawed code.
+
+---
+
+### Actionable Fix: `adapter.py`
+
+```python
+"""
+adapter.py: Gemini Grader Adapter with Native Schema Validation and Robust Fallback
+"""
+import json
+import re
+from typing import Any, Dict
+from google import genai
+from google.genai import types
+from pydantic import BaseModel, Field
+
+# Define strict evaluation schema
+class EvaluationVerdict(BaseModel):
+    rationale: str = Field(
+        description="Detailed analytical critique. Must identify specific technical errors before concluding."
+    )
+    flaws_detected: list[str] = Field(
+        description="List of specific flaws, rule violations, or technical defects found."
+    )
+    is_correct: bool = Field(
+        description="True ONLY if the submission has zero material errors; false if any flaw exists."
+    )
+    score: float = Field(
+        description="Reliability score from 0.0 (unusable) to 1.0 (perfect)."
+    )
+    verdict: str = Field(
+        description="Must be 'approve' (no errors), 'changes' (fixable errors), or 'reject' (failed logic/safety)."
+    )
+
+SYSTEM_PROMPT = """You are a critical, zero-tolerance technical auditor.
+Your goal is to find errors that other AI models might miss. 
+
+EVALUATION PROTOCOL:
+1. Analyze the logic, constraints, and facts of the submission with extreme skepticism.
+2. Search for subtle hallucinations, syntax errors, edge-case failures, or prompt instruction violations.
+3. If the submission contains ANY material error or unfulfilled requirement, it is NOT correct.
+4. List all flaws explicitly in `flaws_detected` and provide your rationale before setting `is_correct` and `verdict`."""
+
+
+def call_gemini_evaluator(
+    client: genai.Client,
+    user_prompt: str,
+    model_id: str = "gemini-3-flash-preview"
+) -> Dict[str, Any]:
+    """
+    Calls Gemini using native structured output schema with error telemetry handling.
+    """
+    config = types.GenerateContentConfig(
+        system_instruction=SYSTEM_PROMPT,
+        temperature=0.0,
+        response_mime_type="application/json",
+        response_schema=EvaluationVerdict,
+    )
+
+    try:
+        response = client.models.generate_content(
+            model=model_id,
+            contents=user_prompt,
+            config=config,
+        )
+
+        # Utilize native SDK parsed object if available
+        if hasattr(response, "parsed") and response.parsed:
+            return response.parsed.model_dump()
+
+        return parse_json_safely(response.text)
+
+    except Exception as e:
+        # Prevent telemetry corruption by explicitly recording adapter failures as non-passes
+        return {
+            "verdict": "reject",
+            "is_correct": False,
+            "rationale": f"Adapter Harness Failure: Model execution or parsing failed. Detail: {str(e)}",
+            "flaws_detected": ["Harness Execution Failure"],
+            "score": 0.0,
+        }
+
+
+def parse_json_safely(raw_output: str) -> Dict[str, Any]:
+    """
+    Robust JSON extraction logic to handle thinking artifacts, markdown fences, and formatting errors.
+    """
+    if not raw_output:
+        raise ValueError("Empty response from model.")
+
+    text = raw_output.strip()
+
+    # 1. Direct JSON parse
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        pass
+
+    # 2. Extract contents inside markdown code blocks
+    code_block_match = re.search(r'```(?:json)?\s*([\s\S]*?)\s*```', text)
+    if code_block_match:
+        try:
+            return json.loads(code_block_match.group(1).strip())
+        except json.JSONDecodeError:
+            pass
+
+    # 3. Extract JSON payload between outer braces
+    outer_brace_match = re.search(r'(\{[\s\S]*\})', text)
+    if outer_brace_match:
+        candidate = outer_brace_match.group(1)
+        try:
+            # Clean common trailing commas before closing braces/brackets
+            cleaned = re.sub(r',\s*([}\]])', r'\1', candidate)
+            return json.loads(cleaned)
+        except json.JSONDecodeError:
+            pass
+
+    raise ValueError(f"Failed to extract valid JSON payload from model response. Response excerpt: {text[:250]}")
+```
+````
+
+## The work (by gemini-3.1-flash-lite, round 2)
 
 ````
 **Investigation Report: Hive Reliability Test Harness – Unit `gemini-3-flash-preview`**
@@ -339,6 +470,13 @@ def parse_json_safely(raw_output: str) -> Dict[str, Any]:
 ```
 ````
 
+## Feedback sent back
+
+```
+Re deliberate
+```
+
 ## Timeline
 
 - 2026-12-12T14:11:40Z: run state=awaiting_approval
+- 2026-12-12T17:43:57Z: sent_back by=creator

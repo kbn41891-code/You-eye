@@ -1,0 +1,47 @@
+{
+ "id": 17,
+ "subject": "work:19:round1",
+ "category": "review:reasoning",
+ "about": "Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine",
+ "asked": "2026-12-12T17:43:57Z",
+ "positions": {
+  "gemini-3.1-flash-lite-preview": {
+   "position": "changes",
+   "at": "2026-12-12T17:43:57Z",
+   "result": "wrong"
+  },
+  "gemini-3.8-flash": {
+   "position": "reject",
+   "at": "2026-12-12T17:43:57Z",
+   "result": "wrong"
+  },
+  "groq:openai/gpt-oss-120b": {
+   "position": "approve",
+   "at": "2026-12-12T17:43:57Z",
+   "result": "right"
+  },
+  "gemini-3-flash-preview": {
+   "position": "approve",
+   "at": "2026-12-12T17:43:57Z",
+   "result": "right"
+  },
+  "gemini-3.5-flash": {
+   "position": "changes",
+   "at": "2026-12-12T17:43:57Z",
+   "result": "wrong"
+  },
+  "gemini-3.5-flash-lite": {
+   "position": "approve",
+   "at": "2026-12-12T17:43:57Z",
+   "result": "right"
+  }
+ },
+ "outcome": {
+  "what": "approved",
+  "by": "creator",
+  "evidence": "",
+  "at": "2026-12-12T17:43:57Z"
+ },
+ "disagreement": true,
+ "ledger_id": 671
+}

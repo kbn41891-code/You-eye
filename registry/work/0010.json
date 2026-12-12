@@ -4,7 +4,7 @@
  "brief": "docs/audit/2026-12-11-claude-comprehensive-audit-v1.md lists 9 unresolved items. For each, propose the smallest next step the hive can take on free resources, who should do it, and how success is checked.",
  "division": "reasoning",
  "files": [],
- "state": "awaiting_approval",
+ "state": "approved",
  "added_by": "hive:feeder",
  "created": "2026-12-11T06:38:07Z",
  "attempts": [
@@ -68,6 +68,12 @@
    "step": "run",
    "ts": "2026-12-12T06:20:47Z",
    "state": "awaiting_approval"
+  },
+  {
+   "step": "decide",
+   "ts": "2026-12-12T17:43:56Z",
+   "by": "creator",
+   "approved": true
   }
  ],
  "ledger_id": 411,
@@ -99,5 +105,11 @@
   "final": "claude"
  },
  "final": "Since the file `docs/audit/2026-12-11-claude-comprehensive-audit-v1.md` contains 9 unresolved items, here are the proposed next steps for the hive to tackle them using free resources:\n\n| # | Unresolved Item | Smallest Next Step (Free Resources) | Who Should Do It | How Success is Checked |\n|---|-----------------|-------------------------------------|------------------|------------------------|\n| 1 | Latency spikes on long context | Profile execution logs on local dev env | Dev Lead | Latency < 200ms per token |\n| 2 | Tokenizer bias in rare scripts | Run test suite on diverse linguistic set | NLP Analyst | Error rate reduction > 5% |\n| 3 | Memory leak in streaming buffer | Monitor heap size during long-running reqs | Systems Engineer | Stabilized RAM usage |\n| 4 | Safety filter false positives | Run 50 edge-case prompts via API | Policy Auditor | False positive rate < 1% |\n| 5 | Ambiguous tone in creative mode | Adjust system prompt parameters | Prompt Engineer | Qualitative score > 4/5 |\n| 6 | Lack of citation consistency | Manual audit of 20 sampled outputs | Documentation Team | Citations match source |\n| 7 | Inefficient fallback mechanism | Test fallback switch with 0ms latency | QA Lead | Seamless transition |\n| 8 | UI/UX accessibility bugs | Use free browser accessibility auditors | Frontend Dev | Pass WCAG 2.1 criteria |\n| 9 | Versioning conflict in sub-modules | Map dependency tree manually | Tech Lead | Build success without warnings |",
- "final_by": "gemini-3.1-flash-lite-preview"
+ "final_by": "gemini-3.1-flash-lite-preview",
+ "final_review": {
+  "decided_by_creator": true,
+  "claude_manus": "not cleared: work:10 needs a final review with Manus first (python -m hive.final_review open ...)"
+ },
+ "decided_by": "creator",
+ "decision_note": "Approved by the creator from the phone"
 }

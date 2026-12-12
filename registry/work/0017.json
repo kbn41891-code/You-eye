@@ -4,7 +4,7 @@
  "brief": "Plain language for a phone user: what the four coloured bubbles mean, what each key does (talk, camera, photo, voice), how to approve, deny or send back work, and what to do if something looks wrong. Short sentences, no jargon.",
  "division": "writing",
  "files": [],
- "state": "awaiting_approval",
+ "state": "approved",
  "added_by": "hive:feeder",
  "created": "2026-12-12T06:11:50Z",
  "attempts": [
@@ -61,6 +61,12 @@
    "step": "run",
    "ts": "2026-12-12T10:06:26Z",
    "state": "awaiting_approval"
+  },
+  {
+   "step": "decide",
+   "ts": "2026-12-12T17:43:57Z",
+   "by": "creator",
+   "approved": true
   }
  ],
  "ledger_id": 506,
@@ -90,5 +96,11 @@
   "final": "claude"
  },
  "final": "### Creator Guide – Phone App & Widget\n\n**Four coloured bubbles**  \n- **Blue:** New tasks waiting.  \n- **Yellow:** Tasks in progress.  \n- **Green:** Approved (done).  \n- **Red:** Needs changes or was denied.\n\n**Action keys**  \n- **Talk:** Open chat with hive members.  \n- **Camera:** Take a photo or video.  \n- **Photo:** Choose an image or file from your gallery.  \n- **Voice:** Hold to record a voice message.\n\n**Reviewing work**  \n- **Approve:** Tap the green check‑mark.  \n- **Send back:** Tap the yellow arrow, add a short note, then send.  \n- **Deny:** Tap the red X.\n\n**If something looks wrong**  \n1. Do not approve.  \n2. Tap the flag icon.  \n3. Write a brief description of the problem.  \n4. Submit – a hive lead will handle it.",
- "final_by": "groq:openai/gpt-oss-120b"
+ "final_by": "groq:openai/gpt-oss-120b",
+ "final_review": {
+  "decided_by_creator": true,
+  "claude_manus": "not cleared: work:17 needs a final review with Manus first (python -m hive.final_review open ...)"
+ },
+ "decided_by": "creator",
+ "decision_note": "Approved by the creator from the phone"
 }

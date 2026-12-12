@@ -1,0 +1,36 @@
+{
+ "id": 14,
+ "subject": "work:17:round1",
+ "category": "review:writing",
+ "about": "One-page guide to the phone app and widget for the creator",
+ "asked": "2026-12-12T17:43:57Z",
+ "positions": {
+  "gemini-3.1-flash-lite-preview": {
+   "position": "approve",
+   "at": "2026-12-12T17:43:57Z",
+   "result": "right"
+  },
+  "gemini-3.8-flash": {
+   "position": "approve",
+   "at": "2026-12-12T17:43:57Z",
+   "result": "right"
+  },
+  "groq:openai/gpt-oss-120b": {
+   "position": "approve",
+   "at": "2026-12-12T17:43:57Z",
+   "result": "right"
+  },
+  "gemini-3-flash-preview": {
+   "position": "approve",
+   "at": "2026-12-12T17:43:57Z",
+   "result": "right"
+  }
+ },
+ "outcome": {
+  "what": "approved",
+  "by": "creator",
+  "evidence": "",
+  "at": "2026-12-12T17:43:57Z"
+ },
+ "disagreement": false
+}

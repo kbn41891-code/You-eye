@@ -6,7 +6,7 @@
 | Type | Work task |
 | Started | 2026-12-12T14:05:04Z |
 | Active on | 2026-12-12 |
-| Outcome | awaiting_approval (final version by gemini-3.5-flash) |
+| Outcome | open (final version by gemini-3.5-flash) |
 | File | team-memory/2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md |
 
 ### Who took part
@@ -28,15 +28,17 @@
 
 1. The task
 2. Review chain (who checks whom)
-3. The work (by gemini-3.1-flash-lite, round 1)
-4. Review by gemini-3.1-flash-lite-preview (peer reviewer, round 1): changes
-5. Review by groq:openai/gpt-oss-120b (peer reviewer, round 1): unclear
-6. Review by gemini-3-flash-preview (checker, round 1): approve
-7. Review by gemini-3.5-flash (checker, round 1): changes
-8. Review by gemini-3.5-flash-lite (checker, round 1): approve
-9. Review by gemini-3.6-flash (checker, round 1): approve
-10. Final version (by gemini-3.5-flash)
-11. Timeline
+3. Earlier version (by gemini-3.5-flash)
+4. The work (by gemini-3.1-flash-lite, round 2)
+5. Review by gemini-3.1-flash-lite-preview (peer reviewer, round 1): changes
+6. Review by groq:openai/gpt-oss-120b (peer reviewer, round 1): unclear
+7. Review by gemini-3-flash-preview (checker, round 1): approve
+8. Review by gemini-3.5-flash (checker, round 1): changes
+9. Review by gemini-3.5-flash-lite (checker, round 1): approve
+10. Review by gemini-3.6-flash (checker, round 1): approve
+11. Final version (by gemini-3.5-flash)
+12. Feedback sent back
+13. Timeline
 
 ## The task
 
@@ -70,7 +72,160 @@ Why (from gemini/gemini-3.8-flash): Tasks #21 through #24 all failed on activati
 }
 ```
 
-## The work (by gemini-3.1-flash-lite, round 1)
+## Earlier version (by gemini-3.5-flash)
+
+````
+### Specification: Pre-Flight Validator (PFV) for GGUF Activation
+**Project Code:** HIVE-RUNNER-CHECK
+**Objective:** Eliminate runner failures (OOM, YaRN mismatch, compilation timeouts, untrusted artifacts) by verifying model metadata, host RAM/VRAM compatibility, and binary build availability before task allocation.
+
+---
+
+### 1. The Validation Algorithm
+
+**Phase A: Provenance & Integrity (Security Gate)**
+1. **Header Check:** Read the first 32MB of the file. Confirm the `GGUF` magic number (`0x46554747`).
+2. **Manifest Match:** Compare the file's SHA-256 against `trusted_models.json`.
+3. **Author & Build Whitelist:** Parse GGUF metadata key `general.author` or `general.name`. Cross-reference with `authorized_quantizers`. Verify pre-built executable hash against `trusted_builds.json` to prevent long on-demand compilation timeouts.
+
+**Phase B: Memory Projection (RAM & VRAM OOM Prevention)**
+The validator calculates memory requirements based on the offload strategy:
+1. **Weight Distribution:**
+   * `offload_ratio = Layers_to_Offload / Total_Layers`
+   * `VRAM_Weights = offload_ratio * Model_File_Size`
+   * `RAM_Weights = (1 - offload_ratio) * Model_File_Size`
+2. **KV-Cache Calculation (GQA Aware):**
+   * `n_embd_gqa = (n_embd / n_head) * n_head_kv`
+   * `KV_Cache_Size = 2 (K+V) * n_layer * n_embd_gqa * n_ctx * bytes_per_element`
+   * *Note: `bytes_per_element` is 2 for F16/Q8_0 KV cache, or 1 for Q4_0.*
+3. **Total Memory Requirements:**
+   * `Required_VRAM = VRAM_Weights + (KV_Cache_Size * offload_ratio) + VRAM_Overhead (512MB)`
+   * `Required_RAM = RAM_Weights + (KV_Cache_Size * (1 - offload_ratio)) + Host_Overhead (2048MB)`
+4. **Hardware Checks:**
+   * If `Required_VRAM > (Total_GPU_VRAM * 0.95)`, **Reject (GPU OOM Risk)**.
+   * If `Required_RAM > (Total_Host_RAM * 0.90)`, **Reject (Host OOM Risk)**.
+
+**Phase C: Logic, Context Flags & Build Verification**
+1. **YaRN/Rope Scale:** Extract `llama.rope.freq_base` and `llama.context_length`. If `target_n_ctx > model_native_ctx`, verify `rope_scaling_type` and `rope_freq_scale` are explicitly configured in runtime args.
+2. **Binary Build Check:** Confirm that a pre-compiled `llama.cpp` binary matching `general.architecture` (e.g. `llama`, `mpt`, `rwkv`) exists in the runner cache. If missing, reject to prevent hitting 60-minute source build timeouts.
+
+---
+
+### 2. Validation Schema (PFV-Config)
+```json
+{
+  "protocol_version": "1.1.0",
+  "limits": {
+    "max_vram_utilization": 0.95,
+    "max_host_ram_utilization": 0.90,
+    "max_load_time_sec": 3300,
+    "required_kv_precision": "f16"
+  },
+  "provenance": {
+    "enforce_checksum": true,
+    "allowed_encodings": ["gguf_v3"],
+    "require_prebuilt_binary": true
+  }
+}
+```
+
+---
+
+### 3. Execution Logic (Python Pseudocode)
+```python
+import os
+import psutil
+from gguf import GGUFReader # Lightweight header parser
+
+def preflight_check(model_path, runtime_config, trusted_builds_manifest):
+    # 1. Quick Header Parse & Provenance Check
+    try:
+        reader = GGUFReader(model_path)
+    except Exception:
+        return {"status": "REJECT", "reason": "INVALID_GGUF_FORMAT"}
+
+    # Verify Trusted Build Presence (Prevents 60-min compilation timeouts)
+    arch = reader.get_field("general.architecture")
+    binary_path = f"/opt/llama_cpp/bin/llama-runner-{arch}"
+    if not os.path.exists(binary_path) or binary_path not in trusted_builds_manifest:
+        return {
+            "status": "REJECT",
+            "reason": "MISSING_TRUSTED_BUILD",
+            "detail": f"No pre-compiled binary found for architecture '{arch}'"
+        }
+
+    # 2. Extract Metadata
+    n_layer = reader.get_field(f"{arch}.block_count")
+    n_head = reader.get_field(f"{arch}.attention.head_count")
+    n_kv_head = reader.get_field(f"{arch}.attention.head_count_kv") or n_head
+    n_embd = reader.get_field(f"{arch}.embedding_length")
+    native_ctx = reader.get_field(f"{arch}.context_length") or 2048
+    
+    # 3. YaRN / Rope Check
+    target_ctx = runtime_config.get('n_ctx', native_ctx)
+    if target_ctx > native_ctx:
+        rope_scale = runtime_config.get('rope_freq_scale')
+        rope_type = runtime_config.get('rope_scaling_type')
+        if not (rope_scale and rope_type):
+            return {
+                "status": "REJECT",
+                "reason": "YARN_MISMATCH",
+                "detail": f"n_ctx ({target_ctx}) exceeds native ({native_ctx}) without rope scaling parameters"
+            }
+
+    # 4. Memory Projection (Host RAM & GPU VRAM)
+    head_dim = n_embd // n_head
+    kv_bytes = 2 * n_layer * (n_kv_head * head_dim) * target_ctx * 2 # FP16 KV
+    kv_size_gb = kv_bytes / (1024**3)
+    
+    model_size_gb = os.path.getsize(model_path) / (1024**3)
+    n_gpu_layers = runtime_config.get('n_gpu_layers', 0)
+    offload_ratio = min(1.0, max(0.0, n_gpu_layers / n_layer))
+    
+    vram_required = (model_size_gb * offload_ratio) + (kv_size_gb * offload_ratio) + 0.5 # 0.5GB buffer
+    ram_required = (model_size_gb * (1.0 - offload_ratio)) + (kv_size_gb * (1.0 - offload_ratio)) + 2.0 # 2.0GB system buffer
+
+    available_vram = get_gpu_vram_info() # System Call
+    available_ram = psutil.virtual_memory().available / (1024**3)
+
+    if vram_required > available_vram:
+        return {
+            "status": "REJECT", 
+            "reason": "OOM_PREDICTED_GPU", 
+            "detail": f"Need {vram_required:.2f}GB VRAM, available: {available_vram:.2f}GB"
+        }
+
+    if ram_required > available_ram:
+        return {
+            "status": "REJECT",
+            "reason": "OOM_PREDICTED_HOST",
+            "detail": f"Need {ram_required:.2f}GB Host RAM, available: {available_ram:.2f}GB"
+        }
+
+    # 5. Build Timeout / IOPS Load Check
+    est_load_time = (model_size_gb * 1024 / 100) + (target_ctx * 0.001)
+    if est_load_time > runtime_config.get('max_load_time_sec', 3300):
+        return {"status": "REJECT", "reason": "TIMEOUT_LIKELY"}
+
+    return {
+        "status": "APPROVE", 
+        "vram_usage_est_gb": vram_required,
+        "ram_usage_est_gb": ram_required
+    }
+```
+
+---
+
+### 4. Failure Protocol & Scheduler Actions
+If validation fails, the validator returns specific code and mitigation options:
+* `OOM_PREDICTED_GPU`: Scheduler reduces `n_gpu_layers` or shifts execution to higher VRAM node.
+* `OOM_PREDICTED_HOST`: Scheduler offloads task to system with higher physical RAM or enables swapping.
+* `MISSING_TRUSTED_BUILD`: Task held until standard image with pre-compiled architecture binary is provisioned (prevents 60-min build timeouts).
+* `UNTRUSTED_SOURCE`: Task rejected immediately and flagged for manual security review.
+* `YARN_MISMATCH`: Inject default YaRN scaling factors into runner parameters based on `target_n_ctx / native_ctx` ratio.
+````
+
+## The work (by gemini-3.1-flash-lite, round 2)
 
 ````
 ### Specification: Pre-Flight Validator (PFV) for GGUF Activation
@@ -399,6 +554,13 @@ If validation fails, the validator returns specific code and mitigation options:
 * `YARN_MISMATCH`: Inject default YaRN scaling factors into runner parameters based on `target_n_ctx / native_ctx` ratio.
 ````
 
+## Feedback sent back
+
+```
+Re deliberate
+```
+
 ## Timeline
 
 - 2026-12-12T14:13:25Z: run state=awaiting_approval
+- 2026-12-12T17:43:57Z: sent_back by=creator

@@ -4,7 +4,7 @@
  "brief": "The hive recorded this failure (ledger entry 257):\nUpgrade #1 failed staging\n\nr\", lambda root=None: Ledger(path))\n>       p = manus.ManusProvider(\"max\", ledger=Ledger(path))  # made in this thread, like the relay does\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/test_manus.py:111: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nhive/manus.py:214: in __init__\n    self.model, self.profile, self.m, self.use_ledger = f\"manus/{profile}\", profile, Manus(), bool(ledger)\n                                                                                     ^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <hive.manus.Manus object at 0x7f7874f4d130>, state = None, ledger = None\ntransport = None\n\n    def __init__(self, state: str | Path | None = None, ledger=None, transport=None):\n        # The council calls members from worker threads; one lock keeps the state consistent across them.\n>       self.db = sqlite3.connect(state or ROOT / \".memory\" / \"manus.sqlite\", check_same_thread=False)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       sqlite3.OperationalError: unable to open database file\n\nhive/manus.py:72: OperationalError\n=========================== short test summary info ============================\nFAILED tests/test_manus.py::test_provider_logs_from_worker_thread - sqlite3.O...\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed, 68 passed, 1 skipped in 30.80s\n\n\nFind the most likely cause, say how sure you are and why, and propose the smallest change that would prevent it, with how to check that the fix works.",
  "division": "reasoning",
  "files": [],
- "state": "awaiting_approval",
+ "state": "approved",
  "added_by": "hive:feeder",
  "created": "2026-12-12T06:11:50Z",
  "attempts": [
@@ -68,6 +68,12 @@
    "step": "run",
    "ts": "2026-12-12T10:09:22Z",
    "state": "awaiting_approval"
+  },
+  {
+   "step": "decide",
+   "ts": "2026-12-12T17:43:57Z",
+   "by": "creator",
+   "approved": true
   }
  ],
  "ledger_id": 507,
@@ -99,5 +105,11 @@
   "final": "claude"
  },
  "final": "**Analysis of Ledger Entry 257**\n\n**Cause:**\nThe error `sqlite3.OperationalError: unable to open database file` occurs because the directory `.memory/` does not exist in the staging environment. \n\nIn `hive/manus.py:214`, `ManusProvider` initializes `Manus()` without arguments, causing `Manus.__init__` to default the `state` path to `ROOT / \".memory\" / \"manus.sqlite\"`. Since SQLite cannot create parent directories on its own, the connection fails if `.memory/` hasn't been manually created.\n\n**Certainty:** \nHigh (98%). This is a classic failure mode for SQLite in fresh environments (like staging or CI) where local state directories are excluded from the repository.\n\n**Proposed Fix:**\nEnsure the directory for the database file exists before attempting to connect.\n\n*Modified `hive/manus.py`:*\n\n```python\n    def __init__(self, state: str | Path | None = None, ledger=None, transport=None):\n        # The council calls members from worker threads; one lock keeps the state consistent across them.\n        db_path = Path(state) if state else (ROOT / \".memory\" / \"manus.sqlite\")\n        \n        if str(db_path) != \":memory:\":\n            db_path.parent.mkdir(parents=True, exist_ok=True)\n\n        self.db = sqlite3.connect(db_path, check_same_thread=False)\n```\n\n**How to verify:**\n1. **Clear the environment:** Remove the memory directory if it exists:\n   ```bash\n   rm -rf .memory\n   ```\n2. **Run the specific test:**\n   ```bash\n   pytest tests/test_manus.py::test_provider_logs_from_worker_thread\n   ```\n3. **Confirm success:** The test should now pass, and you should see the `.memory/` directory created automatically.\n4. **Regression check:** Run the full suite to ensure no other components were relying on the specific path handling:\n   ```bash\n   pytest tests/test_manus.py\n   ```",
- "final_by": "gemini-3-flash-preview"
+ "final_by": "gemini-3-flash-preview",
+ "final_review": {
+  "decided_by_creator": true,
+  "claude_manus": "not cleared: work:18 needs a final review with Manus first (python -m hive.final_review open ...)"
+ },
+ "decided_by": "creator",
+ "decision_note": "Approved by the creator from the phone"
 }

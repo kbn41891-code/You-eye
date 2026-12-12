@@ -1,13 +1,14 @@
 {
- "at": "2026-12-12T14:13:25Z",
+ "at": "2026-12-12T17:53:21Z",
  "resting": {
-  "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": "2026-12-13T02:10:52Z",
-  "gemini-3.8-flash": "2026-12-12T15:11:52Z"
+  "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": "2026-12-13T05:49:53Z",
+  "gemini-3.8-flash": "2026-12-12T18:49:59Z",
+  "gemini-3.5-flash": "2026-12-12T18:53:21Z"
  },
- "github_minutes_left_runner": 1183.0,
+ "github_minutes_left_runner": 1166.0,
  "github_minutes_used_tests": null,
  "work_waiting_for_quota": [],
- "work_open": 5,
+ "work_open": 8,
  "recent_plans": {
   "total": 16,
   "agreed": 0,

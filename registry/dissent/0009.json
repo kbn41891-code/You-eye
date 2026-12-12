@@ -1,0 +1,32 @@
+{
+ "id": 9,
+ "subject": "work:11:round1",
+ "category": "review:reasoning",
+ "about": "Find more free AI model capacity (bigger request limits, more daily calls)",
+ "asked": "2026-12-12T17:43:55Z",
+ "positions": {
+  "ibm-granite/granite-4.0-h-micro": {
+   "position": "reject",
+   "at": "2026-12-12T17:43:55Z",
+   "result": "wrong"
+  },
+  "Qwen/Qwen3-4B": {
+   "position": "changes",
+   "at": "2026-12-12T17:43:55Z",
+   "result": "wrong"
+  },
+  "ibm-granite/granite-3.3-8b-instruct": {
+   "position": "approve",
+   "at": "2026-12-12T17:43:55Z",
+   "result": "right"
+  }
+ },
+ "outcome": {
+  "what": "approved",
+  "by": "creator",
+  "evidence": "",
+  "at": "2026-12-12T17:43:55Z"
+ },
+ "disagreement": true,
+ "ledger_id": 613
+}

@@ -1,5 +1,5 @@
 {
- "discovered": 1797000012.6245313,
+ "discovered": 1797097438.239053,
  "programs": [
   {
    "bonus": "free credits for both (invite link); amounts not published by Manus",
@@ -89,7 +89,7 @@
   },
   {
    "bonus": "$15 credit for each after the invited user becomes a paid subscriber",
-   "checked": 1797084304.7006426,
+   "checked": 1797097438.239053,
    "found": 1797000003.6033335,
    "found_by": "hive search: referral program you and your friend both get free credits",
    "name": "Figma",
@@ -172,7 +172,20 @@
    "status": "confirmed",
    "terms_url": "https://hcalls.com/referrals",
    "why": "sentence found on the official terms page"
+  },
+  {
+   "bonus": "Both inviter and invitee receive 2 free document credits",
+   "checked": 1797097438.239053,
+   "found": 1797097438.239053,
+   "found_by": "hive search: invite a friend both get bonus credits free sign up terms",
+   "free_signup": "not stated on the terms page",
+   "name": "Signeasy",
+   "quote": "If you get a friend or colleague to sign up with Signeasy you both get 2 free documents credits.",
+   "site": "signeasy.com",
+   "status": "confirmed",
+   "terms_url": "https://signeasy.com/blog/business/referr-a-friend-free-credits",
+   "why": "sentence found on the official terms page"
   }
  ],
- "round": 4
+ "round": 5
 }

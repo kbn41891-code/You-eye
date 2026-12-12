@@ -1,0 +1,37 @@
+{
+ "id": 8,
+ "subject": "work:9:round1",
+ "category": "review:reasoning",
+ "about": "Find training data the hive may legally use to keep training",
+ "asked": "2026-12-12T17:43:55Z",
+ "positions": {
+  "gemini-3-flash-preview": {
+   "position": "changes",
+   "at": "2026-12-12T17:43:55Z",
+   "result": "wrong"
+  },
+  "gemini-3.1-flash-lite": {
+   "position": "approve",
+   "at": "2026-12-12T17:43:55Z",
+   "result": "right"
+  },
+  "gemini-3.1-flash-lite-preview": {
+   "position": "approve",
+   "at": "2026-12-12T17:43:55Z",
+   "result": "right"
+  },
+  "gemini-3.5-flash-lite": {
+   "position": "approve",
+   "at": "2026-12-12T17:43:55Z",
+   "result": "right"
+  }
+ },
+ "outcome": {
+  "what": "approved",
+  "by": "creator",
+  "evidence": "",
+  "at": "2026-12-12T17:43:55Z"
+ },
+ "disagreement": true,
+ "ledger_id": 605
+}

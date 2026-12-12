@@ -4,7 +4,7 @@
  "brief": "The hive's safe long-term storage today is about 101 GB: Hugging Face private datasets (100 GB, official docs) plus the GitHub repository (about 1 GB recommended). List other free, no-card, permanent places that could hold encrypted backup copies (for example Kaggle datasets, Zenodo, Internet Archive, Codeberg): for each give the size limit, whether files can be private, how long files are kept, and the official page that says so. Judged on: every limit cited from an official page, no trial or card-required service, and no place that would make private data public.",
  "division": "reasoning",
  "files": [],
- "state": "awaiting_approval",
+ "state": "open",
  "added_by": "hive:feeder",
  "created": "2026-12-12T06:11:50Z",
  "attempts": [
@@ -71,6 +71,11 @@
    "step": "run",
    "ts": "2026-12-12T06:20:09Z",
    "state": "awaiting_approval"
+  },
+  {
+   "step": "sent_back",
+   "ts": "2026-12-12T17:43:56Z",
+   "by": "creator"
   }
  ],
  "ledger_id": 504,
@@ -102,5 +107,11 @@
   "final": "claude"
  },
  "final": "| Service | Size Limit | Private? | Retention Policy | Official Source |\n| :--- | :--- | :--- | :--- | :--- |\n| **Kaggle Datasets** | 100 GB per dataset | Yes (Private dataset setting) | Kept indefinitely while account remains active | [Kaggle Datasets Documentation](https://www.kaggle.com/docs/datasets) |\n| **Codeberg** | 2 GB per repository (Git LFS supported; can be increased on request) | Yes | Permanent (Non-profit community service funded by Codeberg e.V.) | [Codeberg Limits Documentation](https://docs.codeberg.org/getting-started/limits/) |\n| **Google Drive** | 15 GB (shared across Google services) | Yes | Kept indefinitely; subject to deletion after 2 years of complete inactivity | [Google Drive Storage Details](https://support.google.com/googleone/answer/9312312) |\n| **Proton Drive** | Up to 5 GB (free tier) | Yes (End-to-end encrypted) | Kept indefinitely; subject to deactivation/deletion after 12 months of inactivity | [Proton Account Inactivity Policy](https://proton.me/support/inactive-accounts) / [Proton Drive Pricing](https://proton.me/drive/pricing) |\n| **MEGA** | 20 GB (base free tier) | Yes (Zero-knowledge encrypted) | Kept indefinitely, but requires logging in at least once every 3 months to prevent inactivity purge | [MEGA Help Centre / Terms](https://mega.io/terms) |\n| **Box** | 10 GB (free Individual plan, 250 MB single file upload limit) | Yes | Kept indefinitely while account remains active | [Box Individual Pricing & Plans](https://www.box.com/pricing/individual) |\n\n*(Note on Zenodo & Internet Archive: While often cited for large free storage, Zenodo requires files to fit scholarly research and defaults to public records, while the Internet Archive is strictly a public archive with no private hosting; both violate the constraint against making private backup data public or abusing non-profit open-science archives.)*",
- "final_by": "gemini-3.7-flash"
+ "final_by": "gemini-3.7-flash",
+ "feedback": [
+  "Re deliberate"
+ ],
+ "previous": "| Service | Size Limit | Private? | Retention Policy | Official Source |\n| :--- | :--- | :--- | :--- | :--- |\n| **Kaggle Datasets** | 100 GB per dataset | Yes (Private dataset setting) | Kept indefinitely while account remains active | [Kaggle Datasets Documentation](https://www.kaggle.com/docs/datasets) |\n| **Codeberg** | 2 GB per repository (Git LFS supported; can be increased on request) | Yes | Permanent (Non-profit community service funded by Codeberg e.V.) | [Codeberg Limits Documentation](https://docs.codeberg.org/getting-started/limits/) |\n| **Google Drive** | 15 GB (shared across Google services) | Yes | Kept indefinitely; subject to deletion after 2 years of complete inactivity | [Google Drive Storage Details](https://support.google.com/googleone/answer/9312312) |\n| **Proton Drive** | Up to 5 GB (free tier) | Yes (End-to-end encrypted) | Kept indefinitely; subject to deactivation/deletion after 12 months of inactivity | [Proton Account Inactivity Policy](https://proton.me/support/inactive-accounts) / [Proton Drive Pricing](https://proton.me/drive/pricing) |\n| **MEGA** | 20 GB (base free tier) | Yes (Zero-knowledge encrypted) | Kept indefinitely, but requires logging in at least once every 3 months to prevent inactivity purge | [MEGA Help Centre / Terms](https://mega.io/terms) |\n| **Box** | 10 GB (free Individual plan, 250 MB single file upload limit) | Yes | Kept indefinitely while account remains active | [Box Individual Pricing & Plans](https://www.box.com/pricing/individual) |\n\n*(Note on Zenodo & Internet Archive: While often cited for large free storage, Zenodo requires files to fit scholarly research and defaults to public records, while the Internet Archive is strictly a public archive with no private hosting; both violate the constraint against making private backup data public or abusing non-profit open-science archives.)*",
+ "previous_by": "gemini-3.7-flash",
+ "round": 2
 }

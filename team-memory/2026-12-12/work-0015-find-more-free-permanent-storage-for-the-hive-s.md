@@ -6,7 +6,7 @@
 | Type | Work task |
 | Started | 2026-12-12T06:11:50Z |
 | Active on | 2026-12-12 |
-| Outcome | awaiting_approval (final version by gemini-3.7-flash) |
+| Outcome | open (final version by gemini-3.7-flash) |
 | File | team-memory/2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md |
 
 ### Who took part
@@ -28,15 +28,17 @@
 
 1. The task
 2. Review chain (who checks whom)
-3. The work (by groq:openai/gpt-oss-120b, round 1)
-4. Review by gemini-3-flash-preview (peer reviewer, round 1): changes
-5. Review by gemini-3.1-flash-lite (peer reviewer, round 1): changes
-6. Review by gemini-3.1-flash-lite-preview (checker, round 1): changes
-7. Review by gemini-3.5-flash-lite (checker, round 1): changes
-8. Review by gemini-3.7-flash (checker, round 1): changes
-9. Review by gemini-flash-latest (checker, round 1): error
-10. Final version (by gemini-3.7-flash)
-11. Timeline
+3. Earlier version (by gemini-3.7-flash)
+4. The work (by groq:openai/gpt-oss-120b, round 2)
+5. Review by gemini-3-flash-preview (peer reviewer, round 1): changes
+6. Review by gemini-3.1-flash-lite (peer reviewer, round 1): changes
+7. Review by gemini-3.1-flash-lite-preview (checker, round 1): changes
+8. Review by gemini-3.5-flash-lite (checker, round 1): changes
+9. Review by gemini-3.7-flash (checker, round 1): changes
+10. Review by gemini-flash-latest (checker, round 1): error
+11. Final version (by gemini-3.7-flash)
+12. Feedback sent back
+13. Timeline
 
 ## The task
 
@@ -68,7 +70,22 @@ The hive's safe long-term storage today is about 101 GB: Hugging Face private da
 }
 ```
 
-## The work (by groq:openai/gpt-oss-120b, round 1)
+## Earlier version (by gemini-3.7-flash)
+
+```
+| Service | Size Limit | Private? | Retention Policy | Official Source |
+| :--- | :--- | :--- | :--- | :--- |
+| **Kaggle Datasets** | 100 GB per dataset | Yes (Private dataset setting) | Kept indefinitely while account remains active | [Kaggle Datasets Documentation](https://www.kaggle.com/docs/datasets) |
+| **Codeberg** | 2 GB per repository (Git LFS supported; can be increased on request) | Yes | Permanent (Non-profit community service funded by Codeberg e.V.) | [Codeberg Limits Documentation](https://docs.codeberg.org/getting-started/limits/) |
+| **Google Drive** | 15 GB (shared across Google services) | Yes | Kept indefinitely; subject to deletion after 2 years of complete inactivity | [Google Drive Storage Details](https://support.google.com/googleone/answer/9312312) |
+| **Proton Drive** | Up to 5 GB (free tier) | Yes (End-to-end encrypted) | Kept indefinitely; subject to deactivation/deletion after 12 months of inactivity | [Proton Account Inactivity Policy](https://proton.me/support/inactive-accounts) / [Proton Drive Pricing](https://proton.me/drive/pricing) |
+| **MEGA** | 20 GB (base free tier) | Yes (Zero-knowledge encrypted) | Kept indefinitely, but requires logging in at least once every 3 months to prevent inactivity purge | [MEGA Help Centre / Terms](https://mega.io/terms) |
+| **Box** | 10 GB (free Individual plan, 250 MB single file upload limit) | Yes | Kept indefinitely while account remains active | [Box Individual Pricing & Plans](https://www.box.com/pricing/individual) |
+
+*(Note on Zenodo & Internet Archive: While often cited for large free storage, Zenodo requires files to fit scholarly research and defaults to public records, while the Internet Archive is strictly a public archive with no private hosting; both violate the constraint against making private backup data public or abusing non-profit open-science archives.)*
+```
+
+## The work (by groq:openai/gpt-oss-120b, round 2)
 
 ```
 Below is a **compact reference table** of free‑of‑charge, no‑credit‑card services that can be used to keep **encrypted backup files** in a **private** (or at‑least “restricted‑access”) mode for the long‑term.  
@@ -184,6 +201,13 @@ ProviderError: gemini: every Gemini model is out of free quota or unavailable (t
 *(Note on Zenodo & Internet Archive: While often cited for large free storage, Zenodo requires files to fit scholarly research and defaults to public records, while the Internet Archive is strictly a public archive with no private hosting; both violate the constraint against making private backup data public or abusing non-profit open-science archives.)*
 ```
 
+## Feedback sent back
+
+```
+Re deliberate
+```
+
 ## Timeline
 
 - 2026-12-12T06:20:09Z: run state=awaiting_approval
+- 2026-12-12T17:43:56Z: sent_back by=creator

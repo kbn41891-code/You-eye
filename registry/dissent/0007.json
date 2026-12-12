@@ -1,0 +1,32 @@
+{
+ "id": 7,
+ "subject": "work:8:round1",
+ "category": "review:writing",
+ "about": "Write a held-out test set for the hive's own trained model",
+ "asked": "2026-12-12T17:43:55Z",
+ "positions": {
+  "gemini-3.5-flash": {
+   "position": "changes",
+   "at": "2026-12-12T17:43:55Z",
+   "result": "wrong"
+  },
+  "gemini-3-flash-preview": {
+   "position": "approve",
+   "at": "2026-12-12T17:43:55Z",
+   "result": "right"
+  },
+  "gemini-3.1-flash-lite": {
+   "position": "approve",
+   "at": "2026-12-12T17:43:55Z",
+   "result": "right"
+  }
+ },
+ "outcome": {
+  "what": "approved",
+  "by": "creator",
+  "evidence": "",
+  "at": "2026-12-12T17:43:55Z"
+ },
+ "disagreement": true,
+ "ledger_id": 599
+}

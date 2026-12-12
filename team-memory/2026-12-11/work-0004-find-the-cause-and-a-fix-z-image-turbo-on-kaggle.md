@@ -5,8 +5,8 @@
 | Record | work-4 |
 | Type | Work task |
 | Started | 2026-12-11T06:38:07Z |
-| Active on | 2026-12-11 |
-| Outcome | awaiting_approval (final version by gemini-3.1-flash-lite) |
+| Active on | 2026-12-11, 2026-12-12 |
+| Outcome | approved (final version by gemini-3.1-flash-lite) |
 | File | team-memory/2026-12-11/work-0004-find-the-cause-and-a-fix-z-image-turbo-on-kaggle.md |
 
 ### Who took part
@@ -353,3 +353,4 @@ image = pipe("prompt", height=768, width=768).images[0]
 ## Timeline
 
 - 2026-12-11T08:31:53Z: run state=awaiting_approval
+- 2026-12-12T17:43:57Z: decide by=creator approved=True

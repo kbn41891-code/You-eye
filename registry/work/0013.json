@@ -4,7 +4,7 @@
  "brief": "The hive recorded this failure (ledger entry 302):\nDevstral GPU re-run #2 (CUDA 13 build flags): no result\n\nThe local watcher was stopped at its time limit before Kaggle returned a result; the kernel status call now returns 403, so the outcome is unknown. GPU quota fell from 24.55 to 24.42 h during the attempt. Not retried: the build path needs a different approach (prebuilt CUDA wheel or an older CUDA image) before spending more GPU hours.\n\nFind the most likely cause, say how sure you are and why, and propose the smallest change that would prevent it, with how to check that the fix works.",
  "division": "reasoning",
  "files": [],
- "state": "awaiting_approval",
+ "state": "approved",
  "added_by": "hive:feeder",
  "created": "2026-12-11T17:45:44Z",
  "attempts": [
@@ -67,6 +67,12 @@
    "step": "run",
    "ts": "2026-12-12T02:40:24Z",
    "state": "awaiting_approval"
+  },
+  {
+   "step": "decide",
+   "ts": "2026-12-12T17:43:56Z",
+   "by": "creator",
+   "approved": true
   }
  ],
  "ledger_id": 356,
@@ -98,5 +104,11 @@
   "final": "claude"
  },
  "final": "**Likely cause**\n\n| Possibility | Why it fits the symptoms | Approx. confidence |\n|-------------|--------------------------|--------------------|\n| **Invalid/Missing CUDA Toolkit**: The build requested CUDA 13 headers/libraries which do not exist (the current max is 12.6, and Kaggle uses 12.1). The build process likely hung or crashed while trying to locate non-existent compiler paths or symbols. | • The entry explicitly mentions “CUDA 13 build flags.” <br>• Kaggle’s current environment (as of mid-2024) is CUDA 12.1. <br>• The 403 error in the Kaggle API occurs when a kernel is terminated or the session token expires after a long hang. <br>• The 0.13h (7.8 min) usage is consistent with a container starting, attempting a complex build, failing, and the system reconciling the usage. | **90%** – Attempting to compile against a non-existent toolkit version is a fatal error. |\n\n**Why other causes are less likely**\n*   **Kaggle Quota:** The drop was only 0.13h; the user had over 24 hours remaining.\n*   **Runtime Exception:** A standard Python exception would still allow the API to return a 200 status with a \"failed\" state and a log. A 403/Timeout indicates a lower-level failure of the container or the watcher.\n\n---\n\n## Minimal change that should prevent the failure\n\n**Align the build flags and requirements with the actual CUDA version available on Kaggle (CUDA 12.1).**\n\nIf the failure happened during a `pip install` or a source build (common for libraries like `flash-attn` or custom kernels), you must ensure the `CUDA_HOME` or build flags target `12.1`.\n\n**Smallest Change:**\nUpdate the installation command to use the stable CUDA 12.1 wheels and ensure any environment variables for the compiler are set correctly.\n\n**Example fix (Terminal/Notebook cell):**\n```bash\n# 1. Ensure the environment uses the existing toolkit\nexport CUDA_HOME=/usr/local/cuda-12.1\n\n# 2. Install wheels compatible with the actual runtime (cu121)\n# Do NOT use +cu130 (which doesn't exist)\npip install torch==2.3.0+cu121 torchvision==0.18.0+cu121 --extra-index-url https://download.pytorch.org/whl/cu121\n```\n\nIf you are building a custom package from source (e.g., `pip install .` for a C++ extension):\nChange the flag from `--cuda_version=13.0` (or similar) to `--cuda_version=12.1`.\n\n---\n\n## How to verify that the fix works\n\n1.  **Check Environment** (Run this in the first cell):\n    ```python\n    !nvidia-smi\n    # Verify the 'CUDA Version' at the top right is 12.1 or 12.2.\n    ```\n\n2.  **Verify Library Compatibility**:\n    ```python\n    import torch\n    print(f\"Torch CUDA version: {torch.version.cuda}\") \n    # Must be 12.1. If it says None or 13.0, it will fail.\n    print(f\"Is CUDA available: {torch.cuda.is_available()}\")\n    ```\n\n3.  **Smoke Test**:\n    Perform a simple operation that triggers the CUDA kernels:\n    ```python\n    x = torch.randn(1, device='cuda')\n    print(x * 2)\n    ```\n\n4.  **Monitor Status**:\n    Re-run the kernel through the Kaggle API. If the status remains `running` past the 10-minute mark and eventually moves to `complete` (returning a 200 status code), the fix is successful.\n\n### Summary\n*   **Root cause:** The build targeted \"CUDA 13,\" a version that does not exist in the Kaggle image (and is not yet a stable release), causing the build process to fail or hang.\n*   **Confidence:** 90%\n*   **Smallest fix:** Change all build and installation flags to target **CUDA 12.1** (the Kaggle standard).\n*   **Verification:** Run `torch.cuda.is_available()` and a small GPU operation to ensure the binary matches the driver.",
- "final_by": "gemini-3-flash-preview"
+ "final_by": "gemini-3-flash-preview",
+ "final_review": {
+  "decided_by_creator": true,
+  "claude_manus": "not cleared: work:13 needs a final review with Manus first (python -m hive.final_review open ...)"
+ },
+ "decided_by": "creator",
+ "decision_note": "Approved by the creator from the phone"
 }

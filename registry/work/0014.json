@@ -4,7 +4,7 @@
  "brief": "The hive recorded this failure (ledger entry 294):\nDevstral GPU re-run: llama.cpp could not be built with CUDA on Kaggle\n\nThe prebuilt cu124 wheel did not give GPU offload (Kaggle now runs Python 3.13) and the source build failed with no visible output. The GPU guard stopped the run, so no false CPU speed was recorded. Next attempt captures the full build log and environment. Devstral keeps its seat (3/3 correct); only its GPU speed is unknown.\n\nFind the most likely cause, say how sure you are and why, and propose the smallest change that would prevent it, with how to check that the fix works.",
  "division": "reasoning",
  "files": [],
- "state": "awaiting_approval",
+ "state": "approved",
  "added_by": "hive:feeder",
  "created": "2026-12-11T17:45:44Z",
  "attempts": [
@@ -70,6 +70,12 @@
    "step": "run",
    "ts": "2026-12-12T02:42:50Z",
    "state": "awaiting_approval"
+  },
+  {
+   "step": "decide",
+   "ts": "2026-12-12T17:43:56Z",
+   "by": "creator",
+   "approved": true
   }
  ],
  "ledger_id": 357,
@@ -101,5 +107,11 @@
   "final": "claude"
  },
  "final": "**Likely Cause:**\nThe transition to Python 3.13 on Kaggle eliminated compatible pre-built CUDA wheels for `llama-cpp-python`. This forced `pip` to attempt a source build. The build failed because `llama-cpp-python` requires specific CMake flags (specifically `-DGGML_CUDA=on`) to enable CUDA support; without these, it defaults to CPU or fails to locate the CUDA toolkit in the Kaggle environment. The \"no visible output\" is a common behavior of `pip` during failed build extensions in notebook cells unless the `-v` (verbose) flag is used.\n\n**Certainty:**\nHigh (90%). This is the standard failure mode for `llama-cpp-python` when wheels are unavailable. The combination of a Python version bump and a failed CUDA build almost always points to missing build-time environment variables.\n\n**Proposed Fix:**\nThe smallest change is to explicitly pass the CUDA build flags and the `FORCE_CMAKE` variable during the install command to ensure the compiler targets the GPU.\n\n```bash\n# Install build dependencies and force CUDA source build\n!apt-get update && apt-get install -y build-essential\n!CMAKE_ARGS=\"-DGGML_CUDA=on\" FORCE_CMAKE=1 pip install llama-cpp-python --no-cache-dir --force-reinstall --no-binary llama-cpp-python -v\n```\n\n**How to verify the fix:**\nRun the following Python code in a cell:\n```python\nfrom llama_cpp import Llama\n# Initialize a small model or just check the build constants\nimport llama_cpp\nprint(f\"CUDA enabled: {llama_cpp.GGML_CUDA}\") \n# If GGML_CUDA is True, the build succeeded. \n# Additionally, loading a model with n_gpu_layers > 0 should not throw a CUDA error.\n```",
- "final_by": "gemma-4-31b-it"
+ "final_by": "gemma-4-31b-it",
+ "final_review": {
+  "decided_by_creator": true,
+  "claude_manus": "not cleared: work:14 needs a final review with Manus first (python -m hive.final_review open ...)"
+ },
+ "decided_by": "creator",
+ "decision_note": "Approved by the creator from the phone"
 }

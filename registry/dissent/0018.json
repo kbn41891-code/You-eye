@@ -1,0 +1,42 @@
+{
+ "id": 18,
+ "subject": "work:4:round1",
+ "category": "review:reasoning",
+ "about": "Find the cause and a fix: Z-Image-Turbo on Kaggle T4: bfloat16 runs out of GPU memory (768 and 512 px); fp16 gave bl",
+ "asked": "2026-12-12T17:43:57Z",
+ "positions": {
+  "ibm-granite/granite-4.0-h-micro": {
+   "position": "approve",
+   "at": "2026-12-12T17:43:57Z",
+   "result": "right"
+  },
+  "groq:openai/gpt-oss-120b": {
+   "position": "approve",
+   "at": "2026-12-12T17:43:57Z",
+   "result": "right"
+  },
+  "Qwen/Qwen3-4B": {
+   "position": "approve",
+   "at": "2026-12-12T17:43:57Z",
+   "result": "right"
+  },
+  "gemini-3.1-flash-lite": {
+   "position": "changes",
+   "at": "2026-12-12T17:43:57Z",
+   "result": "wrong"
+  },
+  "ibm-granite/granite-3.3-8b-instruct": {
+   "position": "approve",
+   "at": "2026-12-12T17:43:57Z",
+   "result": "right"
+  }
+ },
+ "outcome": {
+  "what": "approved",
+  "by": "creator",
+  "evidence": "",
+  "at": "2026-12-12T17:43:57Z"
+ },
+ "disagreement": true,
+ "ledger_id": 677
+}

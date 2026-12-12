@@ -4,7 +4,7 @@
  "brief": "hive/dissent.py scores a member's position only when a final outcome arrives (creator decisions, final reviews, upgrades), which is rare. Propose more outcomes that could fairly settle disagreements sooner (tests, later rollbacks, measurements), how each would be scored, and how to avoid rewarding members who simply agree with the majority.",
  "division": "reasoning",
  "files": [],
- "state": "awaiting_approval",
+ "state": "approved",
  "added_by": "hive:feeder",
  "created": "2026-12-12T06:11:50Z",
  "attempts": [
@@ -67,6 +67,12 @@
    "step": "run",
    "ts": "2026-12-12T06:21:49Z",
    "state": "awaiting_approval"
+  },
+  {
+   "step": "decide",
+   "ts": "2026-12-12T17:43:56Z",
+   "by": "creator",
+   "approved": true
   }
  ],
  "ledger_id": 505,
@@ -98,5 +104,11 @@
   "final": "claude"
  },
  "final": "**Quick-look Summary of Early Outcomes**\n\n| Outcome Type | Trigger Event | Measurement | Scoring Logic | Anti-Herding Mechanism |\n| :--- | :--- | :--- | :--- | :--- |\n| **A/B Test Verdict** | Experiment window close | KPI delta (e.g., CTR, Latency, Accuracy) | +1.0 for winning side, -0.5 for losing | Scale reward by `1/p`, where `p` is the fraction of the hive that chose that side. |\n| **Simulation / Load Test** | Execution completion | Deterministic success/failure or performance bounds | +0.8 for correct prediction | Randomized seeds for simulations prevent \"meta-gaming\" based on previous runs. |\n| **LLM-as-a-Judge (LAAJ)** | Consensus of 3+ high-tier models | Blind grading of the two proposed positions | +0.7 based on objective rubric | Use a \"diversity of models\" to ensure the consensus isn't biased toward one provider's \"vibe.\" |\n| **Peer Checkpoint** | Timed review window | Ratio of Approve/Reject from non-voters | +0.5 for alignment | Reward is inversely proportional to the degree of initial consensus. |\n| **Rollback Event** | Incident / Revert action | Whether the \"dissenting\" view predicted the failure mode | +1.5 for \"I told you so\" (Minority only) | Only rewarded if the member specifically flagged the issue that caused the rollback. |\n| **Metric Drift** | Anomaly detection alert | Correlation between the decision and a negative drift | +0.8 for predicting the drift | Requires a \"Pre-mortem\" note to be written at the time of the vote to count. |\n\n---\n\n### 1. Accelerating the Signal Loop\nCurrently, `hive/dissent.py` waits for \"Final Outcomes\" (Human Creator decisions). We can increase the \"learning rate\" of the reputation system by treating every intermediate verifiable event as a **mini-settlement**. This transforms a single binary data point into a continuous stream of evidence.\n\n### 2. Formalized Scoring Mechanics\nTo ensure the system learns faster without becoming a popularity contest, we use a scoring formula based on **Information Gain**.\n\nLet:\n* $R_{base}$: Base reward for a correct prediction (e.g., 1.0).\n* $P_c$: The fraction of the hive that chose the **correct** side.\n* $C$: Confidence/Certainty of the outcome (0.0 to 1.0).\n\n**The Scoring Formula:**\n$$Score_i = \\text{Correctness} \\times R_{base} \\times \\left( \\log_2\\left(\\frac{1}{P_c}\\right) + 1 \\right) \\times C$$\n\n**Why this works:**\n* **If 90% of the hive is right ($P_c = 0.9$):** The bonus is $\\log_2(1.11) \\approx 0.15$. Total reward $\\approx 1.15 \\times R_{base}$.\n* **If 10% of the hive is right ($P_c = 0.1$):** The bonus is $\\log_2(10) \\approx 3.32$. Total reward $\\approx 4.32 \\times R_{base}$.\n* **The \"Consensus Penalty\":** Being right when everyone else is right grants minimal points. Being right when you are the lone dissenter grants a massive reputation boost.\n\n### 3. Guarding Against \"Majority-Following\" (Anti-Herding)\nTo stop members from simply voting with the \"Senior\" members or the current majority:\n\n1. **Blind Voting Windows:** Votes and current tallies are hidden until the \"Settlement\" event or until the member has committed their own vote.\n2. **Entropy Tracking:** Calculate a \"Herding Coefficient\" for each member. If a member's vote matches the majority >85% of the time across 50+ issues, their weight in future disagreements is automatically throttled until they demonstrate successful independent dissent.\n3. **The Pre-Mortem Requirement:** For a \"Minority Bonus\" to apply, the member must provide a brief text justification (1-2 sentences) at the time of voting. If their predicted failure mode doesn't match the actual failure mode in a rollback, the bonus is voided.\n4. **Time-Decay of Certainty:** Early votes (cast before the outcome is obvious) are weighted 2x higher than votes cast right before a test concludes.\n\n### 4. Implementation in `hive/dissent.py`\n\n*   **Outcome Provider Interface:** Define a standard `SettlementProvider` class. Any service (GitHub Actions, Datadog, Pytest, or an LLM Judge) can push a `SettlementEvent` to `dissent.py`.\n*   **Confidence Scoring:** Not all outcomes are equal. An A/B test with $p < 0.05$ has $C=1.0$, while a \"Peer Checkpoint\" might only have $C=0.4$.\n*   **Shadow Scoring:** Maintain a \"fast-track\" dissent score based on these intermediate outcomes and a \"slow-track\" score based on Creator decisions. High correlation between the two increases a member's \"Expertise Multiplier.\"\n\n### 5. Example: The \"Algorithm Switch\"\n*   **The Disagreement:** Member A wants to switch to a new vector DB; Member B (Majority) wants to stay.\n*   **The Early Outcome:** A quick load-test simulation shows the new DB has 30% higher tail latency.\n*   **The Settlement:** `dissent.py` catches the test result. Member B (the majority) gets a small \"stability\" reward (+0.2). Member A loses -0.5.\n*   **The Long-term Outcome:** Two weeks later, the current DB crashes due to a scaling limit Member A warned about.\n*   **The Correction:** The \"Rollback\" outcome triggers. Member A receives a massive \"Correct Dissent\" boost (+2.5), overriding the early simulation loss and proving their higher-order expertise.",
- "final_by": "gemini-3-flash-preview"
+ "final_by": "gemini-3-flash-preview",
+ "final_review": {
+  "decided_by_creator": true,
+  "claude_manus": "not cleared: work:16 needs a final review with Manus first (python -m hive.final_review open ...)"
+ },
+ "decided_by": "creator",
+ "decision_note": "Approved by the creator from the phone"
 }

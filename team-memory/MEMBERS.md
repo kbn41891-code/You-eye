@@ -33,9 +33,12 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | wrote the final version | [work-13](2026-12-11/work-0013-find-the-cause-and-a-fix-devstral-gpu-re-run-2-c.md) | Find the cause and a fix: Devstral GPU re-run #2 (CUDA 13 build flags): no result |
 | peer reviewer | [work-14](2026-12-11/work-0014-find-the-cause-and-a-fix-devstral-gpu-re-run-lla.md) | Find the cause and a fix: Devstral GPU re-run: llama.cpp could not be built with CUDA on Kaggle |
 | checker | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
+| wrote the final version | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
 | checker | [work-11](2026-12-11/work-0011-find-more-free-ai-model-capacity-bigger-request.md) | Find more free AI model capacity (bigger request limits, more daily calls) |
 | peer reviewer | [work-5](2026-12-11/work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md) | Find the cause and a fix: BADE #1: integration failure foundation:B+top:B |
 | peer reviewer | [work-6](2026-12-11/work-0006-check-the-fix-that-lets-manus-read-long-material.md) | Check the fix that lets Manus read long material (attached as a file) |
+| checker | [work-7](2026-12-11/work-0007-measure-each-free-model-s-real-request-limits.md) | Measure each free model's real request limits |
+| wrote the final version | [work-7](2026-12-11/work-0007-measure-each-free-model-s-real-request-limits.md) | Measure each free model's real request limits |
 | checker | [work-8](2026-12-11/work-0008-write-a-held-out-test-set-for-the-hive-s-own-tra.md) | Write a held-out test set for the hive's own trained model |
 | peer reviewer | [work-9](2026-12-11/work-0009-find-training-data-the-hive-may-legally-use-to-k.md) | Find training data the hive may legally use to keep training |
 | wrote the final version | [work-9](2026-12-11/work-0009-find-training-data-the-hive-may-legally-use-to-k.md) | Find training data the hive may legally use to keep training |
@@ -70,6 +73,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | wrote the final version | [work-4](2026-12-11/work-0004-find-the-cause-and-a-fix-z-image-turbo-on-kaggle.md) | Find the cause and a fix: Z-Image-Turbo on Kaggle T4: bfloat16 runs out of GPU memory (768 and 512 px); fp16 gave bl |
 | peer reviewer | [work-5](2026-12-11/work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md) | Find the cause and a fix: BADE #1: integration failure foundation:B+top:B |
 | peer reviewer | [work-6](2026-12-11/work-0006-check-the-fix-that-lets-manus-read-long-material.md) | Check the fix that lets Manus read long material (attached as a file) |
+| checker | [work-7](2026-12-11/work-0007-measure-each-free-model-s-real-request-limits.md) | Measure each free model's real request limits |
 | checker | [work-8](2026-12-11/work-0008-write-a-held-out-test-set-for-the-hive-s-own-tra.md) | Write a held-out test set for the hive's own trained model |
 | checker | [work-9](2026-12-11/work-0009-find-training-data-the-hive-may-legally-use-to-k.md) | Find training data the hive may legally use to keep training |
 | peer reviewer | [work-10](2026-12-11/work-0010-next-steps-for-the-audit-s-9-unresolved-items.md) | Next steps for the audit's 9 unresolved items |
@@ -93,6 +97,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | checker | [work-5](2026-12-11/work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md) | Find the cause and a fix: BADE #1: integration failure foundation:B+top:B |
 | checker | [work-6](2026-12-11/work-0006-check-the-fix-that-lets-manus-read-long-material.md) | Check the fix that lets Manus read long material (attached as a file) |
 | wrote the final version | [work-6](2026-12-11/work-0006-check-the-fix-that-lets-manus-read-long-material.md) | Check the fix that lets Manus read long material (attached as a file) |
+| checker | [work-7](2026-12-11/work-0007-measure-each-free-model-s-real-request-limits.md) | Measure each free model's real request limits |
 | checker | [work-9](2026-12-11/work-0009-find-training-data-the-hive-may-legally-use-to-k.md) | Find training data the hive may legally use to keep training |
 | checker | [work-10](2026-12-11/work-0010-next-steps-for-the-audit-s-9-unresolved-items.md) | Next steps for the audit's 9 unresolved items |
 | wrote the final version | [work-10](2026-12-11/work-0010-next-steps-for-the-audit-s-9-unresolved-items.md) | Next steps for the audit's 9 unresolved items |
@@ -111,8 +116,10 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | checker | [work-18](2026-12-12/work-0018-find-the-cause-and-a-fix-upgrade-1-failed-stagin.md) | Find the cause and a fix: Upgrade #1 failed staging |
 | council seat member | [council-462](2026-12-11/council-0462-the-creator-wants-the-hive-to-debate-the-best-wa.md) | The creator wants the hive to debate the best ways to IMPROVE and MODERNIZE the hive's pho |
 | peer reviewer | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
+| checker | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
 | team A (forward) member | [build-4](2026-12-11/build-0004-burst-slingshot-physics-game-core-real-physics-t.md) | Burst: slingshot physics game core (real physics test) |
 | checker | [work-7](2026-12-11/work-0007-measure-each-free-model-s-real-request-limits.md) | Measure each free model's real request limits |
+| open_floor | [work-7](2026-12-11/work-0007-measure-each-free-model-s-real-request-limits.md) | Measure each free model's real request limits |
 | peer reviewer | [work-8](2026-12-11/work-0008-write-a-held-out-test-set-for-the-hive-s-own-tra.md) | Write a held-out test set for the hive's own trained model |
 | wrote the final version | [work-8](2026-12-11/work-0008-write-a-held-out-test-set-for-the-hive-s-own-tra.md) | Write a held-out test set for the hive's own trained model |
 | peer reviewer | [work-9](2026-12-11/work-0009-find-training-data-the-hive-may-legally-use-to-k.md) | Find training data the hive may legally use to keep training |
@@ -139,8 +146,9 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | checker | [work-18](2026-12-12/work-0018-find-the-cause-and-a-fix-upgrade-1-failed-stagin.md) | Find the cause and a fix: Upgrade #1 failed staging |
 | checker | [work-13](2026-12-11/work-0013-find-the-cause-and-a-fix-devstral-gpu-re-run-2-c.md) | Find the cause and a fix: Devstral GPU re-run #2 (CUDA 13 build flags): no result |
 | checker | [work-14](2026-12-11/work-0014-find-the-cause-and-a-fix-devstral-gpu-re-run-lla.md) | Find the cause and a fix: Devstral GPU re-run: llama.cpp could not be built with CUDA on Kaggle |
+| worker (individual) | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
+| author (individual) | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
 | checker | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
-| wrote the final version | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
 | checker | [work-5](2026-12-11/work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md) | Find the cause and a fix: BADE #1: integration failure foundation:B+top:B |
 | checker | [work-6](2026-12-11/work-0006-check-the-fix-that-lets-manus-read-long-material.md) | Check the fix that lets Manus read long material (attached as a file) |
 | checker | [work-9](2026-12-11/work-0009-find-training-data-the-hive-may-legally-use-to-k.md) | Find training data the hive may legally use to keep training |
@@ -218,7 +226,10 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | checker | [work-13](2026-12-11/work-0013-find-the-cause-and-a-fix-devstral-gpu-re-run-2-c.md) | Find the cause and a fix: Devstral GPU re-run #2 (CUDA 13 build flags): no result |
 | checker | [work-14](2026-12-11/work-0014-find-the-cause-and-a-fix-devstral-gpu-re-run-lla.md) | Find the cause and a fix: Devstral GPU re-run: llama.cpp could not be built with CUDA on Kaggle |
 | wrote the final version | [work-14](2026-12-11/work-0014-find-the-cause-and-a-fix-devstral-gpu-re-run-lla.md) | Find the cause and a fix: Devstral GPU re-run: llama.cpp could not be built with CUDA on Kaggle |
+| peer reviewer | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
 | team B (backward) member | [build-4](2026-12-11/build-0004-burst-slingshot-physics-game-core-real-physics-t.md) | Burst: slingshot physics game core (real physics test) |
+| worker (individual) | [work-7](2026-12-11/work-0007-measure-each-free-model-s-real-request-limits.md) | Measure each free model's real request limits |
+| author (individual) | [work-7](2026-12-11/work-0007-measure-each-free-model-s-real-request-limits.md) | Measure each free model's real request limits |
 
 ## groq:openai/gpt-oss-120b
 
@@ -241,7 +252,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | author (individual) | [work-14](2026-12-11/work-0014-find-the-cause-and-a-fix-devstral-gpu-re-run-lla.md) | Find the cause and a fix: Devstral GPU re-run: llama.cpp could not be built with CUDA on Kaggle |
 | council seat member | [council-462](2026-12-11/council-0462-the-creator-wants-the-hive-to-debate-the-best-wa.md) | The creator wants the hive to debate the best ways to IMPROVE and MODERNIZE the hive's pho |
 | worker (individual) | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
-| author (individual) | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
+| peer reviewer | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
 | checker | [work-11](2026-12-11/work-0011-find-more-free-ai-model-capacity-bigger-request.md) | Find more free AI model capacity (bigger request limits, more daily calls) |
 | checker | [work-3](2026-12-11/work-0003-design-an-always-on-hive-worker-on-free-compute.md) | Design an always-on hive worker on free compute |
 | checker | [work-4](2026-12-11/work-0004-find-the-cause-and-a-fix-z-image-turbo-on-kaggle.md) | Find the cause and a fix: Z-Image-Turbo on Kaggle T4: bfloat16 runs out of GPU memory (768 and 512 px); fp16 gave bl |
@@ -251,6 +262,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | worker (individual) | [work-6](2026-12-11/work-0006-check-the-fix-that-lets-manus-read-long-material.md) | Check the fix that lets Manus read long material (attached as a file) |
 | author (individual) | [work-6](2026-12-11/work-0006-check-the-fix-that-lets-manus-read-long-material.md) | Check the fix that lets Manus read long material (attached as a file) |
 | checker | [work-7](2026-12-11/work-0007-measure-each-free-model-s-real-request-limits.md) | Measure each free model's real request limits |
+| peer reviewer | [work-7](2026-12-11/work-0007-measure-each-free-model-s-real-request-limits.md) | Measure each free model's real request limits |
 | worker (individual) | [work-8](2026-12-11/work-0008-write-a-held-out-test-set-for-the-hive-s-own-tra.md) | Write a held-out test set for the hive's own trained model |
 | author (individual) | [work-8](2026-12-11/work-0008-write-a-held-out-test-set-for-the-hive-s-own-tra.md) | Write a held-out test set for the hive's own trained model |
 | worker (individual) | [work-9](2026-12-11/work-0009-find-training-data-the-hive-may-legally-use-to-k.md) | Find training data the hive may legally use to keep training |
@@ -286,7 +298,6 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | peer reviewer | [work-3](2026-12-11/work-0003-design-an-always-on-hive-worker-on-free-compute.md) | Design an always-on hive worker on free compute |
 | peer reviewer | [work-4](2026-12-11/work-0004-find-the-cause-and-a-fix-z-image-turbo-on-kaggle.md) | Find the cause and a fix: Z-Image-Turbo on Kaggle T4: bfloat16 runs out of GPU memory (768 and 512 px); fp16 gave bl |
 | peer reviewer | [work-7](2026-12-11/work-0007-measure-each-free-model-s-real-request-limits.md) | Measure each free model's real request limits |
-| wrote the final version | [work-7](2026-12-11/work-0007-measure-each-free-model-s-real-request-limits.md) | Measure each free model's real request limits |
 | peer reviewer | [work-2](2026-12-10/work-0002-resource-research-free-renewable-gpu-compute-and.md) | Resource research: free renewable GPU compute and free durable storage (no card, renewing allowances) |
 | checker | [work-2](2026-12-10/work-0002-resource-research-free-renewable-gpu-compute-and.md) | Resource research: free renewable GPU compute and free durable storage (no card, renewing allowances) |
 | peer reviewer | [work-1](2026-12-10/work-0001-reviewer-guide-for-hive-members.md) | Reviewer guide for hive members |
@@ -347,6 +358,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | checker | [work-17](2026-12-12/work-0017-one-page-guide-to-the-phone-app-and-widget-for-t.md) | One-page guide to the phone app and widget for the creator |
 | council seat member | [council-462](2026-12-11/council-0462-the-creator-wants-the-hive-to-debate-the-best-wa.md) | The creator wants the hive to debate the best ways to IMPROVE and MODERNIZE the hive's pho |
 | peer reviewer | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
+| peer reviewer | [work-7](2026-12-11/work-0007-measure-each-free-model-s-real-request-limits.md) | Measure each free model's real request limits |
 | peer reviewer | [work-8](2026-12-11/work-0008-write-a-held-out-test-set-for-the-hive-s-own-tra.md) | Write a held-out test set for the hive's own trained model |
 | integration council | [build-3](2026-12-11/build-0003-blank-image-detector-v2-after-final-review.md) | Blank-image detector v2 (after final review) |
 | team A (forward) member | [build-2](2026-12-11/build-0002-blank-image-detector-v2-after-final-review.md) | Blank-image detector v2 (after final review) |
@@ -404,7 +416,6 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | worker (individual) | [work-4](2026-12-11/work-0004-find-the-cause-and-a-fix-z-image-turbo-on-kaggle.md) | Find the cause and a fix: Z-Image-Turbo on Kaggle T4: bfloat16 runs out of GPU memory (768 and 512 px); fp16 gave bl |
 | author (individual) | [work-4](2026-12-11/work-0004-find-the-cause-and-a-fix-z-image-turbo-on-kaggle.md) | Find the cause and a fix: Z-Image-Turbo on Kaggle T4: bfloat16 runs out of GPU memory (768 and 512 px); fp16 gave bl |
 | worker (individual) | [work-7](2026-12-11/work-0007-measure-each-free-model-s-real-request-limits.md) | Measure each free model's real request limits |
-| author (individual) | [work-7](2026-12-11/work-0007-measure-each-free-model-s-real-request-limits.md) | Measure each free model's real request limits |
 | worker (individual) | [work-2](2026-12-10/work-0002-resource-research-free-renewable-gpu-compute-and.md) | Resource research: free renewable GPU compute and free durable storage (no card, renewing allowances) |
 | peer reviewer | [work-2](2026-12-10/work-0002-resource-research-free-renewable-gpu-compute-and.md) | Resource research: free renewable GPU compute and free durable storage (no card, renewing allowances) |
 | worker (individual) | [work-1](2026-12-10/work-0001-reviewer-guide-for-hive-members.md) | Reviewer guide for hive members |
