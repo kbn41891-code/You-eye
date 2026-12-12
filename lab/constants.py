@@ -29,6 +29,12 @@ CONSTANTS: dict[str, Value] = {
     "sigma_SB": Value(5.670374419e-8, 0.0, "W/m^2K^4", f"Stefan-Boltzmann constant, exact, {CODATA}"),
     "G": Value(6.67430e-11, 0.00015e-11, "m^3/kgs^2", f"Newtonian constant of gravitation, {CODATA}"),
     "c": Value(299792458.0, 0.0, "m/s", f"speed of light in vacuum, exact, {CODATA}"),
+    "mu_0": Value(1.25663706212e-6, 0.00000000019e-6, "N/A^2", f"vacuum magnetic permeability, {CODATA}"),
+    "GM_earth": Value(3.986004418e14, 8e5, "m^3/s^2", "geocentric gravitational constant (IERS Conventions 2010)"),
+    "R_earth": Value(6.3710e6, 1e3, "m", "mean Earth radius (IUGG); the planet is not a sphere: +-11 km"),
+    "GM_sun": Value(1.32712440041e20, 1e10, "m^3/s^2", "heliocentric gravitational constant (IAU 2015 / DE440)"),
+    "GM_moon": Value(4.9028e12, 1e8, "m^3/s^2", "lunar gravitational parameter (NASA JPL GRAIL)"),
+    "R_moon": Value(1.7374e6, 1e3, "m", "mean lunar radius (IAU)"),
 }
 
 HANDBOOK = "typical handbook value at ~20 degC, 1 atm (CRC Handbook / NIST WebBook); not a measurement of your sample"
@@ -55,21 +61,53 @@ MATERIALS: dict[str, dict[str, Value]] = {
         "density": Value(8960, 30, "kg/m^3", HANDBOOK),
         "specific_heat": Value(385, 3, "J/kgK", HANDBOOK),
         "conductivity": Value(398, 10, "W/mK", HANDBOOK + "; alloys are much lower"),
+        "youngs_modulus": Value(117e9, 8e9, "Pa", HANDBOOK),
+        "poisson": Value(0.34, 0.01, "1", HANDBOOK),
+        "yield_strength": Value(70e6, 40e6, "Pa", HANDBOOK + "; annealed; cold-worked up to ~300 MPa"),
+        "emissivity": Value(0.1, 0.07, "1", HANDBOOK + "; oxidised up to ~0.7"),
     },
     "aluminium": {
         "density": Value(2700, 30, "kg/m^3", HANDBOOK),
         "specific_heat": Value(897, 10, "J/kgK", HANDBOOK),
         "conductivity": Value(220, 25, "W/mK", HANDBOOK + "; pure ~237, common alloys 120-200"),
+        "youngs_modulus": Value(69e9, 3e9, "Pa", HANDBOOK),
+        "poisson": Value(0.33, 0.01, "1", HANDBOOK),
+        "yield_strength": Value(150e6, 100e6, "Pa", HANDBOOK + "; alloy and temper dependent: 1100-O ~35, 6061-T6 ~276, 7075-T6 ~500 MPa"),
+        "emissivity": Value(0.1, 0.07, "1", HANDBOOK + "; bare; anodised ~0.8"),
     },
     "steel": {
         "density": Value(7850, 50, "kg/m^3", HANDBOOK + "; carbon steel"),
         "specific_heat": Value(470, 20, "J/kgK", HANDBOOK + "; carbon steel"),
         "conductivity": Value(45, 8, "W/mK", HANDBOOK + "; carbon steel; stainless ~15"),
+        "youngs_modulus": Value(200e9, 8e9, "Pa", HANDBOOK + "; carbon steel"),
+        "poisson": Value(0.29, 0.01, "1", HANDBOOK + "; carbon steel"),
+        "yield_strength": Value(250e6, 40e6, "Pa", HANDBOOK + "; structural carbon steel (A36/S235); grades range 200-1500 MPa"),
+        "emissivity": Value(0.6, 0.2, "1", HANDBOOK + "; oxidised; polished ~0.1, painted ~0.9"),
     },
     "glass": {
         "density": Value(2500, 50, "kg/m^3", HANDBOOK + "; soda-lime"),
         "specific_heat": Value(840, 30, "J/kgK", HANDBOOK + "; soda-lime"),
         "conductivity": Value(1.0, 0.1, "W/mK", HANDBOOK + "; soda-lime"),
+        "youngs_modulus": Value(70e9, 4e9, "Pa", HANDBOOK + "; soda-lime"),
+        "poisson": Value(0.22, 0.01, "1", HANDBOOK + "; soda-lime"),
+        "emissivity": Value(0.92, 0.03, "1", HANDBOOK + "; soda-lime"),
+    },
+    "wood_pine": {
+        "density": Value(500, 80, "kg/m^3", HANDBOOK + "; dry; species and moisture dependent"),
+        "conductivity": Value(0.12, 0.03, "W/mK", HANDBOOK + "; across the grain"),
+        "youngs_modulus": Value(9e9, 2e9, "Pa", HANDBOOK + "; along the grain"),
+    },
+    "concrete": {
+        "density": Value(2400, 100, "kg/m^3", HANDBOOK),
+        "conductivity": Value(1.4, 0.4, "W/mK", HANDBOOK),
+        "specific_heat": Value(880, 60, "J/kgK", HANDBOOK),
+    },
+    "ice": {
+        "density": Value(917, 2, "kg/m^3", HANDBOOK + "; at 0 degC"),
+    },
+    "seawater": {
+        "density": Value(1025, 3, "kg/m^3", HANDBOOK + "; salinity ~35 g/kg"),
+        "viscosity": Value(1.08e-3, 0.03e-3, "Pa*s", HANDBOOK),
     },
 }
 

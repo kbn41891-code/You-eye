@@ -48,6 +48,7 @@ class Model:
 
 
 MODELS: dict[str, Model] = {}
+POSITIVE_INPUTS: set[str] = set()   # inputs that cannot be negative (Monte Carlo reflects them at zero)
 
 
 def register(m: Model) -> Model:
@@ -346,3 +347,7 @@ register(Model(
 
 def by_question(question: str) -> list[Model]:
     return [m for m in MODELS.values() if m.question == question]
+
+
+# The growing model library: every module in lab/library registers its models on import.
+from . import library  # noqa: E402,F401

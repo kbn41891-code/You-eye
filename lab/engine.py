@@ -18,7 +18,7 @@ from dataclasses import asdict, dataclass, field
 
 from . import units
 from .constants import CONSTANTS, MATERIALS
-from .models import MODELS, Check, Model, by_question
+from .models import MODELS, POSITIVE_INPUTS, Check, Model, by_question
 from .solvers import golden_max
 from .uncertainty import Propagated, propagate
 
@@ -136,7 +136,7 @@ def run_model(m: Model, inp: dict[str, Input], text: dict[str, str], *, mc: bool
     res.ran = True
     numeric = m.cost == "numerical"
     if mc:
-        prop = propagate(fn, vals, uncs, POSITIVE, batch=50 if numeric else 400,
+        prop = propagate(fn, vals, uncs, POSITIVE | POSITIVE_INPUTS, batch=50 if numeric else 400,
                          max_batches=6 if numeric else 25, std_rtol=0.06 if numeric else 0.015)
     else:
         prop = {}

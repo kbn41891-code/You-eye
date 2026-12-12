@@ -33,6 +33,16 @@ UNITS: dict[str, tuple[str, float, float]] = {
     "W": ("power", 1, 0), "kJ": ("energy", 1e3, 0), "mJ": ("energy", 1e-3, 0),
     "A": ("current", 1, 0), "mA": ("current", 1e-3, 0),
     "degF": ("temperature", 5 / 9, 273.15 - 32 * 5 / 9),
+    "MPa": ("pressure", 1e6, 0), "GPa": ("pressure", 1e9, 0), "psi": ("pressure", 6894.757, 0),
+    "N": ("force", 1, 0), "kN": ("force", 1e3, 0),
+    "N/m": ("stiffness", 1, 0), "kN/m": ("stiffness", 1e3, 0),
+    "N*s/m": ("damping", 1, 0),
+    "m^3/s": ("flow_rate", 1, 0), "L/s": ("flow_rate", 1e-3, 0), "L/min": ("flow_rate", 1e-3 / 60, 0),
+    "m^3/s^2": ("gravitational_parameter", 1, 0),
+    "J/mol": ("molar_energy", 1, 0), "kJ/mol": ("molar_energy", 1e3, 0), "eV": ("energy", 1.602176634e-19, 0),
+    "1/s": ("rate", 1, 0), "1/min": ("rate", 1 / 60, 0), "Hz": ("rate", 1, 0),
+    "T": ("magnetic_field", 1, 0), "mT": ("magnetic_field", 1e-3, 0), "G": ("magnetic_field", 1e-4, 0),
+    "W/m^2": ("heat_flux", 1, 0), "day": ("time", 86400, 0), "um": ("length", 1e-6, 0),
 }
 
 

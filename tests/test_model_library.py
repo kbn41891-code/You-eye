@@ -1,0 +1,120 @@
+"""The growing model library (lab/library), each model checked against a published or independently known value."""
+import math
+
+import pytest
+
+from lab import engine
+from lab.library.fluids import colebrook
+from lab.models import MODELS
+
+
+def _model(r, key):
+    return next(m for m in r.models if m.model == key)
+
+
+def test_every_model_declares_source_checks_and_si_units():
+    from lab import units
+    for m in MODELS.values():
+        assert m.source and m.assumptions and m.equations, m.key
+        for name, (si, _) in m.inputs.items():
+            assert si in units.UNITS or si in ("mol",), f"{m.key}.{name}: unit {si} unknown"
+
+
+def test_cantilever_handbook_case_and_shear_correction():
+    # Gere & Goodno Table G-1 case 4: delta = F L^3 / 3EI. F = 1 kN, L = 2 m, 50 x 100 mm steel -> 3.2 mm, 24 MPa
+    raw = {"length": 2.0, "width": {"value": 50, "unit": "mm"}, "depth": {"value": 100, "unit": "mm"},
+           "youngs_modulus": {"value": 200, "unit": "GPa"}, "load": {"value": 1, "unit": "kN"},
+           "yield_strength": {"material": "steel", "property": "yield_strength"}, "poisson": 0.29}
+    r = engine.run("cantilever", raw, mc=False)
+    eb = _model(r, "cantilever_euler_bernoulli")
+    assert eb.outputs["tip_deflection"]["value"] == pytest.approx(3.2e-3, rel=1e-9)
+    assert eb.outputs["max_stress"]["value"] == pytest.approx(24e6, rel=1e-9)
+    assert eb.valid
+    ti = _model(r, "cantilever_timoshenko")
+    assert 0 < ti.outputs["tip_deflection"]["value"] / eb.outputs["tip_deflection"]["value"] - 1 < 0.01
+    short = engine.run("cantilever", raw | {"length": 0.3, "load": {"value": 100, "unit": "kN"}}, mc=False)
+    sb = _model(short, "cantilever_euler_bernoulli")
+    assert not sb.valid   # span/depth 3 and above yield: both flagged
+
+
+def test_oscillator_period_energy_and_damping_flag():
+    raw = {"mass": 1.0, "stiffness": 4 * math.pi ** 2, "amplitude": 0.1, "time": 2.3, "damping": 0.5}
+    r = engine.run("oscillator", raw, mc=False)
+    und, dmp = _model(r, "oscillator_undamped"), _model(r, "oscillator_damped")
+    assert und.outputs["period"]["value"] == pytest.approx(1.0)
+    zeta = 0.5 / (2 * 2 * math.pi)
+    assert dmp.outputs["period"]["value"] == pytest.approx(1 / math.sqrt(1 - zeta ** 2))
+    assert all(c["ok"] is not False for c in dmp.checks)
+    assert not und.valid   # zeta ~0.04 > 0.01
+    over = engine.run("oscillator_damped", raw | {"damping": 50.0}, mc=False)
+    assert not over.models[0].ran and "not oscillating" in over.models[0].error
+
+
+def test_wall_resistances_sum_and_films_matter():
+    raw = {"thickness": 0.2, "conductivity": 0.7, "area": 10.0, "t_inside": {"value": 20, "unit": "degC"},
+           "t_outside": {"value": 0, "unit": "degC"}, "h_inside": 8.0, "h_outside": 25.0}
+    r = engine.run("wall_heat", raw, mc=False)
+    assert _model(r, "wall_conduction").outputs["heat_flow"]["value"] == pytest.approx(700)
+    films = _model(r, "wall_with_films")
+    assert films.outputs["heat_flow"]["value"] == pytest.approx(20 / (1 / 80 + 0.2 / 7 + 1 / 250))
+    assert films.valid and not _model(r, "wall_conduction").valid
+
+
+def test_radiative_cooling_reduces_to_newton_cooling_without_radiation():
+    copper = {k: {"material": "copper", "property": k} for k in ("density", "specific_heat", "conductivity")}
+    raw = copper | {"radius": {"value": 1, "unit": "cm"}, "h": 10.0, "t_initial": 353.15, "t_ambient": 293.15,
+                    "time": 600.0}
+    base = MODELS["lumped_cooling"].compute({**{k: v for k, v in {
+        "density": 8960, "specific_heat": 385, "conductivity": 398}.items()}, "radius": 0.01, "h": 10.0,
+        "t_initial": 353.15, "t_ambient": 293.15, "time": 600.0})
+    r = engine.run("lumped_cooling_radiation", raw | {"emissivity": 0.0}, mc=False)
+    assert r.models[0].outputs["temperature"]["value"] == pytest.approx(base["temperature"], rel=1e-7)
+    hot = engine.run("lumped_cooling_radiation", raw | {"emissivity": 0.9}, mc=False).models[0]
+    assert hot.outputs["temperature"]["value"] < base["temperature"] and hot.valid
+
+
+def test_pipe_flow_against_moody_chart_and_laminar_agreement():
+    # Moody / Colebrook: smooth Re 1e5 -> f = 0.0180; eps/D = 0.001, Re 1e5 -> f = 0.0222 (White, Fig. 6.13)
+    assert colebrook(1e5, 0.0) == pytest.approx(0.0180, abs=2e-4)
+    assert colebrook(1e5, 0.001) == pytest.approx(0.0222, abs=3e-4)
+    lam = {"diameter": {"value": 2, "unit": "mm"}, "length": 1.0, "flow_rate": {"value": 0.05, "unit": "L/min"},
+           "fluid_density": {"material": "water", "property": "density"},
+           "fluid_viscosity": {"material": "water", "property": "viscosity"}, "roughness": {"value": 1.5, "unit": "um"}}
+    r = engine.run("pipe_flow", lam, mc=False)
+    hp, dw = _model(r, "pipe_hagen_poiseuille"), _model(r, "pipe_darcy_weisbach")
+    assert hp.outputs["pressure_drop"]["value"] == pytest.approx(dw.outputs["pressure_drop"]["value"], rel=1e-9)
+    turb = engine.run("pipe_flow", lam | {"flow_rate": {"value": 5, "unit": "L/min"}, "diameter": {"value": 20, "unit": "mm"}}, mc=False)
+    assert not _model(turb, "pipe_hagen_poiseuille").valid and _model(turb, "pipe_darcy_weisbach").valid
+
+
+def test_gps_orbit_period_is_half_a_sidereal_day():
+    # GPS semi-major axis 26 560 km; period 11 h 58 min = 43 082 s (half a sidereal day)
+    r = engine.run("orbit", {"gm": {"constant": "GM_earth"}, "body_radius": {"constant": "R_earth"},
+                             "altitude": {"value": 26560 - 6371, "unit": "km"}}, mc=False)
+    assert r.models[0].outputs["period"]["value"] == pytest.approx(43082, rel=1e-3)
+
+
+def test_solenoid_finite_length_correction():
+    r = engine.run("solenoid_field", {"turns": 1000.0, "current": 2.0, "length": 1.0, "radius": {"value": 1, "unit": "cm"}}, mc=False)
+    ideal, fin = _model(r, "solenoid_ideal"), _model(r, "solenoid_finite")
+    assert ideal.outputs["field_center"]["value"] == pytest.approx(4 * math.pi * 1e-7 * 2000, rel=1e-6)
+    assert ideal.valid
+    short = engine.run("solenoid_field", {"turns": 100.0, "current": 1.0, "length": 0.02, "radius": 0.02}, mc=False)
+    assert not _model(short, "solenoid_ideal").valid
+    assert _model(short, "solenoid_finite").outputs["field_center"]["value"] == pytest.approx(
+        4e-7 * math.pi * 100 / math.sqrt(0.02 ** 2 + 4 * 0.02 ** 2), rel=1e-6)
+
+
+def test_arrhenius_ten_degree_rule():
+    # Ea = 50 kJ/mol near room temperature roughly doubles the rate per 10 K (the classic rule of thumb)
+    f = MODELS["arrhenius_first_order"].compute
+    x = {"pre_exponential": 1e10, "activation_energy": 50e3, "time": 1.0}
+    ratio = f(x | {"temperature": 310.0})["rate_constant"] / f(x | {"temperature": 300.0})["rate_constant"]
+    assert ratio == pytest.approx(1.909, abs=0.005)
+
+
+def test_iceberg_floats_about_90_percent_submerged():
+    r = engine.run("flotation", {"object_density": {"material": "ice", "property": "density"},
+                                 "fluid_density": {"material": "seawater", "property": "density"}})
+    out = r.models[0].outputs["submerged_fraction"]
+    assert out["value"] == pytest.approx(0.8946, abs=1e-3) and out["std_mc"] > 0
