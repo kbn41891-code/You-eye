@@ -1,0 +1,21 @@
+{
+ "id": 30,
+ "subject": "work:34:round1",
+ "category": "review:writing",
+ "about": "Free\u2011Model Request\u2011Limit Tracker & Alert System",
+ "asked": "2026-12-12T22:26:39Z",
+ "positions": {
+  "gemini-3.1-flash-lite": {
+   "position": "approve",
+   "at": "2026-12-12T22:26:39Z",
+   "result": "right"
+  }
+ },
+ "outcome": {
+  "what": "approved",
+  "by": "creator",
+  "evidence": "",
+  "at": "2026-12-12T22:26:39Z"
+ },
+ "disagreement": false
+}
