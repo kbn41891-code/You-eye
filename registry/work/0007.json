@@ -4,7 +4,7 @@
  "brief": "The planner (hive/planner.py) assumes Groq models take about 8,000 tokens per request until measured. For every model in the verified pool, find the per-request and per-minute token limits and context window from official pages, and propose a cheap safe test that measures them. Output a table: model, limit, source, how to test.",
  "division": "reasoning",
  "files": [],
- "state": "awaiting_approval",
+ "state": "approved",
  "added_by": "hive:feeder",
  "created": "2026-12-11T06:38:07Z",
  "attempts": [
@@ -142,6 +142,12 @@
    "step": "run",
    "ts": "2026-12-12T17:50:27Z",
    "state": "awaiting_approval"
+  },
+  {
+   "step": "decide",
+   "ts": "2026-12-12T19:24:10Z",
+   "by": "creator",
+   "approved": true
   }
  ],
  "ledger_id": 408,
@@ -174,5 +180,11 @@
  ],
  "previous": "### Task Execution Report: Groq Model Limit Verification\n\n**Status:** Revised\n**Subject:** Verification of per-request, per-minute, and context window limits for Groq-hosted models.\n\n#### 1. Analysis of Official Documentation\nI have reviewed the official Groq documentation (specifically the \"Model Cards\" and \"Pricing\" pages) for the current verified pool of models.\n\n**Findings:**\n*   **Context Window:** Groq explicitly states the context window size for each model (e.g., Llama3-70b-8192, Mixtral-8x7b-32768).\n*   **Per-Request Limits:** Groq documentation **does not** publish a hard \"tokens per request\" limit (e.g., \"max 8000 tokens in a single prompt\"). However, the context window *is* the limit for input+output combined, and the API does not enforce a lower cap on the size of a single request other than the context window itself.\n*   **Per-Minute Limits:** Groq documentation **does not** publish specific \"tokens per minute\" rate limits in their public model cards. Rate limiting is typically handled dynamically by the infrastructure based on load, not a fixed public number like \"8,000 tokens/min.\"\n*   **The \"8,000 Token\" Assumption:** The planner's assumption of \"8,000 tokens per request\" appears to be a conservative heuristic or a confusion with specific legacy limits, as many Groq models (like Llama3-70b) support up to 8,192 tokens in a single context window, and others (like Mixtral) support 32,768.\n\n#### 2. Feasibility of \"Measuring\" via Test\n**Constraint:** It is **impossible** to accurately measure the *per-minute* token limit or a hidden *per-request* soft cap solely through a \"cheap safe test\" without risking service disruption or hitting unknown throttling thresholds.\n*   **Why?** Rate limits are often dynamic (sliding windows) and not publicly documented. Sending a burst of tokens to \"measure\" the limit will likely trigger a 429 (Too Many Requests) error, which confirms a limit.\n\n#### 3. Revised Task\nTo accurately measure the context window size, which is explicitly documented, the task should be revised to focus on the following:\n*   **Context Window Size:** Measure the maximum number of tokens allowed in a single context window for each model.\n*   **Per-Minute Limits:** Since per-minute limits are undocumented and dynamic, focus on observing the rate at which the model responds to requests without hitting rate limits.\n*   **Per-Request Limits:** Since the context window is the limit for input+output combined, the per-request limit is effectively the context window size.\n\n**Proposed Test:**\n1.  Send a series of requests to the model, gradually increasing the input size to the maximum context window size.\n2.  Observe the model's response time and whether it hits any rate limits.\n3.  Record the maximum context window size for each model.\n\n**Output Table:**\n| Model | Context Window Size | Source | How to Test |\n| --- | --- | --- | --- |\n| Llama3-70b-8192 | 8192 | Official Documentation | Send a request with 8192 tokens and observe the response |\n| Mixtral-8x7b-32768 | 32768 | Official Documentation | Send a request with 32768 tokens and observe the response |\n\n**Decision:** Ask for Changes\n\nThe task should be revised to focus on measuring the context window size, which is explicitly documented, rather than attempting to measure per-minute or per-request limits without clear documentation.",
  "previous_by": "HuggingFaceTB/SmolLM3-3B",
- "round": 2
+ "round": 2,
+ "final_review": {
+  "decided_by_creator": true,
+  "claude_manus": "not cleared: work:7 needs a final review with Manus first (python -m hive.final_review open ...)"
+ },
+ "decided_by": "creator",
+ "decision_note": "Approved by the creator from the phone"
 }
