@@ -1,10 +1,10 @@
 # Team memory index
 
-Newest activity: 2026-12-12. 45 records over 3 days.
+Newest activity: 2026-12-12. 46 records over 3 days.
 
 | Day | Records active | Audit | Whole day |
 |---|---|---|---|
-| 2026-12-12 | 28 | [00-DAILY-AUDIT.md](2026-12-12/00-DAILY-AUDIT.md) | [ALL.md](2026-12-12/ALL.md) |
+| 2026-12-12 | 29 | [00-DAILY-AUDIT.md](2026-12-12/00-DAILY-AUDIT.md) | [ALL.md](2026-12-12/ALL.md) |
 | 2026-12-11 | 22 | [00-DAILY-AUDIT.md](2026-12-11/00-DAILY-AUDIT.md) | [ALL.md](2026-12-11/ALL.md) |
 | 2026-12-10 | 9 | [00-DAILY-AUDIT.md](2026-12-10/00-DAILY-AUDIT.md) | [ALL.md](2026-12-10/ALL.md) |
 
@@ -12,9 +12,10 @@ Newest activity: 2026-12-12. 45 records over 3 days.
 
 | Record | Type | Started | Title | Outcome |
 |---|---|---|---|---|
+| [work-30](2026-12-12/work-0030-automated-pre-flight-model-activation-validator.md) | Work task | 2026-12-12 | Automated Pre‑flight Model Activation Validator | open |
 | [work-28](2026-12-12/work-0028-find-the-cause-and-a-fix-activation-failed-qwen.md) | Work task | 2026-12-12 | Find the cause and a fix: Activation failed Qwen/Qwen2.5-Coder-7B-Instruct: ValueError: Failed to load model from fi | open |
 | [work-29](2026-12-12/work-0029-find-the-cause-and-a-fix-activation-failed-mistr.md) | Work task | 2026-12-12 | Find the cause and a fix: Activation failed mistralai/Mamba-Codestral-7B-v0.1: no trusted GGUF build found | open |
-| [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Work task | 2026-12-12 | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 | awaiting_approval (final version by gemini-3-flash-preview) |
+| [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Work task | 2026-12-12 | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 | awaiting_approval (final version by gemini-3.6-flash) |
 | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Work task | 2026-12-12 | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset | approved (final version by gemini-3-flash-preview) |
 | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Work task | 2026-12-12 | Design an automated pre-flight validator for local GGUF model activations | awaiting_approval (final version by gemini-3-flash-preview) |
 | [work-20](2026-12-12/work-0020-find-the-cause-and-a-fix-manus-senior-answer-los.md) | Work task | 2026-12-12 | Find the cause and a fix: Manus senior answer lost after spending 18 credits | awaiting_approval (final version by gemma-4-31b-it) |
@@ -23,7 +24,7 @@ Newest activity: 2026-12-12. 45 records over 3 days.
 | [work-23](2026-12-12/work-0023-find-the-cause-and-a-fix-activation-failed-mistr.md) | Work task | 2026-12-12 | Find the cause and a fix: Activation failed mistralai/Ministral-3-14B-Reasoning-2512: llama_context: setting new yar | open |
 | [work-24](2026-12-12/work-0024-find-the-cause-and-a-fix-activation-failed-ibm-g.md) | Work task | 2026-12-12 | Find the cause and a fix: Activation failed ibm-granite/granite-8b-code-instruct-128k: no trusted GGUF build found | open |
 | [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Work task | 2026-12-12 | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine | approved (final version by gemini-3.5-flash) |
-| [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Work task | 2026-12-12 | Find more free, permanent storage for the hive's backups | awaiting_approval (final version by gemini-3.1-flash-lite-preview) |
+| [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Work task | 2026-12-12 | Find more free, permanent storage for the hive's backups | approved (final version by gemini-3.1-flash-lite-preview) |
 | [work-16](2026-12-12/work-0016-make-the-disagreement-record-learn-faster.md) | Work task | 2026-12-12 | Make the disagreement record learn faster | approved (final version by gemini-3-flash-preview) |
 | [work-17](2026-12-12/work-0017-one-page-guide-to-the-phone-app-and-widget-for-t.md) | Work task | 2026-12-12 | One-page guide to the phone app and widget for the creator | approved (final version by groq:openai/gpt-oss-120b) |
 | [work-18](2026-12-12/work-0018-find-the-cause-and-a-fix-upgrade-1-failed-stagin.md) | Work task | 2026-12-12 | Find the cause and a fix: Upgrade #1 failed staging | approved (final version by gemini-3-flash-preview) |
@@ -38,7 +39,7 @@ Newest activity: 2026-12-12. 45 records over 3 days.
 | [work-4](2026-12-11/work-0004-find-the-cause-and-a-fix-z-image-turbo-on-kaggle.md) | Work task | 2026-12-11 | Find the cause and a fix: Z-Image-Turbo on Kaggle T4: bfloat16 runs out of GPU memory (768 and 512 px); fp16 gave bl | approved (final version by gemini-3.1-flash-lite) |
 | [work-5](2026-12-11/work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md) | Work task | 2026-12-11 | Find the cause and a fix: BADE #1: integration failure foundation:B+top:B | approved (final version by groq:openai/gpt-oss-120b) |
 | [work-6](2026-12-11/work-0006-check-the-fix-that-lets-manus-read-long-material.md) | Work task | 2026-12-11 | Check the fix that lets Manus read long material (attached as a file) | approved (final version by gemini-3.1-flash-lite-preview) |
-| [work-7](2026-12-11/work-0007-measure-each-free-model-s-real-request-limits.md) | Work task | 2026-12-11 | Measure each free model's real request limits | awaiting_approval (final version by gemini-3-flash-preview) |
+| [work-7](2026-12-11/work-0007-measure-each-free-model-s-real-request-limits.md) | Work task | 2026-12-11 | Measure each free model's real request limits | approved (final version by gemini-3-flash-preview) |
 | [work-8](2026-12-11/work-0008-write-a-held-out-test-set-for-the-hive-s-own-tra.md) | Work task | 2026-12-11 | Write a held-out test set for the hive's own trained model | approved (final version by gemini-3.5-flash) |
 | [work-9](2026-12-11/work-0009-find-training-data-the-hive-may-legally-use-to-k.md) | Work task | 2026-12-11 | Find training data the hive may legally use to keep training | approved (final version by gemini-3-flash-preview) |
 | [work-10](2026-12-11/work-0010-next-steps-for-the-audit-s-9-unresolved-items.md) | Work task | 2026-12-11 | Next steps for the audit's 9 unresolved items | approved (final version by gemini-3.1-flash-lite-preview) |

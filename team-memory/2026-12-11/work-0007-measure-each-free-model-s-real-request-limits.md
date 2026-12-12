@@ -6,7 +6,7 @@
 | Type | Work task |
 | Started | 2026-12-11T06:38:07Z |
 | Active on | 2026-12-11, 2026-12-12 |
-| Outcome | awaiting_approval (final version by gemini-3-flash-preview) |
+| Outcome | approved (final version by gemini-3-flash-preview) |
 | File | team-memory/2026-12-11/work-0007-measure-each-free-model-s-real-request-limits.md |
 
 ### Who took part
@@ -368,3 +368,4 @@ Approved Qwen does this
 - 2026-12-11T07:43:58Z: run state=awaiting_approval
 - 2026-12-12T17:43:55Z: sent_back by=creator
 - 2026-12-12T17:50:27Z: run state=awaiting_approval
+- 2026-12-12T19:24:10Z: decide by=creator approved=True

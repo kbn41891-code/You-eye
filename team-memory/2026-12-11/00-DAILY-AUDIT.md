@@ -19,18 +19,18 @@ Records active this day: **22** (started this day: 21)
 | Qwen/Qwen2.5-Coder-7B-Instruct | author (individual): 1; checker: 5; worker (individual): 1 |
 | Qwen/Qwen3-4B | checker: 3; open_floor: 2; wrote the final version: 1 |
 | Qwen/Qwen3.5-9B | author (individual): 3; peer reviewer: 1; worker (individual): 5 |
-| gemini-3-flash-preview | checker: 5; peer reviewer: 6; wrote the final version: 5 |
+| gemini-3-flash-preview | author (individual): 1; checker: 5; peer reviewer: 6; worker (individual): 1; wrote the final version: 5 |
 | gemini-3.1-flash-lite | checker: 7; peer reviewer: 5; wrote the final version: 2 |
 | gemini-3.1-flash-lite-preview | checker: 8; wrote the final version: 2 |
-| gemini-3.5-flash | checker: 3; council seat member: 1; integration council: 1; open_floor: 1; peer reviewer: 3; team A (forward) member: 3; wrote the final version: 1 |
-| gemini-3.5-flash-lite | author (individual): 1; checker: 7; worker (individual): 1 |
+| gemini-3.5-flash | checker: 3; council seat member: 1; integration council: 1; open_floor: 2; peer reviewer: 3; team A (forward) member: 3; wrote the final version: 1 |
+| gemini-3.5-flash-lite | checker: 7; worker (individual): 1 |
 | gemini-3.6-flash | checker: 3 |
 | gemini-3.7-flash | checker: 2 |
-| gemini-3.8-flash | checker: 2; council seat member: 1; integration council: 2; team A (forward) member: 1; team B (backward) member: 1; worker (individual): 2 |
+| gemini-3.8-flash | checker: 3; council seat member: 1; integration council: 2; team A (forward) member: 1; team B (backward) member: 1; worker (individual): 2 |
 | gemini-flash-latest | checker: 1 |
 | gemini-flash-lite-latest | checker: 3 |
 | gemma-4-31b-it | author (individual): 1; checker: 2; peer reviewer: 1; team B (backward) member: 1; worker (individual): 1; wrote the final version: 1 |
-| groq:openai/gpt-oss-120b | author (individual): 7; checker: 5; council seat member: 1; peer reviewer: 2; team A (forward) member: 1; team B (backward) member: 2; worker (individual): 8; wrote the final version: 1 |
+| groq:openai/gpt-oss-120b | author (individual): 7; checker: 6; council seat member: 1; peer reviewer: 2; team A (forward) member: 1; team B (backward) member: 2; worker (individual): 8; wrote the final version: 1 |
 | groq:qwen/qwen3.8-27b | team A (forward) member: 1; team B (backward) member: 2 |
 | ibm-granite/granite-3.3-8b-instruct | open_floor: 3 |
 | ibm-granite/granite-4.0-h-micro | peer reviewer: 5 |
@@ -65,6 +65,6 @@ Records active this day: **22** (started this day: 21)
 | 17 | work-4 | Work task | Find the cause and a fix: Z-Image-Turbo on Kaggle T4: bfloat16 runs out of GPU memory (768 and 512 px); fp16 gave bl | approved (final version by gemini-3.1-flash-lite) | [work-0004-find-the-cause-and-a-fix-z-image-turbo-on-kaggle.md](work-0004-find-the-cause-and-a-fix-z-image-turbo-on-kaggle.md) |
 | 18 | work-5 | Work task | Find the cause and a fix: BADE #1: integration failure foundation:B+top:B | approved (final version by groq:openai/gpt-oss-120b) | [work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md](work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md) |
 | 19 | work-6 | Work task | Check the fix that lets Manus read long material (attached as a file) | approved (final version by gemini-3.1-flash-lite-preview) | [work-0006-check-the-fix-that-lets-manus-read-long-material.md](work-0006-check-the-fix-that-lets-manus-read-long-material.md) |
-| 20 | work-7 | Work task | Measure each free model's real request limits | awaiting_approval (final version by gemini-3-flash-preview) | [work-0007-measure-each-free-model-s-real-request-limits.md](work-0007-measure-each-free-model-s-real-request-limits.md) |
+| 20 | work-7 | Work task | Measure each free model's real request limits | approved (final version by gemini-3-flash-preview) | [work-0007-measure-each-free-model-s-real-request-limits.md](work-0007-measure-each-free-model-s-real-request-limits.md) |
 | 21 | work-8 | Work task | Write a held-out test set for the hive's own trained model | approved (final version by gemini-3.5-flash) | [work-0008-write-a-held-out-test-set-for-the-hive-s-own-tra.md](work-0008-write-a-held-out-test-set-for-the-hive-s-own-tra.md) |
 | 22 | work-9 | Work task | Find training data the hive may legally use to keep training | approved (final version by gemini-3-flash-preview) | [work-0009-find-training-data-the-hive-may-legally-use-to-k.md](work-0009-find-training-data-the-hive-may-legally-use-to-k.md) |

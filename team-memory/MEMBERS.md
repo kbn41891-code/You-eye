@@ -18,8 +18,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | checker | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
-| wrote the final version | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | checker | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
 | wrote the final version | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
 | checker | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
@@ -36,6 +36,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | peer reviewer | [work-13](2026-12-11/work-0013-find-the-cause-and-a-fix-devstral-gpu-re-run-2-c.md) | Find the cause and a fix: Devstral GPU re-run #2 (CUDA 13 build flags): no result |
 | wrote the final version | [work-13](2026-12-11/work-0013-find-the-cause-and-a-fix-devstral-gpu-re-run-2-c.md) | Find the cause and a fix: Devstral GPU re-run #2 (CUDA 13 build flags): no result |
 | peer reviewer | [work-14](2026-12-11/work-0014-find-the-cause-and-a-fix-devstral-gpu-re-run-lla.md) | Find the cause and a fix: Devstral GPU re-run: llama.cpp could not be built with CUDA on Kaggle |
+| worker (individual) | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
+| author (individual) | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
 | checker | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
 | wrote the final version | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
 | checker | [work-11](2026-12-11/work-0011-find-more-free-ai-model-capacity-bigger-request.md) | Find more free AI model capacity (bigger request limits, more daily calls) |
@@ -56,6 +58,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 |---|---|---|
 | worker (individual) | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | checker | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
+| peer reviewer | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | worker (individual) | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
 | author (individual) | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
 | worker (individual) | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
@@ -119,7 +122,6 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | Role | Record | Title |
 |---|---|---|
 | worker (individual) | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
-| author (individual) | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | checker | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | checker | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
 | worker (individual) | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
@@ -131,6 +133,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | council seat member | [council-462](2026-12-11/council-0462-the-creator-wants-the-hive-to-debate-the-best-wa.md) | The creator wants the hive to debate the best ways to IMPROVE and MODERNIZE the hive's pho |
 | peer reviewer | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
 | checker | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
+| open_floor | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
 | team A (forward) member | [build-4](2026-12-11/build-0004-burst-slingshot-physics-game-core-real-physics-t.md) | Burst: slingshot physics game core (real physics test) |
 | checker | [work-7](2026-12-11/work-0007-measure-each-free-model-s-real-request-limits.md) | Measure each free model's real request limits |
 | open_floor | [work-7](2026-12-11/work-0007-measure-each-free-model-s-real-request-limits.md) | Measure each free model's real request limits |
@@ -152,6 +155,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | checker | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
 | checker | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
 | checker | [work-20](2026-12-12/work-0020-find-the-cause-and-a-fix-manus-senior-answer-los.md) | Find the cause and a fix: Manus senior answer lost after spending 18 credits |
@@ -163,7 +167,6 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | checker | [work-13](2026-12-11/work-0013-find-the-cause-and-a-fix-devstral-gpu-re-run-2-c.md) | Find the cause and a fix: Devstral GPU re-run #2 (CUDA 13 build flags): no result |
 | checker | [work-14](2026-12-11/work-0014-find-the-cause-and-a-fix-devstral-gpu-re-run-lla.md) | Find the cause and a fix: Devstral GPU re-run: llama.cpp could not be built with CUDA on Kaggle |
 | worker (individual) | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
-| author (individual) | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
 | checker | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
 | checker | [work-5](2026-12-11/work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md) | Find the cause and a fix: BADE #1: integration failure foundation:B+top:B |
 | checker | [work-6](2026-12-11/work-0006-check-the-fix-that-lets-manus-read-long-material.md) | Check the fix that lets Manus read long material (attached as a file) |
@@ -174,6 +177,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
+| wrote the final version | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | checker | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
 | checker | [work-20](2026-12-12/work-0020-find-the-cause-and-a-fix-manus-senior-answer-los.md) | Find the cause and a fix: Manus senior answer lost after spending 18 credits |
 | checker | [work-5](2026-12-11/work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md) | Find the cause and a fix: BADE #1: integration failure foundation:B+top:B |
@@ -184,6 +189,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | checker | [work-21](2026-12-12/work-0021-find-the-cause-and-a-fix-activation-failed-micro.md) | Find the cause and a fix: Activation failed microsoft/Phi-4-reasoning: killed by out-of-memory |
 | worker (individual) | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
 | checker | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
@@ -207,6 +213,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | peer reviewer | [work-18](2026-12-12/work-0018-find-the-cause-and-a-fix-upgrade-1-failed-stagin.md) | Find the cause and a fix: Upgrade #1 failed staging |
 | council seat member | [council-462](2026-12-11/council-0462-the-creator-wants-the-hive-to-debate-the-best-wa.md) | The creator wants the hive to debate the best ways to IMPROVE and MODERNIZE the hive's pho |
 | worker (individual) | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
+| checker | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
 | team A (forward) member | [build-4](2026-12-11/build-0004-burst-slingshot-physics-game-core-real-physics-t.md) | Burst: slingshot physics game core (real physics test) |
 | checker | [work-7](2026-12-11/work-0007-measure-each-free-model-s-real-request-limits.md) | Measure each free model's real request limits |
 | worker (individual) | [work-8](2026-12-11/work-0008-write-a-held-out-test-set-for-the-hive-s-own-tra.md) | Write a held-out test set for the hive's own trained model |
@@ -244,6 +251,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
+| author (individual) | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | peer reviewer | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | worker (individual) | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
 | author (individual) | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
@@ -268,6 +277,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| asked for this task | [work-30](2026-12-12/work-0030-automated-pre-flight-model-activation-validator.md) | Automated Pre‑flight Model Activation Validator |
 | checker | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | peer reviewer | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | checker | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
@@ -289,6 +299,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | council seat member | [council-462](2026-12-11/council-0462-the-creator-wants-the-hive-to-debate-the-best-wa.md) | The creator wants the hive to debate the best ways to IMPROVE and MODERNIZE the hive's pho |
 | worker (individual) | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
 | peer reviewer | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
+| checker | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
 | checker | [work-11](2026-12-11/work-0011-find-more-free-ai-model-capacity-bigger-request.md) | Find more free AI model capacity (bigger request limits, more daily calls) |
 | checker | [work-3](2026-12-11/work-0003-design-an-always-on-hive-worker-on-free-compute.md) | Design an always-on hive worker on free compute |
 | checker | [work-4](2026-12-11/work-0004-find-the-cause-and-a-fix-z-image-turbo-on-kaggle.md) | Find the cause and a fix: Z-Image-Turbo on Kaggle T4: bfloat16 runs out of GPU memory (768 and 512 px); fp16 gave bl |

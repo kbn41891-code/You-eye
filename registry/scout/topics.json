@@ -2,7 +2,7 @@
  "version": 2,
  "note": "The scout's research agenda. To add a topic yourself, put a plain text line (a string) anywhere in \"topics\": the scout adopts it permanently (origin: creator). The scout adds topics on its own (origin: grown) and rests grown topics that yield nothing. Readable table: docs/lab/scout-topics.md",
  "last_growth": 0.0,
- "seed_version": 3,
+ "seed_version": 4,
  "topics": [
   {
    "name": "room-temperature superconductor",
@@ -32,12 +32,23 @@
    "why": "",
    "proposer": "",
    "stats": {
-    "visits": 0,
-    "screened": 0,
-    "scores": [],
-    "best": null,
+    "visits": 1,
+    "screened": 10,
+    "scores": [
+     5.0,
+     5.0,
+     4.0,
+     5.0,
+     5.0,
+     5.0,
+     7.0,
+     5.0,
+     4.0,
+     5.0
+    ],
+    "best": 7.0,
     "candidates": 0,
-    "last_visit": 0.0
+    "last_visit": 1797104021.0694897
    }
   },
   {
@@ -48,12 +59,20 @@
    "why": "",
    "proposer": "",
    "stats": {
-    "visits": 0,
-    "screened": 0,
-    "scores": [],
-    "best": null,
+    "visits": 1,
+    "screened": 7,
+    "scores": [
+     5.0,
+     3.0,
+     7.0,
+     4.0,
+     5.0,
+     5.0,
+     2.0
+    ],
+    "best": 7.0,
     "candidates": 0,
-    "last_visit": 0.0
+    "last_visit": 1797104078.243077
    }
   },
   {
@@ -574,6 +593,134 @@
    "status": "active",
    "added": "2026-12-12T19:06:09Z",
    "why": "seed batch 3",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "exoplanet atmosphere biosignature",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:32:42Z",
+   "why": "seed batch 4",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "gravitational wave astronomy",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:32:42Z",
+   "why": "seed batch 4",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "dark matter detection",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:32:42Z",
+   "why": "seed batch 4",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "Hubble tension",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:32:42Z",
+   "why": "seed batch 4",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "fast radio burst origin",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:32:42Z",
+   "why": "seed batch 4",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "neutrino mass measurement",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:32:42Z",
+   "why": "seed batch 4",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "quantum sensing",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:32:42Z",
+   "why": "seed batch 4",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "space weather forecasting",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:32:42Z",
+   "why": "seed batch 4",
    "proposer": "",
    "stats": {
     "visits": 0,
