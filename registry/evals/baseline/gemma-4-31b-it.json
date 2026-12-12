@@ -1,0 +1,67 @@
+{
+ "model": "gemma-4-31b-it",
+ "run": "2026-12-11-evening",
+ "at": "2026-12-12T05:14:01Z",
+ "scores": {
+  "reasoning": {
+   "score": 100.0,
+   "k": 2,
+   "n": 2
+  },
+  "coding": {
+   "score": 100.0,
+   "k": 1,
+   "n": 1
+  },
+  "research": {
+   "score": 100.0,
+   "k": 1,
+   "n": 1
+  },
+  "memory": {
+   "score": 100.0,
+   "k": 1,
+   "n": 1
+  },
+  "creativity": {
+   "score": null,
+   "k": null,
+   "n": 0
+  },
+  "retention": {
+   "score": 100.0,
+   "k": 3,
+   "n": 3
+  },
+  "generalization": {
+   "score": null,
+   "k": 0,
+   "n": 0
+  },
+  "efficiency": {
+   "score": 92.1,
+   "k": null,
+   "n": 8
+  },
+  "collaboration": {
+   "score": null,
+   "k": null,
+   "n": 0
+  },
+  "overall": {
+   "score": 98.7,
+   "k": null,
+   "n": 6,
+   "partial": false
+  }
+ },
+ "usage": {
+  "calls": 8,
+  "errors": 0,
+  "not_reached": 0,
+  "tokens_in": 1442,
+  "tokens_out": 3409,
+  "median_s": 47.0,
+  "format_misses": 0
+ }
+}
