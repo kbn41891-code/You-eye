@@ -43,6 +43,8 @@ Newest at the bottom. "Proposed" means recommended but not yet confirmed by the 
 
 ## Open questions for the creator
 
+- **Public name (idea, 2026-12-12):** "Gritty", if the platform ever goes public. Before using it: a trademark search (it is also the name of the Philadelphia Flyers' mascot).
+
 1. ~~GitHub repository~~: settled, see decision 16.
 2. **AI provider API keys available?** Without them, development uses mock or local models.
 3. **First storage providers:** confirm decision 14 and create the accounts.
