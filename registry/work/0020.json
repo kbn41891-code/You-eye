@@ -4,7 +4,7 @@
  "brief": "The hive recorded this failure (ledger entry 173):\nManus senior answer lost after spending 18 credits\n\nThink-tank rerun: the Manus task ran (credits 763 -> 745) but logging to the relay ledger from a council worker thread raised a SQLite thread error, so the answer was dropped. Fixed: ManusProvider opens its own ledger connection in the calling thread; regression test tests/test_manus.py::test_provider_logs_from_worker_thread.\n\nFind the most likely cause, say how sure you are and why, and propose the smallest change that would prevent it, with how to check that the fix works.",
  "division": "reasoning",
  "files": [],
- "state": "awaiting_approval",
+ "state": "approved",
  "added_by": "hive:feeder",
  "created": "2026-12-12T10:01:14Z",
  "attempts": [
@@ -66,6 +66,12 @@
    "step": "run",
    "ts": "2026-12-12T19:03:19Z",
    "state": "awaiting_approval"
+  },
+  {
+   "step": "decide",
+   "ts": "2026-12-12T21:46:23Z",
+   "by": "creator",
+   "approved": true
   }
  ],
  "ledger_id": 554,
@@ -97,5 +103,11 @@
   "final": "claude"
  },
  "final": "**Cause**\nThe failure was caused by a `sqlite3.ProgrammingError`. A \"council worker thread\" attempted to write to the relay ledger using a SQLite connection object that was created in a different thread. By default, SQLite connections in Python cannot be shared across threads, leading to a crash or exception during the logging phase. Because the credit deduction happened before the answer was logged, the credits were spent but the output was dropped.\n\n**Confidence**\n100%. The provided think-tank rerun explicitly identifies the SQLite thread error and the specific credit delta (763 -> 745).\n\n**Proposed Smallest Change**\nModify the `ManusProvider` to instantiate its own local connection to the relay ledger within the worker thread's scope, rather than attempting to use a connection passed from the parent/coordinator thread.\n\n*Implementation detail:* Instead of calling `ledger.log(data)`, the provider should call a method that opens a connection, writes the entry, and closes the connection (or uses a thread-local storage pattern for the connection).\n\n**Verification**\nRun the regression test specifically designed for this failure:\n`pytest tests/test_manus.py::test_provider_logs_from_worker_thread`\n\nIf the test completes without a `ProgrammingError` and the ledger entry is successfully recorded, the fix is verified.",
- "final_by": "gemma-4-31b-it"
+ "final_by": "gemma-4-31b-it",
+ "final_review": {
+  "decided_by_creator": true,
+  "claude_manus": "not cleared: work:20 needs a final review with Manus first (python -m hive.final_review open ...)"
+ },
+ "decided_by": "creator",
+ "decision_note": "Approved by the creator from the phone"
 }

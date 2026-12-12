@@ -4,7 +4,7 @@
  "brief": "Investigate why gemini:gemini-3-flash-preview scored an accuracy of only 0.042 (4.2%) on the reliability test harness without catching flawed submissions. Analyze prompt formatting, schema validation errors, and rubric parsing issues, and deliver an actionable fix to the test harness or adapter.\n\nWhy (from gemini/gemini-3.8-flash): A 4.2% accuracy rating either disables a capable free model from being trusted by the hive or indicates broken evaluation telemetry that misjudges worker competence.",
  "division": "reasoning",
  "files": [],
- "state": "awaiting_approval",
+ "state": "approved",
  "added_by": "gemini/gemini-3.8-flash",
  "created": "2026-12-12T14:05:04Z",
  "attempts": [
@@ -200,6 +200,12 @@
    "step": "run",
    "ts": "2026-12-12T19:32:41Z",
    "state": "awaiting_approval"
+  },
+  {
+   "step": "decide",
+   "ts": "2026-12-12T21:46:25Z",
+   "by": "creator",
+   "approved": true
   }
  ],
  "ledger_id": 575,
@@ -238,5 +244,11 @@
  ],
  "previous": "*(The current version is already of very high quality; no improvements are necessary as it meets all technical and formatting requirements perfectly.)*",
  "previous_by": "gemini-3-flash-preview",
- "round": 3
+ "round": 3,
+ "final_review": {
+  "decided_by_creator": true,
+  "claude_manus": "not cleared: work:25 needs a final review with Manus first (python -m hive.final_review open ...)"
+ },
+ "decided_by": "creator",
+ "decision_note": "Approved by the creator from the phone"
 }

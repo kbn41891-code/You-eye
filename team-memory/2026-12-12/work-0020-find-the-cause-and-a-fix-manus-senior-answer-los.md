@@ -6,7 +6,7 @@
 | Type | Work task |
 | Started | 2026-12-12T10:01:14Z |
 | Active on | 2026-12-12 |
-| Outcome | awaiting_approval (final version by gemma-4-31b-it) |
+| Outcome | approved (final version by gemma-4-31b-it) |
 | File | team-memory/2026-12-12/work-0020-find-the-cause-and-a-fix-manus-senior-answer-los.md |
 
 ### Who took part
@@ -154,3 +154,4 @@ If the test completes without a `ProgrammingError` and the ledger entry is succe
 ## Timeline
 
 - 2026-12-12T19:03:19Z: run state=awaiting_approval
+- 2026-12-12T21:46:23Z: decide by=creator approved=True

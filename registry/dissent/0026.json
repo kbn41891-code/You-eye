@@ -1,0 +1,42 @@
+{
+ "id": 26,
+ "subject": "work:31:round1",
+ "category": "review:reasoning",
+ "about": "Automated Clock & Time Sync Validator for Relay Connections",
+ "asked": "2026-12-12T21:46:24Z",
+ "positions": {
+  "groq:openai/gpt-oss-120b": {
+   "position": "approve",
+   "at": "2026-12-12T21:46:24Z",
+   "result": "right"
+  },
+  "gemini-3.1-flash-lite": {
+   "position": "approve",
+   "at": "2026-12-12T21:46:24Z",
+   "result": "right"
+  },
+  "gemini-3.8-flash": {
+   "position": "changes",
+   "at": "2026-12-12T21:46:24Z",
+   "result": "wrong"
+  },
+  "gemini-3.1-flash-lite-preview": {
+   "position": "approve",
+   "at": "2026-12-12T21:46:24Z",
+   "result": "right"
+  },
+  "gemini-3-flash-preview": {
+   "position": "approve",
+   "at": "2026-12-12T21:46:24Z",
+   "result": "right"
+  }
+ },
+ "outcome": {
+  "what": "approved",
+  "by": "creator",
+  "evidence": "",
+  "at": "2026-12-12T21:46:24Z"
+ },
+ "disagreement": true,
+ "ledger_id": 855
+}

@@ -4,7 +4,7 @@
  "brief": "Create a lightweight script that (a) checks the system clock against a public NTP server, (b) logs any drift >1 s, (c) attempts automatic correction using available OS utilities, and (d) integrates this check into the GitHub‑Actions runner before any relay request. Success is measured by eliminating \"relay refused: too old (or clock wrong)\" messages for two consecutive runs.\n\nWhy (from groq:openai/gpt-oss-120b): Clock drift caused recent relay refusals, halting task execution. An automated validator will improve reliability and reduce manual debugging.",
  "division": "reasoning",
  "files": [],
- "state": "awaiting_approval",
+ "state": "approved",
  "added_by": "groq:openai/gpt-oss-120b",
  "created": "2026-12-12T19:38:16Z",
  "attempts": [
@@ -69,6 +69,12 @@
    "step": "run",
    "ts": "2026-12-12T19:48:55Z",
    "state": "awaiting_approval"
+  },
+  {
+   "step": "decide",
+   "ts": "2026-12-12T21:46:24Z",
+   "by": "creator",
+   "approved": true
   }
  ],
  "ledger_id": 763,
@@ -100,5 +106,11 @@
   "final": "claude"
  },
  "final": "### 1. Validator Script: `scripts/sync-clock.sh`\nThis version consolidates the logic for better performance and uses epoch-based time setting for maximum compatibility.\n\n```bash\n#!/usr/bin/env bash\nset -euo pipefail\n\n# Configuration\nNTP_SERVER=\"${NTP_SERVER:-pool.ntp.org}\"\nMAX_DRIFT_THRESHOLD=\"${MAX_DRIFT_THRESHOLD:-1.0}\"\n\necho \"=== Clock Synchronization Validator ===\"\necho \"Target NTP Server : $NTP_SERVER\"\necho \"Drift Threshold   : ${MAX_DRIFT_THRESHOLD}s\"\n\n# Perform NTP query and calculate drift using Python\n# This returns: <drift> <server_epoch>\nTIME_RESULT=$(python3 - <<EOF\nimport socket\nimport struct\nimport time\nimport os\nimport sys\n\ndef get_ntp_time(host):\n    port = 123\n    buf = 1024\n    address = (host, port)\n    # NTP v3 client request packet (48 bytes)\n    msg = b'\\x1b' + 47 * b'\\0'\n    # Reference: 1970-01-01 00:00:00 to 1900-01-01 00:00:00\n    NTP_DELTA = 2208988800\n\n    try:\n        client = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\n        client.settimeout(5.0)\n        t0 = time.time()\n        client.sendto(msg, address)\n        data, _ = client.recvfrom(buf)\n        t3 = time.time()\n        \n        # Transmit timestamp is at byte offset 40\n        integ = struct.unpack(\"!I\", data[40:44])[0]\n        fract = struct.unpack(\"!I\", data[44:48])[0]\n        t_server = (integ - NTP_DELTA) + (fract / float(2**32))\n        \n        # Drift = (Server Time) - (Local Time Estimate)\n        drift = t_server - ((t0 + t3) / 2.0)\n        return drift, t_server\n    except Exception as e:\n        sys.stderr.write(f\"NTP Error: {e}\\n\")\n        return None\n\nres = get_ntp_time(os.environ.get('NTP_SERVER'))\nif res:\n    print(f\"{res[0]:.6f} {res[1]:.6f}\")\nelse:\n    sys.exit(1)\nEOF\n)\n\nDRIFT=$(echo \"$TIME_RESULT\" | awk '{print $1}')\nSERVER_EPOCH=$(echo \"$TIME_RESULT\" | awk '{print $2}')\nDRIFT_ABS=$(echo \"$DRIFT\" | awk '{print ($1 < 0) ? -$1 : $1}')\n\necho \"Current Drift: ${DRIFT}s\"\n\n# Comparison using awk for floating point support\nIF_EXCEEDED=$(awk -v d=\"$DRIFT_ABS\" -v t=\"$MAX_DRIFT_THRESHOLD\" 'BEGIN {print (d > t) ? 1 : 0}')\n\nif [ \"$IF_EXCEEDED\" -eq 1 ]; then\n    echo \"WARNING: Clock drift exceeds threshold. Correcting...\"\n    \n    # Use -u to ensure UTC and @ for epoch (supported by GNU date)\n    if sudo date -u -s \"@${SERVER_EPOCH}\" > /dev/null; then\n        echo \"SUCCESS: Clock synchronized to NTP source.\"\n        echo \"New local time: $(date -u)\"\n    else\n        echo \"ERROR: Failed to set system clock. Check permissions.\" >&2\n        exit 1\n    fi\nelse\n    echo \"PASS: Clock drift is within acceptable limits.\"\nfi\n```\n\n### 2. GitHub Actions Integration: `.github/workflows/relay-task.yml`\n(Unchanged from the original high-quality submission, as it correctly implements the pre-check requirement).\n\n```yaml\nname: Relay Execution with Time Sync Check\n\non:\n  push:\n  schedule:\n    - cron: '*/30 * * * *'\n  workflow_dispatch:\n\njobs:\n  relay:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout Repository\n        uses: actions/checkout@v4\n\n      - name: Validate & Correct System Clock\n        run: |\n          chmod +x ./scripts/sync-clock.sh\n          ./scripts/sync-clock.sh\n        env:\n          NTP_SERVER: \"pool.ntp.org\"\n          MAX_DRIFT_THRESHOLD: \"1.0\"\n\n      - name: Execute Relay Request\n        run: |\n          echo \"Proceeding with relay operation...\"\n          # ./bin/relay-client --send-payload\n```",
- "final_by": "gemini-3-flash-preview"
+ "final_by": "gemini-3-flash-preview",
+ "final_review": {
+  "decided_by_creator": true,
+  "claude_manus": "not cleared: work:31 needs a final review with Manus first (python -m hive.final_review open ...)"
+ },
+ "decided_by": "creator",
+ "decision_note": "Approved by the creator from the phone"
 }

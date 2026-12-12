@@ -4,7 +4,7 @@
  "brief": "Creator, 2026-12-11: never reject a model just because it is bigger than our system; find ways to evolve. Today the biggest free GPU the hive uses is Kaggle's 2x T4 (30 GB GPU memory, 29 GB RAM, about 30 hours a week). For models that need more (for example Qwen3-Next-80B, about 49 GB at 4-bit): (1) free, no-card, renewing compute with more memory, such as Kaggle TPU sessions (how much memory, weekly hours, can llama.cpp or PyTorch/XLA run a GGUF or 4-bit model there), Colab free tier, Hugging Face ZeroGPU or others you can verify; (2) techniques that let big models run on what we have: lower-bit GGUF quantizations (Q3, IQ2), mixture-of-experts offload to RAM, layer streaming, splitting a model across two Kaggle sessions. For each: exact limits and the official page that says so, and the size of model it would unlock. Judged on: every limit cited from an official page; no paid, card-required or trial service.",
  "division": "reasoning",
  "files": [],
- "state": "awaiting_approval",
+ "state": "approved",
  "added_by": "claude",
  "created": "2026-12-11T12:15:38Z",
  "attempts": [
@@ -207,6 +207,12 @@
    "step": "run",
    "ts": "2026-12-12T19:29:57Z",
    "state": "awaiting_approval"
+  },
+  {
+   "step": "decide",
+   "ts": "2026-12-12T21:46:23Z",
+   "by": "creator",
+   "approved": true
   }
  ],
  "ledger_id": 440,
@@ -245,5 +251,11 @@
  ],
  "previous": "### 1️⃣ Free Compute Resources (Verification & Limits)\n\n#### Kaggle TPU v3-8 (The \"Heavy Lifter\")\n*   **Specs:** 8 TPU cores with a total of **128 GB High Bandwidth Memory (HBM)**.\n*   **Limits & Quota:** [Kaggle TPU Documentation](https://www.kaggle.com/docs/tpu) confirms **30 hours per week**. Account must be phone-verified (no credit card).\n*   **Software Compatibility:** \n    *   **llama.cpp/GGUF:** Incompatible. \n    *   **PyTorch/XLA:** Compatible. Models must be in standard HF format or converted to JAX/Flax. \n    *   **4-bit:** Possible via JAX/AQT or `torch_xla` quantization, but not \"out-of-the-box\" like CUDA.\n*   **Model Size Unlocked:** Unquantized 70B–80B models in BF16 (requires ~140-160GB, may need sharding across the 128GB HBM plus host RAM) or quantized models up to **175B+**.\n\n#### Hugging Face ZeroGPU (Spaces)\n*   **Specs:** Burstable access to **NVIDIA A100 (40GB or 80GB versions)**.\n*   **Limits & Quota:** [HF Spaces Hardware Docs](https://huggingface.co/docs/hub/spaces-gpus) note a dynamic token-based quota. The critical limit is a **~120-second execution timeout** per request for free users.\n*   **Model Size Unlocked:** Fits 80B models at **Q3_K_M quantization (~35GB)**. Note: 4-bit 80B models (~49GB) will OOM on 40GB A100s but fit on 80GB variants if assigned.\n\n#### Google Colab (Free Tier)\n*   **Specs:** Usually 1x NVIDIA T4 (15GB VRAM). \n*   **Verdict:** [Colab FAQ](https://research.google.com/colab/faq.html) notes dynamic availability. Because it offers half the VRAM of a standard Kaggle session, it is primarily useful only as an **RPC Node** (see below).\n\n---\n\n### 2️⃣ Techniques for 80B+ Models on Kaggle 2x T4 (30GB VRAM / 29GB RAM)\n\n#### Distributed RPC (Multi-Session Kaggle)\n*   **Official Page:** [`llama.cpp` RPC Backend Docs](https://github.com/ggerganov/llama.cpp/tree/master/examples/rpc)\n*   **Concept:** Link two Kaggle notebooks to create a **60GB VRAM / 58GB RAM cluster**.\n*   **Workflow:** \n    1.  **Session 1:** Run `./rpc-server -p 50052`. Expose via `bore.pub` or `serveo.net`.\n    2.  **Session 2:** Run `./llama-cli --rpc bore.pub:PORT -m qwen3-80b-q4_k_m.gguf`.\n*   **Model Size Unlocked:** **80B models at 4-bit (49GB)** run entirely in VRAM for high speed.\n\n#### Mixed Offloading & KV Cache Quantization\n*   **Concept:** Use both VRAM and System RAM. Since Kaggle total memory is ~59GB (30 GPU + 29 System), a 49GB model fits if layers are split.\n*   **KV Quantization:** Use `--ctk q4_0` and `--ctv q4_0` in `llama.cpp` to compress the KV cache. This is mandatory for 80B models to avoid OOM during long context generations.\n*   **Model Size Unlocked:** **80B models at 4-bit** on a *single* session, though speed is limited by PCIe/System RAM bottleneck.\n\n#### Layer Streaming (AirLLM)\n*   **Official Repository:** [AirLLM GitHub](https://github.com/lyogavin/Anima/tree/main/airllm)\n*   **Concept:** Loads and executes one layer at a time, discarding it before loading the next.\n*   **Model Size Unlocked:** **400B+ models** (e.g., Llama-3-405B) on a single 16GB GPU. Latency is very high (~seconds per token).\n\n#### Ultra-Low Bitrate (IQ Quantization)\n*   **Official Page:** [llama.cpp Quantization guide](https://github.com/ggerganov/llama.cpp/pull/4774) (Imatrix/IQ)\n*   **Concept:** Use **IQ2_M** or **IQ2_XXL** (Importance Matrix quantization). \n*   **Execution:** \n    ```bash\n    ./llama-cli -m qwen3-80b-iq2_m.gguf -ngl 99 --mlock\n    ```\n*   **Model Size Unlocked:** **80B models (~26-30GB)** fit entirely within the 30GB VRAM of a single Kaggle session, maintaining 10-15+ tokens/sec.",
  "previous_by": "gemini-3-flash-preview",
- "round": 3
+ "round": 3,
+ "final_review": {
+  "decided_by_creator": true,
+  "claude_manus": "not cleared: work:12 needs a final review with Manus first (python -m hive.final_review open ...)"
+ },
+ "decided_by": "creator",
+ "decision_note": "Approved by the creator from the phone"
 }

@@ -1,0 +1,36 @@
+{
+ "id": 22,
+ "subject": "work:20:round1",
+ "category": "review:reasoning",
+ "about": "Find the cause and a fix: Manus senior answer lost after spending 18 credits",
+ "asked": "2026-12-12T21:46:23Z",
+ "positions": {
+  "groq:openai/gpt-oss-120b": {
+   "position": "approve",
+   "at": "2026-12-12T21:46:23Z",
+   "result": "right"
+  },
+  "gemini-3.1-flash-lite": {
+   "position": "approve",
+   "at": "2026-12-12T21:46:23Z",
+   "result": "right"
+  },
+  "gemini-3.1-flash-lite-preview": {
+   "position": "approve",
+   "at": "2026-12-12T21:46:23Z",
+   "result": "right"
+  },
+  "gemini-3.5-flash-lite": {
+   "position": "approve",
+   "at": "2026-12-12T21:46:23Z",
+   "result": "right"
+  }
+ },
+ "outcome": {
+  "what": "approved",
+  "by": "creator",
+  "evidence": "",
+  "at": "2026-12-12T21:46:23Z"
+ },
+ "disagreement": false
+}

@@ -1,6 +1,8 @@
 {
  "date": "2026-12-12",
  "models": [
-  "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free"
+  "groq:openai/gpt-oss-120b",
+  "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "openrouter:nvidia/nemotron-3.5-super-vl:free"
  ]
 }

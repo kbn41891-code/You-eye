@@ -1,0 +1,32 @@
+{
+ "id": 25,
+ "subject": "work:30:round1",
+ "category": "review:writing",
+ "about": "Automated Pre\u2011flight Model Activation Validator",
+ "asked": "2026-12-12T21:46:24Z",
+ "positions": {
+  "gemini-3.1-flash-lite": {
+   "position": "approve",
+   "at": "2026-12-12T21:46:24Z",
+   "result": "right"
+  },
+  "gemini-3.8-flash": {
+   "position": "changes",
+   "at": "2026-12-12T21:46:24Z",
+   "result": "wrong"
+  },
+  "gemini-3.1-flash-lite-preview": {
+   "position": "changes",
+   "at": "2026-12-12T21:46:24Z",
+   "result": "wrong"
+  }
+ },
+ "outcome": {
+  "what": "approved",
+  "by": "creator",
+  "evidence": "",
+  "at": "2026-12-12T21:46:24Z"
+ },
+ "disagreement": true,
+ "ledger_id": 847
+}

@@ -1,0 +1,31 @@
+{
+ "id": 21,
+ "subject": "work:12:round3",
+ "category": "review:reasoning",
+ "about": "Find free hardware for models bigger than two T4 GPUs",
+ "asked": "2026-12-12T21:46:23Z",
+ "positions": {
+  "gemma-4-31b-it": {
+   "position": "approve",
+   "at": "2026-12-12T21:46:23Z",
+   "result": "right"
+  },
+  "gemini-3.1-flash-lite": {
+   "position": "approve",
+   "at": "2026-12-12T21:46:23Z",
+   "result": "right"
+  },
+  "gemini-3.1-flash-lite-preview": {
+   "position": "approve",
+   "at": "2026-12-12T21:46:23Z",
+   "result": "right"
+  }
+ },
+ "outcome": {
+  "what": "approved",
+  "by": "creator",
+  "evidence": "",
+  "at": "2026-12-12T21:46:23Z"
+ },
+ "disagreement": false
+}

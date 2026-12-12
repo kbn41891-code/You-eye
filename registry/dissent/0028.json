@@ -1,0 +1,26 @@
+{
+ "id": 28,
+ "subject": "work:32:round1",
+ "category": "review:writing",
+ "about": "Model Activation Failure Knowledge Base",
+ "asked": "2026-12-12T21:46:25Z",
+ "positions": {
+  "gemini-3.1-flash-lite": {
+   "position": "approve",
+   "at": "2026-12-12T21:46:25Z",
+   "result": "right"
+  },
+  "gemini-3.1-flash-lite-preview": {
+   "position": "approve",
+   "at": "2026-12-12T21:46:25Z",
+   "result": "right"
+  }
+ },
+ "outcome": {
+  "what": "approved",
+  "by": "creator",
+  "evidence": "",
+  "at": "2026-12-12T21:46:25Z"
+ },
+ "disagreement": false
+}

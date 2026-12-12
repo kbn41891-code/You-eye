@@ -6,7 +6,7 @@
 | Type | Work task |
 | Started | 2026-12-11T12:15:38Z |
 | Active on | 2026-12-11, 2026-12-12 |
-| Outcome | awaiting_approval (final version by gemini-3-flash-preview) |
+| Outcome | approved (final version by gemini-3-flash-preview) |
 | File | team-memory/2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md |
 
 ### Who took part
@@ -507,3 +507,4 @@ Re deliberate
 - 2026-12-12T17:53:21Z: run state=awaiting_approval
 - 2026-12-12T19:24:10Z: sent_back by=creator
 - 2026-12-12T19:29:57Z: run state=awaiting_approval
+- 2026-12-12T21:46:23Z: decide by=creator approved=True
