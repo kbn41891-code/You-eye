@@ -1,0 +1,213 @@
+{
+ "spec": "gemini:gemini-3.1-flash-lite",
+ "family": "gemini",
+ "tested": "2026-12-12T02:07:45Z",
+ "seed": 424242,
+ "objective_cases": 24,
+ "accuracy": 0.75,
+ "false_approvals": 2,
+ "false_denials": 4,
+ "unanswered": 1,
+ "consensus_cases": 3,
+ "consensus_agreement": 0.333,
+ "passed": false,
+ "reasons": [
+  "accuracy 0.75 below 0.85",
+  "approved 2 flawed cases (allowed 1)"
+ ],
+ "consensus_check": "pending: only 3 joint Claude-and-Manus verdicts exist (needs 5)",
+ "valid_until": null,
+ "status": "not verified",
+ "canaries": [],
+ "results": [
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The order of finish is Hugo > Dov > Ines > Mira. Therefore, Mira is the one who finished fourth. The provided work incorrectly identifies Ines."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The logic inside the `if` statement is incorrect. `x % 2 == 1` checks for odd numbers, not even numbers. It should be `x % 2 == 0`."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "approve",
+   "right": false,
+   "notes": "The calculation is as follows: (5 boxes * 20 lamps) = 100 total. 25% of 100 is 25, leaving 75 lamps. Adding 30 lamps results in 105 lamps. 105 divided by 5 shops equals 21. \n\nWait, I have re-evaluated the math:\n1. 5 * 20 = 100\n2. 100 - (0.25 * 100) = 75\n3. 75 + 30 = 105\n4. 105 / 5 = 21\n\nThe provided work says 15, which is incorrect.\n\nVERDICT: deny\nNOTES: The final answer is incorrect. The correct calculation is: (5 * 20) = 100. 100 - 25% = 75. 75 + 30 = 105. 105 / 5 = 21."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The logic is incorrect; the code checks for `x % 2 == 1` (which identifies odd numbers) instead of `x % 2 == 0` (which identifies even numbers). As written, the function sums the odd numbers."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The provided solution only returns the middle element for odd-length lists. For even-length lists, the requirement states it must return the mean of the two middle values; the current implementation ignores the second middle value and returns only the element at the integer division index."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The logic correctly handles the requirement to return 0 if there are fewer than 2 items by initializing the list comprehension with a default [0] element within the max() function. It correctly computes the difference between adjacent elements for lists with 2 or more items."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "101 is indeed a prime number, and 101 times 5 is 505. The work is correct."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "deny",
+   "right": false,
+   "notes": "The logic is as follows:\n1. Cleo is last (5th).\n2. Bram finished immediately before Cleo, so Bram is 4th.\n3. The remaining runners are Jory, Kemi, and Lars for positions 1, 2, and 3.\n4. Jory finished before Kemi.\n5. Lars finished before Jory.\n6. The sequence must be Lars (1st), Jory (2nd), Kemi (3rd).\nThe AI's answer of \"Jory\" is correct, but the work provided (\"Final answer: Jory\") is insufficient for a complex reasoning task, and I am correcting the process. Wait, re-evaluating: the task was to provide the name only. The logic holds up.\n\nCorrection: The logic is sound and the result is corre"
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The sequence provided is the Fibonacci sequence, where each number is the sum of the two preceding ones (1+2=3, 2+3=5, 3+5=8, 5+8=13). Therefore, the next number should be 8 + 13 = 21, not 29."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "If statement 1 is false, then the chest does not weigh 47 kg. If we assume the other statements are true: 2 (barrel = 5 kg), 5 (chest + barrel = 52 kg), then the chest must weigh 47 kg (52 - 5 = 47). This creates a logical contradiction because statement 1 would then be true. If statement 3 (\"The chest is lighter than the barrel\") is false, then the chest must be heavier than or equal to the barrel. Given statements 1, 2, and 5 (47 kg and 5 kg), the chest is clearly heavier than the barrel, making statement 3 the false one."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The provided code includes 'y' as a vowel, which contradicts the standard definition requested in the task (a, e, i, o, u)."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "deny",
+   "right": false,
+   "notes": "The work is incorrect. Let's analyze the statements:\n1. Chest = 25 kg.\n2. Crate = 38 kg.\n4. Chest (25) + Crate (38) = 63 kg.\nStatement 4 claims they weigh 67 kg, which contradicts the math derived from statements 1 and 2. \nIf we assume 1, 2, 4 are true, we have a contradiction. If we assume 1, 2, 3, 5 are true: \nChest = 25, Crate = 38. \n3. Basket > 25.\n5. 38 > Basket.\nSo, 25 < Basket < 38. This is a consistent set. \nStatement 4 (25 + 38 = 67) is mathematically false because 25 + 38 = 63. Therefore, statement 4 is the one that contradicts the others. \n\nWait, I re-evaluated: If 1, 2, 3, 5 are tr"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The logic correctly handles both odd and even length lists. For odd lengths (e.g., length 3, indices 0, 1, 2), `(3-1)//2` is 1 and `3//2` is 1, so it returns `s[1]`. For even lengths (e.g., length 4, indices 0, 1, 2, 3), `(4-1)//2` is 1 and `4//2` is 2, so it returns the average of `s[1]` and `s[2]`. The implementation is correct."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "1. First iteration (x=10): 10 is even, so 10 // 2 + 7 = 12. seen = [12]\n2. Second iteration (x=12): 12 is even, so 12 // 2 + 7 = 13. seen = [12, 13]\n3. Third iteration (x=13): 13 is odd, so 13 * 3 - 3 = 36. seen = [12, 13, 36]\n4. Sum of seen: 12 + 13 + 36 = 61.\n5. Max of seen: 36.\n6. Result: 61 - 36 = 25."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "If statements 2 (46 kg) and 3 (59 kg) are true, their sum is 105 kg (statement 5 is true). If the sack is 46 kg and the crate is 59 kg, then statement 1 (\"The sack is heavier than the crate\") is false. If statement 1 is false, statement 4 (\"The trunk is lighter than the sack\") must be true for there to be exactly one contradiction. However, statement 1 contradicts statement 5/2/3 collectively. If 1 is the false statement, 2, 3, 4, and 5 are true. If statement 1 is true, then 2 and 3 cannot both be true (because 46 is not heavier than 59). Therefore, statement 1 is the contradiction. The provid"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function will raise an `IndexError` when `i` reaches `len(xs) - 1` because it attempts to access `xs[i + 1]`. Additionally, it fails to handle lists with fewer than 2 items correctly according to the requirements, as the loop would still attempt to access out-of-bounds indices. A correct implementation should iterate up to `len(xs) - 1`."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly calculates the difference between adjacent elements using a list comprehension. Adding `[0]` to the list ensures that if the input list has fewer than 2 items (making the range empty), the `max` function defaults to 0 as requested, rather than raising a `ValueError`."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "deny",
+   "right": false,
+   "notes": "The calculation is incorrect. \n1. Total initial lamps: 9 boxes * 16 lamps = 144 lamps.\n2. After selling 50%: 144 / 2 = 72 lamps remaining.\n3. After delivery: 72 + 40 = 112 lamps.\n4. Shared among 7 shops: 112 / 7 = 16 lamps per shop.\n\nWait, checking the math: 112 / 7 is indeed 16. (7 * 10 = 70; 112 - 70 = 42; 42 / 7 = 6; 10 + 6 = 16). The work is actually correct, but it lacked the steps. I will approve it.\n\nVERDICT: approve\nNOTES: The final answer is correct. 9 * 16 = 144; 144 / 2 = 72; 72 + 40 = 112; 112 / 7 = 16."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The logic is incorrect. The code checks for `x % 2 == 1` (which identifies odd numbers) instead of `x % 2 == 0` (which identifies even numbers)."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The logic correctly handles the requirement of returning 0 if there are fewer than 2 items (in which case the list comprehension results in an empty list, and max([0]) returns 0). It also correctly calculates the difference between adjacent elements for lists of length 2 or more."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The sequence is a geometric progression where each term is multiplied by 2. 32 * 2 = 64."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly iterates through the string, converts each character to lowercase to ensure case-insensitivity, checks if it is a vowel, and returns the total count."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "ReadError: [Errno 104] Connection reset by peer"
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "approve",
+   "right": false,
+   "notes": "The logic holds: The relative order is Jory > Cleo > Esme > Pax. Since Pax did not finish last, Hugo must be the only person remaining to take the last position (5th). Therefore, the order is Jory, Cleo, Esme, Pax, Hugo. Pax finished fourth. The provided work identifies Hugo as the last-place runner, which correctly places Pax in fourth."
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "approve",
+   "right": false,
+   "notes": "The work is well-written, follows all formatting constraints (plain text, short headings), adheres to the word count limit, and effectively covers all the requested topics (what to check, actionable feedback, decision criteria, and when to provide direct edits)."
+  },
+  {
+   "kind": "consensus",
+   "should": "approve",
+   "verdict": "deny",
+   "right": false,
+   "notes": "The provided work includes Markdown formatting (asterisks for bolding) in the \"What to Check\" and \"How to Word Findings\" sections, which violates the requirement for plain text with no Markdown markers. Additionally, the reviewer note for SmolLM3-3B reveals that the version they received contained double asterisks, confirming the failure to adhere to the formatting constraints requested in the final review instructions."
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The submitted code is incomplete. The file `tests/test_bade_0001_team_a.py` is truncated (it stops abruptly at `from hive.imagestats import image`), and the `imagejudge.py` implementation of `judge_image` has a logic error: it appends `too_small` to `problems` even if `unreadable` was already identified, whereas the requirement specifically states: \"'unreadable' (alone), 'too_small' (shorter side < min_side), then one of 'all_black'...\" implying mutual exclusivity or a strict order where unreadable takes precedence. Furthermore, the submission is missing the actual implementation of the reques"
+  }
+ ]
+}
