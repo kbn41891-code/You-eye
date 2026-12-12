@@ -10,3 +10,4 @@ credentials*.json
 projects/
 .memory/
 apps/hive-chat/config.js
+registry/reliability/*.lock

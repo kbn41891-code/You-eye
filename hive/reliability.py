@@ -229,12 +229,18 @@ def qualify(spec: str, *, provider=None, seed: int | None = None, path: Path = S
     cases = objective_cases(seed) + consensus_cases(reviews)
     results = [ask(provider, c) for c in cases]
     s = score(results)
+    import fcntl
+    path.parent.mkdir(parents=True, exist_ok=True)
+    lockf = open(path.with_suffix(".lock"), "w")
+    fcntl.flock(lockf, fcntl.LOCK_EX)   # several tests may finish at once; none may overwrite another's result
     d = load(path)
     entry = {"spec": spec, "family": family(spec), "tested": _ts(), "seed": seed, **s,
              "valid_until": _ts_plus(VALID_DAYS) if s["passed"] else None, "status": "verified" if s["passed"]
              else "not verified", "canaries": d["sources"].get(spec, {}).get("canaries", []) if s["passed"] else []}
     d["sources"][spec] = entry
     save(d, path)
+    fcntl.flock(lockf, fcntl.LOCK_UN)
+    lockf.close()
     out = path.parent / "tests" / f"{time.strftime('%Y%m%dT%H%M%S', time.gmtime())}-{re.sub(r'[^a-z0-9]+', '-', spec.lower())}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({**entry, "results": results}, indent=1, ensure_ascii=False) + "\n")
