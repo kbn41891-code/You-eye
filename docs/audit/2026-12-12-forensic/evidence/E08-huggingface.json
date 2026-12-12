@@ -1,0 +1,52 @@
+{
+ "whoami": "Token is required to call the /whoami-v2 endpoint, but no token found. You must provide a token or be logged in to Hugging Face with `hf auth login` or `huggingface_hub.login`. See https://huggingface",
+ "datasets": [
+  {
+   "id": "<owner>/youeye-storage",
+   "private": true
+  },
+  {
+   "id": "<owner>/youeye-backups",
+   "private": true
+  }
+ ],
+ "models": [],
+ "spaces": [
+  {
+   "id": "<owner>/youeye-hive",
+   "private": true
+  },
+  {
+   "id": "<owner>/youeye-invite",
+   "private": false
+  }
+ ],
+ "<owner>/youeye-storage": {
+  "files": 537,
+  "gb": 0.06,
+  "by_top_folder_mb": {
+   "evals": 0.0,
+   "manifest": 0.1,
+   "models": 60.5,
+   "objects": 0.9,
+   ".gitattributes": 0.0
+  }
+ },
+ "<owner>/youeye-backups": {
+  "files": 280,
+  "gb": 0.12,
+  "by_top_folder_mb": {
+   "android": 0.0,
+   "locks": 0.0,
+   "manifest": 5.9,
+   "mirror": 2.3,
+   "objects": 111.6,
+   "sealed": 0.0,
+   ".gitattributes": 0.0
+  }
+ },
+ "space_runtime": {
+  "stage": "RUNNING",
+  "hardware": "None"
+ }
+}

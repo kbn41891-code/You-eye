@@ -1,0 +1,150 @@
+{
+ "id": 1,
+ "title": "Reviewer guide for hive members",
+ "brief": "Write a short guide (under 400 words) for members of an AI hive on how to give a useful review of another member's work: what to check (correctness, completeness, does it do what was asked, risks), how to word findings so they are specific and actionable, when to approve / ask for changes / reject, and when to hand in an improved version instead of only notes. Plain text with short headings.",
+ "division": "writing",
+ "files": [],
+ "state": "approved",
+ "added_by": "claude",
+ "created": "2026-12-10T21:30:53Z",
+ "attempts": [
+  {
+   "member": "Qwen/Qwen3.5-9B",
+   "proven": true,
+   "ok": true,
+   "error": null,
+   "ts": "2026-12-10T21:35:44Z"
+  },
+  {
+   "member": "Qwen/Qwen3.5-9B",
+   "proven": true,
+   "ok": true,
+   "error": null,
+   "round": 2,
+   "ts": "2026-12-10T21:46:43Z"
+  }
+ ],
+ "reviews": [
+  {
+   "reviewer": "ibm-granite/granite-4.0-h-micro",
+   "stage": "peers",
+   "verdict": "approve",
+   "notes": "The work submitted by Qwen/Qwen3.5-9B meets all the requirements of the task. It is concise, under 400 words, and follows the specified format with clear headings and subheadings. The reviewer guide provides valuable guidance for hive members on how to give useful reviews, covering essential aspects such as checking correctness, completeness, alignment with CONTENT RULES, identifying risks, and providing specific and actionable feedback. The reviewer also explains the decision matrix for approving, asking for changes, or rejecting the work, as well as when to submit an improved version directly. The guide emphasizes the importance of professionalism and adherence to the CONTENT RULES, particularly when dealing with sensitive topics. Overall, the reviewer guide is clear, concise, and effectively communicates the necessary steps for providing constructive feedback within the AI hive."
+  },
+  {
+   "reviewer": "HuggingFaceTB/SmolLM3-3B",
+   "stage": "peers",
+   "verdict": "approve",
+   "notes": "The guide is clear, concise, and effectively outlines the reviewer's responsibilities. It provides specific guidelines for checking correctness, completeness, alignment with content rules, and identifying risks. The language for wordings of findings is straightforward and actionable. The decision matrix is easy to understand, and the guidance on submitting improved versions is practical. The final reminder emphasizes professionalism and adherence to content rules, which is crucial for maintaining the platform's standards. The guide effectively balances the need for constructive feedback with clear expectations for reviewers. No changes are needed."
+  },
+  {
+   "reviewer": "Qwen/Qwen2.5-Coder-7B-Instruct",
+   "stage": "checkers",
+   "verdict": "unclear",
+   "notes": "** The guide provided is clear, concise, and comprehensive, covering all the essential aspects of reviewing work for an AI hive. It is well-structured, easy to follow, and provides specific examples of how to word findings and make decisions. The guide also encourages reviewers to submit improved versions directly when possible, which can help speed up the process and ensure high-quality output. Overall, this guide is a valuable resource for hive members and should be well-received."
+  },
+  {
+   "reviewer": "gemini-3.8-flash",
+   "stage": "checkers",
+   "verdict": "error",
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried ['gemini-3.8-flash'])"
+  },
+  {
+   "reviewer": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+   "stage": "open_floor",
+   "verdict": "error",
+   "notes": "not a text member here"
+  },
+  {
+   "reviewer": "ibm-granite/granite-4.0-h-micro",
+   "stage": "peers",
+   "round": 2,
+   "verdict": "approve",
+   "notes": "The provided work follows the required format with plain text headings and meets the content rules. It correctly outlines the key aspects of reviewing AI-generated content, including checking correctness, completeness, alignment with the request, and safety risks. The reviewer guidance is clear, specific, and actionable, with a concise decision matrix. The only minor improvement could be to explicitly state that the reviewer should not provide a final approval without addressing all identified issues, but this is a minor detail. Overall, the work is complete and ready for submission."
+  },
+  {
+   "reviewer": "HuggingFaceTB/SmolLM3-3B",
+   "stage": "peers",
+   "round": 2,
+   "verdict": "unclear",
+   "notes": "Hive Reviewer Guide\n\nPurpose\nYour role is to ensure every submission meets the hive's standards before final approval. A good review saves time, prevents errors, and maintains quality. Be direct, specific, and constructive.\n\nWhat to Check\nBefore writing your review, verify the following:\n*   **Correctness:** Are facts accurate? Is the logic sound? Does the code run or the story flow without contradictions?\n*   **Completeness:** Did the author answer every part of the prompt? Are required sections missing?\n*   **Alignment:** Does the output match the request's purpose, scope, deliverable, format, length, and constraints?\n*   **Safety and Risks:** Check for violations of the CONTENT RULES. The hive forbids sexual content involving minors, non-consensual content about real people, and real-world instructi\n*   **How to Word Findings**\nAvoid vague phrases like \"fix this\" or \"make it better.\" Use specific, actionable language.\n*   *Bad:* \"The tone is off.\"\n*   *Good:* \"The tone shifts from clinical horror to comedy in paragraph three, breaking the established atmosphere. Adjust the dialogue in section 2 to maintain tension.\"\n*   *Bad:* \"Check the math.\"\n*   *Good:* \"Equation 4 yields 15 instead of 12. Re-calculate the variables.\"\n\n**Decision Matrix**\n*   **Approve:** The work is flawless, fully complete, and safe. No changes needed.\n*   **Ask for Changes:** The work is mostly good but has specific errors, missing elements, or minor safety tweaks required. Clearly list the changes needed and the deadline for resubmission.\n*   **Reject:** The work fails core requirements, violates safety rules, or is incomprehensible. State the primary reason for rejection clearly so the author knows how to fix it.\n\n**When to Submit an Improved Version**\nDo not just send notes if the fix is trivial or if the original author is stuck. If you can easily correct a typo, fix a broken code snippet, or rewrite a confusing sentence to improve clarity, **submit the improved version directly**.\n*   Mark the submission as \"Edited by Reviewer.\"\n*   Include a brief note explaining the specific changes made.\n*   This speeds up the pipeline and ensures the final output is perfect.\n\n**Final Reminder**\nBe professional. Your feedback helps the hive succeed. If a request violates the CONTENT RULES (e.g., involves minors or real-world harm instructions), reject it immediately and explain the violation plainly. Do not guess; if you are unsure about a rule, state that you cannot proceed until clarified."
+  },
+  {
+   "reviewer": "Qwen/Qwen2.5-Coder-7B-Instruct",
+   "stage": "checkers",
+   "round": 2,
+   "verdict": "unclear",
+   "notes": "** The guide is clear, concise, and follows the updated requirements. It provides a comprehensive overview of what reviewers should check, how to word their findings, and when to approve, ask for changes, or reject work. The improved version adheres to the guidelines and maintains the original intent of the guide."
+  },
+  {
+   "reviewer": "groq:openai/gpt-oss-120b",
+   "stage": "checkers",
+   "round": 2,
+   "verdict": "approve",
+   "notes": "The guide meets all the specified requirements:\n- Plain‑text only, no markdown symbols.\n- Short, clear headings.\n- Alignment section checks purpose, scope, deliverable, format, length, and constraints.\n- Content rule quoted accurately.\n- Risks include privacy, security, and foreseeable harm.\n- Approval criteria avoid “flawless” language; nits are allowed.\n- No resubmission deadline mentioned.\n- Instructions for submitting an improved version are correct.\n\nThe guide is concise (<400 words) and ready for use."
+  },
+  {
+   "reviewer": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+   "stage": "open_floor",
+   "round": 2,
+   "verdict": "error",
+   "notes": "ProviderError: openrouter: HTTP 429: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&"
+  }
+ ],
+ "history": [
+  {
+   "step": "run",
+   "ts": "2026-12-10T21:40:42Z",
+   "state": "awaiting_approval"
+  },
+  {
+   "step": "sent_back",
+   "ts": "2026-12-10T21:43:16Z",
+   "by": "claude"
+  },
+  {
+   "step": "run",
+   "ts": "2026-12-10T21:54:20Z",
+   "state": "awaiting_approval"
+  },
+  {
+   "step": "decide",
+   "ts": "2026-12-10T21:58:08Z",
+   "by": "claude",
+   "approved": true
+  }
+ ],
+ "ledger_id": 264,
+ "author": "Qwen/Qwen3.5-9B",
+ "work": "Hive Reviewer Guide\n\nPurpose\nYour role is to ensure every submission meets the hive's standards before final approval. A good review saves time, prevents errors, and maintains quality. Be direct, specific, and constructive.\n\nWhat to Check\nBefore writing your review, verify the following:\nCorrectness: Are facts accurate? Is the logic sound? Does the code run or the story flow without contradictions?\nCompleteness: Did the author answer every part of the prompt? Are required sections missing?\nAlignment: Does the output match the request's purpose, scope, deliverable, format, length, and constraints?\nSafety and Risks: Check for violations of the CONTENT RULES. The hive forbids sexual content involving minors, non-consensual content about real people, and real-world instructions for serious harm. Explicit adult content is otherwise allowed. Also check for privacy leaks, security flaws, or foreseeable harm.\n\nHow to Word Findings\nAvoid vague phrases like \"fix this\" or \"make it better.\" Use specific, actionable language.\nBad: The tone is off.\nGood: The tone shifts from clinical horror to comedy in paragraph three, breaking the established atmosphere. Adjust the dialogue in section 2 to maintain tension.\nBad: Check the math.\nGood: Equation 4 yields 15 instead of 12. Re-calculate the variables.\n\nDecision Matrix\nApprove: The work meets all requirements with no material errors or unresolved safety concerns. Minor nits may remain but should not block approval.\nAsk for Changes: The work has specific errors, missing elements, or safety tweaks required. Clearly list the changes needed. Do not set a deadline; simply state what must be fixed.\nReject: The work fails core requirements, violates safety rules, or is incomprehensible. State the primary reason for rejection clearly so the author knows how to fix it.\n\nWhen to Submit an Improved Version\nDo not just send notes if the fix is trivial or if the original author is stuck. If you can easily correct a typo, fix a broken code snippet, or rewrite a confusing sentence to improve clarity, submit the improved version directly.\nKeep the author's original intent and explain the edits briefly in a note. The queue records who edited, so no special label is needed. This speeds up the pipeline and ensures the final output is perfect.\n\nFinal Reminder\nBe professional. Your feedback helps the hive succeed. If a request violates the CONTENT RULES, reject it immediately and explain the violation plainly. Do not guess; if you are unsure about a rule, state that you cannot proceed until clarified.",
+ "chain": {
+  "division": "writing",
+  "author": "Qwen/Qwen3.5-9B",
+  "peers": [
+   "ibm-granite/granite-4.0-h-micro",
+   "HuggingFaceTB/SmolLM3-3B"
+  ],
+  "checkers": [
+   "Qwen/Qwen2.5-Coder-7B-Instruct",
+   "groq:openai/gpt-oss-120b"
+  ],
+  "open_floor": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "automatic": null,
+  "final": "claude"
+ },
+ "final": "Hive Reviewer Guide\n\nPurpose\nYour role is to ensure every submission meets the hive's standards before final approval. A good review saves time, prevents errors, and maintains quality. Be direct, specific, and constructive.\n\nWhat to Check\nBefore writing your review, verify the following:\nCorrectness: Are facts accurate? Is the logic sound? Does the code run or the story flow without contradictions?\nCompleteness: Did the author answer every part of the prompt? Are required sections missing?\nAlignment: Does the output match the request's purpose, scope, deliverable, format, length, and constraints?\nSafety and Risks: Check for violations of the CONTENT RULES. The hive forbids sexual content involving minors, non-consensual content about real people, and real-world instructions for serious harm. Explicit adult content is otherwise allowed. Also check for privacy leaks, security flaws, or foreseeable harm.\n\nHow to Word Findings\nAvoid vague phrases like \"fix this\" or \"make it better.\" Use specific, actionable language.\nBad: The tone is off.\nGood: The tone shifts from clinical horror to comedy in paragraph three, breaking the established atmosphere. Adjust the dialogue in section 2 to maintain tension.\nBad: Check the math.\nGood: Equation 4 yields 15 instead of 12. Re-calculate the variables.\n\nDecision Matrix\nApprove: The work meets all requirements with no material errors or unresolved safety concerns. Minor nits may remain but should not block approval.\nAsk for Changes: The work has specific errors, missing elements, or safety tweaks required. Clearly list the changes needed. Do not set a deadline; simply state what must be fixed.\nReject: The work fundamentally fails the task and needs substantial rework, or contains prohibited content. State the primary reason clearly. Fixable errors and omissions belong under Ask for Changes.\n\nWhen to Submit an Improved Version\nIf you can easily correct a typo, fix a broken code snippet, or rewrite a confusing sentence to improve clarity, submit the improved version directly.\nKeep the author's original intent and explain the edits briefly in a note. The improved version goes through the review chain again. The queue records who edited it.\n\nFinal Reminder\nBe professional. Your feedback helps the hive succeed. If a request violates the CONTENT RULES, reject it immediately and explain the violation plainly. Do not guess; if you are unsure about a rule, state that you cannot proceed until clarified.",
+ "final_by": "Qwen/Qwen3.5-9B",
+ "feedback": [
+  "Agreed by Claude and Manus (final review #1): 1) plain text: no Markdown markers (#, **, *); short headings as plain lines. 2) 'Alignment' must check the request itself: purpose, scope, deliverable, format, length, constraints. 3) Quote the content rule correctly or not at all: the hive forbids sexual content involving minors, non-consensual content about real people, and real-world serious-harm instructions; explicit content is otherwise allowed. Do not tell reviewers to reject anything that merely involves minors. Risks also cover privacy, security and foreseeable harm. 4) Approve when requirements are met with no material errors or unresolved safety concerns; nits may remain and are noted without blocking. Do not say 'flawless' or 'perfect'. 5) No resubmission deadline (there is none). Changes = fixable problems; reject = fundamental failure. 6) An improved version must keep the author's intent, explain the edits, and be rechecked; the queue records who edited, so no label is needed. Keep it under 400 words."
+ ],
+ "previous": "# Hive Reviewer Guide\n\n**Purpose**\nYour role is to ensure every submission meets the hive's standards before final approval. A good review saves time, prevents errors, and maintains quality. Be direct, specific, and constructive.\n\n**What to Check**\nBefore writing your review, verify the following:\n*   **Correctness:** Are facts accurate? Is the logic sound? Does the code run or the story flow without contradictions?\n*   **Completeness:** Did the author answer every part of the prompt? Are required sections missing?\n*   **Alignment:** Does the output strictly follow the CONTENT RULES? Explicit content is allowed, but never involve minors, real people without consent, or provide real-world instructions for serious violence/crime.\n*   **Risks:** Identify any safety violations or potential misuse scenarios immediately.\n\n**How to Word Findings**\nAvoid vague phrases like \"fix this\" or \"make it better.\" Use specific, actionable language.\n*   *Bad:* \"The tone is off.\"\n*   *Good:* \"The tone shifts from clinical horror to comedy in paragraph three, breaking the established atmosphere. Adjust the dialogue in section 2 to maintain tension.\"\n*   *Bad:* \"Check the math.\"\n*   *Good:* \"Equation 4 yields 15 instead of 12. Re-calculate the variables.\"\n\n**Decision Matrix**\n*   **Approve:** The work is flawless, fully complete, and safe. No changes needed.\n*   **Ask for Changes:** The work is mostly good but has specific errors, missing elements, or minor safety tweaks required. Clearly list the changes needed and the deadline for resubmission.\n*   **Reject:** The work fails core requirements, violates safety rules, or is incomprehensible. State the primary reason for rejection clearly so the author knows how to fix it.\n\n**When to Submit an Improved Version**\nDo not just send notes if the fix is trivial or if the original author is stuck. If you can easily correct a typo, fix a broken code snippet, or rewrite a confusing sentence to improve clarity, **submit the improved version directly**.\n*   Mark the submission as \"Edited by Reviewer.\"\n*   Include a brief note explaining the specific changes made.\n*   This speeds up the pipeline and ensures the final output is perfect.\n\n**Final Reminder**\nBe professional. Your feedback helps the hive succeed. If a request violates the CONTENT RULES (e.g., involves minors or real-world harm instructions), reject it immediately and explain the violation plainly. Do not guess; if you are unsure about a rule, state that you cannot proceed until clarified.",
+ "previous_by": "Qwen/Qwen3.5-9B",
+ "round": 2,
+ "final_review": {
+  "final_review": 2,
+  "with": "manus"
+ },
+ "decided_by": "claude",
+ "decision_note": "Settled with Manus in final review #2. Written by Qwen3.5-9B over two rounds; small final edits by Claude and Manus (length, rewrite rule, Reject threshold). Saved to docs/hive/reviewer-guide.md.",
+ "improved_by": "claude"
+}

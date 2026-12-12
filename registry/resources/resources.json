@@ -1,0 +1,261 @@
+[
+ {
+  "id": "container",
+  "name": "Claude Code cloud container",
+  "provider": "Anthropic (creator's Claude Code session)",
+  "category": "compute_cpu",
+  "temporary": true,
+  "capacity": {
+   "cpus": 2,
+   "ram_gb": 8.3,
+   "ram_available_gb": 7.4,
+   "disk_free_gb": 14.7,
+   "disk_total_gb": 76.9
+  },
+  "performance": "unknown",
+  "access": "the development session itself",
+  "cost": "included in the creator's Claude plan; no separate charge",
+  "restrictions": "ephemeral: reclaimed after inactivity or when the session ends; outbound network via proxy",
+  "licensing": "unknown",
+  "renewal": "a fresh container is built for each session (repository re-cloned; ~/models and .memory are not kept)",
+  "expires_at": "unknown",
+  "backup_destination": "git push (code, registry) + memory.backup (local copy and private HF dataset youeye-backups)",
+  "migration_deadline": "before every session ends: run `python -m hive.resources continuity`",
+  "replacement": "next session's container (re-clone; restore .memory from backups; re-download public weights)",
+  "status": "integrated",
+  "measured_benefit": "unknown",
+  "measured_at": "2026-12-12T14:04:25Z",
+  "sources": [
+   "measured by probe"
+  ],
+  "notes": "unknown"
+ },
+ {
+  "id": "kaggle-gpu",
+  "name": "Kaggle notebooks GPU",
+  "provider": "Kaggle (account korynewman)",
+  "category": "compute_gpu",
+  "temporary": true,
+  "capacity": {
+   "gpu_hours_left": 24.26
+  },
+  "performance": "unknown",
+  "access": "Kaggle API, hive/kaggle_gpu.py",
+  "cost": "free; job refused if 'pay to scale' is on",
+  "restrictions": "weekly GPU-hour quota; jobs are batch only (no live serving)",
+  "licensing": "unknown",
+  "renewal": "weekly quota refresh",
+  "expires_at": "2026-12-12T00:00:00Z",
+  "backup_destination": "results pulled into registry/verification and the ledger after each job",
+  "migration_deadline": "unknown",
+  "replacement": "none free with comparable GPU found (decision log); CPU in the container as a slow fallback",
+  "status": "integrated",
+  "measured_benefit": "unknown",
+  "measured_at": "2026-12-11T04:18:16Z",
+  "sources": [
+   "Kaggle API /kernels/quota (measured by probe)"
+  ],
+  "notes": "probe failed 2026-12-12T14:04:26Z: RuntimeError: Kaggle /kernels/quota: HTTP 401 b'{\"code\":401,\"message\":\"Unauthenticated\"}'"
+ },
+ {
+  "id": "hf-datasets",
+  "name": "Hugging Face private datasets",
+  "provider": "Hugging Face (free account, cannot pay)",
+  "category": "storage",
+  "temporary": false,
+  "capacity": {
+   "safe_gb": 100,
+   "used_gb": 0.173,
+   "source": "official docs, 2026-12-09: 100 GB private storage on a free account"
+  },
+  "performance": "unknown",
+  "access": "storage/hf_backend.py (refuses an account that can be billed)",
+  "cost": "free",
+  "restrictions": "each write is one commit; files up to 50 GB",
+  "licensing": "unknown",
+  "renewal": "permanent free allowance",
+  "expires_at": "unknown",
+  "backup_destination": "local copy in .memory/backups (and the next session's backups)",
+  "migration_deadline": "unknown",
+  "replacement": "GitHub repository for small files; other providers need the creator's accounts",
+  "status": "integrated",
+  "measured_benefit": "unknown",
+  "measured_at": "2026-12-12T14:04:25Z",
+  "sources": [
+   "storage/hf_backend.py docstring",
+   "backup restore checks in the ledger"
+  ],
+  "notes": "unknown"
+ },
+ {
+  "id": "github-repo",
+  "name": "GitHub repository kbn41891-code/You-eye",
+  "provider": "GitHub",
+  "category": "storage",
+  "temporary": false,
+  "capacity": {
+   "safe_gb": 1,
+   "used_gb": 0.008,
+   "source": "GitHub docs: keep repositories ideally under 1 GB, strongly under 5 GB; files under 100 MB"
+  },
+  "performance": "unknown",
+  "access": "git push to the session branch",
+  "cost": "free",
+  "restrictions": "code and small records only (large files belong elsewhere)",
+  "licensing": "unknown",
+  "renewal": "permanent",
+  "expires_at": "unknown",
+  "backup_destination": "Hugging Face backups hold the databases git does not",
+  "migration_deadline": "unknown",
+  "replacement": "hf-datasets",
+  "status": "integrated",
+  "measured_benefit": "unknown",
+  "measured_at": "2026-12-12T14:04:26Z",
+  "sources": [
+   "used every session"
+  ],
+  "notes": "unknown"
+ },
+ {
+  "id": "gemini-free",
+  "name": "Gemini API free tier",
+  "provider": "Google",
+  "category": "model_access",
+  "temporary": true,
+  "capacity": "unknown",
+  "performance": "unknown",
+  "access": "hive/gemini_provider.py",
+  "cost": "free tier",
+  "restrictions": "per-model daily request caps",
+  "licensing": "unknown",
+  "renewal": "daily reset",
+  "expires_at": "unknown",
+  "backup_destination": "nothing is kept there: every answer is saved to the ledger and memory as it arrives",
+  "migration_deadline": "unknown",
+  "replacement": "groq-free, openrouter-free, local GGUF models",
+  "status": "integrated",
+  "measured_benefit": "unknown",
+  "measured_at": "2026-12-12T14:04:26Z",
+  "sources": [
+   "live use; quota errors recorded in work_cooldown.json"
+  ],
+  "notes": "unknown",
+  "key_check": "ok (HTTP 200)",
+  "key_source": "environment"
+ },
+ {
+  "id": "groq-free",
+  "name": "Groq free tier",
+  "provider": "Groq",
+  "category": "model_access",
+  "temporary": true,
+  "capacity": "unknown",
+  "performance": "unknown",
+  "access": "hive/providers.py",
+  "cost": "free tier",
+  "restrictions": "per-model rate and daily limits",
+  "licensing": "unknown",
+  "renewal": "daily/minute reset",
+  "expires_at": "unknown",
+  "backup_destination": "nothing is kept there: every answer is saved to the ledger and memory as it arrives",
+  "migration_deadline": "unknown",
+  "replacement": "gemini-free, openrouter-free",
+  "status": "integrated",
+  "measured_benefit": "unknown",
+  "measured_at": "2026-12-12T14:04:26Z",
+  "sources": [
+   "onboarding connection check"
+  ],
+  "notes": "unknown",
+  "key_check": "ok (HTTP 200)",
+  "key_source": "environment"
+ },
+ {
+  "id": "openrouter-free",
+  "name": "OpenRouter free models",
+  "provider": "OpenRouter",
+  "category": "model_access",
+  "temporary": true,
+  "capacity": "unknown",
+  "performance": "unknown",
+  "access": "hive/providers.py",
+  "cost": "free models only",
+  "restrictions": "50 free requests per day on this account",
+  "licensing": "unknown",
+  "renewal": "daily reset",
+  "expires_at": "unknown",
+  "backup_destination": "nothing is kept there: every answer is saved to the ledger and memory as it arrives",
+  "migration_deadline": "unknown",
+  "replacement": "gemini-free, groq-free",
+  "status": "integrated",
+  "measured_benefit": "unknown",
+  "measured_at": "2026-12-12T14:04:27Z",
+  "sources": [
+   "onboarding connection check"
+  ],
+  "notes": "unknown",
+  "key_check": "ok (HTTP 200)",
+  "key_source": "environment",
+  "free_model_call": "ok",
+  "free_model": "meta/muse-ember-1.1:free"
+ },
+ {
+  "id": "manus-credits",
+  "name": "Manus credits",
+  "provider": "Manus",
+  "category": "agent",
+  "temporary": true,
+  "capacity": {
+   "total_credits": 557,
+   "free_credits": 557,
+   "today_allowance": 309,
+   "spent_today": 124
+  },
+  "performance": "unknown",
+  "access": "hive/manus.py (spending guard, purchase tripwire)",
+  "cost": "existing credits only; the hive never buys (account has a card: guarded)",
+  "restrictions": "paced daily allowance; about 21 credits per review turn (measured)",
+  "licensing": "unknown",
+  "renewal": "refresh credits per Manus's plan (amount read live)",
+  "expires_at": "unknown",
+  "backup_destination": "every Manus answer is saved in registry/reviews and the ledger as it arrives",
+  "migration_deadline": "unknown",
+  "replacement": "none equivalent (senior council)",
+  "status": "integrated",
+  "measured_benefit": "unknown",
+  "measured_at": "2026-12-11T04:18:16Z",
+  "sources": [
+   "Manus API usage.availableCredits (measured by probe)"
+  ],
+  "notes": "probe failed 2026-12-12T14:04:26Z: RuntimeError: Manus /v2/usage.availableCredits: {'code': '401', 'message': '{\"error\":{\"code\":\"unauthenticated\",\"message\":\"invalid api key\"},\"ok\":false,\"request_id\":\"7d33c54b-"
+ },
+ {
+  "id": "local-models",
+  "name": "Local GGUF models in ~/models",
+  "provider": "public Hugging Face repositories",
+  "category": "model_access",
+  "temporary": true,
+  "capacity": {
+   "models": 0,
+   "files": 0,
+   "gb": 0.0
+  },
+  "performance": "unknown",
+  "access": "llama.cpp on the container CPU",
+  "cost": "free (open weights)",
+  "restrictions": "lost with the container; CPU speed only",
+  "licensing": "unknown",
+  "renewal": "re-download each session",
+  "expires_at": "unknown",
+  "backup_destination": "not backed up: public weights, re-downloadable; the hive's own adapters are backed up by memory.backup",
+  "migration_deadline": "unknown",
+  "replacement": "re-download from the source repositories recorded in the registry",
+  "status": "integrated",
+  "measured_benefit": "unknown",
+  "measured_at": "2026-12-12T14:04:26Z",
+  "sources": [
+   "measured by probe"
+  ],
+  "notes": "unknown"
+ }
+]

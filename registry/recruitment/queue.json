@@ -1,0 +1,225 @@
+{
+ "note": "Recruitment queue (creator, 2026-12-10: test every promising free model; pass = full seat). Run: python -m hive.recruit_queue next Creator, 2026-12-10: different models that do the same job are welcome; never the same model twice (re-uploads, other quantizations or fine-tune copies of a member's base model).",
+ "items": [
+  {
+   "repo": "Qwen/Qwen2.5-VL-7B-Instruct",
+   "kind": "vision",
+   "route": "vision-fp16",
+   "options": {
+    "precision": "fp16"
+   },
+   "why": "retry: the first way scored 2/3 or ran out of memory (creator 2026-12-11: retry vision and image models too)",
+   "added": "2026-12-11"
+  },
+  {
+   "repo": "Qwen/Qwen3-VL-8B-Instruct",
+   "kind": "vision",
+   "route": "vision-fp16",
+   "options": {
+    "precision": "fp16"
+   },
+   "why": "retry: the first way scored 2/3 or ran out of memory (creator 2026-12-11: retry vision and image models too)",
+   "added": "2026-12-11"
+  },
+  {
+   "repo": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+   "kind": "text",
+   "route": "transformers",
+   "why": "retry: the gguf route failed",
+   "added": "auto (recruit_queue.other_route)",
+   "attempted": "2026-12-11T16:36:25Z",
+   "outcome": "load or run failed: OSError: [Errno 30] Read-only file system: '/root/.cache/huggingface/hub/models--Qwen--Qwen3-Next-80B-A3B-Instruct/blobs/e81006eeaa1152c67798640be46b710e87d44a307effca60"
+  },
+  {
+   "repo": "Tongyi-MAI/Z-Image",
+   "kind": "image",
+   "route": "image-sequential",
+   "options": {
+    "offload": "sequential",
+    "steps": 50
+   },
+   "why": "retry: the first way scored 2/3 or ran out of memory (creator 2026-12-11: retry vision and image models too)",
+   "added": "2026-12-11",
+   "attempted": "2026-12-11T13:30:37Z",
+   "outcome": "image 0/3 recognised by CLIP and not blank, 313 s per image (768 px)"
+  },
+  {
+   "repo": "Tongyi-MAI/Z-Image-Turbo",
+   "kind": "image",
+   "route": "image-sequential",
+   "options": {
+    "offload": "sequential",
+    "dtype": "bfloat16",
+    "steps": 9
+   },
+   "why": "retry: the first way scored 2/3 or ran out of memory (creator 2026-12-11: retry vision and image models too)",
+   "added": "2026-12-11",
+   "attempted": "2026-12-11T14:14:41Z",
+   "outcome": "image 3/3 recognised by CLIP and not blank, 351 s per image (768 px)"
+  },
+  {
+   "repo": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+   "kind": "text",
+   "why": "too big for 2x T4 at 4-bit: expected to fail; test to confirm",
+   "gguf": "unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF",
+   "note": "2026-12-11: the first GGUF try was cut off by a 27-minute limit set by mistake (too short to download 43 GB); retry with the normal time",
+   "outcome": "job ended cancelAcknowledged without a result"
+  },
+  {
+   "repo": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+   "kind": "text",
+   "why": "coding agent; open-licence teacher for the apprentice",
+   "gguf": "unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF",
+   "note": "official weights are FP8, which the T4 cannot load: tested as its GGUF build on the GPUs"
+  },
+  {
+   "repo": "Qwen/Qwen3-VL-8B-Instruct",
+   "kind": "vision",
+   "why": "looks at game screenshots: layout and text bugs"
+  },
+  {
+   "repo": "black-forest-labs/FLUX.2-klein-base-4B",
+   "kind": "image",
+   "why": "game art: sprites, icons, backgrounds"
+  },
+  {
+   "repo": "Tongyi-MAI/Z-Image",
+   "kind": "image",
+   "why": "game art alternative"
+  },
+  {
+   "repo": "Qwen/Qwen2.5-VL-7B-Instruct",
+   "kind": "vision",
+   "why": "second vision tester"
+  },
+  {
+   "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+   "kind": "text",
+   "why": "strong reasoning; MIT outputs trainable"
+  },
+  {
+   "repo": "mistralai/Mistral-Small-3.1-24B-Instruct-2503",
+   "kind": "text",
+   "why": "strong all-rounder that also sees images"
+  },
+  {
+   "repo": "internlm/Sage-Evolve-35B",
+   "kind": "text",
+   "why": "newest strong reasoning model (2026-12-08); big-model council candidate",
+   "added": "2026-12-11 (creator: continuous tryouts, fill more seats)",
+   "gguf": "bartowski/Sage-Evolve-35B-GGUF",
+   "note": "2026-12-11: 4-bit transformers load did not split across both T4s (\"dispatched on the CPU\"); retried as GGUF with llama.cpp across both GPUs (creator: do not reject models for being bigger than our system)"
+  },
+  {
+   "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+   "kind": "text",
+   "gguf": "unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF",
+   "why": "best self-hosted builder in the Kaggle trial (2026-12-11): 3/3 strict, 43.5 tok/s, team A build 24/24; had no seat because it was only ever run by hand on this CPU machine",
+   "added": "2026-12-11 (creator asked why it was unused)"
+  },
+  {
+   "repo": "01-ai/Yi-1.5-34B-Chat",
+   "kind": "text",
+   "why": "strong general model from a publisher not yet in the hive (independent opinions)",
+   "added": "2026-12-11 (creator: continuous tryouts, fill more seats)"
+  },
+  {
+   "repo": "Efficient-Large-Model/Agentic-LongLive-Planner-Qwen3-8B",
+   "kind": "text",
+   "why": "planning agent: splitting work for the swarm controller",
+   "added": "2026-12-11 (creator: continuous tryouts, fill more seats)"
+  },
+  {
+   "repo": "01-ai/Yi-Coder-9B-Chat",
+   "kind": "text",
+   "why": "coder from a new publisher: builder seat for BADE",
+   "added": "2026-12-11 (creator: continuous tryouts, fill more seats)"
+  },
+  {
+   "repo": "ByteDance-Seed/Stable-DiffCoder-8B-Instruct",
+   "kind": "text",
+   "why": "different kind of coder (diffusion language model): independent second opinion",
+   "added": "2026-12-11 (creator: continuous tryouts, fill more seats)"
+  },
+  {
+   "repo": "allenai/Molmo3-4B",
+   "kind": "vision",
+   "why": "newest open vision model (2026-12-10): game screenshot tester",
+   "added": "2026-12-11 (creator: continuous tryouts, fill more seats)"
+  },
+  {
+   "repo": "microsoft/Sico-GUI-9B",
+   "kind": "vision",
+   "why": "reads app and game screens: UI testing",
+   "added": "2026-12-11 (creator: continuous tryouts, fill more seats)"
+  },
+  {
+   "repo": "Tongyi-MAI/MAI-UI-8B",
+   "kind": "vision",
+   "why": "reads app screens: UI testing alternative",
+   "added": "2026-12-11 (creator: continuous tryouts, fill more seats)"
+  },
+  {
+   "repo": "microsoft/Phi-4-mini-instruct",
+   "kind": "text",
+   "route": "gguf",
+   "why": "retry on the Kaggle GPUs (earlier result was on the CPU or had no GPU route)",
+   "added": "2026-12-11 (creator: retry the failed models the same way)",
+   "gguf": "unsloth/Phi-4-mini-instruct-GGUF"
+  },
+  {
+   "repo": "allenai/OLMo-2-0425-1B",
+   "kind": "text",
+   "route": "gguf",
+   "why": "retry on the Kaggle GPUs (earlier result was on the CPU or had no GPU route)",
+   "added": "2026-12-11 (creator: retry the failed models the same way)",
+   "gguf": "allenai/OLMo-2-0425-1B-Instruct-GGUF"
+  },
+  {
+   "repo": "HuggingFaceTB/SmolLM2-135M",
+   "kind": "text",
+   "route": "gguf",
+   "why": "retry on the Kaggle GPUs (earlier result was on the CPU or had no GPU route)",
+   "added": "2026-12-11 (creator: retry the failed models the same way)",
+   "gguf": "bartowski/SmolLM2-135M-Instruct-GGUF"
+  },
+  {
+   "repo": "allenai/Olmo-3-1025-7B",
+   "kind": "text",
+   "route": "gguf",
+   "why": "retry on the Kaggle GPUs (earlier result was on the CPU or had no GPU route)",
+   "added": "2026-12-11 (creator: retry the failed models the same way)",
+   "gguf": "lmstudio-community/Olmo-3-1025-7B-GGUF"
+  },
+  {
+   "repo": "mistralai/Ministral-3-14B-Reasoning-2512",
+   "kind": "text",
+   "route": "gguf",
+   "why": "retry on the Kaggle GPUs (earlier result was on the CPU or had no GPU route)",
+   "added": "2026-12-11 (creator: retry the failed models the same way)",
+   "gguf": "mistralai/Ministral-3-14B-Reasoning-2512-GGUF"
+  },
+  {
+   "repo": "microsoft/phi-4",
+   "kind": "text",
+   "route": "gguf",
+   "why": "retry on the Kaggle GPUs (earlier result was on the CPU or had no GPU route)",
+   "added": "2026-12-11 (creator: retry the failed models the same way)",
+   "gguf": "microsoft/phi-4-gguf"
+  },
+  {
+   "repo": "mistralai/Mamba-Codestral-7B-v0.1",
+   "kind": "text",
+   "route": "transformers",
+   "why": "retry on the Kaggle GPUs (earlier result was on the CPU or had no GPU route)",
+   "added": "2026-12-11 (creator: retry the failed models the same way)"
+  },
+  {
+   "repo": "ibm-granite/granite-8b-code-instruct-128k",
+   "kind": "text",
+   "route": "transformers",
+   "why": "retry on the Kaggle GPUs (earlier result was on the CPU or had no GPU route)",
+   "added": "2026-12-11 (creator: retry the failed models the same way)"
+  }
+ ]
+}

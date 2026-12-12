@@ -1,0 +1,18 @@
+{
+ "groq": {
+  "connected_at": "2026-12-09 06:25 UTC",
+  "verified": true
+ },
+ "openrouter": {
+  "connected_at": "2026-12-09 06:25 UTC",
+  "verified": true
+ },
+ "huggingface": {
+  "connected_at": "2026-12-09 06:20 UTC",
+  "verified": true
+ },
+ "mistral": {
+  "connected_at": null,
+  "verified": false
+ }
+}

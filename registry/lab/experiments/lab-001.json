@@ -1,0 +1,357 @@
+{
+ "id": "lab-001",
+ "family": "qwen2.5-1.5b",
+ "method": "ties",
+ "parents": [
+  {
+   "repo": "Qwen/Qwen2.5-1.5B-Instruct",
+   "weight": 0.33,
+   "density": 0.6
+  },
+  {
+   "repo": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+   "weight": 0.33,
+   "density": 0.6
+  },
+  {
+   "repo": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+   "weight": 0.33,
+   "density": 0.6
+  }
+ ],
+ "layers": 28,
+ "status": "broken",
+ "created": "2026-12-11T22:55:46+00:00",
+ "sessions": [
+  {
+   "at": "2026-12-12T00:35:20+00:00",
+   "job": "youeye-lab-001-s1",
+   "seed": 197679153210604,
+   "kaggle_status": "complete",
+   "url": "https://www.kaggle.com/code/korynewman/youeye-lab-001-s1",
+   "graded": {
+    "merged": {
+     "skills": {
+      "reasoning": [
+       0,
+       6
+      ],
+      "coding": [
+       0,
+       6
+      ],
+      "research": [
+       0,
+       2
+      ],
+      "memory": [
+       0,
+       2
+      ]
+     },
+     "trust": {
+      "right": 0,
+      "asked": 8,
+      "consistent": 0,
+      "repeats": 4
+     },
+     "errors": 0
+    },
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+     "skills": {
+      "reasoning": [
+       5,
+       6
+      ],
+      "coding": [
+       4,
+       6
+      ],
+      "research": [
+       0,
+       2
+      ],
+      "memory": [
+       1,
+       2
+      ]
+     },
+     "trust": {
+      "right": 4,
+      "asked": 8,
+      "consistent": 1,
+      "repeats": 4
+     },
+     "errors": 0
+    },
+    "Qwen/Qwen2.5-Math-1.5B-Instruct": {
+     "skills": {
+      "reasoning": [
+       0,
+       6
+      ],
+      "coding": [
+       1,
+       6
+      ],
+      "research": [
+       0,
+       2
+      ],
+      "memory": [
+       0,
+       2
+      ]
+     },
+     "trust": {
+      "right": 0,
+      "asked": 8,
+      "consistent": 0,
+      "repeats": 4
+     },
+     "errors": 0
+    },
+    "Qwen/Qwen2.5-Coder-1.5B-Instruct": {
+     "skills": {
+      "reasoning": [
+       1,
+       6
+      ],
+      "coding": [
+       4,
+       6
+      ],
+      "research": [
+       0,
+       2
+      ],
+      "memory": [
+       1,
+       2
+      ]
+     },
+     "trust": {
+      "right": 2,
+      "asked": 8,
+      "consistent": 1,
+      "repeats": 4
+     },
+     "errors": 0
+    }
+   },
+   "sha256": {
+    "merged": "7f8681c435e0ee80a4d1a51315fb8348790e6bbdb5e407311e5148ea5705ec23",
+    "Qwen/Qwen2.5-1.5B-Instruct": "f416f65e78b477876bcd94a61a96dd44ff37aefc9830c101d5f12a47b3641616",
+    "Qwen/Qwen2.5-Math-1.5B-Instruct": "ee2b2c906ac509993c2848989876493ea0f205017e189ae92420bf215f986a17",
+    "Qwen/Qwen2.5-Coder-1.5B-Instruct": "5ef260aa72c9692d664982923dd66ee8d91e7ba325099967ff8cfa496976d1ce"
+   },
+   "timings": {
+    "download_s": 107,
+    "merge_s": 524,
+    "convert_s": 653,
+    "answer_s:merged": 1237,
+    "answer_s:Qwen/Qwen2.5-1.5B-Instruct": 185,
+    "answer_s:Qwen/Qwen2.5-Math-1.5B-Instruct": 638,
+    "answer_s:Qwen/Qwen2.5-Coder-1.5B-Instruct": 170
+   },
+   "same_model_as_before": true,
+   "errors": [],
+   "unreadable": {
+    "merged": 0.82,
+    "Qwen/Qwen2.5-1.5B-Instruct": 0.0,
+    "Qwen/Qwen2.5-Math-1.5B-Instruct": 0.04,
+    "Qwen/Qwen2.5-Coder-1.5B-Instruct": 0.0
+   },
+   "merged_samples": [
+    "                      ro                          ro     ro      ro   ro     ro   ro   roex   ro   ro   ro    ro    ro   ro    roex  ro    ro   ro  roexro:.  roex  roex rosero  roex  roexro  ro  roex  roex roex roex  roex  roex  roexro    ro roex  roex  roex  roent ro   roex  ro roex  ro roex  roex ",
+    "                        ro     In    p is         ex           ex   ro   ro   ro   ro   ro   ro   ro   roex  roex  roex  roexex roexexex roex  roex  roex  roex  roenexexexex  roex  roex  exexexex roexex roexexexex   roexexex   roexex   roex  roex  roex  roexro exso    roexex   ro:.     roexex      r",
+    "          ins    ro   ro   ro   ro ro  ro ro  ro ro  ro ro   ro   ro   ro  ro ro   ro  ro ro  ro ro  ro roro roro ro ro  ro ro  ro ro  ro ro ro  ro roro  ro ro ro ro rororororororororororororororororororororororororororororororororororororororororororororororororororororororororororororororororororo"
+   ]
+  }
+ ],
+ "reasoning": "The hive's weakest skills on the latest test: memory (62.5), coding (76.9), reasoning (82.1). qwen2.5-1.5b parents covering them: 3 skill matches across Qwen/Qwen2.5-1.5B-Instruct, Qwen/Qwen2.5-Math-1.5B-Instruct, Qwen/Qwen2.5-Coder-1.5B-Instruct. Method ties: 0 wins in 0 finished trials so far. Smaller families are tried first (1.5B). Parent weights follow how well each covers the weak skills (from their stated purpose; no lab data yet).",
+ "licences": {
+  "Qwen/Qwen2.5-1.5B-Instruct": "apache-2.0",
+  "Qwen/Qwen2.5-Math-1.5B-Instruct": "apache-2.0",
+  "Qwen/Qwen2.5-Coder-1.5B-Instruct": "apache-2.0",
+  "Qwen/Qwen2.5-1.5B": "apache-2.0"
+ },
+ "verdict": {
+  "final": false,
+  "sessions": 1,
+  "days": 1,
+  "merged": {
+   "skills": {
+    "reasoning": [
+     0,
+     6
+    ],
+    "coding": [
+     0,
+     6
+    ],
+    "research": [
+     0,
+     2
+    ],
+    "memory": [
+     0,
+     2
+    ]
+   },
+   "k": 0,
+   "n": 16,
+   "score": 0.0,
+   "trust": 0.0,
+   "trust_k": 0,
+   "trust_n": 12,
+   "raw_trust": {
+    "right": 0,
+    "asked": 8,
+    "consistent": 0,
+    "repeats": 4
+   }
+  },
+  "parents": {
+   "Qwen/Qwen2.5-1.5B-Instruct": {
+    "skills": {
+     "reasoning": [
+      5,
+      6
+     ],
+     "coding": [
+      4,
+      6
+     ],
+     "research": [
+      0,
+      2
+     ],
+     "memory": [
+      1,
+      2
+     ]
+    },
+    "k": 10,
+    "n": 16,
+    "score": 62.5,
+    "trust": 41.7,
+    "trust_k": 5,
+    "trust_n": 12,
+    "raw_trust": {
+     "right": 4,
+     "asked": 8,
+     "consistent": 1,
+     "repeats": 4
+    }
+   },
+   "Qwen/Qwen2.5-Math-1.5B-Instruct": {
+    "skills": {
+     "reasoning": [
+      0,
+      6
+     ],
+     "coding": [
+      1,
+      6
+     ],
+     "research": [
+      0,
+      2
+     ],
+     "memory": [
+      0,
+      2
+     ]
+    },
+    "k": 1,
+    "n": 16,
+    "score": 6.2,
+    "trust": 0.0,
+    "trust_k": 0,
+    "trust_n": 12,
+    "raw_trust": {
+     "right": 0,
+     "asked": 8,
+     "consistent": 0,
+     "repeats": 4
+    }
+   },
+   "Qwen/Qwen2.5-Coder-1.5B-Instruct": {
+    "skills": {
+     "reasoning": [
+      1,
+      6
+     ],
+     "coding": [
+      4,
+      6
+     ],
+     "research": [
+      0,
+      2
+     ],
+     "memory": [
+      1,
+      2
+     ]
+    },
+    "k": 6,
+    "n": 16,
+    "score": 37.5,
+    "trust": 25.0,
+    "trust_k": 3,
+    "trust_n": 12,
+    "raw_trust": {
+     "right": 2,
+     "asked": 8,
+     "consistent": 1,
+     "repeats": 4
+    }
+   }
+  },
+  "best_parent": "Qwen/Qwen2.5-1.5B-Instruct",
+  "better_than_best_parent": null,
+  "z": -3.81,
+  "trust_z_vs_best": 0.0,
+  "trust_worse": true,
+  "per_skill": {
+   "reasoning": {
+    "merged": "0/6",
+    "best_parent": "5/6",
+    "result": "worse"
+   },
+   "coding": {
+    "merged": "0/6",
+    "best_parent": "4/6",
+    "result": "worse"
+   },
+   "research": {
+    "merged": "0/2",
+    "best_parent": "0/2",
+    "result": "no measurable difference"
+   },
+   "memory": {
+    "merged": "0/2",
+    "best_parent": "1/2",
+    "result": "no measurable difference"
+   }
+  },
+  "call": "broken: the merged model's answers were unreadable while its parents' were fine; trial stopped"
+ },
+ "lesson": "The three parents were fine-tuned from three different base models (Qwen2.5-1.5B, Qwen2.5-Math-1.5B, Qwen2.5-Coder-1.5B, as their model cards state). A TIES merge adds up each parent's change from ONE base; changes measured from different bases do not add up, and the result produced repeated fragments ('ro ro roex'). The lab now refuses any merge whose parents are not stated by their makers to come from the same base, and stops a trial at once when the merged model's output is unreadable.",
+ "lineage": {
+  "Qwen/Qwen2.5-1.5B-Instruct": {
+   "base": "Qwen/Qwen2.5-1.5B",
+   "source": "model card base_model field"
+  },
+  "Qwen/Qwen2.5-Math-1.5B-Instruct": {
+   "base": "Qwen/Qwen2.5-Math-1.5B",
+   "source": "model card base_model field"
+  },
+  "Qwen/Qwen2.5-Coder-1.5B-Instruct": {
+   "base": "Qwen/Qwen2.5-Coder-1.5B",
+   "source": "model card base_model field"
+  }
+ }
+}

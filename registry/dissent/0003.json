@@ -1,0 +1,37 @@
+{
+ "id": 3,
+ "subject": "work:2:round2",
+ "category": "review:reasoning",
+ "about": "Resource research: free renewable GPU compute and free durable storage (no card, renewing allowances)",
+ "asked": "2026-12-12T10:01:13Z",
+ "positions": {
+  "Qwen/Qwen3.5-9B": {
+   "position": "changes",
+   "at": "2026-12-12T10:01:13Z",
+   "result": "wrong"
+  },
+  "groq:openai/gpt-oss-120b": {
+   "position": "changes",
+   "at": "2026-12-12T10:01:13Z",
+   "result": "wrong"
+  },
+  "gemini-3-flash-preview": {
+   "position": "changes",
+   "at": "2026-12-12T10:01:13Z",
+   "result": "wrong"
+  },
+  "gemini-3.1-flash-lite": {
+   "position": "approve",
+   "at": "2026-12-12T10:01:13Z",
+   "result": "right"
+  }
+ },
+ "outcome": {
+  "what": "approved",
+  "by": "creator",
+  "evidence": "",
+  "at": "2026-12-12T10:01:13Z"
+ },
+ "disagreement": true,
+ "ledger_id": 532
+}

@@ -1,0 +1,338 @@
+{
+ "gathered": "2026-12-12T06:47:37Z",
+ "workflows": {
+  ".github/workflows/android-widget.yml": {
+   "name": "android-widget",
+   "state": "active",
+   "runs": 20,
+   "conclusions": {
+    "success": 13,
+    "failure": 6,
+    "cancelled": 1
+   },
+   "events": {
+    "push": 20
+   },
+   "first": "2026-12-11T02:51:50Z",
+   "last": "2026-12-11T18:32:58Z",
+   "recent": [
+    {
+     "id": 48848485679,
+     "created": "2026-12-11T18:32:58Z",
+     "updated": "2026-12-11T18:40:20Z",
+     "event": "push",
+     "branch": "ccr-8f4846f1-u3sjcf",
+     "conclusion": "success",
+     "status": "completed"
+    },
+    {
+     "id": 48815254927,
+     "created": "2026-12-11T15:35:24Z",
+     "updated": "2026-12-11T15:42:48Z",
+     "event": "push",
+     "branch": "ccr-8f4846f1-u3sjcf",
+     "conclusion": "success",
+     "status": "completed"
+    },
+    {
+     "id": 48803633743,
+     "created": "2026-12-11T14:33:29Z",
+     "updated": "2026-12-11T15:34:26Z",
+     "event": "push",
+     "branch": "ccr-8f4846f1-u3sjcf",
+     "conclusion": "failure",
+     "status": "completed"
+    },
+    {
+     "id": 48792418848,
+     "created": "2026-12-11T13:28:53Z",
+     "updated": "2026-12-11T13:35:59Z",
+     "event": "push",
+     "branch": "ccr-8f4846f1-u3sjcf",
+     "conclusion": "success",
+     "status": "completed"
+    },
+    {
+     "id": 48791053247,
+     "created": "2026-12-11T13:20:30Z",
+     "updated": "2026-12-11T13:28:07Z",
+     "event": "push",
+     "branch": "ccr-8f4846f1-u3sjcf",
+     "conclusion": "failure",
+     "status": "completed"
+    },
+    {
+     "id": 48788802176,
+     "created": "2026-12-11T13:06:51Z",
+     "updated": "2026-12-11T13:13:34Z",
+     "event": "push",
+     "branch": "ccr-8f4846f1-u3sjcf",
+     "conclusion": "success",
+     "status": "completed"
+    },
+    {
+     "id": 48729894501,
+     "created": "2026-12-11T06:38:30Z",
+     "updated": "2026-12-11T06:46:10Z",
+     "event": "push",
+     "branch": "ccr-8f4846f1-u3sjcf",
+     "conclusion": "success",
+     "status": "completed"
+    },
+    {
+     "id": 48726299316,
+     "created": "2026-12-11T06:11:01Z",
+     "updated": "2026-12-11T06:18:13Z",
+     "event": "push",
+     "branch": "ccr-8f4846f1-u3sjcf",
+     "conclusion": "success",
+     "status": "completed"
+    },
+    {
+     "id": 48723960060,
+     "created": "2026-12-11T05:52:38Z",
+     "updated": "2026-12-11T05:59:47Z",
+     "event": "push",
+     "branch": "ccr-8f4846f1-u3sjcf",
+     "conclusion": "success",
+     "status": "completed"
+    },
+    {
+     "id": 48722979805,
+     "created": "2026-12-11T05:44:49Z",
+     "updated": "2026-12-11T05:51:41Z",
+     "event": "push",
+     "branch": "ccr-8f4846f1-u3sjcf",
+     "conclusion": "failure",
+     "status": "completed"
+    },
+    {
+     "id": 48721715361,
+     "created": "2026-12-11T05:34:41Z",
+     "updated": "2026-12-11T05:41:30Z",
+     "event": "push",
+     "branch": "ccr-8f4846f1-u3sjcf",
+     "conclusion": "success",
+     "status": "completed"
+    },
+    {
+     "id": 48721148939,
+     "created": "2026-12-11T05:30:15Z",
+     "updated": "2026-12-11T05:34:48Z",
+     "event": "push",
+     "branch": "ccr-8f4846f1-u3sjcf",
+     "conclusion": "cancelled",
+     "status": "completed"
+    }
+   ]
+  },
+  ".github/workflows/hive-evals.yml": {
+   "name": "hive-evals",
+   "state": "active",
+   "runs": 2,
+   "conclusions": {
+    "success": 2
+   },
+   "events": {
+    "schedule": 1,
+    "workflow_dispatch": 1
+   },
+   "first": "2026-12-11T22:05:52Z",
+   "last": "2026-12-12T05:13:09Z",
+   "recent": [
+    {
+     "id": 48935002486,
+     "created": "2026-12-12T05:13:09Z",
+     "updated": "2026-12-12T05:38:07Z",
+     "event": "schedule",
+     "branch": "main",
+     "conclusion": "success",
+     "status": "completed"
+    },
+    {
+     "id": 48885663672,
+     "created": "2026-12-11T22:05:52Z",
+     "updated": "2026-12-11T22:29:00Z",
+     "event": "workflow_dispatch",
+     "branch": "main",
+     "conclusion": "success",
+     "status": "completed"
+    }
+   ]
+  },
+  ".github/workflows/hive-runner.yml": {
+   "name": "hive-runner",
+   "state": "active",
+   "runs": 11,
+   "conclusions": {
+    "success": 9,
+    "failure": 2
+   },
+   "events": {
+    "schedule": 7,
+    "workflow_dispatch": 4
+   },
+   "first": "2026-12-11T01:05:12Z",
+   "last": "2026-12-12T06:11:10Z",
+   "recent": [
+    {
+     "id": 48940189208,
+     "created": "2026-12-12T06:11:10Z",
+     "updated": "2026-12-12T06:24:55Z",
+     "event": "schedule",
+     "branch": "main",
+     "conclusion": "success",
+     "status": "completed"
+    },
+    {
+     "id": 48919634494,
+     "created": "2026-12-12T02:30:54Z",
+     "updated": "2026-12-12T02:45:26Z",
+     "event": "schedule",
+     "branch": "main",
+     "conclusion": "success",
+     "status": "completed"
+    },
+    {
+     "id": 48878532030,
+     "created": "2026-12-11T21:22:31Z",
+     "updated": "2026-12-11T21:23:43Z",
+     "event": "schedule",
+     "branch": "main",
+     "conclusion": "failure",
+     "status": "completed"
+    },
+    {
+     "id": 48839598760,
+     "created": "2026-12-11T17:44:27Z",
+     "updated": "2026-12-11T17:46:22Z",
+     "event": "schedule",
+     "branch": "main",
+     "conclusion": "failure",
+     "status": "completed"
+    },
+    {
+     "id": 48796513369,
+     "created": "2026-12-11T13:53:16Z",
+     "updated": "2026-12-11T13:53:51Z",
+     "event": "schedule",
+     "branch": "main",
+     "conclusion": "success",
+     "status": "completed"
+    },
+    {
+     "id": 48759210882,
+     "created": "2026-12-11T09:58:47Z",
+     "updated": "2026-12-11T09:59:12Z",
+     "event": "schedule",
+     "branch": "main",
+     "conclusion": "success",
+     "status": "completed"
+    },
+    {
+     "id": 48723998821,
+     "created": "2026-12-11T05:52:58Z",
+     "updated": "2026-12-11T05:53:22Z",
+     "event": "schedule",
+     "branch": "main",
+     "conclusion": "success",
+     "status": "completed"
+    },
+    {
+     "id": 48698358283,
+     "created": "2026-12-11T02:28:12Z",
+     "updated": "2026-12-11T02:31:54Z",
+     "event": "workflow_dispatch",
+     "branch": "main",
+     "conclusion": "success",
+     "status": "completed"
+    },
+    {
+     "id": 48695595911,
+     "created": "2026-12-11T02:07:04Z",
+     "updated": "2026-12-11T02:12:03Z",
+     "event": "workflow_dispatch",
+     "branch": "main",
+     "conclusion": "success",
+     "status": "completed"
+    },
+    {
+     "id": 48693328161,
+     "created": "2026-12-11T01:50:03Z",
+     "updated": "2026-12-11T01:52:16Z",
+     "event": "workflow_dispatch",
+     "branch": "main",
+     "conclusion": "success",
+     "status": "completed"
+    },
+    {
+     "id": 48687198433,
+     "created": "2026-12-11T01:05:12Z",
+     "updated": "2026-12-11T01:09:24Z",
+     "event": "workflow_dispatch",
+     "branch": "main",
+     "conclusion": "success",
+     "status": "completed"
+    }
+   ]
+  },
+  ".github/workflows/hive-teachers.yml": {
+   "name": "hive-teachers",
+   "state": "active",
+   "runs": 2,
+   "conclusions": {
+    "success": 2
+   },
+   "events": {
+    "workflow_dispatch": 2
+   },
+   "first": "2026-12-11T22:51:33Z",
+   "last": "2026-12-12T00:04:04Z",
+   "recent": [
+    {
+     "id": 48902920942,
+     "created": "2026-12-12T00:04:04Z",
+     "updated": "2026-12-12T00:50:53Z",
+     "event": "workflow_dispatch",
+     "branch": "main",
+     "conclusion": "success",
+     "status": "completed"
+    },
+    {
+     "id": 48892811540,
+     "created": "2026-12-11T22:51:33Z",
+     "updated": "2026-12-11T23:38:24Z",
+     "event": "workflow_dispatch",
+     "branch": "main",
+     "conclusion": "success",
+     "status": "completed"
+    }
+   ]
+  }
+ },
+ "secrets_names_only": [],
+ "variables_names_only": [],
+ "branch_protection_working_branch": "{\"message\":\"Upgrade to GitHub Pro or make this repository public to enable this feature.\",\"documentation_url\":\"https://docs.github.com/rest/branches/branch-protection#get-branch-protection\",\"status\":\"403\"}gh: Upgrade to GitHub Pro or make this repository public to enable this feature. (HTTP 403)",
+ "repo": {
+  "private": true,
+  "visibility": "private",
+  "default_branch": "main",
+  "size": 7486,
+  "pushed_at": "2026-12-12T06:24:52Z",
+  "archived": false
+ },
+ "branches": [
+  "ccr-8f4846f1-u3sjcf",
+  "main",
+  "youeye-storage-selftest"
+ ],
+ "main_workflow_files": [
+  ".github/workflows/hive-evals.yml",
+  ".github/workflows/hive-runner.yml",
+  ".github/workflows/hive-teachers.yml",
+  ".github/workflows/hive-evals.yml",
+  ".github/workflows/hive-runner.yml",
+  ".github/workflows/hive-teachers.yml"
+ ],
+ "actions_cache_usage": "{\"message\":\"Access to this GitHub Actions path is not permitted through this proxy.\",\"documentation_url\":\"https://docs.anthropic.com/en/docs/claude-code/github-actions\"}gh: Access to this GitHub Actions path is not permitted through this proxy. (HTTP 403)"
+}

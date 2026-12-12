@@ -223,3 +223,30 @@ def test_capacity_report_counts_nothing_as_verified():
     assert f["advertised_total_gb"] > 0
     assert "sync-com" in f["unavailable_to_agents"] and "icloud-drive" in f["unavailable_to_agents"]
     assert not any(t["verified_covers"] for t in r["targets"].values())
+
+
+def test_compression_is_transparent_and_checked(tmp_path):
+    a, b = SimulatedBackend("a"), SimulatedBackend("b")
+    st = ObjectStore(tmp_path / "m.sqlite", [a, b], replicas=2)
+    text = ("The lantern flickers; bats circle the cave. " * 200).encode()
+    rec = st.put("lore.md", text, project="p", source="test")
+    blob = a.get(object_key(rec.hash))
+    assert blob.startswith(b"\x00YZC1") and len(blob) < len(text) // 5
+    assert st.get("lore.md") == text
+    u = st.usage()
+    assert u["saved_by_compression_bytes"] == len(text) - len(blob)
+    assert u["stored_bytes_incl_replicas"] == 2 * len(blob)
+    a.corrupt(object_key(rec.hash))  # damaged compressed copy: detected, other copy used, repaired
+    assert st.get("lore.md") == text and st.scrub()["healthy_copies"] == 2
+    tiny = st.put("tiny", b"x" * 10, project="p", source="test")
+    assert a.get(object_key(tiny.hash)) == b"x" * 10  # too small to be worth compressing
+
+
+def test_uncompressed_objects_from_before_still_read(tmp_path):
+    be = SimulatedBackend("a")
+    old = ObjectStore(tmp_path / "m.sqlite", [be], replicas=1, compress=False)
+    data = b"legacy " * 100
+    rec = old.put("old", data, project="p", source="test")
+    assert be.get(object_key(rec.hash)) == data
+    old.close()
+    assert ObjectStore(tmp_path / "m.sqlite", [be], replicas=1).get("old") == data

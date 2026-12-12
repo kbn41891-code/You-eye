@@ -134,6 +134,7 @@ def test_text_extraction_and_chunking():
                     reason="local embedding model not downloaded")
 def test_real_semantic_retrieval(tmp_path):
     """Uses the real local model: finds meaning, not shared words."""
+    pytest.importorskip("llama_cpp")  # optional: the local model library
     from memory import LocalEmbedder
     m = Memory(tmp_path / "m", LocalEmbedder())
     m.remember("a.md", "Wolves hunt in packs and track prey across long distances.")

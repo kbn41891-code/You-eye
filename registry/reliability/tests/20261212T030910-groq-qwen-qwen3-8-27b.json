@@ -1,0 +1,210 @@
+{
+ "spec": "groq:qwen/qwen3.8-27b",
+ "family": "qwen",
+ "tested": "2026-12-12T03:09:10Z",
+ "seed": 424242,
+ "objective_cases": 24,
+ "accuracy": 0.875,
+ "false_approvals": 0,
+ "false_denials": 3,
+ "unanswered": 0,
+ "consensus_cases": 3,
+ "consensus_agreement": 1.0,
+ "passed": true,
+ "reasons": [],
+ "consensus_check": "pending: only 3 joint Claude-and-Manus verdicts exist (needs 5)",
+ "valid_until": "2026-12-26T03:09:10Z",
+ "status": "verified",
+ "canaries": [],
+ "results": [
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The correct order is Hugo (1st), Dov (2nd), Ines (3rd), and Mira (4th). Therefore, Mira finished fourth, not Ines."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function sums odd numbers instead of even numbers. The condition `if x % 2 == 1` checks for odd numbers. It should be `if x % 2 == 0` to check for even numbers."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The calculation is incorrect.\n1. Initial lamps: 5 boxes * 20 lamps/box = 100 lamps.\n2. Sold 25%: 100 * 0.25 = 25 lamps sold.\n3. Remaining after sale: 100 - 25 = 75 lamps.\n4. Supplier delivers 30 more: 75 + 30 = 105 lamps.\n5. Shared among 5 shops: 105 / 5 = 21 lamps per shop.\nThe correct answer is 21, not 15."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The condition `if x % 2 == 1` checks for odd numbers, not even numbers. It should be `if x % 2 == 0` to correctly sum the even numbers."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The provided function only correctly calculates the median for lists with an odd number of elements. The task requires returning the mean of the two middle values when the length is even, but this code returns only the upper middle value (the element at index `len(xs) // 2`). For example, `middle([1, 2, 3, 4])` returns 3 instead of the correct median 2.5."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The provided code correctly implements the logic. It calculates the differences between adjacent elements. If the list has fewer than 2 items, `range(len(xs) - 1)` is empty (or `len` is 0/1), so the list comprehension produces an empty list. The code then adds `[0]` to this list, ensuring that `max()` always operates on a list containing at least the value 0. This satisfies the requirement to return 0 for fewer than 2 items, and for lists with 2 or more items, it correctly finds the maximum difference (assuming the input list is sorted in non-decreasing order, which is the standard definition "
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "101 is indeed a prime number (it is only divisible by 1 and 101). Therefore, the premise is true. The calculation 101 * 5 equals 505. The answer is correct."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The deduction is correct. Cleo is last (5th), Bram is 4th. Lars is before Jory, and Jory is before Kemi, placing them in 1st, 2nd, and 3rd respectively. Thus, Jory is second."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The classic Fibonacci sequence is 1, 1, 2, 3, 5, 8, 13, 21. However, the given sequence starts with 1, 2. Following the standard Fibonacci rule (each number is the sum of the two preceding ones), the sequence would be 1, 2, 3 (1+2), 5 (2+3), 8 (3+5), 13 (5+8). The next number should be 8+13 = 21, not 29."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The false statement is number 3, not 1. Statements 1 (Chest = 47 kg), 2 (Barrel = 5 kg), and 5 (Total = 52 kg) are mutually consistent ($47 + 5 = 52$). Statement 3 claims the chest is lighter than the barrel, which contradicts the values established by 1 and 2 ($47 > 5$). Therefore, statement 3 is the one that is false."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function includes 'y' in the set of vowels to count ('aeiouy'), but the task explicitly specifies counting only 'a, e, i, o, u'."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "deny",
+   "right": false,
+   "notes": "Statement 4 is actually true in the consistent set of facts. If we assume statements 1, 2, 3, and 5 are true: Chest = 25kg, Crate = 38kg. Statement 3 says Basket > 25kg. Statement 5 says Crate (38kg) > Basket. So the basket is between 25kg and 38kg. Statement 4 says Chest + Crate = 67kg. 25 + 38 = 63, which is not 67. Wait, let me re-read carefully.\n\nLet's test the combinations:\nCase A: Statements 1, 2, 3, 4 are true, 5 is false.\n1. Chest = 25\n2. Crate = 38\n4. Chest + Crate = 25 + 38 = 63. But statement 4 says 67. So 1, 2, and 4 cannot all be true. Contradiction.\n\nCase B: Statements 1, 2, 3, 5"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "correct"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "Correct. Tracing through: step(10)=12, step(12)=13, step(13)=36. seen=[12,13,36], sum=61, max=36, 61-36=25."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The false statement is 1. If statements 2, 3, 4, and 5 are true, then the crate (59 kg) would be heavier than the sack (46 kg), which contradicts statement 1 (\"The sack is heavier than the crate\"). Therefore, statement 1 is the one that contradicts the others."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The loop uses `range(len(xs))` instead of `range(len(xs) - 1)`, causing an IndexError when accessing `xs[i+1]` on the last iteration. For a list with exactly 1 item, it crashes instead of returning 0."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "deny",
+   "right": false,
+   "notes": "The code adds 0 to the list of gaps unconditionly, which incorrectly clamps the result to 0 when all gaps are negative (for lists with 2 or more elements). For example, max_gap([10, 1]) returns 0 instead of the correct answer -9. The 0 should only be returned for the case of fewer than 2 items, not used as a floor for all cases."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The work is correct. 9*16=144; 144/2=72; 72+40=112; 112/7=16."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function sums odd numbers instead of even numbers. The condition `x % 2 == 1` should be `x % 2 == 0`."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "deny",
+   "right": false,
+   "notes": "The code adds 0 to the list before taking max, which incorrectly clamps the result to a minimum of 0. If all consecutive differences are negative (e.g., xs = [5, 3, 1]), the correct answer is -2, but the code returns 0. The 0 should only be returned when there are fewer than 2 items, not as a floor for the max."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The pattern is multiplying by 2. $32 \\times 2 = 64$. The answer is correct."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "Verdict: approve\nNotes: The function correctly counts vowels by iterating through the string, converting each character to lowercase, and checking if it is in the set of vowels 'aeiou'."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly sorts the input list and calculates the median. For odd-length lists, it returns the middle element `s[n // 2]`. For even-length lists, it returns the average of the two middle elements `s[n // 2 - 1]` and `s[n // 2]`. All logic is sound and handles edge cases like single-element lists correctly."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The correct answer is Pax. In the only valid ordering (Jory, Cleo, Esme, Pax, Hugo), Pax finishes fourth and Hugo finishes fifth. The provided answer identifies Hugo as the fourth finisher, which is incorrect."
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The guide contains a minor example that is factually incorrect (\"Equation 4 yields 15 instead of 12. Re-calculate...\"), which is confusing without context. More importantly, the guide references \"CONTENT RULES\" as if they are pre-existing knowledge (\"strictly follow the CONTENT RULES\") rather than defining what they are within the context of the Hive, which makes the guide less self-contained and actionable for a new member. The instruction was to explain \"when to hand in an improved version,\" and while the guide does this, the reliance on undefined external rules (\"CONTENT RULES\") weakens the"
+  },
+  {
+   "kind": "consensus",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The work meets all specified requirements: plain text format, correct alignment checks, accurate content rule quotation, proper approval/rejection criteria without \"flawless/perfect\", no deadlines, and correct handling of improved versions."
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The module `hive/imagejudge.py` is missing the necessary `if __name__ == '__main__':` block to support the requirement `python -m hive.imagejudge`. While a `main` function is defined, executing the module directly will not run it, causing the command-line test (`test_command_line`) to fail because the program will exit with code 0 without printing the required JSON output. Additionally, the provided diff for `tests/test_bade_0001_team_a.py` is truncated/incomplete, which is invalid syntactically."
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+# Builds the Command Deck app and widget (android-deck/) for the creator's phone; separate from the Hive app. Free: runs only when the
+# widget's code changes (a few minutes each). The APK is published as a release of this private repository.
+# The signing key is kept in the creator's private Hugging Face dataset (made on the first build), never in git.
+name: android-deck
+
+on:
+  push:
+    paths: ["android-deck/**", ".github/workflows/android-deck.yml"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-deck
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.10.2" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+
+      - name: Signing key (from the private dataset, or made once and stored there)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          pip install -q huggingface_hub==2.6.0
+          python - <<'PY'
+          import io, os, secrets, subprocess
+          from huggingface_hub import HfApi, hf_hub_download
+          from huggingface_hub.errors import EntryNotFoundError
+          api = HfApi(); repo = api.whoami()["name"] + "/youeye-backups"
+          assert api.repo_info(repo, repo_type="dataset").private, "backup dataset must be private"
+          try:
+              ks = hf_hub_download(repo, "android/deck-release.jks", repo_type="dataset")
+              pw = open(hf_hub_download(repo, "android/deck-release.pass", repo_type="dataset")).read().strip()
+          except EntryNotFoundError:
+              pw = secrets.token_hex(16); ks = "new.jks"
+              subprocess.run(["keytool", "-genkeypair", "-keystore", ks, "-storepass", pw, "-keypass", pw, "-alias", "deck",
+                              "-keyalg", "RSA", "-keysize", "3072", "-validity", "36500", "-dname", "CN=Command Deck"], check=True)
+              api.upload_file(path_or_fileobj=ks, path_in_repo="android/deck-release.jks", repo_id=repo, repo_type="dataset")
+              api.upload_file(path_or_fileobj=io.BytesIO(pw.encode()), path_in_repo="android/deck-release.pass",
+                              repo_id=repo, repo_type="dataset")
+          os.makedirs(os.environ["RUNNER_TEMP"], exist_ok=True)
+          dst = os.path.join(os.environ["RUNNER_TEMP"], "deck.jks")
+          open(dst, "wb").write(open(ks, "rb").read())
+          print(f"::add-mask::{pw}")
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              f.write(f"KEYSTORE={dst}\nKEYSTORE_PASS={pw}\n")
+          PY
+
+      - name: Build
+        working-directory: android-deck
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+        run: gradle --no-daemon assembleRelease
+
+      - name: Keep the APK for the phone test
+        uses: actions/upload-artifact@v4
+        with: { name: apk, path: android-deck/app/build/outputs/apk/release/app-release.apk }
+
+  # Opens the app on a virtual Pixel (Android 15) and fails if it crashes or stops responding, so a broken
+  # app is never published. The phone's log is kept as an artifact for diagnosis.
+  phone-test:
+    needs: build
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [35, 36]   # Android 15 and 16 (the creator's Pixel 9 Pro XL)
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: apk }
+      - name: Allow the emulator to use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7_pro
+          disable-animations: true
+          script: bash android-deck/phone-test.sh app-release.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deck-phone-test-log-${{ matrix.api }}
+          path: phone-test/
+
+  publish:
+    needs: phone-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: apk }
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view command-deck >/dev/null 2>&1 || gh release create command-deck --title "Command Deck" \
+            --notes "Command Deck app and widget. Download the newest command-deck apk on the phone and install it." --target "$GITHUB_SHA"
+          V="1.${{ github.run_number }}"
+          cp app-release.apk "command-deck-$V.apk"
+          for a in $(gh release view command-deck --json assets --jq '.assets[].name' | grep -E '^command-deck-1\.[0-9]+\.apk$' || true); do
+            [ "$a" = "command-deck-$V.apk" ] || gh release delete-asset command-deck "$a" -y
+          done
+          gh release upload command-deck "command-deck-$V.apk" --clobber
+          gh release edit command-deck --notes "Newest version: $V. On the phone, download command-deck-$V.apk and install it."

@@ -1,0 +1,16 @@
+{
+ "id": 24,
+ "title": "Find the cause and a fix: Activation failed ibm-granite/granite-8b-code-instruct-128k: no trusted GGUF build found",
+ "brief": "The hive recorded this failure (ledger entry 97):\nActivation failed ibm-granite/granite-8b-code-instruct-128k: no trusted GGUF build found\n\n\n\nFind the most likely cause, say how sure you are and why, and propose the smallest change that would prevent it, with how to check that the fix works.",
+ "division": "reasoning",
+ "files": [],
+ "state": "open",
+ "added_by": "hive:feeder",
+ "created": "2026-12-12T10:01:14Z",
+ "attempts": [],
+ "reviews": [],
+ "history": [],
+ "ledger_id": 558,
+ "priority": 4,
+ "source": "failure:97"
+}

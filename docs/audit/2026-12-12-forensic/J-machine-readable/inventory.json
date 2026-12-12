@@ -1,0 +1,2676 @@
+{
+ "audit_id": "HIVE-AUDIT-2026-12-12-F1",
+ "generated": "2026-12-12",
+ "system_version": "git f019e73 + 40bf9b2 (working branch)",
+ "status_legend": [
+  "VERIFIED OPERATIONAL",
+  "PARTIALLY OPERATIONAL",
+  "INSTALLED BUT UNTESTED",
+  "DEVELOPMENT IN PROGRESS",
+  "PLANNED ONLY",
+  "FAILED",
+  "UNAVAILABLE",
+  "UNKNOWN / UNVERIFIED"
+ ],
+ "components": [
+  {
+   "id": "C01",
+   "name": "Source repository (private GitHub)",
+   "purpose": "All code, registries, docs; the system of record for code",
+   "status": "VERIFIED OPERATIONAL",
+   "location": "GitHub private repo, branches main + working branch",
+   "dependencies": [],
+   "connected": [
+    "C02",
+    "C03",
+    "C04",
+    "C05"
+   ],
+   "resources": "7 MB repo, 18 MB .git",
+   "limitations": "Free private plan: branch protection unavailable (HTTP 403 verified)",
+   "tested": "yes (git fsck in recovery rehearsal 3, ledger #412)",
+   "role": "essential",
+   "evidence": [
+    "evidence/E02-github.json",
+    "ledger #412"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C02",
+   "name": "Hive runner (GitHub Actions, every 4 h)",
+   "purpose": "Keep the hive working between sessions: inbox, feeder, work queue, tests sync, lessons, lab, coordinators, team memory, backups",
+   "status": "FAILED",
+   "location": ".github/workflows/hive-runner.yml; hive/runner.py",
+   "dependencies": [
+    "C01",
+    "C10",
+    "C20-C24 providers",
+    "HF backups"
+   ],
+   "connected": [
+    "C06",
+    "C07",
+    "C11",
+    "C12",
+    "C13",
+    "C14"
+   ],
+   "resources": "<=20 min/run; budget 1250 min/month",
+   "limitations": "Never completed unattended work: 9 runs = 4 manual (1 task done in total, run of 12-11 00:14), 3 skipped (Claude session held the writer lock), 2 failed (PermissionError on a path recorded by another machine; fix committed 21:41 after the last failure, not yet exercised). Scheduled 00:47 UTC pass had not started at audit time.",
+   "tested": "yes, live; outcomes in evidence",
+   "role": "essential",
+   "evidence": [
+    "evidence/E05-runner-outcomes.txt",
+    "evidence/E03-ledger.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C03",
+   "name": "Training-effectiveness tests (3x daily, Central time)",
+   "purpose": "Measure whether the hive improves; baseline, categories, reports, scoreboard",
+   "status": "PARTIALLY OPERATIONAL",
+   "location": ".github/workflows/hive-evals.yml; hive/evals.py; hive/evalbank.py; registry/evals; docs/evals",
+   "dependencies": [
+    "C01",
+    "providers",
+    "HF storage (private bank)",
+    "Kaggle none"
+   ],
+   "connected": [
+    "C02 (sync to ledger)",
+    "C15 phone"
+   ],
+   "resources": "~10-22 GitHub min per run; budget 1100 min/month",
+   "limitations": "One real run only (manual, 2026-12-11 22:06, success, 9 of 25 members tested). No scheduled run has happened yet (first slot 04:02 UTC). The schedule's timezone field is unverified.",
+   "tested": "yes (1 live run, 10 unit tests)",
+   "role": "essential",
+   "evidence": [
+    "evidence/E02-github.json",
+    "registry/evals/runs/2026-12-11T2206-manual.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C04",
+   "name": "Teacher tryout workflow",
+   "purpose": "Choose two teachers by evidence",
+   "status": "PARTIALLY OPERATIONAL",
+   "location": ".github/workflows/hive-teachers.yml; hive/teachers.py; registry/teachers",
+   "dependencies": [
+    "C01",
+    "Groq",
+    "OpenRouter"
+   ],
+   "connected": [
+    "C02 lessons"
+   ],
+   "resources": "~45 GitHub min per tryout",
+   "limitations": "2 tryouts run; first withdrawn (flawed leak check); second inconclusive (time ran out at 23 of 40 questions, teachers' own accuracy not measured). No teachers assigned, so daily lessons do not run.",
+   "tested": "yes (2 live runs, 7 unit tests)",
+   "role": "optional",
+   "evidence": [
+    "docs/teachers/TRYOUT-2026-12-11T2252.md",
+    "docs/teachers/TRYOUT-2026-12-12T0004.md"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C05",
+   "name": "Android widget build workflow",
+   "purpose": "Builds the phone widget APK",
+   "status": "VERIFIED OPERATIONAL",
+   "location": ".github/workflows/android-widget.yml; android/",
+   "dependencies": [
+    "C01"
+   ],
+   "connected": [
+    "GitHub release hive-widget"
+   ],
+   "resources": "GitHub minutes",
+   "limitations": "20 runs: 13 success, 6 failure, 1 cancelled; release 1.20 published. Phone tests are emulator-based.",
+   "tested": "yes",
+   "role": "optional",
+   "evidence": [
+    "evidence/E02-github.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C06",
+   "name": "Canonical ledger",
+   "purpose": "Append-only hash-chained record of decisions, evidence, contributions",
+   "status": "VERIFIED OPERATIONAL",
+   "location": ".memory/ledger.sqlite; memory/ledger.py",
+   "dependencies": [
+    "SQLite"
+   ],
+   "connected": [
+    "every module",
+    "C08 backups"
+   ],
+   "resources": "0.7 MB",
+   "limitations": "Lives on the session container; the off-site copy lagged 116 entries for ~18 h (354 remote vs 470 local until 2026-12-12 00:44). Concurrent writers would fork it; a lock is the only protection.",
+   "tested": "yes (chain verify ok, 474 entries, sqlite integrity ok, 22 test modules)",
+   "role": "essential",
+   "evidence": [
+    "evidence/E03-ledger.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C07",
+   "name": "Shared semantic memory",
+   "purpose": "Documents, chunks, full-text and vector search for council and research",
+   "status": "PARTIALLY OPERATIONAL",
+   "location": ".memory/memory.sqlite; memory/memory.py; memory/embed.py",
+   "dependencies": [
+    "Qwen3-embedding-0.6B GGUF at /home/user/models (local only) or Gemini embeddings"
+   ],
+   "connected": [
+    "council",
+    "research",
+    "relay"
+   ],
+   "resources": "19 MB; 339 docs, 2990 chunks, 2990 vectors",
+   "limitations": "Last written 2026-12-11 17:02. Only usable where the embedding model file exists (session container). links table empty (0). Retrieval accuracy never measured.",
+   "tested": "unit tests only",
+   "role": "important",
+   "evidence": [
+    "evidence/E11-memory-stores.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C08",
+   "name": "Backups with verified restore",
+   "purpose": "Copies of ledger, memory, council state to local + HF private dataset; restore checks",
+   "status": "PARTIALLY OPERATIONAL",
+   "location": "memory/backup.py; storage/*; HF dataset <owner>/youeye-backups (0.12 GB, 280 files)",
+   "dependencies": [
+    "HF token"
+   ],
+   "connected": [
+    "C06",
+    "C07"
+   ],
+   "resources": "0.12 GB on HF",
+   "limitations": "Runs only when a session or the runner runs it; the runner was blocked or failing, so the off-site ledger lagged ~18 h. 22 restore_check ledger entries exist.",
+   "tested": "yes (restore checks, recovery rehearsal 3)",
+   "role": "essential",
+   "evidence": [
+    "evidence/E08-huggingface.json",
+    "ledger #412"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C09",
+   "name": "Code mirror outside GitHub",
+   "purpose": "Full git history copied to HF, restore-checked",
+   "status": "PARTIALLY OPERATIONAL",
+   "location": "hive/mirror.py; HF backups mirror/ (2.3 MB)",
+   "dependencies": [
+    "HF"
+   ],
+   "connected": [
+    "C02"
+   ],
+   "resources": "2.3 MB",
+   "limitations": "Runs from the runner (blocked/failing) or by hand; last rehearsal 2026-12-11 06:41.",
+   "tested": "yes (rehearsal 3)",
+   "role": "important",
+   "evidence": [
+    "ledger #412"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C10",
+   "name": "Writer lock",
+   "purpose": "Single-writer guarantee for ledger/memory between runner and sessions",
+   "status": "VERIFIED OPERATIONAL",
+   "location": "hive/runner.py (lock in HF backups locks/)",
+   "dependencies": [
+    "HF"
+   ],
+   "connected": [
+    "C02",
+    "sessions"
+   ],
+   "resources": "-",
+   "limitations": "Sessions hold it for hours, which starves the runner (3 skipped runs).",
+   "tested": "yes (observed)",
+   "role": "essential",
+   "evidence": [
+    "evidence/E05-runner-outcomes.txt"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C11",
+   "name": "Work queue",
+   "purpose": "Project tasks done and reviewed by members, approved by Claude/creator",
+   "status": "PARTIALLY OPERATIONAL",
+   "location": "hive/work.py; registry/work (14 tasks)",
+   "dependencies": [
+    "providers",
+    "divisions"
+   ],
+   "connected": [
+    "C02",
+    "inbox",
+    "team memory"
+   ],
+   "resources": "free requests",
+   "limitations": "14 tasks: 1 approved, 5 awaiting approval, 8 open with 0 attempts. Unattended processing never demonstrated.",
+   "tested": "yes (unit + in-session runs)",
+   "role": "essential",
+   "evidence": [
+    "evidence/E04-work-upgrades-builds.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C12",
+   "name": "Feeder",
+   "purpose": "Keeps the queue topped up with improvement tasks",
+   "status": "PARTIALLY OPERATIONAL",
+   "location": "hive/feeder.py; registry/feeder/backlog.json",
+   "dependencies": [
+    "providers"
+   ],
+   "connected": [
+    "C11"
+   ],
+   "resources": "-",
+   "limitations": "Ran in sessions (8 ledger entries as hive:feeder); never from the runner successfully.",
+   "tested": "unit tests",
+   "role": "optional",
+   "evidence": [
+    "evidence/E03-ledger.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C13",
+   "name": "Council (talk to the whole hive)",
+   "purpose": "Independent answers, observer notes, debate rounds, synthesis",
+   "status": "PARTIALLY OPERATIONAL",
+   "location": "hive/council.py; docs/debates; .memory/council",
+   "dependencies": [
+    "providers",
+    "memory"
+   ],
+   "connected": [
+    "apprentice lessons",
+    "team memory"
+   ],
+   "resources": "many requests per question",
+   "limitations": "7 'Hive question' debates in the ledger, last 2026-12-11 17:02. Run only by Claude sessions.",
+   "tested": "yes (live debates; 5 test modules)",
+   "role": "important",
+   "evidence": [
+    "evidence/E03-ledger.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C14",
+   "name": "BADE team builds",
+   "purpose": "Two teams build from opposite ends, integrate, test, council vote",
+   "status": "PARTIALLY OPERATIONAL",
+   "location": "hive/bade.py; registry/bade (4 builds)",
+   "dependencies": [
+    "providers",
+    "planner",
+    "upgrades"
+   ],
+   "connected": [
+    "C16"
+   ],
+   "resources": "-",
+   "limitations": "4 builds: 2 staged, 1 aborted, 1 (Burst) complete; all hive, Claude and Manus versions of Burst scored 25/25 (a tie).",
+   "tested": "yes",
+   "role": "important",
+   "evidence": [
+    "evidence/E04-work-upgrades-builds.json",
+    "ledger #471"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C16",
+   "name": "Self-upgrades",
+   "purpose": "Hive proposes changes to its own code; staged, tested, reviewed; Claude approves",
+   "status": "PARTIALLY OPERATIONAL",
+   "location": "hive/upgrades.py; registry/upgrades (4)",
+   "dependencies": [
+    "git",
+    "pytest"
+   ],
+   "connected": [
+    "C14"
+   ],
+   "resources": "-",
+   "limitations": "4 proposals: 2 denied, 2 tested and waiting for a decision. None merged.",
+   "tested": "yes",
+   "role": "important",
+   "evidence": [
+    "evidence/E04-work-upgrades-builds.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C17",
+   "name": "Planner",
+   "purpose": "Feasibility by limits, credits, rests before any job",
+   "status": "VERIFIED OPERATIONAL",
+   "location": "hive/planner.py; registry/planner/limits.json",
+   "dependencies": [
+    "resources",
+    "pool"
+   ],
+   "connected": [
+    "C14",
+    "feeder",
+    "trials",
+    "C18"
+   ],
+   "resources": "-",
+   "limitations": "Deterministic; limits partly assumed when not measured.",
+   "tested": "yes (2 test modules, used live)",
+   "role": "essential",
+   "evidence": [
+    "hive/planner.py"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C18",
+   "name": "Compute coordinators",
+   "purpose": "Two models plan splitting/delegation and check each other; code enforces limits",
+   "status": "INSTALLED BUT UNTESTED",
+   "location": "hive/dispatch.py; registry/dispatch (absent)",
+   "dependencies": [
+    "Groq gpt-oss-20b, qwen3.8-27b; Gemini stand-in"
+   ],
+   "connected": [
+    "C11",
+    "C02"
+   ],
+   "resources": "2-4 requests per large task",
+   "limitations": "Built 2026-12-12; never run live (registry/dispatch does not exist yet).",
+   "tested": "unit tests only (8)",
+   "role": "optional",
+   "evidence": [
+    "hive/dispatch.py"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C19",
+   "name": "AI lab (merges)",
+   "purpose": "License- and lineage-checked weight merges on Kaggle, trials vs parents",
+   "status": "DEVELOPMENT IN PROGRESS",
+   "location": "hive/lab.py; registry/lab; docs/lab/LAB.md",
+   "dependencies": [
+    "Kaggle CPU",
+    "HF models",
+    "mergekit",
+    "llama.cpp"
+   ],
+   "connected": [
+    "C02"
+   ],
+   "resources": "Kaggle CPU (free); ~1 h per session",
+   "limitations": "lab-001 FAILED (parents from different bases; unreadable output). lab-002 session 1 running on Kaggle at audit time. No merged model has completed a trial.",
+   "tested": "yes (1 live session, 8 unit tests)",
+   "role": "optional",
+   "evidence": [
+    "registry/lab",
+    "docs/lab/LAB.md"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C20",
+   "name": "Scratch model lab (from-scratch model)",
+   "purpose": "Experimental model trained from scratch, observer only",
+   "status": "PLANNED ONLY",
+   "location": "lab/scratch_model/README.md",
+   "dependencies": [],
+   "connected": [],
+   "resources": "-",
+   "limitations": "README only. No code, data or training exists.",
+   "tested": "no",
+   "role": "optional",
+   "evidence": [
+    "lab/scratch_model/README.md"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C21",
+   "name": "Apprentice (hive's own trained model)",
+   "purpose": "LoRA on SmolLM3-3B trained on observer notes (SFT + DPO)",
+   "status": "PARTIALLY OPERATIONAL",
+   "location": "hive/apprentice.py; registry/apprentice; HF storage models/youeye-apprentice (60 MB)",
+   "dependencies": [
+    "Kaggle T4",
+    "SmolLM3-3B"
+   ],
+   "connected": [
+    "C03 (tested vs foundation)",
+    "council observer seat"
+   ],
+   "resources": "~7 min Kaggle GPU per training",
+   "limitations": "3 attempts: 2 errors, 1 complete (v3; 7 SFT examples, 6 preference pairs). Measured equal to its untrained foundation (78.5 vs 78.5).",
+   "tested": "yes",
+   "role": "important",
+   "evidence": [
+    "registry/apprentice/versions.json",
+    "registry/evals/runs/2026-12-11T2206-manual.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C22",
+   "name": "Phone app (web, private HF Space)",
+   "purpose": "Chat with the hive, inbox approvals, scoreboard",
+   "status": "VERIFIED OPERATIONAL",
+   "location": "apps/hive-chat; HF Space <owner>/youeye-hive (RUNNING, private)",
+   "dependencies": [
+    "relay",
+    "HF Space"
+   ],
+   "connected": [
+    "C23",
+    "C02 inbox"
+   ],
+   "resources": "free CPU Space",
+   "limitations": "Works through the sealed relay; inbox updates depend on the runner (which has not run successfully unattended).",
+   "tested": "yes (Playwright; deploy verified)",
+   "role": "important",
+   "evidence": [
+    "evidence/E08-huggingface.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C23",
+   "name": "Relay (phone <-> hive)",
+   "purpose": "Sealed messages between phone and hive via HF",
+   "status": "VERIFIED OPERATIONAL",
+   "location": "hive/relay.py; .memory/relay.sqlite",
+   "dependencies": [
+    "HF"
+   ],
+   "connected": [
+    "C22"
+   ],
+   "resources": "-",
+   "limitations": "Polling only when a session or the runner runs.",
+   "tested": "yes (2 test modules)",
+   "role": "important",
+   "evidence": [
+    "hive/relay.py"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C24",
+   "name": "Android widget app",
+   "purpose": "Home-screen widget, alerts, offline queue",
+   "status": "VERIFIED OPERATIONAL",
+   "location": "android/; release hive-1.20.apk",
+   "dependencies": [
+    "C05"
+   ],
+   "connected": [
+    "C22"
+   ],
+   "resources": "-",
+   "limitations": "Tested on emulator in CI; real-device behaviour reported by the creator only.",
+   "tested": "yes (CI phone tests)",
+   "role": "optional",
+   "evidence": [
+    "evidence/E02-github.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C25",
+   "name": "Invite share page (public HF Space)",
+   "purpose": "Share referral invites",
+   "status": "VERIFIED OPERATIONAL",
+   "location": "apps/invite; HF Space <owner>/youeye-invite (public)",
+   "dependencies": [
+    "HF"
+   ],
+   "connected": [],
+   "resources": "-",
+   "limitations": "Public: anything on it is visible to anyone.",
+   "tested": "yes (deployed)",
+   "role": "optional",
+   "evidence": [
+    "evidence/E08-huggingface.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C26",
+   "name": "Identity vault (human-only creator registry)",
+   "purpose": "CAPTCHA + passkey + encrypted registry for who made each work",
+   "status": "INSTALLED BUT UNTESTED",
+   "location": "apps/identity-vault (Cloudflare Worker, not deployed)",
+   "dependencies": [
+    "Cloudflare account (owner must create)"
+   ],
+   "connected": [],
+   "resources": "free Cloudflare Worker + KV",
+   "limitations": "Not deployed: needs the owner's Cloudflare setup. Written by Claude; no independent review yet.",
+   "tested": "yes locally (9 node tests + browser test with virtual authenticator)",
+   "role": "important",
+   "evidence": [
+    "apps/identity-vault/README.md"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C27",
+   "name": "Team memory folder",
+   "purpose": "Daily indexed audit of all hive work, copy-paste ready",
+   "status": "VERIFIED OPERATIONAL",
+   "location": "team-memory/; hive/team_memory.py",
+   "dependencies": [
+    "registries",
+    "ledger"
+   ],
+   "connected": [
+    "C02",
+    "work",
+    "bade",
+    "upgrades",
+    "council"
+   ],
+   "resources": "small",
+   "limitations": "Refreshed when work is saved in sessions; runner refresh never exercised.",
+   "tested": "yes (2 tests)",
+   "role": "optional",
+   "evidence": [
+    "team-memory/INDEX.md"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C28",
+   "name": "Inbox / notifications",
+   "purpose": "Hive work awaiting the creator; decisions from phone; ntfy pushes",
+   "status": "PARTIALLY OPERATIONAL",
+   "location": "hive/inbox.py; registry/runner/inbox_state.json",
+   "dependencies": [
+    "relay",
+    "ntfy"
+   ],
+   "connected": [
+    "C22"
+   ],
+   "resources": "-",
+   "limitations": "Published only by the runner or sessions.",
+   "tested": "yes (2 test modules)",
+   "role": "important",
+   "evidence": [
+    "hive/inbox.py"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C29",
+   "name": "Resource registry and probes",
+   "purpose": "Inventory of free resources with expiry, probes of keys and quotas",
+   "status": "PARTIALLY OPERATIONAL",
+   "location": "hive/resources.py; registry/resources/resources.json (9 entries)",
+   "dependencies": [
+    "providers",
+    "Kaggle",
+    "Manus"
+   ],
+   "connected": [
+    "C17"
+   ],
+   "resources": "-",
+   "limitations": "9 resources recorded, all with stage unset; probes work live (this audit).",
+   "tested": "yes (live probe in this audit)",
+   "role": "important",
+   "evidence": [
+    "evidence/E09-services-probe.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C30",
+   "name": "Recruitment",
+   "purpose": "Find, licence-check, classify and activation-test new models",
+   "status": "PARTIALLY OPERATIONAL",
+   "location": "hive/recruit.py; hive/recruit_queue.py; registry/recruitment",
+   "dependencies": [
+    "HF",
+    "Kaggle",
+    "local CPU"
+   ],
+   "connected": [
+    "seats"
+   ],
+   "resources": "Kaggle GPU hours; local disk",
+   "limitations": "31 activation records (18 pass, 13 fail); 18 queue items untested; runs only when a Claude session starts it. Activation test is 3 easy prompts.",
+   "tested": "yes",
+   "role": "important",
+   "evidence": [
+    "evidence/E06-recruits-members.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C31",
+   "name": "Seats and divisions",
+   "purpose": "Members grouped by proven skill; observers; review chains",
+   "status": "PARTIALLY OPERATIONAL",
+   "location": "hive/seats.py; hive/divisions.py",
+   "dependencies": [
+    "recruits",
+    "ledger contributions"
+   ],
+   "connected": [
+    "C11",
+    "C13"
+   ],
+   "resources": "-",
+   "limitations": "48 members listed (27 cloud, 11 local, 10 Kaggle); 23 'proven' in some division. Local members only exist on the session container's disk.",
+   "tested": "yes (3 test modules)",
+   "role": "important",
+   "evidence": [
+    "evidence/E06-recruits-members.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C32",
+   "name": "Dissent tracking",
+   "purpose": "Keeps disagreements and scores whose judgement held up",
+   "status": "PARTIALLY OPERATIONAL",
+   "location": "hive/dissent.py; registry/dissent (2)",
+   "dependencies": [],
+   "connected": [
+    "C17"
+   ],
+   "resources": "-",
+   "limitations": "2 records only.",
+   "tested": "unit test",
+   "role": "optional",
+   "evidence": [
+    "registry/dissent"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C33",
+   "name": "Independence trials",
+   "purpose": "Measure need for Claude/Manus; frozen criteria",
+   "status": "DEVELOPMENT IN PROGRESS",
+   "location": "hive/trials.py; registry/trials/criteria-v1.json; docs/trials",
+   "dependencies": [
+    "council"
+   ],
+   "connected": [],
+   "resources": "-",
+   "limitations": "Criteria frozen (ledger #396); self-host trial on BADE task 3 complete (ledger #430); no independently graded trial verdicts recorded.",
+   "tested": "partly",
+   "role": "important",
+   "evidence": [
+    "ledger #396",
+    "ledger #430"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C34",
+   "name": "Readiness rating",
+   "purpose": "Claude's rating of how close the hive is to independence",
+   "status": "PARTIALLY OPERATIONAL",
+   "location": "hive/readiness.py",
+   "dependencies": [
+    "ledger"
+   ],
+   "connected": [],
+   "resources": "-",
+   "limitations": "One rating recorded (ledger #283), written by Claude (not independent).",
+   "tested": "unit test",
+   "role": "optional",
+   "evidence": [
+    "ledger #283"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C35",
+   "name": "Final review (Claude + Manus)",
+   "purpose": "Senior joint review before approvals",
+   "status": "PARTIALLY OPERATIONAL",
+   "location": "hive/final_review.py",
+   "dependencies": [
+    "Manus credits"
+   ],
+   "connected": [
+    "C11",
+    "C16"
+   ],
+   "resources": "Manus credits",
+   "limitations": "Used on work task #1; pending for 5 tasks and 2 upgrades.",
+   "tested": "yes (2 test modules)",
+   "role": "important",
+   "evidence": [
+    "registry/reviews"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C36",
+   "name": "Referrals discovery",
+   "purpose": "Find two-sided invite bonuses from official pages",
+   "status": "PARTIALLY OPERATIONAL",
+   "location": "hive/referrals.py; registry/referrals/programs.json (14)",
+   "dependencies": [
+    "web"
+   ],
+   "connected": [
+    "C25"
+   ],
+   "resources": "-",
+   "limitations": "Discovery runs weekly from the runner (not exercised unattended).",
+   "tested": "unit test",
+   "role": "optional",
+   "evidence": [
+    "registry/referrals/programs.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C37",
+   "name": "Swarm controller, think tank, QA, repair, drill",
+   "purpose": "Earlier pipeline (master concept): request -> proposals -> builds -> QA -> repair",
+   "status": "PARTIALLY OPERATIONAL",
+   "location": "hive/controller.py, thinktank.py, qa.py, repair.py, tasks.py, drill/",
+   "dependencies": [
+    "providers",
+    "Chromium"
+   ],
+   "connected": [
+    "projects/"
+   ],
+   "resources": "-",
+   "limitations": "Last used 2026-12-09 (4 project folders). Superseded in practice by BADE/work queue; not called by the runner.",
+   "tested": "unit tests",
+   "role": "redundant (likely)",
+   "evidence": [
+    "projects/"
+   ],
+   "confidence": "medium"
+  },
+  {
+   "id": "C38",
+   "name": "Object store and storage back ends",
+   "purpose": "One interface over local, git and HF storage",
+   "status": "VERIFIED OPERATIONAL",
+   "location": "storage/*.py; .memory/originals.sqlite",
+   "dependencies": [
+    "HF",
+    "git"
+   ],
+   "connected": [
+    "C08"
+   ],
+   "resources": "-",
+   "limitations": "Branch youeye-storage-selftest exists from a self-test.",
+   "tested": "yes (several test modules)",
+   "role": "important",
+   "evidence": [
+    "storage/"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C39",
+   "name": "Gemini memory tiers",
+   "purpose": "Gemini file stores as AI-readable memory",
+   "status": "PARTIALLY OPERATIONAL",
+   "location": "memory/gemini_tiers.py; .memory/gemini-state.sqlite (322 docs)",
+   "dependencies": [
+    "Gemini API"
+   ],
+   "connected": [],
+   "resources": "-",
+   "limitations": "Last state 2026-12-11 02:32; retrieval quality unmeasured; Gemini outputs cannot be used for training.",
+   "tested": "unit test (live test skipped)",
+   "role": "optional",
+   "evidence": [
+    "evidence/E11-memory-stores.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C40",
+   "name": "Knowledge base",
+   "purpose": "Everything every AI did, labelled for training permission",
+   "status": "PARTIALLY OPERATIONAL",
+   "location": "memory/knowledge.py",
+   "dependencies": [
+    "ledger"
+   ],
+   "connected": [
+    "C21"
+   ],
+   "resources": "-",
+   "limitations": "Labels decide training eligibility (training:allowed vs read-only).",
+   "tested": "unit test",
+   "role": "important",
+   "evidence": [
+    "memory/knowledge.py"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C41",
+   "name": "Spending guards",
+   "purpose": "Never pay: Manus allowance, Kaggle pay-to-scale check, OpenRouter credit limit 0, card-free services",
+   "status": "VERIFIED OPERATIONAL",
+   "location": "hive/manus.py; hive/kaggle_gpu.py; hive/lab.py; resources probes",
+   "dependencies": [
+    "providers"
+   ],
+   "connected": [
+    "all paid-capable services"
+   ],
+   "resources": "-",
+   "limitations": "Manus guard is code-level; OpenRouter limit and HF billing are account settings outside code (unverifiable from code).",
+   "tested": "yes (tests + live: Manus 2 credits used today within allowance)",
+   "role": "essential",
+   "evidence": [
+    "evidence/E09-services-probe.json"
+   ],
+   "confidence": "high"
+  },
+  {
+   "id": "C42",
+   "name": "Backup guard (separate repository)",
+   "purpose": "Independent backups every 6 h without Claude/Manus",
+   "status": "UNKNOWN / UNVERIFIED",
+   "location": "repository youeye-backup-guard (outside this audit's access)",
+   "dependencies": [],
+   "connected": [
+    "C01"
+   ],
+   "resources": "-",
+   "limitations": "Cannot be inspected from this session (access scoped to one repository). Owner steps were pending; branch protection on the main repo is impossible on the free private plan (HTTP 403).",
+   "tested": "unverified",
+   "role": "important",
+   "evidence": [
+    "evidence/E02-github.json"
+   ],
+   "confidence": "low"
+  }
+ ],
+ "local_and_kaggle_models": [
+  {
+   "id": "model:microsoft/Phi-4-mini-instruct",
+   "repo": "microsoft/Phi-4-mini-instruct",
+   "passed": false,
+   "where": "local-cpu",
+   "gb": 2.49,
+   "tokens_per_s": 6.6,
+   "peak_ram_gb": 5.3,
+   "file_present_here": false,
+   "summary": "2/3 tests, 6.6 tok/s on CPU, 5.3 GB RAM",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:ibm-granite/granite-4.0-h-micro",
+   "repo": "ibm-granite/granite-4.0-h-micro",
+   "passed": true,
+   "where": "local-cpu",
+   "gb": 1.94,
+   "tokens_per_s": 7.5,
+   "peak_ram_gb": 4.0,
+   "file_present_here": true,
+   "summary": "3/3 tests, 7.5 tok/s on CPU, 4.0 GB RAM",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:HuggingFaceTB/SmolLM3-3B",
+   "repo": "HuggingFaceTB/SmolLM3-3B",
+   "passed": true,
+   "where": "local-cpu",
+   "gb": 1.92,
+   "tokens_per_s": 11.6,
+   "peak_ram_gb": 4.1,
+   "file_present_here": true,
+   "summary": "3/3 tests, 11.6 tok/s on CPU, 4.1 GB RAM",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:allenai/OLMo-2-0425-1B",
+   "repo": "allenai/OLMo-2-0425-1B",
+   "passed": false,
+   "where": "local-cpu",
+   "gb": 0.94,
+   "tokens_per_s": 23.7,
+   "peak_ram_gb": 1.9,
+   "file_present_here": false,
+   "summary": "2/3 tests, 23.7 tok/s on CPU, 1.9 GB RAM",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:HuggingFaceTB/SmolLM2-135M",
+   "repo": "HuggingFaceTB/SmolLM2-135M",
+   "passed": false,
+   "where": "local-cpu",
+   "gb": 0.11,
+   "tokens_per_s": 133.7,
+   "peak_ram_gb": 0.3,
+   "file_present_here": false,
+   "summary": "2/3 tests, 133.7 tok/s on CPU, 0.3 GB RAM",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:Qwen/Qwen3-4B",
+   "repo": "Qwen/Qwen3-4B",
+   "passed": true,
+   "where": "local-cpu",
+   "gb": 2.5,
+   "tokens_per_s": 9.2,
+   "peak_ram_gb": 5.4,
+   "file_present_here": true,
+   "summary": "3/3 tests, 9.2 tok/s on CPU, 5.4 GB RAM",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:mistralai/Mamba-Codestral-7B-v0.1",
+   "repo": "mistralai/Mamba-Codestral-7B-v0.1",
+   "passed": false,
+   "where": "local-cpu",
+   "gb": null,
+   "tokens_per_s": null,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "no trusted GGUF build found",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:rhasspy/piper-voices",
+   "repo": "rhasspy/piper-voices",
+   "passed": true,
+   "where": "local-cpu",
+   "gb": null,
+   "tokens_per_s": null,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "speech round trip 100% words back, CPU",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:Systran/faster-whisper-small",
+   "repo": "Systran/faster-whisper-small",
+   "passed": true,
+   "where": "local-cpu",
+   "gb": null,
+   "tokens_per_s": null,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "speech round trip 100% words back, CPU",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:allenai/Olmo-3-1025-7B",
+   "repo": "allenai/Olmo-3-1025-7B",
+   "passed": false,
+   "where": "local-cpu",
+   "gb": 4.47,
+   "tokens_per_s": 2.0,
+   "peak_ram_gb": 7.2,
+   "file_present_here": false,
+   "summary": "2/3 tests, 2.0 tok/s on CPU, 7.2 GB RAM",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:Qwen/Qwen2.5-Coder-7B-Instruct",
+   "repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+   "passed": true,
+   "where": "local-cpu",
+   "gb": 4.68,
+   "tokens_per_s": 3.4,
+   "peak_ram_gb": 8.5,
+   "file_present_here": true,
+   "summary": "3/3 tests, 3.4 tok/s on CPU, 8.5 GB RAM",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:ibm-granite/granite-8b-code-instruct-128k",
+   "repo": "ibm-granite/granite-8b-code-instruct-128k",
+   "passed": false,
+   "where": "local-cpu",
+   "gb": null,
+   "tokens_per_s": null,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "no trusted GGUF build found",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:ibm-granite/granite-3.3-8b-instruct",
+   "repo": "ibm-granite/granite-3.3-8b-instruct",
+   "passed": true,
+   "where": "local-cpu",
+   "gb": 4.94,
+   "tokens_per_s": 4.0,
+   "peak_ram_gb": 10.2,
+   "file_present_here": true,
+   "summary": "3/3 tests, 4.0 tok/s on CPU, 10.2 GB RAM",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:internlm/internlm3-8b-instruct",
+   "repo": "internlm/internlm3-8b-instruct",
+   "passed": true,
+   "where": "local-cpu",
+   "gb": 5.36,
+   "tokens_per_s": 3.9,
+   "peak_ram_gb": 10.5,
+   "file_present_here": true,
+   "summary": "3/3 tests, 3.9 tok/s on CPU, 10.5 GB RAM",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:Qwen/Qwen3.5-9B",
+   "repo": "Qwen/Qwen3.5-9B",
+   "passed": true,
+   "where": "local-cpu",
+   "gb": 5.68,
+   "tokens_per_s": 3.2,
+   "peak_ram_gb": 10.7,
+   "file_present_here": true,
+   "summary": "3/3 tests, 3.2 tok/s on CPU, 10.7 GB RAM",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:mistralai/Mistral-Nemo-Instruct-2407",
+   "repo": "mistralai/Mistral-Nemo-Instruct-2407",
+   "passed": true,
+   "where": "local-cpu",
+   "gb": 7.48,
+   "tokens_per_s": 2.4,
+   "peak_ram_gb": 11.7,
+   "file_present_here": true,
+   "summary": "3/3 tests, 2.4 tok/s on CPU, 11.7 GB RAM",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:mistralai/Ministral-3-14B-Reasoning-2512",
+   "repo": "mistralai/Ministral-3-14B-Reasoning-2512",
+   "passed": false,
+   "where": "local-cpu",
+   "gb": null,
+   "tokens_per_s": null,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "llama_context: setting new yarn_attn_factor = 1.0000 (mscale == 1.0, mscale_all_dim = 1.0)",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:microsoft/phi-4",
+   "repo": "microsoft/phi-4",
+   "passed": false,
+   "where": "local-cpu",
+   "gb": null,
+   "tokens_per_s": null,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "timed out after 60 minutes",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:microsoft/Phi-4-reasoning",
+   "repo": "microsoft/Phi-4-reasoning",
+   "passed": true,
+   "where": "kaggle 2x T4, 4-bit",
+   "gb": null,
+   "tokens_per_s": 10.9,
+   "peak_ram_gb": null,
+   "file_present_here": true,
+   "summary": "3/3 tests, 10.9 tok/s on Kaggle T4 (4-bit), 5.7 GB GPU",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:hexgrad/Kokoro-82M",
+   "repo": "hexgrad/Kokoro-82M",
+   "passed": true,
+   "where": "local-cpu",
+   "gb": null,
+   "tokens_per_s": null,
+   "peak_ram_gb": null,
+   "file_present_here": true,
+   "summary": "speech round trip 100% words back; 6.4 s of speech made in 2.7 s on CPU",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:mistralai/Devstral-Small-2-24B-Instruct-2512",
+   "repo": "mistralai/Devstral-Small-2-24B-Instruct-2512",
+   "passed": true,
+   "where": "kaggle 2x T4, llama.cpp (built from source with CUDA), Devstral-Small-2-24B-Instruct-2512-UD-Q6_K_XL.gguf",
+   "gb": null,
+   "tokens_per_s": 0.1,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "3/3 tests, 0.1 tok/s on Kaggle 2x T4 (Devstral-Small-2-24B-Instruct-2512-UD-Q6_K_XL.gguf)",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:Qwen/Qwen3-VL-8B-Instruct",
+   "repo": "Qwen/Qwen3-VL-8B-Instruct",
+   "passed": false,
+   "where": "kaggle 2x T4, 4-bit",
+   "gb": null,
+   "tokens_per_s": 0.9,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "vision 2/3 game-screen tests, 4.1 GB GPU",
+   "kind": "vision",
+   "seat": null
+  },
+  {
+   "id": "model:black-forest-labs/FLUX.2-klein-base-4B",
+   "repo": "black-forest-labs/FLUX.2-klein-base-4B",
+   "passed": true,
+   "where": "kaggle T4, fp16 + CPU offload",
+   "gb": null,
+   "tokens_per_s": null,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "image 3/3 recognised by CLIP, 87 s per 768px image",
+   "kind": "image",
+   "seat": null
+  },
+  {
+   "id": "model:Tongyi-MAI/Z-Image",
+   "repo": "Tongyi-MAI/Z-Image",
+   "passed": false,
+   "where": "kaggle T4, float16 + sequential CPU offload, 50 steps",
+   "gb": null,
+   "tokens_per_s": null,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "image 0/3 recognised by CLIP and not blank, 313 s per image (768 px)",
+   "kind": "image",
+   "seat": null
+  },
+  {
+   "id": "model:Qwen/Qwen2.5-VL-7B-Instruct",
+   "repo": "Qwen/Qwen2.5-VL-7B-Instruct",
+   "passed": false,
+   "where": "kaggle 2x T4, 4-bit",
+   "gb": null,
+   "tokens_per_s": 1.7,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "vision 2/3 game-screen tests, 3.9 GB GPU",
+   "kind": "vision",
+   "seat": null
+  },
+  {
+   "id": "model:deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+   "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+   "passed": true,
+   "where": "kaggle 2x T4, 4-bit",
+   "gb": null,
+   "tokens_per_s": 5.5,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "3/3 tests, 5.5 tok/s on Kaggle T4 (4-bit), 11.7 GB GPU",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:mistralai/Mistral-Small-3.1-24B-Instruct-2503",
+   "repo": "mistralai/Mistral-Small-3.1-24B-Instruct-2503",
+   "passed": true,
+   "where": "kaggle 2x T4, 4-bit",
+   "gb": null,
+   "tokens_per_s": 3.3,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "3/3 tests, 3.3 tok/s on Kaggle T4 (4-bit), 9.5 GB GPU",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:Qwen/Qwen3-Next-80B-A3B-Instruct",
+   "repo": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+   "passed": false,
+   "where": "kaggle",
+   "gb": null,
+   "tokens_per_s": null,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "load or run failed: OSError: [Errno 30] Read-only file system: '/root/.cache/huggingface/hub/models--Qwen--Qwen3-Next-80B-A3B-Instruct/blobs/e81006eeaa1152c6779",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:Tongyi-MAI/Z-Image-Turbo",
+   "repo": "Tongyi-MAI/Z-Image-Turbo",
+   "passed": true,
+   "where": "kaggle T4, bfloat16 + sequential CPU offload, 9 steps",
+   "gb": null,
+   "tokens_per_s": null,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "image 3/3 recognised by CLIP and not blank, 351 s per image (768 px)",
+   "kind": "image",
+   "seat": null
+  },
+  {
+   "id": "model:internlm/Sage-Evolve-35B",
+   "repo": "internlm/Sage-Evolve-35B",
+   "passed": true,
+   "where": "kaggle 2x T4, llama.cpp (built from source with CUDA (/usr/local/cuda-13.0/bin/nvcc)), Sage-Evolve-35B-IQ4_NL.gguf",
+   "gb": null,
+   "tokens_per_s": 52.4,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "3/3 tests, 52.4 tok/s on Kaggle 2x T4 (Sage-Evolve-35B-IQ4_NL.gguf)",
+   "kind": null,
+   "seat": null
+  },
+  {
+   "id": "model:Qwen/Qwen3-Coder-30B-A3B-Instruct",
+   "repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+   "passed": true,
+   "where": "kaggle 2x T4, llama.cpp (built from source with CUDA (/usr/local/cuda-13.0/bin/nvcc)), Qwen3-Coder-30B-A3B-Instruct-UD-Q5_K_XL.gguf",
+   "gb": null,
+   "tokens_per_s": 27.6,
+   "peak_ram_gb": null,
+   "file_present_here": false,
+   "summary": "3/3 tests, 27.6 tok/s on Kaggle 2x T4 (Qwen3-Coder-30B-A3B-Instruct-UD-Q5_K_XL.gguf)",
+   "kind": null,
+   "seat": null
+  }
+ ],
+ "cloud_pool": [
+  {
+   "id": "cloud:antigravity-preview-05-2026",
+   "status": "skipped",
+   "capability": "agent",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": null
+  },
+  {
+   "id": "cloud:antigravity-preview-09-2026",
+   "status": "skipped",
+   "capability": "agent",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": null
+  },
+  {
+   "id": "cloud:antigravity-preview-latest",
+   "status": "skipped",
+   "capability": "agent",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": null
+  },
+  {
+   "id": "cloud:deep-research-max-preview-04-2026",
+   "status": "skipped",
+   "capability": "agent",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": null
+  },
+  {
+   "id": "cloud:deep-research-preview-04-2026",
+   "status": "skipped",
+   "capability": "agent",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": null
+  },
+  {
+   "id": "cloud:gemini-2.5-computer-use-preview-10-2025",
+   "status": "skipped",
+   "capability": "agent",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": null
+  },
+  {
+   "id": "cloud:gemini-robotics-er-2-preview",
+   "status": "skipped",
+   "capability": "agent",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:16 UTC",
+   "latency_s": null
+  },
+  {
+   "id": "cloud:gemini-embedding-001",
+   "status": "passed",
+   "capability": "embedding",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:13 UTC",
+   "latency_s": 0.2
+  },
+  {
+   "id": "cloud:gemini-embedding-2",
+   "status": "passed",
+   "capability": "embedding",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:13 UTC",
+   "latency_s": 0.3
+  },
+  {
+   "id": "cloud:gemini-embedding-2-preview",
+   "status": "passed",
+   "capability": "embedding",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:13 UTC",
+   "latency_s": 0.3
+  },
+  {
+   "id": "cloud:gemini-2.5-flash-image",
+   "status": "not_free",
+   "capability": "image",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": 0.1
+  },
+  {
+   "id": "cloud:gemini-3-pro-image",
+   "status": "not_free",
+   "capability": "image",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": 0.1
+  },
+  {
+   "id": "cloud:gemini-3-pro-image-preview",
+   "status": "not_free",
+   "capability": "image",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": 0.1
+  },
+  {
+   "id": "cloud:gemini-3.1-flash-image",
+   "status": "not_free",
+   "capability": "image",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": 0.1
+  },
+  {
+   "id": "cloud:gemini-3.1-flash-image-preview",
+   "status": "not_free",
+   "capability": "image",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": 0.1
+  },
+  {
+   "id": "cloud:gemini-3.1-flash-lite-image",
+   "status": "not_free",
+   "capability": "image",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": 0.1
+  },
+  {
+   "id": "cloud:gemini-nano-banana-2.1",
+   "status": "not_free",
+   "capability": "image",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:16 UTC",
+   "latency_s": 0.1
+  },
+  {
+   "id": "cloud:gemini-nano-banana-3",
+   "status": "not_free",
+   "capability": "image",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:16 UTC",
+   "latency_s": 0.1
+  },
+  {
+   "id": "cloud:nano-banana-pro-preview",
+   "status": "not_free",
+   "capability": "image",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:16 UTC",
+   "latency_s": 0.1
+  },
+  {
+   "id": "cloud:lyria-3-clip-preview",
+   "status": "not_free",
+   "capability": "music",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:16 UTC",
+   "latency_s": 0.1
+  },
+  {
+   "id": "cloud:lyria-3-pro-preview",
+   "status": "not_free",
+   "capability": "music",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:16 UTC",
+   "latency_s": 0.1
+  },
+  {
+   "id": "cloud:lyria-3.5",
+   "status": "not_free",
+   "capability": "music",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:16 UTC",
+   "latency_s": 0.1
+  },
+  {
+   "id": "cloud:aqa",
+   "status": "skipped",
+   "capability": "other",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": null
+  },
+  {
+   "id": "cloud:gemini-decision-1",
+   "status": "skipped",
+   "capability": "other",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:13 UTC",
+   "latency_s": null
+  },
+  {
+   "id": "cloud:genie-4",
+   "status": "skipped",
+   "capability": "other",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:16 UTC",
+   "latency_s": null
+  },
+  {
+   "id": "cloud:gemini-2.5-flash-native-audio-latest",
+   "status": "skipped",
+   "capability": "realtime",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": null
+  },
+  {
+   "id": "cloud:gemini-2.5-flash-native-audio-preview-09-2025",
+   "status": "skipped",
+   "capability": "realtime",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": null
+  },
+  {
+   "id": "cloud:gemini-2.5-flash-native-audio-preview-12-2025",
+   "status": "skipped",
+   "capability": "realtime",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": null
+  },
+  {
+   "id": "cloud:gemini-3.1-flash-live-preview",
+   "status": "skipped",
+   "capability": "realtime",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": null
+  },
+  {
+   "id": "cloud:gemini-3.5-live-translate-preview",
+   "status": "skipped",
+   "capability": "realtime",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": null
+  },
+  {
+   "id": "cloud:gemini-3.5-transcribe-live",
+   "status": "skipped",
+   "capability": "realtime",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": null
+  },
+  {
+   "id": "cloud:gemini-3.8-live",
+   "status": "skipped",
+   "capability": "realtime",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:13 UTC",
+   "latency_s": null
+  },
+  {
+   "id": "cloud:gemini-3.8-live-extended-thinking",
+   "status": "skipped",
+   "capability": "realtime",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:13 UTC",
+   "latency_s": null
+  },
+  {
+   "id": "cloud:gemini-4-live",
+   "status": "skipped",
+   "capability": "realtime",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:13 UTC",
+   "latency_s": null
+  },
+  {
+   "id": "cloud:gemini-4-live-translate",
+   "status": "skipped",
+   "capability": "realtime",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:13 UTC",
+   "latency_s": null
+  },
+  {
+   "id": "cloud:gemini-robotics-er-2-streaming-preview",
+   "status": "skipped",
+   "capability": "realtime",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:16 UTC",
+   "latency_s": null
+  },
+  {
+   "id": "cloud:lyria-realtime-exp",
+   "status": "skipped",
+   "capability": "realtime",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:16 UTC",
+   "latency_s": null
+  },
+  {
+   "id": "cloud:gemini-2.5-flash-preview-tts",
+   "status": "passed",
+   "capability": "speech",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": 2.5
+  },
+  {
+   "id": "cloud:gemini-2.5-pro-preview-tts",
+   "status": "not_free",
+   "capability": "speech",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": 0.1
+  },
+  {
+   "id": "cloud:gemini-3.1-flash-tts-preview",
+   "status": "passed",
+   "capability": "speech",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": 2.4
+  },
+  {
+   "id": "cloud:gemini-3.8-flash-lite-tts",
+   "status": "passed",
+   "capability": "speech",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:13 UTC",
+   "latency_s": 1.8
+  },
+  {
+   "id": "cloud:gemini-3.8-flash-tts",
+   "status": "passed",
+   "capability": "speech",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:13 UTC",
+   "latency_s": 2.4
+  },
+  {
+   "id": "cloud:anthropic",
+   "status": "skipped",
+   "capability": "text",
+   "provider": "anthropic",
+   "checked": "2026-12-09 06:58 UTC",
+   "latency_s": null
+  },
+  {
+   "id": "cloud:cerebras",
+   "status": "skipped",
+   "capability": "text",
+   "provider": "cerebras",
+   "checked": "2026-12-09 05:16 UTC",
+   "latency_s": null
+  },
+  {
+   "id": "cloud:gemini-2.5-flash",
+   "status": "unavailable",
+   "capability": "text",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": 0.3
+  },
+  {
+   "id": "cloud:gemini-2.5-flash-lite",
+   "status": "unavailable",
+   "capability": "text",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": 0.1
+  },
+  {
+   "id": "cloud:gemini-2.5-pro",
+   "status": "unavailable",
+   "capability": "text",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": 0.1
+  },
+  {
+   "id": "cloud:gemini-3-flash-preview",
+   "status": "passed",
+   "capability": "text",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": 0.9
+  },
+  {
+   "id": "cloud:gemini-3.1-flash-lite",
+   "status": "passed",
+   "capability": "text",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": 11.4
+  },
+  {
+   "id": "cloud:gemini-3.1-flash-lite-preview",
+   "status": "passed",
+   "capability": "text",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": 0.4
+  },
+  {
+   "id": "cloud:gemini-3.1-pro-preview",
+   "status": "not_free",
+   "capability": "text",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": 0.1
+  },
+  {
+   "id": "cloud:gemini-3.1-pro-preview-customtools",
+   "status": "not_free",
+   "capability": "text",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": 0.1
+  },
+  {
+   "id": "cloud:gemini-3.5-flash",
+   "status": "passed",
+   "capability": "text",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": 1.4
+  },
+  {
+   "id": "cloud:gemini-3.5-flash-lite",
+   "status": "passed",
+   "capability": "text",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": 0.9
+  },
+  {
+   "id": "cloud:gemini-3.5-transcribe",
+   "status": "failed",
+   "capability": "text",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": 0.1
+  },
+  {
+   "id": "cloud:gemini-3.6-flash",
+   "status": "passed",
+   "capability": "text",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:08 UTC",
+   "latency_s": 1.5
+  },
+  {
+   "id": "cloud:gemini-3.7-flash",
+   "status": "passed",
+   "capability": "text",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:11 UTC",
+   "latency_s": 188.5
+  },
+  {
+   "id": "cloud:gemini-3.8-flash",
+   "status": "passed",
+   "capability": "text",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:13 UTC",
+   "latency_s": 95.9
+  },
+  {
+   "id": "cloud:gemini-4-argon",
+   "status": "unavailable",
+   "capability": "text",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:13 UTC",
+   "latency_s": 0.1
+  },
+  {
+   "id": "cloud:gemini-4-carbon",
+   "status": "not_free",
+   "capability": "text",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:13 UTC",
+   "latency_s": 0.1
+  },
+  {
+   "id": "cloud:gemini-4-hydrogen",
+   "status": "quota",
+   "capability": "text",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:13 UTC",
+   "latency_s": 0.1
+  },
+  {
+   "id": "cloud:gemini-4-neon",
+   "status": "not_free",
+   "capability": "text",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:13 UTC",
+   "latency_s": 0.1
+  },
+  {
+   "id": "cloud:gemini-flash-latest",
+   "status": "passed",
+   "capability": "text",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:16 UTC",
+   "latency_s": 164.0
+  },
+  {
+   "id": "cloud:gemini-flash-lite-latest",
+   "status": "passed",
+   "capability": "text",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:16 UTC",
+   "latency_s": 0.6
+  },
+  {
+   "id": "cloud:gemini-omni-1.1-flash",
+   "status": "not_free",
+   "capability": "text",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:16 UTC",
+   "latency_s": 0.1
+  },
+  {
+   "id": "cloud:gemini-omni-1.2-flash",
+   "status": "not_free",
+   "capability": "text",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:16 UTC",
+   "latency_s": 0.1
+  },
+  {
+   "id": "cloud:gemini-omni-flash-preview",
+   "status": "not_free",
+   "capability": "text",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:16 UTC",
+   "latency_s": 0.1
+  },
+  {
+   "id": "cloud:gemini-pro-latest",
+   "status": "not_free",
+   "capability": "text",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:16 UTC",
+   "latency_s": 0.1
+  },
+  {
+   "id": "cloud:gemma-4-26b-a4b-it",
+   "status": "busy",
+   "capability": "text",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:16 UTC",
+   "latency_s": 0.1
+  },
+  {
+   "id": "cloud:gemma-4-31b-it",
+   "status": "passed",
+   "capability": "text",
+   "provider": "gemini",
+   "checked": "2026-12-09 05:16 UTC",
+   "latency_s": 32.2
+  },
+  {
+   "id": "cloud:groq:allam-2-7b",
+   "status": "passed",
+   "capability": "text",
+   "provider": "groq",
+   "checked": "2026-12-09 06:57 UTC",
+   "latency_s": 0.4
+  },
+  {
+   "id": "cloud:groq:openai/gpt-oss-120b",
+   "status": "passed",
+   "capability": "text",
+   "provider": "groq",
+   "checked": "2026-12-09 06:57 UTC",
+   "latency_s": 0.3
+  },
+  {
+   "id": "cloud:groq:openai/gpt-oss-20b",
+   "status": "passed",
+   "capability": "text",
+   "provider": "groq",
+   "checked": "2026-12-09 06:57 UTC",
+   "latency_s": 0.3
+  },
+  {
+   "id": "cloud:groq:qwen/qwen3.8-27b",
+   "status": "passed",
+   "capability": "text",
+   "provider": "groq",
+   "checked": "2026-12-09 06:57 UTC",
+   "latency_s": 0.5
+  },
+  {
+   "id": "cloud:local-llamacpp",
+   "status": "unavailable",
+   "capability": "text",
+   "provider": "local",
+   "checked": "2026-12-09 05:16 UTC",
+   "latency_s": 0.0
+  },
+  {
+   "id": "cloud:mistral:codestral-latest",
+   "status": "needs_plan",
+   "capability": "text",
+   "provider": "mistral",
+   "checked": "2026-12-09 06:58 UTC",
+   "latency_s": 0.3
+  },
+  {
+   "id": "cloud:mistral:magistral-medium-latest",
+   "status": "needs_plan",
+   "capability": "text",
+   "provider": "mistral",
+   "checked": "2026-12-09 06:58 UTC",
+   "latency_s": 0.3
+  },
+  {
+   "id": "cloud:mistral:magistral-small-latest",
+   "status": "needs_plan",
+   "capability": "text",
+   "provider": "mistral",
+   "checked": "2026-12-09 06:58 UTC",
+   "latency_s": 0.4
+  },
+  {
+   "id": "cloud:mistral:ministral-14b-latest",
+   "status": "needs_plan",
+   "capability": "text",
+   "provider": "mistral",
+   "checked": "2026-12-09 06:58 UTC",
+   "latency_s": 0.3
+  },
+  {
+   "id": "cloud:mistral:ministral-3b-latest",
+   "status": "needs_plan",
+   "capability": "text",
+   "provider": "mistral",
+   "checked": "2026-12-09 06:58 UTC",
+   "latency_s": 0.3
+  },
+  {
+   "id": "cloud:mistral:ministral-8b-latest",
+   "status": "needs_plan",
+   "capability": "text",
+   "provider": "mistral",
+   "checked": "2026-12-09 06:58 UTC",
+   "latency_s": 0.5
+  },
+  {
+   "id": "cloud:mistral:mistral-code-latest",
+   "status": "needs_plan",
+   "capability": "text",
+   "provider": "mistral",
+   "checked": "2026-12-09 06:58 UTC",
+   "latency_s": 0.3
+  },
+  {
+   "id": "cloud:mistral:mistral-medium-latest",
+   "status": "needs_plan",
+   "capability": "text",
+   "provider": "mistral",
+   "checked": "2026-12-09 06:58 UTC",
+   "latency_s": 0.3
+  },
+  {
+   "id": "cloud:mistral:mistral-small-latest",
+   "status": "needs_plan",
+   "capability": "text",
+   "provider": "mistral",
+   "checked": "2026-12-09 06:58 UTC",
+   "latency_s": 0.3
+  },
+  {
+   "id": "cloud:mistral:mistral-vibe-cli-latest",
+   "status": "needs_plan",
+   "capability": "text",
+   "provider": "mistral",
+   "checked": "2026-12-09 06:58 UTC",
+   "latency_s": 0.3
+  },
+  {
+   "id": "cloud:openrouter:google/gemma-4-26b-a4b-it:free",
+   "status": "quota",
+   "capability": "text",
+   "provider": "openrouter",
+   "checked": "2026-12-09 06:58 UTC",
+   "latency_s": 5.4
+  },
+  {
+   "id": "cloud:openrouter:google/gemma-4-31b-it:free",
+   "status": "quota",
+   "capability": "text",
+   "provider": "openrouter",
+   "checked": "2026-12-09 06:58 UTC",
+   "latency_s": 5.4
+  },
+  {
+   "id": "cloud:openrouter:liquid/lfm-3-1.7b:free",
+   "status": "passed",
+   "capability": "text",
+   "provider": "openrouter",
+   "checked": "2026-12-09 06:57 UTC",
+   "latency_s": 0.5
+  },
+  {
+   "id": "cloud:openrouter:meta/muse-ember-1.1:free",
+   "status": "passed",
+   "capability": "text",
+   "provider": "openrouter",
+   "checked": "2026-12-09 06:57 UTC",
+   "latency_s": 0.6
+  },
+  {
+   "id": "cloud:openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "status": "passed",
+   "capability": "text",
+   "provider": "openrouter",
+   "checked": "2026-12-09 06:58 UTC",
+   "latency_s": 0.5
+  },
+  {
+   "id": "cloud:openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+   "status": "passed",
+   "capability": "text",
+   "provider": "openrouter",
+   "checked": "2026-12-09 06:58 UTC",
+   "latency_s": 1.0
+  },
+  {
+   "id": "cloud:openrouter:nvidia/nemotron-3.5-lightning:free",
+   "status": "passed",
+   "capability": "text",
+   "provider": "openrouter",
+   "checked": "2026-12-09 06:58 UTC",
+   "latency_s": 1.3
+  },
+  {
+   "id": "cloud:openrouter:nvidia/nemotron-3.5-super-vl:free",
+   "status": "passed",
+   "capability": "text",
+   "provider": "openrouter",
+   "checked": "2026-12-09 06:58 UTC",
+   "latency_s": 0.6
+  },
+  {
+   "id": "cloud:openrouter:particle-ai/particle-1:free",
+   "status": "quota",
+   "capability": "text",
+   "provider": "openrouter",
+   "checked": "2026-12-09 06:58 UTC",
+   "latency_s": 17.5
+  },
+  {
+   "id": "cloud:openrouter:recursive/flint-v1.1:free",
+   "status": "passed",
+   "capability": "text",
+   "provider": "openrouter",
+   "checked": "2026-12-09 06:57 UTC",
+   "latency_s": 1.4
+  },
+  {
+   "id": "cloud:openrouter:scaledown/toolcall:free",
+   "status": "failed",
+   "capability": "text",
+   "provider": "openrouter",
+   "checked": "2026-12-09 06:57 UTC",
+   "latency_s": 0.2
+  },
+  {
+   "id": "cloud:openrouter:~recursive/flint-latest:free",
+   "status": "passed",
+   "capability": "text",
+   "provider": "openrouter",
+   "checked": "2026-12-09 06:57 UTC",
+   "latency_s": 1.0
+  }
+ ],
+ "members": {
+  "gemini-2.5-flash-preview-tts": {
+   "where": "cloud:gemini:gemini-2.5-flash-preview-tts",
+   "divisions": [
+    "speech_out"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "gemini-3.1-flash-tts-preview": {
+   "where": "cloud:gemini:gemini-3.1-flash-tts-preview",
+   "divisions": [
+    "speech_out"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "gemini-3.8-flash-lite-tts": {
+   "where": "cloud:gemini:gemini-3.8-flash-lite-tts",
+   "divisions": [
+    "speech_out"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "gemini-3.8-flash-tts": {
+   "where": "cloud:gemini:gemini-3.8-flash-tts",
+   "divisions": [
+    "speech_out"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "gemini-3-flash-preview": {
+   "where": "cloud:gemini:gemini-3-flash-preview",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code",
+    "vision"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "gemini-3.1-flash-lite": {
+   "where": "cloud:gemini:gemini-3.1-flash-lite",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code",
+    "vision"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "gemini-3.1-flash-lite-preview": {
+   "where": "cloud:gemini:gemini-3.1-flash-lite-preview",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code",
+    "vision"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "gemini-3.5-flash": {
+   "where": "cloud:gemini:gemini-3.5-flash",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code",
+    "vision"
+   ],
+   "proven_in": [
+    "reasoning",
+    "writing"
+   ],
+   "score": 0.25
+  },
+  "gemini-3.5-flash-lite": {
+   "where": "cloud:gemini:gemini-3.5-flash-lite",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code",
+    "vision"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "gemini-3.6-flash": {
+   "where": "cloud:gemini:gemini-3.6-flash",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code",
+    "vision"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "gemini-3.7-flash": {
+   "where": "cloud:gemini:gemini-3.7-flash",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code",
+    "vision"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "gemini-3.8-flash": {
+   "where": "cloud:gemini:gemini-3.8-flash",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code",
+    "vision"
+   ],
+   "proven_in": [
+    "reasoning",
+    "writing"
+   ],
+   "score": 1.0
+  },
+  "gemini-flash-latest": {
+   "where": "cloud:gemini:gemini-flash-latest",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code",
+    "vision"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "gemini-flash-lite-latest": {
+   "where": "cloud:gemini:gemini-flash-lite-latest",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code",
+    "vision"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "gemma-4-31b-it": {
+   "where": "cloud:gemini:gemma-4-31b-it",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "groq:allam-2-7b": {
+   "where": "cloud:groq:groq:allam-2-7b",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "groq:openai/gpt-oss-120b": {
+   "where": "cloud:groq:groq:openai/gpt-oss-120b",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code"
+   ],
+   "proven_in": [
+    "reasoning",
+    "writing"
+   ],
+   "score": 1.0
+  },
+  "groq:openai/gpt-oss-20b": {
+   "where": "cloud:groq:groq:openai/gpt-oss-20b",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "groq:qwen/qwen3.8-27b": {
+   "where": "cloud:groq:groq:qwen/qwen3.8-27b",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "openrouter:liquid/lfm-3-1.7b:free": {
+   "where": "cloud:openrouter:openrouter:liquid/lfm-3-1.7b:free",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "openrouter:meta/muse-ember-1.1:free": {
+   "where": "cloud:openrouter:openrouter:meta/muse-ember-1.1:free",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+   "where": "cloud:openrouter:openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
+   "where": "cloud:openrouter:openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code"
+   ],
+   "proven_in": [
+    "reasoning",
+    "writing"
+   ],
+   "score": 1.0
+  },
+  "openrouter:nvidia/nemotron-3.5-lightning:free": {
+   "where": "cloud:openrouter:openrouter:nvidia/nemotron-3.5-lightning:free",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "openrouter:nvidia/nemotron-3.5-super-vl:free": {
+   "where": "cloud:openrouter:openrouter:nvidia/nemotron-3.5-super-vl:free",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code",
+    "vision"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "openrouter:recursive/flint-v1.1:free": {
+   "where": "cloud:openrouter:openrouter:recursive/flint-v1.1:free",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "openrouter:~recursive/flint-latest:free": {
+   "where": "cloud:openrouter:openrouter:~recursive/flint-latest:free",
+   "divisions": [
+    "reasoning",
+    "writing",
+    "code"
+   ],
+   "proven_in": [],
+   "score": 0.0
+  },
+  "ibm-granite/granite-4.0-h-micro": {
+   "where": "local:ibm-granite/granite-4.0-h-micro",
+   "divisions": [
+    "writing",
+    "reasoning"
+   ],
+   "proven_in": [
+    "writing",
+    "reasoning"
+   ],
+   "score": 1.5
+  },
+  "HuggingFaceTB/SmolLM3-3B": {
+   "where": "local:HuggingFaceTB/SmolLM3-3B",
+   "divisions": [
+    "writing",
+    "reasoning"
+   ],
+   "proven_in": [
+    "writing",
+    "reasoning"
+   ],
+   "score": 1.333
+  },
+  "Qwen/Qwen3-4B": {
+   "where": "local:Qwen/Qwen3-4B",
+   "divisions": [
+    "writing",
+    "reasoning"
+   ],
+   "proven_in": [
+    "writing"
+   ],
+   "score": 1.0
+  },
+  "rhasspy/piper-voices": {
+   "where": "local:rhasspy/piper-voices",
+   "divisions": [
+    "speech_out"
+   ],
+   "proven_in": [
+    "speech_out"
+   ],
+   "score": 1.0
+  },
+  "Systran/faster-whisper-small": {
+   "where": "local:Systran/faster-whisper-small",
+   "divisions": [
+    "speech_in"
+   ],
+   "proven_in": [
+    "speech_in"
+   ],
+   "score": 1.0
+  },
+  "Qwen/Qwen2.5-Coder-7B-Instruct": {
+   "where": "local:Qwen/Qwen2.5-Coder-7B-Instruct",
+   "divisions": [
+    "code",
+    "reasoning"
+   ],
+   "proven_in": [
+    "code",
+    "reasoning"
+   ],
+   "score": 1.5
+  },
+  "ibm-granite/granite-3.3-8b-instruct": {
+   "where": "local:ibm-granite/granite-3.3-8b-instruct",
+   "divisions": [
+    "writing",
+    "reasoning"
+   ],
+   "proven_in": [
+    "writing"
+   ],
+   "score": 1.0
+  },
+  "internlm/internlm3-8b-instruct": {
+   "where": "local:internlm/internlm3-8b-instruct",
+   "divisions": [
+    "writing",
+    "reasoning"
+   ],
+   "proven_in": [
+    "writing"
+   ],
+   "score": 1.0
+  },
+  "Qwen/Qwen3.5-9B": {
+   "where": "local:Qwen/Qwen3.5-9B",
+   "divisions": [
+    "writing",
+    "reasoning"
+   ],
+   "proven_in": [
+    "writing",
+    "reasoning"
+   ],
+   "score": 2.0
+  },
+  "mistralai/Mistral-Nemo-Instruct-2407": {
+   "where": "local:mistralai/Mistral-Nemo-Instruct-2407",
+   "divisions": [
+    "writing",
+    "reasoning"
+   ],
+   "proven_in": [
+    "writing"
+   ],
+   "score": 1.0
+  },
+  "microsoft/Phi-4-reasoning": {
+   "where": "kaggle:microsoft/Phi-4-reasoning",
+   "divisions": [
+    "reasoning",
+    "code"
+   ],
+   "proven_in": [
+    "reasoning"
+   ],
+   "score": 1.0
+  },
+  "hexgrad/Kokoro-82M": {
+   "where": "local:hexgrad/Kokoro-82M",
+   "divisions": [
+    "speech_out"
+   ],
+   "proven_in": [
+    "speech_out"
+   ],
+   "score": 1.0
+  },
+  "mistralai/Devstral-Small-2-24B-Instruct-2512": {
+   "where": "kaggle:mistralai/Devstral-Small-2-24B-Instruct-2512",
+   "divisions": [
+    "code",
+    "reasoning"
+   ],
+   "proven_in": [
+    "code"
+   ],
+   "score": 1.0
+  },
+  "Qwen/Qwen3-VL-8B-Instruct": {
+   "where": "kaggle:Qwen/Qwen3-VL-8B-Instruct",
+   "divisions": [
+    "vision",
+    "reasoning"
+   ],
+   "proven_in": [],
+   "score": 0.6666666666666666
+  },
+  "black-forest-labs/FLUX.2-klein-base-4B": {
+   "where": "kaggle:black-forest-labs/FLUX.2-klein-base-4B",
+   "divisions": [
+    "image"
+   ],
+   "proven_in": [
+    "image"
+   ],
+   "score": 1.0
+  },
+  "Qwen/Qwen2.5-VL-7B-Instruct": {
+   "where": "kaggle:Qwen/Qwen2.5-VL-7B-Instruct",
+   "divisions": [
+    "vision",
+    "reasoning"
+   ],
+   "proven_in": [],
+   "score": 0.6666666666666666
+  },
+  "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B": {
+   "where": "kaggle:deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+   "divisions": [
+    "reasoning",
+    "code"
+   ],
+   "proven_in": [
+    "reasoning"
+   ],
+   "score": 1.0
+  },
+  "mistralai/Mistral-Small-3.1-24B-Instruct-2503": {
+   "where": "kaggle:mistralai/Mistral-Small-3.1-24B-Instruct-2503",
+   "divisions": [
+    "writing",
+    "reasoning"
+   ],
+   "proven_in": [
+    "writing"
+   ],
+   "score": 1.0
+  },
+  "Tongyi-MAI/Z-Image-Turbo": {
+   "where": "kaggle:Tongyi-MAI/Z-Image-Turbo",
+   "divisions": [
+    "image"
+   ],
+   "proven_in": [
+    "image"
+   ],
+   "score": 1.0
+  },
+  "internlm/Sage-Evolve-35B": {
+   "where": "kaggle:internlm/Sage-Evolve-35B",
+   "divisions": [
+    "writing",
+    "reasoning"
+   ],
+   "proven_in": [
+    "writing"
+   ],
+   "score": 1.0
+  },
+  "Qwen/Qwen3-Coder-30B-A3B-Instruct": {
+   "where": "kaggle:Qwen/Qwen3-Coder-30B-A3B-Instruct",
+   "divisions": [
+    "code",
+    "reasoning"
+   ],
+   "proven_in": [
+    "code"
+   ],
+   "score": 1.0
+  }
+ },
+ "credentials": [
+  {
+   "name": "GEMINI_API_KEY",
+   "type": "API key",
+   "where": "GitHub Actions secret; session environment",
+   "value": "not recorded"
+  },
+  {
+   "name": "GROQ_API_KEY",
+   "type": "API key",
+   "where": "GitHub Actions secret; session proxy",
+   "value": "not recorded"
+  },
+  {
+   "name": "OPENROUTER_API_KEY",
+   "type": "API key",
+   "where": "GitHub Actions secret; session proxy",
+   "value": "not recorded"
+  },
+  {
+   "name": "HF_TOKEN",
+   "type": "access token (write)",
+   "where": "GitHub Actions secret; session proxy",
+   "value": "not recorded"
+  },
+  {
+   "name": "KAGGLE_API_TOKEN",
+   "type": "API token",
+   "where": "GitHub Actions secret; session proxy",
+   "value": "not recorded"
+  },
+  {
+   "name": "MANUS_API_KEY",
+   "type": "API key",
+   "where": "GitHub Actions secret; session proxy",
+   "value": "not recorded"
+  },
+  {
+   "name": "ANTHROPIC_API_KEY",
+   "type": "API key",
+   "where": "referenced in code; presence unverified",
+   "value": "not recorded"
+  },
+  {
+   "name": "relay pairing secret",
+   "type": "shared secret",
+   "where": "derived for the phone relay (hive/relay.py)",
+   "value": "not recorded"
+  },
+  {
+   "name": "Identity vault secrets (TURNSTILE_SECRET, SETUP_CODE, IP_SALT)",
+   "type": "secrets",
+   "where": "not created (vault not deployed)",
+   "value": "not recorded"
+  }
+ ]
+}

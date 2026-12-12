@@ -167,11 +167,11 @@ def _release(request, design, html, rep, findings, verified, chosen, builds, ws,
         lines.append(f"- **{f.get('severity')}** {f['issue']} - {st}")
     lines += ["", "## How it was made", "",
               f"- Designers: {', '.join(a.name for a in team.designers)}; lead: {team.lead.name}",
-              f"- Competing builds: " + ", ".join(f"{k} (QA score {v['qa'].score})" for k, v in builds.items()),
+              "- Competing builds: " + ", ".join(f"{k} (QA score {v['qa'].score})" for k, v in builds.items()),
               f"- Selected: {chosen}",
               f"- Repairs accepted: {len(record.events('repair_accepted'))}, "
               f"rejected: {len(record.events('repair_rejected'))}",
-              f"- Minority opinions: " + ("; ".join(f"{m.get('agent')}: {m.get('opinion')}"
+              "- Minority opinions: " + ("; ".join(f"{m.get('agent')}: {m.get('opinion')}"
                                                   for m in design.get("minority_opinions", [])) or "none"),
               f"- Cost: ${budget.spent_usd:.4f} over {budget.calls} model calls, {budget.tokens} tokens",
               "", "## Not verified", "",

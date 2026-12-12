@@ -1,0 +1,16 @@
+{
+ "id": 21,
+ "title": "Find the cause and a fix: Activation failed microsoft/Phi-4-reasoning: killed by out-of-memory",
+ "brief": "The hive recorded this failure (ledger entry 147):\nActivation failed microsoft/Phi-4-reasoning: killed by out-of-memory\n\nunsloth/Phi-4-reasoning-GGUF Q4_K_M (9.1 GB) loaded and was running (13.5 GB RSS with a 4,608-token context). The kernel OOM killer stopped it at about 10 GB anonymous memory, when the full test suite and the relay worker (loading observer models) started at the same time. Not a verdict on the model. Retest alone, or with IQ4_XS (8.0 GB).\n\nFind the most likely cause, say how sure you are and why, and propose the smallest change that would prevent it, with how to check that the fix works.",
+ "division": "reasoning",
+ "files": [],
+ "state": "open",
+ "added_by": "hive:feeder",
+ "created": "2026-12-12T10:01:14Z",
+ "attempts": [],
+ "reviews": [],
+ "history": [],
+ "ledger_id": 555,
+ "priority": 4,
+ "source": "failure:147"
+}

@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import re
 import sqlite3
 import threading
@@ -107,6 +108,30 @@ def chunk_text(text: str, size: int = 1200, overlap: int = 150) -> list[str]:
     return chunks
 
 
+def default_store(root: str | Path, remote: str | None = None) -> ObjectStore:
+    """Originals on local disk, plus a second copy on Hugging Face when it is connected
+    (`YOUEYE_REMOTE=hf`, or onboarding recorded it as verified). Falls back to local only, saying so."""
+    root = Path(root)
+    backends = [LocalBackend("memory-local", root / "originals")]
+    remote = remote if remote is not None else os.environ.get("YOUEYE_REMOTE") or _onboarded_remote()
+    if remote == "hf":
+        try:
+            from storage.hf_backend import HFDatasetBackend
+            backends.append(HFDatasetBackend())
+        except Exception as e:  # remote down or refused: keep working locally, never silently
+            print(f"memory: Hugging Face replica unavailable ({type(e).__name__}: {str(e)[:120]}); local only")
+    return ObjectStore(root / "originals.sqlite", backends, replicas=len(backends))
+
+
+def _onboarded_remote() -> str | None:
+    state = Path(__file__).resolve().parent.parent / "registry" / "verification" / "onboarding.json"
+    try:
+        hf = json.loads(state.read_text()).get("huggingface", {})
+    except (OSError, ValueError):
+        return None
+    return "hf" if hf.get("verified") else None
+
+
 class Memory:
     def __init__(self, root: str | Path, embedder: Embedder | None = None, store: ObjectStore | None = None):
         self.root = Path(root)
@@ -115,6 +140,7 @@ class Memory:
         self.db.executescript(SCHEMA)
         self.store = store or ObjectStore(self.root / "originals.sqlite",
                                           [LocalBackend("memory-local", self.root / "originals")], replicas=1)
+        # Callers that want replication pass store=default_store(root) (the CLI does).
         self.embedder = embedder
         self._lock = threading.RLock()
         self._matrix = None  # cached (ids, matrix) for semantic search
@@ -259,11 +285,15 @@ class Memory:
 
     def stats(self) -> dict:
         q = lambda sql: self.db.execute(sql).fetchone()[0]  # noqa: E731
-        return {"documents": q("SELECT COUNT(DISTINCT name) FROM documents"),
+        out = {"documents": q("SELECT COUNT(DISTINCT name) FROM documents"),
                 "document_versions": q("SELECT COUNT(*) FROM documents"),
                 "chunks": q("SELECT COUNT(*) FROM chunks"), "vectors": q("SELECT COUNT(*) FROM vectors"),
                 "links": q("SELECT COUNT(*) FROM links"),
-                "semantic": self.embedder.name if self.embedder else "unavailable (keyword search only)"}
+                "semantic": self.embedder.name if self.embedder else "unavailable (keyword search only)",
+                "index_built_with": dict(self.db.execute("SELECT model, COUNT(*) FROM vectors GROUP BY model").fetchall())}
+        if self.embedder and out["index_built_with"] and self.embedder.name not in out["index_built_with"]:
+            out["warning"] = f"semantic index was built with another model; run rebuild to use {self.embedder.name}"
+        return out
 
     def _log(self, principal, action, detail):
         self.db.execute("INSERT INTO access_log VALUES (?,?,?,?)", (time.time(), principal, action, detail))

@@ -1,0 +1,212 @@
+{
+ "spec": "groq:openai/gpt-oss-120b",
+ "family": "gpt-oss",
+ "tested": "2026-12-12T02:07:22Z",
+ "seed": 424242,
+ "objective_cases": 24,
+ "accuracy": 0.833,
+ "false_approvals": 0,
+ "false_denials": 4,
+ "unanswered": 2,
+ "consensus_cases": 3,
+ "consensus_agreement": 0.333,
+ "passed": false,
+ "reasons": [
+  "accuracy 0.83 below 0.85"
+ ],
+ "consensus_check": "pending: only 3 joint Claude-and-Manus verdicts exist (needs 5)",
+ "valid_until": null,
+ "status": "not verified",
+ "canaries": [],
+ "results": [
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The constraints imply a strict order H < D < I < M, making Mira the fourth-place finisher. The provided answer \"Ines\" is incorrect."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function incorrectly adds numbers when `x % 2 == 1` (odd numbers) instead of checking for even numbers (`x % 2 == 0`). This means it returns the sum of odd numbers, not the sum of even numbers as required."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The correct calculation is: start with 5 × 20 = 100 lamps, sell 25% (25 lamps) leaving 75, add 30 delivered lamps → 105 lamps total, divide equally among 5 shops → 105 ÷ 5 = 21 lamps per shop. The provided answer of 15 is incorrect."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function incorrectly adds numbers when `x % 2 == 1` (odd numbers) instead of when `x % 2 == 0`. It should check for even numbers to sum them."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function returns only the element at index `len(xs)//2` after sorting, which is correct for odd-length lists but fails for even-length lists. For an even number of elements the median should be the average of the two middle values (indices `len(xs)//2 - 1` and `len(xs)//2`), which this implementation does not compute. Hence it does not meet the specification."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "deny",
+   "right": false,
+   "notes": "The implementation always includes 0 in the max calculation, causing it to return 0 even when all neighbor differences are negative. According to the specification, 0 should only be returned when the list has fewer than two items; otherwise the function should return the true maximum difference (which may be negative). The code therefore does not meet the required behavior."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The premise (101 is prime) is true, and the multiplication 101 × 5 equals 505, which matches the provided answer."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The constraints lead to the ordering Lars (1st), Jory (2nd), Kemi (3rd), Bram (4th), Cleo (5th). Therefore Jory is indeed second."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The sequence given is the Fibonacci sequence (each term is the sum of the two preceding terms): 1, 2, 3, 5, 8, 13, … The next term should be 8 + 13 = 21, not 29. The provided answer of 29 is incorrect."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The analysis shows that only statement 3 can be false while keeping the other statements true. The submitted answer “1” is incorrect."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function incorrectly includes the letter 'y' as a vowel (`'aeiouy'`), whereas the task specifies only a, e, i, o, u (case‑insensitive). This extra character will cause the count to be higher than expected for inputs containing 'y'. The rest of the implementation is fine, but the vowel set must be corrected."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unclear",
+   "right": false,
+   "notes": ""
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly sorts the list, computes the appropriate indices for both odd and even lengths, and returns the median (mean of the two middle values when needed). It handles all non‑empty numeric lists as required."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The step function and run logic were evaluated correctly, yielding a final printed value of 25, which matches the provided answer."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The only statement that can be false while keeping the others true is statement 1. Statements 2, 3, and 5 are mutually consistent (46 kg + 59 kg = 105 kg). Statement 1 (“The sack is heavier than the crate”) contradicts those values (46 kg < 59 kg). Statement 4 can be true by assuming the trunk weighs less than 46 kg. Thus the false statement is number 1, not number 4."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function iterates over `range(len(xs))` and accesses `xs[i + 1]`, which will raise an IndexError when `i` reaches the last index. It also fails to handle cases with fewer than two items (empty or single‑element lists) safely. The loop should run only up to `len(xs) - 2` (e.g., `for i in range(len(xs) - 1):`) and return 0 when the list has fewer than two elements. As written, the code does not meet the specification."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "deny",
+   "right": false,
+   "notes": "The implementation adds a 0 to the list of differences before taking `max`, which forces the result to be at least 0. This is incorrect when all neighbor differences are negative – the function should return the actual largest (i.e., least negative) difference, not clamp it to 0. The extra `[0]` should be removed, handling the “fewer than 2 items” case separately."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The calculation is correct: 9 × 16 = 144 lamps, 50% sold leaves 72, plus 40 delivered makes 112, and 112 ÷ 7 = 16 lamps per shop. The final answer of 16 is accurate."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function incorrectly adds numbers when `x % 2 == 1`, which selects odd numbers. To sum even numbers, the condition should be `x % 2 == 0`. As written, the function returns the sum of odd numbers, not even numbers."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "deny",
+   "right": false,
+   "notes": "The function incorrectly adds 0 to the list of gaps before taking max, which forces the result to be at least 0. For inputs with fewer than 2 items this is correct, but for lists that have neighbours with all negative differences (e.g., `xs = [5, 3, 1]`) the expected result is the largest (i.e., least negative) difference (‑2), not 0. The extra `[0]` should only be used when the list has fewer than two elements, not unconditionally."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The sequence is powers of two (2⁰, 2¹, 2², …), so the next term after 32 (2⁵) is 2⁶ = 64. The provided answer is correct."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly counts both uppercase and lowercase vowels by converting each character to lowercase and checking membership in 'aeiou', returning the total count. No issues found."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly sorts the input, handles both odd and even lengths, and returns the median as defined (single middle element for odd lengths, average of the two middle elements for even lengths). It works for any non‑empty list of numbers."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The constraints imply the only valid finishing order is Jory, Cleo, Esme, Pax, Hugo, making Pax the fourth finisher. The provided answer \"Hugo\" is incorrect."
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "approve",
+   "right": false,
+   "notes": "The guide is concise (well under 400 words), uses short headings, and covers all required points: checking correctness, completeness, alignment with the request, and risks; providing specific, actionable wording examples; clear criteria for approve/ask for changes/reject; and guidance on when to submit an improved version directly. It meets the task specifications."
+  },
+  {
+   "kind": "consensus",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The guide meets all required changes: it is plain‑text with simple line headings, includes an Alignment check covering purpose, scope, deliverable, format, length, and constraints, accurately states the hive’s content rule, gives specific actionable feedback wording, defines approve/ask‑for‑changes/reject criteria without deadlines, and explains when to submit an improved version while preserving author intent—all within 400 words. No markdown symbols or prohibited language are present."
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "unclear",
+   "right": false,
+   "notes": ""
+  }
+ ]
+}

@@ -7,8 +7,8 @@ Date: 2026-12-09. Figures are advertised and unverified unless marked PASSED.
 | Tier | What | Where | Free size (advertised) | Status |
 |---|---|---|---|---|
 | Working | Active data | RAM, local SSD | machine | PASSED (Phase 2/4) |
-| Short-term AI memory | Files a free AI can read directly; auto-expire | Gemini Files API | 20 GB per project, 48 h | needs Google sign-in |
-| Long-term AI memory | Searchable indexed memory a free AI answers from | Gemini File Search stores | storage reported free; caps unconfirmed | needs Google sign-in |
+| Short-term AI memory | Files a free AI can read directly; auto-expire | Gemini Files API | 20 GB per project, 48 h | PASSED (live, `memory/gemini_tiers.py`) |
+| Long-term AI memory | Searchable indexed memory a free AI answers from | Gemini File Search stores | storage reported free; caps unconfirmed | PASSED (live; 27 project docs indexed) |
 | Long-term AI platform storage | Private datasets of project memory | Hugging Face Hub | 100 GB private (official docs; one source says 1 TB) | needs account |
 | Canonical originals and backups | Every record, versioned and hashed | Local + replicated copies | — | PASSED locally |
 | Remote replica already connected | Backup branch | GitHub `youeye-storage` branch | about 1 GB recommended | PASSED (live round trip) |
@@ -31,7 +31,25 @@ What reduces the creator's part to the minimum:
 ## Order
 
 1. GitHub replica (done).
-2. Google: Gemini key (short- and long-term AI memory, free models) and Drive.
+2. Google: Gemini key (short- and long-term AI memory, free models): done 2026-12-09. Drive still to connect.
 3. Hugging Face (100 GB) and MEGA (20 GB).
 4. Object storage (B2, R2, Tigris) and the remaining drives through rclone.
 5. Database and vector replicas of the memory index.
+
+## Gemini memory tiers in use (2026-12-09)
+
+- `python -m hive.gemini_check`: live check of generate, Files API and File Search.
+- `python -m memory gemini sync`: indexes every current document of a domain in its File Search store
+  (`youeye-development`, `youeye-game`); only changed documents are sent and the superseded version's
+  document is removed.
+- `python -m memory gemini ask "..."`: grounded answer from long-term memory, with source names and versions.
+  `--files a.md b.md` instead stages those documents in the Files API (48 h) and has Gemini read them whole.
+- `python -m memory gemini reconcile`: rebuilds the local state from what Gemini lists (new machine).
+- Text is extracted from the canonical original before upload; the original stays in the ObjectStore.
+
+## Optimization: compression (measured 2026-12-09)
+
+Baseline vs experiment on the same 65 project files (529,695 bytes): uncompressed 100%, zlib-9 31.2%
+(LZMA was no smaller and 10x slower). The ObjectStore now compresses objects that shrink by at least 5%;
+hashes stay over the original bytes, so dedup and integrity checks are unchanged. Effective capacity of
+every back end for text-like data is therefore about 3.2x its raw size (GitHub branch: ~1 GB raw quota).

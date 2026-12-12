@@ -1,0 +1,14 @@
+{
+ "gguf": {
+  "passes": 2,
+  "tries": 2
+ },
+ "image-sequential": {
+  "passes": 1,
+  "tries": 2
+ },
+ "transformers": {
+  "passes": 3,
+  "tries": 7
+ }
+}

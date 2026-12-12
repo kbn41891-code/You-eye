@@ -1,0 +1,75 @@
+[
+ {
+  "version": 1,
+  "foundation": "HuggingFaceTB/SmolLM3-3B",
+  "adapter": null,
+  "lessons": 9,
+  "sft": 7,
+  "pairs": 6,
+  "metrics": null,
+  "minutes": 2.0,
+  "status": "error",
+  "kaggle": "https://www.kaggle.com/code/korynewman/youeye-apprentice-train-v1",
+  "sources": [
+   91,
+   113,
+   115,
+   116,
+   129,
+   154,
+   166
+  ]
+ },
+ {
+  "version": 2,
+  "foundation": "HuggingFaceTB/SmolLM3-3B",
+  "adapter": null,
+  "lessons": 9,
+  "sft": 7,
+  "pairs": 6,
+  "metrics": null,
+  "minutes": 4.7,
+  "status": "error",
+  "kaggle": "https://www.kaggle.com/code/korynewman/youeye-apprentice-train-v2",
+  "sources": [
+   91,
+   113,
+   115,
+   116,
+   129,
+   154,
+   166
+  ]
+ },
+ {
+  "version": 3,
+  "foundation": "HuggingFaceTB/SmolLM3-3B",
+  "adapter": "/root/models/youeye-apprentice/apprentice-v3-lora.gguf",
+  "lessons": 9,
+  "sft": 7,
+  "pairs": 6,
+  "metrics": {
+   "sft": {
+    "train_loss": 2.0948,
+    "epochs": 3
+   },
+   "dpo": {
+    "train_loss": 0.5297,
+    "epochs": 2
+   },
+   "gguf": "ok"
+  },
+  "minutes": 6.8,
+  "status": "complete",
+  "kaggle": "https://www.kaggle.com/code/korynewman/youeye-apprentice-train-v3",
+  "sources": [
+   91,
+   113,
+   115,
+   116,
+   129,
+   154,
+   166
+  ]
+ }
+]

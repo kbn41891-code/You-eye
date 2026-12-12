@@ -12,7 +12,8 @@
     - {type: hosted_paid, connection: api}
   hardware: hosted
   license: {reported: "Google API terms", commercial_use: conditional}
-  verification: {status: unverified, last_checked: null, evidence: null}
+  verification: {status: passed, last_checked: 2026-12-09, evidence: "python -m hive.gemini_check (live generate, Files API and File Search round trips with the creator's key); hive/gemini_provider.py"}
+  notes: "Native google-genai SDK (API v1beta). Full live inventory 2026-12-09 in registry/verification/pool-latest.json (python -m hive.pool check): 72 models listed; free and PASSED: 13 text (gemini-4-hydrogen, 3.8/3.7/3.6/3.5-flash, 3-flash-preview, flash-latest, 3.5/3.1-flash-lite, flash-lite-latest, gemma-4-31b-it, gemma-4-26b-a4b-it), 3 embedding, 4 text-to-speech. Not on the free tier (limit 0): all image (incl. nano-banana), Lyria music, pro and omni models, gemini-4-carbon/neon. Free quotas are per model; gemini-4-hydrogen allows 20 requests/day."
 
 - id: groq
   name: Groq

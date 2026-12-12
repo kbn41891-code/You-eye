@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Command Deck</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#0b1020;color:#edf2ff}
+body{margin:0;padding:20px 16px 40px;max-width:760px;margin-inline:auto}
+h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.15rem;margin:0 0 8px}.muted{color:#aab6d3}
+.panel{background:#151e35;border:1px solid #344365;border-radius:14px;padding:16px;margin:16px 0}
+button{background:#4169e1;color:#fff;border:0;border-radius:10px;padding:12px 16px;font-weight:700;font-size:1rem;margin:6px 6px 6px 0}
+button.stop{background:#c0392b}button.quiet{background:#2a3657}button:disabled{opacity:.5}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080d19;padding:12px;border-radius:8px;max-height:320px;overflow:auto;font-size:.8rem}
+.status{font-weight:600}
+select,input{width:100%;box-sizing:border-box;background:#080d19;color:#edf2ff;border:1px solid #344365;border-radius:8px;padding:10px;font-size:1rem;margin:6px 0}
+.ok{color:#7ee2a8}.warn{color:#ffcf6b}
+#log{font-family:ui-monospace,monospace}
+.line{padding:4px 0;border-bottom:1px solid #1e2945}.t{color:#7f8db0;margin-right:6px}
+</style>
+</head>
+<body>
+<h1>Command Deck</h1>
+<p class="muted" id="ver">Phone app</p>
+<p class="status" id="status">Ready</p>
+
+<div class="panel">
+<h2>X-Ray</h2>
+<p class="muted">Shows what an app is built from: its permissions, screens, background services, the code libraries and companies inside it (ads, analytics, frameworks), native code and its signing key. Only for apps you own or may inspect. The original source code is not on the phone; for a full decompile, save the APK and use the Colab script.</p>
+<button id="xray" class="quiet">Save Colab X-Ray script</button>
+<select id="apps"><option value="">Pick an app on this phone…</option></select>
+<button id="xrayApp">X-Ray this app</button>
+<button id="saveApk" class="quiet">Save its APK</button>
+<input id="url" type="url" placeholder="https://… website address">
+<button id="xrayUrl">X-Ray this website</button>
+<p class="muted">Tip: in Chrome, tap Share → Command Deck to X-Ray the page you are on. In Files, open or share an APK with Command Deck to X-Ray it.</p>
+<h2>Report</h2>
+<pre id="report">No X-Ray yet.</pre>
+<button id="saveReport">Save report</button>
+</div>
+
+<div class="panel">
+<h2>Floating bubble</h2>
+<p class="muted">A small round "X" button that stays on top of every app. Tap it to record the screen or X-Ray the app you are looking at. Drag it anywhere.</p>
+<p id="perm"></p>
+<button id="bubbleOn">Show bubble</button>
+<button id="bubbleOff" class="quiet">Hide bubble</button>
+<button id="usage" class="quiet">Allow Usage access</button>
+</div>
+
+<div class="panel">
+<h2>Screen recording</h2>
+<p class="muted">Android asks you every time before anything is recorded. The whole screen is recorded with no sound, saved to Movies/Command Deck. While it records, every app you open is X-Rayed and added to the live log below (needs Usage access).</p>
+<button id="record">● Start recording</button>
+<button id="stop" class="stop" disabled>■ Stop and save</button>
+</div>
+
+<div class="panel">
+<h2>Live log</h2>
+<p class="muted">Newest first. Kept only on this phone.</p>
+<button id="export">Export log</button>
+<button id="clear" class="quiet">Clear log</button>
+<div id="log">Nothing yet.</div>
+</div>
+
+<script>
+const D = window.Deck;
+const $ = s => document.querySelector(s);
+const WORDS = {screen_capture_started:'Recording started', screen_capture_stopped:'Recording saved', screen_capture_denied:'Recording declined',
+  screen_capture_failed:'Recording failed', xray:'X-Ray', on_screen:'On screen', xray_failed:'X-Ray failed', xray_live_off:'Live X-Ray off',
+  xray_report_saved:'Report saved', apk_saved:'APK saved', xray_script_saved:'Colab script saved', test_log_exported:'Log exported'};
+function esc(t){ return String(t).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function detail(d){
+  if(d===null||d===undefined) return '';
+  if(typeof d==='string') return d;
+  if(d.width) return d.width+'×'+d.height+(d.seconds!==undefined?' · '+d.seconds+' s':'')+(d.file?' · '+d.file:'');
+  return Object.entries(d).map(([k,v])=>k.replace(/_/g,' ')+': '+v).join(' · ');
+}
+let appsLoaded=false;
+function loadApps(){
+  if(appsLoaded||!D) return; appsLoaded=true;
+  let list=[]; try{ list=JSON.parse(D.apps()); }catch(e){}
+  const sel=$('#apps');
+  for(const a of list){ const o=document.createElement('option'); o.value=a.package; o.textContent=a.name+'  ('+a.package+')'; sel.appendChild(o); }
+}
+function refresh(){
+  if(!D){ $('#status').textContent='Open this page inside the Command Deck app.'; return; }
+  let st={}; try{ st=JSON.parse(D.state()); }catch(e){}
+  $('#ver').textContent = 'Phone app ' + (st.version||'');
+  $('#status').textContent = st.status || 'Ready';
+  $('#record').disabled = !!st.recording;
+  $('#stop').disabled = !st.recording;
+  const p=[];
+  p.push(st.overlay_allowed?'<span class="ok">✓ Display over other apps: on</span>':'<span class="warn">• Display over other apps: off (Show bubble opens the switch)</span>');
+  p.push(st.usage_allowed?'<span class="ok">✓ Usage access: on (X-Ray sees which app is in front)</span>':'<span class="warn">• Usage access: off (needed to X-Ray the app on screen)</span>');
+  p.push(st.bubble?'<span class="ok">✓ Bubble is showing</span>':'Bubble is hidden');
+  $('#perm').innerHTML=p.join('<br>');
+  $('#usage').style.display = st.usage_allowed ? 'none' : '';
+  $('#report').textContent = st.report || 'No X-Ray yet.';
+  $('#saveReport').disabled = !st.report;
+  let log=[]; try{ log=JSON.parse(st.log||'[]'); }catch(e){}
+  $('#log').innerHTML = log.length ? log.slice().reverse().map(e =>
+    '<div class="line"><span class="t">'+esc((e.time||'').replace('T',' ').slice(5,19))+'</span><b>'+esc(WORDS[e.type]||e.type)+'</b> '+esc(detail(e.details))+'</div>').join('') : 'Nothing yet.';
+  loadApps();
+}
+window.deckRefresh = refresh;
+$('#record').onclick = () => D && D.record();
+$('#stop').onclick = () => D && D.stop();
+$('#bubbleOn').onclick = () => D && D.bubbleOn();
+$('#bubbleOff').onclick = () => D && D.bubbleOff();
+$('#usage').onclick = () => D && D.allowUsage();
+$('#xrayApp').onclick = () => { const p=$('#apps').value; if(D&&p){ $('#status').textContent='X-Raying…'; D.xrayApp(p);} };
+$('#saveApk').onclick = () => { const p=$('#apps').value||(JSON.parse(D.state()).report_package); if(D&&p) D.saveApk(p); };
+$('#xrayUrl').onclick = () => { let u=$('#url').value.trim(); if(!u) return; if(!/^https?:\/\//i.test(u)) u='https://'+u; $('#status').textContent='X-Raying '+u+'…'; D && D.xrayUrl(u); };
+$('#saveReport').onclick = () => D && D.saveReport();
+$('#xray').onclick = () => D && D.saveXray();
+$('#export').onclick = () => D && D.exportLog();
+$('#clear').onclick = () => { if (D && confirm('Clear the log on this phone?')) D.clearLog(); };
+refresh();
+</script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+{
+ "audit_id": "HIVE-AUDIT-2026-12-12-F2",
+ "findings": [
+  {
+   "id": "G1",
+   "problem": "Runner cannot authenticate to Kaggle (401)",
+   "since": "every pass",
+   "consequence": "lab-002 s1 finished but is never collected; no unattended training or lab",
+   "status": "OPEN",
+   "evidence": "#481, #515, E09",
+   "severity": "high",
+   "audit": "HIVE-AUDIT-2026-12-12-F2"
+  },
+  {
+   "id": "G2",
+   "problem": "Runner's Manus key invalid (401)",
+   "since": "ledger #314 onward",
+   "consequence": "Manus duty (independent audit, reviews) cannot run unattended; autonomous final review impossible",
+   "status": "OPEN (creator action)",
+   "evidence": "#515",
+   "severity": "high",
+   "audit": "HIVE-AUDIT-2026-12-12-F2"
+  },
+  {
+   "id": "G3",
+   "problem": "Manus audit attempt 1 failed: out of usable credits after 55, plus internal error 10091",
+   "since": "01:33 UTC",
+   "consequence": "No independent audit by Manus yet",
+   "status": "OPEN",
+   "evidence": "ATTEMPT-1.md",
+   "severity": "high",
+   "audit": "HIVE-AUDIT-2026-12-12-F2"
+  },
+  {
+   "id": "G4",
+   "problem": "Approval backlog: 15 work tasks plus 2 upgrades waiting",
+   "since": "growing",
+   "consequence": "Finished work has no effect; the feeder keeps adding",
+   "status": "OPEN",
+   "evidence": "E04, inbox notice",
+   "severity": "high",
+   "audit": "HIVE-AUDIT-2026-12-12-F2"
+  },
+  {
+   "id": "G5",
+   "problem": "Checker pool too narrow: 2 verified (2 families), both served by Groq",
+   "since": "03:09 UTC",
+   "consequence": "Meets the 2-family rule, but one provider outage removes both; with Manus unavailable (G2), no autonomous review can run",
+   "status": "OPEN",
+   "evidence": "E13",
+   "severity": "medium",
+   "audit": "HIVE-AUDIT-2026-12-12-F2"
+  },
+  {
+   "id": "G6",
+   "problem": "Checker test counts \"unavailable\" as wrong (gemini-3-flash-preview: 25 of 27 unavailable \u2192 \"accuracy 0.042\")",
+   "since": "06:22 UTC",
+   "consequence": "Misleading record; a good model can be marked unreliable for a quota problem",
+   "status": "OPEN (design flaw)",
+   "evidence": "#514",
+   "severity": "medium",
+   "audit": "HIVE-AUDIT-2026-12-12-F2"
+  },
+  {
+   "id": "G7",
+   "problem": "No model-weight improvement shown; apprentice tests use 12 items",
+   "since": "\u2013",
+   "consequence": "Cannot tell real effects from noise",
+   "status": "OPEN",
+   "evidence": "D",
+   "severity": "high",
+   "audit": "HIVE-AUDIT-2026-12-12-F2"
+  },
+  {
+   "id": "G8",
+   "problem": "Ledger fork (runner vs session)",
+   "since": "12-12 night",
+   "consequence": "Repaired by graft, no loss; the cause (writing without the lock) is not prevented by code",
+   "status": "REPAIRED, root cause OPEN",
+   "evidence": "E03, #492, #496\u2013#499",
+   "severity": "medium",
+   "audit": "HIVE-AUDIT-2026-12-12-F2"
+  },
+  {
+   "id": "G9",
+   "problem": "Preflight uses seeded costs; the job cost log is empty; only teacher try-outs use it",
+   "since": "12-12",
+   "consequence": "Over-commitment is still possible in tests, lab and work",
+   "status": "PARTIAL",
+   "evidence": "E13",
+   "severity": "medium",
+   "audit": "HIVE-AUDIT-2026-12-12-F2"
+  },
+  {
+   "id": "G10",
+   "problem": "Stale resource warning \"kaggle-gpu expired 2026-12-12T00:00\" every pass; the live quota says it renews 12-19",
+   "since": "every pass",
+   "consequence": "Noise in warnings; real expiries could be ignored",
+   "status": "OPEN",
+   "evidence": "E09, #515",
+   "severity": "low",
+   "audit": "HIVE-AUDIT-2026-12-12-F2"
+  },
+  {
+   "id": "G11",
+   "problem": "Runner schedule late or skipped (00:47 skipped, 02:30 1 h 43 min late)",
+   "since": "GitHub behaviour",
+   "consequence": "Fewer passes than planned; no alert",
+   "status": "OPEN",
+   "evidence": "E05",
+   "severity": "medium",
+   "audit": "HIVE-AUDIT-2026-12-12-F2"
+  },
+  {
+   "id": "G12",
+   "problem": "No alert when a pass is skipped or a step fails on every pass",
+   "since": "\u2013",
+   "consequence": "Silent degradation (the lab error repeated twice unnoticed)",
+   "status": "OPEN",
+   "evidence": "E05",
+   "severity": "medium",
+   "audit": "HIVE-AUDIT-2026-12-12-F2"
+  },
+  {
+   "id": "G13",
+   "problem": "Teachers: 0 assigned after 2 try-outs (1 withdrawn, 1 inconclusive)",
+   "since": "12-11",
+   "consequence": "Daily lessons don't run",
+   "status": "OPEN",
+   "evidence": "registry/teachers",
+   "severity": "medium",
+   "audit": "HIVE-AUDIT-2026-12-12-F2"
+  },
+  {
+   "id": "G14",
+   "problem": "lab-001 broken (merge of different bases)",
+   "since": "12-11",
+   "consequence": "Lineage rule added; no lab success yet",
+   "status": "CLOSED with lesson",
+   "evidence": "E04",
+   "severity": "low",
+   "audit": "HIVE-AUDIT-2026-12-12-F2"
+  },
+  {
+   "id": "G15",
+   "problem": "Semantic memory not written for 14 h",
+   "since": "12-11 17:02",
+   "consequence": "Work results don't reach retrieval",
+   "status": "OPEN",
+   "evidence": "E11",
+   "severity": "low",
+   "audit": "HIVE-AUDIT-2026-12-12-F2"
+  },
+  {
+   "id": "G16",
+   "problem": "Cloud pool check 3 days old",
+   "since": "12-09",
+   "consequence": "Unavailable models found only by failing",
+   "status": "OPEN",
+   "evidence": "E07",
+   "severity": "low",
+   "audit": "HIVE-AUDIT-2026-12-12-F2"
+  },
+  {
+   "id": "G17",
+   "problem": "Local models only on the session disk (41 GB, disk 89% full)",
+   "since": "\u2013",
+   "consequence": "11 members disappear when no session runs",
+   "status": "OPEN",
+   "evidence": "E09",
+   "severity": "medium",
+   "audit": "HIVE-AUDIT-2026-12-12-F2"
+  },
+  {
+   "id": "G18",
+   "problem": "131 lint findings (was 119); 9 modules without a named test",
+   "since": "\u2013",
+   "consequence": "Debt growing with features",
+   "status": "OPEN",
+   "evidence": "E01",
+   "severity": "low",
+   "audit": "HIVE-AUDIT-2026-12-12-F2"
+  },
+  {
+   "id": "G19",
+   "problem": "Upgrades: 0 of 4 merged (2 denied, 2 \"tested\")",
+   "since": "12-10",
+   "consequence": "The hive has not improved its own code",
+   "status": "OPEN",
+   "evidence": "E04",
+   "severity": "medium",
+   "audit": "HIVE-AUDIT-2026-12-12-F2"
+  },
+  {
+   "id": "G20",
+   "problem": "Android build 6 of 20 failed",
+   "since": "12-11",
+   "consequence": "Fixed by later builds",
+   "status": "CLOSED",
+   "evidence": "E02",
+   "severity": "low",
+   "audit": "HIVE-AUDIT-2026-12-12-F2"
+  },
+  {
+   "id": "G21",
+   "problem": "Scheduled-test result file lacks the `phone` field (publish result not stored, though the Space commit proves it published)",
+   "since": "05:38",
+   "consequence": "Can't audit the publish from the record alone",
+   "status": "OPEN (minor)",
+   "evidence": "evals.py run(): `rec[\"phone\"]` is set after the save",
+   "severity": "low",
+   "audit": "HIVE-AUDIT-2026-12-12-F2"
+  },
+  {
+   "id": "G22",
+   "problem": "Apprentice training data never checked for label noise or overfitting (7 SFT examples)",
+   "since": "\u2013",
+   "consequence": "A null or negative result can't be interpreted",
+   "status": "OPEN (from council D3)",
+   "evidence": "H \u00a73",
+   "severity": "medium",
+   "audit": "HIVE-AUDIT-2026-12-12-F2"
+  },
+  {
+   "id": "G23",
+   "problem": "Grafting renumbers ledger references; systems that cached old numbers were not checked",
+   "since": "12-12",
+   "consequence": "Possible stale references",
+   "status": "OPEN (council D5)",
+   "evidence": "H \u00a73",
+   "severity": "low",
+   "audit": "HIVE-AUDIT-2026-12-12-F2"
+  },
+  {
+   "id": "G24",
+   "problem": "Runner outbound network traffic not monitored; GitHub runners have open internet",
+   "since": "\u2013",
+   "consequence": "Exfiltration risk unmeasured",
+   "status": "UNKNOWN (council D8)",
+   "evidence": "H \u00a73",
+   "severity": "medium",
+   "audit": "HIVE-AUDIT-2026-12-12-F2"
+  },
+  {
+   "id": "G25",
+   "problem": "No unit economics (calls, minutes and quota per task); \u22482.8 runner minutes per finished task tonight is the only figure",
+   "since": "\u2013",
+   "consequence": "Can't plan capacity",
+   "status": "OPEN (council D10)",
+   "evidence": "H \u00a73",
+   "severity": "low",
+   "audit": "HIVE-AUDIT-2026-12-12-F2"
+  }
+ ]
+}

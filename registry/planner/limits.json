@@ -1,0 +1,22 @@
+{
+ "groq:allam-2-7b": {
+  "request_tokens": 6000,
+  "requests_per_day": 7000,
+  "source": "measured from the provider's rate-limit headers 2026-12-11 07:25 UTC"
+ },
+ "groq:openai/gpt-oss-120b": {
+  "request_tokens": 8000,
+  "requests_per_day": 1000,
+  "source": "measured from the provider's rate-limit headers 2026-12-11 07:25 UTC"
+ },
+ "groq:openai/gpt-oss-20b": {
+  "request_tokens": 8000,
+  "requests_per_day": 1000,
+  "source": "measured from the provider's rate-limit headers 2026-12-11 07:25 UTC"
+ },
+ "groq:qwen/qwen3.8-27b": {
+  "request_tokens": 8000,
+  "requests_per_day": 1000,
+  "source": "measured from the provider's rate-limit headers 2026-12-11 07:25 UTC"
+ }
+}

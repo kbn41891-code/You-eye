@@ -1,0 +1,15 @@
+{
+ "teachers": [],
+ "status": "no teachers until a sound tryout",
+ "history": [
+  {
+   "teachers": [
+    "openrouter:recursive/flint-v1.1:free",
+    "groq:openai/gpt-oss-20b"
+   ],
+   "since": "2026-12-11T23:38:19+00:00",
+   "evidence": "registry/teachers/tryouts/2026-12-11T2252.json",
+   "withdrawn": "2026-12-11: the tryout's leak check counted hints that only repeated numbers or names from the question as leaks, and a teacher with 1 checked answer of its own was ranked first; too few wrong answers (11) to tell teachers apart. No lessons were given."
+  }
+ ]
+}

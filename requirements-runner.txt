@@ -1,0 +1,8 @@
+# What the scheduled runner (.github/workflows/hive-runner.yml) needs. Cloud models only: no local
+# model runtimes, no GPU libraries. Versions match the development container (2026-12-10).
+huggingface_hub==2.6.0
+google-genai==3.8.0
+numpy==2.5.3
+cryptography==50.0.1
+pytest==9.1.1
+ruff==0.16.9

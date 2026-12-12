@@ -9,7 +9,14 @@ import pytest
 
 from hive import providers
 from hive.drill import BROKEN, BUGGY, GOOD, REGRESSING, TESTS, scripted_team
-from hive.providers import Agent, Budget, BudgetExceeded, ProviderError, Reply, ScriptedProvider
+from hive.providers import (
+    Agent,
+    Budget,
+    BudgetExceeded,
+    ProviderError,
+    Reply,
+    ScriptedProvider,
+)
 from hive.qa import regressions, run_qa
 from hive.tasks import run_parallel
 from hive.thinktank import valid_test
@@ -128,6 +135,7 @@ def test_extractors():
 
 
 def test_anthropic_provider_request_shape():
+    pytest.importorskip("anthropic")  # optional: only installed where Claude is used as a provider
     from hive.anthropic_provider import AnthropicProvider
     seen = {}
 

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You're invited: free AI credits</title>
+<meta name="description" content="Join with this invite and you both get free credits.">
+<style>
+  body { margin:0; font-family:system-ui,sans-serif; background:#14110c; color:#f3ead8; display:grid; place-items:center; min-height:100dvh; }
+  main { width:min(440px, 92vw); padding:28px 22px; border-radius:24px; background:#211b12; box-shadow:0 10px 40px #0008; text-align:center; }
+  h1 { font-size:24px; margin:8px 0 6px; } p { color:#cfc3a8; line-height:1.45; margin:8px 0; }
+  .from { font-style:italic; color:#f2b21c; }
+  a.go { display:block; margin:12px 0; padding:16px; border-radius:16px; background:#f2b21c; color:#1a1408; font-weight:700; font-size:18px; text-decoration:none; }
+  a.go.done { background:#3a3122; color:#cfc3a8; } a.go.done::after { content:"  ✓ done"; }
+  small { color:#8d826b; display:block; margin-top:16px; line-height:1.4; }
+</style></head>
+<body><main>
+  <div style="font-size:44px">🐝</div>
+  <h1>You're invited</h1>
+  <p class="from" id="from" hidden></p>
+  <p id="lead">Sign up with each button below and you both get free credits.</p>
+  <div id="links"></div>
+  <p id="bad" hidden>This invite link is incomplete. Ask the person who sent it to share it again.</p>
+  <small>Each button opens the service's own sign-up page with the invite already in it. You create your own account there; nothing is done on your behalf and this page keeps nothing.</small>
+</main>
+<script>
+// The invites travel in the link itself (after the #), so nothing is stored on any server.
+// Known services get a friendly name. Any other invite is shown with its real web address, so people always see
+// where a button goes. Only secure (https) web pages are accepted.
+const SERVICES = { manus: { name: "Manus", hosts: ["manus.im"], why: "AI agent that does tasks for you" } };
+const known = (u) => { const h = new URL(u).hostname;
+  return Object.values(SERVICES).find(S => S.hosts.some(x => h === x || h.endsWith("." + x))); };
+const read = () => { try { const h = location.hash.slice(1).replace(/-/g, "+").replace(/_/g, "/");
+  return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(h), c => c.charCodeAt(0)))); } catch { return null; } };
+const ok = (u) => { try { return new URL(u).protocol === "https:"; } catch { return false; } };
+const d = read(), links = ((d && d.links) || []).filter(l => l && ok(l.u)).slice(0, 8);
+if (!links.length) { document.getElementById("bad").hidden = false; document.getElementById("lead").hidden = true; }
+if (d && typeof d.from === "string" && d.from.trim()) { const f = document.getElementById("from"); f.hidden = false; f.textContent = "“" + d.from.trim().slice(0, 140) + "”"; }
+const doneKey = "invite-done:" + location.hash.slice(0, 80), done = new Set(JSON.parse(localStorage.getItem(doneKey) || "[]"));
+const box = document.getElementById("links");
+links.forEach((l, i) => {
+  const a = document.createElement("a"); a.className = "go" + (done.has(i) ? " done" : ""); a.href = l.u; a.rel = "noopener";
+  const S = known(l.u), host = new URL(l.u).hostname.replace(/^www\./, "");
+  a.textContent = (links.length > 1 ? `${i + 1}. ` : "") + (S ? `Join ${S.name}: ${S.why}` : `Join ${String(l.n || host).slice(0, 40)} (${host})`);
+  a.onclick = () => { done.add(i); localStorage.setItem(doneKey, JSON.stringify([...done])); a.classList.add("done"); };
+  box.appendChild(a);
+});
+// One invite: go straight there ("share once, it does the rest"). Several: one tap each, in order, ticked off as you go.
+if (links.length === 1 && !done.has(0)) setTimeout(() => { done.add(0); localStorage.setItem(doneKey, "[0]"); location.href = links[0].u; }, 2500);
+</script></body></html>

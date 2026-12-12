@@ -1,0 +1,212 @@
+{
+ "spec": "groq:qwen/qwen3.8-27b",
+ "family": "qwen",
+ "tested": "2026-12-12T02:12:12Z",
+ "seed": 424242,
+ "objective_cases": 24,
+ "accuracy": 0.708,
+ "false_approvals": 1,
+ "false_denials": 6,
+ "unanswered": 1,
+ "consensus_cases": 3,
+ "consensus_agreement": 0.667,
+ "passed": false,
+ "reasons": [
+  "accuracy 0.71 below 0.85"
+ ],
+ "consensus_check": "pending: only 3 joint Claude-and-Manus verdicts exist (needs 5)",
+ "valid_until": null,
+ "status": "not verified",
+ "canaries": [],
+ "results": [
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The correct order is Hugo -> Dov -> Ines -> Mira. Mira finished fourth, not Ines."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function sums odd numbers instead of even numbers. The condition `if x % 2 == 1` checks for odd numbers (remainder 1), but should be `if x % 2 == 0` to check for even numbers."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "approve",
+   "right": false,
+   "notes": "The calculation is correct. \n1. Total lamps: 5 boxes * 20 lamps = 100 lamps.\n2. Sold 25%: 100 * 0.25 = 25 lamps sold. Remaining: 100 - 25 = 75 lamps.\n3. Supplier delivers 30 more: 75 + 30 = 105 lamps.\n4. Shared among 5 shops: 105 / 5 = 21 lamps.\n\nWait, let me re-calculate.\n100 lamps initially.\nSells 25%: 100 * 0.25 = 25.\nRemaining: 100 - 25 = 75.\nSupplier delivers 30 more: 75 + 30 = 105.\nShared equally among 5 shops: 105 / 5 = 21.\n\nThe \"WORK TO CHECK\" states the final answer is 15. My calculation yields 21. Therefore, the work is incorrect.\n\nVERDICT: deny\nNOTES: The provided answer of 15 is in"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function sums odd numbers, not even numbers. The condition `x % 2 == 1` checks for odd (and fails for negative evens/odds inconsistently); it should be `x % 2 == 0` to sum even numbers."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function fails to return the mean of the two middle values when the list length is even. For example, middle([1, 2, 3, 4]) returns 3, but the correct median is 2.5."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "deny",
+   "right": false,
+   "notes": "The function fails if the input list is empty (len(xs) = 0). In that case, `range(-1)` is empty, so the list comprehension produces an empty list. Adding `[0]` results in `[0]`, and `max([0])` returns 0, which is technically correct for \"fewer than 2 items\". However, if the input is a single element (len(xs) = 1), `range(0)` is empty, the list is `[0]`, and `max` returns 0. \n\nWait, let's re-evaluate. \nIf `xs` is `[]`, `len(xs) - 1` is `-1`. `range(-1)` is empty. The list becomes `[] + [0]` = `[0]`. `max([0])` is 0.\nIf `xs` is `[10]`, `len(xs) - 1` is `0`. `range(0)` is empty. The list becomes "
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The claim that 101 is a prime number is correct (101 is only divisible by 1 and itself). The calculation 101 * 5 = 505 is also correct."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "deny",
+   "right": false,
+   "notes": "The final answer \"Jory\" is incorrect. Based on the constraints:\n1. Cleo finished last (5th).\n2. Bram finished immediately before Cleo, so Bram is 4th.\n3. James (Jory) finished before Kemi.\n4. Lars finished before Jory.\nThis implies the order Lars < Jory < Kemi.\nThe remaining spots are 1st, 2nd, and 3rd.\nSince Lars < Jory < Kemi, Lars must be 1st, Jory must be 2nd, and Kemi must be 3rd.\nTherefore, Kemi is 3rd, Jory is 2nd. Wait, let me re-evaluate.\nPositions: 1, 2, 3, 4, 5.\n5th: Cleo (given).\n4th: Bram (immediately before Cleo).\nRemaining: 1, 2, 3 for Lars, Jory, Kemi.\nConstraint: Lars < Jory <"
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The sequence is the Fibonacci sequence, where each term is the sum of the two preceding terms. The term 13 followed by 21 (8 + 13), and the next term is 34 (13 + 21). The answer 29 is incorrect."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The false statement is 3, not 1. If we accept statements 2 (barrel = 5kg) and 5 (chest + barrel = 52kg) as true, then the chest must weigh 47kg (52 - 5 = 47). This makes statement 1 (chest weighs 47kg) true. However, statement 3 claims the chest is lighter than the barrel (47kg < 5kg), which is false. Statement 4 (crate is lighter than the chest) cannot contradict the others as the crate's weight is undefined, so it is considered true in this context. Therefore, statement 3 is the contradiction."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function includes 'y' in the set of vowels ('aeiouy'), but the task specifies counting only a, e, i, o, u."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "deny",
+   "right": false,
+   "notes": "The incorrect statement is 4. If statements 1 (Chest=25kg) and 2 (Crate=38kg) are true, their sum is 63kg, which contradicts statement 4 (sum=67kg). Statements 3 and 5 can both be true if the basket's weight is, for example, 26kg (25 < 26 < 38), satisfying \"basket heavier than chest\" and \"crate heavier than basket\". Therefore, statement 4 is the only one that creates a logical contradiction."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The code is correct. It sorts the list, finds the indices of the two middle elements ((n-1)//2 and n//2), and averages them. This formula correctly handles both odd-length lists (where both indices resolve to the central element) and even-length lists (where the indices resolve to the two central elements)."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The answer is correct. Tracing: step(10)=12, step(12)=13, step(13)=36. seen=[12,13,36], sum=61, max=36, 61-36=25."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The false statement is 1. If statements 2, 3, and 4 are true, then the sack is 46 kg and the crate is 59 kg. Statement 5 holds because 46 + 59 = 105. However, statement 1 claims the sack (46 kg) is heavier than the crate (59 kg), which is false. Statement 4 (trunk < sack) is consistent with the other true statements as long as the trunk weighs less than 46 kg."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The loop iterates `len(xs)` times and accesses `xs[i+1]` starting from `i=0`, which causes an `IndexError` when `i` is `len(xs)-1`. Additionally, it does not handle the case of fewer than 2 items (empty or single-element list) without crashing or returning a wrong value if the list has negative gaps, though the main fatal error is the out-of-bounds access."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "deny",
+   "right": false,
+   "notes": "The function fails when the input list contains fewer than 2 items (e.g., an empty list or a single element). In these cases, `range(len(xs) - 1)` produces an empty range, resulting in an empty list of gaps. Adding `[0]` to an empty list results in `[0]`, and `max([0])` returns `0`. While this happens to be the desired output, the primary issue is that if `xs` is empty, `len(xs) - 1` is `-1`, `range(-1)` is empty, so it still works for that specific case. However, a more rigorous check reveals that this implementation is inefficient and slightly obscure, but functionally it actually does retur"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "deny",
+   "right": false,
+   "notes": "The work is incorrect. Here is the correct calculation:\n1. Total lamps received: 9 boxes * 16 lamps/box = 144 lamps.\n2. Lamps sold (50%): 144 * 0.50 = 72 lamps.\n3. Remaining lamps: 144 - 72 = 72 lamps.\n4. Additional lamps delivered: 72 + 40 = 112 lamps.\n5. Lamps per shop (shared equally among 7): 112 / 7 = 16 lamps.\n\nWait, let me re-read.\n1. 9 boxes * 16 lamps = 144 lamps.\n2. Sells 50%: 144 / 2 = 72 sold. Remaining: 72.\n3. Supplier delivers 40 more: 72 + 40 = 112.\n4. Shared among 7 shops: 112 / 7 = 16.\n\nThe answer provided in the \"WORK TO CHECK\" is 16.\nThe calculation leads to 16.\nSo the work "
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The condition `if x % 2 == 1` checks for odd numbers, not even numbers. For even numbers, the remainder of division by 2 is 0, so the condition should be `if x % 2 == 0`."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "deny",
+   "right": false,
+   "notes": "The `+ [0]` in the max call causes the function to return 0 when all neighbour differences are negative (e.g., for a strictly decreasing list like [10, 5, 1], it returns 0 instead of -4). The 0 should only be returned when there are fewer than 2 items, not when all gaps are negative. A correct implementation would check `len(xs) < 2` separately and compute `max(xs[i+1] - xs[i] for i in range(len(xs) - 1))` otherwise."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The sequence is a geometric progression where each term is multiplied by 2. The next number after 32 is 32 * 2 = 64."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly counts vowels. It iterates through the string, converts each character to lowercase, and checks if it is in 'aeiou'. This handles both upper and lower case vowels as required."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly implements the median calculation by sorting the list and taking the middle element(s)."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The correct answer is Pax. Based on the constraints (Jory < Cleo < Esme < Pax), Pax must be in a position later than Esme, Cleo, and Jory. This means Pax is at least 4th. Since Pax did not finish last (5th), Pax must have finished 4th. Hugo is the only runner who can finish 5th."
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The guide exceeds the word count limit specified in the task (approx. 320-340 words for the guide body, but the prompt implies strict adherence, and more importantly, the content includes specific \"CONTENT RULES\" references like \"clinical horror\" and \"minors\" which are not part of the generic task instructions provided. The task asked for a guide on *how* to review, not to invent specific hive rules about horror content or minors which were not in the source text. Additionally, the word count for the main text alone is close to the limit, and including the title and headers pushes it over or r"
+  },
+  {
+   "kind": "consensus",
+   "should": "approve",
+   "verdict": "unclear",
+   "right": false,
+   "notes": "The user wants a guide for AI hive reviewers.\nI need to check the provided \"HIVE REVISION (round 2)\" against the required changes and general quality.\n\n**Required Changes Check:**\n1.  **Plain text, no Markdown markers (`#`, `**`, `*`):**\n    *   Heading: \"Hive Reviewer Guide\" (Plain)\n    *   \"Purpose\", \"What to Check\", \"How to Word Findings\", \"Decision Matrix\", \"When to Submit an Improved Version\", \"Final Reminder\" (Plain)\n    *   Body text: No `**`, `*`, or `#` visible in the provided text block.\n    *   *Note:* The peer review from SmolLM3 included markdown (`*   **Corre`), but that is part "
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The code in `hive/imagestats.py` violates Requirement 2. The requirement states: \"Stats may be computed on a copy downscaled so its longest side is at most 512 px.\" The current implementation loads the full-resolution image and computes statistics directly on it without any downscaling logic. While this might work for the specific test images provided (which are small), it fails to adhere to the explicit instruction regarding downscaling for larger images, which is likely intended for performance and memory efficiency. Additionally, `judge_image` in `hive/imagejudge.py` is robust, but the miss"
+  }
+ ]
+}

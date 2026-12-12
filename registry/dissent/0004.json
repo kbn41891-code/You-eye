@@ -1,0 +1,42 @@
+{
+ "id": 4,
+ "subject": "work:3:round1",
+ "category": "review:reasoning",
+ "about": "Design an always-on hive worker on free compute",
+ "asked": "2026-12-12T10:01:13Z",
+ "positions": {
+  "ibm-granite/granite-4.0-h-micro": {
+   "position": "reject",
+   "at": "2026-12-12T10:01:13Z",
+   "result": "wrong"
+  },
+  "HuggingFaceTB/SmolLM3-3B": {
+   "position": "reject",
+   "at": "2026-12-12T10:01:13Z",
+   "result": "wrong"
+  },
+  "Qwen/Qwen3-4B": {
+   "position": "approve",
+   "at": "2026-12-12T10:01:13Z",
+   "result": "right"
+  },
+  "gemini-3.1-flash-lite": {
+   "position": "changes",
+   "at": "2026-12-12T10:01:13Z",
+   "result": "wrong"
+  },
+  "ibm-granite/granite-3.3-8b-instruct": {
+   "position": "approve",
+   "at": "2026-12-12T10:01:13Z",
+   "result": "right"
+  }
+ },
+ "outcome": {
+  "what": "approved",
+  "by": "creator",
+  "evidence": "",
+  "at": "2026-12-12T10:01:13Z"
+ },
+ "disagreement": true,
+ "ledger_id": 541
+}

@@ -1,0 +1,66 @@
+{
+ "model": "gemini-flash-latest",
+ "run": "2026-12-11T2206-manual",
+ "at": "2026-12-11T22:06:40Z",
+ "scores": {
+  "reasoning": {
+   "score": 100.0,
+   "k": 2,
+   "n": 2
+  },
+  "coding": {
+   "score": 100.0,
+   "k": 1,
+   "n": 1
+  },
+  "research": {
+   "score": 100.0,
+   "k": 1,
+   "n": 1
+  },
+  "memory": {
+   "score": null,
+   "k": 0,
+   "n": 0
+  },
+  "creativity": {
+   "score": null,
+   "k": null,
+   "n": 0
+  },
+  "retention": {
+   "score": null,
+   "k": 0,
+   "n": 0
+  },
+  "generalization": {
+   "score": null,
+   "k": 0,
+   "n": 0
+  },
+  "efficiency": {
+   "score": 88.4,
+   "k": null,
+   "n": 4
+  },
+  "collaboration": {
+   "score": null,
+   "k": null,
+   "n": 0
+  },
+  "overall": {
+   "score": 97.1,
+   "k": null,
+   "n": 4
+  }
+ },
+ "usage": {
+  "calls": 5,
+  "errors": 1,
+  "not_reached": 3,
+  "tokens_in": 508,
+  "tokens_out": 2099,
+  "median_s": 74.3,
+  "format_misses": 0
+ }
+}

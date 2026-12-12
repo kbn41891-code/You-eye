@@ -1,0 +1,113 @@
+{
+ "gathered": "2026-12-12T06:47:37Z",
+ "backups.sqlite": {
+  "bytes": 233472,
+  "integrity": "ok",
+  "tables": {
+   "objects": 99,
+   "placements": 131,
+   "records": 136,
+   "sqlite_sequence": 2,
+   "audit": 665
+  }
+ },
+ "gemini-state.sqlite": {
+  "bytes": 118784,
+  "integrity": "ok",
+  "tables": {
+   "staged": 1,
+   "stores": 1,
+   "docs": 322
+  }
+ },
+ "ledger.sqlite": {
+  "bytes": 733184,
+  "integrity": "ok",
+  "tables": {
+   "entries": 502
+  }
+ },
+ "manus.sqlite": {
+  "bytes": 16384,
+  "integrity": "ok",
+  "tables": {
+   "kv": 1,
+   "spend": 12
+  }
+ },
+ "memory.sqlite": {
+  "bytes": 19316736,
+  "integrity": "ok",
+  "tables": {
+   "documents": 339,
+   "chunks": 2990,
+   "chunks_fts": 2990,
+   "chunks_fts_data": 278,
+   "chunks_fts_idx": 275,
+   "chunks_fts_docsize": 2990,
+   "chunks_fts_config": 1,
+   "vectors": 2990,
+   "links": 0,
+   "access_log": 349
+  }
+ },
+ "originals.sqlite": {
+  "bytes": 1196032,
+  "integrity": "ok",
+  "tables": {
+   "objects": 338,
+   "placements": 676,
+   "records": 339,
+   "sqlite_sequence": 2,
+   "audit": 4090
+  }
+ },
+ "relay.sqlite": {
+  "bytes": 12288,
+  "integrity": "ok",
+  "tables": {
+   "seen": 12
+  }
+ },
+ "side_copies": [
+  "backups.sqlite.before-sync-20261211T011047",
+  "backups.sqlite.before-sync-20261211T015517",
+  "backups.sqlite.before-sync-20261211T021232",
+  "backups.sqlite.before-sync-20261211T023223",
+  "backups.sqlite.before-sync-20261211T072701",
+  "backups.sqlite.before-sync-20261212T004332",
+  "backups.sqlite.before-sync-20261212T004333",
+  "backups.sqlite.before-sync-20261212T004439",
+  "backups.sqlite.before-sync-20261212T034948",
+  "gemini-state.sqlite.before-restore-20261212T034949",
+  "ledger.sqlite.before-restore-20261212T034950",
+  "manus.sqlite.before-restore-20261212T034951",
+  "memory.sqlite.before-restore-20261212T034954",
+  "originals.sqlite.before-restore-20261212T034955",
+  "relay.sqlite.before-restore-20261211T023227",
+  "relay.sqlite.before-restore-20261212T034955"
+ ],
+ "council_files": [
+  "app-modernize.json",
+  "app-modernize.json.before-restore-20261212T034949",
+  "test1.json",
+  "test1.json.before-restore-20261211T011048",
+  "test1.json.before-restore-20261211T015518",
+  "test1.json.before-restore-20261211T021232",
+  "test1.json.before-restore-20261211T023223",
+  "test1.json.before-restore-20261212T034949",
+  "test2.json",
+  "test2.json.before-restore-20261211T011048",
+  "test2.json.before-restore-20261211T015518",
+  "test2.json.before-restore-20261211T021233",
+  "test2.json.before-restore-20261211T023224",
+  "test2.json.before-restore-20261212T034949"
+ ],
+ "memory_dir_mb": 177.9,
+ "memory_last_document": 1797008542.8858035,
+ "team_memory_days": [
+  "2026-12-10",
+  "2026-12-11",
+  "2026-12-12"
+ ]
+}

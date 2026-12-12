@@ -1,0 +1,66 @@
+{
+ "model": "groq:openai/gpt-oss-20b",
+ "run": "2026-12-11T2206-manual",
+ "at": "2026-12-11T22:06:40Z",
+ "scores": {
+  "reasoning": {
+   "score": 100.0,
+   "k": 5,
+   "n": 5
+  },
+  "coding": {
+   "score": 100.0,
+   "k": 3,
+   "n": 3
+  },
+  "research": {
+   "score": 100.0,
+   "k": 3,
+   "n": 3
+  },
+  "memory": {
+   "score": 100.0,
+   "k": 2,
+   "n": 2
+  },
+  "creativity": {
+   "score": null,
+   "k": null,
+   "n": 0
+  },
+  "retention": {
+   "score": 83.3,
+   "k": 5,
+   "n": 6
+  },
+  "generalization": {
+   "score": 100.0,
+   "k": 3,
+   "n": 3
+  },
+  "efficiency": {
+   "score": 91.0,
+   "k": null,
+   "n": 22
+  },
+  "collaboration": {
+   "score": null,
+   "k": null,
+   "n": 0
+  },
+  "overall": {
+   "score": 96.3,
+   "k": null,
+   "n": 7
+  }
+ },
+ "usage": {
+  "calls": 23,
+  "errors": 0,
+  "not_reached": 0,
+  "tokens_in": 4624,
+  "tokens_out": 9838,
+  "median_s": 0.6,
+  "format_misses": 1
+ }
+}

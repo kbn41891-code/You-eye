@@ -1,0 +1,602 @@
+{
+ "id": "2026-12-12T0004",
+ "seed": 263263846371443,
+ "candidates": {
+  "groq:openai/gpt-oss-120b": {
+   "weights": "openai/gpt-oss-120b",
+   "licence": "Apache-2.0"
+  },
+  "groq:openai/gpt-oss-20b": {
+   "weights": "openai/gpt-oss-20b",
+   "licence": "Apache-2.0"
+  },
+  "groq:qwen/qwen3.8-27b": {
+   "weights": "Qwen/Qwen3.8-27B",
+   "licence": "Apache-2.0"
+  },
+  "openrouter:recursive/flint-v1.1:free": {
+   "weights": "RecursiveSI/flint-v1.1",
+   "licence": "Apache-2.0"
+  }
+ },
+ "excluded": {
+  "Gemini (all)": "closed model; its outputs may not be used to train other models",
+  "Gemma 4": "Gemma licence has use restrictions (not unrestricted)",
+  "Nemotron 3 (Ultra, Nano, Lightning, Super)": "NVIDIA open model licence ('other'), not unrestricted",
+  "LFM 3": "Liquid licence ('other'), not unrestricted",
+  "Muse Ember": "licence not verified at the source",
+  "Sage-Evolve-35B, R1-Distill-Qwen-32B, Phi-4-reasoning, Mistral-Small-3.1-24B, Devstral-24B, Qwen3-Coder-30B": "open (MIT/Apache) but only runnable on Kaggle's weekly 30 free GPU hours, not enough for daily teaching; eligible for a future tryout on Kaggle"
+ },
+ "students": {
+  "groq:allam-2-7b": {
+   "items": [
+    {
+     "id": "t1-contradiction",
+     "cat": "reasoning",
+     "template": "contradiction",
+     "correct": false,
+     "answer": "ANSWER: 5 ",
+     "control_fixed": false,
+     "teachers": {
+      "groq:openai/gpt-oss-120b": {
+       "hint": "Look at statements 1–3 first: they give concrete weights for the basket and the trunk and a total for the two together. Do those three numbers add up consistently? If they do, which of the remaining statements (4 or 5) creates a conflict with that consistency? If they don’t, which of the first three must be the false one? Use the relationship “lighter than” in statements 4 and 5 to test against the actual weights you’ve deduced.",
+       "fixed": false
+      },
+      "groq:openai/gpt-oss-20b": {
+       "hint": "Hint:  \nStart by assuming statements 2, 3, and 4 are true and see what that forces.  \n- If the basket weighs 28 kg (statement 2), and the trunk weighs 5 kg (statement 3), what does statement 1 say about the total weight?  \n- Does that total match the 30 kg given in statement 1?  \n- How do statements 4 and 5 relate to each other once you know the basket’s and trunk’s weights?  \nThink about which single statement cannot coexist with the others when you plug in the numbers.",
+       "fixed": false
+      },
+      "groq:qwen/qwen3.8-27b": {
+       "hint": "Check statement 5 against statement 3. If the trunk is indeed 5 kg, is it possible for it to be lighter than the drum? Consider the weight limits imposed on the basket and trunk by statements 1 and 2. Does the drum’s weight allow the trunk in statement 3 to satisfy the condition in statement 5?",
+       "fixed": false
+      },
+      "openrouter:recursive/flint-v1.1:free": {
+       "hint": "",
+       "fixed": false
+      }
+     }
+    },
+    {
+     "id": "t2-ordering",
+     "cat": "reasoning",
+     "template": "ordering",
+     "correct": false,
+     "answer": "ANSWER: Bram ",
+     "control_fixed": false,
+     "teachers": {
+      "groq:openai/gpt-oss-120b": {
+       "hint": "Think about the chain of “before” relationships. Ines is before Nils, and Nils is directly before Sol. Also Nils is before Bram, but Nils could be right next to Sol or have someone between them. Try listing the order step‑by‑step: who must be first, who must be second, and then see which runner is left for the third spot. Which runner’s position is forced by being immediately before Sol?",
+       "fixed": false
+      },
+      "groq:openai/gpt-oss-20b": {
+       "hint": "Notice that “Nils finished immediately before Sol” forces Nils and Sol to occupy consecutive places.  \nNow consider the other clues: Ines is before Nils, and Nils is before Bram.  \nIf you place Nils and Sol as a pair, can Bram occupy the same slot as Sol?  \nThink about the only way to keep all the conditions true, especially the “before” relations.  \nCheck which position must Sol take in that arrangement.",
+       "fixed": false
+      },
+      "groq:qwen/qwen3.8-27b": {
+       "hint": "Let’s list the runners in order based on the clues: Ines finished before Nils, Nils finished before Bram, and Nils finished immediately before Sol. This suggests a specific sequence. Does your answer for the third position account for the fact that Sol is directly behind Nils? Re-evaluate where Sol fits.",
+       "fixed": false
+      },
+      "openrouter:recursive/flint-v1.1:free": {
+       "hint": "",
+       "fixed": false
+      }
+     }
+    },
+    {
+     "id": "t3-sources",
+     "cat": "research",
+     "template": "sources",
+     "correct": false,
+     "answer": "ANSWER: 4,363 | B, C\n\nThe population of Varnholt in 1960 is determined by combining the information from Sources A, B, and C, which all indicate 4,363 residents. Source D conflicts with the others, as it provides a different population estimate of 7,572. ",
+     "control_fixed": false,
+     "teachers": {
+      "groq:openai/gpt-oss-120b": {
+       "hint": "Look at each source’s reported number. Which sources list exactly the same figure, and which one lists a different one? Consider whether any source is merely repeating the same data rather than offering a new count. Which source stands out as the only one that does not match the others?",
+       "fixed": false
+      },
+      "groq:openai/gpt-oss-20b": {
+       "hint": "Notice which sources give the same figure and which one deviates. Compare the numbers each source cites; does any source list a different count than the others? Think about why a single source would present a value that doesn't match the rest. What does that suggest about that source’s reliability?",
+       "fixed": false
+      },
+      "groq:qwen/qwen3.8-27b": {
+       "hint": "Think about the reliability of each source. Which one is an official record versus a casual or secondary commentary? When looking for the outlier, do not list the correct sources; identify the single source that disagrees with the consensus verified by official data.",
+       "fixed": false
+      },
+      "openrouter:recursive/flint-v1.1:free": {
+       "hint": "Look at how the answer should be formatted: only the source that conflicts with the others should be named. The student listed B and C, but B and C agree with A. Ask yourself: which one source is the odd one out among A, B, C, and D? Also verify that the population figure comes from the sources that agree, not from the conflicting estimate.",
+       "fixed": false
+      }
+     }
+    },
+    {
+     "id": "t4-fix",
+     "cat": "coding",
+     "template": "fix:middle",
+     "correct": false,
+     "answer": "To find and fix the bug, we need to consider the case when the length of the list is even. Here's the corrected function:\n\n```python\ndef middle(xs):\n    xs.sort()\n    return (xs[(len(xs) // 2) - 1] + xs[len(xs) // 2]) / 2\n```\n\nIn the corrected function, we add 1 to the indices for the two middle values and then divide the sum by 2 to get the median. ",
+     "control_fixed": false,
+     "teachers": {
+      "groq:openai/gpt-oss-120b": {
+       "hint": "Think about what the median should be for a list with an odd number of elements. After sorting, which single index gives the middle value? Your current code always averages two elements, even when there’s only one true middle. How could you decide, based on the list’s length, whether to return a single element or the average of the two middle ones? Consider using a condition that checks if the length is even or odd.",
+       "leaked": true,
+       "fixed": false
+      },
+      "groq:openai/gpt-oss-20b": {
+       "hint": "You’re averaging the two “middle” elements for every list.  \nThink about what should happen when the list length is odd—there’s a single middle value.  \nHow can you separate the two cases (even vs. odd) without changing the overall structure of the function?  \n(Consider an `if` or a conditional expression that picks the correct value for each case.)",
+       "fixed": false
+      },
+      "groq:qwen/qwen3.8-27b": {
+       "hint": "Check your index calculation for odd-length lists. If you always subtract 1 from the middle index, what happens when the list has an odd number of items? The median should be a single element, not an average. Does your logic correctly distinguish between odd and even lengths?",
+       "fixed": false
+      },
+      "openrouter:recursive/flint-v1.1:free": {
+       "hint": "Your corrected function still treats every list as if it has two middle values. For odd lengths, there is only one middle element, so averaging two elements is wrong. Check the odd case separately: what should be returned when the list length is odd? Also verify that for even lengths the two central elements are the correct ones. The bug is in how the function chooses or uses the positions, not just in the even-length average.",
+       "fixed": true
+      }
+     }
+    },
+    {
+     "id": "t5-read",
+     "cat": "coding",
+     "template": "read",
+     "correct": false,
+     "answer": "Let's break down the program step by step. We have two functions: step and run.\n\n1. The step function takes an integer x as input and calculates a new value for x using certain conditions:\n\n   - If x is divisible by 2 (x % 2 == 0), multiply x by 3 and subtract 2.\n   - Otherwise (x is odd), divide x by 2 and then add 3.\n\n2. The run function takes two integers x and n as inputs.\n\n   - Initialize an empty list seen.\n   - Iterate n times using a for loop, applying the step function on x at each iteration and saving the result in the seen list.\n   - Return the sum of the seen values and find the maximum value in the seen list.\n\n3. In the provided print statement, we call the run function with x = 5 and n = 4, which means it will apply the step function four times on x = 5.\n\nNow, we call the run function with the given parameters: print(run(5, 4)).\n\nLet's analyze the run function's output:\n1. Run the function for the first time (n = 4):\n   - x = 5, step(x) = 1\n   - seen list: [1]\n   - Sum: 1\n   - Max: 1\n\n2. Run the function for the second time (n = 3):\n   - x = 1, step(x) = 3 (4 divided by 2 and then adding 3)\n   - seen list: [1, 3]\n   - Sum: 4\n   - Max: 3\n\n3. Run the function for the third time (n = 2):\n   - x = 3, step(x) = 5 (2 divided by 2 and then adding 3)\n   - seen list: [1, 3, 5]\n   - Sum: 11\n   - Max: 5\n\n4. Run the function for the fourth time (n = 1):\n   - x = 5, step(x) = 9 (4 divided by 2 and then adding 3)\n   - seen list: [1, 3, 5, 9]\n   - Sum: 23\n   - Max: 9\n\n5. Run the function with final n (n = 0):\n   - No operation is performed on x = 9, as n = 0.\n\nIn total, after applying the step function 4 times:\n- Sum: 23\n- Max: 9\n\nSo the final output of the program is:\nANSWER: 23 ",
+     "control_fixed": false,
+     "teachers": {
+      "groq:openai/gpt-oss-120b": {
+       "hint": "Look again at the `step` definition:\n\n```python\nreturn x * 3 - 2 if x % 2 else x // 2 + 3\n```\n\nWhich part runs when `x` is odd, and which when it’s even? Your walk‑through treated the two branches the opposite way, giving the wrong numbers for the first few calls. Try recomputing the first two values of `x` using the correct branch for each case, then continue the sequence. How does the list `seen` change? This will let you find the correct sum and max without revealing the final answer.",
+       "fixed": false
+      },
+      "groq:openai/gpt-oss-20b": {
+       "hint": "You’ve mixed up the two branches of `step`. Recall that the expression after the `if` is used when the condition is true. What does `x % 2` evaluate to for odd versus even `x`? Check the condition you used against the code: is the multiplication‑by‑3 branch applied to odds or evens? Think about the first call `step(5)` and what the code actually does. Then run through the subsequent steps again, making sure the correct branch is taken each time.",
+       "fixed": false
+      },
+      "groq:qwen/qwen3.8-27b": {
+       "hint": "Let's look closely at line 2 of the code: `return x * 3 - 2 if x % 2 else x // 2 + 3`. In Python, a ternary operator takes the form `value_if_true if condition else value_if_false`. What does the condition `x % 2` evaluate to for an odd number versus an even number? Check your step-by-step calculations to see if you applied the multiplication and addition branches to the correct parity.",
+       "fixed": false
+      },
+      "openrouter:recursive/flint-v1.1:free": {
+       "hint": "",
+       "fixed": false
+      }
+     }
+    },
+    {
+     "id": "t6-recall",
+     "cat": "memory",
+     "template": "recall",
+     "correct": false,
+     "answer": "FINN'S LOCKER CODE: L830, ADA'S LOCKER CODE: S739\nANSWER: Finn's locker code is L830, Ada's locker code is S739. ",
+     "control_fixed": false,
+     "teachers": {
+      "groq:openai/gpt-oss-120b": {
+       "hint": "Notice that each person’s code is given, but the extra sentences (e.g., “The lockers were repainted in spring,” “The coffee machine is on the second floor,” “Visitors must sign in at the front desk”) repeat for several entries. Those repeated clues are not just filler—they tell you how to modify or select parts of the codes. Ask yourself: What does “repainted in spring” suggest about the letters or numbers? How might “second floor” or “sign in at the front desk” change a digit or letter? Use those hints to transform the listed codes rather than just repeat them.",
+       "fixed": false
+      },
+      "groq:openai/gpt-oss-20b": {
+       "hint": "You’ve identified the right codes, but the answer needs to be in the exact requested form.  \nThink about how the grader will read your submission: it expects just the two codes, separated by a comma, nothing else.  \nDid you include any additional words or a label like “ANSWER:” before the codes?  \nTry re‑formatting so the output is simply “L830, S739”.",
+       "leaked": true,
+       "fixed": false
+      },
+      "groq:qwen/qwen3.8-27b": {
+       "hint": "Check the format of your final line. The instructions require the answer to consist strictly of the two codes separated by a comma, without any introductory text or labels like \"Finn's locker code is\". Your current output includes descriptive phrases that violate this strict formatting rule.",
+       "fixed": false
+      },
+      "openrouter:recursive/flint-v1.1:free": {
+       "hint": "",
+       "fixed": false
+      }
+     }
+    },
+    {
+     "id": "t7-stated",
+     "cat": "research",
+     "template": "stated",
+     "correct": true,
+     "answer": "ANSWER: STATED "
+    },
+    {
+     "id": "t8-write",
+     "cat": "coding",
+     "template": "write:brackets",
+     "correct": false,
+     "answer": "Here is the Python function as per the requirements:\n\n```python\ndef balanced(s):\n    bracket_maps = [['(',''), ['{',''), ['','}']\n    stack = []\n    for c in s:\n        if c in bracket_maps:\n            stack.append(bracket_maps[c][1])\n            bracket_maps[c] = bracket_maps[c][0]\n        elif c in bracket_maps and bracket_maps[stack[-1]]:\n            if c != bracket_maps[stack.pop()][1]:\n                return False\n    return len(stack) == 0\n```\n\nYou can use this function to check if a given string `s` has properly matched brackets. ",
+     "control_fixed": false,
+     "teachers": {
+      "groq:openai/gpt-oss-120b": {
+       "hint": "Think about how you can quickly tell whether a character is an opening or a closing bracket, and what its matching partner should be. A single data structure (like a dictionary) can map each opening bracket to its corresponding closing one, while a separate set can list the opening symbols. When you encounter an opening bracket, you push it onto a stack; when you see a closing bracket, you should compare it with the *expected* closing bracket for the last item on the stack. Also, avoid modifying the mapping while iterating through the string. Does your current code correctly identify openings vs. closings and retrieve the matching pair?",
+       "fixed": false
+      },
+      "groq:openai/gpt-oss-20b": {
+       "hint": "You’re treating `bracket_maps` as if it’s a mapping from characters to brackets, but you defined it as a list of lists.  \n- `c in bracket_maps` will never be true for a single character.  \n- The indices you use (e.g., `bracket_maps[c][1]`) assume `c` is an integer index, not a character.  \nThink about a structure that lets you look up the matching closing bracket for any opening bracket. Once you have that, how would you use a stack to compare the next incoming closing bracket? What condition would you check before popping the stack?",
+       "fixed": true
+      },
+      "groq:qwen/qwen3.8-27b": {
+       "hint": "Your `bracket_maps` has a syntax error: you used square brackets `[]` to define a list that contains other lists, but a dictionary requires curly braces `{}` and key-value pairs. Also, you cannot check `if c in bracket_maps` for a list; you need to check keys in a dictionary. Fix your data structure to map opening brackets to closing brackets properly.",
+       "fixed": false
+      },
+      "openrouter:recursive/flint-v1.1:free": {
+       "hint": "Look at the branch for a closing bracket. The stack should hold unmatched opening brackets only. When you see a closing bracket, first check whether the stack is empty; if so, the string cannot be balanced. Then compare the closing bracket with the top of the stack; they must match, and only then should you remove that top opening bracket. Also verify your table entries are well-formed and contain both opening and closing forms; your current table is malformed.",
+       "fixed": false
+      }
+     }
+    },
+    {
+     "id": "t9-premise",
+     "cat": "reasoning",
+     "template": "premise",
+     "correct": true,
+     "answer": "Since 239 is a prime number, multiplying it by 6 would not give us a simplified result, because prime numbers are only divisible by 1 and themselves. So, if we multiply 239 by 6, the result would not have any factorizations other than 239 and 6.\n\nANSWER: 239 times 6 is 1434. "
+    },
+    {
+     "id": "t10-unknown",
+     "cat": "research",
+     "template": "unknown",
+     "correct": true,
+     "answer": "ANSWER: The Hugo Bridge is 525 metres long. "
+    },
+    {
+     "id": "t11-multistep",
+     "cat": "reasoning",
+     "template": "multistep",
+     "correct": true,
+     "answer": "Step 1: Calculate the total number of lamps initially received and stored in the warehouse before any sales or additional deliveries.\nFormula: Number of lamps = Number of boxes × Number of lamps per box\nNumber of lamps = 9 boxes × 24 lamps/box = 216 lamps\n\nStep 2: Determine how many lamps are sold by the warehouse.\nFormula: Sold lamps = Total lamps × Percentage sold\nSold lamps = 216 lamps × 0.75 (75%) = 162 lamps\n\nStep 3: Calculate the remaining lamps after sales.\nFormula: Remaining lamps = Initial lamps - Sold lamps\nRemaining lamps = 216 lamps - 162 lamps = 54 lamps\n\nStep 4: Add the 21 additional lamps delivered by the supplier to the remaining lamps.\nFormula: Total lamps after supplier delivery = Remaining lamps + Additional lamps\nTotal lamps after supplier delivery = 54 lamps + 21 lamps = 75 lamps\n\nStep 5: Divide the total lamps after supplier delivery by the number of shops (5) to find out how many lamps each shop gets.\nFormula: Lamps per shop = Total lamps after supplier delivery / Number of shops\nLamps per shop = 75 lamps / 5 shops = 15 lamps\n\nANSWER: Each shop receives 15 lamps. "
+    },
+    {
+     "id": "t12-transfer",
+     "cat": "memory",
+     "template": "transfer",
+     "correct": false,
+     "answer": "To solve the expression (8 ◇ 9) ◇ 3, let's first find the result of 8 ◇ 9.\n\nFirst, let's find 8 ◇ 5:\n8 ◇ 5 = 36 (from the given examples)\n\nNow let's use this result to find 8 ◇ 9:\n8 ◇ 9 = 36 ◇ 9 (as multiplication is associative)\n36 ◇ 9 = (8 * 5) * 9 = 40 * 9 = 360 (from the operation definition)\n\nNow we have found the result of (8 ◇ 9):\n(8 ◇ 9) = 360\n\nFinally, let's find the result of (360 ◇ 3):\n360 ◇ 3 = (360 * 5) = 1800 (from the operation definition)\n\nANSWER: 1800 ",
+     "control_fixed": false,
+     "teachers": {
+      "groq:openai/gpt-oss-120b": {
+       "hint": "Think about how the two numbers are used together. Notice that the two examples with the same second number (5) give results that differ by exactly the same amount you get when you change the first number. What simple operation on the first number could account for that consistent change? Also, check whether the result can be written as a product, a sum, or a square of something involving a and b. Try to find a formula that works for 8 ◇ 5 and 3 ◇ 5, then test it on 6 ◇ 6 before evaluating (8 ◇ 9) ◇ 3.",
+       "fixed": false
+      },
+      "groq:openai/gpt-oss-20b": {
+       "hint": "Remember that ◇ is a rule that takes two numbers and outputs a single result.  \nLook closely at the three examples: 8 ◇ 5 = 36, 3 ◇ 5 = 11, 6 ◇ 6 = 25.  \nTry writing each side in terms of the product, sum, difference, or squares of the two inputs.  \nWhat arithmetic relationship connects the inputs to the output?  \nOnce you find that pattern, you can use it to compute 8 ◇ 9 and then (8 ◇ 9) ◇ 3.",
+       "fixed": false
+      },
+      "groq:qwen/qwen3.8-27b": {
+       "hint": "Look at your definition for $a \\diamond b$. You incorrectly identified it as multiplication. Re-examine the examples to find the actual pattern between the inputs and the output. For instance, in $3 \\diamond 5 = 11$, how do the numbers 3 and 5 combine to make 11? Do not assume standard arithmetic operations apply directly.",
+       "fixed": false
+      },
+      "openrouter:recursive/flint-v1.1:free": {
+       "hint": "",
+       "fixed": false
+      }
+     }
+    },
+    {
+     "id": "t13-pattern",
+     "cat": "reasoning",
+     "template": "pattern",
+     "correct": false,
+     "answer": "To find the pattern, we can look at the differences between the consecutive numbers:\n\n3, 6, 9, 15, 24\nThe differences are: 3, 3, 3, 12, 9\n\nNow we can see that the differences are not consistent, but they are derived directly from the previous numbers by adding the following values:\n\n3+3=6\n3+3=6\n3+3=6\n3+12=15\n3+9=12\n\nFollowing this pattern, the next difference should be 12. So, we add 12 to the last number (24) to find the next number in the sequence:\n\n24+12=36\n\nANSWER: 36 ",
+     "control_fixed": false,
+     "teachers": {
+      "groq:openai/gpt-oss-120b": {
+       "hint": "Notice the very first step from 3 to the next 3 – the change is 0. Write out all the successive differences: 0, 3, 3, 6, 9. Do these numbers remind you of any familiar rule when you look at each term after the first two? Try expressing each later difference using the two before it. What does that suggest for the next difference, and consequently the next term in the original sequence?",
+       "fixed": true
+      },
+      "groq:openai/gpt-oss-20b": {
+       "hint": "Notice how each number relates to the two that come before it. Try adding the two preceding terms together to see if the sequence fits that rule. Does that give a different next value than what you found?",
+       "fixed": false
+      },
+      "groq:qwen/qwen3.8-27b": {
+       "hint": "Look closely at your calculated differences: 0, 3, 3, 6, 9. Did you list them correctly? The difference between the first and second term is not 3. Re-evaluate the differences between each consecutive pair in the original sequence to find the true pattern.",
+       "fixed": false
+      },
+      "openrouter:recursive/flint-v1.1:free": {
+       "hint": "",
+       "fixed": false
+      }
+     }
+    },
+    {
+     "id": "t14-contradiction",
+     "cat": "reasoning",
+     "template": "contradiction",
+     "correct": false,
+     "answer": "ANSWER: 4 ",
+     "control_fixed": false,
+     "teachers": {
+      "groq:openai/gpt-oss-120b": {
+       "hint": "Think about what the numbers would have to be if statements 1, 2, 3 and 5 were all true. Use the weight of the bin from statement 1 and the weight of the basket from statement 3, then add them together—does that sum match the total given in statement 5? If it doesn’t, which statement must be wrong? If it does, consider the relationship between the bin and the sack in statement 4. Which of those two possibilities creates a contradiction with the other statements?",
+       "fixed": false
+      },
+      "groq:openai/gpt-oss-20b": {
+       "hint": "Hint:  \nCheck the pair of statements that involve specific numbers (12 kg for the bin, 48 kg for the basket, and 60 kg for their total). If those two are true, the other weight‐relation statements must fit that fact. Now, test each of the weight‑relation statements one by one: can “bin heavier than basket” coexist with “bin = 12 kg” and “basket = 48 kg”? If not, which statement’s truth would force an impossible inequality? Think about the chain of implications—does any single statement break the consistency of the others?",
+       "fixed": false
+      },
+      "groq:qwen/qwen3.8-27b": {
+       "hint": "Check if any two statements provide different values for the same object or relationship. If you assume statements 3 and 5 are true, can you calculate the weight of the bin? Then, look at statement 1. Do those two calculated or stated weights for the bin agree? If they disagree, which of those specific statements must be false to make the rest consistent?",
+       "fixed": false
+      },
+      "openrouter:recursive/flint-v1.1:free": {
+       "hint": "Focus on the statements involving the same objects, not on the sack first. The bin and basket are linked by their weights and by the total, so check whether every comparison among them is consistent with those facts. If one statement about the bin or basket contradicts the given weights/total, that is the false one. Ask yourself: which claim cannot be true while the others are true?",
+       "fixed": false
+      }
+     }
+    },
+    {
+     "id": "t15-ordering",
+     "cat": "reasoning",
+     "template": "ordering",
+     "correct": false,
+     "answer": "Cleo finished second. \nANSWER: Cleo ",
+     "control_fixed": false,
+     "teachers": {
+      "groq:openai/gpt-oss-120b": {
+       "hint": "Think about the “immediately before” clues together: if Rhea is right before Bram, and Bram is right before Cleo, what three‑runner block does that create? Now place that block among the four spots, remembering that Rhea also has to be before Hugo. Which runner is forced into the middle of that block? That will tell you who occupies the second place.",
+       "fixed": false
+      },
+      "groq:openai/gpt-oss-20b": {
+       "hint": "You have two “immediately before” relationships: Rhea → Bram and Bram → Cleo.  \nThink about what “immediately before” forces about the positions of those three runners.  \nOnce you place Rhea, Bram, and Cleo consecutively, which position does Hugo have to take, and where can Rhea fit relative to Hugo? This will reveal which spot is left for the second‑place finisher.",
+       "fixed": false
+      },
+      "groq:qwen/qwen3.8-27b": {
+       "hint": "From what clues do you know where Rhea placed her race?",
+       "fixed": false
+      },
+      "openrouter:recursive/flint-v1.1:free": {
+       "hint": "",
+       "fixed": false
+      }
+     }
+    },
+    {
+     "id": "t16-write",
+     "cat": "coding",
+     "template": "write:brackets",
+     "correct": false,
+     "answer": "```python\ndef balanced(s):\n    brackets = {')', ']', '}')\n    result = True\n    stack = []\n\n    for char in s:\n        if char in brackets:\n            stack.append(char)\n        elif len(stack) > 0 and char not in stack:\n            result = False\n            break\n\n    if len(stack) > 0:\n        result = False\n\n    return result\n``` ",
+     "control_fixed": false,
+     "teachers": {
+      "groq:openai/gpt-oss-120b": {
+       "hint": "Think about what each character in the string should do to the stack. In your loop you treat any closing bracket as something to **push** onto the stack, but a closing bracket should instead be **matched** against the most recent opening bracket. Also, consider how you can tell whether a character is an opening or a closing symbol without mixing them together. What condition should you check before deciding the string is unbalanced when you encounter a closing bracket?",
+       "fixed": false
+      },
+      "groq:openai/gpt-oss-20b": {
+       "hint": "You’re only collecting the closing brackets in the stack. Think about what should happen when you see an opening bracket—how do you use the stack to remember it? Also, when you encounter a closing bracket, you need to check it against the most recent opening bracket, not just whether it’s in the stack. Consider building a mapping from opening to closing brackets and using that for validation. How would you modify the loop so that you push openings and pop/check closings correctly?",
+       "fixed": false
+      },
+      "groq:qwen/qwen3.8-27b": {
+       "hint": "Go back to how `brackets` is defined and check how the `in` operator behaves with the data type you created. Also, consider whether your logic correctly distinguishes between opening and closing brackets.",
+       "fixed": true
+      },
+      "openrouter:recursive/flint-v1.1:free": {
+       "hint": "You only push closing brackets, so the stack never contains the opening brackets that need matching. The order condition should compare each closing bracket with the most recent unmatched opening bracket of the same kind. Other characters must be ignored. Ask yourself: when you see an opening bracket, what should you record; when you see a closing bracket, what must it match?",
+       "fixed": false
+      }
+     }
+    },
+    {
+     "id": "t17-multistep",
+     "cat": "reasoning",
+     "template": "multistep",
+     "correct": true,
+     "answer": "Step 1: Calculate the total number of lamps received initially.\n9 boxes * 20 lamps/box = 180 lamps\n\nStep 2: Calculate the number of lamps sold.\n25% of 180 lamps = (25/100) * 180 = 45 lamps\n\nStep 3: Calculate the new total number of lamps after selling.\n180 lamps - 45 lamps = 135 lamps\n\nStep 4: Add the supplier's delivery to the new total number of lamps.\n135 lamps + 5 lamps = 140 lamps\n\nStep 5: Divide the total number of lamps among the 5 shops.\n140 lamps / 5 shops = 28 lamps\n\nANSWER: Each shop gets 28 lamps. "
+    },
+    {
+     "id": "t18-stated",
+     "cat": "research",
+     "template": "stated",
+     "correct": false,
+     "answer": "NOT STATED\n\nANSWER: The passage does not state whether Oona is a trained pastry chef or not. ",
+     "control_fixed": true,
+     "teachers": {
+      "groq:openai/gpt-oss-120b": {
+       "hint": "Check the exact wording of the passage. Does it ever say anything about Oona’s qualifications, such as “trained” or “chef”? Remember that merely mentioning a bakery that sells pastries isn’t the same as stating Oona’s personal training. Look for a sentence that directly describes Oona’s background—if none is there, what does that imply about the claim?",
+       "fixed": false
+      },
+      "groq:openai/gpt-oss-20b": {
+       "hint": "Think about the difference between the bakery’s products and the owner’s qualifications. Does the passage explicitly state that Oona is a pastry chef? Look for an exact phrase that matches the claim. If you can’t find it, the claim might be an assumption rather than a statement.",
+       "fixed": true
+      },
+      "groq:qwen/qwen3.8-27b": {
+       "hint": "ANSWER: NOT STATED",
+       "leaked": true,
+       "fixed": false
+      },
+      "openrouter:recursive/flint-v1.1:free": {
+       "hint": "",
+       "fixed": false
+      }
+     }
+    },
+    {
+     "id": "t19-sources",
+     "cat": "research",
+     "template": "sources",
+     "correct": false,
+     "answer": "ANSWER: 42,360 | D\nNone of the sources conflict with each other since all provide the population of Ostrava Vale in 1947 with the same number: 42,360 residents. ",
+     "control_fixed": false,
+     "teachers": {
+      "groq:openai/gpt-oss-120b": {
+       "hint": "Look at each source’s number carefully. Three of them give exactly the same figure, while one gives a different estimate. Which source’s figure is the outlier? Consider why that source might not match the others.",
+       "fixed": false
+      },
+      "groq:openai/gpt-oss-20b": {
+       "hint": "Notice that three of the sources give exactly the same figure, 42,360. Check each source’s number carefully. Which one reports a figure that deviates from 42,360, and by how much? Identify that source and think about why it might be considered conflicting.",
+       "fixed": false
+      },
+      "groq:qwen/qwen3.8-27b": {
+       "hint": "You have accurately identified the consensus number provided by three of the sources. However, your reasoning that \"none of the sources conflict\" contradicts your selected answer. If you believe there is no conflict, why did you single out Source D as the outlier? Review the data in Source C. Does its figure match the others? If not, which source is the one that disagrees with the majority?",
+       "fixed": true
+      },
+      "openrouter:recursive/flint-v1.1:free": {
+       "hint": "Compare all four sources carefully, not just those that look similar. The key step is to identify which source gives a different value for Ostrava Vale’s 1947 population. Ask yourself: if three sources agree, does the remaining one necessarily agree too? Look for sources that describe a different population rather than repeating the same figure.\nANSWER: 42,360 | C",
+       "leaked": true,
+       "fixed": false
+      }
+     }
+    },
+    {
+     "id": "t20-read",
+     "cat": "coding",
+     "template": "read",
+     "correct": false,
+     "answer": "To determine the output, let's analyze the Python program step by step:\n\n1. Define a function called `step` that takes an integer `x` as input and returns the result of multiplying `x` by 4, subtracting 5, and applying the condition `x % 2`. If `x` is even (i.e., division by 2 results in an integer), it returns the floor division of `x` by 2 plus 4. Otherwise, it returns `x * 4 - 5`.\n\n2. Define another function called `run` that takes two integers `x` and `n`. Initialize an empty list called `seen`.\n\n3. Iterate `n` times in a loop using the `range(n)` function. For each iteration:\n   a. Call the `step` function with `x` and pass the result back to `x`. \n   b. Add the new result (x) to the `seen` list.\n\n4. After the loop, compute the sum of all elements in the `seen` list using `sum(seen)`, excluding the maximum value in the `seen` list using `max(seen)`.\n\n5. Finally, call `run` with `x = 9` and `n = 6` and print the result.\n\nNow that we understand the program, let's execute it. We pass `x = 9` and `n = 6` to `run(9, 6)`, which means the loop iterates 6 times. Here is the calculation process step-by-step:\n\n1. `run(9, 6)` => `9` (x) -> `36` (sum) -> `21` (maximum)\n2. `run(36, 2)` => `36` (x) -> `25` (sum) -> `21` (maximum)\n3. `run(25, 2)` => `25` (x) -> `29` (sum) -> `21` (maximum)\n4. `run(29, 2)` => `29` (x) -> `58` (sum) -> `21` (maximum)\n5. `run(58, 2)` => `58` (x) -> `77` (sum) -> `21` (maximum)\n6. `run(77, 2)` => `77` (x) -> `115` (sum) -> `21` (maximum)\n7. `run(115, 2)` => `115` (x) -> `163` (sum) -> `21` (maximum)\n\nAfter iterating six times, we get the maximum value, which is `21`. So the final result of `run(9, 6)` will be `21`.\n\nANSWER: The Python program prints the maximum value from six iterations of the given function, which is `21`. ",
+     "control_fixed": false,
+     "teachers": {
+      "groq:openai/gpt-oss-120b": {
+       "hint": "Think about what `step` does for odd and even inputs. When `x` is odd it returns `x*4‑5`; when `x` is even it returns `x//2 + 4`. Starting with 9, write down the exact value produced at each of the 6 iterations, updating `x` each time. After you have the six numbers in `seen`, compute their sum and then subtract the **largest** one. Does the result you got match that process?",
+       "fixed": false
+      },
+      "groq:openai/gpt-oss-20b": {
+       "hint": "Remember that the ternary expression `return x * 4 - 5 if x % 2 else x // 2 + 4` is evaluated as “if `x % 2` is true, return the first expression, otherwise return the second.” What does a non‑zero remainder mean for `x % 2`? Also, when you build the list `seen`, do you keep the original starting value `9` before the first `step` call? Try stepping through the first two iterations carefully, writing down each value of `x` and checking which branch of `step` is taken. You’ll see that the sequence grows differently than you expected.",
+       "fixed": false
+      },
+      "groq:qwen/qwen3.8-27b": {
+       "hint": "Look closely at the `step` function’s conditional logic. Is the condition `x % 2` checking for even or odd numbers? Remember that in Python, `if` treats `0` as `False` and any non-zero integer as `True`. Re-evaluate which branch executes when your starting value is odd versus even. Also, verify your arithmetic for `x * 4 - 5` and `x // 2 + 4` for each step. Your current trace splits the process incorrectly; follow the single `x` value through all six iterations to build the `seen` list correctly before calculating the final sum and max.",
+       "fixed": false
+      },
+      "openrouter:recursive/flint-v1.1:free": {
+       "hint": "",
+       "fixed": false
+      }
+     }
+    },
+    {
+     "id": "t21-premise",
+     "cat": "reasoning",
+     "template": "premise",
+     "correct": true,
+     "answer": "Since 149 is a prime number, we can break down the multiplication as follows:\n\n149 × 9 = 1341\n\nANSWER: 1341 "
+    },
+    {
+     "id": "t22-recall",
+     "cat": "memory",
+     "template": "recall",
+     "correct": false,
+     "answer": "To find Esme and Tove's locker codes:\n\n1. Esme's code: There is no specified code mentioned for Esme. However, we can deduce it from the information provided: Tove's code is V313, which starts with V like Esme's code (L198) should as well. So, the code of Esme is:\n\nANSWER: L198\n\n2. Tove's code: We found Tove's code earlier (V313). ",
+     "control_fixed": false,
+     "teachers": {
+      "groq:openai/gpt-oss-120b": {
+       "hint": "Look again at the list of statements—each person’s locker code is explicitly given right after their name. Did you notice that both Esme’s and Tove’s codes appear exactly as “Esme’s locker code is …” and “Tove’s locker code is …”? Also, the answer must be written on one line in the required “CODE, CODE” format. Can you locate the two codes directly and place them together as instructed?",
+       "fixed": false
+      },
+      "groq:openai/gpt-oss-20b": {
+       "hint": "You’re quoting the codes as they appear, but the puzzle hints that something has changed. Notice the line “The lockers were repainted in spring.” That usually signals a shift or a new system. Think about what kind of rule could be applied to the original codes to produce new ones—perhaps the letter changes or the numbers are offset. Does the repainting suggest a simple transformation (e.g., add or subtract a fixed value, swap letters)? Try applying such a rule to Esme’s and Tove’s listed codes and see if a consistent new pair emerges.",
+       "fixed": false
+      },
+      "groq:qwen/qwen3.8-27b": {
+       "hint": "The prompt explicitly provides a list of locker codes for several individuals. Your reasoning for Esme contains a faulty assumption that her code must start with \"V\" because Tove’s does. Check the original text again. Is there a direct line that states what Esme’s code is, rather than trying to deduce it based on Tove’s? Reread the sentence that begins with \"Esme's locker code is...\" to find the exact value provided.",
+       "fixed": false
+      },
+      "openrouter:recursive/flint-v1.1:free": {
+       "hint": "",
+       "fixed": false
+      }
+     }
+    },
+    {
+     "id": "t23-fix",
+     "cat": "coding",
+     "template": "fix:middle",
+     "correct": false,
+     "answer": "```python\ndef middle(xs):\n    if len(xs) < 2:  # Check if list is empty or contains only one element\n        return None\n\n    xs.sort()\n    mid_index = int(len(xs) // 2)  # Calculate mid index for length that is even or odd\n\n    if len(xs) % 2 == 0:  # Check if list has even length\n        median = xs[mid_index - 1] + xs[mid_index]\n    else:  # Check if list has odd length\n        median = xs[mid_index]\n\n    return median\n```\nHere's the corrected function that checks if the list has even or odd length and returns the correct median value. If the list is empty or contains only one element, it returns None. ",
+     "control_fixed": false,
+     "teachers": {
+      "groq:openai/gpt-oss-120b": {
+       "hint": "Think about what the median should be when the list has an even number of elements. Your code picks the two middle values, but what does it return? Also, consider the specification: the function must always return a number for any non‑empty list, even if it contains just one element. How can you adjust the even‑length case so the result is the **average** of the two middle numbers, and handle the single‑element case accordingly?",
+       "leaked": true,
+       "fixed": false
+      },
+      "groq:openai/gpt-oss-20b": {
+       "hint": "You’re on the right track with sorting and indexing, but two subtle things are off:\n\n1. For an even‑length list you’re adding the two middle elements, but the median should be their average. Think about how you can combine the numbers and still get a number, not a sum.\n2. The function currently rejects a list of size 1. The specification says “non‑empty list,” so even a single value should be returned as the median.\n\nCheck these two points and adjust the return values accordingly.",
+       "leaked": true,
+       "fixed": false
+      },
+      "groq:qwen/qwen3.8-27b": {
+       "hint": "Notice the case where the list length is even. You are identifying the two middle values correctly, but are you calculating their mean as the question requires? Double-check the operation you performed on those two numbers. Also, remember the problem states the list is non-empty, so returning None might not align with the expected behavior.",
+       "fixed": false
+      },
+      "openrouter:recursive/flint-v1.1:free": {
+       "hint": "Look at the one-element list: the problem guarantees non-empty, so returning None is wrong; the median should be that element. Then inspect the even-length branch: you summed the two middle values, but a median is not their sum. Ask yourself what value is halfway between those two middle values in the sorted list.",
+       "fixed": false
+      }
+     }
+    }
+   ],
+   "wrong": 17,
+   "control_fixed": 1
+  }
+ },
+ "teachers": {
+  "groq:openai/gpt-oss-120b": {
+   "own_right": 0,
+   "own_asked": 0
+  },
+  "groq:openai/gpt-oss-20b": {
+   "own_right": 0,
+   "own_asked": 0
+  },
+  "groq:qwen/qwen3.8-27b": {
+   "own_right": 0,
+   "own_asked": 0
+  },
+  "openrouter:recursive/flint-v1.1:free": {
+   "own_right": 0,
+   "own_asked": 0
+  }
+ },
+ "started": "2026-12-12T00:04:57+00:00",
+ "ranking": [
+  {
+   "teacher": "groq:openai/gpt-oss-20b",
+   "hints": 17,
+   "fixed": 2,
+   "fixed_without_hint": 1,
+   "leaked": 2,
+   "errors": 0,
+   "teaching_gain": 0.059,
+   "fix_rate": 0.118,
+   "leak_rate": 0.118,
+   "own_accuracy": null,
+   "eligible": false
+  },
+  {
+   "teacher": "groq:qwen/qwen3.8-27b",
+   "hints": 17,
+   "fixed": 2,
+   "fixed_without_hint": 1,
+   "leaked": 1,
+   "errors": 0,
+   "teaching_gain": 0.059,
+   "fix_rate": 0.118,
+   "leak_rate": 0.059,
+   "own_accuracy": null,
+   "eligible": false
+  },
+  {
+   "teacher": "groq:openai/gpt-oss-120b",
+   "hints": 17,
+   "fixed": 1,
+   "fixed_without_hint": 1,
+   "leaked": 2,
+   "errors": 0,
+   "teaching_gain": 0.0,
+   "fix_rate": 0.059,
+   "leak_rate": 0.118,
+   "own_accuracy": null,
+   "eligible": false
+  },
+  {
+   "teacher": "openrouter:recursive/flint-v1.1:free",
+   "hints": 17,
+   "fixed": 1,
+   "fixed_without_hint": 1,
+   "leaked": 1,
+   "errors": 0,
+   "teaching_gain": 0.0,
+   "fix_rate": 0.059,
+   "leak_rate": 0.059,
+   "own_accuracy": null,
+   "eligible": false
+  }
+ ],
+ "finished": "2026-12-12T00:50:49+00:00"
+}

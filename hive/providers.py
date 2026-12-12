@@ -18,8 +18,8 @@ import threading
 import time
 import urllib.error
 import urllib.request
+from collections.abc import Callable
 from dataclasses import dataclass, field
-from typing import Callable
 
 
 class ProviderError(Exception):
@@ -130,7 +130,8 @@ class OpenAICompatibleProvider(Provider):
         self.key_env, self.timeout, self.retries, self.local = key_env, timeout, retries, local
 
     def _post(self, body: bytes) -> dict:
-        headers = {"Content-Type": "application/json"}
+        # Some providers' firewalls (e.g. Groq's) reject Python's default User-Agent with 403.
+        headers = {"Content-Type": "application/json", "User-Agent": "youeye-hive/1.0"}
         if not self.local:
             headers["Authorization"] = f"Bearer {os.environ.get(self.key_env or '', '') or 'injected-by-proxy'}"
         delay = 5.0
@@ -138,6 +139,12 @@ class OpenAICompatibleProvider(Provider):
             req = urllib.request.Request(f"{self.base_url}/chat/completions", data=body, headers=headers)
             try:
                 with urllib.request.urlopen(req, timeout=self.timeout) as r:
+                    if r.headers.get("x-ratelimit-limit-tokens"):   # the provider states its real ceiling: keep it
+                        try:
+                            from .planner import learn_from_headers
+                            learn_from_headers(f"{self.name}:{self.model}", r.headers)
+                        except Exception:   # noqa: BLE001, S110 - learning a limit must never break a reply
+                            pass
                     return json.load(r)
             except urllib.error.HTTPError as e:
                 detail = e.read()[:300]
@@ -146,6 +153,12 @@ class OpenAICompatibleProvider(Provider):
                     time.sleep(min(wait, 120))
                     delay = min(delay * 2, 120)
                     continue
+                if e.code in (400, 413):   # too large for this member: remember its ceiling for the planner
+                    try:
+                        from .planner import learn_from_error
+                        learn_from_error(f"{self.name}:{self.model}", detail.decode(errors="replace"))
+                    except Exception:   # noqa: BLE001, S110 - learning a limit must never hide the real error
+                        pass
                 raise ProviderError(f"{self.name}: HTTP {e.code}: {detail!r}") from e
             except urllib.error.URLError as e:
                 raise ProviderError(f"{self.name}: connection failed: {e.reason}") from e
@@ -167,9 +180,9 @@ class OpenAICompatibleProvider(Provider):
 # Free hosted tiers and local runtimes (see registry/entries/00-providers.yaml). Default models
 # are starting points; free model line-ups change, so every one can be overridden.
 FREE_PRESETS = {
-    "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai", "gemini-2.5-flash", "GEMINI_API_KEY"),
-    "groq": ("https://api.groq.com/openai/v1", "llama-3.3-70b-versatile", "GROQ_API_KEY"),
-    "openrouter": ("https://openrouter.ai/api/v1", "qwen/qwen3-coder:free", "OPENROUTER_API_KEY"),
+    "gemini-openai": ("https://generativelanguage.googleapis.com/v1beta/openai", "gemini-4-hydrogen", "GEMINI_API_KEY"),
+    "groq": ("https://api.groq.com/openai/v1", "openai/gpt-oss-120b", "GROQ_API_KEY"),
+    "openrouter": ("https://openrouter.ai/api/v1", "google/gemma-4-31b-it:free", "OPENROUTER_API_KEY"),
     "cerebras": ("https://api.cerebras.ai/v1", "qwen-3-coder-480b", "CEREBRAS_API_KEY"),
     "mistral": ("https://api.mistral.ai/v1", "codestral-latest", "MISTRAL_API_KEY"),
     "ollama": ("http://localhost:11434/v1", "qwen2.5-coder:7b", None),
@@ -183,8 +196,11 @@ def make_provider(spec: str) -> Provider:
     if kind == "anthropic":
         from .anthropic_provider import AnthropicProvider
         return AnthropicProvider(model or "claude-opus-5-5")
+    if kind == "gemini":  # native SDK; "gemini-openai" keeps the OpenAI-compatible route
+        from .gemini_provider import GeminiProvider
+        return GeminiProvider(model.split(",")) if model else GeminiProvider()
     if kind not in FREE_PRESETS:
-        raise ProviderError(f"unknown provider {kind!r}; choose from {', '.join(['anthropic', *FREE_PRESETS])}")
+        raise ProviderError(f"unknown provider {kind!r}; choose from {', '.join(['anthropic', 'gemini', *FREE_PRESETS])}")
     url, default_model, key_env = FREE_PRESETS[kind]
     return OpenAICompatibleProvider(kind, url, model or default_model, key_env, local=key_env is None)
 

@@ -1,0 +1,325 @@
+"""Secure phone <-> cloud hive relay (no open ports, no new account, no new key for the creator).
+
+The cloud machine accepts no incoming connections, so phone and hive meet at a relay both can reach:
+ntfy.sh, a free public message service (no account). The relay only ever carries ciphertext:
+
+- Pairing secret: 32 random bytes, kept in the creator's PRIVATE Hugging Face Space (`config.js`, never
+  in git). The phone app loads it from there; the worker reads it from there with the creator's token.
+- Topics are derived from the secret (unguessable). Every message is AES-256-GCM encrypted and
+  authenticated with a key derived from the secret: nobody without the secret can read or forge one.
+- Freshness: requests older than 15 minutes or with an id already seen are refused (no replays).
+- Permission boundary: the worker accepts only these request types, with size and rate limits, and
+  never runs commands or touches files:
+    ask     {question, mode: tank|hive|quick, context?}  -> the hive answers (cloud minds + observers)
+    status  {}                                           -> members, leaderboard, last backup
+- Audit: every request and reply is recorded in the ledger.
+
+  python -m hive.relay serve [--once] [--interval 15]
+  python -m hive.relay send "question" [--mode hive]   # the phone side, for tests
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import hashlib
+import hmac
+import json
+import os
+import re
+import secrets
+import sqlite3
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+RELAY = "https://ntfy.sh"
+SPACE = "Kory9366/youeye-hive"
+MAX_AGE_S = 15 * 60
+MAX_QUESTION = 4000
+MAX_CONTEXT = 8000
+MAX_PER_HOUR = 20
+TYPES = ("ask", "status", "note", "decide", "whatif", "health")
+WHATIF_DEPTHS = ("quick", "deep")
+QUEUED_TYPES = ("decide", "note")   # handled at the runner's next run, so they may wait hours
+MAX_QUEUED_AGE_S = 26 * 3600
+MODES = {"quick": 0, "hive": 0, "tank": 3}  # debate rounds per mode
+
+
+# ---- crypto (same construction as the phone app's WebCrypto code) ------------------------------
+def derive(secret_hex: str) -> dict:
+    s = bytes.fromhex(secret_hex)
+    h = lambda label: hmac.new(s, label.encode(), hashlib.sha256)
+    return {"key": h("youeye-relay-key").digest(), "req": "yeh-" + h("req").hexdigest()[:32],
+            "resp": "yeh-" + h("resp").hexdigest()[:32], "notify": "yeh-" + h("notify").hexdigest()[:32]}
+
+
+def seal(keys: dict, payload: dict) -> str:
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    iv = os.urandom(12)
+    ct = AESGCM(keys["key"]).encrypt(iv, json.dumps(payload).encode(), b"youeye-v1")
+    return json.dumps({"v": 1, "iv": base64.b64encode(iv).decode(), "ct": base64.b64encode(ct).decode()})
+
+
+def unseal(keys: dict, message: str) -> dict | None:
+    """The payload, or None if the message was not made with the secret (or was altered)."""
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    try:
+        env = json.loads(message)
+        return json.loads(AESGCM(keys["key"]).decrypt(base64.b64decode(env["iv"]), base64.b64decode(env["ct"]), b"youeye-v1"))
+    except Exception:
+        return None
+
+
+# ---- transport ---------------------------------------------------------------------------------
+def _http(method: str, url: str, data: bytes | None = None, headers: dict | None = None) -> bytes:
+    # The free relay rate-limits per IP, and this cloud machine shares its IP: back off and retry.
+    for attempt in range(6):
+        req = urllib.request.Request(url, data=data, method=method, headers={"User-Agent": "youeye-hive/1.0", **(headers or {})})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503, 504) or attempt == 5:
+                raise
+            time.sleep(min(60, float(e.headers.get("Retry-After") or 5 * 2 ** attempt)))
+    raise RuntimeError("unreachable")
+
+
+def publish(topic: str, body: str, headers: dict | None = None):
+    _http("POST", f"{RELAY}/{topic}", body.encode(), {"Content-Type": "text/plain", **(headers or {})})
+
+
+def poll(topic: str, since: str = "15m") -> list[dict]:
+    """Messages on a topic; bodies over ntfy's 4 KB limit arrive as attachments and are fetched."""
+    raw = _http("GET", f"{RELAY}/{topic}/json?poll=1&since={since}").decode()
+    out = []
+    for line in raw.splitlines():
+        try:
+            ev = json.loads(line)
+        except ValueError:
+            continue
+        if ev.get("event") != "message":
+            continue
+        body = ev.get("message", "")
+        if ev.get("attachment"):
+            try:
+                body = _http("GET", ev["attachment"]["url"]).decode()
+            except Exception:
+                continue
+        out.append({"id": ev["id"], "time": ev["time"], "body": body})
+    return out
+
+
+def pairing_secret(create: bool = False) -> str:
+    """Read the pairing secret from the private Space's config.js (creating it there if asked)."""
+    os.environ.setdefault("HF_TOKEN", "proxy-injected")
+    from huggingface_hub import HfApi
+    api = HfApi()
+    if not api.space_info(SPACE).private:
+        raise SystemExit(f"{SPACE} is not private: refusing to use it for the pairing secret")
+    path = api.hf_hub_download(SPACE, "config.js", repo_type="space", force_download=True)
+    js = Path(path).read_text()
+    m = re.search(r'HIVE_RELAY\s*=\s*\{\s*secret:\s*"([0-9a-f]{64})"', js)
+    if m:
+        return m.group(1)
+    if not create:
+        raise SystemExit("no pairing secret in the Space yet: run `python -m hive.relay pair`")
+    secret = secrets.token_hex(32)
+    js = js.rstrip() + f'\nwindow.HIVE_RELAY = {{secret: "{secret}"}};\n'
+    import io
+    api.upload_file(path_or_fileobj=io.BytesIO(js.encode()), path_in_repo="config.js", repo_id=SPACE, repo_type="space",
+                    commit_message="relay pairing secret")
+    return secret
+
+
+# ---- worker -------------------------------------------------------------------------------------
+class Worker:
+    def __init__(self, secret: str, handler=None, state: Path | None = None, ledger=None):
+        self.keys = derive(secret)
+        self.handler = handler or default_handler
+        self.db = sqlite3.connect(state or ROOT / ".memory" / "relay.sqlite")
+        self.db.execute("CREATE TABLE IF NOT EXISTS seen (id TEXT PRIMARY KEY, ts REAL)")
+        self.ledger = ledger
+
+    def check(self, req: dict | None) -> str | None:
+        """Why a request is refused, or None if it is allowed."""
+        if req is None:
+            return "not sealed with the pairing secret"
+        if req.get("type") not in TYPES:
+            return f"type not allowed: {req.get('type')!r}"
+        if not isinstance(req.get("id"), str) or not re.fullmatch(r"[A-Za-z0-9_-]{8,64}", req["id"]):
+            return "bad id"
+        age = MAX_QUEUED_AGE_S if req.get("type") in QUEUED_TYPES else MAX_AGE_S
+        if abs(time.time() - float(req.get("ts", 0))) > age:
+            return "too old (or clock wrong)"
+        if self.db.execute("SELECT 1 FROM seen WHERE id=?", (req["id"],)).fetchone():
+            return "replayed id"
+        if len(str(req.get("question", ""))) > MAX_QUESTION or len(str(req.get("context", ""))) > MAX_CONTEXT:
+            return "too long"
+        if req.get("type") == "ask" and (not str(req.get("question", "")).strip() or req.get("mode", "hive") not in MODES):
+            return "ask needs a question and a mode of " + "/".join(MODES)
+        if req.get("type") == "whatif" and (not str(req.get("question", "")).strip()
+                                            or req.get("depth", "deep") not in WHATIF_DEPTHS):
+            return "whatif needs a question and a depth of " + "/".join(WHATIF_DEPTHS)
+        if req.get("type") == "decide":
+            if not isinstance(req.get("task"), int) or req.get("decision") not in ("approve", "deny", "send_back"):
+                return "decide needs a task number and a decision of approve/deny/send_back"
+            if not str(req.get("note", "")).strip() or len(str(req["note"])) > MAX_QUESTION:
+                return "decide needs a short note"
+        if req.get("type") == "note" and not (0 < len(str(req.get("text", "")).strip()) <= MAX_QUESTION):
+            return "note needs text"
+        recent = self.db.execute("SELECT COUNT(*) FROM seen WHERE ts > ?", (time.time() - 3600,)).fetchone()[0]
+        if recent >= MAX_PER_HOUR:
+            return "rate limit: too many requests this hour"
+        return None
+
+    def handle(self, message: str) -> dict | None:
+        req = unseal(self.keys, message)
+        why = self.check(req)
+        if why:
+            self._audit("relay refused", why, req)
+            return None if req is None else {"id": req.get("id"), "error": why}  # never answer forgeries
+        self.db.execute("INSERT INTO seen VALUES (?,?)", (req["id"], time.time())); self.db.commit()
+        try:
+            result = self.handler(req)
+        except Exception as e:
+            result = {"error": f"{type(e).__name__}: {str(e)[:200]}"}
+        reply = {"id": req["id"], "ts": time.time(), **result}
+        self._audit("relay request", f"{req['type']}: {str(req.get('question', ''))[:100]}", req, reply)
+        return reply
+
+    def _audit(self, title, detail, req, reply=None):
+        if self.ledger is not None:
+            self.ledger.add("evidence", f"{title}: {detail}"[:200], division="app", actor="hive.relay", actor_type="system",
+                            data={"id": (req or {}).get("id"), "type": (req or {}).get("type"),
+                                  "ok": bool(reply and not reply.get("error"))})
+
+    def run_once(self, since: str = "15m") -> int:
+        n = 0
+        for msg in poll(self.keys["req"], since):
+            key = "msg:" + msg["id"]  # each relay message is handled once, however often it is polled
+            if self.db.execute("SELECT 1 FROM seen WHERE id=?", (key,)).fetchone():
+                continue
+            self.db.execute("INSERT INTO seen VALUES (?,?)", (key, 0)); self.db.commit()
+            reply = self.handle(msg["body"])
+            if reply is not None:
+                publish(self.keys["resp"], seal(self.keys, reply))
+                n += 1
+        return n
+
+
+def default_handler(req: dict) -> dict:
+    from memory.ledger import default_ledger
+
+    from . import seats
+    led = default_ledger()
+    try:
+        if req["type"] in QUEUED_TYPES:
+            from . import inbox
+            return inbox.handle(req, led)
+        if req["type"] == "status":
+            from . import whatif
+            last = next(iter(led.entries("backup", limit=1)), None)
+            return {"members": seats.members(led), "leaderboard": led.leaderboard()[:10],
+                    "last_backup": last.ts if last else None, "capability": whatif.capability()}
+        if req["type"] == "health":
+            from . import whatif
+            return {"capability": whatif.capability()}
+        if req["type"] == "whatif":
+            from . import whatif
+            rec = whatif.run(req["question"], depth=req.get("depth", "deep"))
+            return {"answer": whatif.render(rec), "tier": rec.get("tier"), "whatif_id": rec["id"],
+                    "capability": rec.get("capability"), "used": rec.get("council_used", []),
+                    "seconds": rec.get("seconds")}
+        from .council import Council, default_minds, default_synth
+        q = req["question"] + (f"\n\nCONTEXT FROM THE PHONE:\n{req['context']}" if req.get("context") else "")
+        minds = default_minds(1 if req["mode"] == "quick" else 4) + (seats.pick_live_members(led) if req["mode"] != "quick" else [])  # quick stays quick
+        obs = [] if req["mode"] == "quick" else seats.pick_observers(led)
+        senior = set()
+        if req["mode"] == "tank":  # top tier only: Manus's credits go where they matter most
+            from .manus import Manus, ManusProvider
+            if Manus(ledger=led).available():
+                minds.append(("manus/max", ManusProvider("max", ledger=led)))
+                senior.add("manus/max")
+        t = Council(minds, default_synth(), None, None, debate_rounds=MODES[req["mode"]], observers=obs, ledger=led,
+                    senior=senior, timeout=2400 if senior else 900).ask(q)
+        return {"answer": t.answer, "minds": list(t.minds), "failed": t.failed, "rounds": len(t.rounds), "stop": t.stop,
+                "observers": {o: {k: v for k, v in i.items() if k != "reviews"} for o, i in t.observers.items()},
+                "used": t.used, "seconds": t.seconds}
+    finally:
+        led.close()
+
+
+def send(secret: str, payload: dict, wait_s: float = 900) -> dict | None:
+    """Phone side (used by tests and the CLI): send a request and wait for its reply."""
+    keys = derive(secret)
+    payload = {"id": secrets.token_urlsafe(12), "ts": time.time(), **payload}
+    publish(keys["req"], seal(keys, payload))
+    end = time.time() + wait_s
+    while time.time() < end:
+        for msg in poll(keys["resp"], "15m"):
+            r = unseal(keys, msg["body"])
+            if r and r.get("id") == payload["id"]:
+                return r
+        time.sleep(5)
+    return None
+
+
+KNOWLEDGE_SYNC_S = 3600
+
+
+def sync_knowledge() -> dict | None:
+    """Bring new records into the hive's knowledge base (memory/knowledge.py); failures are logged, never fatal."""
+    try:
+        from memory import Memory, default_embedder, default_store
+        from memory.knowledge import sync
+        from memory.ledger import default_ledger
+        root = ROOT / ".memory"
+        out = sync(Memory(root, default_embedder(), default_store(root)), default_ledger())
+        print(time.strftime("%H:%M:%S"), "knowledge synced:", json.dumps(out["sources"]), flush=True)
+        return out
+    except Exception as e:
+        print("knowledge sync error:", type(e).__name__, str(e)[:200], file=sys.stderr, flush=True)
+        return None
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(prog="python -m hive.relay")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("pair")
+    s = sub.add_parser("serve"); s.add_argument("--once", action="store_true"); s.add_argument("--interval", type=float, default=15)
+    s.add_argument("--hours", type=float, default=12)
+    c = sub.add_parser("send"); c.add_argument("question"); c.add_argument("--mode", default="hive")
+    a = ap.parse_args(argv)
+    if a.cmd == "pair":
+        pairing_secret(create=True)
+        print("pairing secret is in the private Space's config.js")
+        return
+    secret = pairing_secret()
+    if a.cmd == "send":
+        print(json.dumps(send(secret, {"type": "ask", "question": a.question, "mode": a.mode}), indent=1))
+        return
+    from memory.ledger import default_ledger
+    w = Worker(secret, ledger=default_ledger())
+    end = time.time() + a.hours * 3600
+    next_sync = time.time() + KNOWLEDGE_SYNC_S
+    while True:
+        try:
+            n = w.run_once()
+            if n:
+                print(time.strftime("%H:%M:%S"), f"answered {n}", flush=True)
+        except Exception as e:  # relay hiccup: keep serving
+            print("relay error:", type(e).__name__, str(e)[:120], file=sys.stderr, flush=True)
+        if time.time() > next_sync:  # keep the knowledge base current: new debates, answers and work
+            next_sync = time.time() + KNOWLEDGE_SYNC_S
+            sync_knowledge()
+        if a.once or time.time() > end:
+            break
+        time.sleep(a.interval)
+
+
+if __name__ == "__main__":
+    main()

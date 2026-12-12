@@ -1,0 +1,9 @@
+{
+ "role": "8-skeptic",
+ "reviewer": "gemini:gemini-3.8-flash",
+ "material": "full",
+ "input_tokens_est": 18731,
+ "started": "2026-12-12T07:12:08Z",
+ "error": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)",
+ "finished": "2026-12-12T07:12:49Z"
+}

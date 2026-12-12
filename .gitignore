@@ -9,3 +9,5 @@ __pycache__/
 credentials*.json
 projects/
 .memory/
+apps/hive-chat/config.js
+registry/reliability/*.lock
