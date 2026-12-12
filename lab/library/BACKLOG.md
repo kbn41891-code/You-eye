@@ -9,6 +9,19 @@ Grown by a daily scheduled session (rules: `CONTRIBUTING.md`). Competing pairs p
   (effectiveness-NTU vs arithmetic-mean dT; Incropera Table 11.3), Joule-heated wire (constant R vs linear R(T)
   with runaway; CRC copper resistivity 300/400 K).
 
+- 2026-12-12 (research project "multi-resonant energy recovery"): piezoelectric extraction circuits (plain
+  rectifier vs SECE vs parallel SSHI; Guyomar 2005, Lefeuvre 2006; cycle-by-cycle circuit simulation, weak-coupling
+  and source-limit checks), one vs two coupled resonators with a harvesting damper (Williams & Yates 1996 limit,
+  normal modes, energy ledger, band-total limit).
+
+## Next for the research project (docs/lab/research/resonant-energy-recovery.md), before the list below
+- Strongly coupled piezoelectric harvester, plain rectifier and SSHI, where harvesting reduces the vibration
+  (Shu & Lien, Smart Mater. Struct. 15, 1499 (2006)); competes with the fixed-amplitude models in
+  `harvesting.py` and must agree with them as the coupling goes to zero
+- Two magnet-coupled resonators with quadratic coupling (2:1 internal resonance); compare with Sensors 22, 7657
+  (2022); competing linear model already exists (`resonators_coupled_harvest`)
+- Magnetostrictive transducer with hysteresis loss per cycle (energy lost as heat, not recoverable)
+
 ## Next (roughly in order)
 - Bernoulli / orifice flow with discharge coefficient (ISO 5167-2 Reader-Harris/Gallagher; needs the standard's
   equation checked against its worked example before use)

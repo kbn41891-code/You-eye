@@ -1,0 +1,17 @@
+name: Piezoelectric extraction circuits compared
+goal: >-
+  For one vibrating piezoelectric element, how much power do a plain rectifier, SECE and parallel SSHI deliver,
+  and do their textbook gains survive once harvesting starts to damp the vibration?
+  (Research project: docs/lab/research/resonant-energy-recovery.md)
+question: piezo_extraction
+inputs:
+  force_factor: {value: 1.0, unc: 0.2, unit: mN/V, source: "illustrative small PZT cantilever (order of magnitude, not a specific device)"}
+  clamped_capacitance: {value: 50, unc: 5, unit: nF, source: "illustrative, same element"}
+  displacement_amplitude: {value: 0.5, unc: 0.05, unit: mm, source: "illustrative tip amplitude"}
+  frequency: {value: 50, unc: 0.5, unit: Hz, source: "mains-frequency vibration"}
+  load_resistance: {value: 330, unc: 3, unit: kohm, source: "chosen load"}
+  inversion_factor: {value: 0.8, unc: 0.05, source: "assumed; set by the switching inductor's quality factor Q_I, gamma = exp(-pi / (2 Q_I)) (Guyomar et al. 2005): 0.8 means Q_I about 7"}
+  mechanical_damping: {value: 0.5, unc: 0.1, unit: N*s/m, source: "illustrative structural damping"}
+  drive_force: {value: 0.08, unc: 0.01, unit: N, source: "the force that gives this amplitude at resonance without harvesting: F = c w u_M"}
+sweep: {input: load_resistance, unit: kohm, from: 50, to: 2050, steps: 9, outputs: [power, dc_voltage]}
+optimize: {input: load_resistance, output: power, unit: kohm, lo: 10, hi: 5000, goal: max}

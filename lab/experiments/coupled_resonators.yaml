@@ -1,0 +1,16 @@
+name: One resonator or two coupled resonators for harvesting
+goal: >-
+  Does adding a second, coupled resonator turn more of the input into electricity, or does it only widen the band of
+  frequencies that can be harvested? (Research project: docs/lab/research/resonant-energy-recovery.md)
+question: resonant_harvest
+inputs:
+  mass: {value: 10, unc: 0.1, unit: g, source: "illustrative proof mass"}
+  stiffness: {value: 986.96, unc: 5, unit: N/m, source: "chosen for a 50 Hz natural frequency (k = m (2 pi 50)^2)"}
+  mechanical_damping: {value: 0.02, unc: 0.004, unit: N*s/m, source: "illustrative, Q about 160 without harvesting"}
+  electrical_damping: {value: 0.02, unc: 0.004, unit: N*s/m, source: "matched to the mechanical damping (Williams & Yates 1996 optimum)"}
+  drive_force: {value: 0.01, unc: 0.001, unit: N, source: "illustrative"}
+  frequency: {value: 50, unc: 0.1, unit: Hz, source: "driving frequency"}
+  second_mass: {value: 10, unc: 0.1, unit: g, source: "identical second resonator"}
+  second_stiffness: {value: 986.96, unc: 5, unit: N/m, source: "identical second resonator"}
+  coupling_stiffness: {value: 50, unc: 5, unit: N/m, source: "illustrative magnetic coupling, about 5 % of the spring"}
+sweep: {input: frequency, unit: Hz, from: 46, to: 56, steps: 11, outputs: [harvested_power, efficiency, input_power]}

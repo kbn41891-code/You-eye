@@ -61,5 +61,26 @@
   "division": "reasoning",
   "title": "Find more free, permanent storage for the hive's backups",
   "brief": "The hive's safe long-term storage today is about 101 GB: Hugging Face private datasets (100 GB, official docs) plus the GitHub repository (about 1 GB recommended). List other free, no-card, permanent places that could hold encrypted backup copies (for example Kaggle datasets, Zenodo, Internet Archive, Codeberg): for each give the size limit, whether files can be private, how long files are kept, and the official page that says so. Judged on: every limit cited from an official page, no trial or card-required service, and no place that would make private data public."
+ },
+ {
+  "key": "resonant-ir-evidence",
+  "priority": 7,
+  "division": "reasoning",
+  "title": "Internal-resonance energy harvesters: what the evidence really shows",
+  "brief": "Research project 'multi-resonant energy recovery' (docs/lab/research/resonant-energy-recovery.md). Find every peer-reviewed experiment on vibration energy harvesters using internal resonance (1:1, 2:1, 2:1:2 or similar) from 2015 on. For each: excitation level and frequency, harvested power, bandwidth, device mass, and exactly what the gain was measured against (the same device away from internal resonance, or an optimally tuned linear harvester of the same mass). Say which results, if any, beat the best linear design. Judged on: every number with a DOI, and an honest split between gains over a weak baseline and gains over the best one."
+ },
+ {
+  "key": "resonant-nonlinear-model",
+  "priority": 6,
+  "division": "reasoning",
+  "title": "Design a lab model of two magnet-coupled resonators with 2:1 internal resonance",
+  "brief": "Research project 'multi-resonant energy recovery' (docs/lab/research/resonant-energy-recovery.md). Write the equations of a reduced-order model of two magnetically coupled resonators that can show 2:1 internal resonance (quadratic coupling), with parameters taken from Sensors 22, 7657 (2022) or the papers it builds on, and the tests that would show it reproduces that paper's reported behaviour. It must fit the lab's rules (lab/library/CONTRIBUTING.md): published source, checks on the actual numbers, an energy ledger, and a competing linear model. Judged on: cited equations and parameters, and a test that could fail."
+ },
+ {
+  "key": "resonant-reflected-energy",
+  "priority": 5,
+  "division": "reasoning",
+  "title": "How much 'reflected' electrical energy in a harvester can be recovered?",
+  "brief": "Research project 'multi-resonant energy recovery' (docs/lab/research/resonant-energy-recovery.md). In a magnetostrictive or piezoelectric harvester feeding a rectifier, where does energy bounce back or circulate instead of reaching the load (impedance mismatch, reactive energy in the element's capacitance or inductance), and how much of it could passive matching, adaptive matching or recirculation recover? Separate what is recoverable (stored, reactive) from what is already heat (hysteresis, eddy currents, resistance). Judged on: published measurements with DOIs, and an estimate as a percentage of input with its uncertainty."
  }
 ]

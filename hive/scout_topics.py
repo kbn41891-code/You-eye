@@ -97,15 +97,17 @@ def load(path: Path, seeds: list[str], now: float | None = None) -> dict:
             "seed_version": t.get("seed_version", 1), "topics": out}
 
 
-def add_seed_batch(t: dict, version: int, names: list[str], log: Path, now: float | None = None) -> list[str]:
-    """Add a batch of new seed topics once (tracked by seed_version), skipping any close to an existing topic."""
+def add_seed_batch(t: dict, version: int, names: list[str], log: Path, now: float | None = None,
+                   origin: str = "seed", why: str | None = None) -> list[str]:
+    """Add a batch of new seed topics once (tracked by seed_version), skipping any close to an existing topic.
+    origin "creator" marks the creator's own topics (a research project they asked for): permanent, never rested."""
     now = time.time() if now is None else now
     if t.get("seed_version", 1) >= version:
         return []
     added = []
     for n in names:
         if not any(similar(n, e["name"]) for e in t["topics"]):
-            t["topics"].append(_entry(n, "seed", now, why=f"seed batch {version}"))
+            t["topics"].append(_entry(n, origin, now, why=why or f"seed batch {version}"))
             added.append(n)
     t["seed_version"] = version
     if added:

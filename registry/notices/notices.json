@@ -89,5 +89,13 @@
   "summary": "At 19:44 the runner and a Claude session both edited the same notices file, so that pass could not save its results. Each side now writes its own file, and if a save ever fails again the results go to a backup branch instead of being lost. Nothing important was lost: the next pass repeats the same checks.",
   "by": "claude",
   "at": "2026-12-12T20:13:15Z"
+ },
+ {
+  "id": "N9baddff3",
+  "kind": "update",
+  "title": "New research project: energy recovery",
+  "summary": "Your multi-resonant energy recovery idea is now a hive project. Checked: the studies it cites are real and say what it claims, but the 2022 gains are against the same device off-resonance, not the best simple design. Built: lab models of the extraction circuits (SSHI, SECE) and of coupled resonators, with physics limits. Finding so far: simple coupling spreads power across frequencies but cannot add to the total, so the real chance is the nonlinear (internal resonance) effect. The scout now watches 7 topics for it and the hive has 3 research tasks. Simulation only, nothing measured. Details: d",
+  "by": "claude",
+  "at": "2026-12-12T22:31:11Z"
  }
 ]

@@ -109,3 +109,13 @@ def test_seed_batch_is_added_once_and_skips_near_duplicates(tmp_path):
     assert ag.add_seed_batch(t, 2, ["malaria vaccine"], log, NOW) == []
     ag.save(tmp_path / "x.json", t)
     assert ag.load(tmp_path / "x.json", [], NOW)["seed_version"] == 2
+
+
+def test_a_creator_project_batch_is_permanent_creator_topics(tmp_path, monkeypatch):
+    from hive import scout
+    monkeypatch.setattr(scout, "TOPICS_FILE", tmp_path / "topics.json")
+    monkeypatch.setattr(scout, "TOPIC_LOG", tmp_path / "log.jsonl")
+    t = scout.topics()
+    mine = [e for e in t["topics"] if e["name"] in scout.RESONANT_PROJECT_SEEDS]
+    assert len(mine) == len(scout.RESONANT_PROJECT_SEEDS) and t["seed_version"] >= 5
+    assert all(e["origin"] == "creator" and "multi-resonant energy recovery" in e["why"] for e in mine)

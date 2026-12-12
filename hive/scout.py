@@ -100,6 +100,13 @@ PHYS_ASTRO_SEEDS = ["exoplanet atmosphere biosignature", "gravitational wave ast
                     "Hubble tension", "fast radio burst origin", "neutrino mass measurement", "quantum sensing",
                     "space weather forecasting"]
 
+# Seed batch 5 (2026-12-12): the creator's research project "multi-resonant energy recovery"
+# (docs/lab/research/resonant-energy-recovery.md). The creator's own topics: permanent, never rested.
+RESONANT_PROJECT_SEEDS = ["internal resonance vibration energy harvesting",
+                          "synchronized switch harvesting on inductor", "synchronous electric charge extraction",
+                          "magnetoelectric energy harvesting", "magnetostrictive energy harvester",
+                          "nonlinear energy harvester bandwidth", "adaptive impedance matching energy harvesting"]
+
 
 def topics() -> dict:
     """The research agenda (hive/scout_topics.py): seeds, the creator's topics and topics the scout grew itself."""
@@ -107,6 +114,8 @@ def topics() -> dict:
     agenda.add_seed_batch(t, 2, MEDICINE_SEEDS, TOPIC_LOG)
     agenda.add_seed_batch(t, 3, CHEM_ENG_SEEDS, TOPIC_LOG)
     agenda.add_seed_batch(t, 4, PHYS_ASTRO_SEEDS, TOPIC_LOG)
+    agenda.add_seed_batch(t, 5, RESONANT_PROJECT_SEEDS, TOPIC_LOG, origin="creator",
+                          why="creator's research project: multi-resonant energy recovery")
     return t
 
 
