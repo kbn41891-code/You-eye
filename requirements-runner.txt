@@ -3,6 +3,7 @@
 huggingface_hub==2.6.0
 google-genai==3.8.0
 numpy==2.5.3
+pyyaml==6.0.3
 cryptography==50.0.1
 pytest==9.1.1
 ruff==0.16.9

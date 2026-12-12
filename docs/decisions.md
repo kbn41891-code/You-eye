@@ -38,6 +38,7 @@ Newest at the bottom. "Proposed" means recommended but not yet confirmed by the 
 | 29 | 2026-12-12 | Discovery alerts have their own symbol 🔭 (🔭‼️ for potentially major), their own ntfy topic (`<notify>-disc`, so the widget's counts are untouched) and their own Android channel and icon; every alert says UNVERIFIED; at most 3 a day; "major" needs two independent providers, a skeptic pass and no retraction | Creator's request; an alert that cries wolf teaches the creator to ignore it | Built; app change awaits the creator's OK to publish |
 | 30 | 2026-12-12 | Autonomous research: a scout screens new arXiv papers on a creator-editable topic rotation every runner pass; scholarly tools (arXiv, OpenAlex, Crossref, Semantic Scholar, PubChem) available to every researcher | Creator's request for much more independent internet research | Built; runs once merged into the runner branch |
 | 31 | 2026-12-12 | Free only for the scout: models answering 402 (Mistral) are excluded; a model at its daily quota (429) is dropped for the pass, not retried for minutes | Free-first rule; free tiers rate-limit hard | Done |
+| 32 | 2026-12-12 | Standing permission: Claude merges finished work into the runner branch `ccr-8f4846f1-u3sjcf` without asking, once the full test suite passes (the app publishes only after its virtual-phone test). Everything autonomous runs on GitHub Actions, so nothing needs a chat to stay open | Creator: "Yes, however gets it done where I got to quit telling you yes or holding this chat open" | Confirmed |
 
 ## Open questions for the creator
 
