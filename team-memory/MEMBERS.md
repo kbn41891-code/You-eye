@@ -18,6 +18,9 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
+| peer reviewer | [work-16](2026-12-12/work-0016-make-the-disagreement-record-learn-faster.md) | Make the disagreement record learn faster |
+| wrote the final version | [work-16](2026-12-12/work-0016-make-the-disagreement-record-learn-faster.md) | Make the disagreement record learn faster |
 | peer reviewer | [work-13](2026-12-11/work-0013-find-the-cause-and-a-fix-devstral-gpu-re-run-2-c.md) | Find the cause and a fix: Devstral GPU re-run #2 (CUDA 13 build flags): no result |
 | wrote the final version | [work-13](2026-12-11/work-0013-find-the-cause-and-a-fix-devstral-gpu-re-run-2-c.md) | Find the cause and a fix: Devstral GPU re-run #2 (CUDA 13 build flags): no result |
 | peer reviewer | [work-14](2026-12-11/work-0014-find-the-cause-and-a-fix-devstral-gpu-re-run-lla.md) | Find the cause and a fix: Devstral GPU re-run: llama.cpp could not be built with CUDA on Kaggle |
@@ -25,6 +28,10 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | checker | [work-11](2026-12-11/work-0011-find-more-free-ai-model-capacity-bigger-request.md) | Find more free AI model capacity (bigger request limits, more daily calls) |
 | peer reviewer | [work-5](2026-12-11/work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md) | Find the cause and a fix: BADE #1: integration failure foundation:B+top:B |
 | peer reviewer | [work-6](2026-12-11/work-0006-check-the-fix-that-lets-manus-read-long-material.md) | Check the fix that lets Manus read long material (attached as a file) |
+| checker | [work-8](2026-12-11/work-0008-write-a-held-out-test-set-for-the-hive-s-own-tra.md) | Write a held-out test set for the hive's own trained model |
+| peer reviewer | [work-9](2026-12-11/work-0009-find-training-data-the-hive-may-legally-use-to-k.md) | Find training data the hive may legally use to keep training |
+| wrote the final version | [work-9](2026-12-11/work-0009-find-training-data-the-hive-may-legally-use-to-k.md) | Find training data the hive may legally use to keep training |
+| peer reviewer | [work-10](2026-12-11/work-0010-next-steps-for-the-audit-s-9-unresolved-items.md) | Next steps for the audit's 9 unresolved items |
 | checker | [work-2](2026-12-10/work-0002-resource-research-free-renewable-gpu-compute-and.md) | Resource research: free renewable GPU compute and free durable storage (no card, renewing allowances) |
 | wrote the final version | [work-2](2026-12-10/work-0002-resource-research-free-renewable-gpu-compute-and.md) | Resource research: free renewable GPU compute and free durable storage (no card, renewing allowances) |
 
@@ -32,6 +39,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
+| peer reviewer | [work-16](2026-12-12/work-0016-make-the-disagreement-record-learn-faster.md) | Make the disagreement record learn faster |
 | peer reviewer | [work-13](2026-12-11/work-0013-find-the-cause-and-a-fix-devstral-gpu-re-run-2-c.md) | Find the cause and a fix: Devstral GPU re-run #2 (CUDA 13 build flags): no result |
 | peer reviewer | [work-14](2026-12-11/work-0014-find-the-cause-and-a-fix-devstral-gpu-re-run-lla.md) | Find the cause and a fix: Devstral GPU re-run: llama.cpp could not be built with CUDA on Kaggle |
 | checker | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
@@ -41,18 +50,26 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | wrote the final version | [work-4](2026-12-11/work-0004-find-the-cause-and-a-fix-z-image-turbo-on-kaggle.md) | Find the cause and a fix: Z-Image-Turbo on Kaggle T4: bfloat16 runs out of GPU memory (768 and 512 px); fp16 gave bl |
 | peer reviewer | [work-5](2026-12-11/work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md) | Find the cause and a fix: BADE #1: integration failure foundation:B+top:B |
 | peer reviewer | [work-6](2026-12-11/work-0006-check-the-fix-that-lets-manus-read-long-material.md) | Check the fix that lets Manus read long material (attached as a file) |
+| checker | [work-8](2026-12-11/work-0008-write-a-held-out-test-set-for-the-hive-s-own-tra.md) | Write a held-out test set for the hive's own trained model |
+| checker | [work-9](2026-12-11/work-0009-find-training-data-the-hive-may-legally-use-to-k.md) | Find training data the hive may legally use to keep training |
+| peer reviewer | [work-10](2026-12-11/work-0010-next-steps-for-the-audit-s-9-unresolved-items.md) | Next steps for the audit's 9 unresolved items |
 | checker | [work-2](2026-12-10/work-0002-resource-research-free-renewable-gpu-compute-and.md) | Resource research: free renewable GPU compute and free durable storage (no card, renewing allowances) |
 
 ## gemini-3.1-flash-lite-preview
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
+| checker | [work-16](2026-12-12/work-0016-make-the-disagreement-record-learn-faster.md) | Make the disagreement record learn faster |
 | checker | [work-13](2026-12-11/work-0013-find-the-cause-and-a-fix-devstral-gpu-re-run-2-c.md) | Find the cause and a fix: Devstral GPU re-run #2 (CUDA 13 build flags): no result |
 | checker | [work-14](2026-12-11/work-0014-find-the-cause-and-a-fix-devstral-gpu-re-run-lla.md) | Find the cause and a fix: Devstral GPU re-run: llama.cpp could not be built with CUDA on Kaggle |
 | checker | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
 | checker | [work-5](2026-12-11/work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md) | Find the cause and a fix: BADE #1: integration failure foundation:B+top:B |
 | checker | [work-6](2026-12-11/work-0006-check-the-fix-that-lets-manus-read-long-material.md) | Check the fix that lets Manus read long material (attached as a file) |
 | wrote the final version | [work-6](2026-12-11/work-0006-check-the-fix-that-lets-manus-read-long-material.md) | Check the fix that lets Manus read long material (attached as a file) |
+| checker | [work-9](2026-12-11/work-0009-find-training-data-the-hive-may-legally-use-to-k.md) | Find training data the hive may legally use to keep training |
+| checker | [work-10](2026-12-11/work-0010-next-steps-for-the-audit-s-9-unresolved-items.md) | Next steps for the audit's 9 unresolved items |
+| wrote the final version | [work-10](2026-12-11/work-0010-next-steps-for-the-audit-s-9-unresolved-items.md) | Next steps for the audit's 9 unresolved items |
 
 ## gemini-3.5-flash
 
@@ -62,6 +79,9 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | peer reviewer | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
 | team A (forward) member | [build-4](2026-12-11/build-0004-burst-slingshot-physics-game-core-real-physics-t.md) | Burst: slingshot physics game core (real physics test) |
 | checker | [work-7](2026-12-11/work-0007-measure-each-free-model-s-real-request-limits.md) | Measure each free model's real request limits |
+| peer reviewer | [work-8](2026-12-11/work-0008-write-a-held-out-test-set-for-the-hive-s-own-tra.md) | Write a held-out test set for the hive's own trained model |
+| wrote the final version | [work-8](2026-12-11/work-0008-write-a-held-out-test-set-for-the-hive-s-own-tra.md) | Write a held-out test set for the hive's own trained model |
+| peer reviewer | [work-9](2026-12-11/work-0009-find-training-data-the-hive-may-legally-use-to-k.md) | Find training data the hive may legally use to keep training |
 | team A (forward) member | [build-3](2026-12-11/build-0003-blank-image-detector-v2-after-final-review.md) | Blank-image detector v2 (after final review) |
 | integration council | [build-2](2026-12-11/build-0002-blank-image-detector-v2-after-final-review.md) | Blank-image detector v2 (after final review) |
 | team A (forward) member | [build-1](2026-12-11/build-0001-blank-image-detector-for-recruit-image-tests.md) | Blank-image detector for recruit image tests |
@@ -77,12 +97,16 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
+| checker | [work-16](2026-12-12/work-0016-make-the-disagreement-record-learn-faster.md) | Make the disagreement record learn faster |
 | checker | [work-13](2026-12-11/work-0013-find-the-cause-and-a-fix-devstral-gpu-re-run-2-c.md) | Find the cause and a fix: Devstral GPU re-run #2 (CUDA 13 build flags): no result |
 | checker | [work-14](2026-12-11/work-0014-find-the-cause-and-a-fix-devstral-gpu-re-run-lla.md) | Find the cause and a fix: Devstral GPU re-run: llama.cpp could not be built with CUDA on Kaggle |
 | checker | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
 | wrote the final version | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
 | checker | [work-5](2026-12-11/work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md) | Find the cause and a fix: BADE #1: integration failure foundation:B+top:B |
 | checker | [work-6](2026-12-11/work-0006-check-the-fix-that-lets-manus-read-long-material.md) | Check the fix that lets Manus read long material (attached as a file) |
+| checker | [work-9](2026-12-11/work-0009-find-training-data-the-hive-may-legally-use-to-k.md) | Find training data the hive may legally use to keep training |
+| checker | [work-10](2026-12-11/work-0010-next-steps-for-the-audit-s-9-unresolved-items.md) | Next steps for the audit's 9 unresolved items |
 
 ## gemini-3.6-flash
 
@@ -90,12 +114,16 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 |---|---|---|
 | checker | [work-5](2026-12-11/work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md) | Find the cause and a fix: BADE #1: integration failure foundation:B+top:B |
 | checker | [work-6](2026-12-11/work-0006-check-the-fix-that-lets-manus-read-long-material.md) | Check the fix that lets Manus read long material (attached as a file) |
+| checker | [work-9](2026-12-11/work-0009-find-training-data-the-hive-may-legally-use-to-k.md) | Find training data the hive may legally use to keep training |
 
 ## gemini-3.7-flash
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
+| wrote the final version | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
 | checker | [work-5](2026-12-11/work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md) | Find the cause and a fix: BADE #1: integration failure foundation:B+top:B |
+| checker | [work-10](2026-12-11/work-0010-next-steps-for-the-audit-s-9-unresolved-items.md) | Next steps for the audit's 9 unresolved items |
 
 ## gemini-3.8-flash
 
@@ -105,6 +133,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | worker (individual) | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
 | team A (forward) member | [build-4](2026-12-11/build-0004-burst-slingshot-physics-game-core-real-physics-t.md) | Burst: slingshot physics game core (real physics test) |
 | checker | [work-7](2026-12-11/work-0007-measure-each-free-model-s-real-request-limits.md) | Measure each free model's real request limits |
+| worker (individual) | [work-8](2026-12-11/work-0008-write-a-held-out-test-set-for-the-hive-s-own-tra.md) | Write a held-out test set for the hive's own trained model |
 | team B (backward) member | [build-3](2026-12-11/build-0003-blank-image-detector-v2-after-final-review.md) | Blank-image detector v2 (after final review) |
 | integration council | [build-2](2026-12-11/build-0002-blank-image-detector-v2-after-final-review.md) | Blank-image detector v2 (after final review) |
 | integration council | [build-1](2026-12-11/build-0001-blank-image-detector-for-recruit-image-tests.md) | Blank-image detector for recruit image tests |
@@ -122,19 +151,23 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
 | checker | [work-6](2026-12-11/work-0006-check-the-fix-that-lets-manus-read-long-material.md) | Check the fix that lets Manus read long material (attached as a file) |
 
 ## gemini-flash-lite-latest
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-16](2026-12-12/work-0016-make-the-disagreement-record-learn-faster.md) | Make the disagreement record learn faster |
 | checker | [work-13](2026-12-11/work-0013-find-the-cause-and-a-fix-devstral-gpu-re-run-2-c.md) | Find the cause and a fix: Devstral GPU re-run #2 (CUDA 13 build flags): no result |
 | checker | [work-14](2026-12-11/work-0014-find-the-cause-and-a-fix-devstral-gpu-re-run-lla.md) | Find the cause and a fix: Devstral GPU re-run: llama.cpp could not be built with CUDA on Kaggle |
+| checker | [work-10](2026-12-11/work-0010-next-steps-for-the-audit-s-9-unresolved-items.md) | Next steps for the audit's 9 unresolved items |
 
 ## gemma-4-31b-it
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-16](2026-12-12/work-0016-make-the-disagreement-record-learn-faster.md) | Make the disagreement record learn faster |
 | checker | [work-13](2026-12-11/work-0013-find-the-cause-and-a-fix-devstral-gpu-re-run-2-c.md) | Find the cause and a fix: Devstral GPU re-run #2 (CUDA 13 build flags): no result |
 | checker | [work-14](2026-12-11/work-0014-find-the-cause-and-a-fix-devstral-gpu-re-run-lla.md) | Find the cause and a fix: Devstral GPU re-run: llama.cpp could not be built with CUDA on Kaggle |
 | wrote the final version | [work-14](2026-12-11/work-0014-find-the-cause-and-a-fix-devstral-gpu-re-run-lla.md) | Find the cause and a fix: Devstral GPU re-run: llama.cpp could not be built with CUDA on Kaggle |
@@ -144,6 +177,10 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
+| author (individual) | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
+| worker (individual) | [work-16](2026-12-12/work-0016-make-the-disagreement-record-learn-faster.md) | Make the disagreement record learn faster |
+| author (individual) | [work-16](2026-12-12/work-0016-make-the-disagreement-record-learn-faster.md) | Make the disagreement record learn faster |
 | worker (individual) | [work-13](2026-12-11/work-0013-find-the-cause-and-a-fix-devstral-gpu-re-run-2-c.md) | Find the cause and a fix: Devstral GPU re-run #2 (CUDA 13 build flags): no result |
 | author (individual) | [work-13](2026-12-11/work-0013-find-the-cause-and-a-fix-devstral-gpu-re-run-2-c.md) | Find the cause and a fix: Devstral GPU re-run #2 (CUDA 13 build flags): no result |
 | worker (individual) | [work-14](2026-12-11/work-0014-find-the-cause-and-a-fix-devstral-gpu-re-run-lla.md) | Find the cause and a fix: Devstral GPU re-run: llama.cpp could not be built with CUDA on Kaggle |
@@ -160,6 +197,12 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | worker (individual) | [work-6](2026-12-11/work-0006-check-the-fix-that-lets-manus-read-long-material.md) | Check the fix that lets Manus read long material (attached as a file) |
 | author (individual) | [work-6](2026-12-11/work-0006-check-the-fix-that-lets-manus-read-long-material.md) | Check the fix that lets Manus read long material (attached as a file) |
 | checker | [work-7](2026-12-11/work-0007-measure-each-free-model-s-real-request-limits.md) | Measure each free model's real request limits |
+| worker (individual) | [work-8](2026-12-11/work-0008-write-a-held-out-test-set-for-the-hive-s-own-tra.md) | Write a held-out test set for the hive's own trained model |
+| author (individual) | [work-8](2026-12-11/work-0008-write-a-held-out-test-set-for-the-hive-s-own-tra.md) | Write a held-out test set for the hive's own trained model |
+| worker (individual) | [work-9](2026-12-11/work-0009-find-training-data-the-hive-may-legally-use-to-k.md) | Find training data the hive may legally use to keep training |
+| author (individual) | [work-9](2026-12-11/work-0009-find-training-data-the-hive-may-legally-use-to-k.md) | Find training data the hive may legally use to keep training |
+| worker (individual) | [work-10](2026-12-11/work-0010-next-steps-for-the-audit-s-9-unresolved-items.md) | Next steps for the audit's 9 unresolved items |
+| author (individual) | [work-10](2026-12-11/work-0010-next-steps-for-the-audit-s-9-unresolved-items.md) | Next steps for the audit's 9 unresolved items |
 | team B (backward) member | [build-3](2026-12-11/build-0003-blank-image-detector-v2-after-final-review.md) | Blank-image detector v2 (after final review) |
 | team A (forward) member | [build-2](2026-12-11/build-0002-blank-image-detector-v2-after-final-review.md) | Blank-image detector v2 (after final review) |
 | team B (backward) member | [build-1](2026-12-11/build-0001-blank-image-detector-for-recruit-image-tests.md) | Blank-image detector for recruit image tests |
@@ -248,6 +291,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 |---|---|---|
 | council seat member | [council-462](2026-12-11/council-0462-the-creator-wants-the-hive-to-debate-the-best-wa.md) | The creator wants the hive to debate the best ways to IMPROVE and MODERNIZE the hive's pho |
 | peer reviewer | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |
+| peer reviewer | [work-8](2026-12-11/work-0008-write-a-held-out-test-set-for-the-hive-s-own-tra.md) | Write a held-out test set for the hive's own trained model |
 | integration council | [build-3](2026-12-11/build-0003-blank-image-detector-v2-after-final-review.md) | Blank-image detector v2 (after final review) |
 | team A (forward) member | [build-2](2026-12-11/build-0002-blank-image-detector-v2-after-final-review.md) | Blank-image detector v2 (after final review) |
 | team A (forward) member | [build-1](2026-12-11/build-0001-blank-image-detector-for-recruit-image-tests.md) | Blank-image detector for recruit image tests |
@@ -337,6 +381,11 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| asked for this task | [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine |
+| asked for this task | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
+| asked for this task | [work-16](2026-12-12/work-0016-make-the-disagreement-record-learn-faster.md) | Make the disagreement record learn faster |
+| asked for this task | [work-17](2026-12-12/work-0017-one-page-guide-to-the-phone-app-and-widget-for-t.md) | One-page guide to the phone app and widget for the creator |
+| asked for this task | [work-18](2026-12-12/work-0018-find-the-cause-and-a-fix-upgrade-1-failed-stagin.md) | Find the cause and a fix: Upgrade #1 failed staging |
 | asked for this task | [work-13](2026-12-11/work-0013-find-the-cause-and-a-fix-devstral-gpu-re-run-2-c.md) | Find the cause and a fix: Devstral GPU re-run #2 (CUDA 13 build flags): no result |
 | asked for this task | [work-14](2026-12-11/work-0014-find-the-cause-and-a-fix-devstral-gpu-re-run-lla.md) | Find the cause and a fix: Devstral GPU re-run: llama.cpp could not be built with CUDA on Kaggle |
 | asked for this task | [work-3](2026-12-11/work-0003-design-an-always-on-hive-worker-on-free-compute.md) | Design an always-on hive worker on free compute |

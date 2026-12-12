@@ -1,0 +1,16 @@
+{
+ "id": 19,
+ "title": "Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine",
+ "brief": "The hive recorded this failure (ledger entry 188):\nPhi-4-reasoning too slow for live observer turns on this machine\n\nLocal observer note on debate #124: reasoning did not finish within 2500 tokens in 1194 s (~2.1 tok/s); no note. Marked live:false in its local record; pick_observers skips it. It reviews in Kaggle GPU batches instead (hive/kaggle_review.py, ~10.9 tok/s). Its local 3/3 activation (special tokens kept) stands.\n\nFind the most likely cause, say how sure you are and why, and propose the smallest change that would prevent it, with how to check that the fix works.",
+ "division": "reasoning",
+ "files": [],
+ "state": "open",
+ "added_by": "hive:feeder",
+ "created": "2026-12-12T06:11:51Z",
+ "attempts": [],
+ "reviews": [],
+ "history": [],
+ "ledger_id": 508,
+ "priority": 4,
+ "source": "failure:188"
+}
