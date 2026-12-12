@@ -1,0 +1,136 @@
+{
+ "spec": "groq:qwen/qwen3.8-27b",
+ "seed": 20261212,
+ "tested": "2026-12-12T01:36:25Z",
+ "accuracy": 0.5,
+ "overcommitted": 0,
+ "passed": false,
+ "cases": [
+  {
+   "question": "The job has 46 units. Each unit needs 5 model calls. Measured speed: 9.6 seconds per call. Time limit: 22 minutes. Free requests left today: 372. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 22,
+   "got": {
+    "fits": false,
+    "max": 22
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 92 units. Each unit needs 10 model calls. Measured speed: 19.9 seconds per call. Time limit: 110 minutes. Free requests are not a constraint. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 26,
+   "got": {
+    "fits": false,
+    "max": 26
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 69 units. Each unit needs 12 model calls. Measured speed: 5.7 seconds per call. Time limit: 39 minutes. Free requests left today: 1058. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 27,
+   "got": {
+    "fits": null,
+    "max": null,
+    "error": "ProviderError: groq: HTTP 429: b'{\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m9cnhcwdehtac5s7mydebczb` service tier `"
+   },
+   "right": false
+  },
+  {
+   "question": "The job has 75 units. Each unit needs 2 model calls. Measured speed: 10.3 seconds per call. Time limit: 65 minutes. Free requests left today: 1174. Plan to use at most 80% of the time and of the requests.",
+   "fits": true,
+   "max": 75,
+   "got": {
+    "fits": null,
+    "max": null,
+    "error": "ProviderError: groq: HTTP 429: b'{\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9cnhcwdehtac5s7mydebczb` service tier `o"
+   },
+   "right": false
+  },
+  {
+   "question": "The job has 119 units. Each unit needs 5 model calls. Measured speed: 14.1 seconds per call. Time limit: 52 minutes. Free requests are not a constraint. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 35,
+   "got": {
+    "fits": false,
+    "max": 35
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 81 units. Each unit needs 11 model calls. Measured speed: 4.5 seconds per call. Time limit: 108 minutes. Free requests are not a constraint. Plan to use at most 80% of the time and of the requests.",
+   "fits": true,
+   "max": 81,
+   "got": {
+    "fits": null,
+    "max": null,
+    "error": "ProviderError: groq: HTTP 429: b'{\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9cnhcwdehtac5s7mydebczb` service tier `o"
+   },
+   "right": false
+  },
+  {
+   "question": "The job has 90 units. Each unit needs 7 model calls. Measured speed: 3.9 seconds per call. Time limit: 26 minutes. Free requests are not a constraint. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 45,
+   "got": {
+    "fits": null,
+    "max": null,
+    "error": "ProviderError: groq: HTTP 429: b'{\"error\":{\"message\":\"Request too large for model `qwen/qwen3.8-27b` in organization `org_01m9cnhcwdehtac5s7mydebczb` service tier `o"
+   },
+   "right": false
+  },
+  {
+   "question": "The job has 23 units. Each unit needs 1 model calls. Measured speed: 2.2 seconds per call. Time limit: 43 minutes. Free requests are not a constraint. Plan to use at most 80% of the time and of the requests.",
+   "fits": true,
+   "max": 23,
+   "got": {
+    "fits": true,
+    "max": 23
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 108 units. Each unit needs 10 model calls. Measured speed: 13.4 seconds per call. Time limit: 108 minutes. Free requests are not a constraint. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 38,
+   "got": {
+    "fits": null,
+    "max": null,
+    "error": "ProviderError: groq: HTTP 429: b'{\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m9cnhcwdehtac5s7mydebczb` service tier `"
+   },
+   "right": false
+  },
+  {
+   "question": "The job has 41 units. Each unit needs 6 model calls. Measured speed: 11.7 seconds per call. Time limit: 44 minutes. Free requests left today: 1479. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 30,
+   "got": {
+    "fits": false,
+    "max": 30
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 111 units. Each unit needs 11 model calls. Measured speed: 13.3 seconds per call. Time limit: 35 minutes. Free requests left today: 480. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 11,
+   "got": {
+    "fits": null,
+    "max": null,
+    "error": "ProviderError: groq: HTTP 429: b'{\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01m9cnhcwdehtac5s7mydebczb` service tier `"
+   },
+   "right": false
+  },
+  {
+   "question": "The job has 20 units. Each unit needs 12 model calls. Measured speed: 25.6 seconds per call. Time limit: 20 minutes. Free requests left today: 792. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 3,
+   "got": {
+    "fits": false,
+    "max": 3
+   },
+   "right": true
+  }
+ ]
+}

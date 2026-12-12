@@ -152,10 +152,10 @@ def coordinator_calls(status: dict | None = None):
     from .evals import provider
     status = status if status is not None else planner.live_status(manus=False)
     out = []
-    for name in COORDINATORS:
+    for name in current():
         ok, _ = planner.feasibility(name, input_tokens=4000, output_tokens=1500, calls=1, status=status,
                                     lim=planner.limits(), pool={})
-        use = name if ok else STAND_IN
+        use = name if ok else stand_in()
         p = provider(use)
         out.append((use, lambda s, u, p=p: p.complete(s, u, max_tokens=2500, role="coordinate").text))
     if out[0][0] == out[1][0]:          # both resting: one stand-in cannot check itself
@@ -406,3 +406,186 @@ def daily_review(*, store: Path = STORE, calls=None) -> dict:
     out_p.write_text(f"# Compute review {day}\n\n## Recommendations ({a_name})\n\n{rec_text.strip()}\n\n"
                      f"## Check ({b_name})\n\n{chk_text.strip()}\n\n## The record they saw\n\n```json\n{record}\n```\n")
     return {"written": str(out_p.relative_to(store)) if out_p.is_relative_to(store) else out_p.name}
+
+
+# ---- pre-flight: will a job fit before it starts? (the creator, 2026-12-12) -------------------------------------
+# The second teacher tryout planned 40 questions in 45 minutes and finished 23: nothing checked beforehand that the
+# job fit the time. Measured afterwards: 16.2 s per model call, 74% of questions wrong, about 10 calls per wrong
+# question, so 40 questions needed about 90 minutes. preflight() does that sum BEFORE a job starts, from measured
+# speeds (record_job), and gives the largest size that fits with a safety margin, or refuses.
+JOBS = STORE / "jobs.jsonl"
+MARGIN = 0.8                 # plan to use at most 80% of the time and of the free requests
+UNMEASURED_S_PER_CALL = 20.0  # cautious guess until a job kind has been measured
+SEED_MEASUREMENTS = {"teacher-tryout": {"s_per_call": 16.2, "wrong_rate": 0.74,
+                                        "source": "tryout 2026-12-12T0004: 170 calls in 45.9 min, 17 of 23 wrong"}}
+
+
+def record_job(kind: str, *, calls: int, seconds: float, planned: int, done: int, path: Path = JOBS, **extra) -> dict:
+    row = {"ts": _ts(), "kind": kind, "calls": calls, "seconds": round(seconds, 1), "planned": planned, "done": done,
+           "s_per_call": round(seconds / calls, 2) if calls else None, **extra}
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a") as f:
+        f.write(json.dumps(row) + "\n")
+    return row
+
+
+def measured(kind: str, path: Path = JOBS) -> dict:
+    rows = [json.loads(x) for x in path.read_text().splitlines() if x.strip()] if path.exists() else []
+    rows = [r for r in rows if r["kind"] == kind and r.get("s_per_call")][-5:]
+    if rows:
+        sp = sorted(r["s_per_call"] for r in rows)[len(rows) // 2]
+        wr = [r["wrong_rate"] for r in rows if r.get("wrong_rate") is not None]
+        return {"s_per_call": sp, "wrong_rate": sum(wr) / len(wr) if wr else None, "runs": len(rows)}
+    seed = SEED_MEASUREMENTS.get(kind)
+    return {**seed, "runs": 0} if seed else {"s_per_call": UNMEASURED_S_PER_CALL, "wrong_rate": None, "runs": 0,
+                                             "source": "not measured yet: cautious guess"}
+
+
+def preflight(kind: str, *, n: int, calls_for, time_limit_s: float, requests_left: int | None = None,
+              min_n: int = 1, path: Path = JOBS) -> dict:
+    """calls_for(n, m) -> model calls needed for n units, given the measurements m. Returns the plan: whether n fits,
+    the estimate, and the largest n that fits within MARGIN of the time and requests (0 if not even min_n fits)."""
+    m = measured(kind, path)
+
+    def cost(k):
+        c = calls_for(k, m)
+        return c, c * m["s_per_call"]
+    budget_s, budget_r = time_limit_s * MARGIN, (requests_left * MARGIN if requests_left is not None else None)
+    best = 0
+    for k in range(1, n + 1):
+        c, t = cost(k)
+        if t > budget_s or (budget_r is not None and c > budget_r):
+            break
+        best = k
+    c, t = cost(n)
+    out = {"kind": kind, "asked": n, "calls": c, "est_minutes": round(t / 60, 1), "limit_minutes": round(time_limit_s / 60, 1),
+           "requests_left": requests_left, "fits": best >= n, "max_n": best if best >= min_n else 0, "measured": m}
+    out["decision"] = ("go" if out["fits"] else f"shrink to {best}" if best >= min_n else
+                       f"refuse: even {min_n} would need {cost(min_n)[1] / 60:.0f} min of {time_limit_s / 60:.0f}")
+    return out
+
+
+# ---- who coordinates: earned on a known-answer test, not assumed ------------------------------------------------
+# The creator: the models in charge of computing did not do their job. They were chosen on general test scores and
+# never tested on this job. Now a coordinator must pass a test where the right answer is computed: will this job
+# fit, and if not, the largest size that does. Those who fail are replaced by the best candidates that pass.
+CURRENT = STORE / "coordinators.json"
+COORD_CASES, COORD_PASS = 12, 0.9
+COORD_SYSTEM = """You are a compute coordinator for an AI hive. Decide whether a job fits the time and free requests
+it has, using only the numbers given. Work it out step by step, then end with exactly two lines:
+FITS: yes or no
+MAX: the largest number of units that fits (all of them if it fits)"""
+
+
+def coord_case(r) -> dict:
+    s_call = round(r.uniform(2, 30), 1)
+    per_unit = r.randint(1, 12)
+    n = r.randint(10, 120)
+    limit_min = r.randint(10, 120)
+    req_left = r.choice([None, r.randint(50, 1500)])
+    budget_s, budget_r = limit_min * 60 * MARGIN, (req_left * MARGIN if req_left else None)
+    by_time = int(budget_s // (per_unit * s_call))
+    by_req = int(budget_r // per_unit) if budget_r is not None else n
+    mx = max(0, min(n, by_time, by_req))
+    q = (f"The job has {n} units. Each unit needs {per_unit} model calls. Measured speed: {s_call} seconds per call. "
+         f"Time limit: {limit_min} minutes." + (f" Free requests left today: {req_left}." if req_left else
+                                                " Free requests are not a constraint.")
+         + f" Plan to use at most {int(MARGIN * 100)}% of the time and of the requests.")
+    return {"question": q, "fits": mx >= n, "max": mx}
+
+
+def coord_answer(text: str) -> dict:
+    f = re.findall(r"FITS:\s*(yes|no)", text or "", re.IGNORECASE)
+    m = re.findall(r"MAX:\s*\**\s*(\d+)", text or "", re.IGNORECASE)
+    return {"fits": f[-1].lower() == "yes" if f else None, "max": int(m[-1]) if m else None}
+
+
+def coordinator_test(spec: str, *, fn=None, seed: int | None = None, store: Path = STORE) -> dict:
+    import random
+    seed = seed if seed is not None else random.SystemRandom().randint(1, 2**31)
+    r = random.Random(seed)
+    if fn is None:
+        from .evals import provider
+        p = provider(spec)
+        fn = lambda s, u: p.complete(s, u, max_tokens=2000, role="coordinator-test").text  # noqa: E731
+    rows = []
+    for _ in range(COORD_CASES):
+        c = coord_case(r)
+        try:
+            got = coord_answer(fn(COORD_SYSTEM, c["question"]))
+        except Exception as e:  # noqa: BLE001 - unanswered counts as wrong
+            got = {"fits": None, "max": None, "error": f"{type(e).__name__}: {str(e)[:150]}"}
+        # right = the yes/no is right AND the size is within 1 unit (rounding), never above the true maximum + 1
+        ok = got["fits"] == c["fits"] and got["max"] is not None and abs(got["max"] - c["max"]) <= 1
+        rows.append({**c, "got": got, "right": ok})
+    acc = sum(x["right"] for x in rows) / len(rows)
+    over = sum(1 for x in rows if x["got"].get("max") is not None and x["got"]["max"] > x["max"] + 1)
+    res = {"spec": spec, "seed": seed, "tested": _ts(), "accuracy": round(acc, 3), "overcommitted": over,
+           "passed": acc >= COORD_PASS and over == 0, "cases": rows}
+    d = store / "coordinator-tests"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / f"{time.strftime('%Y%m%dT%H%M%S', time.gmtime())}-{re.sub(r'[^a-z0-9]+', '-', spec.lower())}.json").write_text(
+        json.dumps(res, indent=1) + "\n")
+    return res
+
+
+def current(path: Path = CURRENT) -> list[str]:
+    """The two coordinators in charge: the ones that passed the test (registry), else the original two."""
+    if path.exists():
+        c = json.loads(path.read_text()).get("coordinators") or []
+        if len(c) == 2:
+            return c
+    return list(COORDINATORS)
+
+
+def stand_in(path: Path = CURRENT) -> str:
+    return (json.loads(path.read_text()).get("stand_in") if path.exists() else None) or STAND_IN
+
+
+def choose(results: list[dict], *, path: Path = CURRENT, ledger=None) -> dict:
+    """The two best that passed, from different providers' model families where possible. Fewer than two passing:
+    the coordinators are left as they are and the shortfall is recorded (code checks still apply)."""
+    now = current(path)   # ties go to the coordinators already in place, then by name (no churn for nothing)
+    ok = sorted([x for x in results if x["passed"]], key=lambda x: (-x["accuracy"], x["spec"] not in now, x["spec"]))
+    pick, fams = [], set()
+    for x in ok:
+        fam = x["spec"].split("/")[-1].split("-")[0].split(":")[-1]
+        if fam not in fams:
+            pick.append(x["spec"])
+            fams.add(fam)
+        if len(pick) == 2:
+            break
+    rec = {"chosen": _ts(), "tested": {x["spec"]: {"accuracy": x["accuracy"], "overcommitted": x["overcommitted"],
+                                                  "passed": x["passed"]} for x in results}}
+    if len(pick) == 2:
+        rec["coordinators"] = pick
+        fam = lambda sp: sp.split("/")[-1].split("-")[0].split(":")[-1]  # noqa: E731
+        spare = sorted((x["spec"] for x in ok if x["spec"] not in pick), key=lambda sp: fam(sp) in {fam(p) for p in pick})
+        rec["stand_in"] = spare[0] if spare else STAND_IN
+    else:
+        rec["coordinators"] = current(path)
+        rec["note"] = f"only {len(pick)} candidate(s) passed; kept {rec['coordinators']}"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(rec, indent=1) + "\n")
+    if ledger is not None:
+        ledger.add("decision", f"Compute coordinators chosen by test: {', '.join(rec['coordinators'])}",
+                   body=json.dumps(rec["tested"], indent=1) + ("\n" + rec.get("note", "")), division="infrastructure",
+                   actor="dispatch", actor_type="system", data={"coordinators": rec})
+    return rec
+
+
+RETEST_DAYS = 7
+CANDIDATES = ["groq:openai/gpt-oss-20b", "groq:openai/gpt-oss-120b", "groq:qwen/qwen3.8-27b", "gemini-3.1-flash-lite",
+              "gemini-3.8-flash", "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free"]
+
+
+def retest_if_due(*, path: Path = CURRENT, ledger=None, now: float | None = None) -> dict | None:
+    """Weekly: test the candidates again and re-choose, so a coordinator that has got worse is replaced."""
+    now = now or time.time()
+    if path.exists():
+        last = json.loads(path.read_text()).get("chosen", "")
+        if last and now - time.mktime(time.strptime(last, "%Y-%m-%dT%H:%M:%SZ")) < RETEST_DAYS * 86400:
+            return None
+    results = [coordinator_test(c) for c in CANDIDATES]
+    return choose(results, path=path, ledger=ledger)
+

@@ -229,6 +229,9 @@ def once(minutes: float = 15, *, holder: str = "github-actions", root: Path = RO
             try:   # the two compute coordinators: what computing is left, and once a day what to do better
                 from hive import dispatch
                 rep["compute"] = dispatch.daily_review()
+                retest = dispatch.retest_if_due(ledger=led)   # weekly: coordinators keep the job only by passing
+                if retest:
+                    rep["coordinators"] = retest["coordinators"]
             except Exception as e:   # noqa: BLE001
                 rep["compute"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
             try:   # the AI lab (hive/lab.py): collect a finished Kaggle trial job or start the next one; never waits

@@ -1,3 +1,4 @@
+import re
 """The two compute coordinators (hive/dispatch.py) with scripted fake models: no network."""
 import json
 
@@ -120,3 +121,35 @@ def test_hive_cannot_loosen_coordinator_limits():
     from hive import upgrades
     assert "hive/dispatch.py" in upgrades.PROTECTED
     assert len(set(D.COORDINATORS)) == 2 and D.STAND_IN not in D.COORDINATORS
+
+
+def test_preflight_catches_the_overrun_tryout(tmp_path):
+    calls = lambda k, m: k * (1 + m["wrong_rate"] * 9) + 32  # noqa: E731
+    p = D.preflight("teacher-tryout", n=40, calls_for=calls, time_limit_s=45 * 60, min_n=28, path=tmp_path / "j.jsonl")
+    assert not p["fits"] and p["max_n"] == 0 and p["decision"].startswith("refuse")
+    ok = D.preflight("teacher-tryout", n=28, calls_for=calls, time_limit_s=90 * 60, min_n=28, path=tmp_path / "j.jsonl")
+    assert ok["fits"]
+
+
+def test_measurements_replace_the_guess(tmp_path):
+    j = tmp_path / "j.jsonl"
+    assert D.measured("other", j)["s_per_call"] == D.UNMEASURED_S_PER_CALL
+    D.record_job("other", calls=10, seconds=50, planned=5, done=5, path=j)
+    assert D.measured("other", j)["s_per_call"] == 5.0
+
+
+def test_coordinator_test_grades_by_computed_answers(tmp_path):
+    import random
+
+    def perfect(system, q):
+        n, per, s, lim = (float(x) for x in re.findall(r"(\d+(?:\.\d+)?)", q)[:4])
+        req = re.search(r"requests left today: (\d+)", q)
+        mx = min(int(n), int(lim * 60 * D.MARGIN // (per * s)), int(int(req.group(1)) * D.MARGIN // per) if req else int(n))
+        return f"FITS: {'yes' if mx >= n else 'no'}\nMAX: {max(0, mx)}"
+    good = D.coordinator_test("x", fn=perfect, seed=4, store=tmp_path)
+    bad = D.coordinator_test("y", fn=lambda s, q: "FITS: yes\nMAX: 999", seed=4, store=tmp_path)
+    assert good["passed"] and good["accuracy"] == 1.0
+    assert not bad["passed"] and bad["overcommitted"] > 0
+    rec = D.choose([good, bad, {**good, "spec": "z"}], path=tmp_path / "c.json")
+    assert D.current(tmp_path / "c.json") == rec["coordinators"] and "y" not in rec["coordinators"]
+    random.seed(0)

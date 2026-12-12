@@ -33,6 +33,7 @@ import argparse
 import datetime as dt
 import hashlib
 import json
+import math
 import random
 import re
 import sys
@@ -195,7 +196,33 @@ def tryout(*, student_calls: dict, teacher_calls: dict, seed: int | None = None,
     rec = {"id": f"{_now():%Y-%m-%dT%H%M}", "seed": seed, "candidates": {t: CANDIDATES.get(t, {}) for t in teacher_calls},
            "excluded": EXCLUDED, "students": {}, "teachers": {}, "started": _now().isoformat(timespec="seconds")}
 
+    n_calls = [0]
+    t_start = time.time()
+    sizes = {st: ITEMS["local" if provider_of(st) == "local" else "cloud"] for st in student_calls}
+    if pace:   # real runs: check BEFORE starting that a sound tryout fits the time (hive/dispatch.py preflight)
+        from . import dispatch
+        T = len(teacher_calls)
+        n = sum(sizes.values())
+        m0 = dispatch.measured("teacher-tryout")
+        wr = m0.get("wrong_rate") or 0.5
+        need = math.ceil(MIN_HINTS / max(wr, 0.05))
+        plan = dispatch.preflight("teacher-tryout", n=n, min_n=min(need, n), time_limit_s=deadline_s,
+                                  calls_for=lambda k, m: k * (1 + (m.get("wrong_rate") or 0.5) * (1 + 2 * T)) + T * 8)
+        rec["preflight"] = plan
+        if not plan["max_n"]:
+            cf = lambda k, m: k * (1 + (m.get("wrong_rate") or 0.5) * (1 + 2 * T)) + T * 8  # noqa: E731
+            mins = cf(need, plan["measured"]) * plan["measured"]["s_per_call"] / 60 / dispatch.MARGIN
+            rec["refused"] = (f"would not fit: {need} questions are needed for {MIN_HINTS} hints, about {mins:.0f} "
+                              f"minutes, but only {deadline_s / 60:.0f} were given. Nothing was run.")
+            rec["ranking"], rec["finished"] = [], _now().isoformat(timespec="seconds")
+            save_tryout(rec, store)
+            return rec
+        if not plan["fits"]:   # shrink every student's share in proportion
+            scale = plan["max_n"] / n
+            sizes = {st: max(1, int(k * scale)) for st, k in sizes.items()}
+
     def call(fn, name, system, user):
+        n_calls[0] += 1
         if pace:
             time.sleep(PACE_S.get(provider_of(name), 0))
         for attempt in (1, 2):
@@ -209,8 +236,22 @@ def tryout(*, student_calls: dict, teacher_calls: dict, seed: int | None = None,
                 return None, err
         return None, "unreachable"
 
+    # first, the teachers' own accuracy on the same questions (do they know the material?); it is cheap and
+    # a ranking is not sound without it, so it must never be the part the time runs out on
+    for t, tfn in teacher_calls.items():
+        right = asked = 0
+        for s in student_calls:
+            items = tryout_items(seed + list(student_calls).index(s), sizes[s])
+            for it in items[:8]:
+                if time.time() > t_end:
+                    break
+                text, err = call(tfn, t, STUDENT_SYSTEM, it["prompt"])
+                if not err:
+                    asked += 1
+                    right += bool(_grade(it, text))
+        rec["teachers"][t] = {"own_right": right, "own_asked": asked}
     for s, sfn in student_calls.items():
-        n = ITEMS["local" if provider_of(s) == "local" else "cloud"]
+        n = sizes[s]
         items = tryout_items(seed + len(rec["students"]), n)
         srec = {"items": [], "wrong": 0, "control_fixed": 0}
         for it in items:
@@ -249,21 +290,14 @@ def tryout(*, student_calls: dict, teacher_calls: dict, seed: int | None = None,
                 row["teachers"][t] = tr
         rec["students"][s] = srec
 
-    # the teachers' own accuracy on the same questions (do they know the material?)
-    for t, tfn in teacher_calls.items():
-        right = asked = 0
-        for s in student_calls:
-            items = tryout_items(seed + list(student_calls).index(s), ITEMS["local" if provider_of(s) == "local" else "cloud"])
-            for it in items[:8]:
-                if time.time() > t_end:
-                    break
-                text, err = call(tfn, t, STUDENT_SYSTEM, it["prompt"])
-                if not err:
-                    asked += 1
-                    right += bool(_grade(it, text))
-        rec["teachers"][t] = {"own_right": right, "own_asked": asked}
     rec["ranking"] = rank(rec)
     rec["finished"] = _now().isoformat(timespec="seconds")
+    if pace:   # measured speed for the next pre-flight check
+        from . import dispatch
+        done = sum(len(v["items"]) for v in rec["students"].values())
+        wrong = sum(v["wrong"] for v in rec["students"].values())
+        dispatch.record_job("teacher-tryout", calls=n_calls[0], seconds=time.time() - t_start,
+                            planned=sum(sizes.values()), done=done, wrong_rate=round(wrong / done, 3) if done else None)
     save_tryout(rec, store)
     return rec
 

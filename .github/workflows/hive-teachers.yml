@@ -7,8 +7,8 @@ on:
   workflow_dispatch:
     inputs:
       minutes:
-        description: "time limit for the tryout"
-        default: "45"
+        description: "time limit for the tryout (measured: a sound tryout needs about 81 minutes; it checks before starting)"
+        default: "90"
 
 permissions:
   contents: write
@@ -20,7 +20,7 @@ concurrency:
 jobs:
   tryout:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 105
     env:
       WORK_BRANCH: ccr-8f4846f1-u3sjcf
     steps:

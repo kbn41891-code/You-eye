@@ -1,0 +1,40 @@
+{
+ "chosen": "2026-12-12T01:36:45Z",
+ "tested": {
+  "gemini-3.8-flash": {
+   "accuracy": 0.0,
+   "overcommitted": 0,
+   "passed": false
+  },
+  "groq:openai/gpt-oss-20b": {
+   "accuracy": 1.0,
+   "overcommitted": 0,
+   "passed": true
+  },
+  "groq:openai/gpt-oss-120b": {
+   "accuracy": 1.0,
+   "overcommitted": 0,
+   "passed": true
+  },
+  "gemini-3.1-flash-lite": {
+   "accuracy": 1.0,
+   "overcommitted": 0,
+   "passed": true
+  },
+  "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
+   "accuracy": 1.0,
+   "overcommitted": 0,
+   "passed": true
+  },
+  "groq:qwen/qwen3.8-27b": {
+   "accuracy": 0.5,
+   "overcommitted": 0,
+   "passed": false
+  }
+ },
+ "coordinators": [
+  "gemini-3.1-flash-lite",
+  "groq:openai/gpt-oss-20b"
+ ],
+ "stand_in": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free"
+}
