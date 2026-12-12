@@ -1,3 +1,4 @@
+import json
 import sqlite3
 
 import pytest
@@ -106,3 +107,21 @@ def test_seed_decisions_once(led, tmp_path):
     assert seed_decisions(led, md) == 2
     assert seed_decisions(led, md) == 0
     assert led.entries("decision")[-1].ts == "2026-12-09T00:00:00Z"
+
+
+def test_graft_joins_a_fork_without_losing_entries(tmp_path):
+    from memory.ledger import Ledger, fork_point, graft
+    a, b = Ledger(tmp_path / "a.sqlite"), Ledger(tmp_path / "b.sqlite")
+    for led in (a, b):
+        led.add("note", "shared 1", ts="2026-01-01T00:00:00Z")
+        led.add("note", "shared 2", ts="2026-01-01T00:00:01Z")
+    a.add("note", "runner did this")
+    x = b.add("note", "session did this")
+    b.add("summary", "about the session entry", refs=[x.id])
+    assert fork_point(a, b) == 2
+    new = graft(a, b, note="test")
+    assert len(new) == 2 and a.verify()["ok"]
+    titles = [r[0] for r in a.db.execute("SELECT title FROM entries ORDER BY id")]
+    assert titles == ["shared 1", "shared 2", "runner did this", "session did this", "about the session entry"]
+    assert json.loads(a.get(new[1]).refs if isinstance(a.get(new[1]).refs, str) else json.dumps(a.get(new[1]).refs)) == [new[0]]
+    assert graft(a, b) == []   # already joined: nothing twice

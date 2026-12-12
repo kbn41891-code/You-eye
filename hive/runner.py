@@ -156,6 +156,19 @@ def restore_all(root: Path = ROOT, store=None) -> dict:
     local_n = _entries(backup.fingerprint(backup.snapshot(local_ledger))) if local_ledger.exists() else -1
     newer = remote_n > local_n
     out = {"remote_ledger_entries": remote_n, "local_ledger_entries": local_n, "replaced": newer, "restored": []}
+    import shutil
+    import sqlite3
+    import tempfile
+    from memory.ledger import Ledger, graft
+    tmp = Path(tempfile.mkdtemp(prefix="ledger-sync-"))
+    mine = None
+    if newer and local_ledger.exists():   # keep this machine's ledger to join back anything only it has
+        mine = tmp / "mine.sqlite"
+        src = sqlite3.connect(local_ledger)
+        dst = sqlite3.connect(mine)
+        src.backup(dst)
+        src.close()
+        dst.close()
     for name in names:
         rel = name[len(backup.PREFIX):]
         if not rel.startswith(".memory/") or rel.endswith("backups.sqlite"):
@@ -164,6 +177,24 @@ def restore_all(root: Path = ROOT, store=None) -> dict:
             continue
         backup.restore(rel, root=root)
         out["restored"].append(rel)
+    # Two writers (the runner and a session) may have extended the ledger separately. Whichever copy is kept,
+    # entries only the other copy has are joined onto it (memory/ledger.py graft), so neither line is lost.
+    try:
+        other = mine
+        if other is None and remote_n > 0 and local_ledger.exists():
+            other = backup.restore(".memory/ledger.sqlite", to=tmp / "remote.sqlite", root=root)
+        if other is not None and local_ledger.exists():
+            a, b = Ledger(local_ledger), Ledger(other)
+            try:
+                out["joined_from_other_copy"] = len(graft(a, b, note="joined after a sync: written by another "
+                                                               "machine while this copy was elsewhere"))
+            finally:
+                a.close()
+                b.close()
+    except Exception as e:  # noqa: BLE001 - recorded; the other copy stays in the backups either way
+        out["join_error"] = f"{type(e).__name__}: {str(e)[:200]}"
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
     return out
 
 

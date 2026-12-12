@@ -240,6 +240,47 @@ class Ledger:
         return out
 
 
+def fork_point(a: "Ledger", b: "Ledger") -> int:
+    """How many entries the two ledgers share from the start (same ids and hashes)."""
+    n = 0
+    for (i, ha), (j, hb) in zip(a.db.execute("SELECT id, hash FROM entries ORDER BY id"),
+                                b.db.execute("SELECT id, hash FROM entries ORDER BY id")):
+        if i != j or ha != hb:
+            break
+        n = i
+    return n
+
+
+def graft(target: "Ledger", source: "Ledger", *, note: str = "") -> list[int]:
+    """Two writers extended the same ledger separately (a fork). Copy the source's entries after the shared part
+    onto the end of the target, each re-sealed into the target's chain with its original time, content and hash
+    recorded, and references to other copied entries renumbered. Nothing is lost and the chain stays valid.
+    Returns the new ids (empty when the source adds nothing the target lacks)."""
+    common = fork_point(target, source)
+    have = set()
+    for h, d in target.db.execute("SELECT hash, data FROM entries WHERE id > ?", (common,)):
+        have.add(h)
+        g = (json.loads(d or "{}").get("grafted") or {}).get("from_hash")
+        if g:
+            have.add(g)   # copied over by an earlier graft
+    remap, new = {}, []
+    for row in source.db.execute(f"SELECT id, {','.join(FIELDS)}, hash FROM entries WHERE id > ? ORDER BY id", (common,)):
+        old_id, f, old_hash = row[0], dict(zip(FIELDS, row[1:-1])), row[-1]
+        if old_hash in have:
+            continue
+        refs = [remap.get(r, r) for r in json.loads(f["refs"] or "[]") if r <= common or r in remap]
+        data = json.loads(f["data"] or "{}")
+        data["grafted"] = {"from_id": old_id, "from_hash": old_hash, "fork_after": common, "note": note}
+        kind = f["kind"]
+        if kind in ("summary", "status_change", "correction") and not refs:
+            kind = "note"   # its target entry did not come across; keep it as a plain note
+        e = target.add(kind, f["title"], body=f["body"], division=f["division"], project=f["project"], actor=f["actor"],
+                       actor_type=f["actor_type"], status=f["status"], refs=refs, data=data, ts=f["ts"])
+        remap[old_id] = e.id
+        new.append(e.id)
+    return new
+
+
 def default_ledger(root: str | Path | None = None) -> Ledger:
     root = Path(root) if root else Path(__file__).resolve().parent.parent / ".memory"
     return Ledger(root / "ledger.sqlite")
