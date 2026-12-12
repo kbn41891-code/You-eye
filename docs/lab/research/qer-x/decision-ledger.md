@@ -66,3 +66,63 @@ predict it cannot beat the optimised single resonator at a fixed frequency. G-H3
   optimised comparison decides.
 - The first full comparison run was stopped and restarted after these fixes, so every number in the results comes
   from one code version.
+
+## 2026-12-12 — Stage 2 comparison results and verdicts on G-H1 to G-H5
+
+Run: `python -m lab.qerx run --budget 20` (one code version, 25 optimisations, 1473 s), results in
+`results/stage2-comparison.json`; energy flows in `results/stage2-energy-flow.json`; sensitivity in
+`results/stage2-sensitivity.json`. Power is the mean over the band; 10 g moving mass, 0.1 g vibration, Q = 50.
+
+- **G-H1 accepted.** No design visited by either optimiser in any scenario exceeded the ceiling (the evaluator
+  counts every violation; the count was zero). Every reported ledger closes to better than 1e-4 (largest 5.8e-5).
+  Label: *[theory]* proof, *[new-sim]* confirmation.
+- **G-H2 accepted.** At one steady frequency the optimised single resonator gives 198.8 uW = 99.9 % of the ceiling.
+  Two linear resonators 197.2, two nonlinear 188.7 (198.1 with equal quality factors), 2:1 internal resonance
+  179.2, two independent 177.9. Stronger evidence than the numbers: left free, the optimiser **switched internal
+  resonance off** at a fixed frequency (weakest coupling allowed, least mass on the low mode, and the low mode
+  detuned away from exactly half the high one). *[new-sim]*
+- **G-H3 accepted, with a correction to the size.** Under a ±10 % drift the best passive designs reach 65-67 uW,
+  1.31-1.34x the conventional single, but the *optimised* single already gets 65.5-65.7 uW: the extra over it is
+  2 % at most. Under ±25 % drift two nonlinear resonators reach 35.7 uW and 2:1 internal resonance 35.6 uW against
+  32.8 for the optimised single: +9 %. Most of the "multi-resonator gain" over the conventional design comes from
+  the electronics, not the mechanics: the optimiser over-damps electrically (harvesting damping 3.5-5.6x the
+  mechanical loss), which widens the resonance. *[new-sim]*
+- **G-H4 accepted.** An ideal self-tuning single resonator gives 199 uW at every frequency: 3.0x the best passive
+  design at ±10 % drift and 5.6x at ±25 %. Break-even control power (largest average power the tuning system may
+  draw and still win): 132 uW at ±10 % drift, 163 uW at ±25 %. *[theory]* for the ideal, *[needs-measurement]* for
+  any real tuning mechanism.
+- **G-H5 accepted.** Every gain traces to bandwidth. In all 25 best designs the harvested share of the net input
+  lies between the smallest and largest of the resonators' own loss ratios ce / (ce + cm) (single resonators:
+  equal to it to 4 digits). At a fixed frequency every configuration sits near 50 % (matched damping); under
+  drift 74-86 %. Internal resonance can shift energy toward the mode with the higher ratio (at ±10 % drift with
+  equal quality factors the share rose to 82 %, above the high mode's own 78 %), but the total stayed below the
+  plain designs. No configuration converts a larger share than its damping allows.
+- **"More resonators" check (directive Section 3).** At a fixed frequency the optimiser shrank the second
+  resonator of the two-independent design to the smallest mass allowed, the weakest harvesting and a detuned
+  frequency: it tried to remove it.
+- **Disagreement resolved (directive Stage 1 summary vs G-H2):** internal resonance does not beat the optimised
+  single resonator at a fixed frequency; under wide drift it ties the best nonlinear design. The published
+  +100 % power (Sensors 22, 7657, 2022) is measured against the same device *away from* internal resonance, not
+  against an optimised single resonator of the same mass; both results can be true. *[published]* vs *[new-sim]*.
+
+### Division H findings on these results (adversarial review by the Claude session)
+
+- **Finding 3 (search budget and box):** several optimisations were still improving at the last generation
+  (2:1 internal resonance +10 % over its last 5 generations at ±25 % drift, +6 % at ±10 % drift) and several best
+  designs sat on the edge of the search box (mass share 0.1, harvesting damping 10^1.5, hardening margin 10^1).
+  So the standard run is a lower bound for these configurations. Action: an extended search (`--wide 1`,
+  3x the budget, every range widened) for 2:1 internal resonance, nonlinear coupling and the optimised single,
+  ±10 % and ±25 % drift: `results/stage2-extended.json`.
+- **Finding 4 (sensitivity):** linear designs scale exactly with the square of the vibration amplitude (checked:
+  1.000). The nonlinear designs do not: 2:1 internal resonance loses 21 % per unit amplitude squared at half the
+  design amplitude and 9 % at double; two nonlinear resonators gain 6.5 % at half and lose 5 % at double. The tie
+  at ±25 % drift therefore holds only near the amplitude the design was optimised for: at half amplitude the 2:1
+  design would harvest less than the optimised single. 1 % spring tolerance costs every optimised design under
+  2.5 % (worst of 16 builds); the conventional single loses up to 10 % at ±25 % drift.
+- **Finding 5 (numerical rejection):** with the wide ranges, some very stiff nonlinear designs make the fixed-step
+  solver blow up; they are rejected, not refined, so the search is slightly biased against them. Measured on 96
+  random designs per configuration over the wide ranges at ±25 % drift: 4 of 96 internal-resonance designs (0 of 96
+  nonlinear-coupling designs) were rejected this way; all 4 run cleanly at 16x finer steps, and the best of them
+  harvests 20.7 uW, well below the optimised single resonator (32.8 uW). Conclusion: the bias exists but did not
+  hide a winner in this sample. Not changed in Stage 2, so every result comes from one code version; Stage 3
+  should refine blown-up runs before rejecting them.

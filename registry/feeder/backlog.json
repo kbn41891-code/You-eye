@@ -155,9 +155,16 @@
  },
  {
   "key": "qerx-control-power",
-  "priority": 7,
+  "priority": 9,
   "division": "reasoning",
   "title": "QER-X adaptive control: what does self-tuning really cost in power?",
-  "brief": "QER-X Stage 2 (creator's research directive; project page docs/lab/research/qer-x/README.md). Directive Section 5. Collect published power consumption of every part an adaptive harvester needs: frequency and phase sensing, a low-power microcontroller duty-cycled, stiffness or magnet-gap actuators (piezo stacks, shape-memory, motors), and switching circuits for SSHI/SECE, plus published adaptive-tuning harvesters and whether their extra harvest exceeded their control power. Compare with the break-even control power the Stage 2 simulations report (docs/lab/research/qer-x/results/). Judged on: numbers with DOIs and an honest yes/no on whether adaptive tuning has ever paid for itself at milliwatt scale."
+  "brief": "QER-X Stage 2 (creator's research directive; project page docs/lab/research/qer-x/README.md). Directive Section 5. Collect published power consumption of every part an adaptive harvester needs: frequency and phase sensing, a low-power microcontroller duty-cycled, stiffness or magnet-gap actuators (piezo stacks, shape-memory, motors), and switching circuits for SSHI/SECE, plus published adaptive-tuning harvesters and whether their extra harvest exceeded their control power. Compare with the break-even control power the Stage 2 simulations found (docs/lab/research/qer-x/STAGE-2-REPORT.md): for a 10 g resonator, 0.1 g vibration, Q = 50, a self-tuning design beats every passive one only if tuning draws less than about 132 microwatts on average when the frequency drifts +/-10 %, or 163 microwatts at +/-25 %; it scales as (1 - best passive share) x M A^2 / (16 zeta w0). This is now the deciding question of the project. Judged on: numbers with DOIs and an honest yes/no on whether adaptive tuning has ever paid for itself at milliwatt scale."
+ },
+ {
+  "key": "qerx-h-review-stage2",
+  "priority": 8,
+  "division": "reasoning",
+  "title": "QER-X Division H: try to break the Stage 2 results",
+  "brief": "QER-X Stage 2 (creator's research directive; report docs/lab/research/qer-x/STAGE-2-REPORT.md, code lab/qerx/, raw results docs/lab/research/qer-x/results/). Act as the adversarial division: find the strongest reason the conclusions could be wrong. In particular: (1) is the ceiling P <= sum (m_i A)^2 / (8 c_i) really valid for every passive nonlinear design (look for published counter-examples with DOIs); (2) could a design outside the search ranges, or a stiff design the fixed-step solver rejected, beat the optimised single resonator; (3) is a sinusoidal drifting tone a fair stand-in for real vibration; (4) is ideal viscous harvesting an unfair advantage for any configuration. Write your own view before reading the decision ledger. Judged on: concrete, checkable objections, each with what test would settle it; agreement without a test counts for nothing."
  }
 ]

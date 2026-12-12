@@ -86,3 +86,18 @@ def test_energy_flow_separates_returned_energy_and_balances():
     off, on = flow
     assert on["returned_to_source_w"] < 1e-3 * on["gross_from_source_w"]      # at resonance: in phase, ~nothing back
     assert off["returned_to_source_w"] > 0.3 * off["gross_from_source_w"]     # off resonance most of it goes back
+
+
+def test_sensitivity_reads_linear_designs_as_amplitude_independent():
+    s = studies.sensitivity("single_conventional", None, "drift10-q", samples=4)
+    assert s["accel_x0.5_per_a2"] == pytest.approx(1.0, rel=1e-3)
+    assert s["accel_x2_per_a2"] == pytest.approx(1.0, rel=1e-3)
+    assert s["loss_x0.8"] > 1.0 > s["loss_x1.25"]               # less mechanical loss, more harvested
+    assert s["builds_counted"] == 4 and s["builds_worst"] <= s["builds_mean"]
+
+
+def test_wide_search_ranges_contain_the_standard_ones():
+    for config in studies.OPTIMISED:
+        for fs in ([50.0], list(np.linspace(37.5, 62.5, 11))):
+            for (lo, hi), (wlo, whi) in zip(studies.bounds(config, fs), studies.bounds(config, fs, wide=True)):
+                assert wlo <= lo and whi >= hi

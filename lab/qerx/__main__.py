@@ -1,5 +1,6 @@
-"""python -m lab.qerx run [--budget N] [--configs a,b] [--scenarios x,y]   run the Stage 2 comparison
-python -m lab.qerx table                                                  print the results table
+"""python -m lab.qerx run [--budget N] [--configs a,b] [--scenarios x,y] [--wide 1] [--name f.json]
+                                         run the Stage 2 comparison (--wide: the extended search ranges)
+python -m lab.qerx table [--name f.json]   print the results table
 """
 from __future__ import annotations
 
@@ -46,15 +47,17 @@ def main(argv=None) -> int:
     if not a or a[0] not in ("run", "table"):
         print(__doc__)
         return 2
-    if a[0] == "table":
-        print(table(json.loads((OUT / "stage2-comparison.json").read_text())))
-        return 0
     opt = dict(zip(a[1::2], a[2::2]))
+    name = opt.get("--name", "stage2-comparison.json")
+    if a[0] == "table":
+        print(table(json.loads((OUT / name).read_text())))
+        return 0
     data = studies.run_all(OUT, budget=int(opt.get("--budget", 16)),
                            configs=opt["--configs"].split(",") if "--configs" in opt else None,
-                           scenarios=opt["--scenarios"].split(",") if "--scenarios" in opt else None)
+                           scenarios=opt["--scenarios"].split(",") if "--scenarios" in opt else None,
+                           wide=opt.get("--wide", "0") not in ("0", "", "no"), name=name)
     print(table(data))
-    print(f"\nwall time {data['wall_seconds']} s; results: {OUT / 'stage2-comparison.json'}")
+    print(f"\nwall time {data['wall_seconds']} s; results: {OUT / name}")
     return 0
 
 

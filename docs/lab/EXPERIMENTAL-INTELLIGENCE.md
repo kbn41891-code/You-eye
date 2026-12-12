@@ -25,6 +25,12 @@ underneath it and autonomous research beside it.
 - **Multi-resonant energy recovery** (creator, 2026-12-12): `docs/lab/research/resonant-energy-recovery.md`.
   Stages 1 and 2 of 6 done: sources checked, harvesting models with physical-limit checks (stage 2: harvesting
   allowed to slow the vibration), three experiments, seven permanent scout topics, four hive tasks. Simulation only.
+- **QER-X, maximum practical energy recovery** (creator's research directive, Stage 2, 2026-12-12; continues the
+  project above): `docs/lab/research/qer-x/` (report, decision ledger, raw results). Nonlinear simulator with an
+  energy ledger on every run (`lab/qerx/`), a proved power ceiling, an independent solver, two optimisers, five
+  configurations x five scenarios, energy flows and sensitivity. Result: no passive design beats an optimised single
+  resonator by more than ~9 %; a self-tuning resonator would be 3-6x better if its tuning used under ~130-160 uW.
+  Twelve permanent creator scout topics; eleven hive tasks. Simulation only; nothing built.
 
 ## Discovery alerts 🔭
 

@@ -93,17 +93,22 @@ def build(config: str, X: np.ndarray, fs, law) -> sim.Design:
     raise ValueError(config)
 
 
-def bounds(config: str, fs) -> list:
+def bounds(config: str, fs, wide: bool = False) -> list:
+    """Search ranges. wide=True is the extended search (Division H finding 3): every range the standard search
+    ended on is widened, so a configuration is never judged on a box that cut it short."""
     lo, hi = _band(fs)
     f = (lo, hi)
-    ce = (-1.0, 1.5)
+    ce = (-1.5, 2.5) if wide else (-1.0, 1.5)
+    share = (0.02, 0.98) if wide else (0.1, 0.9)
     if config == "single_opt":
         return [f, ce]
     if config == "ir_2to1":
-        return [(0.1, 0.9), (lo / 2, hi / 2), f, ce, ce, (-3.0, 1.5), (-2.0, 1.0)]
-    base = [(0.1, 0.9), f, f, ce, ce]
-    return base + {"two_independent": [], "two_linear": [(-3.0, 0.0)],
-                   "two_nonlinear": [(-3.0, 0.0), (-3.0, 2.0)]}[config]
+        return [share, (lo / 3, hi / 1.5) if wide else (lo / 2, hi / 2), f, ce, ce,
+                (-3.5, 2.0) if wide else (-3.0, 1.5), (-2.0, 2.0) if wide else (-2.0, 1.0)]
+    base = [share, f, f, ce, ce]
+    kc = (-4.0, 0.5) if wide else (-3.0, 0.0)
+    return base + {"two_independent": [], "two_linear": [kc],
+                   "two_nonlinear": [kc, (-3.0, 3.0) if wide else (-3.0, 2.0)]}[config]
 
 
 def evaluate(config, X, fs, law, steps=STEPS, settle=SETTLE, window=WINDOW):
@@ -171,12 +176,13 @@ OPTIMISED = ["single_opt", "two_independent", "two_linear", "two_nonlinear", "ir
 
 
 def study(job) -> dict:
-    config, scen, budget = job
+    config, scen, budget, *rest = job
+    wide = bool(rest and rest[0])
     fs, law = SCENARIOS[scen]
     t0 = time.time()
     pop = 24 if len(fs) == 1 else 16
     f = lambda X: evaluate(config, X, fs, law)[0]
-    b = bounds(config, fs)
+    b = bounds(config, fs, wide)
     x_de, s_de, hist = optimize.differential_evolution(f, b, pop=pop, gens=budget, seed=11)
     x_rs, s_rs = optimize.random_search(f, b, batch=pop, batches=budget + 1, seed=12)
     best, score = (x_de, s_de) if s_de >= s_rs else (x_rs, s_rs)
@@ -187,7 +193,9 @@ def study(job) -> dict:
            "ceiling_w": float(det["ceiling"][0].mean()), "converged_all": bool(det["converged"][0].all()),
            "xmax_mm": float(det["xmax"][0].max() * 1e3), "efficiency": float(det["harvested"][0].sum()
                                                                             / det["input"][0].sum()),
-           "evaluations": 2 * pop * (budget + 1)}
+           "evaluations": 2 * pop * (budget + 1), "bounds": [list(map(float, x)) for x in b], "wide": wide,
+           "at_bound": [PARAM_NAMES[config][i] for i, (v, (l, h)) in enumerate(zip(best, b))
+                        if min(v - l, h - v) <= 1e-3 * (h - l)]}
     if score > 0:
         res["adversarial"] = adversarial(config, best, fs, law, score)
     res["seconds"] = round(time.time() - t0, 1)
@@ -215,11 +223,12 @@ def baselines(scen) -> dict:
             "ceiling_if_all_mass_in_one_resonator_w": float(det["ceiling"][0].mean())}
 
 
-def run_all(out_dir: Path, budget: int = 16, processes: int = 4, configs=None, scenarios=None) -> dict:
+def run_all(out_dir: Path, budget: int = 16, processes: int = 4, configs=None, scenarios=None, wide=False,
+            name="stage2-comparison.json") -> dict:
     from multiprocessing import Pool
     configs = configs or OPTIMISED
     scenarios = scenarios or list(SCENARIOS)
-    jobs = [(c, s, budget) for s in scenarios for c in configs]
+    jobs = [(c, s, budget, wide) for s in scenarios for c in configs]
     t0 = time.time()
     with Pool(processes) as pool:
         results = pool.map(study, jobs, chunksize=1)
@@ -227,7 +236,7 @@ def run_all(out_dir: Path, budget: int = 16, processes: int = 4, configs=None, s
             "baselines": [baselines(s) for s in scenarios], "results": results,
             "wall_seconds": round(time.time() - t0, 1)}
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "stage2-comparison.json").write_text(json.dumps(data, indent=1))
+    (out_dir / name).write_text(json.dumps(data, indent=1))
     return data
 
 
@@ -245,3 +254,46 @@ def energy_flow(config, x, fs, law) -> list[dict]:
                     "harvested_share_of_net": float(r["harvested"][i]) / net if net > 0 else None,
                     "ledger_residual": float(r["residual"][i])})
     return out
+
+
+def sensitivity(config, x, scen, samples: int = 16, tol: float = 0.01, seed: int = 5) -> dict:
+    """Directive Section 10 for one optimised design: band-mean harvested power when the world differs from the
+    design assumptions. The design itself (masses, springs, harvesting damping, couplings) is held fixed:
+      - base acceleration x0.5 and x2 (power reported divided by the amplitude squared, so a linear design reads
+        1.00 and any change is nonlinear behaviour);
+      - mechanical loss x0.8 and x1.25 (harvesting damping unchanged);
+      - manufacturing tolerance: every spring off by a random tol (normal, independently per resonator), as a
+        natural frequency error of about tol / 2, over `samples` builds: mean and worst build.
+    Travel-limit violations are reported, not hidden."""
+    fs, law = SCENARIOS[scen]
+    nf = len(fs)
+    X = np.atleast_2d(np.zeros((1, 0)) if config == "single_conventional" else x)
+    rng = np.random.default_rng(seed)
+    variants = [("nominal", 1.0, 1.0, None), ("accel_x0.5", 0.5, 1.0, None), ("accel_x2", 2.0, 1.0, None),
+                ("loss_x0.8", 1.0, 0.8, None), ("loss_x1.25", 1.0, 1.25, None)]
+    d0 = build(config, X, fs, law)
+    n = d0.n
+    variants += [(f"build_{i}", 1.0, 1.0, 1.0 + tol * rng.standard_normal(n)) for i in range(samples)]
+    d = build(config, np.repeat(X, len(variants), 0), fs, law)
+    for v, (_, a, loss, kf) in enumerate(variants):
+        rows = slice(v * nf, (v + 1) * nf)
+        d.A[rows] *= a
+        d.cm[rows] *= loss
+        if kf is not None:
+            d.k[rows] *= kf
+    r = sim.steady_resolved(d, SEED, SETTLE, WINDOW, STEPS, xcap=50 * PHYS["zmax"])
+    out = {}
+    for v, (name, a, _, _) in enumerate(variants):
+        rows = slice(v * nf, (v + 1) * nf)
+        ok = bool((~r["diverged"][rows]).all() and (r["residual"][rows] < 1e-4).all())
+        out[name] = {"band_mean_w": float(r["harvested"][rows].mean()) / (a * a) if ok else None,
+                     "within_travel": bool((r["xmax"][rows].max(1) <= PHYS["zmax"]).all()), "ok": ok}
+    nom = out["nominal"]["band_mean_w"]
+    builds = [out[k]["band_mean_w"] for k in out if k.startswith("build_") and out[k]["band_mean_w"] is not None]
+    rel = lambda k: (out[k]["band_mean_w"] / nom if out[k]["band_mean_w"] is not None and nom else None)
+    return {"config": config, "scenario": scen, "nominal_w": nom,
+            "accel_x0.5_per_a2": rel("accel_x0.5"), "accel_x2_per_a2": rel("accel_x2"),
+            "loss_x0.8": rel("loss_x0.8"), "loss_x1.25": rel("loss_x1.25"),
+            "builds_mean": float(np.mean(builds)) / nom if builds else None,
+            "builds_worst": float(np.min(builds)) / nom if builds else None,
+            "builds_counted": len(builds), "spring_tolerance": tol, "variants": out}

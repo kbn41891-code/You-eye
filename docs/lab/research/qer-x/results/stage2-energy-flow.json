@@ -1,0 +1,2030 @@
+{
+ "note": "Directive Section 7: where the energy goes for the best design of every configuration, per frequency (W). gross = work the source does on the device while pushing; returned = work the device does back on the source; net = gross - returned = mechanical loss + harvested (steady state).",
+ "flows": [
+  {
+   "config": "single_opt",
+   "scenario": "fixed-mass",
+   "band_mean_w": {
+    "gross": 0.00039335896930060886,
+    "returned": 3.5158376964147054e-17,
+    "net": 0.0003933589693005737,
+    "mech_loss": 0.0001945985621898424,
+    "harvested": 0.00019875763584106834
+   },
+   "returned_share_of_gross": 8.937987870635961e-14,
+   "harvested_share_of_net": 0.5052830908990753,
+   "loss_share_of_net": 0.4947098639592622,
+   "max_ledger_residual": 7.044933963403838e-06,
+   "score_check_w": 0.00019875763584106834,
+   "score_w": 0.00019875763584106834,
+   "per_frequency": [
+    {
+     "frequency_hz": 50.0,
+     "gross_from_source_w": 0.00039335896930060886,
+     "returned_to_source_w": 3.5158376964147054e-17,
+     "net_input_w": 0.0003933589693005737,
+     "mechanical_loss_w": 0.0001945985621898424,
+     "harvested_w": 0.00019875763584106834,
+     "harvested_share_of_net": 0.5052830908990753,
+     "ledger_residual": 7.044933963403838e-06
+    }
+   ]
+  },
+  {
+   "config": "two_independent",
+   "scenario": "fixed-mass",
+   "band_mean_w": {
+    "gross": 0.00035815727508672657,
+    "returned": 3.7454751213958964e-08,
+    "net": 0.00035811982033551263,
+    "mech_loss": 0.00018017702119396838,
+    "harvested": 0.0001779402127098219
+   },
+   "returned_share_of_gross": 0.00010457626807912648,
+   "harvested_share_of_net": 0.49687339992272583,
+   "loss_share_of_net": 0.5031193778249008,
+   "max_ledger_residual": 7.225625937240192e-06,
+   "score_check_w": 0.0001779402127098219,
+   "score_w": 0.0001779402127098219,
+   "per_frequency": [
+    {
+     "frequency_hz": 50.0,
+     "gross_from_source_w": 0.00035815727508672657,
+     "returned_to_source_w": 3.7454751213958964e-08,
+     "net_input_w": 0.00035811982033551263,
+     "mechanical_loss_w": 0.00018017702119396838,
+     "harvested_w": 0.0001779402127098219,
+     "harvested_share_of_net": 0.49687339992272583,
+     "ledger_residual": 7.225625937240192e-06
+    }
+   ]
+  },
+  {
+   "config": "two_linear",
+   "scenario": "fixed-mass",
+   "band_mean_w": {
+    "gross": 0.00042495089708042405,
+    "returned": 7.853172869205435e-17,
+    "net": 0.0004249508970803455,
+    "mech_loss": 0.00022773589979848948,
+    "harvested": 0.0001972115452399625
+   },
+   "returned_share_of_gross": 1.8480188942204264e-13,
+   "harvested_share_of_net": 0.4640807834385527,
+   "loss_share_of_net": 0.5359110931713869,
+   "max_ledger_residual": 8.122949661498753e-06,
+   "score_check_w": 0.0001972115452399625,
+   "score_w": 0.0001972115452399625,
+   "per_frequency": [
+    {
+     "frequency_hz": 50.0,
+     "gross_from_source_w": 0.00042495089708042405,
+     "returned_to_source_w": 7.853172869205435e-17,
+     "net_input_w": 0.0004249508970803455,
+     "mechanical_loss_w": 0.00022773589979848948,
+     "harvested_w": 0.0001972115452399625,
+     "harvested_share_of_net": 0.4640807834385527,
+     "ledger_residual": 8.122949661498753e-06
+    }
+   ]
+  },
+  {
+   "config": "two_nonlinear",
+   "scenario": "fixed-mass",
+   "band_mean_w": {
+    "gross": 0.0003885261289506376,
+    "returned": 2.5979987707627385e-07,
+    "net": 0.00038826632907356133,
+    "mech_loss": 0.00019952045299903606,
+    "harvested": 0.00018873995295321446
+   },
+   "returned_share_of_gross": 0.0006686805795480528,
+   "harvested_share_of_net": 0.4861095047916339,
+   "loss_share_of_net": 0.5138752399032642,
+   "max_ledger_residual": 1.5249217835806111e-05,
+   "score_check_w": 0.00018873995295321446,
+   "score_w": 0.00018873995295321446,
+   "per_frequency": [
+    {
+     "frequency_hz": 50.0,
+     "gross_from_source_w": 0.0003885261289506376,
+     "returned_to_source_w": 2.5979987707627385e-07,
+     "net_input_w": 0.00038826632907356133,
+     "mechanical_loss_w": 0.00019952045299903606,
+     "harvested_w": 0.00018873995295321446,
+     "harvested_share_of_net": 0.4861095047916339,
+     "ledger_residual": 1.5249217835806111e-05
+    }
+   ]
+  },
+  {
+   "config": "ir_2to1",
+   "scenario": "fixed-mass",
+   "band_mean_w": {
+    "gross": 0.00036174999044622744,
+    "returned": 0.0,
+    "net": 0.00036174999044622744,
+    "mech_loss": 0.00018254767950733216,
+    "harvested": 0.00017919965483317431
+   },
+   "returned_share_of_gross": 0.0,
+   "harvested_share_of_net": 0.49536878940100915,
+   "loss_share_of_net": 0.5046238682194715,
+   "max_ledger_residual": 7.341952860611602e-06,
+   "score_check_w": 0.00017919965483317431,
+   "score_w": 0.00017919965483317431,
+   "per_frequency": [
+    {
+     "frequency_hz": 50.0,
+     "gross_from_source_w": 0.00036174999044622744,
+     "returned_to_source_w": 0.0,
+     "net_input_w": 0.00036174999044622744,
+     "mechanical_loss_w": 0.00018254767950733216,
+     "harvested_w": 0.00017919965483317431,
+     "harvested_share_of_net": 0.49536878940100915,
+     "ledger_residual": 7.341952860611602e-06
+    }
+   ]
+  },
+  {
+   "config": "single_opt",
+   "scenario": "fixed-q",
+   "band_mean_w": {
+    "gross": 0.0004113962077425918,
+    "returned": 2.5412490064529544e-17,
+    "net": 0.0004113962077425664,
+    "mech_loss": 0.00021268409374872884,
+    "harvested": 0.0001987089667030177
+   },
+   "returned_share_of_gross": 6.177132794678067e-14,
+   "harvested_share_of_net": 0.48301117745684474,
+   "loss_share_of_net": 0.5169811722761849,
+   "max_ledger_residual": 7.649644580573252e-06,
+   "score_check_w": 0.0001987089667030177,
+   "score_w": 0.0001987089667030177,
+   "per_frequency": [
+    {
+     "frequency_hz": 50.0,
+     "gross_from_source_w": 0.0004113962077425918,
+     "returned_to_source_w": 2.5412490064529544e-17,
+     "net_input_w": 0.0004113962077425664,
+     "mechanical_loss_w": 0.00021268409374872884,
+     "harvested_w": 0.0001987089667030177,
+     "harvested_share_of_net": 0.48301117745684474,
+     "ledger_residual": 7.649644580573252e-06
+    }
+   ]
+  },
+  {
+   "config": "two_independent",
+   "scenario": "fixed-q",
+   "band_mean_w": {
+    "gross": 0.0003816517988620996,
+    "returned": 2.2365882217243955e-08,
+    "net": 0.0003816294329798824,
+    "mech_loss": 0.00020688406782985068,
+    "harvested": 0.00017474200711904437
+   },
+   "returned_share_of_gross": 5.860284763213001e-05,
+   "harvested_share_of_net": 0.45788398906919714,
+   "loss_share_of_net": 0.5421072117379284,
+   "max_ledger_residual": 8.360053434717168e-06,
+   "score_check_w": 0.00017474200711904437,
+   "score_w": 0.00017474200711904437,
+   "per_frequency": [
+    {
+     "frequency_hz": 50.0,
+     "gross_from_source_w": 0.0003816517988620996,
+     "returned_to_source_w": 2.2365882217243955e-08,
+     "net_input_w": 0.0003816294329798824,
+     "mechanical_loss_w": 0.00020688406782985068,
+     "harvested_w": 0.00017474200711904437,
+     "harvested_share_of_net": 0.45788398906919714,
+     "ledger_residual": 8.360053434717168e-06
+    }
+   ]
+  },
+  {
+   "config": "two_linear",
+   "scenario": "fixed-q",
+   "band_mean_w": {
+    "gross": 0.0003638213382939586,
+    "returned": 3.4009632504317315e-08,
+    "net": 0.0003637873286614543,
+    "mech_loss": 0.00016921434061875542,
+    "harvested": 0.0001945706702859923
+   },
+   "returned_share_of_gross": 9.347893849161309e-05,
+   "harvested_share_of_net": 0.5348472993875566,
+   "loss_share_of_net": 0.46514632942652245,
+   "max_ledger_residual": 6.371205641185018e-06,
+   "score_check_w": 0.0001945706702859923,
+   "score_w": 0.0001945706702859923,
+   "per_frequency": [
+    {
+     "frequency_hz": 50.0,
+     "gross_from_source_w": 0.0003638213382939586,
+     "returned_to_source_w": 3.4009632504317315e-08,
+     "net_input_w": 0.0003637873286614543,
+     "mechanical_loss_w": 0.00016921434061875542,
+     "harvested_w": 0.0001945706702859923,
+     "harvested_share_of_net": 0.5348472993875566,
+     "ledger_residual": 6.371205641185018e-06
+    }
+   ]
+  },
+  {
+   "config": "two_nonlinear",
+   "scenario": "fixed-q",
+   "band_mean_w": {
+    "gross": 0.000373529089597385,
+    "returned": 0.0,
+    "net": 0.000373529089597385,
+    "mech_loss": 0.0001754384096665427,
+    "harvested": 0.0001980882842809906
+   },
+   "returned_share_of_gross": 0.0,
+   "harvested_share_of_net": 0.5303155491704906,
+   "loss_share_of_net": 0.4696780372731937,
+   "max_ledger_residual": 6.4134654750166695e-06,
+   "score_check_w": 0.0001980882842809906,
+   "score_w": 0.0001980882842809906,
+   "per_frequency": [
+    {
+     "frequency_hz": 50.0,
+     "gross_from_source_w": 0.000373529089597385,
+     "returned_to_source_w": 0.0,
+     "net_input_w": 0.000373529089597385,
+     "mechanical_loss_w": 0.0001754384096665427,
+     "harvested_w": 0.0001980882842809906,
+     "harvested_share_of_net": 0.5303155491704906,
+     "ledger_residual": 6.4134654750166695e-06
+    }
+   ]
+  },
+  {
+   "config": "ir_2to1",
+   "scenario": "fixed-q",
+   "band_mean_w": {
+    "gross": 0.00033996111597974903,
+    "returned": 0.0,
+    "net": 0.00033996111597974903,
+    "mech_loss": 0.00016168594523870093,
+    "harvested": 0.00017827293762965517
+   },
+   "returned_share_of_gross": 0.0,
+   "harvested_share_of_net": 0.5243921414832472,
+   "loss_share_of_net": 0.4756012897908369,
+   "max_ledger_residual": 6.5670661506284955e-06,
+   "score_check_w": 0.00017827293762965517,
+   "score_w": 0.00017827293762965517,
+   "per_frequency": [
+    {
+     "frequency_hz": 50.0,
+     "gross_from_source_w": 0.00033996111597974903,
+     "returned_to_source_w": 0.0,
+     "net_input_w": 0.00033996111597974903,
+     "mechanical_loss_w": 0.00016168594523870093,
+     "harvested_w": 0.00017827293762965517,
+     "harvested_share_of_net": 0.5243921414832472,
+     "ledger_residual": 6.5670661506284955e-06
+    }
+   ]
+  },
+  {
+   "config": "single_opt",
+   "scenario": "drift10-mass",
+   "band_mean_w": {
+    "gross": 9.10318177719005e-05,
+    "returned": 6.475554134012767e-06,
+    "net": 8.455626363788775e-05,
+    "mech_loss": 1.9006439274907465e-05,
+    "harvested": 6.55498405751198e-05
+   },
+   "returned_share_of_gross": 0.0711350634592252,
+   "harvested_share_of_net": 0.7752215832979215,
+   "loss_share_of_net": 0.2247786084340547,
+   "max_ledger_residual": 1.025728888380285e-06,
+   "score_check_w": 6.55498405751198e-05,
+   "score_w": 6.554984057511981e-05,
+   "per_frequency": [
+    {
+     "frequency_hz": 45.0,
+     "gross_from_source_w": 4.128181104225928e-05,
+     "returned_to_source_w": 1.0294403364742583e-05,
+     "net_input_w": 3.09874076775167e-05,
+     "mechanical_loss_w": 6.965299768430063e-06,
+     "harvested_w": 2.4022084451204125e-05,
+     "harvested_share_of_net": 0.7752208478101784,
+     "ledger_residual": 7.570121977534801e-07
+    },
+    {
+     "frequency_hz": 46.25,
+     "gross_from_source_w": 6.087968685587355e-05,
+     "returned_to_source_w": 9.311418181281788e-06,
+     "net_input_w": 5.156826867459176e-05,
+     "mechanical_loss_w": 1.1591435922138559e-05,
+     "harvested_w": 3.997680816185376e-05,
+     "harvested_share_of_net": 0.7752210649947758,
+     "ledger_residual": 4.768562367067529e-07
+    },
+    {
+     "frequency_hz": 47.5,
+     "gross_from_source_w": 9.759045213683616e-05,
+     "returned_to_source_w": 5.917657609971536e-06,
+     "net_input_w": 9.167279452686461e-05,
+     "mechanical_loss_w": 2.0606074769969542e-05,
+     "harvested_w": 7.106669989647911e-05,
+     "harvested_share_of_net": 0.7752212667156458,
+     "ledger_residual": 2.1664496723823755e-07
+    },
+    {
+     "frequency_hz": 48.75,
+     "gross_from_source_w": 0.00015561143246096596,
+     "returned_to_source_w": 9.389721805584636e-07,
+     "net_input_w": 0.0001546724602804075,
+     "mechanical_loss_w": 3.476705461283908e-05,
+     "harvested_w": 0.0001199054096443416,
+     "harvested_share_of_net": 0.7752214545948496,
+     "ledger_residual": 2.5710934190168148e-08
+    },
+    {
+     "frequency_hz": 50.0,
+     "gross_from_source_w": 0.0001739798282112791,
+     "returned_to_source_w": 8.892654629834314e-08,
+     "net_input_w": 0.00017389090166498075,
+     "mechanical_loss_w": 3.908695725229774e-05,
+     "harvested_w": 0.00013480398823767132,
+     "harvested_share_of_net": 0.7752216300389625,
+     "ledger_residual": 2.5202577811498186e-07
+    },
+    {
+     "frequency_hz": 51.25,
+     "gross_from_source_w": 0.00012139125086270644,
+     "returned_to_source_w": 3.6126518524227368e-06,
+     "net_input_w": 0.0001177785990102837,
+     "mechanical_loss_w": 2.6474116793758388e-05,
+     "harvested_w": 9.130453685183557e-05,
+     "harvested_share_of_net": 0.7752217942740466,
+     "ledger_residual": 4.6388160021975235e-07
+    },
+    {
+     "frequency_hz": 52.5,
+     "gross_from_source_w": 7.716521899321303e-05,
+     "returned_to_source_w": 7.925728854791956e-06,
+     "net_input_w": 6.923949013842108e-05,
+     "mechanical_loss_w": 1.5563563571363466e-05,
+     "harvested_w": 5.3675972449531026e-05,
+     "harvested_share_of_net": 0.7752219483740271,
+     "ledger_residual": 6.62663358593118e-07
+    },
+    {
+     "frequency_hz": 53.75,
+     "gross_from_source_w": 5.261546024503613e-05,
+     "returned_to_source_w": 9.867480160167912e-06,
+     "net_input_w": 4.274798008486822e-05,
+     "mechanical_loss_w": 9.608837798077e-06,
+     "harvested_w": 3.313917860499407e-05,
+     "harvested_share_of_net": 0.7752220932825914,
+     "ledger_residual": 8.495880520595951e-07
+    },
+    {
+     "frequency_hz": 55.0,
+     "gross_from_source_w": 3.877121913893497e-05,
+     "returned_to_source_w": 1.032274845587958e-05,
+     "net_input_w": 2.8448470683055394e-05,
+     "mechanical_loss_w": 6.3946129852933755e-06,
+     "harvested_w": 2.2053886878167653e-05,
+     "harvested_share_of_net": 0.7752222298298618,
+     "ledger_residual": 1.025728888380285e-06
+    }
+   ]
+  },
+  {
+   "config": "two_independent",
+   "scenario": "drift10-mass",
+   "band_mean_w": {
+    "gross": 8.826758243911336e-05,
+    "returned": 5.575320540350009e-06,
+    "net": 8.269226189876335e-05,
+    "mech_loss": 1.742789717766736e-05,
+    "harvested": 6.52644155672454e-05
+   },
+   "returned_share_of_gross": 0.06316385230326028,
+   "harvested_share_of_net": 0.7892445323015335,
+   "loss_share_of_net": 0.21075608258247427,
+   "max_ledger_residual": 1.4062105037454145e-06,
+   "score_check_w": 6.52644155672454e-05,
+   "score_w": 6.526441556724541e-05,
+   "per_frequency": [
+    {
+     "frequency_hz": 45.0,
+     "gross_from_source_w": 4.626570428654152e-05,
+     "returned_to_source_w": 9.317577012987538e-06,
+     "net_input_w": 3.694812727355398e-05,
+     "mechanical_loss_w": 7.80128467612079e-06,
+     "harvested_w": 2.9146834821928195e-05,
+     "harvested_share_of_net": 0.7888582445906631,
+     "ledger_residual": 2.1044269687066007e-07
+    },
+    {
+     "frequency_hz": 46.25,
+     "gross_from_source_w": 6.934965146829224e-05,
+     "returned_to_source_w": 7.523712226191836e-06,
+     "net_input_w": 6.182593924210041e-05,
+     "mechanical_loss_w": 1.305740771257223e-05,
+     "harvested_w": 4.8768534555626656e-05,
+     "harvested_share_of_net": 0.7888037796669282,
+     "ledger_residual": 4.894454606205183e-08
+    },
+    {
+     "frequency_hz": 47.5,
+     "gross_from_source_w": 0.0001096994400144742,
+     "returned_to_source_w": 3.4749477723554265e-06,
+     "net_input_w": 0.00010622449224211877,
+     "mechanical_loss_w": 2.2436556976052305e-05,
+     "harvested_w": 8.378796593912018e-05,
+     "harvested_share_of_net": 0.7887819858732886,
+     "ledger_residual": 2.8875662714013344e-07
+    },
+    {
+     "frequency_hz": 48.75,
+     "gross_from_source_w": 0.00015510720125558786,
+     "returned_to_source_w": 1.4479583378213063e-07,
+     "net_input_w": 0.00015496240542180572,
+     "mechanical_loss_w": 3.270938028195148e-05,
+     "harvested_w": 0.0001222531036754894,
+     "harvested_share_of_net": 0.7889210505136262,
+     "ledger_residual": 5.068044410790121e-07
+    },
+    {
+     "frequency_hz": 50.0,
+     "gross_from_source_w": 0.0001492002535973916,
+     "returned_to_source_w": 3.216699698577346e-07,
+     "net_input_w": 0.00014887858362753385,
+     "mechanical_loss_w": 3.135863025153389e-05,
+     "harvested_w": 0.00011752005769671499,
+     "harvested_share_of_net": 0.7893684560482387,
+     "ledger_residual": 7.007100521172144e-07
+    },
+    {
+     "frequency_hz": 51.25,
+     "gross_from_source_w": 0.00010651900706498559,
+     "returned_to_source_w": 3.5584549562193434e-06,
+     "net_input_w": 0.00010296055210876625,
+     "mechanical_loss_w": 2.1647024897231257e-05,
+     "harvested_w": 8.131361826547115e-05,
+     "harvested_share_of_net": 0.7897550722103011,
+     "ledger_residual": 8.843576276421905e-07
+    },
+    {
+     "frequency_hz": 52.5,
+     "gross_from_source_w": 7.111269766275579e-05,
+     "returned_to_source_w": 7.221701438933463e-06,
+     "net_input_w": 6.389099622382234e-05,
+     "mechanical_loss_w": 1.3428784366848355e-05,
+     "harvested_w": 5.046227999100371e-05,
+     "harvested_share_of_net": 0.7898183308055602,
+     "ledger_residual": 1.066410503270902e-06
+    },
+    {
+     "frequency_hz": 53.75,
+     "gross_from_source_w": 4.9841254714535996e-05,
+     "returned_to_source_w": 9.040316641690767e-06,
+     "net_input_w": 4.080093807284523e-05,
+     "mechanical_loss_w": 8.578150276882907e-06,
+     "harvested_w": 3.2222838437434834e-05,
+     "harvested_share_of_net": 0.7897572938128232,
+     "ledger_residual": 1.24118334351721e-06
+    },
+    {
+     "frequency_hz": 55.0,
+     "gross_from_source_w": 3.731303188745552e-05,
+     "returned_to_source_w": 9.574709011131837e-06,
+     "net_input_w": 2.773832287632368e-05,
+     "mechanical_loss_w": 5.833855159813032e-06,
+     "harvested_w": 2.1904506722419547e-05,
+     "harvested_share_of_net": 0.78968389040984,
+     "ledger_residual": 1.4062105037454145e-06
+    }
+   ]
+  },
+  {
+   "config": "two_linear",
+   "scenario": "drift10-mass",
+   "band_mean_w": {
+    "gross": 8.721670938634283e-05,
+    "returned": 4.883764968451329e-06,
+    "net": 8.23329444178915e-05,
+    "mech_loss": 1.6166025109173686e-05,
+    "harvested": 6.616698561049494e-05
+   },
+   "returned_share_of_gross": 0.05599574901201298,
+   "harvested_share_of_net": 0.803651394691484,
+   "loss_share_of_net": 0.1963494105970623,
+   "max_ledger_residual": 1.3282124833034653e-06,
+   "score_check_w": 6.616698561049494e-05,
+   "score_w": 6.616698561049494e-05,
+   "per_frequency": [
+    {
+     "frequency_hz": 45.0,
+     "gross_from_source_w": 3.567524770861797e-05,
+     "returned_to_source_w": 8.823352118651318e-06,
+     "net_input_w": 2.6851895589966653e-05,
+     "mechanical_loss_w": 5.232239090773523e-06,
+     "harvested_w": 2.1619655947488818e-05,
+     "harvested_share_of_net": 0.8051444962257008,
+     "ledger_residual": 2.054529662527819e-08
+    },
+    {
+     "frequency_hz": 46.25,
+     "gross_from_source_w": 4.9336368225319976e-05,
+     "returned_to_source_w": 8.202914642196017e-06,
+     "net_input_w": 4.113345358312396e-05,
+     "mechanical_loss_w": 8.022440086620924e-06,
+     "harvested_w": 3.3111022067521925e-05,
+     "harvested_share_of_net": 0.8049657683279616,
+     "ledger_residual": 2.0837027093643572e-07
+    },
+    {
+     "frequency_hz": 47.5,
+     "gross_from_source_w": 7.229130987645282e-05,
+     "returned_to_source_w": 6.173632870072489e-06,
+     "net_input_w": 6.611767700638032e-05,
+     "mechanical_loss_w": 1.2911050020193442e-05,
+     "harvested_w": 5.3206654598540586e-05,
+     "harvested_share_of_net": 0.8047266178665983,
+     "ledger_residual": 4.1762411690996094e-07
+    },
+    {
+     "frequency_hz": 48.75,
+     "gross_from_source_w": 0.00010944566890729401,
+     "returned_to_source_w": 2.5937041134389e-06,
+     "net_input_w": 0.00010685196479385512,
+     "mechanical_loss_w": 2.0898670488538055e-05,
+     "harvested_w": 8.595335935374077e-05,
+     "harvested_share_of_net": 0.8044153377953028,
+     "ledger_residual": 6.08771435125913e-07
+    },
+    {
+     "frequency_hz": 50.0,
+     "gross_from_source_w": 0.00014863907764502845,
+     "returned_to_source_w": 9.378306603497672e-08,
+     "net_input_w": 0.00014854529457899348,
+     "mechanical_loss_w": 2.911233023471587e-05,
+     "harvested_w": 0.00011943308066643052,
+     "harvested_share_of_net": 0.8040179327452096,
+     "ledger_residual": 7.830753196217144e-07
+    },
+    {
+     "frequency_hz": 51.25,
+     "gross_from_source_w": 0.0001431939484595488,
+     "returned_to_source_w": 3.132284814449833e-07,
+     "net_input_w": 0.00014288071997810382,
+     "mechanical_loss_w": 2.8073679737278874e-05,
+     "harvested_w": 0.0001148071747679696,
+     "harvested_share_of_net": 0.8035176109524333,
+     "ledger_residual": 9.415347217594455e-07
+    },
+    {
+     "frequency_hz": 52.5,
+     "gross_from_source_w": 0.00010372897007427249,
+     "returned_to_source_w": 3.1959311060614566e-06,
+     "net_input_w": 0.00010053303896821103,
+     "mechanical_loss_w": 1.981575940218577e-05,
+     "harvested_w": 8.071738863465696e-05,
+     "harvested_share_of_net": 0.8028941476660238,
+     "ledger_residual": 1.0849033545063644e-06
+    },
+    {
+     "frequency_hz": 53.75,
+     "gross_from_source_w": 7.133466514086653e-05,
+     "returned_to_source_w": 6.3763192895086766e-06,
+     "net_input_w": 6.495834585135786e-05,
+     "mechanical_loss_w": 1.2853836025750214e-05,
+     "harvested_w": 5.210458866562086e-05,
+     "harvested_share_of_net": 0.8021230833810047,
+     "ledger_residual": 1.21370030651308e-06
+    },
+    {
+     "frequency_hz": 55.0,
+     "gross_from_source_w": 5.130512843968442e-05,
+     "returned_to_source_w": 8.181019028653148e-06,
+     "net_input_w": 4.3124109411031276e-05,
+     "mechanical_loss_w": 8.574220896506496e-06,
+     "harvested_w": 3.454994579248444e-05,
+     "harvested_share_of_net": 0.8011747086340167,
+     "ledger_residual": 1.3282124833034653e-06
+    }
+   ]
+  },
+  {
+   "config": "two_nonlinear",
+   "scenario": "drift10-mass",
+   "band_mean_w": {
+    "gross": 9.171407375515081e-05,
+    "returned": 5.484388533889204e-06,
+    "net": 8.622968522126161e-05,
+    "mech_loss": 1.956682995920896e-05,
+    "harvested": 6.666267885630058e-05
+   },
+   "returned_share_of_gross": 0.05979876707397038,
+   "harvested_share_of_net": 0.773082711426431,
+   "loss_share_of_net": 0.22691524280764017,
+   "max_ledger_residual": 3.31544469260145e-06,
+   "score_check_w": 6.666267885630058e-05,
+   "score_w": 6.666267885630057e-05,
+   "per_frequency": [
+    {
+     "frequency_hz": 45.0,
+     "gross_from_source_w": 6.625540373494402e-05,
+     "returned_to_source_w": 8.242382295207172e-06,
+     "net_input_w": 5.801302143973685e-05,
+     "mechanical_loss_w": 1.2774559885106286e-05,
+     "harvested_w": 4.5238354563868435e-05,
+     "harvested_share_of_net": 0.7797965601716061,
+     "ledger_residual": 1.8442531650746068e-06
+    },
+    {
+     "frequency_hz": 46.25,
+     "gross_from_source_w": 0.00010485270316308224,
+     "returned_to_source_w": 5.2218516363670645e-06,
+     "net_input_w": 9.963085152671517e-05,
+     "mechanical_loss_w": 2.2899163686810507e-05,
+     "harvested_w": 7.673143643918291e-05,
+     "harvested_share_of_net": 0.7701573886338613,
+     "ledger_residual": 2.5233230500811627e-06
+    },
+    {
+     "frequency_hz": 47.5,
+     "gross_from_source_w": 0.00016723348976746815,
+     "returned_to_source_w": 6.992675671571385e-07,
+     "net_input_w": 0.00016653422220031102,
+     "mechanical_loss_w": 3.970815358252195e-05,
+     "harvested_w": 0.00012682551648280163,
+     "harvested_share_of_net": 0.7615582839799324,
+     "ledger_residual": 3.31544469260145e-06
+    },
+    {
+     "frequency_hz": 48.75,
+     "gross_from_source_w": 0.00017717502265147134,
+     "returned_to_source_w": 2.427248942576379e-07,
+     "net_input_w": 0.0001769322977572137,
+     "mechanical_loss_w": 4.215899725661898e-05,
+     "harvested_w": 0.0001347727877367393,
+     "harvested_share_of_net": 0.7617195359191817,
+     "ledger_residual": 2.8980794479851585e-06
+    },
+    {
+     "frequency_hz": 50.0,
+     "gross_from_source_w": 0.00011415953405142117,
+     "returned_to_source_w": 4.126152894979726e-06,
+     "net_input_w": 0.00011003338115644145,
+     "mechanical_loss_w": 2.5028127109488484e-05,
+     "harvested_w": 8.500508994425791e-05,
+     "harvested_share_of_net": 0.7725391063226602,
+     "ledger_residual": 1.4913899599409036e-06
+    },
+    {
+     "frequency_hz": 51.25,
+     "gross_from_source_w": 7.273637873094114e-05,
+     "returned_to_source_w": 7.142825528355902e-06,
+     "net_input_w": 6.559355320258524e-05,
+     "mechanical_loss_w": 1.4070908775038468e-05,
+     "harvested_w": 5.152261063166642e-05,
+     "harvested_share_of_net": 0.7854828426894208,
+     "ledger_residual": 5.152314697643827e-07
+    },
+    {
+     "frequency_hz": 52.5,
+     "gross_from_source_w": 5.1409387166875974e-05,
+     "returned_to_source_w": 8.030523854357084e-06,
+     "net_input_w": 4.337886331251889e-05,
+     "mechanical_loss_w": 8.808204813930311e-06,
+     "harvested_w": 3.4570662105301984e-05,
+     "harvested_share_of_net": 0.7969471642500391,
+     "ledger_residual": 8.314448221495276e-08
+    },
+    {
+     "frequency_hz": 53.75,
+     "gross_from_source_w": 3.948249531528152e-05,
+     "returned_to_source_w": 8.002665933099922e-06,
+     "net_input_w": 3.1479829382181593e-05,
+     "mechanical_loss_w": 6.095345540258521e-06,
+     "harvested_w": 2.5384497964615953e-05,
+     "harvested_share_of_net": 0.806373429043559,
+     "ledger_residual": 4.486258781978337e-07
+    },
+    {
+     "frequency_hz": 55.0,
+     "gross_from_source_w": 3.21222492148718e-05,
+     "returned_to_source_w": 7.65110220122119e-06,
+     "net_input_w": 2.447114701365061e-05,
+     "mechanical_loss_w": 4.5580089831071415e-06,
+     "harvested_w": 1.9913153838270655e-05,
+     "harvested_share_of_net": 0.8137401090011271,
+     "ledger_residual": 6.459746042854084e-07
+    }
+   ]
+  },
+  {
+   "config": "ir_2to1",
+   "scenario": "drift10-mass",
+   "band_mean_w": {
+    "gross": 8.611206127284577e-05,
+    "returned": 6.691053026584666e-06,
+    "net": 7.942100824626112e-05,
+    "mech_loss": 1.9571163061374383e-05,
+    "harvested": 5.9849810889808035e-05
+   },
+   "returned_share_of_gross": 0.07770169390538785,
+   "harvested_share_of_net": 0.7535765688623774,
+   "loss_share_of_net": 0.24642299932393177,
+   "max_ledger_residual": 1.2014395538830438e-06,
+   "score_check_w": 5.9849810889808035e-05,
+   "score_w": 5.9849810889808035e-05,
+   "per_frequency": [
+    {
+     "frequency_hz": 45.0,
+     "gross_from_source_w": 3.381630753236057e-05,
+     "returned_to_source_w": 9.525047240971283e-06,
+     "net_input_w": 2.4291260291389288e-05,
+     "mechanical_loss_w": 5.754935619672875e-06,
+     "harvested_w": 1.8536295487205386e-05,
+     "harvested_share_of_net": 0.763084964092048,
+     "ledger_residual": 1.2014395538830438e-06
+    },
+    {
+     "frequency_hz": 46.25,
+     "gross_from_source_w": 4.886278908657346e-05,
+     "returned_to_source_w": 9.502606885832588e-06,
+     "net_input_w": 3.936018220074087e-05,
+     "mechanical_loss_w": 9.53215017684966e-06,
+     "harvested_w": 2.9827989456658724e-05,
+     "harvested_share_of_net": 0.7578214273636487,
+     "ledger_residual": 1.0814806513246941e-06
+    },
+    {
+     "frequency_hz": 47.5,
+     "gross_from_source_w": 7.804190528952803e-05,
+     "returned_to_source_w": 7.51738105984853e-06,
+     "net_input_w": 7.05245242296795e-05,
+     "mechanical_loss_w": 1.7326228928868338e-05,
+     "harvested_w": 5.3198231039178574e-05,
+     "harvested_share_of_net": 0.7543224377654243,
+     "ledger_residual": 9.111960081949897e-07
+    },
+    {
+     "frequency_hz": 48.75,
+     "gross_from_source_w": 0.00013403026656676848,
+     "returned_to_source_w": 2.44358459926524e-06,
+     "net_input_w": 0.00013158668196750324,
+     "mechanical_loss_w": 3.258259186040192e-05,
+     "harvested_w": 9.900399764120692e-05,
+     "harvested_share_of_net": 0.7523861545931908,
+     "ledger_residual": 7.026994881260907e-07
+    },
+    {
+     "frequency_hz": 50.0,
+     "gross_from_source_w": 0.00017983876944059423,
+     "returned_to_source_w": 1.631601173666027e-17,
+     "net_input_w": 0.0001798387694405779,
+     "mechanical_loss_w": 4.4640443314212345e-05,
+     "harvested_w": 0.0001351982420542463,
+     "harvested_share_of_net": 0.7517747284125981,
+     "ledger_residual": 4.674860672609523e-07
+    },
+    {
+     "frequency_hz": 51.25,
+     "gross_from_source_w": 0.0001310428513358978,
+     "returned_to_source_w": 2.9031019827106903e-06,
+     "net_input_w": 0.0001281397493531871,
+     "mechanical_loss_w": 3.174739782678888e-05,
+     "harvested_w": 9.639232389188458e-05,
+     "harvested_share_of_net": 0.7522437368454795,
+     "ledger_residual": 2.1565907632976305e-07
+    },
+    {
+     "frequency_hz": 52.5,
+     "gross_from_source_w": 7.943482168245569e-05,
+     "returned_to_source_w": 7.91091761790784e-06,
+     "net_input_w": 7.152390406454785e-05,
+     "mechanical_loss_w": 1.7626187483452523e-05,
+     "harvested_w": 5.389771975835802e-05,
+     "harvested_share_of_net": 0.7535623294516641,
+     "ledger_residual": 4.442238424544552e-08
+    },
+    {
+     "frequency_hz": 53.75,
+     "gross_from_source_w": 5.221874826877458e-05,
+     "returned_to_source_w": 1.003201153095268e-05,
+     "net_input_w": 4.21867367378219e-05,
+     "mechanical_loss_w": 1.0313641723589616e-05,
+     "harvested_w": 3.1873107930801874e-05,
+     "harvested_share_of_net": 0.7555243755610637,
+     "ledger_residual": 3.0617537847684347e-07
+    },
+    {
+     "frequency_hz": 55.0,
+     "gross_from_source_w": 3.7722092252659155e-05,
+     "returned_to_source_w": 1.0384826321756826e-05,
+     "net_input_w": 2.7337265930902332e-05,
+     "mechanical_loss_w": 6.6168906185332926e-06,
+     "harvested_w": 2.0720390748731973e-05,
+     "harvested_share_of_net": 0.7579540251429981,
+     "ledger_residual": 5.646641876172498e-07
+    }
+   ]
+  },
+  {
+   "config": "single_opt",
+   "scenario": "drift10-q",
+   "band_mean_w": {
+    "gross": 9.108255198253552e-05,
+    "returned": 6.501205502915887e-06,
+    "net": 8.458134647961964e-05,
+    "mech_loss": 1.883854644818435e-05,
+    "harvested": 6.574281827617747e-05
+   },
+   "returned_share_of_gross": 0.07137706796096853,
+   "harvested_share_of_net": 0.7772732524661164,
+   "loss_share_of_net": 0.2227269632403358,
+   "max_ledger_residual": 1.0767183582726702e-06,
+   "score_check_w": 6.574281827617747e-05,
+   "score_w": 6.574281827617748e-05,
+   "per_frequency": [
+    {
+     "frequency_hz": 45.0,
+     "gross_from_source_w": 4.467897551701455e-05,
+     "returned_to_source_w": 1.0233261040772453e-05,
+     "net_input_w": 3.444571447624209e-05,
+     "mechanical_loss_w": 7.671982460678939e-06,
+     "harvested_w": 2.6773708370639557e-05,
+     "harvested_share_of_net": 0.7772725512517944,
+     "ledger_residual": 6.864390103036814e-07
+    },
+    {
+     "frequency_hz": 46.25,
+     "gross_from_source_w": 6.725094748528819e-05,
+     "returned_to_source_w": 8.855245091593519e-06,
+     "net_input_w": 5.839570239369467e-05,
+     "mechanical_loss_w": 1.3006289328663411e-05,
+     "harvested_w": 4.5389389151311824e-05,
+     "harvested_share_of_net": 0.7772727665009264,
+     "ledger_residual": 4.095126385554984e-07
+    },
+    {
+     "frequency_hz": 47.5,
+     "gross_from_source_w": 0.00010947434304280091,
+     "returned_to_source_w": 4.786616727592506e-06,
+     "net_input_w": 0.00010468772631520841,
+     "mechanical_loss_w": 2.3316770791070752e-05,
+     "harvested_w": 8.137093958501177e-05,
+     "harvested_share_of_net": 0.7772729664603546,
+     "ledger_residual": 1.5225432131076583e-07
+    },
+    {
+     "frequency_hz": 48.75,
+     "gross_from_source_w": 0.0001679668453742949,
+     "returned_to_source_w": 3.2621626003537004e-07,
+     "net_input_w": 0.00016764062911425954,
+     "mechanical_loss_w": 3.733808344737071e-05,
+     "harvested_w": 0.00013030256031764222,
+     "harvested_share_of_net": 0.7772731527321539,
+     "ledger_residual": 8.739381183102408e-08
+    },
+    {
+     "frequency_hz": 50.0,
+     "gross_from_source_w": 0.00016552969350601009,
+     "returned_to_source_w": 4.4067926499779277e-07,
+     "net_input_w": 0.0001650890142410123,
+     "mechanical_loss_w": 3.676977831821248e-05,
+     "harvested_w": 0.00012831928730162493,
+     "harvested_share_of_net": 0.7772733267053887,
+     "ledger_residual": 3.112189476832373e-07
+    },
+    {
+     "frequency_hz": 51.25,
+     "gross_from_source_w": 0.0001093993996028741,
+     "returned_to_source_w": 4.793437848007745e-06,
+     "net_input_w": 0.00010460596175486636,
+     "mechanical_loss_w": 2.329857530626044e-05,
+     "harvested_w": 8.130744092524922e-05,
+     "harvested_share_of_net": 0.7772734895912061,
+     "ledger_residual": 5.207796797408113e-07
+    },
+    {
+     "frequency_hz": 52.5,
+     "gross_from_source_w": 7.02157010797849e-05,
+     "returned_to_source_w": 8.619271356039049e-06,
+     "net_input_w": 6.159642972374586e-05,
+     "mechanical_loss_w": 1.371919262219911e-05,
+     "harvested_w": 4.787728129332615e-05,
+     "harvested_share_of_net": 0.7772736424505644,
+     "ledger_residual": 7.174405936209562e-07
+    },
+    {
+     "frequency_hz": 53.75,
+     "gross_from_source_w": 4.8758255661192733e-05,
+     "returned_to_source_w": 1.010676152395417e-05,
+     "net_input_w": 3.8651494137238566e-05,
+     "mechanical_loss_w": 8.60873582546094e-06,
+     "harvested_w": 3.0042793190949467e-05,
+     "harvested_share_of_net": 0.7772737862158065,
+     "ledger_residual": 9.024009267152013e-07
+    },
+    {
+     "frequency_hz": 55.0,
+     "gross_from_source_w": 3.646880657355931e-05,
+     "returned_to_source_w": 1.0349360413250377e-05,
+     "net_input_w": 2.6119446160308932e-05,
+     "mechanical_loss_w": 5.817509933742361e-06,
+     "harvested_w": 2.0301964349842027e-05,
+     "harvested_share_of_net": 0.7772739217071478,
+     "ledger_residual": 1.0767183582726702e-06
+    }
+   ]
+  },
+  {
+   "config": "two_independent",
+   "scenario": "drift10-q",
+   "band_mean_w": {
+    "gross": 9.483346125041055e-05,
+    "returned": 7.613060107530785e-06,
+    "net": 8.722040114287977e-05,
+    "mech_loss": 2.1874831876290767e-05,
+    "harvested": 6.534552238397355e-05
+   },
+   "returned_share_of_gross": 0.08027820567919877,
+   "harvested_share_of_net": 0.749199975323755,
+   "loss_share_of_net": 0.2507994871573291,
+   "max_ledger_residual": 1.514836725614016e-06,
+   "score_check_w": 6.534552238397355e-05,
+   "score_w": 6.534552238397355e-05,
+   "per_frequency": [
+    {
+     "frequency_hz": 45.0,
+     "gross_from_source_w": 4.319592590143543e-05,
+     "returned_to_source_w": 1.156525582031026e-05,
+     "net_input_w": 3.163067008112518e-05,
+     "mechanical_loss_w": 7.892583077473275e-06,
+     "harvested_w": 2.373803908830864e-05,
+     "harvested_share_of_net": 0.750475378087982,
+     "ledger_residual": 1.514836725614016e-06
+    },
+    {
+     "frequency_hz": 46.25,
+     "gross_from_source_w": 6.568847079649398e-05,
+     "returned_to_source_w": 1.0588204228668518e-05,
+     "net_input_w": 5.5100266567825455e-05,
+     "mechanical_loss_w": 1.3741958924336167e-05,
+     "harvested_w": 4.135824155636161e-05,
+     "harvested_share_of_net": 0.7505996637140012,
+     "ledger_residual": 1.1993987907631737e-06
+    },
+    {
+     "frequency_hz": 47.5,
+     "gross_from_source_w": 0.00011061149738213997,
+     "returned_to_source_w": 6.381119445650162e-06,
+     "net_input_w": 0.0001042303779364898,
+     "mechanical_loss_w": 2.598726863311883e-05,
+     "harvested_w": 7.824301463778351e-05,
+     "harvested_share_of_net": 0.7506738072604798,
+     "ledger_residual": 9.082344908958063e-07
+    },
+    {
+     "frequency_hz": 48.75,
+     "gross_from_source_w": 0.00018041490301171485,
+     "returned_to_source_w": 5.477671289275522e-07,
+     "net_input_w": 0.0001798671358827873,
+     "mechanical_loss_w": 4.4904843685825e-05,
+     "harvested_w": 0.00013496217510161553,
+     "harvested_share_of_net": 0.7503437158723945,
+     "ledger_residual": 6.510102354455277e-07
+    },
+    {
+     "frequency_hz": 50.0,
+     "gross_from_source_w": 0.0001812335239355498,
+     "returned_to_source_w": 4.639845127785663e-07,
+     "net_input_w": 0.00018076953942277124,
+     "mechanical_loss_w": 4.543473734534986e-05,
+     "harvested_w": 0.00013533471970212705,
+     "harvested_share_of_net": 0.7486588732497438,
+     "ledger_residual": 4.5569230689914985e-07
+    },
+    {
+     "frequency_hz": 51.25,
+     "gross_from_source_w": 0.00011623289495683568,
+     "returned_to_source_w": 5.756657229827827e-06,
+     "net_input_w": 0.00011047623772700786,
+     "mechanical_loss_w": 2.79230401451744e-05,
+     "harvested_w": 8.255316847161756e-05,
+     "harvested_share_of_net": 0.7472481881181585,
+     "ledger_residual": 2.634973708850846e-07
+    },
+    {
+     "frequency_hz": 52.5,
+     "gross_from_source_w": 7.154572708587764e-05,
+     "returned_to_source_w": 1.016444348515781e-05,
+     "net_input_w": 6.138128360071983e-05,
+     "mechanical_loss_w": 1.549549181169488e-05,
+     "harvested_w": 4.588578996353831e-05,
+     "harvested_share_of_net": 0.747553444173986,
+     "ledger_residual": 2.9740123519880192e-08
+    },
+    {
+     "frequency_hz": 53.75,
+     "gross_from_source_w": 4.858922668466817e-05,
+     "returned_to_source_w": 1.154118968729751e-05,
+     "net_input_w": 3.7048036997370664e-05,
+     "mechanical_loss_w": 9.334325928079275e-06,
+     "harvested_w": 2.7713718317306383e-05,
+     "harvested_share_of_net": 0.7480482250455875,
+     "ledger_residual": 1.956375558604271e-07
+    },
+    {
+     "frequency_hz": 55.0,
+     "gross_from_source_w": 3.598898149897948e-05,
+     "returned_to_source_w": 1.1508919429158854e-05,
+     "net_input_w": 2.4480062069820623e-05,
+     "mechanical_loss_w": 6.159237335565212e-06,
+     "harvested_w": 1.8320834617103366e-05,
+     "harvested_share_of_net": 0.7483982093202924,
+     "ledger_residual": 4.0371054756533825e-07
+    }
+   ]
+  },
+  {
+   "config": "two_linear",
+   "scenario": "drift10-q",
+   "band_mean_w": {
+    "gross": 8.781472490060674e-05,
+    "returned": 4.723883365301992e-06,
+    "net": 8.309084153530476e-05,
+    "mech_loss": 1.618083482061781e-05,
+    "harvested": 6.691007916951468e-05
+   },
+   "returned_share_of_gross": 0.053793750087456606,
+   "harvested_share_of_net": 0.8052641895687748,
+   "loss_share_of_net": 0.1947366824265786,
+   "max_ledger_residual": 1.1109562042285187e-06,
+   "score_check_w": 6.691007916951468e-05,
+   "score_w": 6.691007916951468e-05,
+   "per_frequency": [
+    {
+     "frequency_hz": 45.0,
+     "gross_from_source_w": 4.235690156654611e-05,
+     "returned_to_source_w": 8.416232060588282e-06,
+     "net_input_w": 3.3940669505957825e-05,
+     "mechanical_loss_w": 6.4439312791615045e-06,
+     "harvested_w": 2.749674678617545e-05,
+     "harvested_share_of_net": 0.8101415554383442,
+     "ledger_residual": 2.521874280614861e-07
+    },
+    {
+     "frequency_hz": 46.25,
+     "gross_from_source_w": 6.030587345252788e-05,
+     "returned_to_source_w": 7.0960672607649325e-06,
+     "net_input_w": 5.320980619176295e-05,
+     "mechanical_loss_w": 1.0122829728602088e-05,
+     "harvested_w": 4.3087001123866966e-05,
+     "harvested_share_of_net": 0.8097567761962075,
+     "ledger_residual": 4.634609522277971e-07
+    },
+    {
+     "frequency_hz": 47.5,
+     "gross_from_source_w": 8.997810603897142e-05,
+     "returned_to_source_w": 4.160252696146064e-06,
+     "net_input_w": 8.581785334282537e-05,
+     "mechanical_loss_w": 1.6378788140463027e-05,
+     "harvested_w": 6.943912097570172e-05,
+     "harvested_share_of_net": 0.8091453965680795,
+     "ledger_residual": 6.499034797736414e-07
+    },
+    {
+     "frequency_hz": 48.75,
+     "gross_from_source_w": 0.00013061083142244112,
+     "returned_to_source_w": 8.119113138409369e-07,
+     "net_input_w": 0.00012979892010860018,
+     "mechanical_loss_w": 2.489397049807999e-05,
+     "harvested_w": 0.00010490505481718679,
+     "harvested_share_of_net": 0.8082120770297226,
+     "ledger_residual": 8.105357634483975e-07
+    },
+    {
+     "frequency_hz": 50.0,
+     "gross_from_source_w": 0.00015039575944541454,
+     "returned_to_source_w": 2.5349675635304608e-17,
+     "net_input_w": 0.0001503957594453892,
+     "mechanical_loss_w": 2.905414431102768e-05,
+     "harvested_w": 0.00012134175695262558,
+     "harvested_share_of_net": 0.8068163450890813,
+     "ledger_residual": 9.429672036982751e-07
+    },
+    {
+     "frequency_hz": 51.25,
+     "gross_from_source_w": 0.00012292420150981893,
+     "returned_to_source_w": 1.3451529937267637e-06,
+     "net_input_w": 0.00012157904851609215,
+     "mechanical_loss_w": 2.373875324541786e-05,
+     "harvested_w": 9.784042205552586e-05,
+     "harvested_share_of_net": 0.8047473906869385,
+     "ledger_residual": 1.0428184100085303e-06
+    },
+    {
+     "frequency_hz": 52.5,
+     "gross_from_source_w": 8.656324335893807e-05,
+     "returned_to_source_w": 4.698851415205846e-06,
+     "net_input_w": 8.186439194373222e-05,
+     "mechanical_loss_w": 1.6235229562415592e-05,
+     "harvested_w": 6.562925265848569e-05,
+     "harvested_share_of_net": 0.8016825276561583,
+     "ledger_residual": 1.1027647857673588e-06
+    },
+    {
+     "frequency_hz": 53.75,
+     "gross_from_source_w": 6.143206620032137e-05,
+     "returned_to_source_w": 7.296143681010261e-06,
+     "net_input_w": 5.413592251931111e-05,
+     "mechanical_loss_w": 1.098328544940591e-05,
+     "harvested_w": 4.3152697212585296e-05,
+     "harvested_share_of_net": 0.7971176107175798,
+     "ledger_residual": 1.1109562042285187e-06
+    },
+    {
+     "frequency_hz": 55.0,
+     "gross_from_source_w": 4.576554111048127e-05,
+     "returned_to_source_w": 8.690338866409494e-06,
+     "net_input_w": 3.707520224407178e-05,
+     "mechanical_loss_w": 7.776581170986623e-06,
+     "harvested_w": 2.9298659943478733e-05,
+     "harvested_share_of_net": 0.7902494975105229,
+     "ledger_residual": 1.048420734874091e-06
+    }
+   ]
+  },
+  {
+   "config": "two_nonlinear",
+   "scenario": "drift10-q",
+   "band_mean_w": {
+    "gross": 9.72577018785033e-05,
+    "returned": 7.218650979118464e-06,
+    "net": 9.003905089938483e-05,
+    "mech_loss": 2.3020919006375675e-05,
+    "harvested": 6.701776673759773e-05
+   },
+   "returned_share_of_gross": 0.07422189543545024,
+   "harvested_share_of_net": 0.7443188935041919,
+   "loss_share_of_net": 0.2556770509731457,
+   "max_ledger_residual": 5.8112439693827175e-06,
+   "score_check_w": 6.701776673759773e-05,
+   "score_w": 6.701776673759773e-05,
+   "per_frequency": [
+    {
+     "frequency_hz": 45.0,
+     "gross_from_source_w": 6.69893609071049e-05,
+     "returned_to_source_w": 1.0710518873164787e-05,
+     "net_input_w": 5.627884203394012e-05,
+     "mechanical_loss_w": 1.3808526563909597e-05,
+     "harvested_w": 4.247012142694224e-05,
+     "harvested_share_of_net": 0.7546374426348317,
+     "ledger_residual": 3.4478856389343013e-06
+    },
+    {
+     "frequency_hz": 46.25,
+     "gross_from_source_w": 0.00011090111020003722,
+     "returned_to_source_w": 7.64634470018067e-06,
+     "net_input_w": 0.00010325476549985655,
+     "mechanical_loss_w": 2.664996125547978e-05,
+     "harvested_w": 7.660434810176856e-05,
+     "harvested_share_of_net": 0.7418964900159982,
+     "ledger_residual": 4.417643613870072e-06
+    },
+    {
+     "frequency_hz": 47.5,
+     "gross_from_source_w": 0.0001943390227784286,
+     "returned_to_source_w": 1.2015494467713618e-06,
+     "net_input_w": 0.00019313747333165725,
+     "mechanical_loss_w": 5.2191160654379e-05,
+     "harvested_w": 0.00014094519030951688,
+     "harvested_share_of_net": 0.729766149873384,
+     "ledger_residual": 5.8112439693827175e-06
+    },
+    {
+     "frequency_hz": 48.75,
+     "gross_from_source_w": 0.00020505673346406537,
+     "returned_to_source_w": 5.819675310148221e-07,
+     "net_input_w": 0.00020447476593305055,
+     "mechanical_loss_w": 5.518049263593058e-05,
+     "harvested_w": 0.00014929321750450586,
+     "harvested_share_of_net": 0.7301302770699231,
+     "ledger_residual": 5.1634372099454185e-06
+    },
+    {
+     "frequency_hz": 50.0,
+     "gross_from_source_w": 0.00011534935556474515,
+     "returned_to_source_w": 6.8271533872072995e-06,
+     "net_input_w": 0.00010852220217753786,
+     "mechanical_loss_w": 2.7528093091921183e-05,
+     "harvested_w": 8.099379190767376e-05,
+     "harvested_share_of_net": 0.7463338402880108,
+     "ledger_residual": 2.9227007825413295e-06
+    },
+    {
+     "frequency_hz": 51.25,
+     "gross_from_source_w": 6.905470774618899e-05,
+     "returned_to_source_w": 9.758061810413538e-06,
+     "net_input_w": 5.9296645935775444e-05,
+     "mechanical_loss_w": 1.3961514879846484e-05,
+     "harvested_w": 4.533503503937338e-05,
+     "harvested_share_of_net": 0.7645463638613899,
+     "ledger_residual": 1.619257499488342e-06
+    },
+    {
+     "frequency_hz": 52.5,
+     "gross_from_source_w": 4.7768255141980115e-05,
+     "returned_to_source_w": 1.0034684522174923e-05,
+     "net_input_w": 3.773357061980519e-05,
+     "mechanical_loss_w": 8.281497558743393e-06,
+     "harvested_w": 2.9452040783141877e-05,
+     "harvested_share_of_net": 0.7805262078135645,
+     "ledger_residual": 8.554165333480977e-07
+    },
+    {
+     "frequency_hz": 53.75,
+     "gross_from_source_w": 3.6372922844553715e-05,
+     "returned_to_source_w": 9.473317775402455e-06,
+     "net_input_w": 2.689960506915126e-05,
+     "mechanical_loss_w": 5.541590536535329e-06,
+     "harvested_w": 2.135800424399693e-05,
+     "harvested_share_of_net": 0.793989509849366,
+     "ledger_residual": 3.8248302029575e-07
+    },
+    {
+     "frequency_hz": 55.0,
+     "gross_from_source_w": 2.948784825942555e-05,
+     "returned_to_source_w": 8.734260765736308e-06,
+     "net_input_w": 2.075358749368924e-05,
+     "mechanical_loss_w": 4.04543388063571e-06,
+     "harvested_w": 1.6708151321460116e-05,
+     "harvested_share_of_net": 0.805072921804037,
+     "ledger_residual": 1.104186388678358e-07
+    }
+   ]
+  },
+  {
+   "config": "ir_2to1",
+   "scenario": "drift10-q",
+   "band_mean_w": {
+    "gross": 8.249153569529431e-05,
+    "returned": 4.601753465043489e-06,
+    "net": 7.788978223025083e-05,
+    "mech_loss": 1.3873096689695117e-05,
+    "harvested": 6.399738772400143e-05
+   },
+   "returned_share_of_gross": 0.05578455324242429,
+   "harvested_share_of_net": 0.8216403473156217,
+   "loss_share_of_net": 0.1781118946858101,
+   "max_ledger_residual": 2.230434708953815e-06,
+   "score_check_w": 6.399738772400143e-05,
+   "score_w": 6.399738772400141e-05,
+   "per_frequency": [
+    {
+     "frequency_hz": 45.0,
+     "gross_from_source_w": 7.924066548128242e-05,
+     "returned_to_source_w": 3.227079243402725e-06,
+     "net_input_w": 7.60135862378797e-05,
+     "mechanical_loss_w": 1.1565619654975853e-05,
+     "harvested_w": 6.444813483079547e-05,
+     "harvested_share_of_net": 0.8478502070552114,
+     "ledger_residual": 2.213393265584446e-06
+    },
+    {
+     "frequency_hz": 46.25,
+     "gross_from_source_w": 0.00012574843813593136,
+     "returned_to_source_w": 7.032451390544168e-07,
+     "net_input_w": 0.00012504519299687695,
+     "mechanical_loss_w": 2.1284386257411714e-05,
+     "harvested_w": 0.00010376098687242502,
+     "harvested_share_of_net": 0.8297878901671693,
+     "ledger_residual": 1.4405423372046042e-06
+    },
+    {
+     "frequency_hz": 47.5,
+     "gross_from_source_w": 0.00014595351897641438,
+     "returned_to_source_w": 9.164186999108551e-09,
+     "net_input_w": 0.00014594435478941528,
+     "mechanical_loss_w": 2.5471839990885283e-05,
+     "harvested_w": 0.00012047273597301413,
+     "harvested_share_of_net": 0.8254703386564392,
+     "ledger_residual": 1.515471313336706e-06
+    },
+    {
+     "frequency_hz": 48.75,
+     "gross_from_source_w": 0.00011809076761715517,
+     "returned_to_source_w": 8.843272859926749e-07,
+     "net_input_w": 0.0001172064403311625,
+     "mechanical_loss_w": 1.9544278444558925e-05,
+     "harvested_w": 9.766242330791657e-05,
+     "harvested_share_of_net": 0.8332513386804937,
+     "ledger_residual": 2.230434708953815e-06
+    },
+    {
+     "frequency_hz": 50.0,
+     "gross_from_source_w": 0.0001000985166383821,
+     "returned_to_source_w": 3.4680705151701424e-06,
+     "net_input_w": 9.663044612321196e-05,
+     "mechanical_loss_w": 1.932407506228492e-05,
+     "harvested_w": 7.713167936560657e-05,
+     "harvested_share_of_net": 0.7982130111171916,
+     "ledger_residual": 1.428881485363089e-06
+    },
+    {
+     "frequency_hz": 51.25,
+     "gross_from_source_w": 6.466283187079774e-05,
+     "returned_to_source_w": 7.204451564127374e-06,
+     "net_input_w": 5.7458380306670356e-05,
+     "mechanical_loss_w": 1.1514412493606887e-05,
+     "harvested_w": 4.5944040292174334e-05,
+     "harvested_share_of_net": 0.7996055587881004,
+     "ledger_residual": 1.2614195469729523e-06
+    },
+    {
+     "frequency_hz": 52.5,
+     "gross_from_source_w": 4.567338981779034e-05,
+     "returned_to_source_w": 8.465261960619403e-06,
+     "net_input_w": 3.7208127857170936e-05,
+     "mechanical_loss_w": 7.314185304463353e-06,
+     "harvested_w": 2.9893989354965957e-05,
+     "harvested_share_of_net": 0.8034263231334451,
+     "ledger_residual": 1.257850390655357e-06
+    },
+    {
+     "frequency_hz": 53.75,
+     "gross_from_source_w": 3.488922963596306e-05,
+     "returned_to_source_w": 8.744992204253552e-06,
+     "net_input_w": 2.6144237431709506e-05,
+     "mechanical_loss_w": 5.073681456628123e-06,
+     "harvested_w": 2.1070590245997627e-05,
+     "harvested_share_of_net": 0.8059363100964568,
+     "ledger_residual": 1.3108393695662847e-06
+    },
+    {
+     "frequency_hz": 55.0,
+     "gross_from_source_w": 2.8066463083932263e-05,
+     "returned_to_source_w": 8.709189085772004e-06,
+     "net_input_w": 1.935727399816026e-05,
+     "mechanical_loss_w": 3.7653915424410035e-06,
+     "harvested_w": 1.5591909273117144e-05,
+     "harvested_share_of_net": 0.805480630929697,
+     "ledger_residual": 1.3853917206451847e-06
+    }
+   ]
+  },
+  {
+   "config": "single_opt",
+   "scenario": "drift25-mass",
+   "band_mean_w": {
+    "gross": 4.38311896932237e-05,
+    "returned": 5.18288570245944e-06,
+    "net": 3.864830399076426e-05,
+    "mech_loss": 5.832786003398023e-06,
+    "harvested": 3.2815607774292506e-05
+   },
+   "returned_share_of_gross": 0.11824652122688593,
+   "harvested_share_of_net": 0.849082738071363,
+   "loss_share_of_net": 0.15091958510758655,
+   "max_ledger_residual": 3.562982995758987e-06,
+   "score_check_w": 3.2815607774292506e-05,
+   "score_w": 3.2815607774292506e-05,
+   "per_frequency": [
+    {
+     "frequency_hz": 37.5,
+     "gross_from_source_w": 1.5428041620597514e-05,
+     "returned_to_source_w": 6.372387093363871e-06,
+     "net_input_w": 9.055654527233643e-06,
+     "mechanical_loss_w": 1.3666732754011342e-06,
+     "harvested_w": 7.688986726933573e-06,
+     "harvested_share_of_net": 0.8490812788639402,
+     "ledger_residual": 6.046060686262774e-07
+    },
+    {
+     "frequency_hz": 40.0,
+     "gross_from_source_w": 2.2886566176966866e-05,
+     "returned_to_source_w": 6.899179878056346e-06,
+     "net_input_w": 1.598738629891052e-05,
+     "mechanical_loss_w": 2.412806840693525e-06,
+     "harvested_w": 1.3574597606221474e-05,
+     "harvested_share_of_net": 0.84908172933474,
+     "ledger_residual": 1.1351467731504664e-06
+    },
+    {
+     "frequency_hz": 42.5,
+     "gross_from_source_w": 3.816637931963647e-05,
+     "returned_to_source_w": 6.451166041817889e-06,
+     "net_input_w": 3.171521327781858e-05,
+     "mechanical_loss_w": 4.786443268435851e-06,
+     "harvested_w": 2.692882009375775e-05,
+     "harvested_share_of_net": 0.8490821063653888,
+     "ledger_residual": 1.5791921452888703e-06
+    },
+    {
+     "frequency_hz": 45.0,
+     "gross_from_source_w": 7.339078223770187e-05,
+     "returned_to_source_w": 3.1835700152707076e-06,
+     "net_input_w": 7.020721222243117e-05,
+     "mechanical_loss_w": 1.0595639452585193e-05,
+     "harvested_w": 5.9611710114393424e-05,
+     "harvested_share_of_net": 0.8490824265394704,
+     "ledger_residual": 1.956274650141373e-06
+    },
+    {
+     "frequency_hz": 47.5,
+     "gross_from_source_w": 0.00011960959036168217,
+     "returned_to_source_w": 3.823981592687057e-17,
+     "net_input_w": 0.00011960959036164393,
+     "mechanical_loss_w": 1.8051428983558142e-05,
+     "harvested_w": 0.00010155843415905214,
+     "harvested_share_of_net": 0.8490827019136721,
+     "ledger_residual": 2.280594433665294e-06
+    },
+    {
+     "frequency_hz": 50.0,
+     "gross_from_source_w": 8.461817885473425e-05,
+     "returned_to_source_w": 2.1159776192903574e-06,
+     "net_input_w": 8.25022012354439e-05,
+     "mechanical_loss_w": 1.2451200963055064e-05,
+     "harvested_w": 7.005121169960148e-05,
+     "harvested_share_of_net": 0.8490829414319514,
+     "ledger_residual": 2.562685813869345e-06
+    },
+    {
+     "frequency_hz": 52.5,
+     "gross_from_source_w": 4.7117414823744687e-05,
+     "returned_to_source_w": 5.748776338190029e-06,
+     "net_input_w": 4.136863848555466e-05,
+     "mechanical_loss_w": 6.243340799245549e-06,
+     "harvested_w": 3.512541395311328e-05,
+     "harvested_share_of_net": 0.8490831518513373,
+     "ledger_residual": 2.810505934788008e-06
+    },
+    {
+     "frequency_hz": 55.0,
+     "gross_from_source_w": 2.9850311356658657e-05,
+     "returned_to_source_w": 6.843241501292126e-06,
+     "net_input_w": 2.300706985536653e-05,
+     "mechanical_loss_w": 3.4722198919099444e-06,
+     "harvested_w": 1.9534919678629262e-05,
+     "harvested_share_of_net": 0.849083338357954,
+     "ledger_residual": 3.030163462482824e-06
+    },
+    {
+     "frequency_hz": 57.5,
+     "gross_from_source_w": 2.130141208586455e-05,
+     "returned_to_source_w": 6.844015978987747e-06,
+     "net_input_w": 1.4457396106876802e-05,
+     "mechanical_loss_w": 2.1819061929605653e-06,
+     "harvested_w": 1.2275536559507129e-05,
+     "harvested_share_of_net": 0.8490835049935548,
+     "ledger_residual": 3.22641706005568e-06
+    },
+    {
+     "frequency_hz": 60.0,
+     "gross_from_source_w": 1.642825273721926e-05,
+     "returned_to_source_w": 6.490380149092734e-06,
+     "net_input_w": 9.937872588126528e-06,
+     "mechanical_loss_w": 1.4998212274211954e-06,
+     "harvested_w": 8.438085179524697e-06,
+     "harvested_share_of_net": 0.8490836549470626,
+     "ledger_residual": 3.403023157888351e-06
+    },
+    {
+     "frequency_hz": 62.5,
+     "gross_from_source_w": 1.3346157050654413e-05,
+     "returned_to_source_w": 6.063048111653796e-06,
+     "net_input_w": 7.283108939000618e-06,
+     "mechanical_loss_w": 1.0991651421120891e-06,
+     "harvested_w": 6.18396974648334e-06,
+     "harvested_share_of_net": 0.8490837907653073,
+     "ledger_residual": 3.562982995758987e-06
+    }
+   ]
+  },
+  {
+   "config": "two_independent",
+   "scenario": "drift25-mass",
+   "band_mean_w": {
+    "gross": 4.3417035099172586e-05,
+    "returned": 4.820326203606127e-06,
+    "net": 3.8596708895566456e-05,
+    "mech_loss": 5.924051035467348e-06,
+    "harvested": 3.267274418054495e-05
+   },
+   "returned_share_of_gross": 0.11102384565402972,
+   "harvested_share_of_net": 0.8465163252377202,
+   "loss_share_of_net": 0.1534859112339455,
+   "max_ledger_residual": 3.524267186564392e-06,
+   "score_check_w": 3.267274418054495e-05,
+   "score_w": 3.267274418054495e-05,
+   "per_frequency": [
+    {
+     "frequency_hz": 37.5,
+     "gross_from_source_w": 1.5016875532796492e-05,
+     "returned_to_source_w": 6.3741582054641425e-06,
+     "net_input_w": 8.64271732733235e-06,
+     "mechanical_loss_w": 1.3601659375613106e-06,
+     "harvested_w": 7.282554731672033e-06,
+     "harvested_share_of_net": 0.8426232694943243,
+     "ledger_residual": 3.866727764946038e-07
+    },
+    {
+     "frequency_hz": 40.0,
+     "gross_from_source_w": 2.245721493249642e-05,
+     "returned_to_source_w": 6.930663094019633e-06,
+     "net_input_w": 1.5526551838476787e-05,
+     "mechanical_loss_w": 2.4808664173036917e-06,
+     "harvested_w": 1.304569946895409e-05,
+     "harvested_share_of_net": 0.8402187172444286,
+     "ledger_residual": 9.047602079582862e-07
+    },
+    {
+     "frequency_hz": 42.5,
+     "gross_from_source_w": 3.8607725785457164e-05,
+     "returned_to_source_w": 6.214696699623496e-06,
+     "net_input_w": 3.239302908583367e-05,
+     "mechanical_loss_w": 5.308936669856453e-06,
+     "harvested_w": 2.7084135050598058e-05,
+     "harvested_share_of_net": 0.83610998461526,
+     "ledger_residual": 1.3161678335172708e-06
+    },
+    {
+     "frequency_hz": 45.0,
+     "gross_from_source_w": 7.177752028958807e-05,
+     "returned_to_source_w": 2.1102934356980466e-06,
+     "net_input_w": 6.966722685389003e-05,
+     "mechanical_loss_w": 1.1480806525620002e-05,
+     "harvested_w": 5.818653902756192e-05,
+     "harvested_share_of_net": 0.8352067629962358,
+     "ledger_residual": 1.7038043448943041e-06
+    },
+    {
+     "frequency_hz": 47.5,
+     "gross_from_source_w": 0.00010058780496650841,
+     "returned_to_source_w": 4.1545635879570096e-08,
+     "net_input_w": 0.00010054625933062884,
+     "mechanical_loss_w": 1.5289575640767186e-05,
+     "harvested_w": 8.525690372705551e-05,
+     "harvested_share_of_net": 0.8479371017344668,
+     "ledger_residual": 2.1884173899201573e-06
+    },
+    {
+     "frequency_hz": 50.0,
+     "gross_from_source_w": 9.033169640240569e-05,
+     "returned_to_source_w": 9.181151934635951e-07,
+     "net_input_w": 8.941358120894209e-05,
+     "mechanical_loss_w": 1.320405664517194e-05,
+     "harvested_w": 7.620975014550314e-05,
+     "harvested_share_of_net": 0.8523285737478273,
+     "ledger_residual": 2.5229023907022018e-06
+    },
+    {
+     "frequency_hz": 52.5,
+     "gross_from_source_w": 5.2556959760083775e-05,
+     "returned_to_source_w": 4.70181244012381e-06,
+     "net_input_w": 4.7855147319959964e-05,
+     "mechanical_loss_w": 7.060605266708678e-06,
+     "harvested_w": 4.079467485619236e-05,
+     "harvested_share_of_net": 0.8524615875370476,
+     "ledger_residual": 2.7751025401876036e-06
+    },
+    {
+     "frequency_hz": 55.0,
+     "gross_from_source_w": 3.2510137631845596e-05,
+     "returned_to_source_w": 6.470626987586839e-06,
+     "net_input_w": 2.6039510644258756e-05,
+     "mechanical_loss_w": 3.8533943563480235e-06,
+     "harvested_w": 2.2186194231949264e-05,
+     "harvested_share_of_net": 0.8520203983495719,
+     "ledger_residual": 2.9932992985625726e-06
+    },
+    {
+     "frequency_hz": 57.5,
+     "gross_from_source_w": 2.2675251734259925e-05,
+     "returned_to_source_w": 6.7235865585431625e-06,
+     "net_input_w": 1.5951665175716764e-05,
+     "mechanical_loss_w": 2.3674945970095295e-06,
+     "harvested_w": 1.358422143668607e-05,
+     "harvested_share_of_net": 0.8515864197905397,
+     "ledger_residual": 3.188255064578623e-06
+    },
+    {
+     "frequency_hz": 60.0,
+     "gross_from_source_w": 1.7218350727544623e-05,
+     "returned_to_source_w": 6.462720069600653e-06,
+     "net_input_w": 1.075563065794397e-05,
+     "mechanical_loss_w": 1.6001354783981918e-06,
+     "harvested_w": 9.15553136467776e-06,
+     "harvested_share_of_net": 0.8512314764095775,
+     "ledger_residual": 3.3642957581281232e-06
+    },
+    {
+     "frequency_hz": 62.5,
+     "gross_from_source_w": 1.3847848327912266e-05,
+     "returned_to_source_w": 6.075369919664452e-06,
+     "net_input_w": 7.772478408247814e-06,
+     "mechanical_loss_w": 1.1585238553958128e-06,
+     "harvested_w": 6.613981945144205e-06,
+     "harvested_share_of_net": 0.8509488991472446,
+     "ledger_residual": 3.524267186564392e-06
+    }
+   ]
+  },
+  {
+   "config": "two_linear",
+   "scenario": "drift25-mass",
+   "band_mean_w": {
+    "gross": 4.477225017650919e-05,
+    "returned": 4.6525977785912065e-06,
+    "net": 4.011965239791798e-05,
+    "mech_loss": 5.776423068469959e-06,
+    "harvested": 3.434332483395101e-05
+   },
+   "returned_share_of_gross": 0.10391699680603278,
+   "harvested_share_of_net": 0.8560224922520331,
+   "loss_share_of_net": 0.14397988823975275,
+   "max_ledger_residual": 2.666597892591078e-06,
+   "score_check_w": 3.434332483395101e-05,
+   "score_w": 3.434332483395101e-05,
+   "per_frequency": [
+    {
+     "frequency_hz": 37.5,
+     "gross_from_source_w": 1.538140561425244e-05,
+     "returned_to_source_w": 5.768348856233096e-06,
+     "net_input_w": 9.613056758019343e-06,
+     "mechanical_loss_w": 1.2927227859483359e-06,
+     "harvested_w": 8.32034567999281e-06,
+     "harvested_share_of_net": 0.8655254919879533,
+     "ledger_residual": 1.2179189633748757e-06
+    },
+    {
+     "frequency_hz": 40.0,
+     "gross_from_source_w": 2.2211084525715e-05,
+     "returned_to_source_w": 6.030483866244239e-06,
+     "net_input_w": 1.618060065947076e-05,
+     "mechanical_loss_w": 2.1760617147496344e-06,
+     "harvested_w": 1.400456578636421e-05,
+     "harvested_share_of_net": 0.8655158161985239,
+     "ledger_residual": 1.6588792638315237e-06
+    },
+    {
+     "frequency_hz": 42.5,
+     "gross_from_source_w": 3.489591239919679e-05,
+     "returned_to_source_w": 5.467927151322645e-06,
+     "net_input_w": 2.9427985247874142e-05,
+     "mechanical_loss_w": 3.965630421590242e-06,
+     "harvested_w": 2.5462414016473477e-05,
+     "harvested_share_of_net": 0.8652448953607133,
+     "ledger_residual": 2.0113580683503543e-06
+    },
+    {
+     "frequency_hz": 45.0,
+     "gross_from_source_w": 5.9977654536904804e-05,
+     "returned_to_source_w": 3.1106386134871135e-06,
+     "net_input_w": 5.686701592341769e-05,
+     "mechanical_loss_w": 7.703134882599998e-06,
+     "harvested_w": 4.9164011134577966e-05,
+     "harvested_share_of_net": 0.8645435378706473,
+     "ledger_residual": 2.2876843714484306e-06
+    },
+    {
+     "frequency_hz": 47.5,
+     "gross_from_source_w": 9.69571079678102e-05,
+     "returned_to_source_w": 2.1185731384855103e-07,
+     "net_input_w": 9.674525065396165e-05,
+     "mechanical_loss_w": 1.3241397504974958e-05,
+     "harvested_w": 8.350409430540133e-05,
+     "harvested_share_of_net": 0.8631337842524045,
+     "ledger_residual": 2.4926950936033066e-06
+    },
+    {
+     "frequency_hz": 50.0,
+     "gross_from_source_w": 9.564946962546659e-05,
+     "returned_to_source_w": 3.0313785771714993e-07,
+     "net_input_w": 9.534633176774944e-05,
+     "mechanical_loss_w": 1.3296567486495058e-05,
+     "harvested_w": 8.20500144113902e-05,
+     "harvested_share_of_net": 0.8605471536257185,
+     "ledger_residual": 2.623385115704225e-06
+    },
+    {
+     "frequency_hz": 52.5,
+     "gross_from_source_w": 6.26446720780378e-05,
+     "returned_to_source_w": 3.071031804526051e-06,
+     "net_input_w": 5.9573640273511754e-05,
+     "mechanical_loss_w": 8.580474606367835e-06,
+     "harvested_w": 5.0993324526087865e-05,
+     "harvested_share_of_net": 0.8559712700444301,
+     "ledger_residual": 2.666597892591078e-06
+    },
+    {
+     "frequency_hz": 55.0,
+     "gross_from_source_w": 4.041742851079212e-05,
+     "returned_to_source_w": 5.515419825736935e-06,
+     "net_input_w": 3.490200868505518e-05,
+     "mechanical_loss_w": 5.306741519521157e-06,
+     "harvested_w": 2.959535769230496e-05,
+     "harvested_share_of_net": 0.847955713935098,
+     "ledger_residual": 2.5937414695776013e-06
+    },
+    {
+     "frequency_hz": 57.5,
+     "gross_from_source_w": 2.810605559136637e-05,
+     "returned_to_source_w": 6.754384536585529e-06,
+     "net_input_w": 2.135167105478084e-05,
+     "mechanical_loss_w": 3.5476777044482858e-06,
+     "harvested_w": 1.7804043542203633e-05,
+     "harvested_share_of_net": 0.8338477815869657,
+     "ledger_residual": 2.3507232243478516e-06
+    },
+    {
+     "frequency_hz": 60.0,
+     "gross_from_source_w": 2.0638196431303574e-05,
+     "returned_to_source_w": 7.338063495284093e-06,
+     "net_input_w": 1.3300132936019482e-05,
+     "mechanical_loss_w": 2.543269914261993e-06,
+     "harvested_w": 1.0756887519252531e-05,
+     "harvested_share_of_net": 0.8087804513683227,
+     "ledger_residual": 1.8418978100370695e-06
+    },
+    {
+     "frequency_hz": 62.5,
+     "gross_from_source_w": 1.5615764660755385e-05,
+     "returned_to_source_w": 7.607282243517863e-06,
+     "net_input_w": 8.00848241723752e-06,
+     "mechanical_loss_w": 1.886975212212052e-06,
+     "harvested_w": 6.121514559412119e-06,
+     "harvested_share_of_net": 0.7643788473876303,
+     "ledger_residual": 9.183244948947388e-07
+    }
+   ]
+  },
+  {
+   "config": "two_nonlinear",
+   "scenario": "drift25-mass",
+   "band_mean_w": {
+    "gross": 4.988835861849834e-05,
+    "returned": 5.247412642261825e-06,
+    "net": 4.464094597623652e-05,
+    "mech_loss": 8.978769971544515e-06,
+    "harvested": 3.5664339939196586e-05
+   },
+   "returned_share_of_gross": 0.10518310859632317,
+   "harvested_share_of_net": 0.798915416312674,
+   "loss_share_of_net": 0.20113305789541594,
+   "max_ledger_residual": 5.792732489710855e-05,
+   "score_check_w": 3.5664339939196586e-05,
+   "score_w": 3.566433993919659e-05,
+   "per_frequency": [
+    {
+     "frequency_hz": 37.5,
+     "gross_from_source_w": 1.8671139494252962e-05,
+     "returned_to_source_w": 6.899461859120083e-06,
+     "net_input_w": 1.177167763513288e-05,
+     "mechanical_loss_w": 2.0137558614422583e-06,
+     "harvested_w": 9.75788271447849e-06,
+     "harvested_share_of_net": 0.8289288083591275,
+     "ledger_residual": 3.3180665101904887e-06
+    },
+    {
+     "frequency_hz": 40.0,
+     "gross_from_source_w": 2.7772082169788752e-05,
+     "returned_to_source_w": 7.723956523732942e-06,
+     "net_input_w": 2.004812564605581e-05,
+     "mechanical_loss_w": 3.611690053131508e-06,
+     "harvested_w": 1.6436348434588307e-05,
+     "harvested_share_of_net": 0.8198446440713488,
+     "ledger_residual": 4.347454199096763e-06
+    },
+    {
+     "frequency_hz": 42.5,
+     "gross_from_source_w": 4.669653858777053e-05,
+     "returned_to_source_w": 7.898137530476526e-06,
+     "net_input_w": 3.8798401057294e-05,
+     "mechanical_loss_w": 7.512339464505857e-06,
+     "harvested_w": 3.128581043236851e-05,
+     "harvested_share_of_net": 0.806368550759822,
+     "ledger_residual": 6.473472198697458e-06
+    },
+    {
+     "frequency_hz": 45.0,
+     "gross_from_source_w": 9.230571650450414e-05,
+     "returned_to_source_w": 5.2017947215917064e-06,
+     "net_input_w": 8.710392178291243e-05,
+     "mechanical_loss_w": 1.8896158684060297e-05,
+     "harvested_w": 6.820484505000083e-05,
+     "harvested_share_of_net": 0.7830284062293608,
+     "ledger_residual": 3.350077384642292e-05
+    },
+    {
+     "frequency_hz": 47.5,
+     "gross_from_source_w": 0.00017479542850033834,
+     "returned_to_source_w": 1.7196636625680267e-09,
+     "net_input_w": 0.00017479370883667576,
+     "mechanical_loss_w": 3.995066835498408e-05,
+     "harvested_w": 0.000134832915149768,
+     "harvested_share_of_net": 0.7713831123965311,
+     "ledger_residual": 5.792732489710855e-05
+    },
+    {
+     "frequency_hz": 50.0,
+     "gross_from_source_w": 7.141126583255817e-05,
+     "returned_to_source_w": 5.721143758748727e-06,
+     "net_input_w": 6.569012207380944e-05,
+     "mechanical_loss_w": 1.2786803878516453e-05,
+     "harvested_w": 5.290307478230703e-05,
+     "harvested_share_of_net": 0.8053429208559716,
+     "ledger_residual": 3.7054729973423924e-06
+    },
+    {
+     "frequency_hz": 52.5,
+     "gross_from_source_w": 3.7363671423266704e-05,
+     "returned_to_source_w": 6.388938193215777e-06,
+     "net_input_w": 3.097473323005093e-05,
+     "mechanical_loss_w": 5.165093508733236e-06,
+     "harvested_w": 2.580961227164354e-05,
+     "harvested_share_of_net": 0.8332472819040678,
+     "ledger_residual": 8.861956659906151e-07
+    },
+    {
+     "frequency_hz": 55.0,
+     "gross_from_source_w": 2.5747938170721366e-05,
+     "returned_to_source_w": 5.487442518489127e-06,
+     "net_input_w": 2.026049565223224e-05,
+     "mechanical_loss_w": 3.0203816748142474e-06,
+     "harvested_w": 1.724011164181487e-05,
+     "harvested_share_of_net": 0.8509225014895135,
+     "ledger_residual": 1.1527817029171452e-07
+    },
+    {
+     "frequency_hz": 57.5,
+     "gross_from_source_w": 2.0388292453006408e-05,
+     "returned_to_source_w": 4.622078576342699e-06,
+     "net_input_w": 1.576621387666371e-05,
+     "mechanical_loss_w": 2.1970573082347927e-06,
+     "harvested_w": 1.356915437109538e-05,
+     "harvested_share_of_net": 0.8606476150358269,
+     "ledger_residual": 1.3936987635594607e-07
+    },
+    {
+     "frequency_hz": 60.0,
+     "gross_from_source_w": 1.7556728435517237e-05,
+     "returned_to_source_w": 4.005604884095019e-06,
+     "net_input_w": 1.3551123551422219e-05,
+     "mechanical_loss_w": 1.850116201209215e-06,
+     "harvested_w": 1.1713887427623193e-05,
+     "harvested_share_of_net": 0.864421860163307,
+     "ledger_residual": 7.171670733290859e-07
+    },
+    {
+     "frequency_hz": 62.5,
+     "gross_from_source_w": 1.6063143231757176e-05,
+     "returned_to_source_w": 3.771260835404908e-06,
+     "net_input_w": 1.2291882396352267e-05,
+     "mechanical_loss_w": 1.7624046973577334e-06,
+     "harvested_w": 1.055409705547433e-05,
+     "harvested_share_of_net": 0.8586233349097416,
+     "ledger_residual": 2.3563256366226904e-06
+    }
+   ]
+  },
+  {
+   "config": "ir_2to1",
+   "scenario": "drift25-mass",
+   "band_mean_w": {
+    "gross": 4.9600312600918166e-05,
+    "returned": 5.866579917548082e-06,
+    "net": 4.373373268337008e-05,
+    "mech_loss": 8.184485697478684e-06,
+    "harvested": 3.5562645856046205e-05
+   },
+   "returned_share_of_gross": 0.11827707548438886,
+   "harvested_share_of_net": 0.8131628304749995,
+   "loss_share_of_net": 0.18714354333150407,
+   "max_ledger_residual": 1.5819516161671332e-05,
+   "score_check_w": 3.5562645856046205e-05,
+   "score_w": 3.5562645856046205e-05,
+   "per_frequency": [
+    {
+     "frequency_hz": 37.5,
+     "gross_from_source_w": 1.5747332265439897e-05,
+     "returned_to_source_w": 7.38224968140919e-06,
+     "net_input_w": 8.365082584030708e-06,
+     "mechanical_loss_w": 2.0792088656542095e-06,
+     "harvested_w": 6.285741386814144e-06,
+     "harvested_share_of_net": 0.7514261005401055,
+     "ledger_residual": 1.5819516161671332e-05
+    },
+    {
+     "frequency_hz": 40.0,
+     "gross_from_source_w": 2.1014046991281728e-05,
+     "returned_to_source_w": 8.231157229789053e-06,
+     "net_input_w": 1.2782889761492676e-05,
+     "mechanical_loss_w": 3.038927024135238e-06,
+     "harvested_w": 9.743778219600342e-06,
+     "harvested_share_of_net": 0.762251603620381,
+     "ledger_residual": 1.4434743229762266e-05
+    },
+    {
+     "frequency_hz": 42.5,
+     "gross_from_source_w": 3.0049314801283582e-05,
+     "returned_to_source_w": 8.851785961642207e-06,
+     "net_input_w": 2.1197528839641373e-05,
+     "mechanical_loss_w": 4.713431817318616e-06,
+     "harvested_w": 1.6483842617424485e-05,
+     "harvested_share_of_net": 0.7776303899442348,
+     "ledger_residual": 1.2001628382305551e-05
+    },
+    {
+     "frequency_hz": 45.0,
+     "gross_from_source_w": 4.876750125036089e-05,
+     "returned_to_source_w": 8.20282020687606e-06,
+     "net_input_w": 4.056468104348483e-05,
+     "mechanical_loss_w": 8.258436620815923e-06,
+     "harvested_w": 3.230590577476367e-05,
+     "harvested_share_of_net": 0.7964047773513155,
+     "ledger_residual": 8.348342956496581e-06
+    },
+    {
+     "frequency_hz": 47.5,
+     "gross_from_source_w": 9.531265241737663e-05,
+     "returned_to_source_w": 3.375721733448115e-06,
+     "net_input_w": 9.193693068392852e-05,
+     "mechanical_loss_w": 1.7143947379331483e-05,
+     "harvested_w": 7.4792584563891e-05,
+     "harvested_share_of_net": 0.8135205733702559,
+     "ledger_residual": 4.3371116106305185e-06
+    },
+    {
+     "frequency_hz": 50.0,
+     "gross_from_source_w": 0.0001406603468199727,
+     "returned_to_source_w": 2.7791144645379688e-08,
+     "net_input_w": 0.0001406325556753273,
+     "mechanical_loss_w": 2.5530790855356566e-05,
+     "harvested_w": 0.00011510142291579365,
+     "harvested_share_of_net": 0.8184550324287901,
+     "ledger_residual": 2.4311879664362024e-06
+    },
+    {
+     "frequency_hz": 52.5,
+     "gross_from_source_w": 8.738920327566763e-05,
+     "returned_to_source_w": 1.904677706153344e-06,
+     "net_input_w": 8.548452556951428e-05,
+     "mechanical_loss_w": 1.4800663809411467e-05,
+     "harvested_w": 7.077260912264449e-05,
+     "harvested_share_of_net": 0.8278996537811236,
+     "ledger_residual": 8.895646497235384e-07
+    },
+    {
+     "frequency_hz": 55.0,
+     "gross_from_source_w": 4.533418176291792e-05,
+     "returned_to_source_w": 6.0169963805290036e-06,
+     "net_input_w": 3.9317185382388913e-05,
+     "mechanical_loss_w": 6.92521014426214e-06,
+     "harvested_w": 3.245217156071298e-05,
+     "harvested_share_of_net": 0.825394067380242,
+     "ledger_residual": 1.8146419769453982e-06
+    },
+    {
+     "frequency_hz": 57.5,
+     "gross_from_source_w": 2.754846761747156e-05,
+     "returned_to_source_w": 7.297567428141715e-06,
+     "net_input_w": 2.0250900189329844e-05,
+     "mechanical_loss_w": 3.6069119365916273e-06,
+     "harvested_w": 1.664403329277372e-05,
+     "harvested_share_of_net": 0.8218910338387538,
+     "ledger_residual": 2.2241012860176854e-06
+    },
+    {
+     "frequency_hz": 60.0,
+     "gross_from_source_w": 1.9021425265156667e-05,
+     "returned_to_source_w": 6.922252110042505e-06,
+     "net_input_w": 1.2099173155114163e-05,
+     "mechanical_loss_w": 2.258397058731086e-06,
+     "harvested_w": 9.840805056275308e-06,
+     "harvested_share_of_net": 0.8133452534412013,
+     "ledger_residual": 2.3935281214358208e-06
+    },
+    {
+     "frequency_hz": 62.5,
+     "gross_from_source_w": 1.4758966143170573e-05,
+     "returned_to_source_w": 6.319359510352328e-06,
+     "net_input_w": 8.439606632818245e-06,
+     "mechanical_loss_w": 1.6734171606571632e-06,
+     "harvested_w": 6.766209905814497e-06,
+     "harvested_share_of_net": 0.8017210043301569,
+     "ledger_residual": 2.4212912230700365e-06
+    }
+   ]
+  }
+ ]
+}
