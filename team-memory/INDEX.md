@@ -1,9 +1,10 @@
 # Team memory index
 
-Newest activity: 2026-12-11. 30 records over 2 days.
+Newest activity: 2026-12-12. 30 records over 3 days.
 
 | Day | Records active | Audit | Whole day |
 |---|---|---|---|
+| 2026-12-12 | 5 | [00-DAILY-AUDIT.md](2026-12-12/00-DAILY-AUDIT.md) | [ALL.md](2026-12-12/ALL.md) |
 | 2026-12-11 | 22 | [00-DAILY-AUDIT.md](2026-12-11/00-DAILY-AUDIT.md) | [ALL.md](2026-12-11/ALL.md) |
 | 2026-12-10 | 9 | [00-DAILY-AUDIT.md](2026-12-10/00-DAILY-AUDIT.md) | [ALL.md](2026-12-10/ALL.md) |
 
@@ -11,17 +12,17 @@ Newest activity: 2026-12-11. 30 records over 2 days.
 
 | Record | Type | Started | Title | Outcome |
 |---|---|---|---|---|
-| [work-13](2026-12-11/work-0013-find-the-cause-and-a-fix-devstral-gpu-re-run-2-c.md) | Work task | 2026-12-11 | Find the cause and a fix: Devstral GPU re-run #2 (CUDA 13 build flags): no result | open |
-| [work-14](2026-12-11/work-0014-find-the-cause-and-a-fix-devstral-gpu-re-run-lla.md) | Work task | 2026-12-11 | Find the cause and a fix: Devstral GPU re-run: llama.cpp could not be built with CUDA on Kaggle | open |
+| [work-13](2026-12-11/work-0013-find-the-cause-and-a-fix-devstral-gpu-re-run-2-c.md) | Work task | 2026-12-11 | Find the cause and a fix: Devstral GPU re-run #2 (CUDA 13 build flags): no result | awaiting_approval (final version by gemini-3-flash-preview) |
+| [work-14](2026-12-11/work-0014-find-the-cause-and-a-fix-devstral-gpu-re-run-lla.md) | Work task | 2026-12-11 | Find the cause and a fix: Devstral GPU re-run: llama.cpp could not be built with CUDA on Kaggle | awaiting_approval (final version by gemma-4-31b-it) |
 | [council-462](2026-12-11/council-0462-the-creator-wants-the-hive-to-debate-the-best-wa.md) | Council debate | 2026-12-11 | The creator wants the hive to debate the best ways to IMPROVE and MODERNIZE the hive's pho | answered after 3 round(s) (stopped at the 3-round cap) |
-| [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Work task | 2026-12-11 | Find free hardware for models bigger than two T4 GPUs | open |
+| [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Work task | 2026-12-11 | Find free hardware for models bigger than two T4 GPUs | awaiting_approval (final version by gemini-3.5-flash-lite) |
 | [upgrade-4](2026-12-11/upgrade-0004-bade-4-burst-slingshot-physics-game-core-real-ph.md) | Code upgrade | 2026-12-11 | BADE #4: Burst: slingshot physics game core (real physics test) | tested |
 | [work-11](2026-12-11/work-0011-find-more-free-ai-model-capacity-bigger-request.md) | Work task | 2026-12-11 | Find more free AI model capacity (bigger request limits, more daily calls) | awaiting_approval (final version by Qwen/Qwen3-4B) |
 | [build-4](2026-12-11/build-0004-burst-slingshot-physics-game-core-real-physics-t.md) | Team build (two teams, one task) | 2026-12-11 | Burst: slingshot physics game core (real physics test) | staged |
 | [work-3](2026-12-11/work-0003-design-an-always-on-hive-worker-on-free-compute.md) | Work task | 2026-12-11 | Design an always-on hive worker on free compute | awaiting_approval (final version by gemini-3.1-flash-lite) |
 | [work-4](2026-12-11/work-0004-find-the-cause-and-a-fix-z-image-turbo-on-kaggle.md) | Work task | 2026-12-11 | Find the cause and a fix: Z-Image-Turbo on Kaggle T4: bfloat16 runs out of GPU memory (768 and 512 px); fp16 gave bl | awaiting_approval (final version by gemini-3.1-flash-lite) |
-| [work-5](2026-12-11/work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md) | Work task | 2026-12-11 | Find the cause and a fix: BADE #1: integration failure foundation:B+top:B | open |
-| [work-6](2026-12-11/work-0006-check-the-fix-that-lets-manus-read-long-material.md) | Work task | 2026-12-11 | Check the fix that lets Manus read long material (attached as a file) | open |
+| [work-5](2026-12-11/work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md) | Work task | 2026-12-11 | Find the cause and a fix: BADE #1: integration failure foundation:B+top:B | awaiting_approval (final version by groq:openai/gpt-oss-120b) |
+| [work-6](2026-12-11/work-0006-check-the-fix-that-lets-manus-read-long-material.md) | Work task | 2026-12-11 | Check the fix that lets Manus read long material (attached as a file) | awaiting_approval (final version by gemini-3.1-flash-lite-preview) |
 | [work-7](2026-12-11/work-0007-measure-each-free-model-s-real-request-limits.md) | Work task | 2026-12-11 | Measure each free model's real request limits | awaiting_approval (final version by HuggingFaceTB/SmolLM3-3B) |
 | [work-8](2026-12-11/work-0008-write-a-held-out-test-set-for-the-hive-s-own-tra.md) | Work task | 2026-12-11 | Write a held-out test set for the hive's own trained model | open |
 | [work-9](2026-12-11/work-0009-find-training-data-the-hive-may-legally-use-to-k.md) | Work task | 2026-12-11 | Find training data the hive may legally use to keep training | open |
