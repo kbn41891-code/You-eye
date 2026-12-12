@@ -1,0 +1,16 @@
+{
+ "id": 29,
+ "title": "Find the cause and a fix: Activation failed mistralai/Mamba-Codestral-7B-v0.1: no trusted GGUF build found",
+ "brief": "The hive recorded this failure (ledger entry 78):\nActivation failed mistralai/Mamba-Codestral-7B-v0.1: no trusted GGUF build found\n\n\n\nFind the most likely cause, say how sure you are and why, and propose the smallest change that would prevent it, with how to check that the fix works.",
+ "division": "reasoning",
+ "files": [],
+ "state": "open",
+ "added_by": "hive:feeder",
+ "created": "2026-12-12T18:55:13Z",
+ "attempts": [],
+ "reviews": [],
+ "history": [],
+ "ledger_id": 714,
+ "priority": 4,
+ "source": "failure:78"
+}

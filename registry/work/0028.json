@@ -1,0 +1,16 @@
+{
+ "id": 28,
+ "title": "Find the cause and a fix: Activation failed Qwen/Qwen2.5-Coder-7B-Instruct: ValueError: Failed to load model from fi",
+ "brief": "The hive recorded this failure (ledger entry 96):\nActivation failed Qwen/Qwen2.5-Coder-7B-Instruct: ValueError: Failed to load model from file: /root/models/Qwen__Qwen2.5-Coder-7B-Instruct-GGUF/qwen2.5-coder-7b-instruct-q4_k_m-00002-of-00002.gguf\n\n\n\nFind the most likely cause, say how sure you are and why, and propose the smallest change that would prevent it, with how to check that the fix works.",
+ "division": "reasoning",
+ "files": [],
+ "state": "open",
+ "added_by": "hive:feeder",
+ "created": "2026-12-12T18:55:13Z",
+ "attempts": [],
+ "reviews": [],
+ "history": [],
+ "ledger_id": 713,
+ "priority": 4,
+ "source": "failure:96"
+}
