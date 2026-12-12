@@ -65,6 +65,11 @@ MATERIALS: dict[str, dict[str, Value]] = {
         "poisson": Value(0.34, 0.01, "1", HANDBOOK),
         "yield_strength": Value(70e6, 40e6, "Pa", HANDBOOK + "; annealed; cold-worked up to ~300 MPa"),
         "emissivity": Value(0.1, 0.07, "1", HANDBOOK + "; oxidised up to ~0.7"),
+        "resistivity": Value(1.68e-8, 0.03e-8, "ohm*m", HANDBOOK + "; annealed pure copper at 20 degC (CRC: "
+                             "1.678 uohm cm at 293 K); alloys and cold work are higher"),
+        "temp_coeff_resistance": Value(3.93e-3, 0.05e-3, "1/K", HANDBOOK + "; referred to 20 degC (CRC; IEC 60028 "
+                                       "annealed copper standard 0.00393/K); linear fit, within ~1 % of CRC tabulated "
+                                       "resistivity from 273 to 400 K, ~1.5 % low at 500 K"),
     },
     "aluminium": {
         "density": Value(2700, 30, "kg/m^3", HANDBOOK),

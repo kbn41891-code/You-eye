@@ -43,6 +43,11 @@ UNITS: dict[str, tuple[str, float, float]] = {
     "1/s": ("rate", 1, 0), "1/min": ("rate", 1 / 60, 0), "Hz": ("rate", 1, 0),
     "T": ("magnetic_field", 1, 0), "mT": ("magnetic_field", 1e-3, 0), "G": ("magnetic_field", 1e-4, 0),
     "W/m^2": ("heat_flux", 1, 0), "day": ("time", 86400, 0), "um": ("length", 1e-6, 0),
+    "ksi": ("pressure", 6894.757e3, 0),
+    "m^4": ("second_moment", 1, 0), "cm^4": ("second_moment", 1e-8, 0), "mm^4": ("second_moment", 1e-12, 0),
+    "W/K": ("thermal_conductance", 1, 0), "kW/K": ("thermal_conductance", 1e3, 0),
+    "ohm*m": ("resistivity", 1, 0), "uohm*cm": ("resistivity", 1e-8, 0),
+    "1/K": ("temperature_coefficient", 1, 0),
 }
 
 

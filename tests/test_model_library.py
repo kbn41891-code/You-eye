@@ -118,3 +118,73 @@ def test_iceberg_floats_about_90_percent_submerged():
                                  "fluid_density": {"material": "seawater", "property": "density"}})
     out = r.models[0].outputs["submerged_fraction"]
     assert out["value"] == pytest.approx(0.8946, abs=1e-3) and out["std_mc"] > 0
+
+
+def test_column_aisc_transition_slenderness_and_euler_johnson_tangency():
+    # AISC ASD 9th ed. (1989), Chapter E: C_c = sqrt(2 pi^2 E / F_y) = 126.1 for A36 (F_y 36 ksi, E 29 000 ksi)
+    col = {"length": 3.0, "effective_length_factor": 1.0, "area": {"value": 50, "unit": "cm^2"},
+           "second_moment": {"value": 400, "unit": "cm^4"}, "youngs_modulus": {"value": 29000, "unit": "ksi"},
+           "yield_strength": {"value": 36, "unit": "ksi"}}
+    r = engine.run("column_buckling", col, mc=False)
+    eu, jo = _model(r, "column_euler"), _model(r, "column_johnson")
+    assert eu.outputs["transition_slenderness"]["value"] == pytest.approx(126.1, abs=0.05)
+    # Euler: P = pi^2 E I / (K L)^2 (Gere & Goodno eq. 11-15); fixed-free (K = 2) carries a quarter of it
+    e = 29000 * 6894.757e3
+    assert eu.outputs["critical_load"]["value"] == pytest.approx(math.pi ** 2 * e * 400e-8 / 9, rel=1e-9)
+    assert all(c["ok"] for c in eu.checks if c["kind"] == "numerical")
+    # r = sqrt(400 / 50) cm = 2.83 cm, KL/r = 106 < 126: intermediate, Euler flagged, Johnson valid and lower
+    assert not eu.valid and jo.valid
+    assert jo.outputs["critical_load"]["value"] < eu.outputs["critical_load"]["value"]
+    # the parabola is tangent to Euler at C_c, where both give F_y / 2
+    cc = eu.outputs["transition_slenderness"]["value"]
+    at = col | {"length": cc * math.sqrt(400 / 50) / 100}
+    ys = {m: MODELS[m].compute({"length": at["length"], "effective_length_factor": 1.0, "area": 50e-4,
+                                "second_moment": 400e-8, "youngs_modulus": e, "yield_strength": 36 * 6894.757e3})
+          for m in ("column_euler", "column_johnson")}
+    for y in ys.values():
+        assert y["critical_stress"] == pytest.approx(18 * 6894.757e3, rel=1e-9)
+    long = _model(engine.run("column_buckling", col | {"effective_length_factor": 2.0}, mc=False), "column_euler")
+    assert long.valid and not _model(engine.run("column_buckling", col | {"effective_length_factor": 2.0}, mc=False),
+                                     "column_johnson").valid
+
+
+def test_counterflow_effectiveness_table_values_and_amtd_bias():
+    from lab.library.heat_exchangers import counterflow_effectiveness
+    # Kays & London / Incropera Table 11.3: counterflow, C_r = 1, NTU = 1 -> eps = 0.5; C_r = 0 -> 1 - exp(-NTU)
+    assert counterflow_effectiveness(1.0, 1.0) == pytest.approx(0.5)
+    assert counterflow_effectiveness(2.0, 0.0) == pytest.approx(1 - math.exp(-2))
+    assert counterflow_effectiveness(2.0, 0.5) == pytest.approx(0.7746, abs=1e-4)   # Incropera Table 11.3 relation
+    hx = {"ua": 2000.0, "t_hot_in": {"value": 100, "unit": "degC"}, "t_cold_in": {"value": 20, "unit": "degC"},
+          "c_hot": 1000.0, "c_cold": 1000.0}
+    r = engine.run("heat_exchanger", hx, mc=False)
+    ntu, am = _model(r, "hx_counterflow_entu"), _model(r, "hx_counterflow_amtd")
+    # balanced counterflow: end differences equal, so arithmetic mean = log mean and both give eps = 2/3
+    assert ntu.outputs["heat_flow"]["value"] == pytest.approx(80000 * 2 / 3, rel=1e-9)
+    assert am.outputs["heat_flow"]["value"] == pytest.approx(ntu.outputs["heat_flow"]["value"], rel=1e-9)
+    assert ntu.valid and am.valid
+    skew = engine.run("heat_exchanger", hx | {"c_cold": 4000.0, "ua": 3000.0}, mc=False)
+    n2, a2 = _model(skew, "hx_counterflow_entu"), _model(skew, "hx_counterflow_amtd")
+    assert n2.valid and not a2.valid
+    assert a2.outputs["heat_flow"]["value"] > n2.outputs["heat_flow"]["value"]
+
+
+def test_wire_heating_copper_resistivity_and_runaway():
+    from lab.library.joule import resistance_at
+    # CRC Handbook, electrical resistivity of pure copper: 1.725 uohm cm at 300 K, 2.402 at 400 K (ratio 1.3925);
+    # the linear 0.00393/K model referred to 20 degC must reproduce it within ~1 %
+    ratio = resistance_at(1.0, 3.93e-3, 293.15, 400.0) / resistance_at(1.0, 3.93e-3, 293.15, 300.0)
+    assert ratio == pytest.approx(2.402 / 1.725, rel=0.01)
+    wire = {"current": 10.0, "resistance": 0.05, "h": 15.0, "area": {"value": 50, "unit": "cm^2"},
+            "t_ambient": {"value": 20, "unit": "degC"}, "t_ref": {"value": 20, "unit": "degC"},
+            "temp_coeff_resistance": {"material": "copper", "property": "temp_coeff_resistance"}}
+    r = engine.run("wire_heating", wire, mc=False)
+    const, lin = _model(r, "wire_joule_constant_r"), _model(r, "wire_joule_linear_r")
+    assert const.outputs["temperature"]["value"] == pytest.approx(293.15 + 5 / 0.075, rel=1e-12)
+    dt = 5 / (0.075 - 5 * 3.93e-3)   # analytic fixed point of I^2 R0 (1 + a dT) = h A dT
+    assert lin.outputs["temperature"]["value"] == pytest.approx(293.15 + dt, rel=1e-12)
+    assert lin.valid and not const.valid   # resistance rises ~35 %: the constant-R answer is flagged
+    flat = engine.run("wire_heating", wire | {"temp_coeff_resistance": 0.0}, mc=False)
+    assert _model(flat, "wire_joule_linear_r").outputs["temperature"]["value"] == pytest.approx(
+        _model(flat, "wire_joule_constant_r").outputs["temperature"]["value"], rel=1e-12)
+    hot = engine.run("wire_joule_linear_r", wire | {"current": 20.0}, mc=False).models[0]
+    assert not hot.ran and "runaway" in hot.error
