@@ -1,0 +1,18 @@
+name: Extraction circuits when harvesting slows the vibration
+goal: >-
+  Stage 2 of the research project (docs/lab/research/resonant-energy-recovery.md): the same piezoelectric element as
+  in piezo_extraction.yaml, now on a resonator whose vibration is allowed to drop when energy is taken out. How much
+  of the textbook gain of SECE and SSHI over a plain rectifier is left?
+question: piezo_coupled_harvest
+inputs:
+  mass: {value: 10, unc: 0.1, unit: g, source: "illustrative effective mass of a small cantilever"}
+  stiffness: {value: 986.96, unc: 5, unit: N/m, source: "chosen for a 50 Hz short-circuit resonance"}
+  mechanical_damping: {value: 0.05, unc: 0.01, unit: N*s/m, source: "illustrative; quality factor about 60"}
+  drive_force: {value: 7.85, unc: 0.5, unit: mN, source: "gives 0.5 mm amplitude at resonance without harvesting, as in stage 1"}
+  frequency: {value: 50, unc: 0.1, unit: Hz, source: "driving frequency"}
+  force_factor: {value: 1.0, unc: 0.2, unit: mN/V, source: "same illustrative element as stage 1"}
+  clamped_capacitance: {value: 50, unc: 5, unit: nF, source: "same illustrative element as stage 1"}
+  load_resistance: {value: 100, unc: 1, unit: kohm, source: "the plain rectifier's best load at fixed amplitude"}
+  inversion_factor: {value: 0.8, unc: 0.05, source: "assumed, as in stage 1"}
+sweep: {input: frequency, unit: Hz, from: 46, to: 56, steps: 11, outputs: [power, displacement_amplitude, efficiency]}
+optimize: {input: load_resistance, output: power, unit: kohm, lo: 1, hi: 100000, goal: max}

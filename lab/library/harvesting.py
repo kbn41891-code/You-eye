@@ -2,7 +2,7 @@
 
 Started for the research project "multi-resonant energy recovery" (docs/lab/research/resonant-energy-recovery.md).
 
-Two questions, each with competing models:
+Three questions, each with competing models:
 
 piezo_extraction  How much power the electronics draw from a piezoelectric element that vibrates with a given
                   displacement amplitude: a plain rectifier (standard), synchronous electric charge extraction (SECE),
@@ -10,6 +10,12 @@ piezo_extraction  How much power the electronics draw from a piezoelectric eleme
                   Lefeuvre et al. 2006. Each is checked by an independent cycle-by-cycle circuit simulation. They all
                   assume the vibration amplitude does not drop when energy is taken out (weak coupling); the check
                   says when that fails (Shu & Lien 2006; Tang & Yang 2011 show SECE can then even lose power).
+
+piezo_coupled_harvest  (stage 2) The same three circuits on a force-driven resonator, where taking energy out
+                  is allowed to slow the vibration (strong coupling). First-harmonic balance (Shu & Lien 2006; SSHI:
+                  Shu, Lien & Wu 2007; SECE: Tang & Yang 2011): the circuit acts on the structure as an added
+                  stiffness and damping, computed exactly from the circuit's voltage waveform. Checked against a full
+                  time-domain simulation of structure and circuit together.
 
 resonant_harvest  A force-driven resonator with mechanical loss and an electrical (harvesting) damper, alone or
                   coupled to a second resonator. Steady-state power, input power and the fraction harvested, each
@@ -313,3 +319,195 @@ register(Model(
     _RES_ASSUME + ["same mechanical and electrical damping on both resonators"],
     "Thomson & Dahleh, Theory of Vibration with Applications, 5th ed., ch. 5 (two degrees of freedom); "
     + SOURCE_LIMIT, cost="numerical"))
+
+
+# ------------------------------------------------------------------ stage 2: strongly coupled piezoelectric harvester
+
+SOURCES_COUPLED = ("Y. C. Shu, I. C. Lien, Smart Mater. Struct. 15, 1499-1512 (2006) doi:10.1088/0964-1726/15/6/001 "
+                   "(plain rectifier); Y. C. Shu, I. C. Lien, W. J. Wu, Smart Mater. Struct. 16, 2253 (2007) "
+                   "doi:10.1088/0964-1726/16/6/028 (SSHI); L. Tang, Y. Yang, Smart Mater. Struct. 20, 085022 (2011) "
+                   "doi:10.1088/0964-1726/20/8/085022 (SECE)")
+_COUPLED_IN = {"mass": ("kg", "effective moving mass of the harvester"),
+               "stiffness": ("N/m", "short-circuit stiffness"),
+               "mechanical_damping": ("N*s/m", "mechanical loss (air, material, clamping)"),
+               "drive_force": ("N", "amplitude of the sinusoidal driving force (for base excitation: mass x base "
+                                    "acceleration)"),
+               "frequency": ("Hz", "driving frequency"),
+               "force_factor": _PIEZO_IN["force_factor"], "clamped_capacitance": _PIEZO_IN["clamped_capacitance"]}
+_COUPLED_OUT = {"power": "W", "displacement_amplitude": "m", "input_power": "W", "efficiency": "1",
+                "coupling_strength": "1", "source_limit": "W"}
+
+
+def _waveform(mode: str, rho: float, gamma: float):
+    """The element's voltage over half a cycle, per unit open-circuit swing A = alpha u0 / C0, with the displacement
+    u = -u0 cos(theta), theta from 0 to pi (the next half is the same with opposite sign). rho = R C0 w.
+    Returns (V(theta) as a function, s = clamp voltage / A)."""
+    if mode == "sece":
+        return (lambda th: 1 - math.cos(th)), 0.0
+    s = 2 * rho / (math.pi + rho * (1 - gamma))
+    cb = 1 - s * (1 - gamma)               # cos of the angle at which the rectifier starts to conduct
+
+    def v(th):
+        return min(gamma * s + 1 - math.cos(th), s) if math.cos(th) > cb else s
+    return v, s
+
+
+def harmonic_coefficients(mode: str, rho: float = 0.0, gamma: float = -1.0):
+    """The circuit's action on the structure, as added stiffness and damping, from the first harmonic of the
+    voltage waveform:  k_e = (alpha^2 / C0) * kn,  c_e = (alpha^2 / (C0 w)) * cn.  Also s (clamp voltage / A).
+    Exact closed forms (piecewise integrals of the waveform above)."""
+    if mode == "sece":
+        return 1.0, 4 / math.pi, 0.0
+    s = 2 * rho / (math.pi + rho * (1 - gamma))
+    cb = 1 - s * (1 - gamma)
+    tb = math.acos(max(-1.0, min(1.0, cb)))
+    sb = math.sin(tb)
+    a1 = (2 / math.pi) * ((gamma * s + 1) * sb - (tb / 2 + math.sin(2 * tb) / 4) - s * sb)
+    b1 = (2 / math.pi) * ((gamma * s + 1) * (1 - cb) - 0.5 * sb * sb + s * (1 + cb))
+    return -a1, b1, s
+
+
+def _coupled(mode):
+    def compute(x):
+        m, k, cm, f0 = x["mass"], x["stiffness"], x["mechanical_damping"], x["drive_force"]
+        a, c0 = x["force_factor"], x["clamped_capacitance"]
+        w = 2 * math.pi * x["frequency"]
+        gamma = x.get("inversion_factor", 0.0) if mode == "sshi" else -1.0
+        if mode == "sshi" and not 0 <= gamma < 1:
+            raise ValueError(f"inversion factor must be between 0 and 1, got {gamma:.3g}")
+        rho = x["load_resistance"] * c0 * w if mode != "sece" else 0.0
+        kn, cn, s = harmonic_coefficients(mode, rho, gamma)
+        ke, ce = a * a / c0 * kn, a * a / (c0 * w) * cn
+        u_ph = f0 / complex(k + ke - m * w * w, w * (cm + ce))      # displacement phasor for F cos(wt)
+        u0 = abs(u_ph)
+        drawn = 0.5 * ce * w * w * u0 * u0                          # taken from the structure by the circuit
+        p_in = 0.5 * (cm + ce) * w * w * u0 * u0
+        if mode == "sece":
+            p = drawn
+            volt = {"peak_voltage": 2 * a * u0 / c0}
+        else:
+            vc = s * a * u0 / c0
+            p = vc * vc / x["load_resistance"]
+            volt = {"dc_voltage": vc}
+        zeta = cm / (2 * math.sqrt(k * m))
+        return {"power": p, "displacement_amplitude": u0, "input_power": p_in, "efficiency": p / p_in,
+                "coupling_strength": a * a / (k * c0) / zeta, "source_limit": f0 * f0 / (8 * cm),
+                "_drawn": drawn, "_phase": cmath.phase(u_ph)} | volt
+    return compute
+
+
+def simulate_coupled(x, mode: str, y: dict, steps: int = 600, max_cycles: int = 400):
+    """Structure and circuit integrated together in time (no harmonic approximation), started from the
+    harmonic-balance state and run until the cycle-averaged result stops changing. The DC side is held at the
+    harmonic-balance voltage (an ideal large smoothing capacitor), so the test is: does the simulated rectified
+    current equal V_DC / R (or the extracted energy equal the SECE power)? Also returns the energy ledger."""
+    m, k, cm, f0 = x["mass"], x["stiffness"], x["mechanical_damping"], x["drive_force"]
+    a, c0 = x["force_factor"], x["clamped_capacitance"]
+    fr = x["frequency"]
+    w, T = 2 * math.pi * fr, 1 / fr
+    h = T / steps
+    gamma = x.get("inversion_factor", 0.0) if mode == "sshi" else -1.0
+    rho = x["load_resistance"] * c0 * w if mode != "sece" else 0.0
+    vfun, s = _waveform(mode, rho, gamma)
+    u0, ph = y["displacement_amplitude"], y["_phase"]
+    big_a = a * u0 / c0
+    vc = s * big_a
+    th = (ph + math.pi) % (2 * math.pi)          # u = u0 cos(wt + ph) = -u0 cos(theta)
+    v = big_a * vfun(th) if th <= math.pi else -big_a * vfun(th - math.pi)
+    u, ud, t = u0 * math.cos(ph), -u0 * w * math.sin(ph), 0.0
+
+    def acc(t, u, ud, v):
+        return (f0 * math.cos(w * t) - cm * ud - k * u - a * v) / m
+
+    def stored(u, ud, v):
+        return 0.5 * m * ud * ud + 0.5 * k * u * u + 0.5 * c0 * v * v
+
+    e0 = stored(u, ud, v)
+    w_in = loss = harvested = switch_loss = 0.0
+    history = []
+    for cyc in range(max_cycles):
+        q_c = e_c = 0.0
+        for _ in range(steps):
+            # RK4 on (u, u', V) with the element open-circuit; the rectifier clamp is applied after the step
+            def der(t, u, ud, v):
+                return ud, acc(t, u, ud, v), a * ud / c0
+            k1 = der(t, u, ud, v)
+            k2 = der(t + h / 2, u + h / 2 * k1[0], ud + h / 2 * k1[1], v + h / 2 * k1[2])
+            k3 = der(t + h / 2, u + h / 2 * k2[0], ud + h / 2 * k2[1], v + h / 2 * k2[2])
+            k4 = der(t + h, u + h * k3[0], ud + h * k3[1], v + h * k3[2])
+            du = h / 6 * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0])
+            dud = h / 6 * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1])
+            dv = h / 6 * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2])
+            ud_mid = ud + dud / 2
+            w_in += f0 * math.cos(w * (t + h / 2)) * du
+            loss += cm * ud_mid * ud_mid * h
+            ud_old = ud
+            u, ud, v, t = u + du, ud + dud, v + dv, t + h
+            if mode != "sece":
+                if v > vc:
+                    q_c += c0 * (v - vc)
+                    v = vc
+                elif v < -vc:
+                    q_c += c0 * (-vc - v)
+                    v = -vc
+            if ud_old * ud < 0:                  # a displacement extreme: switch
+                if mode == "sshi":
+                    switch_loss += 0.5 * c0 * v * v * (1 - gamma * gamma)
+                    v = -gamma * v
+                elif mode == "sece":
+                    e_c += 0.5 * c0 * v * v
+                    v = 0.0
+        p_cycle = (q_c * vc + e_c) * fr
+        harvested += (q_c * vc + e_c)
+        history.append(p_cycle)
+        if cyc >= 20 and abs(history[-1] - history[-11]) <= 1e-4 * abs(history[-1]):
+            break
+    ledger = abs(w_in - loss - harvested - switch_loss - (stored(u, ud, v) - e0)) / max(abs(w_in), 1e-300)
+    return {"power": history[-1], "cycles": len(history), "ledger_residual": ledger,
+            "settled": len(history) < max_cycles}
+
+
+def _coupled_checks(mode):
+    def checks(x, y):
+        sim = simulate_coupled(x, mode, y)
+        err = abs(sim["power"] - y["power"]) / y["power"] if y["power"] > 0 else 0.0
+        return [
+            Check("first-harmonic approximation holds (full time-domain simulation agrees within 3 %)",
+                  bool(err < 0.03 and sim["settled"]),
+                  f"simulated {sim['power']:.4g} W vs {y['power']:.4g} W ({err * 100:.2f} %) after "
+                  f"{sim['cycles']} cycles; fails when the motion is far from sinusoidal (heavy damping, strong "
+                  "coupling off resonance)", "numerical"),
+            Check("energy conserved (work in = mechanical loss + harvested + switching loss + stored change)",
+                  bool(sim["ledger_residual"] < 1e-2), f"relative residual {sim['ledger_residual']:.1e} (the "
+                  "rectifier clamp is booked once per time step, so a residual near 1e-3 is expected)",
+                  "conservation"),
+            Check("below the source's available power F^2/(8c)", bool(y["power"] <= y["source_limit"] * (1 + 1e-9)),
+                  f"{y['power']:.4g} W vs at most {y['source_limit']:.4g} W", "conservation"),
+            Check("ideal diodes and switches", None, "not checkable from inputs: real diodes drop 0.2-0.7 V and real "
+                  "switches lose energy, which matters most at low voltage"),
+        ]
+    return checks
+
+
+_COUPLED_ASSUME = ["one vibration mode (single degree of freedom)", "sinusoidal driving force",
+                   "first-harmonic balance (motion close to sinusoidal)", "linear piezoelectric element",
+                   "ideal diodes and switches", "DC side smoothed (large storage capacitor)", "steady state"]
+register(Model(
+    "piezo_coupled_standard", "piezo_coupled_harvest", "electromechanics",
+    "Coupled piezoelectric harvester, plain rectifier (harvesting may slow the vibration)",
+    "M u'' + c u' + K u + alpha V = F cos(wt);  rectifier -> added stiffness k_e and damping c_e from the first "
+    "harmonic of V;  u0 = F / |K + k_e - M w^2 + i w (c + c_e)|;  P = V_DC^2 / R",
+    _COUPLED_IN | _LOAD, _COUPLED_OUT | {"dc_voltage": "V"}, _coupled("standard"), _coupled_checks("standard"),
+    _COUPLED_ASSUME, SOURCES_COUPLED, cost="numerical"))
+register(Model(
+    "piezo_coupled_sece", "piezo_coupled_harvest", "electromechanics",
+    "Coupled piezoelectric harvester, synchronous electric charge extraction (SECE)",
+    "k_e = alpha^2 / C0;  c_e = 4 alpha^2 / (pi C0 w);  u0 = F / |K + k_e - M w^2 + i w (c + c_e)|;  "
+    "P = c_e w^2 u0^2 / 2", _COUPLED_IN, _COUPLED_OUT | {"peak_voltage": "V"}, _coupled("sece"),
+    _coupled_checks("sece"), _COUPLED_ASSUME + ["extraction converter lossless"], SOURCES_COUPLED, cost="numerical"))
+register(Model(
+    "piezo_coupled_sshi_parallel", "piezo_coupled_harvest", "electromechanics",
+    "Coupled piezoelectric harvester, parallel SSHI",
+    "as the plain rectifier, with the voltage inverted (V -> -gamma V) at each displacement extreme",
+    _COUPLED_IN | _LOAD | _GAMMA, _COUPLED_OUT | {"dc_voltage": "V"}, _coupled("sshi"), _coupled_checks("sshi"),
+    _COUPLED_ASSUME, SOURCES_COUPLED, cost="numerical"))

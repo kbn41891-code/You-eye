@@ -82,5 +82,12 @@
   "division": "reasoning",
   "title": "How much 'reflected' electrical energy in a harvester can be recovered?",
   "brief": "Research project 'multi-resonant energy recovery' (docs/lab/research/resonant-energy-recovery.md). In a magnetostrictive or piezoelectric harvester feeding a rectifier, where does energy bounce back or circulate instead of reaching the load (impedance mismatch, reactive energy in the element's capacitance or inductance), and how much of it could passive matching, adaptive matching or recirculation recover? Separate what is recoverable (stored, reactive) from what is already heat (hysteresis, eddy currents, resistance). Judged on: published measurements with DOIs, and an estimate as a percentage of input with its uncertainty."
+ },
+ {
+  "key": "resonant-laminate-coupling",
+  "priority": 7,
+  "division": "reasoning",
+  "title": "How strongly coupled are real magnetoelectric and magnetostrictive harvesters?",
+  "brief": "Research project 'multi-resonant energy recovery' (docs/lab/research/resonant-energy-recovery.md), stage 2 found that switching electronics (SSHI, SECE) help a lot when the coupling strength (electromechanical coupling k^2 divided by the damping ratio) is below about 1, and little above about 5. From measured, published devices (magnetoelectric laminates such as Terfenol-D/PZT or Metglas/PZT, magnetostrictive Galfenol harvesters, magneto-mechano-electric cantilevers), collect k^2 (or k_31/k_33 with the structure), the mechanical quality factor or damping ratio, and compute the coupling strength. Judged on: every value with a DOI and its measurement conditions, and a clear statement of where these devices fall on the scale."
  }
 ]

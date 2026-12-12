@@ -14,10 +14,11 @@ Grown by a daily scheduled session (rules: `CONTRIBUTING.md`). Competing pairs p
   and source-limit checks), one vs two coupled resonators with a harvesting damper (Williams & Yates 1996 limit,
   normal modes, energy ledger, band-total limit).
 
+- 2026-12-12 (research project, stage 2): strongly coupled piezoelectric harvester for the plain rectifier, SSHI
+  and SECE (first-harmonic balance, Shu & Lien 2006, Shu, Lien & Wu 2007, Tang & Yang 2011), checked against a
+  full time-domain simulation of structure and circuit; reduces to the fixed-amplitude models at weak coupling.
+
 ## Next for the research project (docs/lab/research/resonant-energy-recovery.md), before the list below
-- Strongly coupled piezoelectric harvester, plain rectifier and SSHI, where harvesting reduces the vibration
-  (Shu & Lien, Smart Mater. Struct. 15, 1499 (2006)); competes with the fixed-amplitude models in
-  `harvesting.py` and must agree with them as the coupling goes to zero
 - Two magnet-coupled resonators with quadratic coupling (2:1 internal resonance); compare with Sensors 22, 7657
   (2022); competing linear model already exists (`resonators_coupled_harvest`)
 - Magnetostrictive transducer with hysteresis loss per cycle (energy lost as heat, not recoverable)

@@ -97,5 +97,13 @@
   "summary": "Your multi-resonant energy recovery idea is now a hive project. Checked: the studies it cites are real and say what it claims, but the 2022 gains are against the same device off-resonance, not the best simple design. Built: lab models of the extraction circuits (SSHI, SECE) and of coupled resonators, with physics limits. Finding so far: simple coupling spreads power across frequencies but cannot add to the total, so the real chance is the nonlinear (internal resonance) effect. The scout now watches 7 topics for it and the hive has 3 research tasks. Simulation only, nothing measured. Details: d",
   "by": "claude",
   "at": "2026-12-12T22:31:11Z"
+ },
+ {
+  "id": "N203a268d",
+  "kind": "update",
+  "title": "Energy project: stage 2 done",
+  "summary": "The lab now models what happens when taking energy out slows the vibration. Result: the big textbook gains of SSHI and SECE (4x to 10x) only hold for weakly coupled parts. For your example part the real gain of SSHI is about 35 %, and strongly coupled parts already get close to the maximum with a plain rectifier, so there the only way to more power is a stronger source or less mechanical loss. This matches three published studies, and every result is checked by a full simulation. Next the hive looks up how strongly coupled real magnetoelectric parts are; stage 3 is the internal-resonance model",
+  "by": "claude",
+  "at": "2026-12-12T22:41:07Z"
  }
 ]

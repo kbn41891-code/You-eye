@@ -34,7 +34,7 @@ UNITS: dict[str, tuple[str, float, float]] = {
     "A": ("current", 1, 0), "mA": ("current", 1e-3, 0),
     "degF": ("temperature", 5 / 9, 273.15 - 32 * 5 / 9),
     "MPa": ("pressure", 1e6, 0), "GPa": ("pressure", 1e9, 0), "psi": ("pressure", 6894.757, 0),
-    "N": ("force", 1, 0), "kN": ("force", 1e3, 0),
+    "N": ("force", 1, 0), "kN": ("force", 1e3, 0), "mN": ("force", 1e-3, 0),
     "N/m": ("stiffness", 1, 0), "kN/m": ("stiffness", 1e3, 0),
     "N*s/m": ("damping", 1, 0),
     "m^3/s": ("flow_rate", 1, 0), "L/s": ("flow_rate", 1e-3, 0), "L/min": ("flow_rate", 1e-3 / 60, 0),

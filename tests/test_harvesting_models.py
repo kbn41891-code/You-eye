@@ -125,3 +125,81 @@ def test_linear_coupling_moves_power_between_frequencies_but_never_adds_to_the_t
         p = np.array([MODELS[key].compute(x | {"frequency": float(f)})["harvested_power"] for f in fs])
         total = float(np.sum(0.5 * (p[1:] + p[:-1]) * np.diff(fs)))
         assert total == pytest.approx(expected, rel=0.01), key
+
+
+# ---------------------------------------------------------------- stage 2: harvesting may slow the vibration
+
+M2, F2, CM2, C02 = 0.01, 0.00785, 0.05, 50e-9
+K2 = M2 * (2 * math.pi * 50) ** 2
+ZETA2 = CM2 / (2 * math.sqrt(K2 * M2))
+LIMIT2 = F2 * F2 / (8 * CM2)
+
+
+def _cx(k2_over_zeta, **kw):
+    alpha = math.sqrt(k2_over_zeta * ZETA2 * K2 * C02)
+    return {"mass": M2, "stiffness": K2, "mechanical_damping": CM2, "drive_force": F2, "frequency": 50.0,
+            "force_factor": alpha, "clamped_capacitance": C02, "inversion_factor": 0.8} | kw
+
+
+def _best(key, x):
+    if key == "piezo_coupled_sece":
+        return MODELS[key].compute(x)["power"]
+    return max(MODELS[key].compute(x | {"load_resistance": float(r)})["power"] for r in np.geomspace(1e3, 1e8, 300))
+
+
+def test_circuit_action_reduces_to_open_and_short_circuit_and_conserves_energy():
+    kn, cn, _ = hv.harmonic_coefficients("standard", 1e9)
+    assert kn == pytest.approx(1, abs=1e-6) and cn == pytest.approx(0, abs=1e-6)   # open: stiffening alpha^2 / C0
+    kn, cn, _ = hv.harmonic_coefficients("standard", 1e-9)
+    assert kn == pytest.approx(0, abs=1e-6) and cn == pytest.approx(0, abs=1e-6)   # short circuit: no action
+    for rho in (0.05, 0.7, math.pi / 2, 4.0, 60.0):
+        _, cn, s = hv.harmonic_coefficients("standard", rho)
+        assert 2 * s * s / (rho * cn) == pytest.approx(1, rel=1e-9)               # all drawn power is delivered
+        g = 0.65
+        _, cn, s = hv.harmonic_coefficients("sshi", rho, g)
+        assert (2 * s * s / rho + s * s * (1 - g * g) / math.pi) / cn == pytest.approx(1, rel=1e-9)  # + switching loss
+
+
+@pytest.mark.parametrize("mode,coupled,fixed", [("standard", "piezo_coupled_standard", "piezo_standard"),
+                                                 ("sshi", "piezo_coupled_sshi_parallel", "piezo_sshi_parallel"),
+                                                 ("sece", "piezo_coupled_sece", "piezo_sece")])
+def test_coupled_model_equals_the_fixed_amplitude_formula_at_the_amplitude_it_finds(mode, coupled, fixed):
+    x = _cx(2.0, load_resistance=2.2e5)
+    y = MODELS[coupled].compute(x)
+    at_u0 = MODELS[fixed].compute(x | {"displacement_amplitude": y["displacement_amplitude"]})["power"]
+    assert y["power"] == pytest.approx(at_u0, rel=1e-9)
+
+
+def test_weak_coupling_recovers_the_textbook_gains():
+    # Lefeuvre et al. 2006 (fixed amplitude): SECE 4 x, parallel SSHI 2 / (1 - gamma) x the plain rectifier's best
+    x = _cx(1e-4)
+    std = _best("piezo_coupled_standard", x)
+    assert _best("piezo_coupled_sece", x) / std == pytest.approx(4, rel=0.01)
+    assert _best("piezo_coupled_sshi_parallel", x) / std == pytest.approx(2 / (1 - 0.8), rel=0.02)
+    free = F2 / (CM2 * 2 * math.pi * 50)
+    assert MODELS["piezo_coupled_sece"].compute(x)["displacement_amplitude"] == pytest.approx(free, rel=1e-3)
+
+
+def test_strong_coupling_reproduces_the_published_behaviour():
+    x = _cx(20.0)
+    std, sshi, sece = (_best(k, x) for k in ("piezo_coupled_standard", "piezo_coupled_sshi_parallel",
+                                               "piezo_coupled_sece"))
+    assert std >= 0.95 * LIMIT2              # Shu & Lien 2006: a strongly coupled harvester nears the maximum
+    assert sshi == pytest.approx(std, rel=0.05)   # Shu, Lien & Wu 2007: ideal SSHI ~ standard when strongly coupled
+    assert sece < 0.5 * std                  # Tang & Yang 2011: SECE loses power at resonance when coupling matters
+
+
+def test_no_circuit_or_coupling_beats_the_source_limit():
+    rng = np.random.default_rng(7)
+    for _ in range(300):
+        x = _cx(float(10 ** rng.uniform(-2, 1.5)), frequency=float(rng.uniform(40, 65)),
+                load_resistance=float(10 ** rng.uniform(3, 8)), inversion_factor=float(rng.uniform(0, 0.95)))
+        for key in ("piezo_coupled_standard", "piezo_coupled_sshi_parallel", "piezo_coupled_sece"):
+            y = MODELS[key].compute(x)
+            assert 0 < y["power"] <= LIMIT2 * (1 + 1e-9) and y["efficiency"] < 1
+
+
+@pytest.mark.parametrize("key", ["piezo_coupled_standard", "piezo_coupled_sshi_parallel", "piezo_coupled_sece"])
+def test_time_domain_simulation_confirms_the_harmonic_balance(key):
+    r = engine.run(key, _cx(2.5, load_resistance=1e5), mc=False).models[0]
+    assert r.valid and all(c["ok"] is not False for c in r.checks), r.checks
