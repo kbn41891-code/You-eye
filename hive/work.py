@@ -207,7 +207,55 @@ def send_back(tid: int, feedback: str, *, by: str = "claude", ledger=None, store
     return task
 
 
-def do_text_task(task: dict, ms: list[dv.Member], *, ledger=None, cooldown: Path = COOLDOWN) -> dict:
+def _coordinated(task: dict, order: list, user: str, *, ledger=None, cooldown: Path = COOLDOWN) -> list:
+    """Follow the coordinators' agreed plan. A split is run here (parts or independent versions, then one member
+    joins or compares them); on success the task moves to review. Returns the author order for the usual path."""
+    from concurrent.futures import ThreadPoolExecutor
+    from . import dispatch, planner
+    t0 = time.time()
+    rec = dispatch.coordinate(task, [m.name for m in order], input_tokens=planner.est_tokens(WORK_SYSTEM + user))
+    plan = rec["plan"]
+    task["coordination"] = {"file": rec.get("file"), "how": rec.get("how"), "split": plan.get("split"),
+                            "corrections": rec.get("code_corrections", [])}
+    by = {m.name: m for m in order}
+    first = [a.get("member") for a in plan.get("assign", [])] + [a.get("backup") for a in plan.get("assign", [])]
+    ranked = [by[n] for n in dict.fromkeys(first) if n in by] + [m for m in order if m.name not in first]
+    if plan.get("split") not in ("parts", "independent-compare"):
+        return ranked
+    parts = [a.get("part") or f"version {i + 1}" for i, a in enumerate(plan["assign"])]
+
+    def piece(i, a):
+        prompt = dispatch.part_prompt(user, parts[i], parts) if plan["split"] == "parts" else user
+        for name in (a.get("member"), a.get("backup")):
+            if name in by:
+                text, err = ask(by[name], WORK_SYSTEM, prompt, ledger=ledger, cooldown=cooldown)
+                task["attempts"].append({"member": name, "ok": bool(text), "error": err, "round": task.get("round", 1),
+                                         "ts": _ts(), "piece": parts[i]})
+                if text:
+                    return parts[i], name, text
+        return None
+    with ThreadPoolExecutor(max_workers=len(plan["assign"])) as pool:
+        pieces = list(pool.map(lambda x: piece(*x), enumerate(plan["assign"])))
+    requests = len(task["attempts"])
+    if any(p is None for p in pieces):
+        dispatch.outcome(rec, minutes=(time.time() - t0) / 60, requests=requests, ok=False)
+        task["coordination"]["result"] = "a piece could not be done; one author does the whole task instead"
+        return ranked
+    joiner = plan["combine"].get("member")
+    text, err = (ask(by[joiner], WORK_SYSTEM, dispatch.combine_prompt(user, pieces, plan["split"], plan["combine"].get("how", "")),
+                     ledger=ledger, cooldown=cooldown) if joiner in by else (None, "no joiner"))
+    dispatch.outcome(rec, minutes=(time.time() - t0) / 60, requests=requests + 1, ok=bool(text))
+    if not text:
+        task["coordination"]["result"] = f"joining failed ({err}); one author does the whole task instead"
+        return ranked
+    task["team"] = [{"part": p, "member": n} for p, n, _ in pieces] + [{"part": "joined and checked", "member": joiner}]
+    task["coordination"]["result"] = "done as planned"
+    task.update(author=joiner, work=text, state="in_review")
+    return ranked
+
+
+def do_text_task(task: dict, ms: list[dv.Member], *, ledger=None, cooldown: Path = COOLDOWN,
+                 coordinate: bool = False) -> dict:
     div = task["division"]
     ms = [m for m in ms if runnable(m)]
     user = f"TASK: {task['title']}\n\n{task['brief']}"
@@ -219,6 +267,10 @@ def do_text_task(task: dict, ms: list[dv.Member], *, ledger=None, cooldown: Path
     order = fits(dv.roster(available(ms, cooldown))[div], WORK_SYSTEM + user, 6000)
     if task.get("feedback") and task.get("previous_by"):
         order = sorted(order, key=lambda m: m.name != task["previous_by"])
+    elif coordinate and order:   # the two compute coordinators plan who does it and whether to split (hive/dispatch.py)
+        order = _coordinated(task, order, user, ledger=ledger, cooldown=cooldown)
+        if task.get("state") == "in_review":
+            order = []
     for m in [m for m in order if m.name not in tried]:
         text, err = ask(m, WORK_SYSTEM, user, ledger=ledger, cooldown=cooldown)
         task["attempts"].append({"member": m.name, "proven": div in m.proven_in, "ok": bool(text), "error": err,
@@ -227,8 +279,9 @@ def do_text_task(task: dict, ms: list[dv.Member], *, ledger=None, cooldown: Path
             task.update(author=m.name, work=text, state="in_review")
             break
     else:
-        task["state"] = "waiting_for_quota" if task["attempts"] else "no_member"
-        return task
+        if task.get("state") != "in_review":
+            task["state"] = "waiting_for_quota" if task["attempts"] else "no_member"
+            return task
     chain = dv.review_chain(div, task["author"], available(ms, cooldown))
     task["chain"] = chain
     by = {m.name: m for m in ms}
@@ -265,7 +318,7 @@ def do_code_task(task: dict, ms: list[dv.Member], *, ledger=None, cooldown: Path
 
 
 def run(*, ledger=None, store: Path = STORE, cooldown: Path = COOLDOWN, ms: list[dv.Member] | None = None,
-        max_tasks: int = 20, max_seconds: float = 3 * 3600) -> list[dict]:
+        max_tasks: int = 20, max_seconds: float = 3 * 3600, coordinate: bool | None = None) -> list[dict]:
     """Work through open tasks until done, out of quota, or out of time. Image tasks wait for a Kaggle batch."""
     ms = dv.members() if ms is None else ms
     done, t0 = [], NOW()
@@ -281,7 +334,8 @@ def run(*, ledger=None, store: Path = STORE, cooldown: Path = COOLDOWN, ms: list
         if div == "code":
             task = do_code_task(task, ms, ledger=ledger, cooldown=cooldown)
         elif div in TEXT_DIVISIONS or div == "vision" and not task["files"]:
-            task = do_text_task(task, ms, ledger=ledger, cooldown=cooldown)
+            task = do_text_task(task, ms, ledger=ledger, cooldown=cooldown,
+                                coordinate=store == STORE if coordinate is None else coordinate)
         else:
             task["state"] = "waiting_for_kaggle"
         task["history"].append({"step": "run", "ts": _ts(), "state": task["state"]})

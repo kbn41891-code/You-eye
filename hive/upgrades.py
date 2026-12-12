@@ -43,6 +43,8 @@ PROTECTED = ("hive/upgrades.py", "hive/policy.py", "memory/ledger.py", "memory/b
              "hive/teachers.py", "registry/teachers/teachers.json", "registry/teachers/tryouts/", "tests/test_teachers.py",
              # the lab's trials and verdicts: a model must not be able to change how it is judged
              "hive/lab.py", "registry/lab/", "tests/test_lab.py",
+             # the compute coordinators' code limits (no paid use, no infeasible members) stay as the creator set them
+             "hive/dispatch.py", "tests/test_dispatch.py",
              # the hive's own tests: a member must not be able to change how it is graded
              "hive/evals.py", "hive/evalbank.py", "registry/evals/", "tests/test_evals.py")
 SECRETISH = re.compile(r"(?i)(api[_-]?key|secret|token|password)\s*[:=]\s*['\"][^'\"]{12,}|"
