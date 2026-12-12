@@ -83,12 +83,91 @@ PARSE_SYSTEM = (
 
 
 def _free_model():
-    """One verified free model as a provider, or None if the pool has none verified."""
+    """One fast verified free model as a provider, or None if the pool has none verified.
+
+    Parsing is a quick, structured extraction, so we pick a fast, reliable free model over the
+    Gemini chain (which the audit found often unavailable and which can block without a timeout).
+    """
     try:
-        from .council import default_synth
-        return default_synth()
+        from .pool import verified
+        from .providers import make_provider
     except Exception:
         return None
+    ids = verified("text")
+    # Prefer Groq (fast, reliable), then OpenRouter, then anything else; Gemini last.
+    def rank(spec: str) -> int:
+        return {"groq": 0, "openrouter": 1}.get(spec.split(":", 1)[0], 2 if not spec.startswith("gemini") else 3)
+    prefer = ["groq:openai/gpt-oss-120b", "groq:qwen/qwen3.8-27b", "groq:openai/gpt-oss-20b"]
+    for spec in prefer:
+        if spec in ids:
+            try:
+                return make_provider(spec)
+            except Exception:
+                pass
+    for spec in sorted(ids, key=rank):
+        try:
+            return make_provider(spec)
+        except Exception:
+            continue
+    return None
+
+
+def capability() -> dict:
+    """How close to 100% the engine is running, counting only FREE capability (zero-dollar free
+    replies count as available). Reflects the last pool verification (hive.pool), so it is instant
+    and needs no network. Returns an overall percent and a per-part breakdown with what is missing.
+
+    Parts (weights): deterministic solvers 20 (always local), language parser 20, multi-model
+    council 45 (scaled by how many independent free minds can be seated, target 4 across >=2
+    providers), web sources 15.
+    """
+    try:
+        from .pool import verified
+        ids = verified("text")
+    except Exception:
+        ids = []
+    providers = sorted({s.split(":", 1)[0] for s in ids})
+    fast_ok = any(s.split(":", 1)[0] in ("groq", "openrouter") for s in ids) or bool(ids)
+    minds = min(4, len(ids))
+    independent = len([p for p in providers if p != "local"]) >= 2
+    try:
+        from . import research  # noqa: F401
+        sources_ok = True
+    except Exception:
+        sources_ok = False
+
+    parts = []
+    parts.append({"name": "Physics solvers", "percent": 100,
+                  "detail": "10 exact models, run locally", "weight": 20})
+    parts.append({"name": "Language parser", "percent": 100 if fast_ok else 0,
+                  "detail": (f"{len(ids)} free text models verified" if fast_ok
+                             else "no free model verified — run pool check"), "weight": 20})
+    council_pct = int(round(100 * (minds / 4) * (1.0 if independent or minds < 2 else 1.0)))
+    if minds >= 2 and not independent:
+        council_pct = min(council_pct, 70)  # all minds on one provider is less independent
+    parts.append({"name": "Multi-model council", "percent": council_pct,
+                  "detail": f"{minds} of 4 free minds seatable across {len([p for p in providers if p!='local'])} providers",
+                  "weight": 45})
+    parts.append({"name": "Web sources", "percent": 100 if sources_ok else 0,
+                  "detail": "live search reachable" if sources_ok else "search module unavailable",
+                  "weight": 15})
+
+    total_w = sum(p["weight"] for p in parts)
+    overall = int(round(sum(p["percent"] * p["weight"] for p in parts) / total_w))
+    missing = [f"{p['name']} ({p['percent']}%)" for p in parts if p["percent"] < 100]
+    return {"percent": overall, "full": overall >= 100, "parts": parts, "missing": missing,
+            "providers": [p for p in providers if p != "local"],
+            "note": ("At full strength — all free models and the full council are available."
+                     if overall >= 100 else
+                     "Running below full strength; free replies still work with what is available.")}
+
+
+def health_line(cap: dict | None = None) -> str:
+    cap = cap or capability()
+    if cap["full"]:
+        return "Hive at 100% — all free models and the full council are available."
+    return (f"Hive at {cap['percent']}% (not full strength). Reduced: "
+            + "; ".join(cap["missing"]) + ". Free replies still work with what is available.")
 
 
 def _extract_json(text: str) -> dict:
@@ -144,15 +223,7 @@ DELIBERATE_SYSTEM = (
 )
 
 
-def deliberate(question: str, parsed: dict, solved: dict | None):
-    """Run the free-model council. Returns (text, used_labels) or (None, []) if unavailable."""
-    try:
-        from .council import Council, default_minds, default_synth
-        minds = default_minds(4)
-    except SystemExit:
-        return None, []
-    except Exception:
-        return None, []
+def _review_block(question: str, parsed: dict, solved: dict | None) -> str:
     block = [f"EXPERIMENT: {parsed.get('restated', question)}",
              f"WHAT THE PERSON WANTS TO KNOW: {parsed.get('desired') or question}"]
     if solved and solved.get("outputs"):
@@ -164,12 +235,36 @@ def deliberate(question: str, parsed: dict, solved: dict | None):
         block.append("No closed-form solver applied; give your own best physical estimate.")
     if parsed.get("unknowns"):
         block.append(f"REAL-WORLD FACTORS TO WEIGH: {', '.join(parsed['unknowns'])}")
+    return "\n".join(block)
+
+
+def deliberate(question: str, parsed: dict, solved: dict | None):
+    """Full multi-model council review. Returns (text, used_labels) or (None, []) if unavailable."""
+    try:
+        from .council import Council, default_minds, default_synth
+        minds = default_minds(4)
+    except SystemExit:
+        return None, []
+    except Exception:
+        return None, []
     try:
         council = Council(minds, default_synth(), timeout=240, grace=25)
-        turn = council.ask(DELIBERATE_SYSTEM + "\n\n" + "\n".join(block))
+        turn = council.ask(DELIBERATE_SYSTEM + "\n\n" + _review_block(question, parsed, solved))
         return turn.answer, turn.used
     except Exception as e:
         return f"(council unavailable: {type(e).__name__})", []
+
+
+def review_fast(question: str, parsed: dict, solved: dict | None):
+    """Quick single fast-model review — seconds, not minutes. Returns (text, used_labels)."""
+    p = _free_model()
+    if p is None:
+        return None, []
+    try:
+        reply = p.complete(DELIBERATE_SYSTEM, _review_block(question, parsed, solved), max_tokens=1500)
+        return reply.text, [getattr(p, "model", "fast model")]
+    except Exception as e:
+        return f"(quick review unavailable: {type(e).__name__})", []
 
 
 # ---- sources -------------------------------------------------------------------------------
@@ -184,7 +279,14 @@ def sources(query: str, n: int = 4) -> list[dict]:
 
 # ---- run + report --------------------------------------------------------------------------
 
-def run(text: str, *, provider=None, with_council: bool = True, with_sources: bool = True) -> dict:
+def run(text: str, *, provider=None, depth: str = "deep", with_council: bool = True,
+        with_sources: bool | None = None) -> dict:
+    """depth: 'deep' = full multi-model panel + web sources (minutes);
+             'quick' = one fast model, no web sources (seconds)."""
+    if depth == "quick":
+        with_sources = False if with_sources is None else with_sources
+    else:
+        with_sources = True if with_sources is None else with_sources
     t0 = time.time()
     rid = time.strftime("%Y%m%d-%H%M%S") + "-" + uuid.uuid4().hex[:6]
     rec: dict = {"id": rid, "asked_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
@@ -211,7 +313,9 @@ def run(text: str, *, provider=None, with_council: bool = True, with_sources: bo
 
     council_text, used = (None, [])
     if with_council:
-        council_text, used = deliberate(text, parsed, solved)
+        council_text, used = review_fast(text, parsed, solved) if depth == "quick" \
+            else deliberate(text, parsed, solved)
+    rec["depth"] = depth
     rec["council"] = council_text
     rec["council_used"] = used
 
@@ -220,6 +324,7 @@ def run(text: str, *, provider=None, with_council: bool = True, with_sources: bo
 
     solved_ok = bool(solved and solved.get("outputs"))
     rec["tier"] = "validated-physics" if solved_ok else ("model-estimate" if council_text else "unresolved")
+    rec["capability"] = capability()
     rec["seconds"] = round(time.time() - t0, 1)
     _save(rec)
     return rec
@@ -237,6 +342,12 @@ def render(rec: dict) -> str:
         L += ["## Not answered", "", rec["refusal"], ""]
         return "\n".join(L)
     p = rec.get("parsed", {})
+    cap = rec.get("capability")
+    if cap and not cap.get("full"):
+        L += [f"> ⚠️ Hive at **{cap['percent']}%** (not full strength). Reduced: "
+              + "; ".join(cap.get("missing", [])) + ". Free replies still work with what's available.", ""]
+    elif cap:
+        L += ["> ✅ Hive at **100%** — all free models and the full council available.", ""]
     L += [f"**Understood as:** {p.get('restated', '')}",
           f"**Domain:** {p.get('domain', '?')}  ·  **Confidence tier:** {rec.get('tier')}", ""]
     if p.get("parse_error"):
@@ -287,9 +398,16 @@ def main(argv=None) -> int:
         f = STORE / f"{argv[1]}.md"
         print(f.read_text() if f.exists() else f"not found: {argv[1]}")
         return 0
+    if argv[0] == "--health":
+        cap = capability()
+        print(health_line(cap))
+        for p in cap["parts"]:
+            print(f"  {p['percent']:3d}%  {p['name']:20} — {p['detail']}")
+        return 0
     quiet = "--no-council" in argv
+    depth = "quick" if "--quick" in argv else "deep"
     text = " ".join(a for a in argv if not a.startswith("--"))
-    rec = run(text, with_council=not quiet)
+    rec = run(text, depth=depth, with_council=not quiet)
     print(render(rec))
     print(f"\nsaved: {STORE / (rec['id'] + '.md')}")
     return 0

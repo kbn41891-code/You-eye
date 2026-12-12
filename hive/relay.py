@@ -41,7 +41,8 @@ MAX_AGE_S = 15 * 60
 MAX_QUESTION = 4000
 MAX_CONTEXT = 8000
 MAX_PER_HOUR = 20
-TYPES = ("ask", "status", "decide", "note")
+TYPES = ("ask", "status", "note", "decide", "whatif", "health")
+WHATIF_DEPTHS = ("quick", "deep")
 QUEUED_TYPES = ("decide", "note")   # handled at the runner's next run, so they may wait hours
 MAX_QUEUED_AGE_S = 26 * 3600
 MODES = {"quick": 0, "hive": 0, "tank": 3}  # debate rounds per mode
@@ -160,6 +161,9 @@ class Worker:
             return "too long"
         if req.get("type") == "ask" and (not str(req.get("question", "")).strip() or req.get("mode", "hive") not in MODES):
             return "ask needs a question and a mode of " + "/".join(MODES)
+        if req.get("type") == "whatif" and (not str(req.get("question", "")).strip()
+                                            or req.get("depth", "deep") not in WHATIF_DEPTHS):
+            return "whatif needs a question and a depth of " + "/".join(WHATIF_DEPTHS)
         if req.get("type") == "decide":
             if not isinstance(req.get("task"), int) or req.get("decision") not in ("approve", "deny", "send_back"):
                 return "decide needs a task number and a decision of approve/deny/send_back"
@@ -217,9 +221,19 @@ def default_handler(req: dict) -> dict:
             from . import inbox
             return inbox.handle(req, led)
         if req["type"] == "status":
+            from . import whatif
             last = next(iter(led.entries("backup", limit=1)), None)
             return {"members": seats.members(led), "leaderboard": led.leaderboard()[:10],
-                    "last_backup": last.ts if last else None}
+                    "last_backup": last.ts if last else None, "capability": whatif.capability()}
+        if req["type"] == "health":
+            from . import whatif
+            return {"capability": whatif.capability()}
+        if req["type"] == "whatif":
+            from . import whatif
+            rec = whatif.run(req["question"], depth=req.get("depth", "deep"))
+            return {"answer": whatif.render(rec), "tier": rec.get("tier"), "whatif_id": rec["id"],
+                    "capability": rec.get("capability"), "used": rec.get("council_used", []),
+                    "seconds": rec.get("seconds")}
         from .council import Council, default_minds, default_synth
         q = req["question"] + (f"\n\nCONTEXT FROM THE PHONE:\n{req['context']}" if req.get("context") else "")
         minds = default_minds(1 if req["mode"] == "quick" else 4) + (seats.pick_live_members(led) if req["mode"] != "quick" else [])  # quick stays quick
