@@ -12,7 +12,10 @@ with the potential energy (always written as a potential, so the coupling cannot
                                                                  when resonator 1 is tuned to twice resonator 0
 
 cm is mechanical loss, ce the harvesting transducer (an electromagnetic coil on a resistive load, or any
-harvester acting as viscous damping); power harvested = ce x'^2. Every run integrates the ledger
+harvester acting as viscous damping); power harvested = ce x'^2. Two resonators may also have damping on their
+RELATIVE motion (a liquid sloshing inside a moving mass): cr is its loss and cer a transducer on it (a magnetic or
+conductive liquid moving past a coil or magnet); they add -(cr + cer)(x_0' - x_1') to resonator 0 and the opposite
+to resonator 1, with loss cr (x_0' - x_1')^2 and harvest cer (x_0' - x_1')^2. Every run integrates the ledger
 work in = mechanical loss + harvested + change in stored energy (kinetic + U).
 
 Arrays: per-resonator values have shape (B, N), couplings and excitation (B,), so B designs or frequencies run at
@@ -20,7 +23,7 @@ once. Runs that leave the physical travel range or stop being finite are marked 
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import numpy as np
 
@@ -37,6 +40,14 @@ class Design:
     beta: np.ndarray    # (B,) N/m^2
     A: np.ndarray       # (B,) m/s^2 base acceleration amplitude
     omega: np.ndarray   # (B,) rad/s
+    cr: np.ndarray | None = field(default=None)    # (B,) N*s/m, loss on relative motion x_0 - x_1
+    cer: np.ndarray | None = field(default=None)   # (B,) N*s/m, harvesting on relative motion
+
+    def __post_init__(self):
+        if self.cr is None:
+            self.cr = np.zeros(self.m.shape[0])
+        if self.cer is None:
+            self.cer = np.zeros(self.m.shape[0])
 
     @property
     def b(self) -> int:
@@ -101,11 +112,21 @@ def run(d: Design, s: State, cycles: int, steps: int = 64, xcap: float = np.inf)
     xmax = np.abs(x)
     hb = h[:, 0]
 
+    rel = d.n == 2 and bool((d.cr != 0).any() or (d.cer != 0).any())
+
     def deriv(tt, xx, vv):
         fa = d.A * np.cos(d.omega * tt)
-        a = (d.m * fa[:, None] - c * vv - restoring(xx, d)) / d.m
+        f = d.m * fa[:, None] - c * vv - restoring(xx, d)
+        loss, harv = (d.cm * vv * vv).sum(1), (d.ce * vv * vv).sum(1)
+        if rel:
+            dv = vv[:, 0] - vv[:, 1]
+            fr = (d.cr + d.cer) * dv
+            f[:, 0] -= fr
+            f[:, 1] += fr
+            loss, harv = loss + d.cr * dv * dv, harv + d.cer * dv * dv
+        a = f / d.m
         pin = (d.m * vv).sum(1) * fa
-        r = np.stack([pin, (d.cm * vv * vv).sum(1), (d.ce * vv * vv).sum(1), np.maximum(-pin, 0.0)], 1)
+        r = np.stack([pin, loss, harv, np.maximum(-pin, 0.0)], 1)
         return vv, a, r
 
     for i in range(cycles * steps):

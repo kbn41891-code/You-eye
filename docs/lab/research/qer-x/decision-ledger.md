@@ -126,3 +126,28 @@ Run: `python -m lab.qerx run --budget 20` (one code version, 25 optimisations, 1
   harvests 20.7 uW, well below the optimised single resonator (32.8 uW). Conclusion: the bias exists but did not
   hide a winner in this sample. Not changed in Stage 2, so every result comes from one code version; Stage 3
   should refine blown-up runs before rejecting them.
+
+## 2026-12-12 — Materials question from the creator; hypotheses G-H6 to G-H9 pre-registered BEFORE any materials run
+
+Creator: *"investigate if adding mercury or ferrofluid would affect results or combination of both or other
+materials that might be more reactive ... also look into nitinol nanoparticles to create potentially more useful
+fluid by combining with other fluids potentially even mercury ... not limiting by the parameters I've set."*
+
+Written before the simulator was extended or any materials run was made:
+
+- **G-H6 (fluid-filled mass).** At a fixed device size, filling the moving mass with a liquid helps only through
+  density (more mass in the same space). If the liquid can slosh, it becomes a second, internal resonator; with
+  sloshing damping no lower than the structure's own, no filled design beats the same total mass held rigidly
+  (prediction: the optimiser makes the liquid move with the mass at a steady frequency, and gains at most a few
+  percent under drift, as two-resonator designs did). Ranking by density: tungsten > steel shell filled with
+  mercury > solid steel > galinstan fill > ferrofluid or water fill.
+- **G-H7 (liquid as transducer).** Using a conductive or magnetic liquid as a second harvester (its sloshing
+  through a magnetic field or a coil) moves where the energy is collected, not how much is available; it cannot
+  lift a design above the rigid-mass ceiling when the liquid's own losses are counted.
+- **G-H8 (nitinol).** Nitinol's useful property here is a spring whose stiffness changes with temperature
+  (a tuning element), not a fluid additive: it is not magnetic, and published work shows its transformation weakens
+  in very small grains. Holding it warm to keep a device tuned costs far more power than the break-even control
+  power (~0.13-0.16 mW for the 10 g device), unless the heat is free.
+- **G-H9 (mixtures).** Mercury does not mix with oil- or water-based ferrofluid, and nitinol particles float on
+  mercury; neither mixture gives a property the separate materials lack. The safe analogue of "magnetic mercury"
+  is gallium alloy with iron particles, which exists in the literature.

@@ -7,3 +7,10 @@ def _isolated_notices(tmp_path, monkeypatch):
     from hive import notices
     monkeypatch.setattr(notices, "FILE", tmp_path / "notices.json")
     monkeypatch.setattr(notices, "HIVE_FILE", tmp_path / "notices-hive.json")
+
+
+@pytest.fixture(autouse=True)
+def _isolated_switches(tmp_path, monkeypatch):
+    """Tests never read or write the creator's real council switches (registry/council/)."""
+    from hive import switches
+    monkeypatch.setattr(switches, "FILE", tmp_path / "switches.json")

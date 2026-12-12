@@ -12,6 +12,7 @@ ntfy.sh, a free public message service (no account). The relay only ever carries
   never runs commands or touches files:
     ask     {question, mode: tank|hive|quick, context?}  -> the hive answers (cloud minds + observers)
     status  {}                                           -> members, leaderboard, last backup
+    switch  {name, on}                                   -> switch a council member on or off (hive/switches.py)
 - Audit: every request and reply is recorded in the ledger.
 
   python -m hive.relay serve [--once] [--interval 15]
@@ -41,9 +42,10 @@ MAX_AGE_S = 15 * 60
 MAX_QUESTION = 4000
 MAX_CONTEXT = 8000
 MAX_PER_HOUR = 20
-TYPES = ("ask", "status", "note", "decide", "whatif", "health")
+TYPES = ("ask", "status", "note", "decide", "whatif", "health", "switch")
 WHATIF_DEPTHS = ("quick", "deep")
-QUEUED_TYPES = ("decide", "note")   # handled at the runner's next run, so they may wait hours
+QUEUED_TYPES = ("decide", "note", "switch")   # handled at the runner's next run, so they may wait hours
+MAX_OFF = 200   # names in the off-list an ask may carry
 MAX_QUEUED_AGE_S = 26 * 3600
 MODES = {"quick": 0, "hive": 0, "tank": 3}  # debate rounds per mode
 
@@ -164,6 +166,15 @@ class Worker:
         if req.get("type") == "whatif" and (not str(req.get("question", "")).strip()
                                             or req.get("depth", "deep") not in WHATIF_DEPTHS):
             return "whatif needs a question and a depth of " + "/".join(WHATIF_DEPTHS)
+        if req.get("type") == "switch":
+            from .switches import valid_name
+            if not valid_name(req.get("name")) or not isinstance(req.get("on"), bool):
+                return "switch needs a member name and on: true/false"
+        if "off" in req:
+            from .switches import valid_name
+            off = req["off"]
+            if not isinstance(off, list) or len(off) > MAX_OFF or not all(valid_name(n) for n in off):
+                return "off must be a list of member names"
         if req.get("type") == "decide":
             if not isinstance(req.get("task"), int) or req.get("decision") not in ("approve", "deny", "send_back"):
                 return "decide needs a task number and a decision of approve/deny/send_back"
@@ -214,7 +225,7 @@ class Worker:
 def default_handler(req: dict) -> dict:
     from memory.ledger import default_ledger
 
-    from . import seats
+    from . import seats, switches
     led = default_ledger()
     try:
         if req["type"] in QUEUED_TYPES:
@@ -236,10 +247,12 @@ def default_handler(req: dict) -> dict:
                     "seconds": rec.get("seconds")}
         from .council import Council, default_minds, default_synth
         q = req["question"] + (f"\n\nCONTEXT FROM THE PHONE:\n{req['context']}" if req.get("context") else "")
-        minds = default_minds(1 if req["mode"] == "quick" else 4) + (seats.pick_live_members(led) if req["mode"] != "quick" else [])  # quick stays quick
-        obs = [] if req["mode"] == "quick" else seats.pick_observers(led)
+        off = set(req.get("off") or ())   # members the creator switched off on the phone (counts at once)
+        live = [] if req["mode"] == "quick" else [m for m in seats.pick_live_members(led) if m[0] not in off]
+        minds = default_minds(1 if req["mode"] == "quick" else 4, off=off) + live  # quick stays quick
+        obs = [] if req["mode"] == "quick" else [m for m in seats.pick_observers(led) if m[0] not in off]
         senior = set()
-        if req["mode"] == "tank":  # top tier only: Manus's credits go where they matter most
+        if req["mode"] == "tank" and "manus/max" not in off | switches.off_set():  # top tier only: Manus's credits go where they matter most
             from .manus import Manus, ManusProvider
             if Manus(ledger=led).available():
                 minds.append(("manus/max", ManusProvider("max", ledger=led)))

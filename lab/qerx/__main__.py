@@ -1,6 +1,7 @@
 """python -m lab.qerx run [--budget N] [--configs a,b] [--scenarios x,y] [--wide 1] [--name f.json]
                                          run the Stage 2 comparison (--wide: the extended search ranges)
 python -m lab.qerx table [--name f.json]   print the results table
+python -m lab.qerx materials [--budget N]  the materials study (mercury, ferrofluid, galinstan, water fills; solids)
 """
 from __future__ import annotations
 
@@ -44,10 +45,20 @@ def table(data: dict) -> str:
 
 def main(argv=None) -> int:
     a = sys.argv[1:] if argv is None else argv
-    if not a or a[0] not in ("run", "table"):
+    if not a or a[0] not in ("run", "table", "materials"):
         print(__doc__)
         return 2
     opt = dict(zip(a[1::2], a[2::2]))
+    if a[0] == "materials":
+        from . import materials
+        data = materials.run_all(OUT, budget=int(opt.get("--budget", 25)))
+        for s in data["solids"]:
+            print(f"solid {s['material']:9s} {s['scenario']:13s} {s['law']:10s} {s['mass_g']:6.1f} g  {s['score_w'] * 1e6:8.1f} uW")
+        for r in data["filled"]:
+            print(f"fill  {r['fluid']:10s} {r['scenario']:13s} {r['law']:10s} {r['mass_g']:6.1f} g  {r['score_w'] * 1e6:8.1f} uW"
+                  f"  (rigid ceiling {r['rigid_ceiling_w'] * 1e6:.1f}; DE/RS {r['de_w'] * 1e6:.1f}/{r['random_search_w'] * 1e6:.1f})")
+        print(f"wall time {data['wall_seconds']} s; results: {OUT / 'materials.json'}")
+        return 0
     name = opt.get("--name", "stage2-comparison.json")
     if a[0] == "table":
         print(table(json.loads((OUT / name).read_text())))

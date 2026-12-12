@@ -224,9 +224,11 @@ def members(ledger) -> dict[str, list[str]]:
 def local_members(ledger, seat: str, live_only: bool = False) -> list[tuple[str, LocalModel]]:
     """Local models that hold `seat` and are present on this machine. live_only: only those fast enough here to
     take a turn in a live debate (a model marked "live": false works through Kaggle batch reviews instead)."""
-    from . import apprentice
-    out = []
+    from . import apprentice, switches
+    out, off = [], switches.off_set()
     for repo in members(ledger)[seat]:
+        if repo in off:   # the creator switched this member off in the app (hive/switches.py)
+            continue
         if repo == apprentice.NAME:  # the hive's own model: foundation + newest trained adapter
             base, lora = model_path(apprentice.FOUNDATION), apprentice.current_adapter()
             if base and lora:

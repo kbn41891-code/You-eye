@@ -183,6 +183,11 @@ def snapshot(store=None, ledger=None, reviews=None) -> dict:
         snap["health"] = health.load()
     except Exception:   # noqa: BLE001
         snap["health"] = None
+    try:   # every council member and whether the creator has it switched on (the app's council panel)
+        from . import switches
+        snap["council"] = switches.roster(ledger)
+    except Exception:   # noqa: BLE001
+        snap["council"] = []
     try:   # invite programs the hive has confirmed (both people get a bonus), shown in the app's invites sheet
         from . import referrals
         snap["referrals"] = referrals.confirmed()
@@ -212,6 +217,9 @@ JOBS = {
 def handle(req: dict, ledger, store=None, reviews=None) -> dict:
     from . import final_review, work
     store = store or work.STORE
+    if req["type"] == "switch":   # the creator's council panel (hive/switches.py)
+        from . import switches
+        return switches.set_on(req["name"], bool(req["on"]), by="creator", ledger=ledger)
     if req["type"] == "note":
         job = req.get("job") if req.get("job") in JOBS else None
         e = ledger.add("note", f"{JOBS[job][1]} (creator, phone)" if job else "Message from the creator (phone)",

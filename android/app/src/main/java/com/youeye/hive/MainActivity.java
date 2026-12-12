@@ -179,6 +179,7 @@ public class MainActivity extends Activity {
             tts = new TextToSpeech(this, st -> {
                 if (st != TextToSpeech.SUCCESS || tts == null) return;
                 tts.setLanguage(Locale.getDefault());
+                applyVoice(Hive.prefs(this).getString("ttsVoice", ""));   // the voice chosen in the app's voice box
                 // Tell the app when reading aloud has finished (talk mode then listens again).
                 tts.setOnUtteranceProgressListener(new android.speech.tts.UtteranceProgressListener() {
                     private void tell(String ev, String id, int at) {
@@ -407,10 +408,46 @@ public class MainActivity extends Activity {
             if (tts != null) tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "hive");
         }
         @JavascriptInterface public void stopSpeaking() { if (tts != null) tts.stop(); }
+        /** Every read-aloud voice this phone has, for the app's voice box: [{name, locale, quality, network}]. */
+        @JavascriptInterface public String voices() {
+            org.json.JSONArray out = new org.json.JSONArray();
+            try {
+                java.util.Set<android.speech.tts.Voice> vs = tts == null ? null : tts.getVoices();
+                if (vs != null) for (android.speech.tts.Voice v : vs) {
+                    if (v == null || v.getFeatures() != null && v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED)) continue;
+                    JSONObject o = new JSONObject();
+                    o.put("name", v.getName());
+                    o.put("locale", v.getLocale() == null ? "" : v.getLocale().toLanguageTag());
+                    o.put("quality", v.getQuality());
+                    o.put("network", v.isNetworkConnectionRequired());
+                    out.put(o);
+                }
+            } catch (Exception ignored) { }
+            return out.toString();
+        }
+        /** The voice chosen in the app ("" = the phone's default); kept for next time. */
+        @JavascriptInterface public void setVoice(String name) {
+            String n = name == null ? "" : name;
+            Hive.prefs(MainActivity.this).edit().putString("ttsVoice", n).apply();
+            ui.post(() -> applyVoice(n));
+        }
+        @JavascriptInterface public String voice() { return Hive.prefs(MainActivity.this).getString("ttsVoice", ""); }
         /** Read-aloud player: one part at a time, so it can pause, resume and jump; progress goes back to the app. */
         @JavascriptInterface public void speakPart(String text, String id, boolean first) {
             if (tts != null) tts.speak(text, first ? TextToSpeech.QUEUE_FLUSH : TextToSpeech.QUEUE_ADD, null, id);
         }
+    }
+
+    /** Use the named phone voice for reading aloud; an unknown or empty name means the phone's default voice. */
+    private void applyVoice(String name) {
+        if (tts == null) return;
+        try {
+            if (name != null && !name.isEmpty() && tts.getVoices() != null)
+                for (android.speech.tts.Voice v : tts.getVoices())
+                    if (v != null && name.equals(v.getName())) { tts.setVoice(v); return; }
+            android.speech.tts.Voice d = tts.getDefaultVoice();
+            if (d != null) tts.setVoice(d); else tts.setLanguage(Locale.getDefault());
+        } catch (RuntimeException ignored) { }
     }
 
     @Override protected void onActivityResult(int req, int res, Intent data) {

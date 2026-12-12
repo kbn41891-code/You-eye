@@ -39,17 +39,23 @@ def _grad(p, x):
 
 
 def simulate(p: dict, t_settle: float, t_window: float, seed: float = 0.0, rtol: float = 1e-9) -> dict:
-    """p: m, k, k3, cm, ce (lists), kc, kappa, beta, A, omega (floats). Returns harvested and input power averaged
-    over the window, and the window's energy residual."""
+    """p: m, k, k3, cm, ce (lists), kc, kappa, beta, A, omega (floats), optionally cr and cer (damping and harvesting
+    on the relative motion of two masses, e.g. a liquid sloshing inside a moving mass). Returns harvested and input
+    power averaged over the window, and the window's energy residual."""
     n = len(p["m"])
     m, cm, ce = (np.asarray(p[q], float) for q in ("m", "cm", "ce"))
+    cr, cer = float(p.get("cr", 0.0)), float(p.get("cer", 0.0))
 
     def f(t, y):
         x, v = y[:n], y[n:2 * n]
         fa = p["A"] * math.cos(p["omega"] * t)
-        a = (m * fa - (cm + ce) * v - _grad(p, x)) / m
-        return np.concatenate([v, a, [float((m * v).sum()) * fa, float((cm * v * v).sum()),
-                                      float((ce * v * v).sum())]])
+        force = m * fa - (cm + ce) * v - _grad(p, x)
+        loss, harv = float((cm * v * v).sum()), float((ce * v * v).sum())
+        if n == 2 and (cr or cer):
+            w = v[0] - v[1]                       # relative velocity: the liquid moving inside the mass
+            force = force + np.array([-(cr + cer) * w, (cr + cer) * w])
+            loss, harv = loss + cr * w * w, harv + cer * w * w
+        return np.concatenate([v, force / m, [float((m * v).sum()) * fa, loss, harv]])
 
     y = np.zeros(2 * n + 3)
     y[0] = seed
@@ -84,4 +90,4 @@ def from_design(d, i: int) -> dict:
     """Row i of a sim.Design as a plain dict for simulate()."""
     return {"m": d.m[i].tolist(), "k": d.k[i].tolist(), "k3": d.k3[i].tolist(), "cm": d.cm[i].tolist(),
             "ce": d.ce[i].tolist(), "kc": float(d.kc[i]), "kappa": float(d.kappa[i]), "beta": float(d.beta[i]),
-            "A": float(d.A[i]), "omega": float(d.omega[i])}
+            "A": float(d.A[i]), "omega": float(d.omega[i]), "cr": float(d.cr[i]), "cer": float(d.cer[i])}

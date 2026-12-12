@@ -99,14 +99,18 @@ class Turn:
     stop: str = ""
 
 
-def default_minds(n: int = 4) -> list[tuple[str, Provider]]:
-    """Up to n verified free models, one per provider first (independence), then more."""
+def default_minds(n: int = 4, off: set[str] | None = None) -> list[tuple[str, Provider]]:
+    """Up to n verified free models, one per provider first (independence), then more. Models the creator switched
+    off (hive/switches.py, plus `off` from the phone) are never picked; the next model takes the place."""
+    from . import switches
     from .gemini_provider import DEFAULT_CHAIN
     from .pool import load
+    off = switches.off_set() | set(off or ())
     # Strongest first. Slow models are kept unless SLOW_S is set (creator, 2026-12-09: do not trade
     # answer quality for speed before we know which works better).
     passed = [r for r in load() if r["status"] == "passed" and r["capability"] == "text"
-              and (SLOW_S is None or (r.get("latency_s") or 0) < SLOW_S)]
+              and (SLOW_S is None or (r.get("latency_s") or 0) < SLOW_S)
+              and r["id"] not in off and f"gemini/{r['id']}" not in off]
     by_provider: dict[str, list[str]] = {}
     for r in passed:
         by_provider.setdefault(r["provider"], []).append(r["id"])
@@ -124,7 +128,7 @@ def default_minds(n: int = 4) -> list[tuple[str, Provider]]:
                     start = gem[rounds * 3 % len(gem):] + gem[:rounds * 3 % len(gem)]
                     picks.append((f"gemini/{start[0]}", "gemini:" + ",".join(start)))
             elif prov == "local":
-                if rounds == 0:
+                if rounds == 0 and "local-qwen" not in off:
                     picks.append(("local-qwen", "llamacpp"))
             else:
                 ranked = [p for p in prefs.get(prov, []) if p in ids] + [i for i in ids if i not in prefs.get(prov, [])]
@@ -134,7 +138,8 @@ def default_minds(n: int = 4) -> list[tuple[str, Provider]]:
                 break
         rounds += 1
     if not picks:
-        raise SystemExit("no verified free model: run `python -m hive.pool check` first")
+        raise SystemExit("no verified free model switched on: run `python -m hive.pool check`, or switch a mind on "
+                         "in the app's council panel")
     return [(name, make_provider(spec)) for name, spec in picks[:n]]
 
 

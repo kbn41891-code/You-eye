@@ -159,6 +159,14 @@
     text-align:left; font-size:15px; color:var(--text); text-decoration:none; }
   .primary { background:var(--accent) !important; color:var(--on-accent) !important; font-weight:600; justify-content:center; }
   .row { display:flex; gap:8px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  /* Council panel: one drop-down per group of members, a box per member (creator, 2026-12-12) */
+  .council details { margin:10px 0; border:1px solid var(--line); border-radius:14px; padding:2px 12px; color:var(--text); font-size:15px; }
+  .council details summary { padding:10px 0; font-weight:500; list-style:none; display:flex; gap:8px; align-items:center; }
+  .council details summary::after { content:"▾"; margin-left:auto; color:var(--dim); }
+  .council details[open] summary::after { content:"▴"; }
+  .council input[type=checkbox] { width:22px; height:22px; accent-color:var(--accent); flex:none; }
+  .sheet.council label.row { display:flex; margin:0; font-size:15px; }
+  .council .allbtns { display:flex; gap:8px; padding:6px 0 10px; } .council .allbtns button { padding:6px 14px; border-radius:16px; background:var(--surface2); font-size:13px; }
   .row .grow { flex:1; min-width:0; } .row small { color:var(--dim); display:block; }
   .ok { color:var(--ok); } .bad { color:var(--bad); }
   a { color:var(--accent); }
@@ -181,7 +189,7 @@
   <button id="bell" class="iconbtn" type="button" aria-label="Decisions waiting"><svg viewBox="0 0 24 24"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11c0-3.07-1.64-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg><span class="badge" id="badge"></span></button>
   <button id="menu" class="iconbtn" type="button" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M12 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0 6a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></svg></button>
 </header>
-<div id="player" hidden><button type="button" id="pp" aria-label="Pause">⏸</button><div id="track" aria-label="Jump to a part of the reading"><div><div id="fill"></div></div></div><button type="button" id="px" aria-label="Stop reading">✕</button><div id="pline"></div></div>
+<div id="player" hidden><button type="button" id="pp" aria-label="Pause">⏸</button><div id="track" aria-label="Jump to a part of the reading"><div><div id="fill"></div></div></div><button type="button" id="pv" aria-label="Change the read-aloud voice">🗣</button><button type="button" id="px" aria-label="Stop reading">✕</button><div id="pline"></div></div>
 <div id="popup" role="status"><div class="grow" id="popup-text"></div><button type="button" id="popup-go">Review</button></div>
 <div id="dots">
   <button class="dot c-red zero" type="button" data-alert="red" aria-label="Decisions for you">0</button>
@@ -217,6 +225,7 @@
     <button type="button" data-mode="note"><b>✉ Tell the hive</b><small>A message, idea or instruction for the hive and Claude. Picked up within 4 hours.</small></button>
   </div>
   <div id="modehint"></div>
+  <button class="big" type="button" data-open="s-council">🪑 Who sits on the council ▾</button>
 </div></div>
 
 <div class="sheetwrap" id="s-invites"><div class="sheet">
@@ -269,6 +278,8 @@
   <button class="big" data-open="s-scores">📈 Scoreboard: is the hive learning?</button>
   <button class="big" data-open="s-inbox">🔔 Decisions waiting for you</button>
   <button class="big" data-open="s-missions">🎯 Missions: work the hive proposes</button>
+  <button class="big" data-open="s-council">🪑 Council seats: switch every seat and observer on or off</button>
+  <button class="big" data-open="s-voice">🔊 Read-aloud voice: pick any voice</button>
   <button class="big" data-open="s-minds">🧠 Minds: who's in the hive, live test, usage</button>
   <button class="big" data-open="s-projects">📁 Projects and project memory</button>
   <div class="menuhead">Rules and settings</div>
@@ -332,6 +343,25 @@
   <button class="big primary" id="t-all" type="button">Test all minds now</button>
   <h2 style="margin-top:18px">Usage today</h2>
   <div id="usage"></div>
+</div></div>
+
+<div class="sheetwrap" id="s-voice"><div class="sheet">
+  <h2>Read-aloud voice <button class="x" type="button">Close</button></h2>
+  <p class="note">Pick the voice that reads the hive's answers. <b>Phone voices</b> start at once. <b>Hive voices</b> are
+  Kokoro, a voice model from the hive's own archive, running on this phone: the first use downloads it once (about
+  90 MB, best on Wi-Fi) and each sentence takes a moment to prepare. Nothing is sent anywhere to make the speech.</p>
+  <select id="voice-sel" aria-label="Read-aloud voice" style="width:100%;margin:8px 0;padding:12px;border-radius:12px;border:0;background:var(--surface2);color:var(--text);font-size:16px"></select>
+  <button class="big" type="button" id="voice-try">▶ Try this voice</button>
+  <div id="voice-status" class="note"></div>
+</div></div>
+
+<div class="sheetwrap" id="s-council"><div class="sheet council">
+  <h2>Council seats <button class="x" type="button">Close</button></h2>
+  <p class="note">Tick a box to switch a member on, untick to switch it off. Off means it is not asked anywhere until you
+  switch it back on; its seat and records stay. Phone minds change at once; cloud members change at once for your
+  cloud questions and for the whole hive at its next run (every 4 hours).</p>
+  <div id="council-list"></div>
+  <div id="council-status" class="note"></div>
 </div></div>
 
 <div class="sheetwrap" id="s-projects"><div class="sheet">
@@ -732,12 +762,12 @@ Reply with JSON only: [{"title": "...", "objective": "one or two sentences", "us
       return JSON.parse(new TextDecoder().decode(pt));
     } catch (e) { return null; }  // not made with our secret, or altered
   }
-  async function cloudAsk(secretHex, question, history, onStatus = () => {}, waitMin = 45) {
+  async function cloudAsk(secretHex, question, history, onStatus = () => {}, waitMin = 45, off = []) {
     if (!secretHex) throw new Error("This app copy has no cloud pairing yet.");
     const k = await relayKeys(secretHex), t0 = Date.now();
     const id = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(36)).join("").slice(0, 20).padEnd(10, "x");
     const context = history.slice(-3).map(t => `Creator: ${t.q}\nHive: ${String(t.a).slice(0, 600)}`).join("\n").slice(0, 7000);
-    const body = await seal(k, { id, ts: Date.now() / 1000, type: "ask", question, mode: "tank", context });
+    const body = await seal(k, { id, ts: Date.now() / 1000, type: "ask", question, mode: "tank", context, off: off.slice(0, 200) });
     for (let attempt = 0; ; attempt++) {  // the free relay rate-limits busy addresses: retry, and never fail silently
       let r = null; try { r = await fetch(`${RELAY}/${k.req}`, { method: "POST", body }); } catch (e) {}
       if (r && r.ok) { onStatus(`Delivered to the cloud relay${attempt ? ` (after ${attempt} retr${attempt === 1 ? "y" : "ies"})` : ""}.`); break; }
@@ -906,6 +936,8 @@ if (typeof module !== "undefined") module.exports = HIVE;
         + ` · OpenRouter: ${k.openrouter ? "✅" : "not added"} · Pollinations: ✅ needs no key`;
     }
     if (id === "s-minds") renderMinds();
+    if (id === "s-council") renderCouncil();
+    if (id === "s-voice") renderVoices();
     if (id === "s-missions") renderMissions();
     if (id === "s-projects") renderProjects();
     if (id === "s-inbox") renderInbox();
@@ -928,6 +960,51 @@ if (typeof module !== "undefined") module.exports = HIVE;
     const rows = Object.keys(usage.calls || {}).map(p => `<div class="row"><div class="grow">${esc(p)}</div>`
       + `<div>${usage.calls[p]} calls · ${(usage.tokens?.[p] || 0).toLocaleString()} tokens${usage.failures?.[p] ? ` · ${usage.failures[p]} failed` : ""}</div></div>`).join("");
     $("usage").innerHTML = (rows || `<p>No calls yet today.</p>`) + `<p>Money spent: <b>$0.00</b>. Every mind here is on a free tier; the app never buys anything.</p>`;
+  }
+  // Council panel (creator, 2026-12-12: "turn on and off every seat, council seat, observer ... drop panel with boxes").
+  // Phone minds use the same switches as the Minds screen; cloud members are sent to the hive (hive/switches.py).
+  let cloudOff = store.get("hive.cloudOff", {});          // name -> true when switched off from this phone
+  const cloudOffList = () => Object.keys(cloudOff).filter(n => cloudOff[n]);
+  const COUNCIL_GROUPS = [["cloud mind", "☁ Cloud minds"], ["seat", "🪑 Seat members"], ["observer", "👁 Observers"],
+    ["senior", "⭐ Senior seat (Manus, think tank only)"], ["not in the hive now", "Switched off, no longer in the hive"]];
+  function renderCouncil() {
+    const k = effKeys(), roster = (box && box.council) || [];
+    const isOn = r => cloudOff[r.name] === undefined ? r.on !== false : !cloudOff[r.name];
+    const group = (key, title, rows, checked, extra = "") => {
+      const on = rows.filter(checked).length;
+      return `<details${key === "phone" ? " open" : ""}><summary>${esc(title)} <small style="color:var(--dim)">${on} of ${rows.length} on</small></summary>`
+        + (rows.length ? `<div class="allbtns"><button type="button" data-all="${key}" data-on="1">All on</button><button type="button" data-all="${key}" data-on="0">All off</button></div>` : "")
+        + (rows.length ? rows.map(extra).join("") : `<p class="note">None yet.</p>`) + `</details>`;
+    };
+    const phone = HIVE.MINDS.map(m => ({ ...m, need: m.kind === "gemini" ? "gemini" : m.key,
+      has: m.kind === "gemini" ? !!k.gemini : (m.key ? !!k[m.key] : true) }));
+    let html = group("phone", "📱 Minds on this phone", phone, m => enabled[m.id] !== false, m =>
+      `<label class="row"><div class="grow">${esc(m.label)}<small>${esc(m.maker)}${m.has ? "" : " · needs a " + esc(m.need) + " key (☰ → Keys)"}</small></div>`
+      + `<input type="checkbox" data-phone="${esc(m.id)}" ${enabled[m.id] !== false ? "checked" : ""} aria-label="${esc(m.label)} on"></label>`);
+    for (const [role, title] of COUNCIL_GROUPS) {
+      const rows = roster.filter(r => r.role === role);
+      if (!rows.length && role === "not in the hive now") continue;
+      html += group(role, title, rows, isOn, r =>
+        `<label class="row"><div class="grow">${esc(r.name)}${cloudOff[r.name] !== undefined && !cloudOff[r.name] !== (r.on !== false) ? "<small>change sent, applies at the hive's next run</small>" : ""}</div>`
+        + `<input type="checkbox" data-cloud="${esc(r.name)}" ${isOn(r) ? "checked" : ""} aria-label="${esc(r.name)} on"></label>`);
+    }
+    if (!roster.length) html += `<p class="note">The cloud members' list arrives with the hive's next run (every 4 hours).</p>`;
+    $("council-list").innerHTML = html;
+    const L = $("council-list");
+    L.querySelectorAll("[data-phone]").forEach(c => c.onchange = () => { enabled[c.dataset.phone] = c.checked; store.set("hive.enabled", enabled); render(); renderCouncil(); });
+    L.querySelectorAll("[data-cloud]").forEach(c => c.onchange = () => switchCloud([c.dataset.cloud], c.checked));
+    L.querySelectorAll("[data-all]").forEach(b => b.onclick = (e) => {
+      e.preventDefault(); const on = b.dataset.on === "1", key = b.dataset.all;
+      if (key === "phone") { HIVE.MINDS.forEach(m => enabled[m.id] = on); store.set("hive.enabled", enabled); render(); renderCouncil(); }
+      else switchCloud(roster.filter(r => r.role === key).map(r => r.name), on);
+    });
+  }
+  async function switchCloud(names, on) {
+    names.forEach(n => cloudOff[n] = !on); store.set("hive.cloudOff", cloudOff); renderCouncil();
+    $("council-status").textContent = `Sending ${names.length === 1 ? names[0] : names.length + " changes"} to the hive…`;
+    try { for (const name of names) await HIVE.relaySend(secret(), { type: "switch", name, on });
+      $("council-status").textContent = `✅ Sent. Your cloud questions use it now; the whole hive at its next run.`; }
+    catch (err) { $("council-status").textContent = `Saved on this phone; could not reach the hive yet (${err.message}). Your cloud questions still use it.`; }
   }
   $("t-all").onclick = async () => {
     $("t-all").disabled = true; $("t-all").textContent = "Testing… (up to a few minutes)";
@@ -1138,10 +1215,10 @@ if (typeof module !== "undefined") module.exports = HIVE;
   // Read-aloud player: speaks sentence by sentence (phones cut off long speech), shows a bar at the top,
   // one button pauses and resumes, and a tap on the bar jumps to that part of the text.
   const R = { text: "", parts: [], pos: 0, gen: 0, playing: false, el: null };
-  const canSpeak = () => (NATIVE && NATIVE.speakPart) || "speechSynthesis" in window;
+  const canSpeak = () => (NATIVE && NATIVE.speakPart) || "speechSynthesis" in window || (typeof voicePick !== "undefined" && voicePick.kind === "hive");
   function say(text, el) {
     const clean = text.replace(/```[\s\S]*?```/g, " (code shown on screen) ").replace(/[*#`_>|]/g, "").replace(/\[(.*?)\]\(.*?\)/g, "$1");
-    if (NATIVE && !NATIVE.speakPart) { NATIVE.speak(clean); return; }   // older phone app: plain read-aloud
+    if (NATIVE && !NATIVE.speakPart && voicePick.kind !== "hive") { NATIVE.speak(clean); return; }   // older phone app: plain read-aloud
     if (!canSpeak()) return;
     R.text = clean; R.el = el || null; R.parts = [];
     const re = /[^.!?\n]+[.!?]*\s*/g; let m;
@@ -1249,7 +1326,80 @@ if (typeof module !== "undefined") module.exports = HIVE;
       + `<details><summary>Full report</summary><pre style="white-space:pre-wrap;font-size:12px">${esc(b.report_text || "")}</pre></details>`;
     $("sc-copy").onclick = async () => { try { await navigator.clipboard.writeText(b.report_text || ""); $("sc-copy").textContent = "✅ Copied"; } catch { $("sc-copy").textContent = "Open the full report below and copy it"; } };
   }
-  function stopAudio() { R.gen++; if (NATIVE && NATIVE.speakPart) NATIVE.stopSpeaking(); else if ("speechSynthesis" in window) speechSynthesis.cancel(); }
+  function stopAudio() { R.gen++; stopHiveVoice(); if (NATIVE && NATIVE.speakPart) NATIVE.stopSpeaking(); else if ("speechSynthesis" in window) speechSynthesis.cancel(); }
+  // Read-aloud voice (creator, 2026-12-12: "a box to change the read back voice to any available voice in our archive
+  // of the hive ... with a drop-down box"). Phone voices come from the phone (or the browser); hive voices are Kokoro,
+  // from the hive's model archive (registry/verification/recruits-latest.json), run in this page after one download.
+  let voicePick = store.get("hive.voice", { kind: "default", id: "" });
+  const HIVE_VOICES = [["af_heart","Heart","en-us","Female","A"],["af_alloy","Alloy","en-us","Female","C"],["af_aoede","Aoede","en-us","Female","C+"],["af_bella","Bella","en-us","Female","A-"],["af_jessica","Jessica","en-us","Female","D"],["af_kore","Kore","en-us","Female","C+"],["af_nicole","Nicole","en-us","Female","B-"],["af_nova","Nova","en-us","Female","C"],["af_river","River","en-us","Female","D"],["af_sarah","Sarah","en-us","Female","C+"],["af_sky","Sky","en-us","Female","C-"],["am_adam","Adam","en-us","Male","F+"],["am_echo","Echo","en-us","Male","D"],["am_eric","Eric","en-us","Male","D"],["am_fenrir","Fenrir","en-us","Male","C+"],["am_liam","Liam","en-us","Male","D"],["am_michael","Michael","en-us","Male","C+"],["am_onyx","Onyx","en-us","Male","D"],["am_puck","Puck","en-us","Male","C+"],["am_santa","Santa","en-us","Male","D-"],["bf_emma","Emma","en-gb","Female","B-"],["bf_isabella","Isabella","en-gb","Female","C"],["bm_george","George","en-gb","Male","C"],["bm_lewis","Lewis","en-gb","Male","D+"],["bf_alice","Alice","en-gb","Female","D"],["bf_lily","Lily","en-gb","Female","D"],["bm_daniel","Daniel","en-gb","Male","D"],["bm_fable","Fable","en-gb","Male","C"]];
+  const KOKORO = { lib: "https://cdn.jsdelivr.net/npm/kokoro-js@1.2.1/dist/kokoro.web.js", model: "onnx-community/Kokoro-82M-v1.0-ONNX" };
+  let kokoro = null, kokoroLoading = null, kAudio = null;
+  function loadKokoro(onProgress) {
+    if (kokoro) return Promise.resolve(kokoro);
+    if (!kokoroLoading) kokoroLoading = (async () => {
+      const { KokoroTTS } = await import(KOKORO.lib);
+      kokoro = await KokoroTTS.from_pretrained(KOKORO.model, { dtype: "q8", device: "wasm", progress_callback: onProgress });
+      return kokoro;
+    })().catch(e => { kokoroLoading = null; throw e; });
+    return kokoroLoading;
+  }
+  function stopHiveVoice() { if (kAudio) { const a = kAudio; kAudio = null; a.pause(); if (a._done) a._done(); } }
+  function playBlob(blob) {
+    return new Promise(res => { const url = URL.createObjectURL(blob), a = new Audio(url);
+      const done = () => { URL.revokeObjectURL(url); res(); }; a._done = done; a.onended = done; a.onerror = done; kAudio = a;
+      a.play().catch(done); });
+  }
+  const loadNote = (p) => { if (p && p.status === "progress" && p.total && /onnx/.test(p.file || "")) $("pline").textContent = `Getting the hive voice ready (once): ${Math.round(100 * p.loaded / p.total)}%`; };
+  async function hiveVoicePlay(items) {   // items: [{chunk, id}], read one after another; the next is prepared while one plays
+    const g = R.gen;
+    let tts;
+    try { $("pline").textContent = "Getting the hive voice ready…"; tts = await loadKokoro(loadNote); }
+    catch (e) { if (g === R.gen) { R.playing = false; showPlayer(); $("pline").textContent = `The hive voice could not load (${e.message || e}). Pick a phone voice: 🗣`; } return; }
+    const make = (i) => tts.generate(items[i].chunk, { voice: voicePick.id }).catch(() => null);
+    let next = items.length ? make(0) : null;
+    for (let i = 0; i < items.length; i++) {
+      const audio = await next;
+      if (g !== R.gen) return;
+      next = i + 1 < items.length ? make(i + 1) : null;
+      window.hiveTts("start", items[i].id, 0);
+      if (audio) await playBlob(audio.toBlob());
+      if (g !== R.gen) return;
+    }
+    if (items.length) { window.hiveTts("done", items[items.length - 1].id + ":end", 0); if (window.hiveSpoke) window.hiveSpoke(); }
+  }
+  function browserVoice() {
+    if (voicePick.kind !== "browser" || !("speechSynthesis" in window)) return null;
+    return speechSynthesis.getVoices().find(v => (v.voiceURI || v.name) === voicePick.id) || null;
+  }
+  function phoneVoices() {
+    if (NATIVE && NATIVE.voices) {
+      try { return JSON.parse(NATIVE.voices()).sort((a, b) => (a.locale + a.name).localeCompare(b.locale + b.name)).map(v => ({ kind: "phone", id: v.name,
+        label: `${v.locale} · ${v.name.replace(/^[a-z]{2}-[a-z]{2}-x-/i, "")}${v.network ? " (needs internet)" : ""}` })); } catch { return []; }
+    }
+    if ("speechSynthesis" in window) return speechSynthesis.getVoices().map(v => ({ kind: "browser", id: v.voiceURI || v.name, label: `${v.name} (${v.lang})` }));
+    return [];
+  }
+  function renderVoices() {
+    const sel = $("voice-sel"), phone = phoneVoices(), cur = `${voicePick.kind}|${voicePick.id}`;
+    const opt = (kind, id, label) => `<option value="${esc(kind + "|" + id)}"${kind + "|" + id === cur ? " selected" : ""}>${esc(label)}</option>`;
+    sel.innerHTML = opt("default", "", "The phone's default voice")
+      + `<optgroup label="Phone voices (${phone.length})">${phone.map(v => opt(v.kind, v.id, v.label)).join("")}</optgroup>`
+      + `<optgroup label="Hive voices: Kokoro (${HIVE_VOICES.length})">${HIVE_VOICES.map(([id, name, lang, g, grade]) =>
+          opt("hive", id, `${name} · ${lang === "en-gb" ? "British" : "American"} ${g.toLowerCase()} · quality ${grade}`)).join("")}</optgroup>`;
+    if (!phone.length) $("voice-status").textContent = NATIVE && !NATIVE.voices
+      ? "This phone app is older: update it (the ⬆ button) to list the phone's own voices. Hive voices work now." : "";
+  }
+  $("voice-sel").onchange = () => {
+    const [kind, ...rest] = $("voice-sel").value.split("|"), id = rest.join("|");
+    voicePick = { kind, id }; store.set("hive.voice", voicePick);
+    if (NATIVE && NATIVE.setVoice) NATIVE.setVoice(kind === "phone" ? id : "");
+    $("voice-status").textContent = kind === "hive" ? "Hive voice chosen. Tap ▶ to hear it (the first time it downloads once)." : "Voice chosen.";
+    if (kind === "hive") loadKokoro(p => { if (p && p.status === "progress" && p.total && /onnx/.test(p.file || "")) $("voice-status").textContent = `Downloading the hive voice once: ${Math.round(100 * p.loaded / p.total)}%`; })
+      .then(() => { $("voice-status").textContent = "✅ Hive voice ready on this phone."; }, e => { $("voice-status").textContent = `Could not load the hive voice: ${e.message || e}`; });
+  };
+  $("voice-try").onclick = () => say("Hello. This is the voice that will read the hive's answers to you.", null);
+  $("pv").onclick = () => open("s-voice");
+  if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => { if ($("s-voice").classList.contains("open")) renderVoices(); };
   function playFrom(pos) {
     stopAudio();
     const g = R.gen;
@@ -1257,13 +1407,19 @@ if (typeof module !== "undefined") module.exports = HIVE;
     let start = Math.max(pos, R.parts[k].start);
     while (start > R.parts[k].start && /\S/.test(R.text[start - 1])) start--;   // start at the beginning of a word
     R.pos = start; R.playing = true; showPlayer();
+    if (voicePick.kind === "hive") {
+      const items = [];
+      for (let j = k; j < R.parts.length; j++) { const off = j === k ? start : R.parts[j].start, chunk = R.text.slice(off, R.parts[j].end).trim();
+        if (chunk) items.push({ chunk, id: `${g}:${j}:${off}` }); }
+      hiveVoicePlay(items); return;
+    }
     for (let j = k; j < R.parts.length; j++) {
       const off = j === k ? start : R.parts[j].start, chunk = R.text.slice(off, R.parts[j].end).trim();
       if (!chunk) continue;
       const last = j === R.parts.length - 1;
       if (NATIVE && NATIVE.speakPart) NATIVE.speakPart(chunk, `${g}:${j}:${off}${last ? ":end" : ""}`, j === k);
       else {
-        const u = new SpeechSynthesisUtterance(chunk);
+        const u = new SpeechSynthesisUtterance(chunk), bv = browserVoice(); if (bv) u.voice = bv;
         u.onstart = () => window.hiveTts("start", `${g}:${j}:${off}`, 0);
         u.onboundary = (e) => window.hiveTts("range", `${g}:${j}:${off}`, e.charIndex);
         if (last) u.onend = () => window.hiveTts("done", `${g}:${j}:${off}:end`, 0);
@@ -1438,7 +1594,7 @@ if (typeof module !== "undefined") module.exports = HIVE;
     const status = bubble("hive", `<span class="status">Starting…</span><div class="meta">Keep this page open until the answer arrives.</div>`);
     try {
       const turn = mode === "cloud" ? await HIVE.cloudAsk((window.HIVE_RELAY || {}).secret, text, p.history,
-          (s) => { status.querySelector(".status").textContent = s; }) : await HIVE.ask(text, { keys: effKeys(), rules, notes: p.notes, history: p.history, project: p.name, mode, enabled,
+          (s) => { status.querySelector(".status").textContent = s; }, undefined, cloudOffList()) : await HIVE.ask(text, { keys: effKeys(), rules, notes: p.notes, history: p.history, project: p.name, mode, enabled,
         onStatus: (s) => { status.querySelector(".status").textContent = s; } });
       if (turn.remember) p.notes.push({ text: turn.remember, by: "hive", at: Date.now() });
       if (turn.gap) { missions.push({ title: "Research: " + turn.gap.slice(0, 80), objective: turn.gap, score: 0, status: "proposed" }); store.set("hive.missions", missions); }
