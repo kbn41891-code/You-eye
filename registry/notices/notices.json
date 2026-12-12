@@ -9,7 +9,10 @@
   "resolve_when": {
    "probe": "kaggle-gpu"
   },
-  "key": "health:key:KAGGLE_API_TOKEN"
+  "resolved": {
+   "at": "2026-12-12T20:10:00Z",
+   "how": "handed over to the runner's own key check, which posts and clears this notice itself"
+  }
  },
  {
   "id": "N5600cf01",
@@ -18,7 +21,10 @@
   "summary": "MANUS_API_KEY is not in GitHub's Actions secrets, so Manus's weekly independent audit and final reviews do not run. Leaving it off keeps the hive free-only.",
   "by": "claude",
   "at": "2026-12-12T19:41:28Z",
-  "key": "health:key:MANUS_API_KEY"
+  "resolved": {
+   "at": "2026-12-12T20:10:00Z",
+   "how": "handed over to the runner's own key check, which posts and clears this notice itself"
+  }
  },
  {
   "id": "Na34c822f",
@@ -61,24 +67,6 @@
   "at": "2026-12-12T19:41:28Z"
  },
  {
-  "id": "Na452ae45",
-  "kind": "problem",
-  "title": "The hive's own model has not improved yet",
-  "summary": "In its latest test the apprentice scored 42.9, its untrained base 63.1 (few questions: no measurable difference). It learned from only 7 examples and 6 pairs; it needs far more lessons.",
-  "by": "hive health check",
-  "at": "2026-12-12T19:53:50Z",
-  "key": "health:train:apprentice-flat"
- },
- {
-  "id": "N9ea13fe9",
-  "kind": "problem",
-  "title": "No teachers: daily lessons are skipped",
-  "summary": "2 teacher tryouts so far; none helped weaker members measurably, so no lessons are given until a tryout finds a teacher.",
-  "by": "hive health check",
-  "at": "2026-12-12T19:53:50Z",
-  "key": "health:train:no-teachers"
- },
- {
   "id": "Nce4391d5",
   "kind": "update",
   "title": "Scoreboard showed test runs out of order (fixed)",
@@ -93,5 +81,13 @@
   "summary": "Menu > Hive health shows everything the hive is doing and how it is going: training, research, lab, resources, keys and open problems, with a button that copies a full health report. The hive checks itself every 4 hours, and problems also appear here in yellow until fixed.",
   "by": "claude",
   "at": "2026-12-12T19:58:34Z"
+ },
+ {
+  "id": "N5cbe34d6",
+  "kind": "update",
+  "title": "One runner pass lost, now fixed",
+  "summary": "At 19:44 the runner and a Claude session both edited the same notices file, so that pass could not save its results. Each side now writes its own file, and if a save ever fails again the results go to a backup branch instead of being lost. Nothing important was lost: the next pass repeats the same checks.",
+  "by": "claude",
+  "at": "2026-12-12T20:13:15Z"
  }
 ]

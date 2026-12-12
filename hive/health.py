@@ -238,7 +238,8 @@ def run(ledger=None, probe: dict | None = None, lab_step: dict | None = None, *,
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(s, indent=1, ensure_ascii=False) + "\n")
     for f in found:
-        notices.add(f["kind"], f["title"], f["summary"], by="hive health check", key=f["key"], probe=f.get("probe"))
+        notices.add(f["kind"], f["title"], f["summary"], by="hive health check", key=f["key"], probe=f.get("probe"),
+                    owner="hive")
     active = {f["key"] for f in found}
     prefixes = ["health:probe:", "health:lab:", "health:train:", "health:tests:", "health:scout:", "health:gpu:"]
     if (s.get("keys") or {}).get("checked"):

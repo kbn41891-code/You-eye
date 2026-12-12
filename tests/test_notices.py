@@ -52,5 +52,6 @@ def test_a_lost_file_update_never_records_a_notice_twice(tmp_path):
     notices.sync(led)
     notices.FILE.write_text(before)          # the runner's commit of the file was lost
     assert notices.sync(led)["recorded"] == 0 and len(led.entries("audit_finding")) == 1
-    assert notices.load()[0]["ledger_id"]
+    assert notices.all_notices()[0]["ledger_id"]
+    assert "ledger_id" not in notices.load()[0]          # the runner never writes Claude's file
     led.close()

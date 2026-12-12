@@ -19,3 +19,7 @@ These come from the creator. They apply to every session, including scheduled on
    `ccr-8f4846f1-u3sjcf` without asking (decision 32). Never force-push.
 4. Never touch `android/` without the app's test gate: a push there builds and publishes the phone app.
 5. Never fabricate results; say plainly what is unverified. See `docs/decisions.md` for every standing decision.
+6. **Never edit the runner's own files** (`registry/notices/hive.json`, `registry/health/`): two writers to one file
+   lost a whole runner pass on 2026-12-12. Claude sessions write only `registry/notices/notices.json`. Once the app's
+   Hive health screen shows the runner has the Kaggle key, `python -m hive.lab step` leaves the lab to the runner.
+   If a branch named `hive-runner-unsaved-<run id>` appears, a pass could not save: merge it into the runner branch.

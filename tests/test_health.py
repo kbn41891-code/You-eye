@@ -34,14 +34,15 @@ def test_run_posts_then_resolves_when_the_check_passes(tmp_path, monkeypatch):
     r1 = health.run(probe={"groq-free": "error"}, env=ACTIONS, now=NOW, out=out)
     assert "Groq not answering" in r1["problems"] and "Add KAGGLE_API_TOKEN to GitHub" in r1["problems"]
     assert json.loads(out.read_text())["keys"]["missing"] == ["KAGGLE_API_TOKEN", "MANUS_API_KEY"]
-    n_open = len([n for n in notices.load() if notices.is_open(n)])
+    n_open = len([n for n in notices.all_notices() if notices.is_open(n)])
     health.run(probe={"groq-free": "error"}, env=ACTIONS, now=NOW, out=out)
-    assert len([n for n in notices.load() if notices.is_open(n)]) == n_open          # no duplicates
+    assert len([n for n in notices.all_notices() if notices.is_open(n)]) == n_open          # no duplicates
     r3 = health.run(probe={"groq-free": "ok"}, env={**ACTIONS, "KAGGLE_API_TOKEN": "t"}, now=NOW, out=out)
-    titles = {n["title"]: n for n in notices.load()}
+    titles = {n["title"]: n for n in notices.all_notices()}
     assert len(r3["resolved"]) == 2 and titles["Groq not answering"]["resolved"]
     assert titles["Add KAGGLE_API_TOKEN to GitHub"]["resolved"]
     assert notices.is_open(titles["MANUS_API_KEY not set (paid, your choice)"])
     health.run(probe={}, env={}, now=NOW, out=out)      # a pass that cannot see keys never clears key notices
-    again = {n["title"]: n for n in notices.load()}
+    again = {n["title"]: n for n in notices.all_notices()}
     assert notices.is_open(again["MANUS_API_KEY not set (paid, your choice)"])
+    assert notices.load() == []                          # health writes only the runner's file
