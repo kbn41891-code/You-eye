@@ -170,7 +170,7 @@ def test_scout_screens_records_and_alerts(tmp_path, monkeypatch):
     from hive import scout
     from hive.providers import ScriptedProvider
     for name, val in (("DIR", tmp_path), ("TOPICS_FILE", tmp_path / "t.json"), ("SEEN_FILE", tmp_path / "seen.json"),
-                      ("LOG", tmp_path / "log.jsonl")):
+                      ("LOG", tmp_path / "log.jsonl"), ("TOPIC_LOG", tmp_path / "topic_log.jsonl")):
         monkeypatch.setattr(scout, name, val)
     feed = """<feed xmlns="http://www.w3.org/2005/Atom"><entry><id>http://arxiv.org/abs/2612.11111v1</id>
       <title>Big claim</title><summary>We report X.</summary><published>2026-12-11T00:00:00Z</published></entry>
