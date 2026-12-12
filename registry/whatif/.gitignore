@@ -1,0 +1,4 @@
+# What-If run records are reproducible, per-query outputs — kept locally, not in git.
+*.json
+*.md
+!.gitignore
