@@ -41,7 +41,7 @@
 | Generalization | 69.2 | 80.0 | 46.7 |
 
 - Memory and creativity rose steadily.
-- Generalization fell sharply (80 → 46.7), which is the main reason the overall score dropped.
+- Generalization fell sharply (80 → 46.7), which is the main reason the overall score dropped. Checked after this audit: it rests on only 15 questions (3 per member), and the hive's own statistics call the change "no measurable change". It is noise until more test runs accumulate, not a real loss.
 - Collaboration is not measured yet.
 - Three runs are too few to call trends.
 
