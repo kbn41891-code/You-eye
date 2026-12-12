@@ -1,4 +1,8 @@
-# Research project: multi-resonant energy recovery
+# Research project: multi-resonant energy recovery (QER-X Stage 1)
+
+> **Stage 2 is under way as QER-X** (creator's directive, 12 Dec): `docs/lab/research/qer-x/README.md`. This page is
+> the Stage 1 record and stays as it was (baseline commit `249a7d7`); the strong-coupling section below was added
+> just before the directive and is counted as Stage 2 work (Divisions C and E).
 
 Started 2026-12-12 at the creator's request, from a design note proposing "a multi-resonant
 magnetoelectric-piezoelectric energy recovery system with adaptive phase synchronization".

@@ -89,5 +89,75 @@
   "division": "reasoning",
   "title": "How strongly coupled are real magnetoelectric and magnetostrictive harvesters?",
   "brief": "Research project 'multi-resonant energy recovery' (docs/lab/research/resonant-energy-recovery.md), stage 2 found that switching electronics (SSHI, SECE) help a lot when the coupling strength (electromechanical coupling k^2 divided by the damping ratio) is below about 1, and little above about 5. From measured, published devices (magnetoelectric laminates such as Terfenol-D/PZT or Metglas/PZT, magnetostrictive Galfenol harvesters, magneto-mechano-electric cantilevers), collect k^2 (or k_31/k_33 with the structure), the mechanical quality factor or damping ratio, and compute the coupling strength. Judged on: every value with a DOI and its measurement conditions, and a clear statement of where these devices fall on the scale."
+ },
+ {
+  "key": "qerx-div-a-hypotheses",
+  "priority": 8,
+  "division": "reasoning",
+  "title": "QER-X Division A (Nonlinear Dynamics): independent hypotheses",
+  "brief": "QER-X Stage 2 (creator's research directive; project page docs/lab/research/qer-x/README.md). You are Division A, Nonlinear Dynamics: internal resonance (1:1, 2:1, higher order), nonlinear stiffness, mode coupling, parametric resonance, frequency locking and energy transfer between mechanical modes. Write YOUR division's hypotheses before reading any other division's work: the eight divisions write in parallel and must stay independent (directive Section 2). For each hypothesis give: the statement, the physical mechanism, a measurable prediction, what result would refute it, and the published evidence (with DOIs). Then name the three simulations or measurements that would teach the most. Every hypothesis must respect energy conservation: redistributing energy is not creating it. Judged on: independence, falsifiability, sources."
+ },
+ {
+  "key": "qerx-div-b-hypotheses",
+  "priority": 7,
+  "division": "reasoning",
+  "title": "QER-X Division B (Magnetic Systems): independent hypotheses",
+  "brief": "QER-X Stage 2 (creator's research directive; project page docs/lab/research/qer-x/README.md). You are Division B, Magnetic Systems: magnetic coupling, magnetically adjustable stiffness, magnetostrictive materials, magnetic damping, magnetic force nonlinearities and magnet geometry. Write YOUR division's hypotheses before reading any other division's work: the eight divisions write in parallel and must stay independent (directive Section 2). For each hypothesis give: the statement, the physical mechanism, a measurable prediction, what result would refute it, and the published evidence (with DOIs). Then name the three simulations or measurements that would teach the most. Every hypothesis must respect energy conservation: redistributing energy is not creating it. Judged on: independence, falsifiability, sources."
+ },
+ {
+  "key": "qerx-div-c-hypotheses",
+  "priority": 7,
+  "division": "reasoning",
+  "title": "QER-X Division C (Piezoelectric Conversion): independent hypotheses",
+  "brief": "QER-X Stage 2 (creator's research directive; project page docs/lab/research/qer-x/README.md). You are Division C, Piezoelectric Conversion: quartz and other piezoelectric materials, resonant electrical response, electromechanical coupling, electrical loading and conversion efficiency. Write YOUR division's hypotheses before reading any other division's work: the eight divisions write in parallel and must stay independent (directive Section 2). For each hypothesis give: the statement, the physical mechanism, a measurable prediction, what result would refute it, and the published evidence (with DOIs). Then name the three simulations or measurements that would teach the most. Every hypothesis must respect energy conservation: redistributing energy is not creating it. Judged on: independence, falsifiability, sources."
+ },
+ {
+  "key": "qerx-div-d-hypotheses",
+  "priority": 7,
+  "division": "reasoning",
+  "title": "QER-X Division D (Electromagnetic Induction): independent hypotheses",
+  "brief": "QER-X Stage 2 (creator's research directive; project page docs/lab/research/qer-x/README.md). You are Division D, Electromagnetic Induction: moving magnets and coils, flux variation, coil geometry, electromagnetic damping and hybrid induction-piezoelectric designs. Write YOUR division's hypotheses before reading any other division's work: the eight divisions write in parallel and must stay independent (directive Section 2). For each hypothesis give: the statement, the physical mechanism, a measurable prediction, what result would refute it, and the published evidence (with DOIs). Then name the three simulations or measurements that would teach the most. Every hypothesis must respect energy conservation: redistributing energy is not creating it. Judged on: independence, falsifiability, sources."
+ },
+ {
+  "key": "qerx-div-e-hypotheses",
+  "priority": 7,
+  "division": "reasoning",
+  "title": "QER-X Division E (Electrical Extraction): independent hypotheses",
+  "brief": "QER-X Stage 2 (creator's research directive; project page docs/lab/research/qer-x/README.md). You are Division E, Electrical Extraction: rectification, SSHI, SECE, synchronized switching, adaptive electrical loading, storage and conversion losses. Write YOUR division's hypotheses before reading any other division's work: the eight divisions write in parallel and must stay independent (directive Section 2). For each hypothesis give: the statement, the physical mechanism, a measurable prediction, what result would refute it, and the published evidence (with DOIs). Then name the three simulations or measurements that would teach the most. Every hypothesis must respect energy conservation: redistributing energy is not creating it. Judged on: independence, falsifiability, sources."
+ },
+ {
+  "key": "qerx-div-f-hypotheses",
+  "priority": 6,
+  "division": "reasoning",
+  "title": "QER-X Division F (Mechanical Engineering): independent hypotheses",
+  "brief": "QER-X Stage 2 (creator's research directive; project page docs/lab/research/qer-x/README.md). You are Division F, Mechanical Engineering: resonator geometry, mass and stiffness, damping, mechanical coupling, materials, fatigue and thermal behaviour. Write YOUR division's hypotheses before reading any other division's work: the eight divisions write in parallel and must stay independent (directive Section 2). For each hypothesis give: the statement, the physical mechanism, a measurable prediction, what result would refute it, and the published evidence (with DOIs). Then name the three simulations or measurements that would teach the most. Every hypothesis must respect energy conservation: redistributing energy is not creating it. Judged on: independence, falsifiability, sources."
+ },
+ {
+  "key": "qerx-div-g-hypotheses",
+  "priority": 6,
+  "division": "reasoning",
+  "title": "QER-X Division G (Computational Physics): independent hypotheses",
+  "brief": "QER-X Stage 2 (creator's research directive; project page docs/lab/research/qer-x/README.md). You are Division G, Computational Physics: coupled nonlinear equations, numerical integration, circuit simulation, optimisation and uncertainty (note: the Claude session's pre-registered hypotheses are in docs/lab/research/qer-x/decision-ledger.md; write yours without reading them). Write YOUR division's hypotheses before reading any other division's work: the eight divisions write in parallel and must stay independent (directive Section 2). For each hypothesis give: the statement, the physical mechanism, a measurable prediction, what result would refute it, and the published evidence (with DOIs). Then name the three simulations or measurements that would teach the most. Every hypothesis must respect energy conservation: redistributing energy is not creating it. Judged on: independence, falsifiability, sources."
+ },
+ {
+  "key": "qerx-div-h-hypotheses",
+  "priority": 8,
+  "division": "reasoning",
+  "title": "QER-X Division H (Adversarial Scientific Verification): independent hypotheses",
+  "brief": "QER-X Stage 2 (creator's research directive; project page docs/lab/research/qer-x/README.md). You are Division H, Adversarial Scientific Verification: how a claimed improvement in energy harvesting could be wrong: weak baselines, unequal input, double counting, stored energy counted as output, omitted switching energy, numerical artefacts, solver dependence, unrealistic losses. Write YOUR division's hypotheses before reading any other division's work: the eight divisions write in parallel and must stay independent (directive Section 2). For each hypothesis give: the statement, the physical mechanism, a measurable prediction, what result would refute it, and the published evidence (with DOIs). Then name the three simulations or measurements that would teach the most. Every hypothesis must respect energy conservation: redistributing energy is not creating it. Judged on: independence, falsifiability, sources."
+ },
+ {
+  "key": "qerx-materials",
+  "priority": 7,
+  "division": "reasoning",
+  "title": "QER-X materials: quartz, PZT, PVDF, magnetostrictives and composites compared for harvesting",
+  "brief": "QER-X Stage 2 (creator's research directive; project page docs/lab/research/qer-x/README.md). Directive Section 8. For natural and synthetic quartz, PZT (hard and soft), PVDF, lead-free ceramics (KNN, BaTiO3), magnetostrictives (Terfenol-D, Galfenol, Metglas) and magnetoelectric composites, tabulate from published data: coupling coefficient (k31/k33), piezoelectric constants, permittivity, mechanical quality factor, allowable strain or stress, temperature limits, fatigue life and price class. Compute the coupling strength (k^2 times quality factor) a resonator made of each could reach. Say plainly that quartz, like every piezoelectric, converts mechanical work into charge and produces no energy without an external input. Judged on: every value with a DOI or handbook reference and its measurement conditions."
+ },
+ {
+  "key": "qerx-control-power",
+  "priority": 7,
+  "division": "reasoning",
+  "title": "QER-X adaptive control: what does self-tuning really cost in power?",
+  "brief": "QER-X Stage 2 (creator's research directive; project page docs/lab/research/qer-x/README.md). Directive Section 5. Collect published power consumption of every part an adaptive harvester needs: frequency and phase sensing, a low-power microcontroller duty-cycled, stiffness or magnet-gap actuators (piezo stacks, shape-memory, motors), and switching circuits for SSHI/SECE, plus published adaptive-tuning harvesters and whether their extra harvest exceeded their control power. Compare with the break-even control power the Stage 2 simulations report (docs/lab/research/qer-x/results/). Judged on: numbers with DOIs and an honest yes/no on whether adaptive tuning has ever paid for itself at milliwatt scale."
  }
 ]

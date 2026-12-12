@@ -1,0 +1,62 @@
+"""python -m lab.qerx run [--budget N] [--configs a,b] [--scenarios x,y]   run the Stage 2 comparison
+python -m lab.qerx table                                                  print the results table
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+from . import studies
+
+OUT = Path(__file__).resolve().parent.parent.parent / "docs" / "lab" / "research" / "qer-x" / "results"
+
+
+def table(data: dict) -> str:
+    base = {b["scenario"]: b for b in data["baselines"]}
+    lines = []
+    for scen in dict.fromkeys(r["scenario"] for r in data["results"]):
+        b = base[scen]
+        ref = b["single_conventional_w"]
+        lines += [f"\n### {scen}", "", "| Configuration | Mean harvested | vs conventional single | % of adaptive ideal "
+                  "| DE / random search | checks |", "|---|---|---|---|---|---|",
+                  f"| single, conventional (tuned to 50 Hz, matched load) | {ref * 1e6:.1f} uW | 1.00 x | "
+                  f"{100 * ref / b['adaptive_ideal_w']:.0f} % | - | - |"]
+        rows = [r for r in data["results"] if r["scenario"] == scen]
+        for r in sorted(rows, key=lambda r: -r["score_w"]):
+            adv = r.get("adversarial", {})
+            ind = adv.get("independent_solver", {})
+            checks = []
+            if adv.get("step_change") is not None:
+                checks.append(f"step/length {100 * adv['step_change']:.2f} %")
+            if ind:
+                checks.append(f"solver {100 * ind['difference']:.2f} %")
+            if "sweep_up" in adv:
+                checks.append(f"sweep up/down {adv['sweep_up'] * 1e6:.1f}/{adv['sweep_down'] * 1e6:.1f} uW")
+            lines.append(f"| {r['config']} | {r['score_w'] * 1e6:.1f} uW | {r['score_w'] / ref:.2f} x | "
+                         f"{100 * r['score_w'] / b['adaptive_ideal_w']:.0f} % | {r['de_w'] * 1e6:.1f} / "
+                         f"{r['random_search_w'] * 1e6:.1f} | {'; '.join(checks)} |")
+        lines.append(f"| adaptive single, ideal (free retuning) | {b['adaptive_ideal_w'] * 1e6:.1f} uW | "
+                     f"{b['adaptive_ideal_w'] / ref:.2f} x | 100 % | - | ceiling for mass-proportional loss |")
+    return "\n".join(lines)
+
+
+def main(argv=None) -> int:
+    a = sys.argv[1:] if argv is None else argv
+    if not a or a[0] not in ("run", "table"):
+        print(__doc__)
+        return 2
+    if a[0] == "table":
+        print(table(json.loads((OUT / "stage2-comparison.json").read_text())))
+        return 0
+    opt = dict(zip(a[1::2], a[2::2]))
+    data = studies.run_all(OUT, budget=int(opt.get("--budget", 16)),
+                           configs=opt["--configs"].split(",") if "--configs" in opt else None,
+                           scenarios=opt["--scenarios"].split(",") if "--scenarios" in opt else None)
+    print(table(data))
+    print(f"\nwall time {data['wall_seconds']} s; results: {OUT / 'stage2-comparison.json'}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

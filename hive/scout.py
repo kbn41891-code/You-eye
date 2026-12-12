@@ -107,6 +107,11 @@ RESONANT_PROJECT_SEEDS = ["internal resonance vibration energy harvesting",
                           "magnetoelectric energy harvesting", "magnetostrictive energy harvester",
                           "nonlinear energy harvester bandwidth", "adaptive impedance matching energy harvesting"]
 
+# Seed batch 6 (2026-12-12): QER-X Stage 2 directive, Section 15 (literature monitoring). Creator's, permanent.
+QERX_STAGE2_SEEDS = ["electromagnetic vibration energy harvester", "parametric resonance energy harvesting",
+                     "hybrid piezoelectric electromagnetic energy harvester", "frequency tuning energy harvester",
+                     "magnetically coupled resonators energy harvesting"]
+
 
 def topics() -> dict:
     """The research agenda (hive/scout_topics.py): seeds, the creator's topics and topics the scout grew itself."""
@@ -116,6 +121,8 @@ def topics() -> dict:
     agenda.add_seed_batch(t, 4, PHYS_ASTRO_SEEDS, TOPIC_LOG)
     agenda.add_seed_batch(t, 5, RESONANT_PROJECT_SEEDS, TOPIC_LOG, origin="creator",
                           why="creator's research project: multi-resonant energy recovery")
+    agenda.add_seed_batch(t, 6, QERX_STAGE2_SEEDS, TOPIC_LOG, origin="creator",
+                          why="creator's QER-X Stage 2 directive: literature monitoring")
     return t
 
 

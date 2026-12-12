@@ -117,5 +117,7 @@ def test_a_creator_project_batch_is_permanent_creator_topics(tmp_path, monkeypat
     monkeypatch.setattr(scout, "TOPIC_LOG", tmp_path / "log.jsonl")
     t = scout.topics()
     mine = [e for e in t["topics"] if e["name"] in scout.RESONANT_PROJECT_SEEDS]
-    assert len(mine) == len(scout.RESONANT_PROJECT_SEEDS) and t["seed_version"] >= 5
+    assert len(mine) == len(scout.RESONANT_PROJECT_SEEDS) and t["seed_version"] >= 6
+    qerx = [e["name"] for e in t["topics"] if e["origin"] == "creator" and "QER-X" in e.get("why", "")]
+    assert qerx, "the QER-X Stage 2 batch joins too (near-duplicates of existing topics are skipped)"
     assert all(e["origin"] == "creator" and "multi-resonant energy recovery" in e["why"] for e in mine)
