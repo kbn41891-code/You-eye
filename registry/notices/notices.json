@@ -85,5 +85,13 @@
   "summary": "The scoreboard sorted hive tests by name, so a late run counted as older than it was: trends, \"latest\" scores and comparisons used the wrong order. Now sorted by when they ran. True order: overall 86.6, then 73.0, then 78.0. The apprentice's latest score is 42.9 against its untrained base's 63.1 (too few questions to call it a real difference).",
   "by": "claude",
   "at": "2026-12-12T19:53:50Z"
+ },
+ {
+  "id": "Ncf556d19",
+  "kind": "update",
+  "title": "New: Hive health screen",
+  "summary": "Menu > Hive health shows everything the hive is doing and how it is going: training, research, lab, resources, keys and open problems, with a button that copies a full health report. The hive checks itself every 4 hours, and problems also appear here in yellow until fixed.",
+  "by": "claude",
+  "at": "2026-12-12T19:58:34Z"
  }
 ]
