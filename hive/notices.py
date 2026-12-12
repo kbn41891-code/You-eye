@@ -118,7 +118,15 @@ def sync(ledger=None, probe: dict | None = None, *, path: Path | None = None, no
     """Runner pass: resolve notices whose check now passes, and record new notices and resolutions in the ledger."""
     items = load(path)
     out = {"resolved": [], "recorded": 0}
+    # The ledger decides what is already recorded: a runner commit of this file can be lost in a merge, and a notice
+    # must never be recorded twice.
+    found = {e.data.get("notice"): e.id for e in ledger.entries("audit_finding")} if ledger is not None else {}
+    solved = {e.data.get("notice"): e.id for e in ledger.entries("solution")} if ledger is not None else {}
     for n in items:
+        if not n.get("ledger_id") and n["id"] in found:
+            n["ledger_id"] = found[n["id"]]
+        if n.get("resolved") and not n["resolved"].get("ledger_id") and n["id"] in solved:
+            n["resolved"]["ledger_id"] = solved[n["id"]]
         rw = n.get("resolve_when") or {}
         if is_open(n) and rw.get("probe") and (probe or {}).get(rw["probe"]) == "ok":
             n["resolved"] = {"at": _now_iso(now), "how": f"checked by the runner: {rw['probe']} now works"}

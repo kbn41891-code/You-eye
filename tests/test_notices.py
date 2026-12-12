@@ -43,3 +43,14 @@ def test_bad_kind_and_empty_text_are_refused():
         notices.add("gossip", "t", "s")
     with pytest.raises(ValueError):
         notices.add("update", "t", " ")
+
+
+def test_a_lost_file_update_never_records_a_notice_twice(tmp_path):
+    led = Ledger(tmp_path / "l.sqlite")
+    notices.add("update", "Once only", "recorded once")
+    before = notices.FILE.read_text()
+    notices.sync(led)
+    notices.FILE.write_text(before)          # the runner's commit of the file was lost
+    assert notices.sync(led)["recorded"] == 0 and len(led.entries("audit_finding")) == 1
+    assert notices.load()[0]["ledger_id"]
+    led.close()
