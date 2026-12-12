@@ -83,12 +83,22 @@
    "why": "",
    "proposer": "",
    "stats": {
-    "visits": 0,
-    "screened": 0,
-    "scores": [],
-    "best": null,
+    "visits": 1,
+    "screened": 9,
+    "scores": [
+     5.0,
+     2.0,
+     3.0,
+     3.0,
+     6.0,
+     1.0,
+     3.0,
+     6.0,
+     4.0
+    ],
+    "best": 6.0,
     "candidates": 0,
-    "last_visit": 0.0
+    "last_visit": 1797104982.8903475
    }
   },
   {

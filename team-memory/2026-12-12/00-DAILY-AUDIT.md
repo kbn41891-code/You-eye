@@ -1,10 +1,10 @@
 # Daily audit: 2026-12-12
 
-Records active this day: **29** (started this day: 16)
+Records active this day: **31** (started this day: 18)
 
 | Type | Count |
 |---|---|
-| Work task | 29 |
+| Work task | 31 |
 
 ## Who did what
 
@@ -15,21 +15,21 @@ Records active this day: **29** (started this day: 16)
 | Qwen/Qwen2.5-Coder-7B-Instruct | author (individual): 1; checker: 5; worker (individual): 1 |
 | Qwen/Qwen3-4B | checker: 3; open_floor: 2; wrote the final version: 1 |
 | Qwen/Qwen3.5-9B | author (individual): 3; peer reviewer: 1; worker (individual): 5 |
-| gemini-3-flash-preview | author (individual): 1; checker: 12; open_floor: 1; peer reviewer: 8; worker (individual): 2; wrote the final version: 9 |
-| gemini-3.1-flash-lite | author (individual): 4; checker: 10; peer reviewer: 10; worker (individual): 6; wrote the final version: 2 |
-| gemini-3.1-flash-lite-preview | checker: 14; peer reviewer: 6; wrote the final version: 3 |
-| gemini-3.5-flash | checker: 8; open_floor: 3; peer reviewer: 3; worker (individual): 2; wrote the final version: 2 |
+| gemini-3-flash-preview | author (individual): 1; checker: 13; open_floor: 1; peer reviewer: 8; worker (individual): 2; wrote the final version: 10 |
+| gemini-3.1-flash-lite | author (individual): 4; checker: 11; peer reviewer: 11; worker (individual): 6; wrote the final version: 2 |
+| gemini-3.1-flash-lite-preview | checker: 15; open_floor: 1; peer reviewer: 6; wrote the final version: 3 |
+| gemini-3.5-flash | checker: 9; open_floor: 3; peer reviewer: 3; worker (individual): 2; wrote the final version: 2 |
 | gemini-3.5-flash-lite | checker: 16; worker (individual): 1 |
 | gemini-3.6-flash | checker: 6; wrote the final version: 1 |
 | gemini-3.7-flash | checker: 5; worker (individual): 1 |
-| gemini-3.8-flash | asked for this task: 3; checker: 6; peer reviewer: 5; worker (individual): 2 |
+| gemini-3.8-flash | asked for this task: 3; checker: 8; peer reviewer: 5; worker (individual): 2; wrote the final version: 1 |
 | gemini-flash-latest | checker: 3 |
 | gemini-flash-lite-latest | checker: 4 |
-| gemma-4-31b-it | author (individual): 6; checker: 3; peer reviewer: 2; worker (individual): 6; wrote the final version: 3 |
-| groq:openai/gpt-oss-120b | asked for this task: 1; author (individual): 8; checker: 11; peer reviewer: 7; worker (individual): 10; wrote the final version: 2 |
+| gemma-4-31b-it | author (individual): 8; checker: 3; peer reviewer: 2; worker (individual): 8; wrote the final version: 3 |
+| groq:openai/gpt-oss-120b | asked for this task: 3; author (individual): 8; checker: 11; peer reviewer: 9; worker (individual): 10; wrote the final version: 2 |
 | ibm-granite/granite-3.3-8b-instruct | open_floor: 3 |
 | ibm-granite/granite-4.0-h-micro | peer reviewer: 5 |
-| openrouter:nvidia/nemotron-3-ultra-550b-a55b:free | checker: 2; peer reviewer: 5 |
+| openrouter:nvidia/nemotron-3-ultra-550b-a55b:free | checker: 2; peer reviewer: 6 |
 | the work feeder (hive) | asked for this task: 22 |
 
 ## Every record active this day
@@ -58,10 +58,12 @@ Records active this day: **29** (started this day: 16)
 | 20 | work-28 | Work task | Find the cause and a fix: Activation failed Qwen/Qwen2.5-Coder-7B-Instruct: ValueError: Failed to load model from fi | open | [work-0028-find-the-cause-and-a-fix-activation-failed-qwen.md](work-0028-find-the-cause-and-a-fix-activation-failed-qwen.md) |
 | 21 | work-29 | Work task | Find the cause and a fix: Activation failed mistralai/Mamba-Codestral-7B-v0.1: no trusted GGUF build found | open | [work-0029-find-the-cause-and-a-fix-activation-failed-mistr.md](work-0029-find-the-cause-and-a-fix-activation-failed-mistr.md) |
 | 22 | work-3 | Work task | Design an always-on hive worker on free compute | approved (final version by gemini-3.1-flash-lite) | [work-0003-design-an-always-on-hive-worker-on-free-compute.md](../2026-12-11/work-0003-design-an-always-on-hive-worker-on-free-compute.md) |
-| 23 | work-30 | Work task | Automated Pre‑flight Model Activation Validator | open | [work-0030-automated-pre-flight-model-activation-validator.md](work-0030-automated-pre-flight-model-activation-validator.md) |
-| 24 | work-4 | Work task | Find the cause and a fix: Z-Image-Turbo on Kaggle T4: bfloat16 runs out of GPU memory (768 and 512 px); fp16 gave bl | approved (final version by gemini-3.1-flash-lite) | [work-0004-find-the-cause-and-a-fix-z-image-turbo-on-kaggle.md](../2026-12-11/work-0004-find-the-cause-and-a-fix-z-image-turbo-on-kaggle.md) |
-| 25 | work-5 | Work task | Find the cause and a fix: BADE #1: integration failure foundation:B+top:B | approved (final version by groq:openai/gpt-oss-120b) | [work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md](../2026-12-11/work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md) |
-| 26 | work-6 | Work task | Check the fix that lets Manus read long material (attached as a file) | approved (final version by gemini-3.1-flash-lite-preview) | [work-0006-check-the-fix-that-lets-manus-read-long-material.md](../2026-12-11/work-0006-check-the-fix-that-lets-manus-read-long-material.md) |
-| 27 | work-7 | Work task | Measure each free model's real request limits | approved (final version by gemini-3-flash-preview) | [work-0007-measure-each-free-model-s-real-request-limits.md](../2026-12-11/work-0007-measure-each-free-model-s-real-request-limits.md) |
-| 28 | work-8 | Work task | Write a held-out test set for the hive's own trained model | approved (final version by gemini-3.5-flash) | [work-0008-write-a-held-out-test-set-for-the-hive-s-own-tra.md](../2026-12-11/work-0008-write-a-held-out-test-set-for-the-hive-s-own-tra.md) |
-| 29 | work-9 | Work task | Find training data the hive may legally use to keep training | approved (final version by gemini-3-flash-preview) | [work-0009-find-training-data-the-hive-may-legally-use-to-k.md](../2026-12-11/work-0009-find-training-data-the-hive-may-legally-use-to-k.md) |
+| 23 | work-30 | Work task | Automated Pre‑flight Model Activation Validator | awaiting_approval (final version by gemini-3.8-flash) | [work-0030-automated-pre-flight-model-activation-validator.md](work-0030-automated-pre-flight-model-activation-validator.md) |
+| 24 | work-31 | Work task | Automated Clock & Time Sync Validator for Relay Connections | awaiting_approval (final version by gemini-3-flash-preview) | [work-0031-automated-clock-time-sync-validator-for-relay-co.md](work-0031-automated-clock-time-sync-validator-for-relay-co.md) |
+| 25 | work-32 | Work task | Model Activation Failure Knowledge Base | open | [work-0032-model-activation-failure-knowledge-base.md](work-0032-model-activation-failure-knowledge-base.md) |
+| 26 | work-4 | Work task | Find the cause and a fix: Z-Image-Turbo on Kaggle T4: bfloat16 runs out of GPU memory (768 and 512 px); fp16 gave bl | approved (final version by gemini-3.1-flash-lite) | [work-0004-find-the-cause-and-a-fix-z-image-turbo-on-kaggle.md](../2026-12-11/work-0004-find-the-cause-and-a-fix-z-image-turbo-on-kaggle.md) |
+| 27 | work-5 | Work task | Find the cause and a fix: BADE #1: integration failure foundation:B+top:B | approved (final version by groq:openai/gpt-oss-120b) | [work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md](../2026-12-11/work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md) |
+| 28 | work-6 | Work task | Check the fix that lets Manus read long material (attached as a file) | approved (final version by gemini-3.1-flash-lite-preview) | [work-0006-check-the-fix-that-lets-manus-read-long-material.md](../2026-12-11/work-0006-check-the-fix-that-lets-manus-read-long-material.md) |
+| 29 | work-7 | Work task | Measure each free model's real request limits | approved (final version by gemini-3-flash-preview) | [work-0007-measure-each-free-model-s-real-request-limits.md](../2026-12-11/work-0007-measure-each-free-model-s-real-request-limits.md) |
+| 30 | work-8 | Work task | Write a held-out test set for the hive's own trained model | approved (final version by gemini-3.5-flash) | [work-0008-write-a-held-out-test-set-for-the-hive-s-own-tra.md](../2026-12-11/work-0008-write-a-held-out-test-set-for-the-hive-s-own-tra.md) |
+| 31 | work-9 | Work task | Find training data the hive may legally use to keep training | approved (final version by gemini-3-flash-preview) | [work-0009-find-training-data-the-hive-may-legally-use-to-k.md](../2026-12-11/work-0009-find-training-data-the-hive-may-legally-use-to-k.md) |

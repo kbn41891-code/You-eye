@@ -1,0 +1,16 @@
+{
+ "id": 32,
+ "title": "Model Activation Failure Knowledge Base",
+ "brief": "Analyze all logged activation failures (e.g., Qwen, Mamba‑Codestral, Phi‑4, etc.), categorize root causes (missing GGUF, OOM, CUDA build flags, trust issues), and produce a structured markdown KB with reproducible pre‑flight checks and remediation steps. Include a checklist that can be run automatically before each activation. Success is measured by a ≥50 % drop in activation‑failure tickets over the next week.\n\nWhy (from groq:openai/gpt-oss-120b): Repeated activation failures waste compute and delay work. A documented, reusable knowledge base will speed up recovery and improve overall task throughput.",
+ "division": "writing",
+ "files": [],
+ "state": "open",
+ "added_by": "groq:openai/gpt-oss-120b",
+ "created": "2026-12-12T19:38:16Z",
+ "attempts": [],
+ "reviews": [],
+ "history": [],
+ "ledger_id": 764,
+ "priority": 7,
+ "source": "proposed:model-activation-failure-knowledge-base"
+}
