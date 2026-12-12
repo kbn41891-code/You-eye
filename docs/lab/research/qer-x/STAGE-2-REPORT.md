@@ -288,3 +288,50 @@ list parts with current prices from free sources for the creator to approve; not
 5. Material choices including quartz (hive task `qerx-materials`).
 6. Bayesian, particle-swarm and gradient optimisers, and an uncertainty study for every nonlinear result.
 7. The other divisions' independent hypotheses (hive tasks `qerx-div-a` ... `qerx-div-h`).
+
+## Appendix A. Materials: mercury, ferrofluid, liquid metals, nitinol and mixtures (creator's question)
+
+Asked on 12 December: would mercury, ferrofluid, a mix of both, other more "reactive" materials, or nitinol
+nanoparticles in a fluid change the results? Hypotheses G-H6 to G-H9 were written into the ledger and committed
+(`95b3c40`) before any materials run. Code: `lab/qerx/materials.py`; rerun: `python -m lab.qerx materials`;
+raw results: `results/materials.json`.
+
+**What a material can change, and nothing else** (from the ceiling in Section 13): (1) how much mass fits in the
+same space, (2) how much motion is lost as heat, (3) how the energy is collected (a magnetic or conductive liquid
+can itself be the transducer), (4) how cheaply the device can be retuned (the adaptive route).
+
+### A.1 Properties (handbook values, rounded)
+
+| Material | Density (g/cm³) | Magnetic | Conducts electricity | Hazard | What it could do here |
+|---|---|---|---|---|---|
+| Steel (reference) | 7.85 | yes | yes | none | the 10 g reference mass |
+| Tungsten | 19.3 | no | yes | dust | densest common safe metal: more mass in the same space |
+| Mercury | 13.5 | no | yes (1.0 MS/m) | **high**: toxic vapour, restricted by the Minamata Convention | dense liquid; can slosh; conductive, so it can harvest moving through a magnet |
+| Galinstan (gallium-indium-tin) | 6.4 | no | yes (3.5 MS/m) | low (corrodes aluminium) | the safe liquid-metal substitute for mercury |
+| Ferrofluid (iron-oxide nanoparticles in oil) | ~1.2 | yes (superparamagnetic) | no | low | light; magnetic, so sloshing changes a coil's flux; also a low-friction magnetic bearing |
+| Water | 1.0 | no | no | none | control case |
+| Nitinol (nickel-titanium) | 6.45 | no (paramagnetic) | yes | nickel allergy | a spring whose stiffness changes about 2x between cold and warm phases: a tuning element |
+
+### A.2 Published evidence (each source checked 12 December 2026)
+
+| Finding | Source | Status |
+|---|---|---|
+| Ferrofluid as a lubricant in an electromagnetic harvester: +4.4 % power (493 µW), and power fell 1 % instead of 60 % after 93,600 cycles | Chae et al., Micromachines 8, 288 (2017), doi:10.3390/mi8100288 | **[published]** |
+| Ferrofluid lubricant: +8 % voltage (71 µW) | Chae, J. Phys. Conf. Ser. 476, 012013 (2013), doi:10.1088/1742-6596/476/1/012013 | **[published]** |
+| Ferrofluid sloshing harvester: power rises with the fluid's magnetisation, but a stronger field lowers it (the fluid thickens) | Rajňák et al., Sci. Rep. (2025), doi:10.1038/s41598-025-12490-w | **[published]** |
+| Ferrofluid sloshing harvester at 1 m/s² | Anand & Gould, Fluids 6, 295 (2021), doi:10.3390/fluids6080295 | **[theory]** (numerical) |
+| Sloshing liquid-metal mass: 6.5x wider band for a 9.6 % drop in peak power | Jackson & Stam, Sens. Actuators A (2018), doi:10.1016/j.sna.2018.10.010 | **[published]** |
+| Ferrofluid-embedded mass | Jackson, Microsyst. Technol. (2020), doi:10.1007/s00542-020-04756-2 | **[published]** |
+| Liquid-metal tunable vibration absorber | Guo & Zheng, MSSP (2023), doi:10.1016/j.ymssp.2023.110137 | **[published]** |
+| Reverse electrowetting with liquid-metal droplets: up to 10³ W/m² | Krupenkin & Taylor, Nat. Commun. 2, 448 (2011), doi:10.1038/ncomms1454 | **[published]** |
+| Magnetic mercury (iron particles in mercury) was made decades ago | OSTI report (1986); J. Electrochem. Soc. (1961), doi:10.1149/1.2427972 | **[published]** |
+| Gallium-based magnetic fluid with iron or nickel particles | Int. J. Mod. Phys. B (2005), doi:10.1142/s0217979205030402; J. Korean Phys. Soc. (2015), doi:10.3938/jkps.66.282 | **[published]** |
+| Gallium alloys: low toxicity, near-zero vapour pressure | Annu. Rev. Mater. Res. (2021), doi:10.1146/annurev-matsci-080819-125403 | **[published]** |
+| Nitinol's shape-memory transformation weakens and shifts in grains of about 50-150 nm | Smart Mater. Struct. 24, 072001 (2015), doi:10.1088/0964-1726/24/7/072001; EPL (2005), doi:10.1209/epl/i2005-10061-y | **[published]** |
+| Nitinol tunes a resonance by about 21 % | Discover Mech. Eng. (2026), doi:10.1007/s44245-026-00369-7 | **[published]** |
+| Ni-Mn-Ga (magnetic shape-memory) foams: ~10 % strain driven by a magnetic field | Nature Materials 8, 863 (2009), doi:10.1038/nmat2527 | **[published]** |
+| Magnetic shape-memory alloy harvesting | J. Phys. D (2019), doi:10.1088/1361-6463/aafe99 | **[published]** |
+| Magnetorheological elastomer tunes a harvester's frequency with a magnet | (2014), doi:10.1155/2014/147421 | **[published]** |
+| Review of magnetostrictive harvesting | Smart Mater. Struct. (2017), doi:10.1088/1361-665x/aa8347 | **[published]** |
+
+MATERIALS_RESULTS_PLACEHOLDER
