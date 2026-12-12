@@ -339,7 +339,7 @@
   },
   "call": "broken: the merged model's answers were unreadable while its parents' were fine; trial stopped"
  },
- "lesson": "The three parents were fine-tuned from three different base models (Qwen2.5-1.5B, Qwen2.5-Math-1.5B, Qwen2.5-Coder-1.5B, as their model cards state). A TIES merge adds up each parent's change from ONE base; changes measured from different bases do not add up, and the result produced repeated fragments ('ro ro roex'). The lab now refuses any merge whose parents are not stated by their makers to come from the same base, and stops a trial at once when the merged model's output is unreadable.",
+ "lesson": "The three parents were fine-tuned from three different base models (Qwen2.5-1.5B, Qwen2.5-Math-1.5B, Qwen2.5-Coder-1.5B, as their model cards state). A TIES merge adds up each parent's change from ONE base; changes measured from different bases do not add up, and the result produced repeated fragments ('ro ro roex'). The lab now refuses any merge whose parents are not stated by their makers to come from the same base, and stops a trial at once when the merged model's output is unreadable. Found 2026-12-12: this job also ran the merge with the base model's tokenizer and chat format; that may have added to the problem, but 'ro ro roex' fragments are more than a reply that fails to stop, and the parents come from three different bases, so the family stays retired.",
  "lineage": {
   "Qwen/Qwen2.5-1.5B-Instruct": {
    "base": "Qwen/Qwen2.5-1.5B",

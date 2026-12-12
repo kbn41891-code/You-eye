@@ -178,3 +178,25 @@ def test_worse_merge_is_retired(tmp_path, monkeypatch):
 def test_hive_cannot_seat_or_change_lab():
     from hive import upgrades
     assert "hive/lab.py" in upgrades.PROTECTED
+
+
+def test_job_uses_main_parents_tokenizer_and_stops_at_family_end_tokens(tmp_path):
+    exp = lab.plan_next(BOARD, tmp_path)
+    main = max(exp["parents"], key=lambda p: p["weight"])["repo"]
+    assert lab.chat_parent(exp) == main
+    code = lab.job_code(exp, lab.session_items(7), 7)
+    compile(code, "job", "exec")                                   # the %-formatted job is valid Python
+    spec = json.loads(eval(code.split("S = json.loads(")[1].split(")\nres =")[0]))
+    assert spec["chat_parent"] == main and "<|im_end|>" in spec["end_tokens"]
+    assert "logits_processor=stop" in code and 'S.get("chat_parent")' in code
+
+
+def test_void_session_is_kept_but_not_counted(tmp_path):
+    exp = lab.plan_next(BOARD, tmp_path)
+    exp["status"] = "on trial"
+    exp["sessions"] = [{"at": "2026-12-12T19:00:00+00:00", "void": "pipeline fault", "graded": {"merged": {
+        "skills": {"reasoning": [0, 6]}, "trust": {"right": 0, "asked": 8, "consistent": 0, "repeats": 4}}}}]
+    assert lab.verdict(exp)["sessions"] == 0 and lab.session_due(exp)
+    lab.save(exp, tmp_path)
+    assert lab.measured(tmp_path)["parents"] == {}
+    assert "VOID (not counted): pipeline fault" in lab.notebook(tmp_path)

@@ -188,7 +188,7 @@ def measured(store: Path = STORE) -> dict:
     par: dict[str, dict] = {}
     meth: dict[str, list] = {}
     for e in experiments(store):
-        for s in e.get("sessions", []):
+        for s in counted(e):
             for repo, sc in (s.get("graded") or {}).items():
                 if repo == "merged":
                     continue
@@ -288,7 +288,7 @@ def session_items(seed: int) -> list[dict]:
 JOB = r"""
 # You-eye AI lab trial session (hive/lab.py). Free Kaggle CPU machine. Builds the merge, converts the new model and
 # its parents the same way, and records their answers. Grading is done elsewhere: no answers are in this job.
-import hashlib, json, os, subprocess, sys, time, traceback
+import hashlib, json, os, shutil, subprocess, sys, time, traceback
 S = json.loads(%(spec)r)
 res = {"replies": {}, "sha256": {}, "timings": {}, "errors": [], "spec_id": S["id"]}
 def sh(cmd, **k):
@@ -308,6 +308,15 @@ try:
         paths[repo] = snapshot_download(repo, allow_patterns=["*.json", "*.safetensors", "*.txt", "*.model", "*.jinja"])
     res["timings"]["download_s"] = round(time.time() - t0)
     sh(f"mergekit-yaml /tmp/m/config.yml /tmp/m/merged --copy-tokenizer --lazy-unpickle --random-seed {S['seed']}")
+    # --copy-tokenizer takes the BASE model's tokenizer and chat format, while each parent is run with its own: an
+    # unfair test (lab-002's first session: the merged model never stopped). The merged model mostly inherits its
+    # main parent's behaviour, so it gets that parent's tokenizer, end token and chat format.
+    chat = S.get("chat_parent")
+    if chat:
+        for fn in ("tokenizer.json", "tokenizer_config.json", "special_tokens_map.json", "generation_config.json",
+                   "vocab.json", "merges.txt"):
+            if os.path.exists(os.path.join(paths[chat], fn)):
+                shutil.copy(os.path.join(paths[chat], fn), os.path.join("/tmp/m/merged", fn))
     res["timings"]["merge_s"] = round(time.time() - t0)
     gguf = {}
     for name, src in [("merged", "/tmp/m/merged")] + [(r, paths[r]) for r in S["parents"]]:
@@ -321,17 +330,33 @@ try:
                 h.update(b)
         res["sha256"][name] = h.hexdigest()
     res["timings"]["convert_s"] = round(time.time() - t0)
-    from llama_cpp import Llama
+    from llama_cpp import Llama, LogitsProcessorList
     for name, path in gguf.items():
         t = time.time()
         llm = Llama(model_path=path, n_ctx=4096, n_threads=os.cpu_count(), verbose=False, seed=S["seed"],
                     n_gpu_layers=-1 if S["gpu"] else 0)
+        # every model in the family stops at any of the family's end-of-reply tokens, whatever its file says
+        ends = set()
+        for tok in S.get("end_tokens", []):
+            ids = llm.tokenize(tok.encode(), add_bos=False, special=True)
+            if len(ids) == 1:
+                ends.add(int(ids[0]))
+        eos = int(llm.token_eos())
+        res.setdefault("end_token_ids", {})[name] = {"eos": eos, "family": sorted(ends)}
+
+        def force_end(ids, scores, ends=ends, eos=eos):   # after any family end token, the file's own end comes next
+            if len(ids) and int(ids[-1]) in ends and int(ids[-1]) != eos:
+                scores[:] = -float("inf")
+                scores[eos] = 0.0
+            return scores
+        stop = LogitsProcessorList([force_end])
         out = {}
         for q in S["questions"]:
             try:
                 r = llm.create_chat_completion(messages=[{"role": "system", "content": S["system"]},
                                                          {"role": "user", "content": q["prompt"]}],
-                                               max_tokens=S["max_tokens"], temperature=q["temperature"], seed=S["seed"])
+                                               max_tokens=S["max_tokens"], temperature=q["temperature"], seed=S["seed"],
+                                               logits_processor=stop)
                 out[q["id"]] = r["choices"][0]["message"]["content"]
             except Exception as e:
                 out[q["id"]] = {"error": f"{type(e).__name__}: {str(e)[:200]}"}
@@ -346,6 +371,19 @@ print(json.dumps({k: v for k, v in res.items() if k != "replies"})[:3000])
 """
 
 
+END_TOKENS = ["<|im_end|>", "<|endoftext|>", "<｜end▁of▁sentence｜>"]   # Qwen chat, Qwen base, DeepSeek-R1
+
+
+def chat_parent(exp: dict) -> str:
+    """The parent with the largest weight: the merged model mostly speaks its chat format."""
+    return max(exp["parents"], key=lambda p: p.get("weight", 0))["repo"]
+
+
+def counted(exp: dict) -> list[dict]:
+    """Sessions that count. A session spoiled by a fault in the lab's own pipeline is kept on record as void."""
+    return [s for s in exp.get("sessions", []) if not s.get("void")]
+
+
 def uses_gpu(exp: dict) -> bool:
     """Families of 4B and up answer too slowly on Kaggle's CPU; they use its free weekly GPU hours instead."""
     return FAMILIES[exp["family"]]["size_b"] >= 4
@@ -357,6 +395,7 @@ def job_code(exp: dict, items: list[dict], seed: int) -> str:
     spec = {"id": exp["id"], "config": merge_config(exp), "parents": [p["repo"] for p in exp["parents"]],
             "base": fam["base"] if exp["method"] in ("ties", "dare_ties") else None, "seed": seed % (2 ** 31),
             "system": SYSTEM, "max_tokens": fam["max_tokens"], "gpu": uses_gpu(exp),
+            "chat_parent": chat_parent(exp), "end_tokens": END_TOKENS,
             "questions": [{"id": it["id"], "prompt": it["prompt"], "temperature": 0.7 if it.get("repeat_of") else 0.0}
                           for it in items]}
     return JOB % {"spec": json.dumps(spec)}
@@ -456,7 +495,7 @@ def _z(k1, n1, k2, n2) -> float:
 
 
 def verdict(exp: dict) -> dict:
-    ok = [s for s in exp.get("sessions", []) if s.get("graded") and "merged" in s["graded"]]
+    ok = [s for s in counted(exp) if s.get("graded") and "merged" in s["graded"]]
     days = sorted({s["at"][:10] for s in ok})
     span = (dt.date.fromisoformat(days[-1]) - dt.date.fromisoformat(days[0])).days if days else 0
     final = len(ok) >= TRIAL_SESSIONS and span >= TRIAL_DAYS - 1
@@ -565,7 +604,7 @@ def collect(store: Path = STORE, kaggle=None) -> dict | None:
         sess["timings"] = result.get("timings")
         sess["unreadable"] = {m: round(unreadable(r), 2) for m, r in result["replies"].items()}
         sess["merged_samples"] = [str(t)[:300] for t in list(result["replies"].get("merged", {}).values())[:3]]
-        prev = [s.get("sha256", {}).get("merged") for s in exp["sessions"] if s.get("sha256")]
+        prev = [s.get("sha256", {}).get("merged") for s in counted(exp) if s.get("sha256")]
         sess["same_model_as_before"] = (not prev) or prev[0] == (result.get("sha256") or {}).get("merged")
     sess["errors"] = (result or {}).get("errors") or ([] if result else ["no result.json"])
     exp["sessions"].append(sess)
@@ -577,7 +616,7 @@ def collect(store: Path = STORE, kaggle=None) -> dict | None:
                                   "trial stopped (no point testing it for five days)")
     elif exp["verdict"]["final"]:
         exp["status"] = "recommended" if exp["verdict"]["call"].startswith("RECOMMENDED") else "finished"
-    elif sum(1 for s in exp["sessions"] if not s.get("graded")) >= 3:
+    elif sum(1 for s in counted(exp) if not s.get("graded")) >= 3:
         exp["status"] = "failed to build"
     save(exp, store)
     (store / "pending.json").unlink(missing_ok=True)
@@ -585,9 +624,9 @@ def collect(store: Path = STORE, kaggle=None) -> dict | None:
 
 
 def session_due(exp: dict) -> bool:
-    if not exp["sessions"]:
+    if not counted(exp):
         return True
-    last = dt.datetime.fromisoformat(exp["sessions"][-1]["at"])
+    last = dt.datetime.fromisoformat(counted(exp)[-1]["at"])
     return _now() - last >= dt.timedelta(hours=SESSION_GAP_H)
 
 
@@ -623,6 +662,10 @@ def step(*, store: Path = STORE, board: dict | None = None, kaggle=None, fetch=N
 
 
 # ---- the lab notebook -------------------------------------------------------------------------------------------
+def _dash(x) -> str:
+    return "-" if x is None else str(x)
+
+
 def notebook(store: Path = STORE) -> str:
     exps = experiments(store)
     L = ["# The hive's AI lab notebook", "",
@@ -637,8 +680,11 @@ def notebook(store: Path = STORE) -> str:
         bp = (v.get("parents") or {}).get(v.get("best_parent") or "", {})
         L.append(f"| {e['id']} | {e['family']} | {e['method']} | "
                  + ", ".join(f"{p['repo'].split('/')[-1]} ({p['weight']})" for p in e["parents"])
-                 + f" | {e['status']} | {len(e['sessions'])} | {m.get('score', '-')} | "
-                 f"{(v.get('best_parent') or '-').split('/')[-1]} {bp.get('score', '-')} | {m.get('trust', '-')} | {v.get('call', '-')} |")
+                 + f" | {e['status']} | {len(counted(e))}" + (f" (+{len(e['sessions']) - len(counted(e))} void)"
+                                                             if len(counted(e)) < len(e["sessions"]) else "")
+                 + f" | {_dash(m.get('score'))} | "
+                 + (f"{v['best_parent'].split('/')[-1]} {_dash(bp.get('score'))}" if v.get("sessions") else "-")
+                 + f" | {_dash(m.get('trust'))} | {v.get('call', '-')} |")
     for e in exps:
         L += ["", f"## {e['id']}", "", f"**Why this combination:** {e['reasoning']}", "",
               "Merge recipe (mergekit):", "", "```yaml", merge_config(e).rstrip(), "```"]
@@ -660,6 +706,9 @@ def notebook(store: Path = STORE) -> str:
                   f"{(v.get('merged') or {}).get('trust', '-')}; parents: "
                   + ", ".join(f"{r.split('/')[-1]} {p.get('trust', '-')}" for r, p in v["parents"].items())]
         for s in e["sessions"]:
+            if s.get("void"):
+                L.append(f"- Session {s['at'][:16]}: VOID (not counted): {s['void']}")
+                continue
             L.append(f"- Session {s['at'][:16]}: Kaggle {s.get('kaggle_status')}; "
                      + ("graded" if s.get("graded") else "not graded: " + "; ".join(s.get("errors") or ["?"])[:300])
                      + ("" if s.get("same_model_as_before", True) else " (WARNING: the merged file differed from session 1)"))
