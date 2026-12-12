@@ -351,16 +351,26 @@ def run(*, ledger=None, store: Path = STORE, cooldown: Path = COOLDOWN, ms: list
 
 def decide(tid: int, approve: bool, by: str, note: str, *, final_text: str | None = None, ledger=None,
            store: Path = STORE, without_manus: str = "", reviews_store: Path | None = None) -> dict:
-    """Claude or the creator approves (optionally with an improved final text) or denies a finished task."""
-    if by not in ("claude", "creator"):
-        raise ValueError("only Claude or the creator approve or deny hive work")
+    """Claude or the creator approves (optionally with an improved final text) or denies a finished task. "hive"
+    may too, but only on a final review that Manus and verified sources settled without Claude (manus_duty.py)."""
+    if by not in ("claude", "creator", "hive"):
+        raise ValueError("only Claude, the creator, or a settled review by Manus and verified sources decide hive work")
     if not note.strip():
         raise ValueError("a decision needs a note")
     task = load(tid, store)
     if task["state"] != "awaiting_approval":
         raise ValueError(f"task #{tid} is {task['state']}")
     from . import final_review
-    if approve and by != "creator":   # Claude and Manus check the final work together first (hive/final_review.py)
+    if by == "hive":   # no Claude: only a review settled by Manus and verified sources (either way) counts
+        rs = [r for r in final_review.all_reviews(reviews_store or final_review.STORE) if r["subject"] == f"work:{tid}"]
+        last = rs[-1] if rs else None
+        if not (last and last.get("mode") == "autonomous" and last["state"] == "settled"
+                and last["outcome"] == ("approve" if approve else "deny")):
+            raise PermissionError(f"task #{tid}: no final review settled {'approve' if approve else 'deny'} by Manus "
+                                  "and verified sources")
+        task["final_review"] = {"final_review": last["id"], "with": "manus and verified sources",
+                                "voices": [t["who"] for t in last["turns"]]}
+    elif approve and by != "creator":   # Claude and Manus check the final work together first (hive/final_review.py)
         task["final_review"] = final_review.clearance(f"work:{tid}", without_manus=without_manus,
                                                       store=reviews_store or final_review.STORE)
     elif by == "creator":   # the creator's decision is final; record whether Claude and Manus had checked it

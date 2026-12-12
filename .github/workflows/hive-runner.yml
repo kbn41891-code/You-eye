@@ -6,7 +6,8 @@
 #
 # Keys come from the repository's Actions secrets (Settings > Secrets and variables > Actions).
 # They are never written to files or logs. Required: HF_TOKEN (write access; holds the backups and the
-# writer lock), GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY. Optional: MANUS_API_KEY,
+# writer lock), GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY. MANUS_API_KEY (needed for Manus to work on its own:
+# hive/manus_duty.py),
 # KAGGLE_API_TOKEN (reads GPU-hour figures; starts the AI lab's free trial jobs, hive/lab.py, never paid ones).
 name: hive-runner
 
@@ -17,6 +18,7 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: hive-runner
@@ -51,6 +53,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           MANUS_API_KEY: ${{ secrets.MANUS_API_KEY }}
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          GH_TOKEN: ${{ github.token }}   # read-only use: workflow run lists for Manus's independent audit
           YOUEYE_REMOTE: hf
         run: python -m hive.runner once --minutes 15
 
@@ -60,6 +63,7 @@ jobs:
           git config user.name "hive-runner"
           git config user.email "hive-runner@users.noreply.github.com"
           git add registry team-memory docs/lab
+          if [ -d docs/audit/manus ]; then git add docs/audit/manus; fi
           if git diff --cached --quiet; then echo "nothing to save"; exit 0; fi
           git commit -m "Hive runner: work and resource updates"
           for i in 1 2 3; do

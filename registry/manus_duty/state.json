@@ -1,0 +1,14 @@
+{
+ "pending": null,
+ "last_audit": null,
+ "history": [
+  {
+   "kind": "audit",
+   "ts": "2026-12-12T01:33:00Z",
+   "manus_task": "E6fgqaL5CRJvtThAPBBv2q",
+   "result": "ran out of credits",
+   "credits": 55,
+   "report": "docs/audit/manus/2026-12-12/ATTEMPT-1.md"
+  }
+ ]
+}

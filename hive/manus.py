@@ -60,13 +60,18 @@ def allowance(c: dict, now: float | None = None) -> int:
 TEXT_LIMIT = 15000   # Manus caps message text at about 5,000 tokens (docs: task.create); file parts do not count
 
 
-def message_content(prompt: str):
+def message_content(prompt: str, files: list[tuple[str, str, bytes]] | None = None):
     """Short prompts go as plain text. Longer ones are never cut: the complete material goes as an attached file
     (inline file_data, up to 20 MB; docs: open.manus.ai/docs/v2/task.create, ContentPart "File") with a short
     text part that says so, and repeats the start so the task is clear even before the file is opened."""
+    import base64
+    if files:  # extra attachments (name, mime type, bytes), e.g. a snapshot zip for an independent audit
+        parts = message_content(prompt)
+        parts = [{"type": "text", "text": parts}] if isinstance(parts, str) else parts
+        return parts + [{"type": "file", "file_data": f"data:{mime};base64,{base64.b64encode(b).decode()}",
+                         "filename": name, "mime_type": mime} for name, mime, b in files]
     if len(prompt) <= TEXT_LIMIT:
         return prompt
-    import base64
     data = base64.b64encode(prompt.encode()).decode()
     intro = (f"The COMPLETE task and material are in the attached file material.md ({len(prompt):,} characters). "
              "Nothing in it is cut: read ALL of it before answering, and answer in text in this reply.\n\n"
@@ -167,11 +172,12 @@ class Manus:
             return False
 
     # ---- work -----------------------------------------------------------------------------
-    def run(self, prompt: str, profile: str = "standard", wait_s: float = 1800, poll_s: float = 15) -> dict:
+    def run(self, prompt: str, profile: str = "standard", wait_s: float = 1800, poll_s: float = 15,
+            files: list[tuple[str, str, bytes]] | None = None) -> dict:
         with self._lock:  # one Manus task at a time: the daily share is checked against what is really spent
-            return self._run(prompt, profile, wait_s, poll_s)
+            return self._run(prompt, profile, wait_s, poll_s, files)
 
-    def _run(self, prompt, profile, wait_s, poll_s) -> dict:
+    def _run(self, prompt, profile, wait_s, poll_s, files=None) -> dict:
         if profile not in PROFILES:
             raise SpendingGuard(f"profile not allowed: {profile}")
         try:
@@ -179,7 +185,7 @@ class Manus:
         except SpendingGuard as e:
             self._log("refused task", reason=str(e))
             raise
-        t = self.call("/v2/task.create", {"message": {"content": message_content(prompt)}, "agent_profile": profile,
+        t = self.call("/v2/task.create", {"message": {"content": message_content(prompt, files)}, "agent_profile": profile,
                                           "share_visibility": "private", "hide_in_task_list": False})
         tid, end, task = t["task_id"], time.time() + wait_s, {}
         while time.time() < end:
@@ -201,6 +207,43 @@ class Manus:
                   free_before=out["free_before"], free_after=out["free_after"])
         return out
 
+
+    # ---- non-blocking use (the scheduled runner may not wait 30 minutes): start now, collect on a later pass ----
+    def start(self, prompt: str, profile: str = "standard", files=None) -> dict:
+        """Create a task under the same guard as run() and return at once. Pair with collect()."""
+        if profile not in PROFILES:
+            raise SpendingGuard(f"profile not allowed: {profile}")
+        with self._lock:
+            try:
+                before = self.check()
+            except SpendingGuard as e:
+                self._log("refused task", reason=str(e))
+                raise
+            t = self.call("/v2/task.create", {"message": {"content": message_content(prompt, files)},
+                                              "agent_profile": profile, "share_visibility": "private",
+                                              "hide_in_task_list": False})
+            self._log(f"task {t['task_id']} started", ok=True, task_id=t["task_id"], profile=profile)
+            return {"task_id": t["task_id"], "free_before": free_credits(before), "started": time.time()}
+
+    def collect(self, task_id: str) -> dict | None:
+        """None while the task is still running; otherwise its answer, with its credits recorded like run()."""
+        task = self.call("/v2/task.detail", query=f"task_id={task_id}")["task"]
+        if task.get("status") not in ("stopped", "error", "deleted", "waiting"):
+            return None
+        msgs = self.call("/v2/task.listMessages", query=f"task_id={task_id}")
+        self.credits()   # also runs the purchase tripwire
+        used = int(task.get("credit_usage") or 0)
+        with self._lock:
+            self.db.execute("INSERT INTO spend VALUES (?,?,?)", (time.strftime("%Y-%m-%d", time.gmtime()), task_id, used))
+            self.db.commit()
+        answer = next((m["assistant_message"]["content"] for m in msgs.get("messages", [])
+                       if m.get("type") == "assistant_message"), "")
+        quota = any(m.get("type") == "error_message" and (m.get("error_message") or {}).get("error_type") == "quota_limit"
+                    for m in msgs.get("messages", []))
+        self._log(f"task {task_id} {task.get('status')}, {used} credits" + (" (ran out of credits)" if quota else ""),
+                  ok=not quota, task_id=task_id, credits=used)
+        return {"task_id": task_id, "status": task.get("status"), "answer": answer, "credits_used": used,
+                "messages": msgs, "quota_limit": quota}
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m hive.manus")

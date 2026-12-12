@@ -170,7 +170,12 @@ def clearance(subject: str, *, without_manus: str = "", store: Path = STORE) -> 
     if last and last["state"] == "settled":
         if last["outcome"] != "approve":
             raise PermissionError(f"final review #{last['id']} settled on deny")
+        if last.get("mode") == "autonomous":
+            return {"final_review": last["id"], "with": "manus and verified sources",
+                    "voices": [t["who"] for t in last["turns"]]}
         return {"final_review": last["id"], "with": "manus"}
+    if last and last["state"] in ("waiting_for_manus", "not_enough_sources"):
+        raise PermissionError(f"final review #{last['id']} is {last['state'].replace('_', ' ')}")
     if last and last["state"] == "escalated":
         raise PermissionError(f"final review #{last['id']} is escalated to the creator: Claude and Manus disagree")
     if last and last["state"] == "debating":
@@ -178,6 +183,53 @@ def clearance(subject: str, *, without_manus: str = "", store: Path = STORE) -> 
     if without_manus.strip() and (last is None or last["state"] == "manus_unavailable"):
         return {"final_review": last["id"] if last else None, "with": "claude alone", "reason": without_manus}
     raise PermissionError(f"{subject} needs a final review with Manus first (python -m hive.final_review open ...)")
+
+
+# ---- without Claude (the creator, 2026-12-12: do not rely on Claude alone) ---------------------------------------
+# Manus and the sources that passed hive/reliability.py check the work independently; nobody sees another's
+# verdict first. All approve: settled approve. All deny: settled deny. Anything else: escalated to the creator.
+MIN_SOURCES = 2
+
+
+def open_autonomous(subject: str, material: str, source_turns: list[dict], *, ledger=None,
+                    store: Path = STORE) -> dict:
+    rid = max([x["id"] for x in all_reviews(store)] or [0]) + 1
+    voices = [t for t in source_turns if t["verdict"] not in ("unavailable", "unclear")]
+    r = {"id": rid, "subject": subject, "material": material[:MAX_MATERIAL], "round": 1, "created": _ts(),
+         "mode": "autonomous", "turns": list(source_turns),
+         "state": "waiting_for_manus" if len(voices) >= MIN_SOURCES else "not_enough_sources"}
+    _save(r, store)
+    if ledger is not None:
+        ledger.add("note", f"Final review #{rid} of {subject} without Claude: {r['state'].replace('_', ' ')}",
+                   body="\n\n".join(f"{t['who']} ({t['verdict']}): {t['notes']}" for t in r["turns"])[-8000:],
+                   division="qa", actor="manus-duty", actor_type="system", data={"final_review": rid, "mode": "autonomous"})
+    return r
+
+
+def settle_autonomous(rid: int, manus_turn: dict, *, ledger=None, store: Path = STORE) -> dict:
+    r = load(rid, store)
+    if r.get("mode") != "autonomous" or r["state"] != "waiting_for_manus":
+        raise ValueError(f"review #{rid} is not waiting for Manus")
+    r["turns"].append(manus_turn)
+    voices = [t for t in r["turns"] if t["verdict"] not in ("unavailable", "unclear")]
+    if manus_turn["verdict"] in ("unavailable", "unclear"):
+        r["state"] = "manus_unavailable"
+    elif all(t["verdict"] == "approve" for t in voices):
+        r.update(state="settled", outcome="approve")
+    elif all(t["verdict"] in ("deny", "changes") for t in voices):
+        r.update(state="settled", outcome="deny")
+    else:
+        r["state"] = "escalated"
+    r["settled"] = _ts()
+    _save(r, store)
+    if ledger is not None:
+        ledger.add("decision" if r["state"] == "settled" else "disagreement" if r["state"] == "escalated" else "note",
+                   f"Final review #{rid} of {r['subject']} without Claude: {r['state']}"
+                   + (f" ({r['outcome']})" if r.get("outcome") else ""),
+                   body="\n\n".join(f"{t['who']} ({t['verdict']}): {t['notes']}" for t in r["turns"])[-8000:],
+                   division="qa", actor="manus-duty", actor_type="system",
+                   data={"final_review": rid, "mode": "autonomous", "state": r["state"]})
+    return r
 
 
 SENIOR_SYSTEM = MANUS_SYSTEM.replace("weigh Claude's view: say where you agree and where you do not, with reasons",
