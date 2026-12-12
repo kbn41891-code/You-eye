@@ -369,6 +369,20 @@ def _ask_json(provider, system: str, user: str) -> dict:
     return d if isinstance(d, dict) else {}
 
 
+QUOTA_FILE = DIR / "quota_out.json"   # models whose free DAILY quota is used up today (UTC): skipped until tomorrow
+DAILY_QUOTA = re.compile(r"429.*(per[-_ ]?day|daily)", re.I | re.S)
+
+
+def quota_out(path: Path | None = None) -> set[str]:
+    d = _load(path or QUOTA_FILE, {})
+    return set(d.get("models", [])) if d.get("date") == time.strftime("%Y-%m-%d", time.gmtime()) else set()
+
+
+def mark_quota_out(spec: str, path: Path | None = None) -> None:
+    out = quota_out(path) | {spec}
+    _save(path or QUOTA_FILE, {"date": time.strftime("%Y-%m-%d", time.gmtime()), "models": sorted(out)})
+
+
 def screen(paper: dict, models: list, want: int = 2) -> list[dict]:
     """Independent opinions from `want` different providers. A model that fails is removed from `models` for the
     rest of the pass (mutates the list) and the next reserve takes its place."""
@@ -392,6 +406,8 @@ def screen(paper: dict, models: list, want: int = 2) -> list[dict]:
         except Exception as e:  # noqa: BLE001
             out.append({"model": f"{m.name}:{m.model}", "error": f"{type(e).__name__}: {str(e)[:120]}"})
             models.remove(m)
+            if DAILY_QUOTA.search(str(e)):
+                mark_quota_out(f"{m.name}:{m.model}")
     return out
 
 
@@ -401,8 +417,12 @@ def step(deadline_s: float = 240, *, models=None, notify_topic: str | None = Non
     t = topics()
     seen = set(_load(SEEN_FILE, []))
     models = list(models) if models is not None else screeners()
+    spent = quota_out()
+    models = [m for m in models if f"{m.name}:{m.model}" not in spent]
     rep = {"topics": [], "new_papers": 0, "screened": 0, "candidates": 0, "alerts": 0,
            "screeners": [f"{m.name}:{m.model}" for m in models]}
+    if spent:
+        rep["skipped_daily_quota_used"] = sorted(spent)
     if not models:
         rep["outcome"] = "no free model available for screening"
         return rep

@@ -200,3 +200,18 @@ def test_void_session_is_kept_but_not_counted(tmp_path):
     lab.save(exp, tmp_path)
     assert lab.measured(tmp_path)["parents"] == {}
     assert "VOID (not counted): pipeline fault" in lab.notebook(tmp_path)
+
+
+def test_claude_sessions_leave_the_lab_to_the_runner_once_it_has_kaggle(monkeypatch):
+    import datetime as dt
+    from hive import health
+    now = dt.datetime(2026, 12, 12, 20, 0, tzinfo=dt.timezone.utc)
+    seen = {"updated": "2026-12-12T16:47:00+00:00", "keys": {"checked": True, "present": ["KAGGLE_API_TOKEN"]}}
+    monkeypatch.setattr(health, "load", lambda: seen)
+    assert lab.runner_has_kaggle(env={}, now=now)
+    assert not lab.runner_has_kaggle(env={"GITHUB_ACTIONS": "true"}, now=now)       # the runner itself always runs
+    assert not lab.runner_has_kaggle(env={}, now=now + dt.timedelta(hours=13))      # runner stalled: sessions take over
+    seen["keys"] = {"checked": True, "present": [], "missing": ["KAGGLE_API_TOKEN"]}
+    assert not lab.runner_has_kaggle(env={}, now=now)
+    monkeypatch.setattr(health, "load", lambda: None)
+    assert not lab.runner_has_kaggle(env={}, now=now)

@@ -67,7 +67,14 @@ jobs:
           if git diff --cached --quiet; then echo "nothing to save"; exit 0; fi
           git commit -m "Hive runner: work and resource updates"
           for i in 1 2 3; do
-            git pull --rebase origin "$WORK_BRANCH" && git push origin "HEAD:$WORK_BRANCH" && exit 0
+            if git pull --rebase origin "$WORK_BRANCH"; then
+              git push origin "HEAD:$WORK_BRANCH" && exit 0
+            else
+              git rebase --abort || true    # a conflict must never leave the save half-done
+            fi
             sleep $((i * 10))
           done
+          # Nothing is lost: this pass's results go to a side branch a Claude session merges by hand.
+          side="hive-runner-unsaved-${GITHUB_RUN_ID}"
+          git push origin "HEAD:refs/heads/$side" && echo "::warning::saved to $side (could not merge into $WORK_BRANCH)"
           exit 1

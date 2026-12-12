@@ -238,6 +238,13 @@
   models, never by the model itself. "Better" or "worse" only when the numbers are beyond chance.</p>
   <div id="sc-body"><p class="note">Loading…</p></div>
 </div></div>
+<div class="sheetwrap" id="s-health"><div class="sheet">
+  <h2>Hive health <button class="x" type="button">Close</button></h2>
+  <p class="note">The hive checks itself on every run (every 4 hours): what trains and how it is going, research,
+  resources and keys. Problems also show in the yellow pop-up until they are fixed. Every number comes from the
+  hive's own records.</p>
+  <div id="hl-body"><p class="note">Loading…</p></div>
+</div></div>
 <div class="sheetwrap" id="s-jobs"><div class="sheet">
   <h2>What should the hive make? <button class="x" type="button">Close</button></h2>
   <div class="jobs">
@@ -258,6 +265,7 @@
   <button class="big" data-open="s-jobs">🧰 Jobs: games, apps, songs, writing, pictures, research</button>
   <button class="big" data-open="s-invites">🎁 Share my invites: you both get free credits</button>
   <div class="menuhead">Your hive</div>
+  <button class="big" data-open="s-health">🩺 Hive health: training, research, keys, problems</button>
   <button class="big" data-open="s-scores">📈 Scoreboard: is the hive learning?</button>
   <button class="big" data-open="s-inbox">🔔 Decisions waiting for you</button>
   <button class="big" data-open="s-missions">🎯 Missions: work the hive proposes</button>
@@ -889,6 +897,7 @@ if (typeof module !== "undefined") module.exports = HIVE;
   function renderSheet(id) {
     if (id === "s-invites" && typeof renderInvites === "function") renderInvites();
     if (id === "s-scores") renderScores();
+    if (id === "s-health") renderHealth();
     if (id === "s-rules") { for (const k of ["goals", "req", "never", "budget", "style"]) $(`r-${k}`).value = rules[k] || ""; }
     if (id === "s-keys") {
       for (const k of ["gemini", "groq", "openrouter"]) $(`k-${k}`).value = keys[k] || "";
@@ -1187,6 +1196,38 @@ if (typeof module !== "undefined") module.exports = HIVE;
     if (v.length < 2) return "";
     const n = vals.length - 1 || 1, pts = v.map(([i, x]) => `${(i / n * w).toFixed(1)},${(h - x / 100 * h).toFixed(1)}`).join(" ");
     return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><polyline fill="none" stroke="var(--accent)" stroke-width="2" points="${pts}"/></svg>`;
+  }
+  function renderHealth() {
+    const el = $("hl-body"), h = box && box.health;
+    if (!h) { el.innerHTML = `<p class="note">No health check yet. It arrives with the hive's next run (every 4 hours).</p>`; return; }
+    const f = x => x == null ? "–" : String(x), T = h.training || {}, R = h.research || {}, X = h.experimental || {};
+    const S = h.resources || {}, K = h.keys || {}, W = h.work || {};
+    const ap = T.apprentice || {}, te = T.teachers || {}, lab = T.lab || {}, tr = T.tryouts || {}, ts = T.tests || {};
+    const sec = [
+      ["Problems", (h.problems || []).length ? h.problems : ["None found"]],
+      ["Training", [
+        `Hive tests: ${f(ts.runs)} runs, overall ${(ts.overall || []).map(f).join(" → ")}, last ${f(ts.hours_since)} h ago`,
+        `The hive's own model (apprentice): ${f(ap.trained)} trained version(s) from ${f(ap.examples)} examples; latest score ${f(ap.score)}, untrained base ${f(ap.foundation_score)}`,
+        `Teachers: ${(te.assigned || []).length ? te.assigned.join(", ") : "none yet"} (${f(te.tryouts)} tryouts)`,
+        ...(lab.experiments || []).map(e => `AI lab ${e.id}: ${e.status}, ${e.sessions} of 5 sessions counted`),
+        lab.pending_job ? `Lab job on Kaggle: ${lab.pending_job}, sent ${f(lab.pending_hours)} h ago` : "No lab job running",
+        tr.error ? `Model try-outs: could not read (${tr.error})` : `Model try-outs: ${f(tr.tested)} tested, ${f(tr.untested)} waiting`]],
+      ["Research", [
+        `Scout: ${f(R.screened_24h)} papers screened in 24 h (${f(R.screened_total)} in all), best today ${f(R.best_24h)}/10`,
+        `Research topics: ${f(R.topics)} (${f(R.topics_grown)} added by the hive itself); discoveries: ${f(R.discoveries)}`,
+        `Physics models: ${f(X.models)} answering ${f(X.questions)} questions; real measurements checked: ${f(X.measurements)}`]],
+      ["Resources", [
+        `Kaggle GPU: ${f(S.gpu_hours_left)} h left of 30 this week (last read ${f(S.gpu_checked)})`,
+        `Storage: ${f(S.storage_gb)} of ${f(S.storage_safe_gb)} GB`,
+        `Runner: ${f(S.runner_runs_month)} runs, ${f(S.runner_minutes_month)} minutes this month; last ${f(S.runner_last)} (${f(S.runner_last_outcome)})`]],
+      ["Keys", [K.checked ? ((K.missing || []).length ? `Missing: ${K.missing.join(", ")}` : "Every key arrived") : "Checked on the runner's next pass"]],
+      ["Work", [Object.entries(W).map(([k, v]) => `${k.replace(/_/g, " ")}: ${v}`).join(" · ") || "–"]],
+    ];
+    const text = `YOU-EYE HIVE HEALTH (${h.updated})\n` + sec.map(([t, xs]) => `\n${t.toUpperCase()}\n` + xs.map(x => "- " + x).join("\n")).join("\n");
+    el.innerHTML = `<div class="status" style="margin:6px 0 12px">Checked <b>${esc(h.updated || "")}</b></div>`
+      + sec.map(([t, xs]) => `<h3 style="margin:14px 0 6px">${esc(t)}</h3><ul>${xs.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`).join("")
+      + `<button class="big" type="button" id="hl-copy">📋 Copy this health report</button>`;
+    $("hl-copy").onclick = async () => { try { await navigator.clipboard.writeText(text); $("hl-copy").textContent = "✅ Copied"; } catch { $("hl-copy").textContent = "Copy failed: select the text above"; } };
   }
   async function renderScores() {
     const el = $("sc-body");

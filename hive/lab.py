@@ -720,14 +720,39 @@ def notebook(store: Path = STORE) -> str:
     return text
 
 
+def runner_has_kaggle(env=None, now=None) -> bool:
+    """True when the scheduled runner's last health check (under 12 h old) saw the Kaggle key.
+
+    Then the runner does the lab's Kaggle steps itself, and a Claude session must not also do them: two
+    collectors would push the same job twice and write the same registry files from two places."""
+    import os
+    env = os.environ if env is None else env
+    if env.get("GITHUB_ACTIONS") == "true":
+        return False
+    from . import health
+    h = health.load() or {}
+    k = h.get("keys") or {}
+    try:
+        when = dt.datetime.fromisoformat(h["updated"].replace("Z", "+00:00"))
+        age = ((now or dt.datetime.now(dt.timezone.utc)) - when).total_seconds()
+    except (KeyError, TypeError, ValueError):
+        return False
+    return bool(k.get("checked")) and "KAGGLE_API_TOKEN" in (k.get("present") or []) and age < 12 * 3600
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="hive.lab")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("step")
+    st = sub.add_parser("step")
+    st.add_argument("--force", action="store_true", help="run even though the runner has the Kaggle key")
     sub.add_parser("plan")
     sub.add_parser("notebook")
     a = ap.parse_args(argv)
     if a.cmd == "step":
+        if not a.force and runner_has_kaggle():
+            print(json.dumps({"skipped": "the scheduled runner has the Kaggle key and does the lab's steps; "
+                                         "use --force only if it has stopped"}, indent=1))
+            return 0
         print(json.dumps(step(), indent=1))
     elif a.cmd == "plan":
         from .evals import STORE as ESTORE

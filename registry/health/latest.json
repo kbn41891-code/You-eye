@@ -1,0 +1,121 @@
+{
+ "updated": "2026-12-12T20:26:50Z",
+ "probe": {
+  "container": "ok",
+  "hf-datasets": "ok",
+  "github-repo": "ok",
+  "local-models": "ok",
+  "kaggle-gpu": "error",
+  "manus-credits": "error",
+  "gemini-free": "ok",
+  "groq-free": "ok",
+  "openrouter-free": "ok"
+ },
+ "keys": {
+  "checked": true,
+  "missing": [
+   "KAGGLE_API_TOKEN",
+   "MANUS_API_KEY"
+  ],
+  "present": [
+   "HF_TOKEN",
+   "GEMINI_API_KEY",
+   "GROQ_API_KEY",
+   "OPENROUTER_API_KEY"
+  ]
+ },
+ "training": {
+  "apprentice": {
+   "versions": 3,
+   "trained": 1,
+   "examples": 7,
+   "pairs": 6,
+   "score": 42.9,
+   "foundation_score": 63.1
+  },
+  "teachers": {
+   "assigned": [],
+   "status": "no teachers until a sound tryout",
+   "tryouts": 2
+  },
+  "lab": {
+   "experiments": [
+    {
+     "id": "lab-001",
+     "status": "broken",
+     "sessions": 1,
+     "call": "broken: the merged model's answers were unreadable while its parents' were fine; trial stopped"
+    },
+    {
+     "id": "lab-002",
+     "status": "on trial",
+     "sessions": 0,
+     "call": "on trial (0 of 5 sessions, 0 days so far)"
+    }
+   ],
+   "pending_job": "youeye-lab-002-s2",
+   "pending_hours": 1.2
+  },
+  "tryouts": {
+   "queue": 30,
+   "tested": 12,
+   "untested": 18
+  },
+  "tests": {
+   "runs": 3,
+   "last": "2026-12-12T12:58:37Z",
+   "hours_since": 7.5,
+   "overall": [
+    86.6,
+    73.0,
+    78.0
+   ],
+   "skills": {
+    "reasoning": 87.1,
+    "coding": 88.9,
+    "research": 94.4,
+    "memory": 72.7,
+    "creativity": 68.3,
+    "efficiency": 81.9,
+    "retention": 83.9,
+    "generalization": 46.7
+   }
+  }
+ },
+ "research": {
+  "screened_total": 44,
+  "screened_24h": 36,
+  "best_24h": 7.0,
+  "best_ever": 7.0,
+  "last": "2026-12-12T20:26:50Z",
+  "topics": 44,
+  "topics_grown": 0,
+  "discoveries": 0
+ },
+ "experimental": {
+  "models": 30,
+  "questions": 17,
+  "measurements": 0
+ },
+ "resources": {
+  "gpu_hours_left": 24.26,
+  "gpu_refresh": "2026-12-12T00:00:00Z",
+  "gpu_checked": "2026-12-11T04:18:16Z",
+  "storage_gb": 0.249,
+  "storage_safe_gb": 100,
+  "runner_minutes_month": 156.0,
+  "runner_runs_month": 18,
+  "runner_last": "2026-12-12T19:50:19Z",
+  "runner_last_outcome": "ok"
+ },
+ "work": {
+  "awaiting_approval": 9,
+  "open": 6,
+  "approved": 19
+ },
+ "problems": [
+  "Add KAGGLE_API_TOKEN to GitHub",
+  "The hive's own model has not improved yet",
+  "No teachers: daily lessons are skipped"
+ ]
+}

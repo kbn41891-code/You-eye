@@ -284,6 +284,12 @@ def once(minutes: float = 15, *, holder: str = "github-actions", root: Path = RO
                     notify_topic=derive(secret)["notify"] if secret else None)
             except Exception as e:   # noqa: BLE001
                 rep["scout"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
+            try:   # the hive audits itself (hive/health.py) and the phone hears about it (hive/notices.py)
+                from hive import health, notices
+                rep["health"] = health.run(led, rep.get("probe"), rep["lab"] if isinstance(rep.get("lab"), dict) else None)
+                rep["notices"] = notices.sync(led, rep.get("probe"))
+            except Exception as e:   # noqa: BLE001
+                rep["health"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
             from hive import team_memory   # the creator's daily audit of all the hive's work
             rep["team_memory"] = team_memory.safe_update(led)
             if secret:
