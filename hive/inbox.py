@@ -167,6 +167,16 @@ def app_version() -> str | None:
 def snapshot(store=None, ledger=None, reviews=None) -> dict:
     snap = {"type": "inbox", "ts": time.time(), "pending": pending(store, reviews)}
     snap["alerts"] = alerts(snap["pending"], ledger)
+    try:   # findings for the creator (hive/notices.py): open actions stay yellow until resolved; updates blue 48 h
+        from . import notices
+        extra = notices.for_app()
+        a = snap["alerts"]
+        for colour in ("yellow", "blue"):
+            a[colour] = (extra[colour] + a[colour])[:ALERT_MAX]
+            if "counts" in a:
+                a["counts"][colour] += len(extra[colour])
+    except Exception:   # noqa: BLE001 - a broken notices file must not stop the inbox
+        pass
     snap["activity"] = activity(store)
     try:   # invite programs the hive has confirmed (both people get a bonus), shown in the app's invites sheet
         from . import referrals

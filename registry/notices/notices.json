@@ -1,0 +1,61 @@
+[
+ {
+  "id": "Naf8f88bc",
+  "kind": "action",
+  "title": "Kaggle key not reaching the runner yet",
+  "summary": "In the 19:22 UTC test run the key was still empty. On GitHub: You-eye repository > Settings > Secrets and variables > Actions. Check it is on the Secrets tab (not Variables), under Repository secrets, named exactly KAGGLE_API_TOKEN, holding a new token from kaggle.com > Settings > API. This notice clears itself once the runner reaches Kaggle.",
+  "by": "claude",
+  "at": "2026-12-12T19:41:28Z",
+  "resolve_when": {
+   "probe": "kaggle-gpu"
+  }
+ },
+ {
+  "id": "N5600cf01",
+  "kind": "update",
+  "title": "Manus key not set (paid, your choice)",
+  "summary": "MANUS_API_KEY is not in GitHub's Actions secrets, so Manus's weekly independent audit and final reviews do not run. Leaving it off keeps the hive free-only.",
+  "by": "claude",
+  "at": "2026-12-12T19:41:28Z"
+ },
+ {
+  "id": "Na34c822f",
+  "kind": "update",
+  "title": "What Approve does",
+  "summary": "Approve is your final OK: the finished work is accepted, its authors and reviewers get credit, nothing is re-reviewed, and no code changes. Deny rejects it. Send back returns it to the hive with your note. Your tap applies at the next runner pass (every 4 hours).",
+  "by": "claude",
+  "at": "2026-12-12T19:41:28Z"
+ },
+ {
+  "id": "N48a5cea0",
+  "kind": "update",
+  "title": "Scout reads more of science",
+  "summary": "New sources: chemistry and engineering journals and preprints (ACS, RSC, Wiley, IEEE, ChemRxiv ...) and physics and astronomy journals (APS, ApJ, MNRAS, A&A ...), next to arXiv and Europe PMC. 16 new seed topics.",
+  "by": "claude",
+  "at": "2026-12-12T19:41:28Z"
+ },
+ {
+  "id": "N6168d894",
+  "kind": "update",
+  "title": "AI lab: unfair test fixed, lab-002 rerun",
+  "summary": "The lab's merged model was run with the wrong chat format and never stopped talking, so it was wrongly judged broken. Fixed and tested; the rerun is on Kaggle now and will show whether the merge itself works.",
+  "by": "claude",
+  "at": "2026-12-12T19:41:28Z"
+ },
+ {
+  "id": "N04f5f64a",
+  "kind": "update",
+  "title": "Model try-outs restarted",
+  "summary": "The cloud session that tested new models on Kaggle was stopped by a false safety flag. A new session now runs the try-outs and the AI lab every day at 19:18 Central. 28 of 30 free GPU hours were unused this week.",
+  "by": "claude",
+  "at": "2026-12-12T19:41:28Z"
+ },
+ {
+  "id": "Ne2d22936",
+  "kind": "update",
+  "title": "Full systems audit (12 Dec)",
+  "summary": "Saved in docs/audit/2026-12-12-systems-audit.md: training progress for every model, what works, what does not, and next steps.",
+  "by": "claude",
+  "at": "2026-12-12T19:41:28Z"
+ }
+]

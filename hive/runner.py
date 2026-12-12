@@ -224,6 +224,11 @@ def once(minutes: float = 15, *, holder: str = "github-actions", root: Path = RO
                             resources.probe(rows, ledger=led).items() if isinstance(v, dict)}
             resources.save(rows)
             rep["warnings"] = resources.warnings(rows)
+            try:   # findings for the creator's phone (hive/notices.py): record new ones, resolve those now fixed
+                from hive import notices
+                rep["notices"] = notices.sync(led, rep["probe"])
+            except Exception as e:   # noqa: BLE001
+                rep["notices"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
             secret = None
             try:   # the creator's decisions and notes from the phone come first: a send-back reopens work
                 from hive import inbox, relay
