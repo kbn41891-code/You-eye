@@ -50,8 +50,8 @@ advances that could benefit humanity and technology: energy, health and medicine
 food, water, transport, space, safety. You see the scout's current topics (with how productive each has been)
 and the most promising papers it found recently. Propose NEW topics worth watching: emerging directions next to
 the promising papers, and important areas the list does not cover yet. Each topic is a short search phrase of
-2 to 5 words that works as a literature search (arXiv for physics, computing and materials; Europe PMC for
-medicine, biology and health; chemistry and engineering journals and preprints) and returns focused results (e.g. "sodium-ion battery cathode", not
+2 to 5 words that works as a literature search (arXiv for physics, astronomy, computing and materials; Europe PMC
+for medicine, biology and health; chemistry, engineering, physics and astronomy journals) and returns focused results (e.g. "sodium-ion battery cathode", not
 "batteries" or "a new way to store energy"). Never weapons or other harm. Do not repeat existing topics.
 Reply with JSON only: {"topics": [{"name": "...", "why": "one sentence"}]}, at most {n} topics."""
 

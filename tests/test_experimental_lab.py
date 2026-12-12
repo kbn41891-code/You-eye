@@ -254,9 +254,15 @@ def test_scout_reads_chemistry_engineering_via_openalex_and_shares_the_cap_fairl
     preprints = {"results": [work(30 + i, f"Preprint {i}",
                                   primary_location={"source": {"display_name": "ChemRxiv"}}) for i in range(8)]}
 
+    physics = {"results": [work(50, "Exoplanet atmosphere retrieval",
+                                primary_location={"source": {"display_name": "The Astrophysical Journal",
+                                                             "host_organization_name": "IOP Publishing"}})]}
+
     def get(url):
         if "openalex" in url:
             assert "from_publication_date" in url and "to_publication_date:" + today in url
+            if "fields/31" in url:
+                return json.dumps(physics).encode()
             return json.dumps(preprints if "S4393918830" in url else journals).encode()
         if "arxiv" in url:
             return b'<feed xmlns="http://www.w3.org/2005/Atom"></feed>'
@@ -267,7 +273,8 @@ def test_scout_reads_chemistry_engineering_via_openalex_and_shares_the_cap_fairl
     assert errors == ["Europe PMC water electrolysis catalyst: OSError"]   # one source failing stops nothing
     assert len(papers) == 10
     kinds = [p["peer_reviewed"] for p in papers]
-    assert kinds[:4] == [True, False, True, False]                         # sources take turns under the cap
+    assert kinds[:4] == [True, False, True, True]                          # sources take turns under the cap
+    assert papers[2]["source"] == "journal: The Astrophysical Journal, IOP Publishing (via OpenAlex)"
     nife = papers[0]
     assert nife["title"] == "NiFe anode for electrolysis" and nife["retracted"] and nife["id"] == "OA:W1"
     assert "ACS Catalysis, American Chemical Society (via OpenAlex)" in nife["source"]

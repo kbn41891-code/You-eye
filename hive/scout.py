@@ -5,7 +5,8 @@ Each runner pass (`step`, time-boxed, never blocks the runner):
   1. Pick the next topics in rotation (registry/scout/topics.json; the creator can edit the list).
   2. Fetch the newest papers on each topic from arXiv (physics, computing, maths, materials), Europe PMC
      (medicine, biology, health: PubMed journals and bioRxiv/medRxiv preprints) and OpenAlex (chemistry and
-     engineering journals; ChemRxiv, TechRxiv, engrXiv preprints), all free and keyless, skipping any already seen
+     engineering journals; ChemRxiv, TechRxiv, engrXiv preprints; physics, astronomy, earth and planetary science
+     journals), all free and keyless, skipping any already seen
      and any review, editorial or record without an abstract; at most TOPIC_CAP per topic, sources taking turns.
   3. Screen every new abstract with two DIFFERENT free models, independently (neither sees the other's answer):
      a significance score 0-10, the specific claim, why it would matter, and red flags.
@@ -64,7 +65,9 @@ Overclaiming language, no data, tiny samples, or results that would break conser
 should LOWER the score. In medicine also: results only in cells or animals presented as a human benefit, no control
 group, surrogate end points only, very small or unblinded trials. In chemistry, materials and engineering also:
 efficiencies or records not independently certified, lab or milligram scale presented as industrial, stability over
-hours where years matter, a better figure of merit with the cost, energy input or toxicity left out."""
+hours where years matter, a better figure of merit with the cost, energy input or toxicity left out. In physics and
+astronomy also: a signal below 5 sigma (or a "global" significance not given), one instrument or one dataset only,
+systematics not modelled, new physics claimed from a tension between datasets, a single unconfirmed candidate."""
 
 SKEPTIC_SYSTEM = """You are a rigorous skeptic. A new paper claims a significant result. Give the most likely mundane
 explanation, known prior work it may repeat, and what would have to be checked. Then decide whether the claim is
@@ -92,6 +95,10 @@ MEDICINE_SEEDS = ["cancer immunotherapy", "antimicrobial resistance", "Alzheimer
 CHEM_ENG_SEEDS = ["sodium-ion battery cathode", "electrochemical ammonia synthesis", "lithium extraction from brine",
                   "low-carbon cement", "sustainable aviation fuel", "wide-bandgap power electronics",
                   "metal additive manufacturing fatigue", "chemical recycling of plastics"]
+# Seed batch 4 (2026-12-12): physics and astronomy, once their journals became searchable.
+PHYS_ASTRO_SEEDS = ["exoplanet atmosphere biosignature", "gravitational wave astronomy", "dark matter detection",
+                    "Hubble tension", "fast radio burst origin", "neutrino mass measurement", "quantum sensing",
+                    "space weather forecasting"]
 
 
 def topics() -> dict:
@@ -99,6 +106,7 @@ def topics() -> dict:
     t = agenda.load(TOPICS_FILE, DEFAULT_TOPICS)
     agenda.add_seed_batch(t, 2, MEDICINE_SEEDS, TOPIC_LOG)
     agenda.add_seed_batch(t, 3, CHEM_ENG_SEEDS, TOPIC_LOG)
+    agenda.add_seed_batch(t, 4, PHYS_ASTRO_SEEDS, TOPIC_LOG)
     return t
 
 
@@ -201,6 +209,8 @@ OPENALEX = "https://api.openalex.org/works"
 # OpenAlex fields (https://api.openalex.org/fields): 15 Chemical Engineering, 16 Chemistry, 21 Energy,
 # 22 Engineering, 23 Environmental Science, 25 Materials Science
 CHEM_ENG_FIELDS = "fields/15|fields/16|fields/21|fields/22|fields/23|fields/25"
+# 31 Physics and Astronomy, 19 Earth and Planetary Sciences
+PHYS_ASTRO_FIELDS = "fields/31|fields/19"
 # OpenAlex sources: ChemRxiv, TechRxiv (IEEE), Engineering Archive (engrXiv). ChemRxiv's own API refuses automated
 # clients (HTTP 403 from the site), so preprints come through OpenAlex.
 CHEM_ENG_PREPRINTS = "S4393918830|S7407153859|S4306401210"
@@ -255,6 +265,13 @@ def chem_eng_journals_new(topic: str, n: int = PAPERS_PER_TOPIC, get=None) -> li
                                     f"primary_topic.field.id:{CHEM_ENG_FIELDS}", preprint=False)
 
 
+def phys_astro_journals_new(topic: str, n: int = PAPERS_PER_TOPIC, get=None) -> list[dict]:
+    """Newest peer-reviewed journal articles in physics, astronomy, earth and planetary science (APS, AAS/IOP,
+    A&A, MNRAS, AGU/Wiley, Springer Nature ...), via OpenAlex. Their preprints are on arXiv, read separately."""
+    return _openalex(topic, n, get, f"type:article,primary_location.source.type:journal,"
+                                    f"primary_topic.field.id:{PHYS_ASTRO_FIELDS}", preprint=False)
+
+
 def chem_eng_preprints_new(topic: str, n: int = PAPERS_PER_TOPIC, get=None) -> list[dict]:
     """Newest chemistry and engineering preprints (ChemRxiv, TechRxiv, engrXiv), via OpenAlex."""
     return _openalex(topic, n, get, f"primary_location.source.id:{CHEM_ENG_PREPRINTS}", preprint=True)
@@ -262,14 +279,16 @@ def chem_eng_preprints_new(topic: str, n: int = PAPERS_PER_TOPIC, get=None) -> l
 
 SOURCES = (("arXiv", arxiv_new), ("Europe PMC", europepmc_new),
            ("chemistry/engineering journals", chem_eng_journals_new),
-           ("chemistry/engineering preprints", chem_eng_preprints_new))
+           ("chemistry/engineering preprints", chem_eng_preprints_new),
+           ("physics/astronomy journals", phys_astro_journals_new))
 TOPIC_CAP = 10   # new papers screened per topic per pass, shared fairly between sources; the rest wait
 
 
 def fetch_new(topic: str, n: int = PAPERS_PER_TOPIC, get=None, max_age_days: float | None = None,
               cap: int | None = None, skip=None) -> tuple[list[dict], list[str]]:
-    """New papers on a topic from every source: arXiv (physics, computing, maths, materials), Europe PMC
-    (medicine, biology, health) and, via OpenAlex, chemistry and engineering journals and preprints.
+    """New papers on a topic from every source: arXiv (physics, astronomy, computing, maths, materials), Europe PMC
+    (medicine, biology, health) and, via OpenAlex, chemistry and engineering journals and preprints and physics,
+    astronomy, earth and planetary science journals.
     Duplicates across sources are merged by title; reviews, overviews and protocols are dropped by title too;
     with max_age_days, older papers are dropped; `skip(paper)` drops papers already seen. With `cap`, sources
     take turns (round robin), so no single source crowds out the others. Returns (papers, errors)."""
