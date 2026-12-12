@@ -9,12 +9,6 @@
    "status": "OPEN",
    "evidence": "#481, #515, E09",
    "severity": "high",
-   "components": [
-    "C19",
-    "C47"
-   ],
-   "kind": "fact",
-   "confidence": "high",
    "audit": "HIVE-AUDIT-2026-12-12-F2"
   },
   {
@@ -25,12 +19,6 @@
    "status": "OPEN (creator action)",
    "evidence": "#515",
    "severity": "high",
-   "components": [
-    "C44",
-    "C47"
-   ],
-   "kind": "fact",
-   "confidence": "high",
    "audit": "HIVE-AUDIT-2026-12-12-F2"
   },
   {
@@ -41,11 +29,6 @@
    "status": "OPEN",
    "evidence": "ATTEMPT-1.md",
    "severity": "high",
-   "components": [
-    "C44"
-   ],
-   "kind": "fact",
-   "confidence": "high",
    "audit": "HIVE-AUDIT-2026-12-12-F2"
   },
   {
@@ -56,12 +39,6 @@
    "status": "OPEN",
    "evidence": "E04, inbox notice",
    "severity": "high",
-   "components": [
-    "C11",
-    "C28"
-   ],
-   "kind": "fact",
-   "confidence": "high",
    "audit": "HIVE-AUDIT-2026-12-12-F2"
   },
   {
@@ -72,11 +49,6 @@
    "status": "OPEN",
    "evidence": "E13",
    "severity": "medium",
-   "components": [
-    "C43"
-   ],
-   "kind": "fact",
-   "confidence": "high",
    "audit": "HIVE-AUDIT-2026-12-12-F2"
   },
   {
@@ -87,11 +59,6 @@
    "status": "OPEN (design flaw)",
    "evidence": "#514",
    "severity": "medium",
-   "components": [
-    "C43"
-   ],
-   "kind": "fact",
-   "confidence": "high",
    "audit": "HIVE-AUDIT-2026-12-12-F2"
   },
   {
@@ -102,11 +69,6 @@
    "status": "OPEN",
    "evidence": "D",
    "severity": "high",
-   "components": [
-    "C21"
-   ],
-   "kind": "fact",
-   "confidence": "high",
    "audit": "HIVE-AUDIT-2026-12-12-F2"
   },
   {
@@ -117,13 +79,6 @@
    "status": "REPAIRED, root cause OPEN",
    "evidence": "E03, #492, #496\u2013#499",
    "severity": "medium",
-   "components": [
-    "C06",
-    "C10",
-    "C46"
-   ],
-   "kind": "fact",
-   "confidence": "high",
    "audit": "HIVE-AUDIT-2026-12-12-F2"
   },
   {
@@ -134,11 +89,6 @@
    "status": "PARTIAL",
    "evidence": "E13",
    "severity": "medium",
-   "components": [
-    "C45"
-   ],
-   "kind": "fact",
-   "confidence": "high",
    "audit": "HIVE-AUDIT-2026-12-12-F2"
   },
   {
@@ -149,11 +99,6 @@
    "status": "OPEN",
    "evidence": "E09, #515",
    "severity": "low",
-   "components": [
-    "C29"
-   ],
-   "kind": "fact",
-   "confidence": "high",
    "audit": "HIVE-AUDIT-2026-12-12-F2"
   },
   {
@@ -164,11 +109,6 @@
    "status": "OPEN",
    "evidence": "E05",
    "severity": "medium",
-   "components": [
-    "C02"
-   ],
-   "kind": "fact",
-   "confidence": "high",
    "audit": "HIVE-AUDIT-2026-12-12-F2"
   },
   {
@@ -179,11 +119,6 @@
    "status": "OPEN",
    "evidence": "E05",
    "severity": "medium",
-   "components": [
-    "C02"
-   ],
-   "kind": "fact",
-   "confidence": "high",
    "audit": "HIVE-AUDIT-2026-12-12-F2"
   },
   {
@@ -194,11 +129,6 @@
    "status": "OPEN",
    "evidence": "registry/teachers",
    "severity": "medium",
-   "components": [
-    "C04"
-   ],
-   "kind": "fact",
-   "confidence": "high",
    "audit": "HIVE-AUDIT-2026-12-12-F2"
   },
   {
@@ -209,11 +139,6 @@
    "status": "CLOSED with lesson",
    "evidence": "E04",
    "severity": "low",
-   "components": [
-    "C19"
-   ],
-   "kind": "fact",
-   "confidence": "high",
    "audit": "HIVE-AUDIT-2026-12-12-F2"
   },
   {
@@ -224,11 +149,6 @@
    "status": "OPEN",
    "evidence": "E11",
    "severity": "low",
-   "components": [
-    "C07"
-   ],
-   "kind": "fact",
-   "confidence": "high",
    "audit": "HIVE-AUDIT-2026-12-12-F2"
   },
   {
@@ -239,11 +159,6 @@
    "status": "OPEN",
    "evidence": "E07",
    "severity": "low",
-   "components": [
-    "C30"
-   ],
-   "kind": "fact",
-   "confidence": "high",
    "audit": "HIVE-AUDIT-2026-12-12-F2"
   },
   {
@@ -254,11 +169,6 @@
    "status": "OPEN",
    "evidence": "E09",
    "severity": "medium",
-   "components": [
-    "C30"
-   ],
-   "kind": "fact",
-   "confidence": "high",
    "audit": "HIVE-AUDIT-2026-12-12-F2"
   },
   {
@@ -269,11 +179,6 @@
    "status": "OPEN",
    "evidence": "E01",
    "severity": "low",
-   "components": [
-    "C01"
-   ],
-   "kind": "fact",
-   "confidence": "high",
    "audit": "HIVE-AUDIT-2026-12-12-F2"
   },
   {
@@ -284,11 +189,6 @@
    "status": "OPEN",
    "evidence": "E04",
    "severity": "medium",
-   "components": [
-    "C16"
-   ],
-   "kind": "fact",
-   "confidence": "high",
    "audit": "HIVE-AUDIT-2026-12-12-F2"
   },
   {
@@ -299,11 +199,6 @@
    "status": "CLOSED",
    "evidence": "E02",
    "severity": "low",
-   "components": [
-    "C05"
-   ],
-   "kind": "fact",
-   "confidence": "high",
    "audit": "HIVE-AUDIT-2026-12-12-F2"
   },
   {
@@ -314,11 +209,46 @@
    "status": "OPEN (minor)",
    "evidence": "evals.py run(): `rec[\"phone\"]` is set after the save",
    "severity": "low",
-   "components": [
-    "C03"
-   ],
-   "kind": "fact",
-   "confidence": "high",
+   "audit": "HIVE-AUDIT-2026-12-12-F2"
+  },
+  {
+   "id": "G22",
+   "problem": "Apprentice training data never checked for label noise or overfitting (7 SFT examples)",
+   "since": "\u2013",
+   "consequence": "A null or negative result can't be interpreted",
+   "status": "OPEN (from council D3)",
+   "evidence": "H \u00a73",
+   "severity": "medium",
+   "audit": "HIVE-AUDIT-2026-12-12-F2"
+  },
+  {
+   "id": "G23",
+   "problem": "Grafting renumbers ledger references; systems that cached old numbers were not checked",
+   "since": "12-12",
+   "consequence": "Possible stale references",
+   "status": "OPEN (council D5)",
+   "evidence": "H \u00a73",
+   "severity": "low",
+   "audit": "HIVE-AUDIT-2026-12-12-F2"
+  },
+  {
+   "id": "G24",
+   "problem": "Runner outbound network traffic not monitored; GitHub runners have open internet",
+   "since": "\u2013",
+   "consequence": "Exfiltration risk unmeasured",
+   "status": "UNKNOWN (council D8)",
+   "evidence": "H \u00a73",
+   "severity": "medium",
+   "audit": "HIVE-AUDIT-2026-12-12-F2"
+  },
+  {
+   "id": "G25",
+   "problem": "No unit economics (calls, minutes and quota per task); \u22482.8 runner minutes per finished task tonight is the only figure",
+   "since": "\u2013",
+   "consequence": "Can't plan capacity",
+   "status": "OPEN (council D10)",
+   "evidence": "H \u00a73",
+   "severity": "low",
    "audit": "HIVE-AUDIT-2026-12-12-F2"
   }
  ]

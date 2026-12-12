@@ -137,6 +137,13 @@ Cost is in money, since every item is designed to be $0; where a resource is use
 - Solution: autonomous review (Manus plus checkers) for low-risk work, with escalation on any split; the creator keeps permissions, spending and publishing.
 - Success measure: share of tasks settled without Claude, with no increase in later-found problems.
 
+**I-20. Unit economics (from the council).**
+- Solution: log calls, minutes and quota per task.
+- Success measure: cost per approved task is reported weekly.
+
+**I-21. Apprentice data quality (from the council).**
+- Solution: before v4, check the labels and hold out 20% of the training examples to detect memorising.
+
 **I-19. Independent audit cadence.**
 - Solution: Manus audits weekly from a redacted snapshot, without Claude's audits; then the two audits are compared and the differences become tasks.
 - Success measure: Manus produces a report, and the comparison is recorded.

@@ -25,6 +25,10 @@
 | G19 | Upgrades: 0 of 4 merged (2 denied, 2 "tested") | 12-10 | The hive has not improved its own code | OPEN | E04 |
 | G20 | Android build 6 of 20 failed | 12-11 | Fixed by later builds | CLOSED | E02 |
 | G21 | Scheduled-test result file lacks the `phone` field (publish result not stored, though the Space commit proves it published) | 05:38 | Can't audit the publish from the record alone | OPEN (minor) | evals.py run(): `rec["phone"]` is set after the save |
+| G22 | Apprentice training data never checked for label noise or overfitting (7 SFT examples) | – | A null or negative result can't be interpreted | OPEN (from council D3) | H §3 |
+| G23 | Grafting renumbers ledger references; systems that cached old numbers were not checked | 12-12 | Possible stale references | OPEN (council D5) | H §3 |
+| G24 | Runner outbound network traffic not monitored; GitHub runners have open internet | – | Exfiltration risk unmeasured | UNKNOWN (council D8) | H §3 |
+| G25 | No unit economics (calls, minutes and quota per task); ≈2.8 runner minutes per finished task tonight is the only figure | – | Can't plan capacity | OPEN (council D10) | H §3 |
 
 ## 2. Unverified claims (do not treat as fact)
 

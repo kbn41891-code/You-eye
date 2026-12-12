@@ -19,9 +19,9 @@
 | D. Training and learning | `D-TRAINING-AND-LEARNING.md` | DONE |
 | E. Infrastructure and resources | `E-INFRASTRUCTURE.md` | DONE |
 | F. Security and permissions | `F-SECURITY-PERMISSIONS.md` | DONE |
-| G. Failures and weaknesses | `G-FAILURES-WEAKNESSES.md` | DONE (21 problems) |
+| G. Failures and weaknesses | `G-FAILURES-WEAKNESSES.md` | DONE (25 problems) |
 | H. Independent council (8 reviewers) | `H-COUNCIL-ASSESSMENT.md`, raw replies in `H-council-raw/` | see H |
-| I. Roadmap | `I-ROADMAP.md` | DONE (19 items) |
+| I. Roadmap | `I-ROADMAP.md` | DONE (21 items) |
 | J. Machine-readable | `J-machine-readable/` inventory.json, components.csv, findings.json, capabilities.csv | DONE |
 | Plain-text copy for the phone | `FULL-AUDIT-COPY-PASTE.txt` | DONE |
 
