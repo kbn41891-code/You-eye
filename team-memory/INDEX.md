@@ -12,7 +12,7 @@ Newest activity: 2026-12-12. 43 records over 3 days.
 
 | Record | Type | Started | Title | Outcome |
 |---|---|---|---|---|
-| [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Work task | 2026-12-12 | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 | open (final version by gemini-3.5-flash) |
+| [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Work task | 2026-12-12 | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 | awaiting_approval (final version by gemini-3-flash-preview) |
 | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Work task | 2026-12-12 | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset | approved (final version by gemini-3-flash-preview) |
 | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Work task | 2026-12-12 | Design an automated pre-flight validator for local GGUF model activations | open (final version by gemini-3.5-flash) |
 | [work-20](2026-12-12/work-0020-find-the-cause-and-a-fix-manus-senior-answer-los.md) | Work task | 2026-12-12 | Find the cause and a fix: Manus senior answer lost after spending 18 credits | open |
@@ -21,7 +21,7 @@ Newest activity: 2026-12-12. 43 records over 3 days.
 | [work-23](2026-12-12/work-0023-find-the-cause-and-a-fix-activation-failed-mistr.md) | Work task | 2026-12-12 | Find the cause and a fix: Activation failed mistralai/Ministral-3-14B-Reasoning-2512: llama_context: setting new yar | open |
 | [work-24](2026-12-12/work-0024-find-the-cause-and-a-fix-activation-failed-ibm-g.md) | Work task | 2026-12-12 | Find the cause and a fix: Activation failed ibm-granite/granite-8b-code-instruct-128k: no trusted GGUF build found | open |
 | [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Work task | 2026-12-12 | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine | approved (final version by gemini-3.5-flash) |
-| [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Work task | 2026-12-12 | Find more free, permanent storage for the hive's backups | open (final version by gemini-3.7-flash) |
+| [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Work task | 2026-12-12 | Find more free, permanent storage for the hive's backups | awaiting_approval (final version by gemini-3.1-flash-lite-preview) |
 | [work-16](2026-12-12/work-0016-make-the-disagreement-record-learn-faster.md) | Work task | 2026-12-12 | Make the disagreement record learn faster | approved (final version by gemini-3-flash-preview) |
 | [work-17](2026-12-12/work-0017-one-page-guide-to-the-phone-app-and-widget-for-t.md) | Work task | 2026-12-12 | One-page guide to the phone app and widget for the creator | approved (final version by groq:openai/gpt-oss-120b) |
 | [work-18](2026-12-12/work-0018-find-the-cause-and-a-fix-upgrade-1-failed-stagin.md) | Work task | 2026-12-12 | Find the cause and a fix: Upgrade #1 failed staging | approved (final version by gemini-3-flash-preview) |
