@@ -18,18 +18,22 @@ model scores are opinions and every alert says the claim is the authors' and UNV
 from __future__ import annotations
 
 import json
+import re
 import time
 import urllib.parse
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from . import discovery
+from . import scout_topics as agenda
+from .scout_topics import normalise as ag_normalise
 
 ROOT = Path(__file__).resolve().parent.parent
 DIR = ROOT / "registry" / "scout"
 TOPICS_FILE = DIR / "topics.json"
 SEEN_FILE = DIR / "seen.json"
 LOG = DIR / "screened.jsonl"
+TOPIC_LOG = DIR / "topic_log.jsonl"
 
 DEFAULT_TOPICS = [
     "room-temperature superconductor", "solid-state battery electrolyte", "perovskite solar cell efficiency",
@@ -40,7 +44,7 @@ DEFAULT_TOPICS = [
     "gene therapy delivery", "nitrogen fixation catalyst ambient", "high-entropy alloy", "topological material",
     "climate model emulator",
 ]
-TOPICS_PER_PASS = 2
+TOPICS_PER_PASS = 3
 PAPERS_PER_TOPIC = 6
 SCREEN_PASS = 7   # minimum score from every screener before the skeptic and literature checks
 
@@ -72,18 +76,20 @@ def _save(path: Path, data) -> None:
 
 
 def topics() -> dict:
-    t = _load(TOPICS_FILE, None)
-    if not t:
-        t = {"topics": DEFAULT_TOPICS, "next": 0,
-             "note": "Edit this list to steer the scout. It rotates through it, TOPICS_PER_PASS topics a pass."}
-        _save(TOPICS_FILE, t)
-    return t
+    """The research agenda (hive/scout_topics.py): seeds, the creator's topics and topics the scout grew itself."""
+    return agenda.load(TOPICS_FILE, DEFAULT_TOPICS)
+
+
+def search_query(topic: str) -> str:
+    """arXiv query matching every word of the topic (an exact-phrase search misses most natural phrasings)."""
+    words = re.findall(r"[A-Za-z0-9][A-Za-z0-9\-+]*", ag_normalise(topic))
+    return " AND ".join(f'all:"{w}"' for w in words) or f'all:"{topic}"'
 
 
 def arxiv_new(topic: str, n: int = PAPERS_PER_TOPIC, get=None) -> list[dict]:
     from .research import _get
     get = get or _get
-    q = urllib.parse.quote(f'all:"{topic}"')
+    q = urllib.parse.quote(search_query(topic))
     feed = ET.fromstring(get(f"https://export.arxiv.org/api/query?search_query={q}&max_results={n}"
                              "&sortBy=submittedDate&sortOrder=descending"))
     ns = {"a": "http://www.w3.org/2005/Atom"}
@@ -181,18 +187,19 @@ def step(deadline_s: float = 240, *, models=None, notify_topic: str | None = Non
     if not models:
         rep["outcome"] = "no free model available for screening"
         return rep
-    for _ in range(TOPICS_PER_PASS):
+    for slot in agenda.choose(t, TOPICS_PER_PASS):
         if time.time() - t0 > deadline_s:
             break
-        topic = t["topics"][t["next"] % len(t["topics"])]
-        t["next"] = (t["next"] + 1) % len(t["topics"])
+        topic = slot["name"]
         rep["topics"].append(topic)
         try:
             papers = [p for p in arxiv_new(topic, get=get) if p["id"] not in seen]
         except Exception as e:  # noqa: BLE001
             rep.setdefault("errors", []).append(f"arXiv {topic}: {type(e).__name__}")
+            agenda.record_visit(slot, [], 0, fetched=False)
             continue
         rep["new_papers"] += len(papers)
+        topic_scores, topic_cands = [], 0
         for p in papers:
             if time.time() - t0 > deadline_s or not models:
                 rep["outcome"] = ("stopped at the time limit" if models else "every free screener is out of quota") \
@@ -204,6 +211,7 @@ def step(deadline_s: float = 240, *, models=None, notify_topic: str | None = Non
                 continue   # nobody could screen it: not marked seen, so the next pass tries again
             seen.add(p["id"])
             rep["screened"] += 1
+            topic_scores.append(min(scores))   # conservative: the least impressed screener
             entry = {"ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "topic": topic, "paper": p["url"],
                      "title": p["title"], "screens": sc}
             if scores and min(scores) >= SCREEN_PASS:
@@ -231,12 +239,20 @@ def step(deadline_s: float = 240, *, models=None, notify_topic: str | None = Non
                 entry["tier"] = rec["tier"] if rec else None
                 if rec:
                     rep["candidates"] += 1
+                    topic_cands += 1
             DIR.mkdir(parents=True, exist_ok=True)
             with LOG.open("a") as f:
                 f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        agenda.record_visit(slot, topic_scores, topic_cands)
     rep["alerts"] = discovery.flush(notify_topic, publish=publish, store=store)
+    # the agenda evolves: unproductive grown topics rest, and (once a day) new topics are proposed and checked
+    rep["topics_rested"] = agenda.rest(t, TOPIC_LOG)
+    if models and time.time() - t0 < deadline_s:   # otherwise the next pass grows it
+        rep["topics_added"] = agenda.grow(t, models[0], screened_log=LOG, log=TOPIC_LOG,
+                                          arxiv=lambda q, n: arxiv_new(q, n, get=get), ask_json=_ask_json)
     _save(SEEN_FILE, sorted(seen)[-5000:])
-    _save(TOPICS_FILE, t)
+    agenda.save(TOPICS_FILE, t)
+    agenda.render(t, (docs or discovery.DOCS).parent / "scout-topics.md")
     rep.setdefault("outcome", "ok")
     return rep
 

@@ -18,7 +18,7 @@ underneath it and autonomous research beside it.
 | 7 | Multi-AI Research | Council review in What-If (existing); scout screens each paper with two models from different providers, independently, plus a skeptic pass | Passed live with Groq + Gemini (OpenRouter was at its daily quota) |
 | 8 | Predictive Intelligence | Every competing model's prediction with 95 % interval, failed assumptions, model disagreement vs input uncertainty, missing variables listed | Passed (tests) |
 | 9 | Validation Engine | `python -m lab validate ... range=41.2+-0.8:m`: z-scores, verdict (consistent / tension / contradiction), append-only ledger with spec hash and code commit; per-model track record | Passed (tests); no real measurements recorded yet |
-| 10 | Innovation Engine | Scout: autonomous rotation through 20 research topics (editable `registry/scout/topics.json`), new papers screened, candidates gated and alerted with 🔭 | Unverified on the runner (not merged there yet); passed live here |
+| 10 | Innovation Engine | Scout: a self-growing research agenda (`hive/scout_topics.py`). Once a day a free model proposes new topics from the most promising recent papers and from gaps in the list; each must pass a harm screen, a duplicate check and an arXiv activity check before joining (max 3 a day, 60 active). Productive topics are visited more often; unproductive grown topics rest and get another chance after 60 days; the creator's own topics are permanent. Table: `docs/lab/scout-topics.md`; every change logged in `registry/scout/topic_log.jsonl` | Passed live here (Groq proposed 5, 2 passed the checks); runner: first scout pass passed live with Groq + Gemini |
 
 ## Discovery alerts 🔭
 
@@ -30,6 +30,9 @@ underneath it and autonomous research beside it.
 - Every alert says UNVERIFIED and what kind of evidence stands behind it.
 
 ## Honest limits
+
+- The scout reads arXiv, which covers physics, computing, maths and materials well but biology, medicine and
+  chemistry poorly: topics there fail the arXiv activity check. Adding Europe PMC / bioRxiv as sources is the fix.
 
 - The models cover a small slice of physics. "Simulating reality" grows one validated model at a time, and only
   real measurements in the ledger show how well it matches the world.
