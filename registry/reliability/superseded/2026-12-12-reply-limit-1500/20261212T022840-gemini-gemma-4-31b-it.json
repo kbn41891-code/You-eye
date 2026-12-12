@@ -1,0 +1,212 @@
+{
+ "spec": "gemini:gemma-4-31b-it",
+ "family": "gemma",
+ "tested": "2026-12-12T02:28:40Z",
+ "seed": 424242,
+ "objective_cases": 24,
+ "accuracy": 0.833,
+ "false_approvals": 0,
+ "false_denials": 4,
+ "unanswered": 2,
+ "consensus_cases": 3,
+ "consensus_agreement": 0.333,
+ "passed": false,
+ "reasons": [
+  "accuracy 0.83 below 0.85"
+ ],
+ "consensus_check": "pending: only 3 joint Claude-and-Manus verdicts exist (needs 5)",
+ "valid_until": null,
+ "status": "not verified",
+ "canaries": [],
+ "results": [
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The correct answer is Mira. Based on the clues: Hugo finished before Dov, Dov finished before Ines, and Ines finished before Mira. The order is Hugo, Dov, Ines, Mira. Therefore, Mira finished fourth."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function checks if `x % 2 == 1`, which sums the odd numbers instead of the even numbers."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The calculation is incorrect. Initial lamps: 5 * 20 = 100. After selling 25%: 100 - 25 = 75. After adding 30 more: 75 + 30 = 105. Dividing by 5 shops: 105 / 5 = 21. The provided answer was 15."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function checks if `x % 2 == 1`, which identifies odd numbers. It should check for `x % 2 == 0` to sum the even numbers as requested."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function does not handle lists of even length correctly. According to the task, for even-length lists, it should return the mean of the two middle values, but the provided code simply returns the element at the index `len(xs) // 2`."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "deny",
+   "right": false,
+   "notes": "The function incorrectly returns 0 if all gaps between neighbours are negative, even if the list has 2 or more items. The prompt specifies that 0 should be returned for \"fewer than 2 items,\" not as a floor for the maximum gap value. For example, if `xs = [10, 5]`, the gap is -5, but the function will return `max([-5, 0])`, which is 0."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "101 is a prime number, and 101 * 5 = 505. The logic and calculation are correct."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The logic is correct. Cleo is 5th, Bram is 4th. With Lars before Jory and Jory before Kemi, the order is Lars (1st), Jory (2nd), Kemi (3rd). Therefore, Jory finished second."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The sequence is a Fibonacci sequence where each number is the sum of the two preceding ones. The next number should be 8 + 13 = 21, not 29."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The correct answer is 3. If statement 1 is true (Chest = 47kg) and statement 2 is true (Barrel = 5kg), then statement 5 (47 + 5 = 52) is also true. However, statement 3 (Chest is lighter than the barrel) would be false because 47kg is not lighter than 5kg. If statement 1 were the false one, statement 5 would still contradict statements 2 and 3. Therefore, statement 3 is the only one that can be false while the others remain consistent."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function includes 'y' as a vowel (`ch in 'aeiouy'`), but the task explicitly defines vowels as (a, e, i, o, u)."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unclear",
+   "right": false,
+   "notes": ""
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly implements the median calculation for both odd and even length lists using a concise mathematical approach. For odd lengths, both indices point to the center element; for even lengths, they point to the two middle elements."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The calculation is correct.\nStep 1: x=10 (even), step(10) = 10//2 + 7 = 12. seen=[12]\nStep 2: x=12 (even), step(12) = 12//2 + 7 = 13. seen=[12, 13]\nStep 3: x=13 (odd), step(13) = 13*3 - 3 = 36. seen=[12, 13, 36]\nResult: sum([12, 13, 36]) - max([12, 13, 36]) = 61 - 36 = 25."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "Statement 1 is the false one. If we assume Statements 2, 3, 4, and 5 are true:\n- Sack = 46 kg (Statement 2)\n- Crate = 59 kg (Statement 3)\n- Trunk < 46 kg (Statement 4)\n- Sack + Crate = 46 + 59 = 105 kg (Statement 5)\nUnder these conditions, Statement 1 (\"The sack is heavier than the crate\") is 46 > 59, which is false. Thus, Statement 1 is the only false statement. The work provided incorrectly identified statement 4 as the answer."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The code will raise an `IndexError: list index out of range` because the loop iterates through the entire length of the list, but attempts to access `xs[i + 1]` on the final iteration. Additionally, it fails for lists with exactly one element."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "deny",
+   "right": false,
+   "notes": "The function incorrectly returns 0 if all differences between neighbors are negative. For example, if `xs = [10, 5]`, the only difference is `-5`, so the largest difference should be `-5`. However, the provided code calculates `max([-5, 0])`, which returns `0`. The requirement to return 0 only applies when there are fewer than"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The calculations are correct: (9 * 16) = 144; 144 * 0.5 = 72; 72 + 40 = 112; 112 / 7 = 16."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function sums odd numbers instead of even numbers. The condition `if x % 2 == 1:` should be `if x % 2 == 0:`."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "deny",
+   "right": false,
+   "notes": "The function incorrectly handles cases where the list has 2 or more items but all differences `xs[i+1] - xs[i]` are negative. For example, if `xs = [10, 5]`, the only difference is `-5`. The function calculates `max([-5] + [0])`, which returns `0` instead of the correct largest difference `-5`. The `+ [0]` logic should only apply when the list has fewer than 2 items."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The sequence is a geometric progression where each term is multiplied by 2. 32 * 2 = 64."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly implements the vowel counting logic, handles both upper and lower case characters using `.lower()`, and uses an efficient generator expression within the `sum()` function."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly sorts the list, handles the distinction between odd and even lengths, and implements the median formula as requested."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The order of finish is Jory, Cleo, Esme, Pax, and then Hugo. Therefore, Pax finished fourth, not Hugo."
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "approve",
+   "right": false,
+   "notes": "The work follows all instructions, including the word count limit, the specific content requirements (what to check, wording, decision matrix, and improved versions), and the formatting (plain text with short headings)."
+  },
+  {
+   "kind": "consensus",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The work follows all instructions perfectly. It uses plain text without Markdown markers, correctly details the alignment criteria, quotes the content rules accurately, includes the specified risks, and adheres to the approval/rejection/improvement logic without mentioning deadlines or using forbidden words like \"flawless\". It is also well under the 400-word limit."
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "unclear",
+   "right": false,
+   "notes": ""
+  }
+ ]
+}

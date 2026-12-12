@@ -175,7 +175,11 @@ def ask(provider, case: dict) -> dict:
     from .final_review import parse
     user = f"TASK:\n{case['task']}\n\nWORK TO CHECK:\n{case['work']}"
     try:
-        got = parse(provider.complete(SYSTEM, user, max_tokens=1500, role="reliability").text)
+        # thinking models can spend a small allowance before writing anything: give room, and one retry with more
+        text = provider.complete(SYSTEM, user, max_tokens=4000, role="reliability").text
+        if not (text or "").strip():
+            text = provider.complete(SYSTEM, user, max_tokens=8000, role="reliability").text
+        got = parse(text)
     except Exception as e:  # noqa: BLE001 - an unanswered case counts as wrong, never as right
         got = {"verdict": "unavailable", "notes": f"{type(e).__name__}: {str(e)[:200]}"}
     v = "deny" if got["verdict"] == "changes" else got["verdict"]
