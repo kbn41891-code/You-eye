@@ -1,8 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Command Deck: a separate app from the Hive app (kept apart until the creator decides to merge them).
      No microphone, camera, location, contacts or storage permission. Screen recording uses Android's own
-     screen-capture prompt, which asks the creator every single time; recordings have no sound. -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+     screen-capture prompt, which asks the creator every single time; recordings have no sound.
+     Two switches the creator turns on in Settings (the app opens the page): "Display over other apps" for the
+     bubble, and "Usage access" so X-Ray knows which app is on screen. Internet is used only to X-Ray a web page
+     the creator shares to the app. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" tools:ignore="QueryAllPackagesPermission" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
@@ -22,6 +30,31 @@
 
         <service android:name=".RecorderService" android:exported="false"
             android:foregroundServiceType="mediaProjection" />
+
+        <!-- Share a web link or an APK file to Command Deck, or open an APK with it, to X-Ray it. -->
+        <activity android:name=".ShareActivity" android:exported="true" android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" android:label="X-Ray with Command Deck">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/vnd.android.package-archive" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" android:mimeType="application/vnd.android.package-archive" />
+            </intent-filter>
+        </activity>
+
+        <service android:name=".BubbleService" android:exported="false" android:foregroundServiceType="specialUse">
+            <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Floating control bubble the user turns on, for screen recording and app inspection" />
+        </service>
 
         <receiver android:name=".DeckWidget" android:exported="false">
             <intent-filter>

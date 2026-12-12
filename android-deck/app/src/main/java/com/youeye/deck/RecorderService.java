@@ -35,6 +35,24 @@ public class RecorderService extends Service {
     private Uri uri;
     private long started;
     private boolean stopping;
+    private final Handler watch = new Handler(Looper.getMainLooper());
+    private String lastApp;
+    /** While recording: each time a different app comes on screen, its X-Ray line is added to the live log. */
+    private final Runnable follow = new Runnable() {
+        @Override public void run() {
+            if (started == 0) return;
+            new Thread(() -> {
+                String p = Xray.appInFront(RecorderService.this);
+                if (p != null && !p.equals(lastApp)) {
+                    lastApp = p;
+                    org.json.JSONObject r = AppXray.CACHE.get(p);
+                    if (r == null) Xray.app(RecorderService.this, p);
+                    else { Xray.last = r; Deck.log(RecorderService.this, "xray", "on screen: " + AppXray.oneLine(r)); }
+                }
+            }).start();
+            watch.postDelayed(this, 3000);
+        }
+    };
 
     @Override public IBinder onBind(Intent i) { return null; }
 
@@ -96,11 +114,14 @@ public class RecorderService extends Service {
         d.put("height", h);
         d.put("audio", false);
         Deck.log(this, "screen_capture_started", d);
+        if (Xray.usageAllowed(this)) watch.postDelayed(follow, 2000);
+        else Deck.log(this, "xray_live_off", "allow Usage access to have each app X-Rayed while recording");
     }
 
     private synchronized void finishRecording() {
         if (stopping) return;
         stopping = true;
+        watch.removeCallbacks(follow);
         boolean ok = recorder != null && started > 0;
         long secs = (System.currentTimeMillis() - started) / 1000;
         cleanup(ok);

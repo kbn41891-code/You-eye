@@ -56,6 +56,11 @@ public class MainActivity extends Activity {
                 o.put("status", Deck.prefs(MainActivity.this).getString("status", "Ready"));
                 o.put("log", Deck.logJson(MainActivity.this));
                 o.put("version", getPackageManager().getPackageInfo(getPackageName(), 0).versionName);
+                o.put("bubble", Deck.prefs(MainActivity.this).getBoolean("bubble", false));
+                o.put("overlay_allowed", BubbleService.allowed(MainActivity.this));
+                o.put("usage_allowed", Xray.usageAllowed(MainActivity.this));
+                o.put("report", Xray.lastText());
+                o.put("report_package", Xray.last == null ? "" : Xray.last.optString("package"));
                 return o.toString();
             } catch (Exception e) {
                 return "{}";
@@ -67,6 +72,26 @@ public class MainActivity extends Activity {
             startService(new Intent(MainActivity.this, RecorderService.class).setAction(RecorderService.STOP));
         }
         @JavascriptInterface public void exportLog() { new Thread(() -> Deck.exportLog(MainActivity.this)).start(); }
+        @JavascriptInterface public String apps() { return Xray.apps(MainActivity.this).toString(); }
+        @JavascriptInterface public void xrayApp(String pkg) { new Thread(() -> Xray.app(MainActivity.this, pkg)).start(); }
+        @JavascriptInterface public void xrayUrl(String url) { new Thread(() -> Xray.web(MainActivity.this, url)).start(); }
+        @JavascriptInterface public void saveReport() { new Thread(() -> Xray.saveReport(MainActivity.this)).start(); }
+        @JavascriptInterface public void saveApk(String pkg) { new Thread(() -> Xray.saveApk(MainActivity.this, pkg)).start(); }
+        @JavascriptInterface public void bubbleOn() {
+            if (!BubbleService.allowed(MainActivity.this)) {
+                startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,
+                        android.net.Uri.parse("package:" + getPackageName())));
+                return;
+            }
+            startForegroundService(new Intent(MainActivity.this, BubbleService.class));
+            moveTaskToBack(true);   // show the home screen with the bubble on it
+        }
+        @JavascriptInterface public void bubbleOff() {
+            startService(new Intent(MainActivity.this, BubbleService.class).setAction(BubbleService.HIDE));
+        }
+        @JavascriptInterface public void allowUsage() {
+            startActivity(new Intent(android.provider.Settings.ACTION_USAGE_ACCESS_SETTINGS));
+        }
         @JavascriptInterface public void clearLog() {
             Deck.prefs(MainActivity.this).edit().putString("log", "[]").putString("status", "Log cleared").apply();
             Deck.updateWidgets(MainActivity.this);
