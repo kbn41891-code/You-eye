@@ -24,7 +24,7 @@
   "replacement": "next session's container (re-clone; restore .memory from backups; re-download public weights)",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-11T21:23:29Z",
+  "measured_at": "2026-12-12T02:31:41Z",
   "sources": [
    "measured by probe"
   ],
@@ -55,7 +55,7 @@
   "sources": [
    "Kaggle API /kernels/quota (measured by probe)"
   ],
-  "notes": "probe failed 2026-12-11T21:23:29Z: RuntimeError: Kaggle /kernels/quota: HTTP 403 b''"
+  "notes": "probe failed 2026-12-12T02:31:42Z: RuntimeError: Kaggle /kernels/quota: HTTP 401 b'{\"code\":401,\"message\":\"Unauthenticated\"}'"
  },
  {
   "id": "hf-datasets",
@@ -65,7 +65,7 @@
   "temporary": false,
   "capacity": {
    "safe_gb": 100,
-   "used_gb": 0.105,
+   "used_gb": 0.12,
    "source": "official docs, 2026-12-09: 100 GB private storage on a free account"
   },
   "performance": "unknown",
@@ -80,7 +80,7 @@
   "replacement": "GitHub repository for small files; other providers need the creator's accounts",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-11T21:23:29Z",
+  "measured_at": "2026-12-12T02:31:41Z",
   "sources": [
    "storage/hf_backend.py docstring",
    "backup restore checks in the ledger"
@@ -95,7 +95,7 @@
   "temporary": false,
   "capacity": {
    "safe_gb": 1,
-   "used_gb": 0.002,
+   "used_gb": 0.007,
    "source": "GitHub docs: keep repositories ideally under 1 GB, strongly under 5 GB; files under 100 MB"
   },
   "performance": "unknown",
@@ -110,11 +110,11 @@
   "replacement": "hf-datasets",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-11T06:36:16Z",
+  "measured_at": "2026-12-12T02:31:42Z",
   "sources": [
    "used every session"
   ],
-  "notes": "probe failed 2026-12-11T21:23:29Z: CalledProcessError: Command '['gh', 'api', 'repos/kbn41891-code/You-eye', '--jq', '.size']' returned non-zero exit status 4."
+  "notes": "unknown"
  },
  {
   "id": "gemini-free",
@@ -135,7 +135,7 @@
   "replacement": "groq-free, openrouter-free, local GGUF models",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-11T21:23:30Z",
+  "measured_at": "2026-12-12T02:31:42Z",
   "sources": [
    "live use; quota errors recorded in work_cooldown.json"
   ],
@@ -162,7 +162,7 @@
   "replacement": "gemini-free, openrouter-free",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-11T21:23:30Z",
+  "measured_at": "2026-12-12T02:31:42Z",
   "sources": [
    "onboarding connection check"
   ],
@@ -189,7 +189,7 @@
   "replacement": "gemini-free, groq-free",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-11T21:23:32Z",
+  "measured_at": "2026-12-12T02:31:44Z",
   "sources": [
    "onboarding connection check"
   ],
@@ -227,7 +227,7 @@
   "sources": [
    "Manus API usage.availableCredits (measured by probe)"
   ],
-  "notes": "probe failed 2026-12-11T21:23:29Z: RuntimeError: Manus /v2/usage.availableCredits: {'code': '401', 'message': '{\"error\":{\"code\":\"unauthenticated\",\"message\":\"invalid api key\"},\"ok\":false,\"request_id\":\"4501ca8a-"
+  "notes": "probe failed 2026-12-12T02:31:42Z: RuntimeError: Manus /v2/usage.availableCredits: {'code': '401', 'message': '{\"error\":{\"code\":\"unauthenticated\",\"message\":\"invalid api key\"},\"ok\":false,\"request_id\":\"90dbe9f5-"
  },
  {
   "id": "local-models",
@@ -252,7 +252,7 @@
   "replacement": "re-download from the source repositories recorded in the registry",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-11T21:23:29Z",
+  "measured_at": "2026-12-12T02:31:42Z",
   "sources": [
    "measured by probe"
   ],

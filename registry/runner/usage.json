@@ -1,10 +1,10 @@
 {
  "2026-12": {
-  "minutes": 21.0,
-  "runs": 9,
+  "minutes": 36.0,
+  "runs": 10,
   "last": {
-   "at": "2026-12-11T21:23:38Z",
-   "outcome": "failed: PermissionError: [Errno 13] Permission denied: '/root/models/ibm-granite__granite-4.0-h-micro-GGUF/granite-4.0-h-micro-Q4_K_M.gguf'"
+   "at": "2026-12-12T02:45:22Z",
+   "outcome": "ok"
   }
  }
 }
