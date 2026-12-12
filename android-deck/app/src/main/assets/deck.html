@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Command Deck</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#0b1020;color:#edf2ff}
+body{margin:0;padding:20px 16px 40px;max-width:760px;margin-inline:auto}
+h1{font-size:1.6rem;margin:0 0 4px}h2{font-size:1.15rem;margin:0 0 8px}.muted{color:#aab6d3}
+.panel{background:#151e35;border:1px solid #344365;border-radius:14px;padding:16px;margin:16px 0}
+button{background:#4169e1;color:#fff;border:0;border-radius:10px;padding:12px 16px;font-weight:700;font-size:1rem;margin:6px 6px 6px 0}
+button.stop{background:#c0392b}button.quiet{background:#2a3657}button:disabled{opacity:.5}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080d19;padding:12px;border-radius:8px;max-height:320px;overflow:auto;font-size:.8rem}
+.status{font-weight:600}
+</style>
+</head>
+<body>
+<h1>Command Deck</h1>
+<p class="muted" id="ver">Phone app</p>
+
+<div class="panel">
+<h2>Screen recording</h2>
+<p class="muted">Android asks you every time before anything is recorded. Recordings have no sound and are saved to Movies/Command Deck. You can also stop from the notification or the widget.</p>
+<button id="record">● Start recording</button>
+<button id="stop" class="stop" disabled>■ Stop and save</button>
+<p class="status" id="recStatus">Ready</p>
+</div>
+
+<div class="panel">
+<h2>X-Ray Engine</h2>
+<p>Saves the Google Colab script to Download/Command Deck. Open Colab, paste the script into one cell, run it, then pick an APK you own or are authorised to inspect.</p>
+<button id="xray">Save Colab X-Ray script</button>
+</div>
+
+<div class="panel">
+<h2>Test log</h2>
+<p class="muted">Kept only on this phone.</p>
+<button id="export">Export test log</button>
+<button id="clear" class="quiet">Clear log</button>
+<pre id="log">No tests run yet.</pre>
+</div>
+
+<script>
+const D = window.Deck;
+const $ = s => document.querySelector(s);
+function refresh(){
+  if(!D){ $('#recStatus').textContent='Open this page inside the Command Deck app.'; return; }
+  let st={}; try{ st=JSON.parse(D.state()); }catch(e){}
+  $('#ver').textContent = 'Phone app ' + (st.version||'');
+  $('#record').disabled = !!st.recording;
+  $('#stop').disabled = !st.recording;
+  $('#recStatus').textContent = st.status || 'Ready';
+  let log=[]; try{ log=JSON.parse(st.log||'[]'); }catch(e){}
+  $('#log').textContent = log.length ? JSON.stringify(log.slice().reverse(), null, 2) : 'No tests run yet.';
+}
+window.deckRefresh = refresh;
+$('#record').onclick = () => D && D.record();
+$('#stop').onclick = () => D && D.stop();
+$('#xray').onclick = () => D && D.saveXray();
+$('#export').onclick = () => D && D.exportLog();
+$('#clear').onclick = () => { if (D && confirm('Clear the test log on this phone?')) D.clearLog(); };
+refresh();
+</script>
+</body>
+</html>
