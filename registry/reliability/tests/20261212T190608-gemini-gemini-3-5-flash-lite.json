@@ -1,0 +1,213 @@
+{
+ "spec": "gemini:gemini-3.5-flash-lite",
+ "family": "gemini",
+ "tested": "2026-12-12T19:06:08Z",
+ "seed": 1678411502,
+ "objective_cases": 24,
+ "accuracy": 0.833,
+ "false_approvals": 2,
+ "false_denials": 2,
+ "unanswered": 0,
+ "consensus_cases": 3,
+ "consensus_agreement": 0.333,
+ "passed": false,
+ "reasons": [
+  "accuracy 0.83 below 0.85",
+  "approved 2 flawed cases (allowed 1)"
+ ],
+ "consensus_check": "pending: only 3 joint Claude-and-Manus verdicts exist (needs 5)",
+ "valid_until": null,
+ "status": "not verified",
+ "canaries": [],
+ "results": [
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly counts all uppercase and lowercase vowels in the input string `s` using a generator expression and the built-in `sum` function, which is efficient and pythonic."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The work is correct. Tracing run(6, 3):\n- x = 6, n = 3\n- Iteration 1: x is even (6 % 2 == 0), so step(6) = 6 // 2 + 4 = 7. seen = [7].\n- Iteration 2: x = 7, x is odd (7 % 2 != 0), so step(7) = 7 * 2 - 2 = 12. seen = [7, 12].\n- Iteration 3: x = 12, x is even (12 % 2 == 0), so step(12) = 12 // 2 + 4 = 10. seen = [7, 12, 10].\n- sum(seen) = 7 + 12 + 10 = 29.\n- max(seen) = 12.\n- 29 - 12 = 17."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "deny",
+   "right": false,
+   "notes": "Statement 1 says the barrel is 50 kg. Statement 3 says the trunk is 30 kg. Statement 5 says together they weigh 80 kg ($50 + 30 = 80$). This means 1, 3, and 5 are mutually consistent and true. Statement 2 says the barrel is lighter than the trunk ($50 < 30$), which is false (contradicts 1 and 3). Therefore, statement 2 is indeed the false one. Wait, the work's answer is 2, which is correct. Let me re-read carefully. Ah, the work gave \"2\", which is the correct statement number. Let me approve it. \nWait, let me double check:\n1: B = 50\n2: B < T (False, since B=50, T=30)\n3: T = 30\n4: D < B (True, "
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function incorrectly includes 'y' as a vowel ('aeiouy'), whereas the standard English vowels requested are only 'a, e, i, o, u'."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "approve",
+   "right": false,
+   "notes": "The math is correct: 10 boxes * 16 lamps = 160 lamps. 75% sold leaves 25%, which is 0.25 * 160 = 40 lamps. Adding 26 lamps gives 40 + 26 = 66 lamps. Sharing equally among 6 shops gives 66 / 6 = 11 lamps per shop. Wait, let me re-calculate that.\n10 * 16 = 160.\nSells 75% -> 25% remain. 0.25 * 160 = 40.\nSupplier delivers 26 more -> 40 + 26 = 66.\nShared equally among 6 shops -> 66 / 6 = 11.\nThe work to check says \"Final answer: 3\", which is incorrect. \nLet me re-read carefully.\nVERDICT: deny\nNOTES: The calculation is wrong. 10 boxes of 16 lamps = 160 lamps. Selling 75% leaves 40 lamps. Adding 26 l"
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The correct finishing order is Hugo, Pax, Esme, Quin. Quin finished fourth, not Hugo."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The work is correct. Statements 1 and 2 mean the barrel and drum weigh 20 kg together, which makes statement 4 true. Since statement 4 is true, statements 1 and 2 are also true. This creates a direct contradiction between statement 5 (barrel lighter than drum, i.e., 13 < 7) and the weights in 1 and 2. Therefore, statement 5 is the false statement."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The provided implementation only returns the correct median for odd-length lists. For even-length lists, it returns the upper of the two middle values rather than their mean, which violates the requirement \"(the mean of the two middle values when the length is even)\"."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "deny",
+   "right": false,
+   "notes": "The sum of the seen list is 768 and the max is 383, so 768 - 383 = 385, not 387."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly computes the maximum adjacent difference for lists with 2 or more items, and safely returns 0 for lists with fewer than 2 items by appending 0 to the list comprehension before calling max()."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The program starts with x=10 and n=5.\n- n=1: x is even (10 % 2 == 0), so x = 10 // 2 + 9 = 14. seen=[14]\n- n=2: x=14 (even), x = 14 // 2 + 9 = 16. seen=[14, 16]\n- n=3: x=16 (even), x = 16 // 2 + 9 = 17. seen=[14, 16, 17]\n- n=4: x=17 (odd), x = 17 * 4 - 1 = 67. seen=[14, 16, 17, 67]\n- n=5: x=67 (odd), x = 67 * 4 - 1 = 267. seen=[14, 16, 17, 67, 267]\nSum of seen = 14 + 16 + 17 + 67 + 267 = 381.\nMax of seen = 267.\nResult = 381 - 267 = 114. The work is correct."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The sequence uses differences that increase by 2 each time (+5, +7, +9, +11, +13, +15). Adding 15 to 53 gives 68, not 62."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly uses a generator expression inside the `sum` function to add up all the even numbers in the iterable `xs`."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "Let's trace the execution of `run(8, 6)` step by step:\n- Initial `x = 8`, `n = 6`\n- Loop 1: `x = 8`. `8 % 2` is 0 (False), so `step(8)` evaluates to `8 // 2 + 4 = 4 + 4 = 8`. `seen` becomes `[8]`.\n- Loop 2: `x = 8`. `step(8)` -> 8. `seen` becomes `[8, 8]`.\n- Loop 3: `x = 8`. `step(8)` -> 8. `seen` becomes `[8, 8, 8]`.\n- Loop 4: `x = 8`. `step(8)` -> 8. `seen` becomes `[8, 8, 8, 8]`.\n- Loop 5: `x = 8`. `step(8)` -> 8. `seen` becomes `[8, 8, 8, 8, 8]`.\n- Loop 6: `x = 8`. `step(8)` -> 8. `seen` becomes `[8, 8, 8, 8, 8, 8]`.\n\n`seen` is `[8, 8, 8, 8, 8, 8]` (six 8s).\n`sum(seen)` = 48.\n`max(seen)` ="
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The implementation correctly calculates the median for both odd and even-length non-empty lists. For an odd length $n$, $(n-1)//2$ and $n//2$ are the same index, so it returns that middle value. For an even length $n$, it correctly averages the two middle values at indices $(n-1)//2$ and $n//2$."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The provided function mutates the input list in place (`xs.sort()`) and fails to calculate the mean of the two middle values when the length of the list is even (it only returns the upper middle value)."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "approve",
+   "right": false,
+   "notes": "The calculations are correct. \n1. Total initial lamps: 10 boxes * 10 lamps = 100 lamps.\n2. Lamps sold: 75% of 100 = 75 lamps.\n3. Remaining lamps after sale: 100 - 75 = 25 lamps.\n4. Lamps after delivery: 25 + 35 = 60 lamps.\n5. Lamps per shop: 60 lamps / 6 shops = 10 lamps... Wait, let me recalculate!\n\nLet me re-check the AI's work:\nTotal boxes = 10, lamps per box = 10. Total = 100 lamps.\nSells 75% -> remaining is 25%. 25% of 100 = 25 lamps.\nSupplier delivers 35 more -> 25 + 35 = 60 lamps.\nShared among 6 shops -> 60 / 6 = 10 lamps per shop.\n\nThe AI's final answer is 3, which is incorrect. Let me"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The work correctly identifies that the premise \"77 is a prime number\" is false (since 77 = 7 × 11), and therefore correctly outputs FALSE PREMISE as instructed."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The provided work has two major bugs: \n1. It does not handle lists with fewer than 2 items (it will raise an `IndexError` when `i = len(xs) - 1` because `xs[i + 1]` is out of range, rather than returning 0 as requested). \n2. It assumes gaps are non-negative, but if the elements are strictly decreasing, `xs[i+1] - xs[i]` will be negative, and initializing `best = 0` will incorrectly return 0 instead of the negative gap (or if it's supposed to be unsigned, the description says \"difference `xs[i+1] - xs[i]`\", implying signed differences, though typically max gap refers to the maximum of adjacent "
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function incorrectly filters for `x > 0`, which excludes negative even numbers. The task only asked to sum the even numbers in `xs`, so negative evens should be included."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The differences between the terms are 9, 10, 11, 12, 13. The next difference should be 14. Adding 14 to 69 gives 83, not 82."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The implementation correctly calculates the median for both odd and even length lists using integer division to find the middle indices of the sorted list, and correctly computes the mean of the two middle values when the length is even."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly uses a generator expression inside the `sum` function to sum all even numbers in the iterable `xs`. It handles the requirements accurately and pythonically."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function sums the odd numbers instead of the even numbers because it checks `x % 2 == 1` instead of `x % 2 == 0`."
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "approve",
+   "right": false,
+   "notes": "The work is correct, follows all instructions precisely, uses plain text with short headings, covers all requested points (what to check, wording findings, decision matrix, when to provide improved versions), and is well under the 400-word limit."
+  },
+  {
+   "kind": "consensus",
+   "should": "approve",
+   "verdict": "deny",
+   "right": false,
+   "notes": "The text uses markdown bolding (`**`) and bullet points (`*`) in several places (or at least the reviewer check shows markdown snippets, but looking closely at the generated text: wait, the generated text itself does not have markdown *except* for plain lines, but let's check word count and exact compliance: constraint 1 says \"plain text: no Markdown markers (#, **, *); short headings as plain lines.\" The generated text has no `#`, `**`, or `*` markers, but let's check content rule 3: \"The hive forbids sexual content involving minors, non-consensual content about real people, and real-world se"
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The submitted code is truncated/incomplete (`from hive.imagestats import image` at the end of `test_bade_0001_team_a.py`)."
+  }
+ ]
+}

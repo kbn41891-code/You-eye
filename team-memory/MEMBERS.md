@@ -23,6 +23,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | checker | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
 | wrote the final version | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
 | checker | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
+| wrote the final version | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
+| checker | [work-20](2026-12-12/work-0020-find-the-cause-and-a-fix-manus-senior-answer-los.md) | Find the cause and a fix: Manus senior answer lost after spending 18 credits |
 | checker | [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine |
 | peer reviewer | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
 | checker | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
@@ -57,7 +59,9 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | worker (individual) | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
 | author (individual) | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
 | worker (individual) | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
-| author (individual) | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
+| checker | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
+| peer reviewer | [work-20](2026-12-12/work-0020-find-the-cause-and-a-fix-manus-senior-answer-los.md) | Find the cause and a fix: Manus senior answer lost after spending 18 credits |
+| peer reviewer | [work-21](2026-12-12/work-0021-find-the-cause-and-a-fix-activation-failed-micro.md) | Find the cause and a fix: Activation failed microsoft/Phi-4-reasoning: killed by out-of-memory |
 | worker (individual) | [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine |
 | author (individual) | [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine |
 | peer reviewer | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
@@ -90,6 +94,9 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | checker | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | peer reviewer | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
 | peer reviewer | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
+| checker | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
+| checker | [work-20](2026-12-12/work-0020-find-the-cause-and-a-fix-manus-senior-answer-los.md) | Find the cause and a fix: Manus senior answer lost after spending 18 credits |
+| checker | [work-21](2026-12-12/work-0021-find-the-cause-and-a-fix-activation-failed-micro.md) | Find the cause and a fix: Activation failed microsoft/Phi-4-reasoning: killed by out-of-memory |
 | peer reviewer | [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine |
 | checker | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
 | wrote the final version | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
@@ -115,8 +122,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | author (individual) | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | checker | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | checker | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
+| worker (individual) | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
 | checker | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
-| wrote the final version | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
 | checker | [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine |
 | wrote the final version | [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine |
 | open_floor | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
@@ -147,6 +154,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 |---|---|---|
 | checker | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
 | checker | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
+| checker | [work-20](2026-12-12/work-0020-find-the-cause-and-a-fix-manus-senior-answer-los.md) | Find the cause and a fix: Manus senior answer lost after spending 18 credits |
+| checker | [work-21](2026-12-12/work-0021-find-the-cause-and-a-fix-activation-failed-micro.md) | Find the cause and a fix: Activation failed microsoft/Phi-4-reasoning: killed by out-of-memory |
 | checker | [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine |
 | checker | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
 | checker | [work-16](2026-12-12/work-0016-make-the-disagreement-record-learn-faster.md) | Make the disagreement record learn faster |
@@ -166,6 +175,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | Role | Record | Title |
 |---|---|---|
 | checker | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
+| checker | [work-20](2026-12-12/work-0020-find-the-cause-and-a-fix-manus-senior-answer-los.md) | Find the cause and a fix: Manus senior answer lost after spending 18 credits |
 | checker | [work-5](2026-12-11/work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md) | Find the cause and a fix: BADE #1: integration failure foundation:B+top:B |
 | checker | [work-6](2026-12-11/work-0006-check-the-fix-that-lets-manus-read-long-material.md) | Check the fix that lets Manus read long material (attached as a file) |
 | checker | [work-9](2026-12-11/work-0009-find-training-data-the-hive-may-legally-use-to-k.md) | Find training data the hive may legally use to keep training |
@@ -174,6 +184,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-21](2026-12-12/work-0021-find-the-cause-and-a-fix-activation-failed-micro.md) | Find the cause and a fix: Activation failed microsoft/Phi-4-reasoning: killed by out-of-memory |
 | worker (individual) | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
 | checker | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
 | checker | [work-5](2026-12-11/work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md) | Find the cause and a fix: BADE #1: integration failure foundation:B+top:B |
@@ -189,6 +200,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | asked for this task | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
 | peer reviewer | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
 | asked for this task | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
+| checker | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
 | peer reviewer | [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine |
 | checker | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
 | peer reviewer | [work-17](2026-12-12/work-0017-one-page-guide-to-the-phone-app-and-widget-for-t.md) | One-page guide to the phone app and widget for the creator |
@@ -215,6 +227,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-21](2026-12-12/work-0021-find-the-cause-and-a-fix-activation-failed-micro.md) | Find the cause and a fix: Activation failed microsoft/Phi-4-reasoning: killed by out-of-memory |
 | checker | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
 | checker | [work-6](2026-12-11/work-0006-check-the-fix-that-lets-manus-read-long-material.md) | Check the fix that lets Manus read long material (attached as a file) |
 
@@ -232,6 +245,14 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | Role | Record | Title |
 |---|---|---|
 | peer reviewer | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
+| worker (individual) | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
+| author (individual) | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
+| worker (individual) | [work-20](2026-12-12/work-0020-find-the-cause-and-a-fix-manus-senior-answer-los.md) | Find the cause and a fix: Manus senior answer lost after spending 18 credits |
+| author (individual) | [work-20](2026-12-12/work-0020-find-the-cause-and-a-fix-manus-senior-answer-los.md) | Find the cause and a fix: Manus senior answer lost after spending 18 credits |
+| wrote the final version | [work-20](2026-12-12/work-0020-find-the-cause-and-a-fix-manus-senior-answer-los.md) | Find the cause and a fix: Manus senior answer lost after spending 18 credits |
+| worker (individual) | [work-21](2026-12-12/work-0021-find-the-cause-and-a-fix-activation-failed-micro.md) | Find the cause and a fix: Activation failed microsoft/Phi-4-reasoning: killed by out-of-memory |
+| author (individual) | [work-21](2026-12-12/work-0021-find-the-cause-and-a-fix-activation-failed-micro.md) | Find the cause and a fix: Activation failed microsoft/Phi-4-reasoning: killed by out-of-memory |
+| wrote the final version | [work-21](2026-12-12/work-0021-find-the-cause-and-a-fix-activation-failed-micro.md) | Find the cause and a fix: Activation failed microsoft/Phi-4-reasoning: killed by out-of-memory |
 | worker (individual) | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
 | author (individual) | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
 | checker | [work-16](2026-12-12/work-0016-make-the-disagreement-record-learn-faster.md) | Make the disagreement record learn faster |
@@ -251,6 +272,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | peer reviewer | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | checker | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
 | peer reviewer | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
+| peer reviewer | [work-20](2026-12-12/work-0020-find-the-cause-and-a-fix-manus-senior-answer-los.md) | Find the cause and a fix: Manus senior answer lost after spending 18 credits |
+| peer reviewer | [work-21](2026-12-12/work-0021-find-the-cause-and-a-fix-activation-failed-micro.md) | Find the cause and a fix: Activation failed microsoft/Phi-4-reasoning: killed by out-of-memory |
 | checker | [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine |
 | worker (individual) | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
 | peer reviewer | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
@@ -368,6 +391,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | Role | Record | Title |
 |---|---|---|
 | checker | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
+| peer reviewer | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
 | peer reviewer | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
 | checker | [work-17](2026-12-12/work-0017-one-page-guide-to-the-phone-app-and-widget-for-t.md) | One-page guide to the phone app and widget for the creator |
 | council seat member | [council-462](2026-12-11/council-0462-the-creator-wants-the-hive-to-debate-the-best-wa.md) | The creator wants the hive to debate the best ways to IMPROVE and MODERNIZE the hive's pho |
@@ -462,6 +486,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| asked for this task | [work-28](2026-12-12/work-0028-find-the-cause-and-a-fix-activation-failed-qwen.md) | Find the cause and a fix: Activation failed Qwen/Qwen2.5-Coder-7B-Instruct: ValueError: Failed to load model from fi |
+| asked for this task | [work-29](2026-12-12/work-0029-find-the-cause-and-a-fix-activation-failed-mistr.md) | Find the cause and a fix: Activation failed mistralai/Mamba-Codestral-7B-v0.1: no trusted GGUF build found |
 | asked for this task | [work-20](2026-12-12/work-0020-find-the-cause-and-a-fix-manus-senior-answer-los.md) | Find the cause and a fix: Manus senior answer lost after spending 18 credits |
 | asked for this task | [work-21](2026-12-12/work-0021-find-the-cause-and-a-fix-activation-failed-micro.md) | Find the cause and a fix: Activation failed microsoft/Phi-4-reasoning: killed by out-of-memory |
 | asked for this task | [work-22](2026-12-12/work-0022-find-the-cause-and-a-fix-activation-failed-micro.md) | Find the cause and a fix: Activation failed microsoft/phi-4: timed out after 60 minutes |

@@ -1,26 +1,588 @@
 {
+ "version": 2,
+ "note": "The scout's research agenda. To add a topic yourself, put a plain text line (a string) anywhere in \"topics\": the scout adopts it permanently (origin: creator). The scout adds topics on its own (origin: grown) and rests grown topics that yield nothing. Readable table: docs/lab/scout-topics.md",
+ "last_growth": 0.0,
+ "seed_version": 3,
  "topics": [
-  "room-temperature superconductor",
-  "solid-state battery electrolyte",
-  "perovskite solar cell efficiency",
-  "nuclear fusion plasma confinement",
-  "carbon capture sorbent",
-  "catalyst for green hydrogen electrolysis",
-  "antibiotic discovery machine learning",
-  "protein design de novo",
-  "quantum error correction threshold",
-  "metamaterial",
-  "thermoelectric material figure of merit",
-  "desalination membrane",
-  "battery recycling",
-  "enzyme plastic degradation",
-  "neuromorphic computing hardware",
-  "gene therapy delivery",
-  "nitrogen fixation catalyst ambient",
-  "high-entropy alloy",
-  "topological material",
-  "climate model emulator"
- ],
- "next": 2,
- "note": "Edit this list to steer the scout. It rotates through it, TOPICS_PER_PASS topics a pass."
+  {
+   "name": "room-temperature superconductor",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "",
+   "proposer": "",
+   "stats": {
+    "visits": 1,
+    "screened": 3,
+    "scores": [
+     5.0,
+     6.0,
+     5.0
+    ],
+    "best": 6.0,
+    "candidates": 0,
+    "last_visit": 1797102399.478946
+   }
+  },
+  {
+   "name": "solid-state battery electrolyte",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "perovskite solar cell efficiency",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "nuclear fusion plasma confinement",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "carbon capture sorbent",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "catalyst for green hydrogen electrolysis",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "antibiotic discovery machine learning",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "protein design de novo",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "quantum error correction threshold",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "metamaterial",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "thermoelectric material figure of merit",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "desalination membrane",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "battery recycling",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "enzyme plastic degradation",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "neuromorphic computing hardware",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "gene therapy delivery",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "nitrogen fixation catalyst ambient",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "high-entropy alloy",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "topological material",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "climate model emulator",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "cancer immunotherapy",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "seed batch 2",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "antimicrobial resistance",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "seed batch 2",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "Alzheimer disease treatment",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "seed batch 2",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "CRISPR gene editing therapy",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "seed batch 2",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "mRNA vaccine",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "seed batch 2",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "malaria vaccine",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "seed batch 2",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "sepsis early detection",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "seed batch 2",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "type 1 diabetes cell therapy",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "seed batch 2",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "sodium-ion battery cathode",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "seed batch 3",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "electrochemical ammonia synthesis",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "seed batch 3",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "lithium extraction from brine",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "seed batch 3",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "low-carbon cement",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "seed batch 3",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "sustainable aviation fuel",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "seed batch 3",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "wide-bandgap power electronics",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "seed batch 3",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "metal additive manufacturing fatigue",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "seed batch 3",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "chemical recycling of plastics",
+   "origin": "seed",
+   "status": "active",
+   "added": "2026-12-12T19:06:09Z",
+   "why": "seed batch 3",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  }
+ ]
 }

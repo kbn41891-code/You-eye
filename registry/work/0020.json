@@ -4,13 +4,98 @@
  "brief": "The hive recorded this failure (ledger entry 173):\nManus senior answer lost after spending 18 credits\n\nThink-tank rerun: the Manus task ran (credits 763 -> 745) but logging to the relay ledger from a council worker thread raised a SQLite thread error, so the answer was dropped. Fixed: ManusProvider opens its own ledger connection in the calling thread; regression test tests/test_manus.py::test_provider_logs_from_worker_thread.\n\nFind the most likely cause, say how sure you are and why, and propose the smallest change that would prevent it, with how to check that the fix works.",
  "division": "reasoning",
  "files": [],
- "state": "open",
+ "state": "awaiting_approval",
  "added_by": "hive:feeder",
  "created": "2026-12-12T10:01:14Z",
- "attempts": [],
- "reviews": [],
- "history": [],
+ "attempts": [
+  {
+   "member": "gemma-4-31b-it",
+   "proven": true,
+   "ok": true,
+   "error": null,
+   "round": 1,
+   "ts": "2026-12-12T19:03:15Z"
+  }
+ ],
+ "reviews": [
+  {
+   "reviewer": "groq:openai/gpt-oss-120b",
+   "stage": "peers",
+   "round": 1,
+   "verdict": "approve",
+   "notes": "The response correctly identifies the SQLite thread‑safety issue, states a clear confidence level with justification, proposes the minimal fix (opening a separate ledger connection in the worker thread), and provides a concrete verification step (running the specified regression test). All elements of the task are addressed."
+  },
+  {
+   "reviewer": "gemini-3.1-flash-lite",
+   "stage": "peers",
+   "round": 1,
+   "verdict": "approve",
+   "notes": "The analysis correctly identifies the core issue (thread-local SQLite constraints) and provides a sound architectural fix. The reasoning aligns perfectly with the provided think-tank log. The verification plan using the suggested regression test is appropriate and follows standard development practices. No changes are required."
+  },
+  {
+   "reviewer": "gemini-3-flash-preview",
+   "stage": "checkers",
+   "round": 1,
+   "verdict": "error",
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried ['gemini-3-flash-preview'])"
+  },
+  {
+   "reviewer": "gemini-3.1-flash-lite-preview",
+   "stage": "checkers",
+   "round": 1,
+   "verdict": "approve",
+   "notes": "The analysis correctly identifies the core issue (thread-local nature of SQLite connections in Python) and proposes the industry-standard fix for this limitation. The reasoning is sound, and the verification step is specific and actionable. No changes required."
+  },
+  {
+   "reviewer": "gemini-3.5-flash-lite",
+   "stage": "checkers",
+   "round": 1,
+   "verdict": "approve",
+   "notes": "The work accurately extracts the cause, confidence level, proposed fix, and verification steps straight from the provided think-tank rerun text. It is complete, correct, and well-structured."
+  },
+  {
+   "reviewer": "gemini-3.6-flash",
+   "stage": "checkers",
+   "round": 1,
+   "verdict": "error",
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried ['gemini-3.6-flash'])"
+  }
+ ],
+ "history": [
+  {
+   "step": "run",
+   "ts": "2026-12-12T19:03:19Z",
+   "state": "awaiting_approval"
+  }
+ ],
  "ledger_id": 554,
  "priority": 4,
- "source": "failure:173"
+ "source": "failure:173",
+ "coordination": {
+  "file": "plans/2026-12-12T190216Z-20-find-the-cause-and-a-fix-manus-senior-an.json",
+  "how": "small task: planned by code, no coordinator calls",
+  "split": "none",
+  "corrections": []
+ },
+ "author": "gemma-4-31b-it",
+ "work": "**Cause**\nThe failure was caused by a `sqlite3.ProgrammingError`. A \"council worker thread\" attempted to write to the relay ledger using a SQLite connection object that was created in a different thread. By default, SQLite connections in Python cannot be shared across threads, leading to a crash or exception during the logging phase. Because the credit deduction happened before the answer was logged, the credits were spent but the output was dropped.\n\n**Confidence**\n100%. The provided think-tank rerun explicitly identifies the SQLite thread error and the specific credit delta (763 -> 745).\n\n**Proposed Smallest Change**\nModify the `ManusProvider` to instantiate its own local connection to the relay ledger within the worker thread's scope, rather than attempting to use a connection passed from the parent/coordinator thread.\n\n*Implementation detail:* Instead of calling `ledger.log(data)`, the provider should call a method that opens a connection, writes the entry, and closes the connection (or uses a thread-local storage pattern for the connection).\n\n**Verification**\nRun the regression test specifically designed for this failure:\n`pytest tests/test_manus.py::test_provider_logs_from_worker_thread`\n\nIf the test completes without a `ProgrammingError` and the ledger entry is successfully recorded, the fix is verified.",
+ "chain": {
+  "division": "reasoning",
+  "author": "gemma-4-31b-it",
+  "peers": [
+   "groq:openai/gpt-oss-120b",
+   "gemini-3.1-flash-lite"
+  ],
+  "checkers": [
+   "gemini-3-flash-preview",
+   "gemini-3.1-flash-lite-preview",
+   "gemini-3.5-flash-lite",
+   "gemini-3.6-flash"
+  ],
+  "open_floor": null,
+  "automatic": null,
+  "final": "claude"
+ },
+ "final": "**Cause**\nThe failure was caused by a `sqlite3.ProgrammingError`. A \"council worker thread\" attempted to write to the relay ledger using a SQLite connection object that was created in a different thread. By default, SQLite connections in Python cannot be shared across threads, leading to a crash or exception during the logging phase. Because the credit deduction happened before the answer was logged, the credits were spent but the output was dropped.\n\n**Confidence**\n100%. The provided think-tank rerun explicitly identifies the SQLite thread error and the specific credit delta (763 -> 745).\n\n**Proposed Smallest Change**\nModify the `ManusProvider` to instantiate its own local connection to the relay ledger within the worker thread's scope, rather than attempting to use a connection passed from the parent/coordinator thread.\n\n*Implementation detail:* Instead of calling `ledger.log(data)`, the provider should call a method that opens a connection, writes the entry, and closes the connection (or uses a thread-local storage pattern for the connection).\n\n**Verification**\nRun the regression test specifically designed for this failure:\n`pytest tests/test_manus.py::test_provider_logs_from_worker_thread`\n\nIf the test completes without a `ProgrammingError` and the ledger entry is successfully recorded, the fix is verified.",
+ "final_by": "gemma-4-31b-it"
 }
