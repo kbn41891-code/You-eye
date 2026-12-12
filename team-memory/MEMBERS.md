@@ -18,6 +18,10 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
+| checker | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
+| wrote the final version | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
+| checker | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
 | checker | [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine |
 | peer reviewer | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
 | peer reviewer | [work-16](2026-12-12/work-0016-make-the-disagreement-record-learn-faster.md) | Make the disagreement record learn faster |
@@ -43,6 +47,12 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
+| author (individual) | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
+| worker (individual) | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
+| author (individual) | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
+| worker (individual) | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
+| author (individual) | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
 | worker (individual) | [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine |
 | author (individual) | [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine |
 | peer reviewer | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
@@ -69,6 +79,9 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
+| peer reviewer | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
+| peer reviewer | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
 | peer reviewer | [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine |
 | checker | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
 | checker | [work-16](2026-12-12/work-0016-make-the-disagreement-record-learn-faster.md) | Make the disagreement record learn faster |
@@ -88,6 +101,11 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
+| wrote the final version | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
+| checker | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
+| checker | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
+| wrote the final version | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
 | checker | [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine |
 | wrote the final version | [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine |
 | checker | [work-18](2026-12-12/work-0018-find-the-cause-and-a-fix-upgrade-1-failed-stagin.md) | Find the cause and a fix: Upgrade #1 failed staging |
@@ -113,6 +131,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
+| checker | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
 | checker | [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine |
 | checker | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
 | checker | [work-16](2026-12-12/work-0016-make-the-disagreement-record-learn-faster.md) | Make the disagreement record learn faster |
@@ -130,6 +150,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
 | checker | [work-5](2026-12-11/work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md) | Find the cause and a fix: BADE #1: integration failure foundation:B+top:B |
 | checker | [work-6](2026-12-11/work-0006-check-the-fix-that-lets-manus-read-long-material.md) | Check the fix that lets Manus read long material (attached as a file) |
 | checker | [work-9](2026-12-11/work-0009-find-training-data-the-hive-may-legally-use-to-k.md) | Find training data the hive may legally use to keep training |
@@ -147,6 +168,11 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| asked for this task | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
+| peer reviewer | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
+| asked for this task | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
+| peer reviewer | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
+| asked for this task | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
 | peer reviewer | [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine |
 | peer reviewer | [work-17](2026-12-12/work-0017-one-page-guide-to-the-phone-app-and-widget-for-t.md) | One-page guide to the phone app and widget for the creator |
 | peer reviewer | [work-18](2026-12-12/work-0018-find-the-cause-and-a-fix-upgrade-1-failed-stagin.md) | Find the cause and a fix: Upgrade #1 failed staging |
@@ -198,6 +224,9 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
+| checker | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
+| peer reviewer | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
 | checker | [work-19](2026-12-12/work-0019-find-the-cause-and-a-fix-phi-4-reasoning-too-slo.md) | Find the cause and a fix: Phi-4-reasoning too slow for live observer turns on this machine |
 | worker (individual) | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
 | author (individual) | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |
@@ -314,6 +343,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | checker | [work-17](2026-12-12/work-0017-one-page-guide-to-the-phone-app-and-widget-for-t.md) | One-page guide to the phone app and widget for the creator |
 | council seat member | [council-462](2026-12-11/council-0462-the-creator-wants-the-hive-to-debate-the-best-wa.md) | The creator wants the hive to debate the best ways to IMPROVE and MODERNIZE the hive's pho |
 | peer reviewer | [work-12](2026-12-11/work-0012-find-free-hardware-for-models-bigger-than-two-t4.md) | Find free hardware for models bigger than two T4 GPUs |

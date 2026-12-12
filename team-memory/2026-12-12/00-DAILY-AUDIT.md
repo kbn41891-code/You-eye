@@ -1,10 +1,10 @@
 # Daily audit: 2026-12-12
 
-Records active this day: **20** (started this day: 10)
+Records active this day: **23** (started this day: 13)
 
 | Type | Count |
 |---|---|
-| Work task | 20 |
+| Work task | 23 |
 
 ## Who did what
 
@@ -15,21 +15,21 @@ Records active this day: **20** (started this day: 10)
 | Qwen/Qwen2.5-Coder-7B-Instruct | author (individual): 1; checker: 2; worker (individual): 1 |
 | Qwen/Qwen3-4B | checker: 1; open_floor: 1 |
 | Qwen/Qwen3.5-9B | author (individual): 1; peer reviewer: 1; worker (individual): 2 |
-| gemini-3-flash-preview | checker: 5; open_floor: 1; peer reviewer: 8; wrote the final version: 5 |
-| gemini-3.1-flash-lite | author (individual): 3; checker: 5; peer reviewer: 7; worker (individual): 3; wrote the final version: 1 |
-| gemini-3.1-flash-lite-preview | checker: 9; peer reviewer: 3; wrote the final version: 2 |
-| gemini-3.5-flash | checker: 3; peer reviewer: 3; wrote the final version: 2 |
-| gemini-3.5-flash-lite | checker: 11; wrote the final version: 1 |
-| gemini-3.6-flash | checker: 3 |
+| gemini-3-flash-preview | checker: 8; open_floor: 1; peer reviewer: 8; wrote the final version: 6 |
+| gemini-3.1-flash-lite | author (individual): 6; checker: 5; peer reviewer: 7; worker (individual): 6; wrote the final version: 1 |
+| gemini-3.1-flash-lite-preview | checker: 9; peer reviewer: 6; wrote the final version: 2 |
+| gemini-3.5-flash | checker: 6; peer reviewer: 3; wrote the final version: 4 |
+| gemini-3.5-flash-lite | checker: 13; wrote the final version: 1 |
+| gemini-3.6-flash | checker: 4 |
 | gemini-3.7-flash | checker: 3; wrote the final version: 1 |
-| gemini-3.8-flash | checker: 1; peer reviewer: 3; worker (individual): 2 |
+| gemini-3.8-flash | asked for this task: 3; checker: 1; peer reviewer: 5; worker (individual): 2 |
 | gemini-flash-latest | checker: 2 |
 | gemini-flash-lite-latest | checker: 4 |
 | gemma-4-31b-it | checker: 3; wrote the final version: 1 |
-| groq:openai/gpt-oss-120b | author (individual): 10; checker: 5; worker (individual): 10; wrote the final version: 2 |
+| groq:openai/gpt-oss-120b | author (individual): 10; checker: 7; peer reviewer: 1; worker (individual): 10; wrote the final version: 2 |
 | ibm-granite/granite-3.3-8b-instruct | open_floor: 1 |
 | ibm-granite/granite-4.0-h-micro | peer reviewer: 2 |
-| openrouter:nvidia/nemotron-3-ultra-550b-a55b:free | checker: 1; peer reviewer: 2 |
+| openrouter:nvidia/nemotron-3-ultra-550b-a55b:free | checker: 2; peer reviewer: 2 |
 | the work feeder (hive) | asked for this task: 18 |
 
 ## Every record active this day
@@ -51,8 +51,11 @@ Records active this day: **20** (started this day: 10)
 | 13 | work-22 | Work task | Find the cause and a fix: Activation failed microsoft/phi-4: timed out after 60 minutes | open | [work-0022-find-the-cause-and-a-fix-activation-failed-micro.md](work-0022-find-the-cause-and-a-fix-activation-failed-micro.md) |
 | 14 | work-23 | Work task | Find the cause and a fix: Activation failed mistralai/Ministral-3-14B-Reasoning-2512: llama_context: setting new yar | open | [work-0023-find-the-cause-and-a-fix-activation-failed-mistr.md](work-0023-find-the-cause-and-a-fix-activation-failed-mistr.md) |
 | 15 | work-24 | Work task | Find the cause and a fix: Activation failed ibm-granite/granite-8b-code-instruct-128k: no trusted GGUF build found | open | [work-0024-find-the-cause-and-a-fix-activation-failed-ibm-g.md](work-0024-find-the-cause-and-a-fix-activation-failed-ibm-g.md) |
-| 16 | work-3 | Work task | Design an always-on hive worker on free compute | approved (final version by gemini-3.1-flash-lite) | [work-0003-design-an-always-on-hive-worker-on-free-compute.md](../2026-12-11/work-0003-design-an-always-on-hive-worker-on-free-compute.md) |
-| 17 | work-5 | Work task | Find the cause and a fix: BADE #1: integration failure foundation:B+top:B | approved (final version by groq:openai/gpt-oss-120b) | [work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md](../2026-12-11/work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md) |
-| 18 | work-6 | Work task | Check the fix that lets Manus read long material (attached as a file) | approved (final version by gemini-3.1-flash-lite-preview) | [work-0006-check-the-fix-that-lets-manus-read-long-material.md](../2026-12-11/work-0006-check-the-fix-that-lets-manus-read-long-material.md) |
-| 19 | work-8 | Work task | Write a held-out test set for the hive's own trained model | awaiting_approval (final version by gemini-3.5-flash) | [work-0008-write-a-held-out-test-set-for-the-hive-s-own-tra.md](../2026-12-11/work-0008-write-a-held-out-test-set-for-the-hive-s-own-tra.md) |
-| 20 | work-9 | Work task | Find training data the hive may legally use to keep training | awaiting_approval (final version by gemini-3-flash-preview) | [work-0009-find-training-data-the-hive-may-legally-use-to-k.md](../2026-12-11/work-0009-find-training-data-the-hive-may-legally-use-to-k.md) |
+| 16 | work-25 | Work task | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 | awaiting_approval (final version by gemini-3.5-flash) | [work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md](work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) |
+| 17 | work-26 | Work task | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset | awaiting_approval (final version by gemini-3-flash-preview) | [work-0026-continuity-check-diagnostic-identify-and-remedia.md](work-0026-continuity-check-diagnostic-identify-and-remedia.md) |
+| 18 | work-27 | Work task | Design an automated pre-flight validator for local GGUF model activations | awaiting_approval (final version by gemini-3.5-flash) | [work-0027-design-an-automated-pre-flight-validator-for-loc.md](work-0027-design-an-automated-pre-flight-validator-for-loc.md) |
+| 19 | work-3 | Work task | Design an always-on hive worker on free compute | approved (final version by gemini-3.1-flash-lite) | [work-0003-design-an-always-on-hive-worker-on-free-compute.md](../2026-12-11/work-0003-design-an-always-on-hive-worker-on-free-compute.md) |
+| 20 | work-5 | Work task | Find the cause and a fix: BADE #1: integration failure foundation:B+top:B | approved (final version by groq:openai/gpt-oss-120b) | [work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md](../2026-12-11/work-0005-find-the-cause-and-a-fix-bade-1-integration-fail.md) |
+| 21 | work-6 | Work task | Check the fix that lets Manus read long material (attached as a file) | approved (final version by gemini-3.1-flash-lite-preview) | [work-0006-check-the-fix-that-lets-manus-read-long-material.md](../2026-12-11/work-0006-check-the-fix-that-lets-manus-read-long-material.md) |
+| 22 | work-8 | Work task | Write a held-out test set for the hive's own trained model | awaiting_approval (final version by gemini-3.5-flash) | [work-0008-write-a-held-out-test-set-for-the-hive-s-own-tra.md](../2026-12-11/work-0008-write-a-held-out-test-set-for-the-hive-s-own-tra.md) |
+| 23 | work-9 | Work task | Find training data the hive may legally use to keep training | awaiting_approval (final version by gemini-3-flash-preview) | [work-0009-find-training-data-the-hive-may-legally-use-to-k.md](../2026-12-11/work-0009-find-training-data-the-hive-may-legally-use-to-k.md) |

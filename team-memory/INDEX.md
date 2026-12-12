@@ -1,10 +1,10 @@
 # Team memory index
 
-Newest activity: 2026-12-12. 40 records over 3 days.
+Newest activity: 2026-12-12. 43 records over 3 days.
 
 | Day | Records active | Audit | Whole day |
 |---|---|---|---|
-| 2026-12-12 | 20 | [00-DAILY-AUDIT.md](2026-12-12/00-DAILY-AUDIT.md) | [ALL.md](2026-12-12/ALL.md) |
+| 2026-12-12 | 23 | [00-DAILY-AUDIT.md](2026-12-12/00-DAILY-AUDIT.md) | [ALL.md](2026-12-12/ALL.md) |
 | 2026-12-11 | 22 | [00-DAILY-AUDIT.md](2026-12-11/00-DAILY-AUDIT.md) | [ALL.md](2026-12-11/ALL.md) |
 | 2026-12-10 | 9 | [00-DAILY-AUDIT.md](2026-12-10/00-DAILY-AUDIT.md) | [ALL.md](2026-12-10/ALL.md) |
 
@@ -12,6 +12,9 @@ Newest activity: 2026-12-12. 40 records over 3 days.
 
 | Record | Type | Started | Title | Outcome |
 |---|---|---|---|---|
+| [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Work task | 2026-12-12 | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 | awaiting_approval (final version by gemini-3.5-flash) |
+| [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Work task | 2026-12-12 | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset | awaiting_approval (final version by gemini-3-flash-preview) |
+| [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Work task | 2026-12-12 | Design an automated pre-flight validator for local GGUF model activations | awaiting_approval (final version by gemini-3.5-flash) |
 | [work-20](2026-12-12/work-0020-find-the-cause-and-a-fix-manus-senior-answer-los.md) | Work task | 2026-12-12 | Find the cause and a fix: Manus senior answer lost after spending 18 credits | open |
 | [work-21](2026-12-12/work-0021-find-the-cause-and-a-fix-activation-failed-micro.md) | Work task | 2026-12-12 | Find the cause and a fix: Activation failed microsoft/Phi-4-reasoning: killed by out-of-memory | open |
 | [work-22](2026-12-12/work-0022-find-the-cause-and-a-fix-activation-failed-micro.md) | Work task | 2026-12-12 | Find the cause and a fix: Activation failed microsoft/phi-4: timed out after 60 minutes | open |
