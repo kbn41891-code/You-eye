@@ -8,7 +8,8 @@
   "at": "2026-12-12T19:41:28Z",
   "resolve_when": {
    "probe": "kaggle-gpu"
-  }
+  },
+  "key": "health:key:KAGGLE_API_TOKEN"
  },
  {
   "id": "N5600cf01",
@@ -16,7 +17,8 @@
   "title": "Manus key not set (paid, your choice)",
   "summary": "MANUS_API_KEY is not in GitHub's Actions secrets, so Manus's weekly independent audit and final reviews do not run. Leaving it off keeps the hive free-only.",
   "by": "claude",
-  "at": "2026-12-12T19:41:28Z"
+  "at": "2026-12-12T19:41:28Z",
+  "key": "health:key:MANUS_API_KEY"
  },
  {
   "id": "Na34c822f",
@@ -57,5 +59,31 @@
   "summary": "Saved in docs/audit/2026-12-12-systems-audit.md: training progress for every model, what works, what does not, and next steps.",
   "by": "claude",
   "at": "2026-12-12T19:41:28Z"
+ },
+ {
+  "id": "Na452ae45",
+  "kind": "problem",
+  "title": "The hive's own model has not improved yet",
+  "summary": "In its latest test the apprentice scored 42.9, its untrained base 63.1 (few questions: no measurable difference). It learned from only 7 examples and 6 pairs; it needs far more lessons.",
+  "by": "hive health check",
+  "at": "2026-12-12T19:53:50Z",
+  "key": "health:train:apprentice-flat"
+ },
+ {
+  "id": "N9ea13fe9",
+  "kind": "problem",
+  "title": "No teachers: daily lessons are skipped",
+  "summary": "2 teacher tryouts so far; none helped weaker members measurably, so no lessons are given until a tryout finds a teacher.",
+  "by": "hive health check",
+  "at": "2026-12-12T19:53:50Z",
+  "key": "health:train:no-teachers"
+ },
+ {
+  "id": "Nce4391d5",
+  "kind": "update",
+  "title": "Scoreboard showed test runs out of order (fixed)",
+  "summary": "The scoreboard sorted hive tests by name, so a late run counted as older than it was: trends, \"latest\" scores and comparisons used the wrong order. Now sorted by when they ran. True order: overall 86.6, then 73.0, then 78.0. The apprentice's latest score is 42.9 against its untrained base's 63.1 (too few questions to call it a real difference).",
+  "by": "claude",
+  "at": "2026-12-12T19:53:50Z"
  }
 ]

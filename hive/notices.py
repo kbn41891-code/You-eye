@@ -56,9 +56,10 @@ def save(items: list[dict], path: Path | None = None) -> None:
     p.write_text(json.dumps(items, indent=1, ensure_ascii=False) + "\n")
 
 
-def add(kind: str, title: str, summary: str, *, by: str = "claude", probe: str | None = None,
+def add(kind: str, title: str, summary: str, *, by: str = "claude", probe: str | None = None, key: str | None = None,
         path: Path | None = None, now: float | None = None) -> dict:
-    """A new notice, or the open one with the same title brought up to date (no duplicates in the app)."""
+    """A new notice, or the open one with the same key (or title) brought up to date: no duplicates in the app.
+    `key` marks a notice an automatic check owns (hive/health.py): the check resolves it once it passes."""
     if kind not in KINDS:
         raise ValueError(f"kind must be one of {KINDS}")
     title, summary = title.strip()[:MAX_TITLE], summary.strip()[:MAX_SUMMARY]
@@ -66,8 +67,11 @@ def add(kind: str, title: str, summary: str, *, by: str = "claude", probe: str |
         raise ValueError("a notice needs a title and a summary")
     items = load(path)
     for n in items:
-        if n["title"] == title and not n.get("resolved"):
-            n.update(kind=kind, summary=summary, updated=_now_iso(now), by=by)
+        same = (n.get("key") == key) if key else (n["title"] == title and not n.get("key"))
+        if same and not n.get("resolved"):
+            if (n["kind"], n["title"], n["summary"]) == (kind, title, summary):
+                return n   # unchanged: no new timestamp, no churn in the app or the repository
+            n.update(kind=kind, title=title, summary=summary, updated=_now_iso(now), by=by)
             if probe:
                 n["resolve_when"] = {"probe": probe}
             save(items, path)
@@ -77,6 +81,8 @@ def add(kind: str, title: str, summary: str, *, by: str = "claude", probe: str |
          "summary": summary, "by": by, "at": at}
     if probe:
         n["resolve_when"] = {"probe": probe}
+    if key:
+        n["key"] = key
     items.append(n)
     save(items, path)
     return n
@@ -90,6 +96,18 @@ def resolve(nid: str, how: str, *, path: Path | None = None, now: float | None =
             save(items, path)
             return n
     raise KeyError(nid)
+
+
+def reconcile(prefix: str, active: set[str], how: str, *, path: Path | None = None, now: float | None = None) -> list[str]:
+    """Resolve the open notices owned by a check (key starts with `prefix`) that the check no longer reports."""
+    items, done = load(path), []
+    for n in items:
+        if n.get("key", "").startswith(prefix) and n["key"] not in active and not n.get("resolved"):
+            n["resolved"] = {"at": _now_iso(now), "how": how}
+            done.append(n["id"])
+    if done:
+        save(items, path)
+    return done
 
 
 def is_open(n: dict) -> bool:

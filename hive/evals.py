@@ -138,7 +138,10 @@ def write_once(p: Path, data) -> bool:
 
 
 def runs(store: Path = STORE) -> list[dict]:
-    return [r for r in (_read(p) for p in sorted((store / "runs").glob("*.json"))) if r]
+    """Every finished run in the order it RAN. File names carry the slot's day, and a late run (the 11 Dec evening
+    slot ran at 05:14 on 12 Dec) sorted before an earlier manual run, so trends and comparisons were out of order."""
+    rs = [r for r in (_read(p) for p in sorted((store / "runs").glob("*.json"))) if r]
+    return sorted(rs, key=lambda r: (r.get("started") or "", r.get("id") or ""))
 
 
 def log_schedule(event: dict, store: Path = STORE):

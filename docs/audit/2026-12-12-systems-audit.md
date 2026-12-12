@@ -44,6 +44,7 @@
 - Generalization fell sharply (80 → 46.7), which is the main reason the overall score dropped. Checked after this audit: it rests on only 15 questions (3 per member), and the hive's own statistics call the change "no measurable change". It is noise until more test runs accumulate, not a real loss.
 - Collaboration is not measured yet.
 - Three runs are too few to call trends.
+- Correction (found after this audit): the columns above follow the runs' names, not the order they ran. The "11 Dec evening" run actually ran at 05:14 UTC on 12 Dec, after the manual run, and the scoreboard sorted runs by name too. Fixed. In true order, overall went 86.6 → 73.0 → 78.0 and generalization 80.0 → 69.2 → 46.7.
 
 Members' latest scores:
 - Gemini 3.1 flash-lite and 3.5 flash: 100 (one test each).
@@ -56,7 +57,7 @@ Members' latest scores:
 **Apprentice (the hive's own model: SmolLM3-3B + LoRA)**
 - Versions 1 and 2 errored. Version 3 completed on 10 Dec: SFT loss 2.09 (3 epochs), DPO loss 0.53 (2 epochs).
 - It trained on only 7 examples and 6 preference pairs, drawn from 9 lessons.
-- It scored 78.5 in both tests, identical to the untrained base model, so there is no measurable gain. It holds an observer seat only.
+- Correction (found after this audit, in the raw test records): in the latest test that included it the apprentice scored 42.9 against its untrained base's 63.1; in the run before, they tied. The scoreboard page shows 78.5 for both, which does not match the records. With 2-3 questions per skill this is no measurable difference either way, but there is no sign of a gain. It holds an observer seat only.
 - No training round since 10 Dec. The limit is data, not GPU time.
 
 **Teachers (models that help weaker members fix their own mistakes)**

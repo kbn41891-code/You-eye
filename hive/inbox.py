@@ -178,6 +178,11 @@ def snapshot(store=None, ledger=None, reviews=None) -> dict:
     except Exception:   # noqa: BLE001 - a broken notices file must not stop the inbox
         pass
     snap["activity"] = activity(store)
+    try:   # the hive's own audit of itself (hive/health.py), shown in the app under "Hive health"
+        from . import health
+        snap["health"] = health.load()
+    except Exception:   # noqa: BLE001
+        snap["health"] = None
     try:   # invite programs the hive has confirmed (both people get a bonus), shown in the app's invites sheet
         from . import referrals
         snap["referrals"] = referrals.confirmed()
