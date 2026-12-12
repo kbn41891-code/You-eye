@@ -18,6 +18,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-31](2026-12-12/work-0031-automated-clock-time-sync-validator-for-relay-co.md) | Automated Clock & Time Sync Validator for Relay Connections |
+| wrote the final version | [work-31](2026-12-12/work-0031-automated-clock-time-sync-validator-for-relay-co.md) | Automated Clock & Time Sync Validator for Relay Connections |
 | worker (individual) | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | checker | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | checker | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
@@ -56,6 +58,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-31](2026-12-12/work-0031-automated-clock-time-sync-validator-for-relay-co.md) | Automated Clock & Time Sync Validator for Relay Connections |
+| checker | [work-30](2026-12-12/work-0030-automated-pre-flight-model-activation-validator.md) | Automated Pre‑flight Model Activation Validator |
 | worker (individual) | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | checker | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | peer reviewer | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
@@ -93,6 +97,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-31](2026-12-12/work-0031-automated-clock-time-sync-validator-for-relay-co.md) | Automated Clock & Time Sync Validator for Relay Connections |
+| open_floor | [work-30](2026-12-12/work-0030-automated-pre-flight-model-activation-validator.md) | Automated Pre‑flight Model Activation Validator |
 | peer reviewer | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | checker | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | peer reviewer | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
@@ -121,6 +127,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-31](2026-12-12/work-0031-automated-clock-time-sync-validator-for-relay-co.md) | Automated Clock & Time Sync Validator for Relay Connections |
 | worker (individual) | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | checker | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | checker | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
@@ -200,6 +207,9 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-31](2026-12-12/work-0031-automated-clock-time-sync-validator-for-relay-co.md) | Automated Clock & Time Sync Validator for Relay Connections |
+| checker | [work-30](2026-12-12/work-0030-automated-pre-flight-model-activation-validator.md) | Automated Pre‑flight Model Activation Validator |
+| wrote the final version | [work-30](2026-12-12/work-0030-automated-pre-flight-model-activation-validator.md) | Automated Pre‑flight Model Activation Validator |
 | asked for this task | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | peer reviewer | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | checker | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
@@ -251,6 +261,10 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-31](2026-12-12/work-0031-automated-clock-time-sync-validator-for-relay-co.md) | Automated Clock & Time Sync Validator for Relay Connections |
+| author (individual) | [work-31](2026-12-12/work-0031-automated-clock-time-sync-validator-for-relay-co.md) | Automated Clock & Time Sync Validator for Relay Connections |
+| worker (individual) | [work-30](2026-12-12/work-0030-automated-pre-flight-model-activation-validator.md) | Automated Pre‑flight Model Activation Validator |
+| author (individual) | [work-30](2026-12-12/work-0030-automated-pre-flight-model-activation-validator.md) | Automated Pre‑flight Model Activation Validator |
 | worker (individual) | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | author (individual) | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | peer reviewer | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
@@ -277,7 +291,11 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| asked for this task | [work-31](2026-12-12/work-0031-automated-clock-time-sync-validator-for-relay-co.md) | Automated Clock & Time Sync Validator for Relay Connections |
+| peer reviewer | [work-31](2026-12-12/work-0031-automated-clock-time-sync-validator-for-relay-co.md) | Automated Clock & Time Sync Validator for Relay Connections |
+| asked for this task | [work-32](2026-12-12/work-0032-model-activation-failure-knowledge-base.md) | Model Activation Failure Knowledge Base |
 | asked for this task | [work-30](2026-12-12/work-0030-automated-pre-flight-model-activation-validator.md) | Automated Pre‑flight Model Activation Validator |
+| peer reviewer | [work-30](2026-12-12/work-0030-automated-pre-flight-model-activation-validator.md) | Automated Pre‑flight Model Activation Validator |
 | checker | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | peer reviewer | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | checker | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
@@ -401,6 +419,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-30](2026-12-12/work-0030-automated-pre-flight-model-activation-validator.md) | Automated Pre‑flight Model Activation Validator |
 | checker | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | peer reviewer | [work-27](2026-12-12/work-0027-design-an-automated-pre-flight-validator-for-loc.md) | Design an automated pre-flight validator for local GGUF model activations |
 | peer reviewer | [work-15](2026-12-12/work-0015-find-more-free-permanent-storage-for-the-hive-s.md) | Find more free, permanent storage for the hive's backups |

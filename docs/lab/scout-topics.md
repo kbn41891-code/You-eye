@@ -8,6 +8,7 @@ Active: 44 · Resting: 0
 |---|---|---|---|---|---|---|---|---|
 | perovskite solar cell efficiency | seed | active | 1 | 7 | 7.0 | 0 | 2026-12-12 |  |
 | solid-state battery electrolyte | seed | active | 1 | 10 | 7.0 | 0 | 2026-12-12 |  |
+| nuclear fusion plasma confinement | seed | active | 1 | 9 | 6.0 | 0 | 2026-12-12 |  |
 | room-temperature superconductor | seed | active | 1 | 3 | 6.0 | 0 | 2026-12-12 |  |
 | Alzheimer disease treatment | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 2 |
 | CRISPR gene editing therapy | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 2 |
@@ -38,7 +39,6 @@ Active: 44 · Resting: 0
 | neuromorphic computing hardware | seed | active | 0 | 0 | - | 0 | 2026-12-12 |  |
 | neutrino mass measurement | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 4 |
 | nitrogen fixation catalyst ambient | seed | active | 0 | 0 | - | 0 | 2026-12-12 |  |
-| nuclear fusion plasma confinement | seed | active | 0 | 0 | - | 0 | 2026-12-12 |  |
 | protein design de novo | seed | active | 0 | 0 | - | 0 | 2026-12-12 |  |
 | quantum error correction threshold | seed | active | 0 | 0 | - | 0 | 2026-12-12 |  |
 | quantum sensing | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 4 |
