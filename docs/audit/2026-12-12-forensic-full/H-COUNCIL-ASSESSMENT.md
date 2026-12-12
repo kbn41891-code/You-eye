@@ -17,11 +17,11 @@
 | 5 Security | groq gpt-oss-120b | gpt-oss | condensed + F | 3.8 s |
 | 6 Performance | OpenRouter muse-ember-1.1 | Muse | full | 24 s (2nd attempt) |
 | 7 Research and innovation | gemini-flash-lite-latest | Gemini | full | 5.0 s |
-| 8 Independent skeptic | gemini-3.8-flash | Gemini | full | see §5 |
+| 8 Independent skeptic | gemma-4-31b-it | Gemma | full | 230 s |
 
 **Departures from the plan, recorded honestly:**
-- **Two reviewers were replaced.** Infrastructure was planned for OpenRouter Nemotron and research for OpenRouter Flint. Both were refused: "Rate limit exceeded: free-models-per-day", the shared 50 free requests a day (replies kept in `H-council-raw/failed/`). OpenRouter's message offered paid credits; that was **not** taken (standing rule: free only).
-- **Families repeat.** 8 reviewers came from only 5 families: Gemini ×3, gpt-oss ×2, Gemma, Qwen, Muse. Gemini 3.1 flash-lite and Gemini flash-lite-latest are close relatives, so roles 1 and 7 are not fully independent of each other.
+- **Three reviewers were replaced.** The skeptic was planned for gemini-3.8-flash. At 07:12 UTC every Gemini model was out of its free daily quota (raw errors in `H-council-raw/failed/`), so the skeptic role went to gemma-4-31b-it, the same model as reviewer 2, run as a separate, independent call. Infrastructure was planned for OpenRouter Nemotron and research for OpenRouter Flint. Both were refused: "Rate limit exceeded: free-models-per-day", the shared 50 free requests a day (replies kept in `H-council-raw/failed/`). OpenRouter's message offered paid credits; that was **not** taken (standing rule: free only).
+- **Families repeat.** 8 reviewers came from only 5 families: Gemini ×2, gpt-oss ×2, Gemma ×2 (the same model twice, in different roles), Qwen, Muse. Gemini 3.1 flash-lite and Gemini flash-lite-latest are close relatives, so roles 1 and 7 are not fully independent of each other.
 - **The draft changed after some reviewers read it.** Reviewers 1–7 read a version of A and G that said autonomous final review was blocked partly because both checkers are on Groq. The auditor then found that the two checkers *are* different families (gpt-oss and Qwen), so the family rule is met. The real blocker is Manus (no valid key on GitHub, no usable credits); Groq is a provider-concentration risk, not a rule failure. A and G were corrected. Reviewers 2, 4 and 5 repeat the old wording ("missing checker families"); that part of their reviews is superseded by the correction, and the rest stands.
 
 ## 2. Where the reviewers agree (high confidence)
@@ -61,9 +61,18 @@ Agreement was counted only where at least 5 of 7 reviewers raised the point on t
 - **Unit economics** per task (6, 7).
 - **Label quality and overfitting** of the apprentice's data (3).
 
-## 5. Reviewer 8 (independent skeptic)
+## 5. Reviewer 8 (independent skeptic): main challenges
 
-See the raw reply `H-council-raw/8-skeptic.json`; the summary is appended below once it ran.
+Full reply: `H-council-raw/8-skeptic.json`. Its verdict: "a functioning orchestration framework with significant 'plumbing' success, but … a hollow shell lacking genuine autonomous decision-making and any proven intelligence gains."
+
+| Challenge | Auditor's response |
+|---|---|
+| "The hive has done unattended work" overstates it: none of the results take effect without human or Claude approval | **Accepted.** Finding 1 is reworded: the hive *produced* work unattended; nothing it produced has taken effect unattended. |
+| "Within noise" needs a significance test | Done (D1): Fisher p = 0.64. |
+| Two families on one provider is not real independence | **Accepted as a risk.** The rule counts families; provider diversity is not required. Roadmap I-8. |
+| Reviewer effectiveness is unproven (#283) | Agreed; it stays unverified. |
+| Software progress does not make up for no intelligence gain | Agreed; this is the central conclusion of D. |
+| Repeats the old "insufficient checker families" wording | Superseded by the correction in §1. |
 
 ## 6. Consolidated assessment
 

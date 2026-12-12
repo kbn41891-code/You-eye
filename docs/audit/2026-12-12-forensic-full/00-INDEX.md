@@ -1,6 +1,7 @@
 # Master index: HIVE-AUDIT-2026-12-12-F2 (full, fresh)
 
 - **Started:** 2026-12-12 06:44 UTC (00:44 US Central), by the creator's scheduled request
+- **Finished:** 2026-12-12 07:18 UTC
 - **System version:** git `84f7c2d`, working branch `ccr-8f4846f1-u3sjcf`
 - **Auditor:** the development agent. It is not independent (see A, "Auditor"); H holds 8 reviews by other models.
 - **Rules:**
@@ -20,7 +21,7 @@
 | E. Infrastructure and resources | `E-INFRASTRUCTURE.md` | DONE |
 | F. Security and permissions | `F-SECURITY-PERMISSIONS.md` | DONE |
 | G. Failures and weaknesses | `G-FAILURES-WEAKNESSES.md` | DONE (25 problems) |
-| H. Independent council (8 reviewers) | `H-COUNCIL-ASSESSMENT.md`, raw replies in `H-council-raw/` | see H |
+| H. Independent council (8 reviewers) | `H-COUNCIL-ASSESSMENT.md`, raw replies in `H-council-raw/` | DONE (8 of 8; 3 reviewers replaced after free-quota refusals) |
 | I. Roadmap | `I-ROADMAP.md` | DONE (21 items) |
 | J. Machine-readable | `J-machine-readable/` inventory.json, components.csv, findings.json, capabilities.csv | DONE |
 | Plain-text copy for the phone | `FULL-AUDIT-COPY-PASTE.txt` | DONE |

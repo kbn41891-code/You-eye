@@ -49,7 +49,7 @@ Confidence is high for [F]/[M] unless stated.
 
 ## The most important findings first
 
-1. **[F] The hive has now done unattended work: two scheduled passes in a row (was "never" in F1).**
+1. **[F] The hive has now produced work unattended: two scheduled passes in a row (was "never" in F1). None of that work has taken effect yet, because all of it waits for approval (the council's skeptic, H §5).**
    - 02:30 UTC pass: 5 work tasks (ledger #481). 06:11 UTC pass: 5 work tasks (#515). Both had outcome "ok" (E05).
    - The 06:11 pass also backed up and restore-checked everything (#516–#525) and tested one checker candidate.
    - Caveats:

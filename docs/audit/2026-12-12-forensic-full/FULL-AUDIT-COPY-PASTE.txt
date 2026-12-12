@@ -1,0 +1,1134 @@
+THE HIVE - FULL FORENSIC AUDIT HIVE-AUDIT-2026-12-12-F2 (plain-text copy of every document; machine-readable J files and raw evidence are in the folder docs/audit/2026-12-12-forensic-full/)
+
+
+==============================================================================
+PART 1 of 10: 00-INDEX.md
+==============================================================================
+
+# Master index: HIVE-AUDIT-2026-12-12-F2 (full, fresh)
+
+- Started: 2026-12-12 06:44 UTC (00:44 US Central), by the creator's scheduled request
+- Finished: 2026-12-12 07:18 UTC
+- System version: git 84f7c2d, working branch ccr-8f4846f1-u3sjcf
+- Auditor: the development agent. It is not independent (see A, "Auditor"); H holds 8 reviews by other models.
+- Rules:
+  - Read-only: no changes, no interruptions, no spending.
+  - No secrets, only credential names. No personal details: account names are shown as <owner>.
+- Replaces: the planned "second half" of F1. F1 (../2026-12-12-forensic/) stays unchanged as a historical record. It was used only as a checklist, and every fact here was re-gathered.
+
+## Contents and status
+
+| Part | File | Status |
+|---|---|---|
+| Evidence E01–E13 | evidence/ | DONE, all gathered 06:45–07:10 UTC |
+| A. Master audit (sections 1–18) | A-MASTER-AUDIT.md | DONE |
+| B. Component inventory and diagram | B-COMPONENT-INVENTORY.md | DONE (48 components) |
+| C. Capability matrix (30) | C-CAPABILITY-MATRIX.md | DONE |
+| D. Training and learning | D-TRAINING-AND-LEARNING.md | DONE |
+| E. Infrastructure and resources | E-INFRASTRUCTURE.md | DONE |
+| F. Security and permissions | F-SECURITY-PERMISSIONS.md | DONE |
+| G. Failures and weaknesses | G-FAILURES-WEAKNESSES.md | DONE (25 problems) |
+| H. Independent council (8 reviewers) | H-COUNCIL-ASSESSMENT.md, raw replies in H-council-raw/ | DONE (8 of 8; 3 reviewers replaced after free-quota refusals) |
+| I. Roadmap | I-ROADMAP.md | DONE (21 items) |
+| J. Machine-readable | J-machine-readable/ inventory.json, components.csv, findings.json, capabilities.csv | DONE |
+| Plain-text copy for the phone | FULL-AUDIT-COPY-PASTE.txt | DONE |
+
+## Evidence files
+
+| ID | File | What |
+|---|---|---|
+| E01 | E01-code-modules.json | 69 modules, lines, functions, tests per module, lint |
+| E02 | E02-github.json | Workflows, all runs, repository settings |
+| E03 | E03-ledger.json | Session copy (502) and newest off-site copy (525), chain checks, fork point |
+| E04 | E04-work-upgrades-builds.json | 19 tasks, 4 upgrades, 4 builds, apprentice, lab |
+| E05 | E05-runner-outcomes.txt | Every runner pass with its logged outcome |
+| E06 | E06-recruits-members.json | 31 activations, recruit queue, seats, members |
+| E07 | E07-cloud-pool.json | 97 cloud model identifiers |
+| E08 | E08-huggingface.json | Datasets and Spaces, sizes, last commits |
+| E09 | E09-services-probe.json | Kaggle, Manus, Gemini, Groq, OpenRouter, container, storage |
+| E10 | E10-test-suite.txt | Full test suite (303 passed, 1 skipped) |
+| E11 | E11-memory-stores.json | All SQLite stores with integrity checks |
+| E12 | E12-secret-scan.json | Secret-pattern scan: file and pattern names only |
+| E13 | E13-new-subsystems.json | Checkers, coordinators, Manus duty, test schedule |
+
+## Requires additional access (not inspectable from this session)
+
+- The list of GitHub secrets. The session's proxy blocks that API (HTTP 403). Which secrets work was inferred from runner behaviour.
+- The separate backup-guard repository.
+- Provider account settings: Manus auto top-up, the OpenRouter credit limit, HF billing.
+- Provider data-use policies for free tiers.
+- Real-device phone behaviour, and the phone chat history on the Space.
+- Manus's view of its own credits. Whether refresh credits can be spent by the API is not settled.
+
+
+==============================================================================
+PART 2 of 10: A-MASTER-AUDIT.md
+==============================================================================
+
+# A. The Hive: complete master audit (full, fresh)
+
+- Audit ID: HIVE-AUDIT-2026-12-12-F2
+- Time of inspection: 2026-12-12, 06:44–08:00 UTC (00:44–02:00 US Central)
+- System version: git 84f7c2d on the working branch ccr-8f4846f1-u3sjcf (the last commit is from the unattended runner at 06:24 UTC); workflows on main.
+- Auditor: the development agent ("Claude"). The auditor built most of what is audited, so this is not an independent audit. Document H adds 8 reviews by other models; Manus's own independent audit is a separate track (section 4, item 11).
+- Relation to F1: the part-1 audit docs/audit/2026-12-12-forensic/ (HIVE-AUDIT-2026-12-12-F1, 00:45–01:30 UTC) is kept unchanged as a historical record. It was used here only as a checklist. Every number below was re-gathered between 06:45 and 07:10 UTC. Where a value changed since F1, the change is marked (was … in F1).
+- Rules followed:
+  - Nothing in the hive was changed, repaired, retrained or reconfigured.
+  - No running job was interrupted. The lab job lab-002 session 1 has finished on Kaggle but has not been collected; it was left as it is.
+  - Nothing was spent. The only paid service, Manus, was not called; its credit balance was read.
+  - No credentials or personal details appear here: account names are shown as <owner> / <owner-gh>, and secrets only by name and location.
+  - The only writes were this folder and scratch files. The full test suite was run; git status afterwards showed only this folder as new.
+
+## How to read this report
+
+Status labels: VERIFIED OPERATIONAL · PARTIALLY OPERATIONAL · INSTALLED BUT UNTESTED · DEVELOPMENT IN PROGRESS · PLANNED ONLY · FAILED · UNAVAILABLE · UNKNOWN / UNVERIFIED.
+
+Kinds of statement:
+- [F] Verified fact, with evidence.
+- [M] Measured value.
+- [E] Estimate.
+- [O] The auditor's opinion.
+- [U] Unknown or not inspectable.
+
+Confidence is high for [F]/[M] unless stated.
+
+Evidence files (evidence/, all gathered 2026-12-12 06:45–07:10 UTC):
+
+| File | Content |
+|---|---|
+| E01 | Code modules |
+| E02 | GitHub workflows, runs and settings |
+| E03 | Ledger: the session copy and the newest off-site copy |
+| E04 | Work tasks, upgrades, builds, apprentice, lab |
+| E05 | Every runner pass with its logged outcome |
+| E06 | Recruits, seats and members |
+| E07 | Cloud pool |
+| E08 | Hugging Face storage and Spaces |
+| E09 | Service probes |
+| E10 | Full test suite |
+| E11 | Memory stores |
+| E12 | Secret-pattern scan (file names and pattern names only) |
+| E13 | Subsystems added on 2026-12-12: checker reliability, compute coordinators, Manus duty, test schedule |
+
+"Ledger #N" is entry N of the hash-chained ledger. The newest copy (off-site, 525 entries) is the reference.
+
+---
+
+## The most important findings first
+
+1. [F] The hive has now produced work unattended: two scheduled passes in a row (was "never" in F1). None of that work has taken effect yet, because all of it waits for approval (the council's skeptic, H §5).
+   - 02:30 UTC pass: 5 work tasks (ledger #481). 06:11 UTC pass: 5 work tasks (#515). Both had outcome "ok" (E05).
+   - The 06:11 pass also backed up and restore-checked everything (#516–#525) and tested one checker candidate.
+   - Caveats:
+     - Both passes started late (the 00:47 slot was skipped; 02:30 was 1 h 43 min late).
+     - Every task it finished now waits for a human or Claude: 15 tasks are awaiting approval (was 5), so finished work is piling up.
+     - The runner cannot use Kaggle (HTTP 401 on both passes), so it cannot collect lab results.
+     - It cannot use Manus ("invalid api key"), so Manus's review and audit duty cannot run unattended.
+2. [F] The 3-a-day training test ran on schedule for the first time.
+   - The 10 PM Central slot started at 11:14 PM Central: 72 minutes late, inside its 3-hour window. This proves the Central-time setting is honoured.
+   - It tested 11 members in 24 min, saved the run and report, sent the scoreboard to the phone Space (commit 05:38 UTC) and committed (f5c777c).
+   - The 4 PM slot of 12-11 was logged as "missed": the workflow did not exist on main yet.
+3. [M] Still no demonstrated model-weight improvement. The apprentice scored lower than its untrained foundation this time, but the sample is too small to mean anything.
+   - The figures were 42.9 vs 63.1. In plain counts that is 8 of 12 versus 10 of 12 questions: 2 questions apart, which is within noise.
+   - The first run had them tied (78.5 = 78.5).
+   - The test design itself says "verdict after 7 days of tests".
+4. [F] Checking is no longer only Claude and Manus, but it is thin.
+   - 2 cloud models qualified as verified checkers on 24 objective, code-graded cases each: gpt-oss-20b (accuracy 0.917, 0 flawed approvals) and qwen3.8-27b (0.875, 0). Both are valid until 2026-12-26.
+   - 4 failed. One of them, gemini-3-flash-preview, was unavailable for 25 of 27 cases, yet is recorded as "not verified, accuracy 0.042". That number measures quota, not skill (E13, #514).
+   - An autonomous final review needs Manus plus 2 verified checkers of different families. The two checkers are different families (gpt-oss and Qwen), so that part is met. Manus is unusable from GitHub, so no autonomous final review is possible today.
+   - Both checkers run on one provider (Groq): one Groq outage removes both.
+5. [F] Manus's own audit failed for lack of usable credits.
+   - Attempt 1 stopped after 55 credits with a quota error and no report (docs/audit/manus/2026-12-12/ATTEMPT-1.md).
+   - Manus now shows 300 credits, all of them the daily refresh. In the earlier measurement the API could not spend those.
+   - The duty is built but paused in practice. Manus is UNAVAILABLE for autonomous work until the key is set in GitHub and spendable credits exist.
+6. [F] The ledger forked tonight and was repaired without loss.
+   - The runner and a Claude session both wrote it (491 vs 475 entries).
+   - A join ("graft") was built. Both lines were merged; 1 entry is marked grafted (#492) and 4 are marked recorded late (#496–#499).
+   - Now: the off-site copy has 525 entries, the chain verifies, and SQLite integrity is ok. The session copy (502) is a clean prefix of it, so there is no fork (E03).
+   - Root cause: a session wrote without holding the writer lock.
+7. [F] Compute planning had failed; a check now exists but is barely used.
+   - The overnight teacher try-out was planned at 40 questions for 50 minutes. Measured cost: 16.2 s per call, so it needed about 91 minutes, and it finished 23 of 40.
+   - A pre-start time check (preflight) now refuses or shrinks such jobs. It is wired into the teacher try-out only, not into the tests or other heavy jobs.
+   - Two coordinators (gemini-3.1-flash-lite and gpt-oss-20b) passed a 12-case planning test, with a weekly retest.
+   - The record of measured job costs is still empty (registry/dispatch/jobs.jsonl). Preflight runs on seeded numbers.
+8. [M] The code base grew and stays healthy.
+   - 69 modules, 19,066 lines (was 68 / 17,978).
+   - Tests: 303 passed, 1 skipped in 4 min 10 s (was 284).
+   - Lint: 131 ruff findings in code (was 119).
+   - No secrets in tracked files (E12).
+   - 9 modules over 30 lines have no test that names them.
+9. [F] Single points of failure remain.
+   - Approval by Claude or the creator (15 waiting).
+   - One GitHub runner on a free-minute budget (50 of 1,250 used).
+   - Local models exist only on the session disk (41 GB, disk 89% full, 8.2 GB free).
+   - Gemini supplies most "independent" text members from one account.
+
+---
+
+## Section 1. Complete system inventory
+
+The full table of components (purpose, status, location, dependencies, connections, resources, limitations, testing, role) is B-COMPONENT-INVENTORY.md and J-machine-readable/inventory.json, components C01–C48.
+
+| Layer | Components and status (2026-12-12 07:00 UTC) |
+|---|---|
+| Code and hosting | Private GitHub repository C01: VERIFIED. 3 branches. Size 7.5 MB.<br>Workflows:<br>• runner C02: PARTIALLY OPERATIONAL (was FAILED). 11 runs; the last 2 scheduled runs were "ok".<br>• tests C03: VERIFIED for scheduling (2 of 2 runs ok, 1 scheduled).<br>• teachers C04: PARTIAL (2 manual runs, no sound result).<br>• Android build C05: VERIFIED (13 of 20 runs succeeded). |
+| Backend | hive/ (54 modules), memory/ (8), storage/ (6), scripts/recover.py. No permanent server; all batch jobs. |
+| Frontend / UI | Phone web app on a private HF Space C22: RUNNING, last updated 06:22 UTC by the runner. Android widget C24. Public invite page C25 (RUNNING). Identity vault C26: not deployed. |
+| Admin interfaces | Command line (python -m hive …). Phone inbox C28: 15 decisions waiting, 11 problems. GitHub manual runs. No web console. |
+| Databases (SQLite, .memory/) | Ledger: 525 off-site, 502 in the session. Memory: 339 docs, 2,990 chunks and vectors. Originals: 338. Backups index: 136 records. Gemini state: 322 docs. Manus spend log: 12 rows. Relay: 12. All integrity_check ok (E11). Registries registry/: 3.8 MB. |
+| File storage | .memory/: 178 MB in the session.<br>HF datasets:<br>• <owner>/youeye-storage: 538 files, 61.6 MB<br>• <owner>/youeye-backups: 344 files, 162 MB (was 120 MB)<br>/root/models: 41 GB, 17 entries, session only. |
+| Cloud | GitHub Actions (2,000 free min/month). Hugging Face (2 datasets, 2 Spaces). Kaggle (30 GPU h/week, all 30 unused this week). Gemini, Groq and OpenRouter free APIs. Manus (credits). ntfy. |
+| Local | Session container: 4 CPU, 16.9 GB RAM, 8.2 GB free of 270 GB, no GPU. The GitHub runner machine: 2 CPU, 8.3 GB RAM, 14.7 GB free (#503). |
+| Orchestration | Planner, council, BADE, work queue, upgrades, compute coordinators C18 (now chosen and tested), divisions and seats, dissent, trials, checker reliability C43 (new), Manus duty C44 (new), preflight C45 (new), ledger fork join C46 (new). |
+| Scheduling | Runner cron 47 */4 * * * UTC (actual start times drift by up to 1 h 45 min). Tests cron 2 6,14,22 * * * America/Chicago (honoured, verified). Session-platform reminders (not part of the hive). |
+| Monitoring | Resource probe, continuity check (06:24: "1 at risk: 33 uncommitted changes"), scoreboard, inbox notices, ntfy. Still no alert when a scheduled pass is skipped or late. |
+| Logging | Ledger (canonical), Actions logs, Kaggle logs, registries, team-memory/ (3 days). |
+| Security | Spending guards, writer lock, protected paths, secrets only in GitHub secrets or the session proxy, redaction for anything sent to Manus. |
+| Backup and recovery | Backups with restore checks: 4 verified backups in the 06:11 pass. Code mirror outside GitHub: 235 commits, verified. Recovery rehearsal 3 (#412). Backup guard: not inspectable. |
+
+[F] Exists but is unused:
+- The swarm controller and drill pipeline (last used 2026-12-09).
+- lab/scratch_model (README only).
+- The links table (0 rows).
+- The youeye-storage-selftest branch.
+- Teachers' daily lessons: "no teachers assigned yet" (#515).
+- The coordinators' split planning: no plan has used it in real work yet.
+- The registry/dispatch/jobs.jsonl cost log: empty.
+
+[F] Used but not properly documented:
+- The GitHub runner has no Kaggle credentials and an invalid Manus key. No component doc lists which secrets the runner needs or has.
+- The checker test counts "unavailable" answers as wrong, which turns quota exhaustion into a low accuracy score.
+- The resource registry carries a stale "kaggle-gpu expired 2026-12-12T00:00" warning on every pass, while the live quota says it renews 2026-12-19 (E09).
+
+## Section 2. Complete AI model and agent inventory
+
+Per-model data: J-machine-readable/inventory.json (cloud_pool, activations, members, checkers, coordinators).
+
+Cloud pool (E07). 97 identifiers. The last full pool check is 3 days old (2026-12-09 06:58 UTC), so availability between full checks is known only from use.
+
+| Provider | Passed | Other | Notes |
+|---|---|---|---|
+| Gemini (free tier, one account) | 18 | 21 not free, 22 skipped (agents, live audio, image), 4 unavailable, 1 failed, 1 quota, 1 busy | Many are aliases or minor versions of one family. Tonight 6 were resting after free limits (E13 status). |
+| Groq (free) | 4: gpt-oss-120b, gpt-oss-20b, qwen3.8-27b, allam-2-7b | – | The workhorse tonight: gpt-oss-120b authored 10 of the 15 tasks awaiting approval (E04). |
+| OpenRouter (free, credit limit 0) | 8 | 3 quota, 1 failed | Nemotron Ultra resting until 18:16 UTC. |
+| Mistral | 0 | 10 need a paid plan | Excluded. |
+| Anthropic (Claude) | – | – | Development agent and senior reviewer. Never a checker candidate, never training data. |
+| Manus | – | – | Agent API. 300 credits shown (refresh). UNAVAILABLE from GitHub (invalid key). |
+| Cerebras | – | – | Excluded (card required). |
+
+Self-run models (E06): 31 activation records, 19 passed (was 18; recount from the registry).
+- Local CPU (session only): granite-4.0-h-micro, SmolLM3-3B, Qwen3-4B, Qwen2.5-Coder-7B, granite-3.3-8b, internlm3-8b, Qwen3.5-9B, Mistral-Nemo; speech Kokoro-82M, piper, faster-whisper. 2.4–11.6 tok/s [M, from F1 records; not re-measured].
+- Kaggle GPU (2× T4): Phi-4-reasoning, R1-Distill-Qwen-32B, Mistral-Small-3.1-24B, Devstral-Small-2-24B (0.1 tok/s), Qwen3-Coder-30B-A3B (27.6 tok/s), Sage-Evolve-35B (52.4 tok/s), FLUX.2-klein, Z-Image-Turbo; VL observers Qwen3-VL-8B and Qwen2.5-VL-7B (vision 2 of 3).
+- Recruit queue: 30 entries; 7 never tested.
+- Hive-trained: the apprentice, v3 (LoRA on SmolLM3-3B).
+- Lab-made: lab-001 broken. lab-002 session 1 complete on Kaggle but uncollected (E09 status check 07:00 UTC).
+- Seats (ledger): 3 observers (two VL models and the apprentice) and the seat holders listed in E06.
+
+Roles added on 2026-12-12 [F]:
+
+| Role | Holders | Basis |
+|---|---|---|
+| Verified checkers | groq gpt-oss-20b, groq qwen3.8-27b | 24 objective cases, ≥0.85 accuracy, ≤1 flawed approval; valid 14 days |
+| Compute coordinators | gemini-3.1-flash-lite, groq gpt-oss-20b; stand-in Nemotron Ultra | 12 known-answer planning cases, 12 of 12 |
+
+Capabilities by kind:
+- Text, reasoning and code: many members.
+- Images: FLUX.2-klein and Z-Image-Turbo on Kaggle (slow).
+- Vision: Gemini members; the local VL observers are below threshold.
+- Speech: piper, Kokoro, faster-whisper, Gemini TTS.
+- Video and 3D: none.
+- Embeddings: a local Qwen3 embedding model and Gemini.
+- Tool use: only Manus has real tool autonomy; the hive's own code calls tools for the members.
+
+Duplicates [F]:
+- 18 Gemini identifiers from one family.
+- Two gpt-oss sizes from one family.
+- Flint listed twice.
+- The checker and coordinator rules count *families* (reliability.family()), which fixes this for those roles only. The planner still counts providers.
+
+Licensing and privacy: unchanged from F1.
+- Open-weight members are mostly Apache-2.0 or MIT.
+- Gemma, Nemotron and LFM are used through APIs only.
+- Gemini, Claude and Manus outputs are excluded from training.
+- Free-tier data use by providers was not checked [U].
+
+## Section 3. Complete hive architecture
+
+Diagram: B §3. The flow as implemented [F]:
+
+1. Entry. Five sources:
+   - the phone inbox (relay, 0 requests applied in the last 2 passes);
+   - Claude sessions (CLI);
+   - the feeder, which created tasks #15–#19 at 06:11 (#504–#508);
+   - eval problems (9 logged);
+   - the two schedules.
+2. Interpretation. Typed jobs only; there is no natural-language router.
+3. Assignment.
+   - The planner fills roles by status, limits and rests.
+   - The work queue picks the best member of the division with quota left. Tonight Gemini 3.8 flash was out of quota, so Groq gpt-oss-120b took over within seconds: tasks #8 and #12 show the fallback (E04).
+   - The coordinators now plan splits for large tasks. No real task has used a split yet.
+   - New: preflight checks time against measured cost before a job starts (teacher try-out only).
+4. Communication. Code pastes one member's output into the next member's prompt. No direct agent-to-agent channel; calls are stateless.
+5. Shared memory. Ledger, semantic memory (no new document since 2026-12-11 17:02), registries, team memory (3 days).
+6. Decisions.
+   - Council debate and synthesis; BADE vote; work review chain.
+   - Then final approval by Claude or the creator. New: an autonomous path (Manus plus 2 verified checkers of different families, any split escalates), which cannot run today (finding 4).
+7. Disagreements. Dissent records (3 disagreement entries in the ledger). Scoring needs final outcomes, which are rare. The feeder opened task #16 to address this.
+8. Failure handling.
+   - Limit errors rest a member, and the task falls back to another member.
+   - Runner exceptions are caught per step and logged: the lab step errored on both passes, and the runner still finished "ok".
+   - No alert for a skipped or late pass, or for a step that errors on every pass.
+9. Resuming. JSON state per task, lab and teacher job; the Manus duty keeps one pending task.
+10. Results. Registries (git), the ledger (backed up to HF after each pass), team memory.
+11. Learning from work. Observer lessons for the apprentice, member promotion, learned limits, eval problems fed back into tasks. Teachers' lessons are not running.
+
+Bottlenecks and single points of failure:
+- (a) Approval: 15 tasks plus 2 upgrades wait.
+- (b) The writer lock and the fork risk: a session that writes without the lock forks the ledger. This happened tonight; it is repaired by grafting, but not prevented by code.
+- (c) The single GitHub runner. It is late by up to 1 h 45 min.
+- (d) The session disk, for local models.
+- (e) Gemini concentration.
+- (f) Missing runner secrets: Kaggle and Manus.
+- (g) Context cuts for small members.
+
+## Section 4. AI council and collaboration audit
+
+| Question | Finding |
+|---|---|
+| 1. Independent analysis? | [F] Yes: parallel first answers. The new checkers are also asked separately, without seeing each other. |
+| 2. Can models disagree? | [F] Yes. Dissent is recorded; an autonomous review escalates on any split. |
+| 3. Competing solutions? | [F] Yes, in BADE. The work queue has one author per round. |
+| 4. Can a model challenge another's conclusions? | [F] Yes, through review verdicts. |
+| 5. Evidence checked independently? | [F] Partly. Code is checked by tests; checker qualification is code-graded. Text claims in work tasks are not fact-checked. |
+| 6. Can the council reject weak work? | [F] In principle, yes. In practice Claude did all the rejecting: 2 of 4 upgrades denied, 0 merged. The hive's own reviewers have approved everything they finished tonight. All 15 waiting tasks passed their chains; whether any is good is unverified. |
+| 7. Several contributors per solution? | [F] Yes. 49 contribution entries. |
+| 8. Is the output improved by collaboration? | [M] Not demonstrated. Tonight's test: majority vote 90.9% vs average member 75.2%; the best single member is also 90.9%, on 11 questions. Burst: hive = single agents (25/25). Task #1: hive reviewers missed the substantive problems (#283). |
+| 9. Same model behind several "independent" reviewers? | [F] Risk present in work chains. Groq gpt-oss-120b authored most of tonight's tasks, and several reviewers in a chain can share a family. Fixed for checkers (one per family) but not for review chains. |
+| 10. Is the final decision traceable? | [F] Yes, through the ledger. |
+| 11. Is Manus an independent auditor? | [F] Built, not achieved. Attempt 1 failed for credits. It is designed to work from a redacted snapshot without Claude's audits, then be compared. |
+
+Weaknesses [O]:
+- Self-approval: Claude still builds, tests and approves.
+- The checker pool is only 2 models (2 families) on one provider.
+- The consensus check for checkers is "pending" because only 3 joint Claude-and-Manus verdicts exist (5 needed).
+- A synthesis written by one model can bury a minority view.
+
+## Section 5. Memory and knowledge system audit
+
+| System | Status | Fresh findings |
+|---|---|---|
+| Ledger | VERIFIED | 525 entries off-site; chain and integrity ok.<br>Forked tonight; grafted (finding 6).<br>Off-site lag is now small: the runner backs up every pass, and the newest backup is 06:24 UTC.<br>The session copy is 23 entries behind (it is not the writer). |
+| Semantic memory | PARTIAL | 339 docs, 2,990 chunks and vectors; unchanged since 2026-12-11 17:02 (no writes in 14 h). Retrieval accuracy never measured. links 0. |
+| Agent memory | PLANNED ONLY | Stateless calls. Study notes are empty (no teachers). |
+| Project and team memory | PARTIAL | team-memory: 3 days; the runner refreshes it each pass (35 records). |
+| Conversation history | PARTIAL | .memory/council/: 3 live files plus 11 pre-restore copies. Phone chat is on the Space [U]. |
+| Gemini tiers | PARTIAL | 322 docs, unchanged. |
+| Compression / expiry | none | Side copies accumulate: 9 backups.sqlite.before-sync-* files and council before-restore-* copies. |
+| Backup | VERIFIED (improved) | 4 backups, all restore-checked, in the 06:11 pass. |
+| Recovery | VERIFIED once | Rehearsal 3 (#412). Not repeated. |
+
+Lost or at risk:
+- The session-only model files.
+- Uncommitted work: the continuity check found 33 uncommitted changes at 06:24 on the runner machine; they were committed in 84f7c2d.
+- Context beyond each window.
+
+Retrieval of lessons: never measured [U].
+
+## Section 6. Actual learning and intelligence development
+
+Full report: D-TRAINING-AND-LEARNING.md.
+
+- A. Weights: none demonstrated.
+  - Apprentice v3: 7 SFT examples and 6 preference pairs; trained 6.8 min on a Kaggle T4.
+  - Test 1: tied, 11/12 vs 11/12. Test 2: 8/12 vs 10/12, i.e. lower, but within noise.
+  - lab-001 broken; lab-002 uncollected.
+- B. Prompts: the approved reviewer guide.
+- C. Memory: unmeasured.
+- D. Software and orchestration: most progress, including tonight's checkers, preflight, coordinators and fork join.
+- E. Collaboration: no measured gain.
+- F. Not yet shown: any weight gain; any teacher effect; any lab merge beating its parents; autonomous final review; checker usefulness on real reviews (no canary has run yet).
+
+What genuine improvement needs [O]:
+- Hundreds or more verified examples. The generators exist; the 15 waiting tasks include #8 (held-out test set) and #9 (legal training data).
+- Larger test samples per model (12 questions cannot separate models).
+- A fixed held-out set.
+- Several runs before any verdict.
+- Kaggle GPU time, all of it unused this week.
+
+## Section 7. Training, research and development labs
+
+| Environment | Status | Fresh notes |
+|---|---|---|
+| lab/scratch_model | PLANNED ONLY | README only. |
+| AI lab (hive/lab.py) | DEVELOPMENT IN PROGRESS, blocked | lab-002 session 1 finished on Kaggle (status "complete") but the runner gets HTTP 401 from Kaggle on every pass, so it is never collected. Trials need 5 sessions over ≥5 days, and the schedule is stalled. |
+| Apprentice training | PARTIAL | v1 and v2 errored; v3 complete. No v4. |
+| Kaggle kernels | VERIFIED | 26 kernels. |
+| Evals harness | VERIFIED for scheduling; PARTIAL for statistical power | 2 runs. |
+| Teachers | FAILED twice | 2 try-outs: 1 withdrawn, 1 inconclusive. 0 teachers. |
+| Sandboxes | PARTIAL | Unchanged from F1: subprocess limits for code grading; Kaggle machines hold no tokens. |
+
+Can experiments damage production? [O] Low risk. The same note as F1 applies, with one addition: the checker test once wrote into the real registry from a unit test. That is fixed, and was found and removed tonight.
+
+## Section 8. Hardware, compute and resources
+
+Full report: E-INFRASTRUCTURE.md.
+
+| Resource | Capacity | Use now [M] | Cost |
+|---|---|---|---|
+| Session container | 4 CPU, 16.9 GB, 8.2 GB disk free | Local models, development | none (temporary) |
+| GitHub runner machine | 2 CPU, 8.3 GB, 14.7 GB free | Each pass | free |
+| GitHub minutes | 2,000/month; runner budget 1,250; shared cap 1,800 | Runner 50 min in 11 runs; tests 46.1 min in 2 runs | free |
+| Kaggle | 30 GPU h/week | 30.0 left (0 used this week); renews 2026-12-19; pay-to-scale off | free |
+| HF | 100 GB private | 0.16 GB | free |
+| Gemini / Groq / OpenRouter | free daily caps | 6 Gemini/OpenRouter members resting tonight | free |
+| Manus | 300 credits shown (refresh); 57 spent today (55 on the failed audit) | – | credits; auto top-up said to be off [U] |
+
+Optimisation [F]:
+- New: preflight (time fit) and coordinators (splits). Both are barely used.
+- Still missing: a response cache, difficulty routing, and a measured cost log (empty).
+
+## Section 9. Capability audit
+
+See C-CAPABILITY-MATRIX.md (30 capabilities).
+
+## Section 10. Autonomy and permissions
+
+See F-SECURITY-PERMISSIONS.md.
+
+- Without a human, verified tonight:
+  - call free APIs;
+  - do work tasks;
+  - test checker candidates;
+  - back up and restore-check;
+  - push to the working branch;
+  - publish to the private Space.
+- Built but blocked: Kaggle lab collection (401); Manus review and audit (invalid key, no spendable credits); autonomous final review (too few checker families).
+- Needs approval: final approval of work and upgrades (except an autonomous review settled for a work task); spending; publishing apps; permissions; seats.
+
+## Section 11. Security and data protection
+
+See F.
+
+- Secrets: no secrets in tracked files. The one pattern hit is a fake key in a guard-rail test (tests/test_upgrades.py:84).
+- Repository settings: the secret names in GitHub cannot be listed through this session's proxy [U]. The working branch cannot be protected on this plan (HTTP 403).
+- What leaves for Manus: a redacted zip (names and secret patterns removed; the audits excluded).
+- Ledger exposure: the ledger itself contains the Kaggle account name inside error messages (#481, #515). It is private, but it would leak if the ledger were ever published unredacted.
+
+## Section 12. Performance and reliability [M]
+
+| Metric | Value |
+|---|---|
+| Runner scheduled passes | 7 total: 2 ok with work, 3 skipped (lock), 2 failed. Last 2 ok. Start delay: 0–1 h 45 min. |
+| Work done unattended | 10 tasks in 2 passes (13 and 14.5 min per pass). |
+| Tests | 2 of 2 ok; 21.5 and 24 min; 11 of 25 members per run (rotation). |
+| Test API failures (tonight) | lfm-3-1.7b 1/1 failed; gemini-3.7-flash 1/2 failed, 6 unreached; qwen3.8-27b 18 unreached (free limits). |
+| Checker tests | 6 candidates: 2 verified. 1 measured mostly unavailable (25 of 27). |
+| Coordinator test | 4 of 6 scored 12/12. qwen 6/12 (rate limits). gemini-3.8-flash 0 (quota). |
+| Teacher try-out | 23 of 40 in 45 min; preflight later showed it needed about 91 min. |
+| Android builds | 13 of 20. |
+| Manus | 1 of 1 audit attempts failed (55 credits). |
+| Cost | $0 money. Manus credits 57 today. |
+| Memory retrieval accuracy | not measured [U]. |
+
+## Section 13. Existing tests and experiments
+
+Full table: G §3. New since F1:
+- the checker qualification (6 runs);
+- the coordinator test (6 models);
+- the first scheduled training test;
+- Manus audit attempt 1 (failed);
+- the graft unit test, plus 2 real-ledger tests.
+
+Test rules and fingerprints were not changed by this audit [F].
+
+## Section 14. Unused resources and missed opportunities
+
+Ranked in I §1. Top items:
+1. Add the Kaggle and Manus secrets to GitHub. Zero cost; unblocks the lab and Manus.
+2. Clear the 15-task approval queue, or qualify a third checker family so that autonomous review can run.
+3. Use the 30 unused Kaggle GPU hours (apprentice v4 with generator data).
+4. Count "unavailable" as "not tested" in checker tests.
+5. Log real job costs so preflight stops relying on seeds.
+6. Raise test sample sizes for the apprentice.
+7. Refresh the 3-day-old pool check.
+
+## Section 15. Failure analysis and technical debt
+
+See G.
+
+## Section 16. Independent council review
+
+See H-COUNCIL-ASSESSMENT.md: 8 reviewers, done in this audit.
+
+## Section 17. Master improvement roadmap
+
+See I-ROADMAP.md. Nothing was implemented during this audit.
+
+## Section 18. Deliverables
+
+A–J are in this folder. The index is 00-INDEX.md; a plain-text combined copy is FULL-AUDIT-COPY-PASTE.txt.
+
+
+==============================================================================
+PART 3 of 10: B-COMPONENT-INVENTORY.md
+==============================================================================
+
+# B. Complete component inventory (HIVE-AUDIT-2026-12-12-F2)
+
+Generated from J-machine-readable/inventory.json. Each row was re-checked 2026-12-12 06:45–07:30 UTC; the column "Since F1" says what changed since the part-1 audit (00:45 UTC). C15 was referenced in F1 but had no row; it is added here.
+
+## 1. Systems and services
+
+| ID | Name | Status (F2) | F1 | Role | Location | Depends on | Connected | Resources | Limitations | Tested | Evidence | Since F1 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| C01 | Source repository (private GitHub) | VERIFIED OPERATIONAL | VERIFIED OPERATIONAL | essential | GitHub private repo, branches main + working branch |  | C02; C03; C04; C05 | 7 MB repo, 18 MB .git | Free private plan: branch protection unavailable (HTTP 403 verified) | yes (git fsck in recovery rehearsal 3, ledger #412) | evidence/E02-github.json; ledger #412 | re-checked 2026-12-12 07:00 UTC; unchanged |
+| C02 | Hive runner (GitHub Actions, every 4 h) | PARTIALLY OPERATIONAL | FAILED | essential | .github/workflows/hive-runner.yml; hive/runner.py | C01; C10; C20-C24 providers; HF backups | C06; C07; C11; C12; C13; C14 | <=20 min/run; budget 1250 min/month | 11 runs: 2 scheduled passes did real work (02:30 UTC 5 tasks, ledger #481; 06:11 UTC 5 tasks, #515), 3 skipped (writer lock), 2 failed (PermissionError, fixed), 4 manual. Starts drift up to 1 h 45 min; the 00:47 slot was skipped by GitHub. Kaggle 401 and Manus 401 on every pass; no alert on skipped passes. | yes, live (E05) | evidence/E05-runner-outcomes.txt; ledger #481, #515 | FAILED -> PARTIALLY OPERATIONAL: first unattended work done |
+| C03 | Training-effectiveness tests (3x daily, Central time) | VERIFIED OPERATIONAL | PARTIALLY OPERATIONAL | essential | .github/workflows/hive-evals.yml; hive/evals.py; hive/evalbank.py; registry/evals; docs/evals | C01; providers; HF storage (private bank); Kaggle none | C02 (sync to ledger); C15 phone | ~10-22 GitHub min per run; budget 1100 min/month | 2 runs (1 manual, 1 scheduled: 05:13 UTC, 72 min after the 22:02 Central slot, inside the 3 h window; the timezone field is honoured). 11 of 25 members per run by rotation; 12 items for the apprentice and foundation, too few to separate them. The run record does not store the phone-publish result. | yes, live (2 runs) | evidence/E02-github.json; registry/evals/reports/2026-12-11-evening.md; evidence/E13-new-subsystems.json | PARTIAL -> VERIFIED: first scheduled run succeeded and published |
+| C04 | Teacher tryout workflow | PARTIALLY OPERATIONAL | PARTIALLY OPERATIONAL | optional | .github/workflows/hive-teachers.yml; hive/teachers.py; registry/teachers | C01; Groq; OpenRouter | C02 lessons | ~45 GitHub min per tryout | 2 tryouts run; first withdrawn (flawed leak check); second inconclusive (time ran out at 23 of 40 questions, teachers' own accuracy not measured). No teachers assigned, so daily lessons do not run. | yes (2 live runs, 7 unit tests) | docs/teachers/TRYOUT-2026-12-11T2252.md; docs/teachers/TRYOUT-2026-12-12T0004.md | re-checked 2026-12-12 07:00 UTC; unchanged |
+| C05 | Android widget build workflow | VERIFIED OPERATIONAL | VERIFIED OPERATIONAL | optional | .github/workflows/android-widget.yml; android/ | C01 | GitHub release hive-widget | GitHub minutes | 20 runs: 13 success, 6 failure, 1 cancelled; release 1.20 published. Phone tests are emulator-based. | yes | evidence/E02-github.json | re-checked 2026-12-12 07:00 UTC; unchanged |
+| C06 | Canonical ledger | VERIFIED OPERATIONAL | VERIFIED OPERATIONAL | essential | .memory/ledger.sqlite; memory/ledger.py | SQLite | every module; C08 backups | 0.7 MB | 525 entries off-site (502 in the session copy, a clean prefix). Chain and integrity OK. Forked tonight (runner 491 vs session 475) because a session wrote without the lock; joined by graft (#492; #496-499 recorded late). The lock is not enforced by code. | yes (chain verify ok, 474 entries, sqlite integrity ok, 22 test modules) | evidence/E03-ledger.json | 474 -> 525 entries; a fork occurred and was repaired |
+| C07 | Shared semantic memory | PARTIALLY OPERATIONAL | PARTIALLY OPERATIONAL | important | .memory/memory.sqlite; memory/memory.py; memory/embed.py | Qwen3-embedding-0.6B GGUF at /home/user/models (local only) or Gemini embeddings | council; research; relay | 19 MB; 339 docs, 2990 chunks, 2990 vectors | 339 docs, 2,990 chunks; no writes since 2026-12-11 17:02 UTC; retrieval accuracy never measured | unit tests only | evidence/E11-memory-stores.json | unchanged contents; now 14 h without writes |
+| C08 | Backups with verified restore | VERIFIED OPERATIONAL | PARTIALLY OPERATIONAL | essential | memory/backup.py; storage/*; HF dataset <owner>/youeye-backups (0.12 GB, 280 files) | HF token | C06; C07 | 0.12 GB on HF | Backups and restore checks run at the end of every runner pass (06:23-06:24 UTC, #519-525). Off-site lag is now small. Backup guard not inspectable. | yes (restore checks, recovery rehearsal 3) | evidence/E08-huggingface.json; ledger #412 | PARTIAL -> VERIFIED: runs every pass now |
+| C09 | Code mirror outside GitHub | VERIFIED OPERATIONAL | PARTIALLY OPERATIONAL | important | hive/mirror.py; HF backups mirror/ (2.3 MB) | HF | C02 | 2.3 MB | 235 commits, 7 refs; restored and matched at 06:22 UTC (#516-518) | yes (rehearsal 3) | ledger #412 | PARTIAL -> VERIFIED |
+| C10 | Writer lock | PARTIALLY OPERATIONAL | VERIFIED OPERATIONAL | essential | hive/runner.py (lock in HF backups locks/) | HF | C02; sessions | - | The lock works for code that uses it, but nothing stops a writer that skips it; that caused tonight's fork | yes (observed) | evidence/E05-runner-outcomes.txt | VERIFIED -> PARTIAL: an unlocked write forked the ledger |
+| C11 | Work queue | PARTIALLY OPERATIONAL | PARTIALLY OPERATIONAL | essential | hive/work.py; registry/work (14 tasks) | providers; divisions | C02; inbox; team memory | free requests | 19 tasks: 1 approved, 15 awaiting approval, 3 open. Falls back between providers (Gemini out of quota -> Groq). Approval is the bottleneck. | yes (unit + in-session runs) | evidence/E04-work-upgrades-builds.json | 14 -> 19 tasks; awaiting approval 5 -> 15 |
+| C12 | Feeder | PARTIALLY OPERATIONAL | PARTIALLY OPERATIONAL | optional | hive/feeder.py; registry/feeder/backlog.json | providers | C11 | - | Created tasks #15-#19 at 06:11 UTC; 9 backlog items left | unit tests | evidence/E03-ledger.json | active unattended |
+| C13 | Council (talk to the whole hive) | PARTIALLY OPERATIONAL | PARTIALLY OPERATIONAL | important | hive/council.py; docs/debates; .memory/council | providers; memory | apprentice lessons; team memory | many requests per question | 7 'Hive question' debates in the ledger, last 2026-12-11 17:02. Run only by Claude sessions. | yes (live debates; 5 test modules) | evidence/E03-ledger.json | re-checked 2026-12-12 07:00 UTC; unchanged |
+| C14 | BADE team builds | PARTIALLY OPERATIONAL | PARTIALLY OPERATIONAL | important | hive/bade.py; registry/bade (4 builds) | providers; planner; upgrades | C16 | - | 4 builds: 2 staged, 1 aborted, 1 (Burst) complete; all hive, Claude and Manus versions of Burst scored 25/25 (a tie). | yes | evidence/E04-work-upgrades-builds.json; ledger #471 | re-checked 2026-12-12 07:00 UTC; unchanged |
+| C15 | Phone hive bar (approval cards) | PARTIALLY OPERATIONAL | missing | essential | HF Space app; hive/inbox.py | C22; C23 | C28 | free CPU Space | 0 phone requests applied in the last 2 passes; real-device behaviour not inspectable | unit tests; emulator tests in CI | ledger #481, #515 (phone_requests_applied 0) | added (F1 referenced C15 but listed no row) |
+| C16 | Self-upgrades | PARTIALLY OPERATIONAL | PARTIALLY OPERATIONAL | important | hive/upgrades.py; registry/upgrades (4) | git; pytest | C14 | - | 4 proposals: 2 denied, 2 tested and waiting for a decision. None merged. | yes | evidence/E04-work-upgrades-builds.json | re-checked 2026-12-12 07:00 UTC; unchanged |
+| C17 | Planner | VERIFIED OPERATIONAL | VERIFIED OPERATIONAL | essential | hive/planner.py; registry/planner/limits.json | resources; pool | C14; feeder; trials; C18 | - | Deterministic; limits partly assumed when not measured. | yes (2 test modules, used live) | hive/planner.py | re-checked 2026-12-12 07:00 UTC; unchanged |
+| C18 | Compute coordinators | PARTIALLY OPERATIONAL | INSTALLED BUT UNTESTED | optional | hive/dispatch.py; registry/dispatch (absent) | Groq gpt-oss-20b, qwen3.8-27b; Gemini stand-in | C11; C02 | 2-4 requests per large task | Chosen by a 12-case test (gemini-3.1-flash-lite and gpt-oss-20b 12/12; stand-in Nemotron Ultra); weekly retest. Daily review ran. No real task has been split by them yet. | yes (coordinator test, 6 models) | registry/dispatch/coordinators.json | UNTESTED -> PARTIAL |
+| C19 | AI lab (merges) | DEVELOPMENT IN PROGRESS | DEVELOPMENT IN PROGRESS | optional | hive/lab.py; registry/lab; docs/lab/LAB.md | Kaggle CPU; HF models; mergekit; llama.cpp | C02 | Kaggle CPU (free); ~1 h per session | lab-002 session 1 is complete on Kaggle but uncollected: the runner gets HTTP 401 from Kaggle every pass. lab-001 broken. | yes (1 live session, 8 unit tests) | registry/lab; docs/lab/LAB.md | lab-002 finished but blocked |
+| C20 | Scratch model lab (from-scratch model) | PLANNED ONLY | PLANNED ONLY | optional | lab/scratch_model/README.md |  |  | - | README only. No code, data or training exists. | no | lab/scratch_model/README.md | re-checked 2026-12-12 07:00 UTC; unchanged |
+| C21 | Apprentice (hive's own trained model) | PARTIALLY OPERATIONAL | PARTIALLY OPERATIONAL | important | hive/apprentice.py; registry/apprentice; HF storage models/youeye-apprentice (60 MB) | Kaggle T4; SmolLM3-3B | C03 (tested vs foundation); council observer seat | ~7 min Kaggle GPU per training | v3 only. Test 1 tied with the foundation 11/12; test 2 8/12 vs 10/12 (42.9 vs 63.1), within noise at n=12. No weight gain demonstrated. | yes | registry/apprentice/versions.json; registry/evals/runs/2026-12-11T2206-manual.json | second test result added |
+| C22 | Phone app (web, private HF Space) | VERIFIED OPERATIONAL | VERIFIED OPERATIONAL | important | apps/hive-chat; HF Space <owner>/youeye-hive (RUNNING, private) | relay; HF Space | C23; C02 inbox | free CPU Space | RUNNING; updated by the runner (06:22) and the tests (05:38) | yes (Playwright; deploy verified) | evidence/E08-huggingface.json | automatic updates verified |
+| C23 | Relay (phone <-> hive) | VERIFIED OPERATIONAL | VERIFIED OPERATIONAL | important | hive/relay.py; .memory/relay.sqlite | HF | C22 | - | Polling only when a session or the runner runs. | yes (2 test modules) | hive/relay.py | re-checked 2026-12-12 07:00 UTC; unchanged |
+| C24 | Android widget app | VERIFIED OPERATIONAL | VERIFIED OPERATIONAL | optional | android/; release hive-1.20.apk | C05 | C22 | - | Tested on emulator in CI; real-device behaviour reported by the creator only. | yes (CI phone tests) | evidence/E02-github.json | re-checked 2026-12-12 07:00 UTC; unchanged |
+| C25 | Invite share page (public HF Space) | VERIFIED OPERATIONAL | VERIFIED OPERATIONAL | optional | apps/invite; HF Space <owner>/youeye-invite (public) | HF |  | - | Public: anything on it is visible to anyone. | yes (deployed) | evidence/E08-huggingface.json | re-checked 2026-12-12 07:00 UTC; unchanged |
+| C26 | Identity vault (human-only creator registry) | INSTALLED BUT UNTESTED | INSTALLED BUT UNTESTED | important | apps/identity-vault (Cloudflare Worker, not deployed) | Cloudflare account (owner must create) |  | free Cloudflare Worker + KV | Not deployed: needs the owner's Cloudflare setup. Written by Claude; no independent review yet. | yes locally (9 node tests + browser test with virtual authenticator) | apps/identity-vault/README.md | re-checked 2026-12-12 07:00 UTC; unchanged |
+| C27 | Team memory folder | VERIFIED OPERATIONAL | VERIFIED OPERATIONAL | optional | team-memory/; hive/team_memory.py | registries; ledger | C02; work; bade; upgrades; council | small | Refreshed when work is saved in sessions; runner refresh never exercised. | yes (2 tests) | team-memory/INDEX.md | re-checked 2026-12-12 07:00 UTC; unchanged |
+| C28 | Inbox / notifications | PARTIALLY OPERATIONAL | PARTIALLY OPERATIONAL | important | hive/inbox.py; registry/runner/inbox_state.json | relay; ntfy | C22 | - | 15 decisions waiting, 11 problems (inbox notice 06:22 UTC) | yes (2 test modules) | hive/inbox.py | decisions 5 -> 15 |
+| C29 | Resource registry and probes | PARTIALLY OPERATIONAL | PARTIALLY OPERATIONAL | important | hive/resources.py; registry/resources/resources.json (9 entries) | providers; Kaggle; Manus | C17 | - | A stale 'kaggle-gpu expired 2026-12-12T00:00' warning repeats every pass, while the live quota renews 2026-12-19 | yes (live probe in this audit) | evidence/E09-services-probe.json | stale warning found |
+| C30 | Recruitment | PARTIALLY OPERATIONAL | PARTIALLY OPERATIONAL | important | hive/recruit.py; hive/recruit_queue.py; registry/recruitment | HF; Kaggle; local CPU | seats | Kaggle GPU hours; local disk | 31 activation records (18 pass, 13 fail); 18 queue items untested; runs only when a Claude session starts it. Activation test is 3 easy prompts. | yes | evidence/E06-recruits-members.json | re-checked 2026-12-12 07:00 UTC; unchanged |
+| C31 | Seats and divisions | PARTIALLY OPERATIONAL | PARTIALLY OPERATIONAL | important | hive/seats.py; hive/divisions.py | recruits; ledger contributions | C11; C13 | - | 48 members listed (27 cloud, 11 local, 10 Kaggle); 23 'proven' in some division. Local members only exist on the session container's disk. | yes (3 test modules) | evidence/E06-recruits-members.json | re-checked 2026-12-12 07:00 UTC; unchanged |
+| C32 | Dissent tracking | PARTIALLY OPERATIONAL | PARTIALLY OPERATIONAL | optional | hive/dissent.py; registry/dissent (2) |  | C17 | - | 2 records only. | unit test | registry/dissent | re-checked 2026-12-12 07:00 UTC; unchanged |
+| C33 | Independence trials | DEVELOPMENT IN PROGRESS | DEVELOPMENT IN PROGRESS | important | hive/trials.py; registry/trials/criteria-v1.json; docs/trials | council |  | - | Criteria frozen (ledger #396); self-host trial on BADE task 3 complete (ledger #430); no independently graded trial verdicts recorded. | partly | ledger #396; ledger #430 | re-checked 2026-12-12 07:00 UTC; unchanged |
+| C34 | Readiness rating | PARTIALLY OPERATIONAL | PARTIALLY OPERATIONAL | optional | hive/readiness.py | ledger |  | - | One rating recorded (ledger #283), written by Claude (not independent). | unit test | ledger #283 | re-checked 2026-12-12 07:00 UTC; unchanged |
+| C35 | Final review (Claude + Manus) | PARTIALLY OPERATIONAL | PARTIALLY OPERATIONAL | important | hive/final_review.py | Manus credits | C11; C16 | Manus credits | Autonomous mode cannot run today because Manus is unavailable from GitHub (invalid key, no usable credits). The 2 verified checkers are of different families (gpt-oss, qwen) but both run on one provider (Groq), so one Groq outage removes both. Claude or the creator still approve. | yes (2 test modules) | registry/reviews | autonomous mode built, not yet usable |
+| C36 | Referrals discovery | PARTIALLY OPERATIONAL | PARTIALLY OPERATIONAL | optional | hive/referrals.py; registry/referrals/programs.json (14) | web | C25 | - | Discovery runs weekly from the runner (not exercised unattended). | unit test | registry/referrals/programs.json | re-checked 2026-12-12 07:00 UTC; unchanged |
+| C37 | Swarm controller, think tank, QA, repair, drill | PARTIALLY OPERATIONAL | PARTIALLY OPERATIONAL | redundant (likely) | hive/controller.py, thinktank.py, qa.py, repair.py, tasks.py, drill/ | providers; Chromium | projects/ | - | Last used 2026-12-09 (4 project folders). Superseded in practice by BADE/work queue; not called by the runner. | unit tests | projects/ | re-checked 2026-12-12 07:00 UTC; unchanged |
+| C38 | Object store and storage back ends | VERIFIED OPERATIONAL | VERIFIED OPERATIONAL | important | storage/*.py; .memory/originals.sqlite | HF; git | C08 | - | Branch youeye-storage-selftest exists from a self-test. | yes (several test modules) | storage/ | re-checked 2026-12-12 07:00 UTC; unchanged |
+| C39 | Gemini memory tiers | PARTIALLY OPERATIONAL | PARTIALLY OPERATIONAL | optional | memory/gemini_tiers.py; .memory/gemini-state.sqlite (322 docs) | Gemini API |  | - | Last state 2026-12-11 02:32; retrieval quality unmeasured; Gemini outputs cannot be used for training. | unit test (live test skipped) | evidence/E11-memory-stores.json | re-checked 2026-12-12 07:00 UTC; unchanged |
+| C40 | Knowledge base | PARTIALLY OPERATIONAL | PARTIALLY OPERATIONAL | important | memory/knowledge.py | ledger | C21 | - | Labels decide training eligibility (training:allowed vs read-only). | unit test | memory/knowledge.py | re-checked 2026-12-12 07:00 UTC; unchanged |
+| C41 | Spending guards | VERIFIED OPERATIONAL | VERIFIED OPERATIONAL | essential | hive/manus.py; hive/kaggle_gpu.py; hive/lab.py; resources probes | providers | all paid-capable services | - | Manus guard is code-level; OpenRouter limit and HF billing are account settings outside code (unverifiable from code). | yes (tests + live: Manus 2 credits used today within allowance) | evidence/E09-services-probe.json | re-checked 2026-12-12 07:00 UTC; unchanged |
+| C42 | Backup guard (separate repository) | UNKNOWN / UNVERIFIED | UNKNOWN / UNVERIFIED | important | repository youeye-backup-guard (outside this audit's access) |  | C01 | - | Cannot be inspected from this session (access scoped to one repository). Owner steps were pending; branch protection on the main repo is impossible on the free private plan (HTTP 403). | unverified | evidence/E02-github.json | re-checked 2026-12-12 07:00 UTC; unchanged |
+| C43 | Checker reliability qualification | PARTIALLY OPERATIONAL | - | essential | hive/reliability.py; registry/reliability | evalbank; providers | C35; C44 | 24 calls per candidate | 2 verified (gpt-oss-20b 0.917, qwen3.8-27b 0.875). An 'unavailable' answer is counted as wrong (gemini-3-flash-preview 25/27 unavailable -> 0.042). Consensus check pending (3 of 5 joint verdicts). No canary on a real review yet. | yes (16 unit tests; 6 live candidates) | evidence/E13-new-subsystems.json; ledger #514 | new |
+| C44 | Manus duty (independent audit and reviews) | FAILED (first attempt) / UNAVAILABLE on GitHub | - | essential | hive/manus_duty.py; registry/manus_duty | Manus API; MANUS_API_KEY secret | C35; C43 | >=150 usable credits per audit | Attempt 1 stopped after 55 credits (quota) with no report; GitHub key invalid (401); usable credits 0 | unit tests; 1 live attempt | docs/audit/manus/2026-12-12/ATTEMPT-1.md; ledger #515 | new |
+| C45 | Preflight (job fits before start) | PARTIALLY OPERATIONAL | - | essential | hive/dispatch.py preflight; registry/dispatch/jobs.jsonl | measured costs | C04 | none | Wired into teacher try-outs only; the cost log is empty, so it uses seeded measurements | unit tests; replay of the overnight try-out | evidence/E13-new-subsystems.json | new |
+| C46 | Ledger fork join (graft) | VERIFIED OPERATIONAL | - | essential | memory/ledger.py fork_point, graft; hive/runner.py restore_all | C06 | C08 | none | Repairs forks; does not prevent them | unit test plus real use (#492) | evidence/E03-ledger.json | new |
+| C47 | GitHub runner secrets | PARTIALLY OPERATIONAL | - | essential | GitHub Actions secrets (names in workflow files) |  | C02; C03; C04 | none | HF, Gemini, Groq, OpenRouter work; MANUS_API_KEY and KAGGLE_API_TOKEN rejected (401). Secret list not readable through this session's proxy. | by behaviour in runner logs | ledger #481, #515 | new finding |
+| C48 | Coordinator retest (weekly) | INSTALLED BUT UNTESTED | - | optional | hive/dispatch.py retest_if_due | C18 | C02 | 12 calls per candidate | First due 2026-12-19 | unit tests | registry/dispatch/coordinators.json | new |
+
+## 2. Models and agents
+
+Per-model detail is in inventory.json: activations (31 self-run records, 19 passed), cloud_pool (97 identifiers, last full check 2026-12-09), seats, recruit_queue (30), checkers and coordinators. Summary:
+
+| Group | Members | Where | Status |
+|---|---|---|---|
+| Gemini free tier | 18 pass (one family, many aliases) | Google API, one account | VERIFIED (often resting at the daily cap) |
+| Groq | gpt-oss-120b, gpt-oss-20b, qwen3.8-27b, allam-2-7b | Groq API | VERIFIED; gpt-oss-120b does most of the work tasks |
+| OpenRouter free | 8 pass (Nemotron family, Flint ×2, Muse Ember, LFM) | OpenRouter, credit limit 0 | PARTIAL (shared ~50/day) |
+| Local CPU | 8 text + 3 speech | session container only | PARTIAL (not available to the runner) |
+| Kaggle GPU | 10 (incl. 2 image, 2 VL) | Kaggle 2× T4 | PARTIAL (started by sessions only; runner has no key) |
+| Apprentice | LoRA v3 on SmolLM3-3B | HF storage + tests | PARTIAL (no gain shown) |
+| Lab models | lab-001 broken, lab-002 uncollected | Kaggle CPU | DEVELOPMENT |
+| Checkers | gpt-oss-20b, qwen3.8-27b | Groq | VERIFIED as checkers until 2026-12-26 |
+| Coordinators | gemini-3.1-flash-lite, gpt-oss-20b (stand-in Nemotron Ultra) | APIs | PARTIAL |
+| Claude | development agent, senior reviewer | Anthropic (session) | not a member |
+| Manus | senior reviewer, independent auditor | Manus API | UNAVAILABLE from GitHub |
+
+## 3. Architecture diagram
+
+
+                       CREATOR (phone: private Space app + widget)
+                           |  sealed relay (pairing key)   ^ inbox, scoreboard, ntfy
+                           v                               |
+  +-------------------- GitHub (private repo, working branch) ------------------------+
+  |  hive-runner (cron 47 */4 UTC)        hive-evals (02 6,14,22 Central)            |
+  |    restore_all (+graft) -> probe -> feeder -> work queue -> lab* -> manus_duty* |
+  |    -> reliability test -> dispatch review/retest -> team memory -> inbox -> backup|
+  |  hive-teachers (manual)  android-widget (push)                                   |
+  +-----|-------------|---------------|--------------|------------------|-----------+
+        v             v               v              v                  v
+   free model APIs   HF datasets     HF Spaces     Kaggle*            Manus*
+   Gemini/Groq/OR    storage+backups app + invite  GPU/CPU jobs       review/audit
+        ^                                         (* = 401 from the runner today)
+        |
+  Claude session container (temporary): CLI, local CPU models (41 GB), tests, audits
+        |  writer lock (not enforced) -> ledger  <-graft->  runner's ledger copy
+        v
+  .memory: ledger (hash chain) | semantic memory | originals | backups index | manus | relay
+
+  Decision path: member output -> review chain (divisions) -> final review
+     [Claude or creator]  or  [autonomous: Manus + >=2 verified checkers of different families]
+
+
+## 4. Dependencies that are single points of failure
+
+- GitHub Actions (all unattended work) · Claude/creator approval · Groq (both checkers, most work authoring tonight) · one Gemini account · the session disk for local models · HF (backups, phone app).
+
+
+==============================================================================
+PART 4 of 10: C-CAPABILITY-MATRIX.md
+==============================================================================
+
+# C. Capability matrix (HIVE-AUDIT-2026-12-12-F2)
+
+Inspected 2026-12-12 06:45–07:30 UTC. Statuses use the directive's labels. A change since F1 is marked with Δ. Evidence refers to evidence/ and ledger entries (#).
+
+| # | Capability | Status | What works | What doesn't | Supporting resources | To improve | Evidence |
+|---|---|---|---|---|---|---|---|
+| 1 | Research and investigation | PARTIALLY OPERATIONAL | Work tasks answered by members: tonight #9 legal training data, #12 free hardware, #15 storage (all awaiting approval). | No source fetching by members themselves; facts unverified; approval backlog. | Groq gpt-oss-120b, Gemini, Qwen local | Source citations checked by code; a verified checker in review chains | E04, #509–#513 |
+| 2 | Reasoning and problem-solving | VERIFIED OPERATIONAL (measured) | Fresh code-graded items: hive reasoning 78.1 (25/32). | Small samples per member (3 items). | Cloud and local members | Bigger samples | registry/evals/reports/2026-12-11-evening.md |
+| 3 | Software development | PARTIALLY OPERATIONAL | BADE builds pass contract tests; coding 87.5 (14/16). | 0 of 4 hive upgrades merged; no hive code in production. | BADE, Qwen3-Coder (Kaggle) | Merge path with checker review | E04 upgrades |
+| 4 | Game development | PARTIALLY OPERATIONAL | Burst slingshot core passed 25/25 sealed tests (#413, #471). | No complete game made by the hive. | BADE | A full game task | E04 bade #4 |
+| 5 | Image generation | PARTIALLY OPERATIONAL | FLUX.2-klein and Z-Image-Turbo on Kaggle (3/3 CLIP-recognised). | Slow (351 s per image); Kaggle-only; the runner has no Kaggle key (Δ found tonight). | Kaggle GPU | Kaggle secret for the runner | E06 queue results |
+| 6 | Image analysis | PARTIALLY OPERATIONAL | Gemini multimodal members. | Local VL observers 2/3 on game screens. | Gemini, Qwen-VL | Better VL model or prompts | E06 |
+| 7 | Video generation | UNAVAILABLE | – | No model. | – | Free video model search | E06, E07 |
+| 8 | Video analysis | UNAVAILABLE | – | No model or pipeline. | – | Frame sampling plus a VL model | – |
+| 9 | Audio generation | INSTALLED BUT UNTESTED (music); PARTIAL (speech) | Speech via piper/Kokoro (activation tests). | No music model. | Local CPU (session only) | – | E06 |
+| 10 | Speech recognition | PARTIALLY OPERATIONAL | faster-whisper activation passed. | Session-only; not wired into the phone (no microphone permission, by the creator's rule). | Local CPU | – | E06 |
+| 11 | Voice generation | PARTIALLY OPERATIONAL | Kokoro, piper, Gemini TTS (2 pass). | Not used in any flow. | – | – | E06, E07 |
+| 12 | 3D modelling | UNAVAILABLE | – | No model. | – | – | – |
+| 13 | Animation | UNAVAILABLE | – | – | – | – | – |
+| 14 | Texture generation | UNKNOWN / UNVERIFIED | Image models could make textures. | Never tested for tiling or texture use. | Kaggle | A texture test | – |
+| 15 | Simulation | PARTIALLY OPERATIONAL | Burst physics core tested. | No general simulation work. | BADE | – | #471 |
+| 16 | Scientific research | PLANNED ONLY | – | No literature access or experiment loop beyond the lab. | – | – | – |
+| 17 | Mathematical reasoning | PARTIALLY OPERATIONAL | Multistep generator items are graded. | Not separately scored. | evalbank | Separate math score | registry/evals |
+| 18 | Data analysis | PARTIALLY OPERATIONAL | Scoreboard and dispatch reviews computed by code. | Members do not run analyses themselves. | Python | – | – |
+| 19 | Autonomous task execution | PARTIALLY OPERATIONAL (Δ from FAILED) | 2 unattended runner passes did 10 tasks. | Late starts; approval needed; Kaggle and Manus blocked on GitHub. | GitHub Actions | Secrets; checker families | E05, #481, #515 |
+| 20 | Web research | PARTIALLY OPERATIONAL | Research observers (Gemini search) in the council. | Not in work chains; unmeasured. | Gemini | Measure source quality | – |
+| 21 | Knowledge acquisition | PARTIALLY OPERATIONAL | The feeder turns problems into tasks; semantic memory exists. | Memory not written for 14 h. | memory.sqlite | Write approved results to memory | E11 |
+| 22 | Memory management | PARTIALLY OPERATIONAL (Δ improved) | Backups every pass with restore checks; the fork was repaired by grafting. | No compression or expiry; retrieval unmeasured; the lock is not enforced. | Ledger, HF | Enforce the lock in code; retrieval test | E03, E11 |
+| 23 | Model training | PARTIALLY OPERATIONAL | Apprentice v3 trained (QLoRA SFT plus DPO). | No measurable gain; tiny data. | Kaggle T4 | Generator data, v4 | E04 |
+| 24 | Model evaluation | VERIFIED OPERATIONAL (Δ scheduled) | 3-a-day tests; the first scheduled run succeeded. | 12 items per small model is too few to separate models. | GitHub Actions, evalbank | Larger samples for the apprentice | E02, E13 |
+| 25 | Self-testing | VERIFIED OPERATIONAL | 303 tests pass; the runner restore-checks backups. | 9 modules without a named test. | pytest | – | E10, E01 |
+| 26 | Self-repair | PARTIALLY OPERATIONAL | The feeder creates fix tasks (#18, #19); fallbacks between providers. | No fix has been merged by the hive. | Upgrades | Checker-reviewed merges | E04 |
+| 27 | Code review | PARTIALLY OPERATIONAL (Δ) | 2 verified checkers (0 flawed approvals on 24 cases each). | Not yet used on a real review; no canary run yet. | Groq | Third family; canaries in use | E13 |
+| 28 | Security analysis | PARTIALLY OPERATIONAL | Upgrade guard rails (protected paths, key detection); redaction for Manus. | No hive member does security review. | Code | Security checker role | tests/test_upgrades.py |
+| 29 | Creative invention | PARTIALLY OPERATIONAL | Creativity panel scores 50.9 (blind). | Small panel; no creative product shipped. | Council | – | evening report |
+| 30 | Independent experimentation | DEVELOPMENT IN PROGRESS | The lab designs merges and trials; Kaggle jobs. | lab-001 broken; lab-002 uncollected (Kaggle 401 on the runner). | Kaggle | Kaggle secret; collect s1 | E09, #515 |
+
+Totals:
+
+| Status | Capabilities |
+|---|---|
+| VERIFIED OPERATIONAL | 3 |
+| PARTIALLY OPERATIONAL | 20 |
+| UNAVAILABLE | 4 |
+| DEVELOPMENT IN PROGRESS | 1 |
+| PLANNED ONLY | 1 |
+| UNKNOWN | 1 |
+
+Audio (row 9) is counted once, under PARTIALLY OPERATIONAL for its speech part; its music part is INSTALLED BUT UNTESTED.
+
+
+==============================================================================
+PART 5 of 10: D-TRAINING-AND-LEARNING.md
+==============================================================================
+
+# D. AI training and learning report (HIVE-AUDIT-2026-12-12-F2)
+
+This report separates model learning (changed weights) from software, prompt, memory and collaboration improvements. It was re-checked at 06:45–07:30 UTC.
+
+## 1. Every model the hive has tried to train or make
+
+| Model | Method | Attempts | Successful | Data | Hardware, duration | Cost | Before → after | Generalises? | Persists? |
+|---|---|---|---|---|---|---|---|---|---|
+| Apprentice v1 | QLoRA SFT + DPO on SmolLM3-3B | 1 | no (error) | 9 lessons → 7 SFT, 6 pairs | Kaggle T4, 2.0 min | $0 | – | – | – |
+| Apprentice v2 | same | 1 | no (error) | same | Kaggle T4, 4.7 min | $0 | – | – | – |
+| Apprentice v3 | same | 1 | yes (train loss SFT 2.09, DPO 0.53) | same | Kaggle T4, 6.8 min | $0 | Test 1 (manual, 12-11 22:06 UTC): 11/12 vs foundation 11/12 (78.5 = 78.5).<br>Test 2 (scheduled, 12-12 05:14 UTC): 8/12 vs 10/12 (42.9 vs 63.1). | Not shown | The adapter is stored on HF (youeye-storage) and reloaded by the tests: yes, persists |
+| lab-001 | TIES merge, Kaggle CPU | 1 session | no: broken (score 0, repeated fragments; parents from different bases) | – | Kaggle CPU | $0 | Parent best 62.5 → merged 0 | – | – |
+| lab-002 | TIES merge Qwen2.5-Math-1.5B + R1-Distill-Qwen-1.5B | session 1 of 5 | finished on Kaggle, not collected (the runner gets HTTP 401) | – | Kaggle CPU | $0 | unknown | – | – |
+
+Reading test 2 correctly [O]:
+- 42.9 vs 63.1 looks large, but it is the difference between 8 and 10 correct answers out of 12.
+- With samples this small, a 2-question gap can be chance.
+- It is *not* evidence that training harmed the model, and the tie in test 1 is *not* evidence that it did nothing.
+- The test design waits 7 days before a verdict. That is right, but even 7 days × 3 runs × 12 items gives only about 250 items. That is enough to detect only large effects.
+
+## 2. Improvement types
+
+| Type | Status | Evidence |
+|---|---|---|
+| A. Model-weight improvement | NOT DEMONSTRATED | Table above |
+| B. Better prompts and instructions | Real but unmeasured | Reviewer guide (task #1, approved); checker prompt fixes (reply limit 1500 → 4000/8000 after thinking models returned empty replies) |
+| C. Better memory and retrieval | Unmeasured | Semantic memory unchanged for 14 h; no retrieval test |
+| D. Better software and orchestration | Most progress | Tonight: checker qualification, autonomous final review, Manus duty, preflight, coordinator tests, ledger graft. 303 tests. |
+| E. Better collaboration | Not shown | Majority vote 90.9% = best single member 90.9% (11 items) |
+| F. Not yet demonstrated | – | Weight gains; teacher effect (0 teachers); lab merges; autonomous final review; checker usefulness on live reviews |
+
+## 3. Training infrastructure (verified)
+
+- Data: observer lessons (9). Teacher lessons: 0.
+  - The evalbank generators can make unlimited code-graded items; they are not used for training yet.
+  - Task #9 (legal training data) and task #8 (held-out test set) were finished by the hive tonight and await approval.
+- Checkpoints and versions: registry/apprentice/versions.json (3 versions). The adapter is on HF. Rollback is possible by version.
+- Independent evaluation: the 3-a-day tests compare against the untrained foundation as a control. Grading is by code; the creativity panel is blind.
+- Compute: Kaggle 30 GPU h/week, 0 used this week [M].
+
+## 4. What genuine, measurable, repeatable improvement needs [O]
+
+1. Data:
+   - 500+ training examples labelled by code (generators), never by Claude, Manus or Gemini outputs (standing rule).
+   - Plus teacher lessons once a sound teacher exists.
+2. A held-out set fixed before training:
+   - Use the permanent private bank.
+   - Give the apprentice at least 50 items per test rather than 12.
+3. A pre-registered success rule: for example, "v4 beats the foundation by ≥10 points over ≥150 items, p<0.05" before any claim.
+4. A narrow target the 3B model can learn: answer format, false-premise detection, simple code fixes.
+5. Repeats: 2 training seeds to show the effect is not luck.
+6. Unblock: the Kaggle secret on GitHub, so that training and lab jobs can run and be collected unattended.
+
+
+==============================================================================
+PART 6 of 10: E-INFRASTRUCTURE.md
+==============================================================================
+
+# E. Infrastructure and resource report (HIVE-AUDIT-2026-12-12-F2)
+
+All values were measured 2026-12-12 06:45–07:10 UTC (E09, E02, E08) unless marked.
+
+## 1. Compute
+
+| Resource | Capacity | Current use | Availability | Limits | Cost |
+|---|---|---|---|---|---|
+| Claude session container | 4 CPU, 16.9 GB RAM, 270 GB disk (8.2 GB free, 89% full), no GPU | Development; 41 GB of local models | Only while a session runs; rebuilt on restart | Temporary; models are not kept by the runner | Part of the creator's Claude plan |
+| GitHub Actions runner machine | 2 CPU, 8.3 GB RAM, 76.9 GB disk (14.7 GB free) (#503) | Runner every 4 h; tests 3×/day | Scheduled; delays up to 1 h 45 min observed | No GPU; no local models; no Kaggle credentials; invalid Manus key | Free |
+| GitHub minutes | 2,000/month (private repo) | Runner 50 min / 11 runs; tests 46.1 min / 2 runs (December) [M] | Runner budget 1,250 left 1,214 (status.json); shared cap 1,800 | ≈ 6 runner passes/day × 14 min ≈ 2,500 min/month if every pass ran fully. This is over budget [E]; the budget code will stop runs when the cap is reached. | Free |
+| Kaggle | 30 GPU h/week (2× T4 16 GB), CPU sessions | 0 h used this week; 26 kernels | Renews 2026-12-19; pay-to-scale off [M] | 12 h per session; the runner cannot authenticate | Free |
+| Free model APIs | Gemini ~100 req/day/model [E]; Groq ~1,000 req/day/model, token caps per minute [M]; OpenRouter ~50 req/day shared [E] | Tests use ≤20%; work tasks fell back from Gemini to Groq tonight | 6 members resting at 07:00 UTC | Daily caps | Free |
+| Manus | 300 credits shown (daily refresh); 57 spent today | Audit attempt failed (55) | Unavailable from GitHub (invalid key); refresh credits not spendable by the API in the earlier measurement | Allowance guard; purchase tripwire | Credits; auto top-up said to be off [U] |
+
+## 2. Storage
+
+| Store | Capacity | Used | Notes |
+|---|---|---|---|
+| HF private datasets | 100 GB (free account, docs) | 0.16 GB: youeye-storage 61.6 MB / 538 files; youeye-backups 162 MB / 344 files | Backups grew from 120 MB (F1) |
+| HF Spaces | 2 free CPU Spaces | youeye-hive (private, RUNNING); youeye-invite (public, RUNNING) | – |
+| GitHub repository | ~1 GB recommended | 7.5 MB | – |
+| .memory/ (session) | – | 178 MB | 9 side copies of backups.sqlite plus 11 council pre-restore copies |
+| /root/models (session) | – | 41 GB, 17 entries | Lost on container rebuild; re-downloadable |
+
+## 3. Resource optimisation: can the hive…
+
+| Ability | Status | Evidence |
+|---|---|---|
+| Choose models by task difficulty | No | Planner checks feasibility only |
+| Route simple tasks to small models | No | – |
+| Use large models only when needed | Partly | Fallback order, not difficulty |
+| Batch workloads | Partly | Kaggle review batches |
+| Compress context | Cut only (fit.py) | – |
+| Reduce API calls | Partly | Rotation in tests; rests after limits |
+| Reuse cached results | No | No response cache |
+| Distribute work | Partly | Coordinators chosen; no real split used yet |
+| Avoid redundant computation | Partly | Registries skip re-tests |
+| Choose hardware automatically | Partly | Recruit routes; lab GPU rule |
+| Check that a job fits before starting | New, partly | dispatch.preflight, wired into teacher try-outs only; cost log empty |
+
+## 4. Recommendations (cost-aware)
+
+1. Set valid KAGGLE_API_TOKEN and MANUS_API_KEY GitHub secrets (the runner workflow already reads both; both are rejected with 401 today, so each is missing or wrong). Zero cost; unblocks the lab, training and Manus.
+2. Run preflight before the 3-a-day tests and the lab as well, and record real job costs (record_job) so the measurements replace the seeds.
+3. Use Kaggle's unused 30 h for apprentice v4 with generator data.
+4. Add a small response cache for repeated prompts (checker cases, coordinator cases).
+5. Watch GitHub minutes. The runner at full length every 4 h would exceed the cap later in the month [E]; the code already enforces the cap.
+6. Prune old side copies in .memory only with the creator's approval. They are safety copies.
+
+
+==============================================================================
+PART 7 of 10: F-SECURITY-PERMISSIONS.md
+==============================================================================
+
+# F. Security and permissions report (HIVE-AUDIT-2026-12-12-F2)
+
+No credential values appear in this report. Credentials are named by type, location and status only.
+
+## 1. Autonomy and permissions
+
+| Action | Without a human? | Mechanism and evidence |
+|---|---|---|
+| Read files | Yes | Runner checkout |
+| Create / edit files | Yes, its registries, team memory and docs | Runner commit 84f7c2d (06:24 UTC) |
+| Execute code | Yes | Workflows; sandboxed code grading (subprocess, -I, 1 GB / 10 s limits) |
+| Run tests | Yes | 3-a-day tests (scheduled run 05:13 UTC) |
+| Access APIs | Yes, free APIs | Gemini, Groq, OpenRouter keys in GitHub secrets (both passes used them) |
+| Install software | Only inside its job machines | pip in workflows; none on the creator's devices |
+| External services | Yes: HF (write), ntfy; Kaggle and Manus fail with 401 | #481, #515 |
+| Create agents | No | Members and seats are granted by the ledger; the lab never seats its own models |
+| Train models | Only through Kaggle jobs started by a session; collection is blocked on the runner | E09 |
+| Manage infrastructure | No | – |
+| Spend money | No | Manus allowance plus purchase tripwire; OpenRouter credit limit 0; no card on Kaggle (pay-to-scale off) |
+| Publish applications | Only the private Space scoreboard and inbox (sealed with the phone's key) | Space commits 05:38 and 06:22 UTC |
+| Modify production | Pushes to the working branch only; code changes from the hive need approval | upgrades: 0 merged |
+| Final approval | Claude or the creator. Hive-settled approval of *work tasks* is allowed only for an autonomous review (Manus plus ≥2 verified checkers of different families), and none can run today | work.decide(by="hive") check |
+
+Can agents exceed their permissions? [O]
+- Models never hold credentials or tools; code calls them.
+- The upgrade guard rails refuse protected paths (this now includes reliability, manus_duty, registry/reliability/, registry/manus_duty/, docs/audit/), path escapes, and files containing keys. These are tested (tests/test_upgrades.py).
+- The largest overreach risk remains the development agent, which has broad repository access.
+
+Safeguards:
+- Against deletion: append-only ledger; side copies are moved aside, not deleted; restore checks.
+- Against spending: the guards above.
+- Against irreversible changes: protected paths; approvals; graft instead of overwrite.
+
+## 2. Security architecture
+
+| Area | Finding | Status |
+|---|---|---|
+| Authentication | GitHub (private repo); HF token; phone pairing secret derives keys for sealing and notifications | VERIFIED |
+| Authorisation | Workflow permissions: blocks (runner has contents: write, actions: read) | VERIFIED |
+| Secrets management | GitHub secrets (names read from the workflow files: HF_TOKEN, GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY, MANUS_API_KEY, KAGGLE_API_TOKEN). The session uses a proxy that injects keys. Whether each secret is set could not be listed (the proxy blocks the secrets API, HTTP 403) [U]. Behaviour shows MANUS_API_KEY and KAGGLE_API_TOKEN are missing or wrong on GitHub. | PARTIAL |
+| Secrets in the repository | Scan of 433 tracked files, 11 patterns: 0 real secrets. 1 hit is a fake key in a guard-rail test (tests/test_upgrades.py:84). History search for the Groq pattern: 0. | VERIFIED |
+| .memory in git | Ignored (.gitignore) | VERIFIED |
+| Encryption | Phone data sealed with the pairing-derived key before upload; HF datasets private | VERIFIED |
+| Branch protection | Not available on this plan (HTTP 403) | WEAKNESS |
+| Public surface | The invite Space is public (4 files); everything else is private | ACCEPTED (by design) |
+| Data sent to Manus | Redacted zip: account names → <owner>, emails and secret patterns removed, audits excluded (tested) | VERIFIED |
+| Identifying data in the ledger | The Kaggle account name appears inside stored error messages (#481, #515) | WEAKNESS (private store; must be redacted if ever shared) |
+| Sandbox isolation | Code grading in a limited subprocess without secrets; Kaggle jobs carry no tokens | PARTIAL |
+| Audit logs | Hash-chained ledger; Actions logs; Space commit history | VERIFIED |
+| Backup security | HF private dataset; the runner's HF token can overwrite backups (versioned, restore-checked); the separate backup guard is not inspectable [U] | PARTIAL |
+| Identity vault | Designed (passkey plus CAPTCHA, the hive cannot grant itself access); not deployed | PLANNED / BUILT, NOT DEPLOYED |
+| Concurrent writers | Lock exists; a session wrote without it, the ledger forked, and graft repaired it. Not enforced by code. | WEAKNESS |
+
+## 3. Risks, ranked [O]
+
+1. An unprotected working branch plus a write token on the runner: a bad commit can rewrite history. Mitigated by the code mirror outside GitHub (235 commits, verified 06:22).
+2. Unenforced writer lock: forks recur if a session forgets the lock.
+3. A self-approving development agent.
+4. Identifying names in ledger error text.
+5. Provider data use of free-tier inputs [U].
+
+
+==============================================================================
+PART 8 of 10: G-FAILURES-WEAKNESSES.md
+==============================================================================
+
+# G. Failure and weakness report (HIVE-AUDIT-2026-12-12-F2)
+
+## 1. Failures and open problems (fresh, ranked by consequence)
+
+| # | Problem | Since | Consequence | Status | Evidence |
+|---|---|---|---|---|---|
+| G1 | Runner cannot authenticate to Kaggle (401) | every pass | lab-002 s1 finished but is never collected; no unattended training or lab | OPEN | #481, #515, E09 |
+| G2 | Runner's Manus key invalid (401) | ledger #314 onward | Manus duty (independent audit, reviews) cannot run unattended; autonomous final review impossible | OPEN (creator action) | #515 |
+| G3 | Manus audit attempt 1 failed: out of usable credits after 55, plus internal error 10091 | 01:33 UTC | No independent audit by Manus yet | OPEN | ATTEMPT-1.md |
+| G4 | Approval backlog: 15 work tasks plus 2 upgrades waiting | growing | Finished work has no effect; the feeder keeps adding | OPEN | E04, inbox notice |
+| G5 | Checker pool too narrow: 2 verified (2 families), both served by Groq | 03:09 UTC | Meets the 2-family rule, but one provider outage removes both; with Manus unavailable (G2), no autonomous review can run | OPEN | E13 |
+| G6 | Checker test counts "unavailable" as wrong (gemini-3-flash-preview: 25 of 27 unavailable → "accuracy 0.042") | 06:22 UTC | Misleading record; a good model can be marked unreliable for a quota problem | OPEN (design flaw) | #514 |
+| G7 | No model-weight improvement shown; apprentice tests use 12 items | – | Cannot tell real effects from noise | OPEN | D |
+| G8 | Ledger fork (runner vs session) | 12-12 night | Repaired by graft, no loss; the cause (writing without the lock) is not prevented by code | REPAIRED, root cause OPEN | E03, #492, #496–#499 |
+| G9 | Preflight uses seeded costs; the job cost log is empty; only teacher try-outs use it | 12-12 | Over-commitment is still possible in tests, lab and work | PARTIAL | E13 |
+| G10 | Stale resource warning "kaggle-gpu expired 2026-12-12T00:00" every pass; the live quota says it renews 12-19 | every pass | Noise in warnings; real expiries could be ignored | OPEN | E09, #515 |
+| G11 | Runner schedule late or skipped (00:47 skipped, 02:30 1 h 43 min late) | GitHub behaviour | Fewer passes than planned; no alert | OPEN | E05 |
+| G12 | No alert when a pass is skipped or a step fails on every pass | – | Silent degradation (the lab error repeated twice unnoticed) | OPEN | E05 |
+| G13 | Teachers: 0 assigned after 2 try-outs (1 withdrawn, 1 inconclusive) | 12-11 | Daily lessons don't run | OPEN | registry/teachers |
+| G14 | lab-001 broken (merge of different bases) | 12-11 | Lineage rule added; no lab success yet | CLOSED with lesson | E04 |
+| G15 | Semantic memory not written for 14 h | 12-11 17:02 | Work results don't reach retrieval | OPEN | E11 |
+| G16 | Cloud pool check 3 days old | 12-09 | Unavailable models found only by failing | OPEN | E07 |
+| G17 | Local models only on the session disk (41 GB, disk 89% full) | – | 11 members disappear when no session runs | OPEN | E09 |
+| G18 | 131 lint findings (was 119); 9 modules without a named test | – | Debt growing with features | OPEN | E01 |
+| G19 | Upgrades: 0 of 4 merged (2 denied, 2 "tested") | 12-10 | The hive has not improved its own code | OPEN | E04 |
+| G20 | Android build 6 of 20 failed | 12-11 | Fixed by later builds | CLOSED | E02 |
+| G21 | Scheduled-test result file lacks the phone field (publish result not stored, though the Space commit proves it published) | 05:38 | Can't audit the publish from the record alone | OPEN (minor) | evals.py run(): rec["phone"] is set after the save |
+| G22 | Apprentice training data never checked for label noise or overfitting (7 SFT examples) | – | A null or negative result can't be interpreted | OPEN (from council D3) | H §3 |
+| G23 | Grafting renumbers ledger references; systems that cached old numbers were not checked | 12-12 | Possible stale references | OPEN (council D5) | H §3 |
+| G24 | Runner outbound network traffic not monitored; GitHub runners have open internet | – | Exfiltration risk unmeasured | UNKNOWN (council D8) | H §3 |
+| G25 | No unit economics (calls, minutes and quota per task); ≈2.8 runner minutes per finished task tonight is the only figure | – | Can't plan capacity | OPEN (council D10) | H §3 |
+
+## 2. Unverified claims (do not treat as fact)
+
+- "Manus auto top-up is off": the creator's statement; not checkable here.
+- "Refresh credits are not usable by the API": measured once (stopped at 0 non-daily credits). A tiny task cost 0 credits, so this is not fully settled.
+- The backup guard repository protects backups: not inspectable.
+- Provider training on free-tier inputs: not checked.
+- Quality of the 15 waiting work outputs: reviewed only by hive chains, whose reviewers missed problems before (#283).
+
+## 3. Tests and experiments
+
+| Test / experiment | Purpose | Designed by (role) | Run? | Conditions | Criteria | Result | Reproducible? |
+|---|---|---|---|---|---|---|---|
+| Unit and integration suite (45 files) | Code correctness | development agent | yes, 06:45 UTC | session container | all pass | 303 pass, 1 skip, 4 min 10 s | yes |
+| 3-a-day training tests | Measure members and the apprentice | creator's directive; development agent | 2 runs (1 scheduled) | GitHub runner; code-graded fresh plus private items | scores vs baseline | evening: hive overall 73.0; apprentice 42.9 vs foundation 63.1 (n=12) | yes, from seeds |
+| Checker qualification | Find reliable non-Claude, non-Manus checkers | development agent (cases labelled by code) | 6 candidates | 24 objective cases, seed 424242 (session) / random (runner) | ≥0.85, ≤1 flawed approval | 2 verified, 3 not, 1 not answered | yes, from seed |
+| Coordinator test | Choose compute planners | development agent | 6 models | 12 known-answer fit cases, seed 20261212 | ≥0.9, no overcommit | 4 pass (12/12) | yes |
+| Preflight check | Refuse jobs that can't fit | development agent | unit tests plus a replay of the overnight try-out | measured 16.2 s/call | – | would have refused 40 q / 50 min | yes |
+| Ledger graft | Join forks | development agent | unit test plus real use | real ledgers | chain verifies | joined; chain OK (525) | yes |
+| Manus independent audit | Second auditor | creator's request; development agent built the duty | 1 attempt | redacted snapshot | report produced | FAILED (credits) | – |
+| Sealed Burst tests | Hive vs single agents | development agent, sealed | yes | sha 8f06ac48… | hidden tests | 25/25 each | yes |
+| Teacher try-outs | Find teachers | development agent | 2 | 40 q / 45 min | sound ranking | withdrawn; inconclusive | yes |
+| Lab sessions | Merge experiments | development agent | 1 graded, 1 finished but uncollected | Kaggle CPU | beat parents | lab-001 broken | yes |
+| Recovery rehearsal 3 | Rebuild without GitHub | development agent | yes (#412) | – | – | passed | yes |
+| Independence trial criteria v1 | Grading rules for promotion | evaluation council | frozen (#396) | – | – | no trial graded | – |
+| Activation tests | Admit models | development agent | 31 | 3 prompts | 3/3 | 19 pass | yes |
+
+No test rules or fingerprints were changed by this audit.
+
+
+==============================================================================
+PART 9 of 10: H-COUNCIL-ASSESSMENT.md
+==============================================================================
+
+# H. Independent council assessment (HIVE-AUDIT-2026-12-12-F2)
+
+## 1. How the review was run
+
+- Material. Each reviewer worked alone, without seeing any other reviewer's answer, and was asked six fixed questions.
+  - Reviewers with large context windows got documents A, C, D, E, F and G in full (about 18,000 tokens).
+  - Groq reviewers (8,000-token request cap) got a condensed copy: the key findings, the list of open problems, and the document for their role (about 3,600 tokens).
+- Cost. Every reviewer is a free model. No Manus credits were used. Claude was not a reviewer.
+- Raw replies are in H-council-raw/, one JSON per role (reviewer, material, timing, full text).
+
+| Role | Reviewer | Family | Material | Reply time |
+|---|---|---|---|---|
+| 1 Architecture | gemini-3.1-flash-lite | Gemini | full | 4.3 s |
+| 2 AI capability | gemma-4-31b-it | Gemma | full | 165 s |
+| 3 Model training | groq qwen3.8-27b | Qwen | condensed + D | 7.4 s |
+| 4 Infrastructure | groq gpt-oss-20b | gpt-oss | condensed + E | 2.9 s |
+| 5 Security | groq gpt-oss-120b | gpt-oss | condensed + F | 3.8 s |
+| 6 Performance | OpenRouter muse-ember-1.1 | Muse | full | 24 s (2nd attempt) |
+| 7 Research and innovation | gemini-flash-lite-latest | Gemini | full | 5.0 s |
+| 8 Independent skeptic | gemma-4-31b-it | Gemma | full | 230 s |
+
+Departures from the plan, recorded honestly:
+- Three reviewers were replaced. The skeptic was planned for gemini-3.8-flash. At 07:12 UTC every Gemini model was out of its free daily quota (raw errors in H-council-raw/failed/), so the skeptic role went to gemma-4-31b-it, the same model as reviewer 2, run as a separate, independent call. Infrastructure was planned for OpenRouter Nemotron and research for OpenRouter Flint. Both were refused: "Rate limit exceeded: free-models-per-day", the shared 50 free requests a day (replies kept in H-council-raw/failed/). OpenRouter's message offered paid credits; that was not taken (standing rule: free only).
+- Families repeat. 8 reviewers came from only 5 families: Gemini ×2, gpt-oss ×2, Gemma ×2 (the same model twice, in different roles), Qwen, Muse. Gemini 3.1 flash-lite and Gemini flash-lite-latest are close relatives, so roles 1 and 7 are not fully independent of each other.
+- The draft changed after some reviewers read it. Reviewers 1–7 read a version of A and G that said autonomous final review was blocked partly because both checkers are on Groq. The auditor then found that the two checkers *are* different families (gpt-oss and Qwen), so the family rule is met. The real blocker is Manus (no valid key on GitHub, no usable credits); Groq is a provider-concentration risk, not a rule failure. A and G were corrected. Reviewers 2, 4 and 5 repeat the old wording ("missing checker families"); that part of their reviews is superseded by the correction, and the rest stands.
+
+## 2. Where the reviewers agree (high confidence)
+
+Agreement was counted only where at least 5 of 7 reviewers raised the point on their own.
+
+1. Set the Kaggle and Manus keys on GitHub first. All 7 ranked this first or second. Zero cost; it unblocks the lab, training, the Manus audit and the autonomous review.
+2. No model-learning gain is shown, and the tests are too small to show one. All 7. Reviewers 3, 6 and 7 independently asked for at least 50 items per test and a pre-registered rule.
+3. The approval backlog is the throughput limit. 6 of 7. More generation without approvals only grows the queue (reviewer 6).
+4. Silent failures need alerts: skipped or late passes, steps that fail every pass. 5 of 7.
+5. Preflight runs on seeded numbers. Measured job costs must be logged and preflight applied to all heavy jobs. 5 of 7.
+6. The writer lock must be enforced in code. 5 of 7.
+
+## 3. Disagreements and challenges, each with the auditor's response
+
+| # | Raised by | Point | Auditor's response | Resolution |
+|---|---|---|---|---|
+| D1 | 1 (Architecture) | "Within noise" for 8/12 vs 10/12 is asserted without a statistical test | Fair. Fisher's exact test, two-sided: p = 0.64. The difference is far from significant. Detecting a 10-point difference needs on the order of hundreds of items per arm. | Accepted; added to D |
+| D2 | 3 (Training) | "0 Kaggle hours used this week" contradicts apprentice v3's training on a T4 | No contradiction. The Kaggle week reset on 2026-12-12 00:00 UTC (next refresh 12-19); v3 trained on 12-11, the previous week. | Clarified |
+| D3 | 3 (Training) | The training data (9 lessons → 7 SFT examples) was never checked for label noise or overfitting | Correct; never checked. With 7 examples, memorising is likely. | Accepted as a gap (G7) |
+| D4 | 1, 7 | Checkers qualified on code-graded cases may not judge open-ended text reviews as well | Correct; this is untested. Canaries are planned for live reviews but have not run. | Accepted; stays UNVERIFIED |
+| D5 | 1 | Grafting may leave downstream inconsistencies (renumbered references) | Partly. Grafted entries keep their original time and hash in data.grafted, and references are renumbered. Systems that cached old entry numbers were not checked. | Open: needs a check |
+| D6 | 4 (Infrastructure) | Add a second runner or upgrade to a paid plan | Rejected by the creator's standing rule (free only, no paid services). The free alternative: skip empty passes and alert on delays (I-5, I-11). | Rejected (rule) |
+| D7 | 5 (Security) | "Models never hold credentials" is a design claim, not proven at runtime | Fair. Models get no keys in prompts, and code grading runs in a subprocess without secrets. There is no runtime test proving that no model output can reach a key. | Downgraded to PARTIAL evidence |
+| D8 | 5 | No check of the runner's outbound network traffic | Correct; not inspected. GitHub runners have open internet. | Added as UNKNOWN |
+| D9 | 2 (Capability) | "Creative invention" is credited without any product | Agreed. The status stays PARTIAL, based only on a blind panel score of 50.9. | Accepted |
+| D10 | 6 (Performance) | No unit economics (cost per task, minutes per task, calls per task) | Correct. Partial figures exist: about 2.8 runner minutes per finished task tonight (≈28 min of runner time for 10 tasks, backups included). Calls per task are not logged. | Accepted; roadmap addition |
+| D11 | 7 | Groq gpt-oss-120b dominates authoring, so a correlated family runs through the review chains | Agreed. It authored 10 of the 15 waiting tasks; family diversity is enforced for checkers but not in review chains (I-12). | Accepted |
+| D12 | 4 | "The ledger repair lost no data" rests only on chain verification | Partly fair. Evidence: the session copy (502) is an exact prefix of the off-site copy (525) by fork point; both chains verify. Entry-by-entry comparison with the pre-fork runner copy was not repeated in this audit. | Confidence: medium-high |
+
+## 4. Points raised that the audit had missed (added to G as UNKNOWN or OPEN)
+
+- Provider data use: the free-tier retention policies of Groq, Gemini and OpenRouter are not checked (raised by 1, 2 and 7).
+- Retrieval accuracy and drift of semantic memory (1, 2, 7).
+- Outbound network monitoring of the runner (5).
+- Context fragmentation across stateless prompt chains (1, 7).
+- Unit economics per task (6, 7).
+- Label quality and overfitting of the apprentice's data (3).
+
+## 5. Reviewer 8 (independent skeptic): main challenges
+
+Full reply: H-council-raw/8-skeptic.json. Its verdict: "a functioning orchestration framework with significant 'plumbing' success, but … a hollow shell lacking genuine autonomous decision-making and any proven intelligence gains."
+
+| Challenge | Auditor's response |
+|---|---|
+| "The hive has done unattended work" overstates it: none of the results take effect without human or Claude approval | Accepted. Finding 1 is reworded: the hive *produced* work unattended; nothing it produced has taken effect unattended. |
+| "Within noise" needs a significance test | Done (D1): Fisher p = 0.64. |
+| Two families on one provider is not real independence | Accepted as a risk. The rule counts families; provider diversity is not required. Roadmap I-8. |
+| Reviewer effectiveness is unproven (#283) | Agreed; it stays unverified. |
+| Software progress does not make up for no intelligence gain | Agreed; this is the central conclusion of D. |
+| Repeats the old "insufficient checker families" wording | Superseded by the correction in §1. |
+
+## 6. Consolidated assessment
+
+There is no forced consensus. Where the evidence supports it, the reviewers and the auditor agree on these points.
+
+- Working (VERIFIED):
+  - unattended runner passes, 2 in a row;
+  - scheduled training tests;
+  - backups with restore checks;
+  - the ledger and its fork repair;
+  - the test suite.
+- Not working: unattended Kaggle and Manus (credentials); autonomous final review (Manus); model learning (not shown, and not measurable at current sample sizes).
+- The real limit on progress is not code. It is three things:
+  - two missing or invalid credentials (creator action);
+  - the approval queue;
+  - training data and test sizes too small to show learning.
+- Still unsettled:
+  - whether code-qualified checkers judge text reviews well;
+  - whether refresh credits can fund Manus API work;
+  - provider data use.
+
+
+==============================================================================
+PART 10 of 10: I-ROADMAP.md
+==============================================================================
+
+# I. Prioritised improvement roadmap (HIVE-AUDIT-2026-12-12-F2)
+
+Based only on the verified findings in A–G. Nothing here was implemented during the audit.
+
+Cost is in money, since every item is designed to be $0; where a resource is used, it is named. Difficulty: L (low), M (medium), H (high).
+
+## 1. Ranked opportunities (impact ÷ effort)
+
+| Rank | Item | Impact | Difficulty | Cost |
+|---|---|---|---|---|
+| 1 | Valid Kaggle and Manus secrets on GitHub | Unblocks lab, training, Manus duty, autonomous review | L (creator action) | $0 |
+| 2 | Clear or delegate the 15-task approval queue | Makes finished work count | L–M | $0 |
+| 3 | Checker test: "unavailable" = not tested, not wrong | Correct reliability records | L | $0 |
+| 4 | Apprentice v4 on generator data, using unused Kaggle hours | First real chance of a weight gain | M | 30 Kaggle GPU h available |
+| 5 | Bigger apprentice test samples (≥50 items) | Separates real effects from noise | L | more free API calls (small) |
+| 6 | Enforce the writer lock in code | Prevents forks | M | $0 |
+| 7 | Alert on skipped, late or always-failing passes | Ends silent degradation | L | $0 |
+| 8 | Record real job costs; preflight for tests and lab | Stops over-commitment everywhere | L | $0 |
+| 9 | Third checker family on another provider | Survives a Groq outage | L | free calls |
+| 10 | Refresh the pool check weekly; fix the stale Kaggle warning | Fewer surprise failures | L | free calls |
+
+## 2. Recommendations by category
+
+### Immediate
+
+I-1. Runner secrets.
+- Problem: Kaggle and Manus return 401 on every pass (G1, G2).
+- Solution: the creator sets valid KAGGLE_API_TOKEN and MANUS_API_KEY in the repository's Actions secrets.
+- Benefit: the lab collects lab-002, training can run unattended, Manus duty runs.
+- Resources: the creator, 5 min. Cost $0. Difficulty L. Risk: low (secrets stay in GitHub). Dependencies: none.
+- Success measure: the next pass shows no 401 and a "lab" result or a Manus status that is not an error.
+
+I-2. Approval backlog.
+- Problem: 15 tasks are waiting (G4).
+- Solution: the creator or Claude reviews in batches. Later, autonomous review for work tasks (needs I-1 and spendable Manus credits).
+- Benefit: work takes effect.
+- Cost $0. Difficulty L. Risk: approving weak work. Mitigation: verified checkers read first.
+- Success measure: queue below 5; approvals logged with reasons.
+
+### No-cost
+
+I-3. Checker scoring.
+- Problem: unavailable answers are counted as wrong (G6).
+- Solution: record "not tested (unavailable n/24)" and retry later.
+- Benefit: honest records. Difficulty L. Risk: none.
+- Success measure: gemini-3-flash-preview re-tested with ≥20 answered cases.
+
+I-4. Writer lock enforcement.
+- Problem: an unlocked write forked the ledger (G8).
+- Solution: the ledger refuses writes without the lock, except for read-only tools.
+- Difficulty M. Risk: blocking a legitimate writer (needs a clear error).
+- Success measure: no graft is needed over 2 weeks.
+
+I-5. Alerts.
+- Problem: skipped passes and a repeated lab error were silent (G11, G12).
+- Solution: a notice to the phone when a slot is missed by more than 2 h, or a step errors on 2 passes in a row.
+- Success measure: alerts appear within one pass of a problem.
+
+I-6. Cost log and preflight everywhere.
+- Problem: G9.
+- Solution: call record_job in tests, lab and work; preflight before them.
+- Success measure: measured costs replace seeds; no job ends on its time limit.
+
+I-7. Stale warning.
+- Problem: G10.
+- Solution: the resource row for Kaggle follows the live quota's refresh date.
+- Success measure: no false "expired" warnings.
+
+### Low-cost (free quotas only)
+
+I-8. Third checker family on another provider.
+- Problem: G5.
+- Solution: qualify gemini-3.8-flash or gemma-4-31b when rested, and an OpenRouter model.
+- Success measure: ≥3 verified checkers on ≥2 providers.
+
+I-9. Weekly pool check.
+- Problem: G16.
+- Solution: run the free-model pool check weekly, within limits.
+
+### Infrastructure
+
+I-10. Local models on the runner.
+- Problem: G17.
+- Solution: keep 1–2 small GGUF members in the GitHub Actions cache, as the tests already do for the foundation model.
+- Cost: cache space, $0.
+- Success measure: a local member takes part in an unattended pass.
+
+I-11. GitHub minute budget.
+- Problem: a full 14-minute pass every 4 h would exceed the cap later in the month [E].
+- Solution: skip empty passes early (no open work, nothing to collect).
+- Success measure: stay under 1,800 minutes with no lost work.
+
+### AI capability
+
+I-12. Checker in every review chain.
+- Problem: hive reviewers missed problems before (#283).
+- Solution: one verified checker per chain, with its canary.
+- Success measure: canary pass rate; fewer issues found later by Claude or Manus.
+
+I-13. Memory writes from approved work.
+- Problem: G15.
+- Solution: approved results go to semantic memory; add a retrieval test.
+- Success measure: retrieval accuracy measured and above a set bar.
+
+### Genuine model learning
+
+I-14. Apprentice v4.
+- Problem: G7.
+- Solution:
+  - 500+ code-labelled examples from the generators (no Claude, Manus or Gemini outputs);
+  - a narrow target (format and false premises);
+  - 2 seeds;
+  - a pre-registered rule: beat the foundation by ≥10 points over ≥150 items.
+- Resources: about 2–4 Kaggle GPU h. Cost $0. Difficulty M.
+- Risk: no effect. That is still a valid result.
+- Dependencies: I-1 for unattended runs (a session can start it otherwise).
+- Success measure: the rule met in 2 of 2 seeds.
+
+I-15. Teachers.
+- Problem: G13.
+- Solution: a try-out that fits the time limit by preflight (28 questions ≈ 83 min with a 90-min limit).
+- Success measure: a sound ranking and ≥1 teacher.
+
+### Research and development
+
+I-16. Collect and continue lab-002.
+- Depends on I-1.
+- Success measure: 5 sessions over ≥5 days; a merged model beats both parents on held-out items.
+
+I-17. A research division.
+- Unify the lab, apprentice and teachers under one GPU-hour budget and experiment queue.
+- Success measure: one experiment per week finished and recorded.
+
+### Long-term architecture
+
+I-18. Independence from a single approver.
+- Solution: autonomous review (Manus plus checkers) for low-risk work, with escalation on any split; the creator keeps permissions, spending and publishing.
+- Success measure: share of tasks settled without Claude, with no increase in later-found problems.
+
+I-20. Unit economics (from the council).
+- Solution: log calls, minutes and quota per task.
+- Success measure: cost per approved task is reported weekly.
+
+I-21. Apprentice data quality (from the council).
+- Solution: before v4, check the labels and hold out 20% of the training examples to detect memorising.
+
+I-19. Independent audit cadence.
+- Solution: Manus audits weekly from a redacted snapshot, without Claude's audits; then the two audits are compared and the differences become tasks.
+- Success measure: Manus produces a report, and the comparison is recorded.
