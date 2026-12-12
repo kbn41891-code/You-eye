@@ -3272,16 +3272,16 @@
     },
     {
      "prompt": "Is any text cut off at the edge of the screen? Ans",
-     "passed": false,
-     "answer": "Yes, the text \"SCORE 42\" is cut off at the edge of the screen."
+     "passed": true,
+     "answer": "Yes, the text \"GAME OVER\" is cut off at the edge of the screen."
     }
    ],
-   "passed": false,
-   "load_s": 123.1,
-   "tokens_per_s": 1.7,
-   "peak_gpu_gb": 3.9,
-   "where": "kaggle 2x T4, 4-bit",
-   "summary": "vision 2/3 game-screen tests, 3.9 GB GPU",
+   "passed": true,
+   "load_s": 122.8,
+   "tokens_per_s": 1.0,
+   "peak_gpu_gb": 9.1,
+   "where": "kaggle 2x T4, fp16",
+   "summary": "vision 3/3 game-screen tests, 9.1 GB GPU",
    "strict": true,
    "kind": "vision",
    "gguf_repo": "kaggle:Qwen/Qwen2.5-VL-7B-Instruct"

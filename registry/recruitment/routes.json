@@ -10,5 +10,9 @@
  "transformers": {
   "passes": 3,
   "tries": 7
+ },
+ "vision-fp16": {
+  "passes": 1,
+  "tries": 1
  }
 }

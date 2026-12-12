@@ -9,7 +9,9 @@
     "precision": "fp16"
    },
    "why": "retry: the first way scored 2/3 or ran out of memory (creator 2026-12-11: retry vision and image models too)",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "attempted": "2026-12-12T19:21:22Z",
+   "outcome": "vision 3/3 game-screen tests, 9.1 GB GPU"
   },
   {
    "repo": "Qwen/Qwen3-VL-8B-Instruct",
