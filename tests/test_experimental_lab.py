@@ -170,7 +170,8 @@ def test_scout_screens_records_and_alerts(tmp_path, monkeypatch):
     from hive import scout
     from hive.providers import ScriptedProvider
     for name, val in (("DIR", tmp_path), ("TOPICS_FILE", tmp_path / "t.json"), ("SEEN_FILE", tmp_path / "seen.json"),
-                      ("LOG", tmp_path / "log.jsonl"), ("TOPIC_LOG", tmp_path / "topic_log.jsonl")):
+                      ("LOG", tmp_path / "log.jsonl"), ("TOPIC_LOG", tmp_path / "topic_log.jsonl"),
+                      ("QUOTA_FILE", tmp_path / "quota.json")):
         monkeypatch.setattr(scout, name, val)
     feed = """<feed xmlns="http://www.w3.org/2005/Atom"><entry><id>http://arxiv.org/abs/2612.11111v1</id>
       <title>Big claim</title><summary>We report X.</summary><published>2026-12-11T00:00:00Z</published></entry>
@@ -283,3 +284,25 @@ def test_scout_reads_chemistry_engineering_via_openalex_and_shares_the_cap_fairl
     assert pre["source"] == "preprint server: ChemRxiv (via OpenAlex)"
     titles = {p["title"] for p in papers}
     assert "No abstract (Elsevier)" not in titles and "Journal paper 0" not in titles
+
+
+def test_scout_remembers_a_used_up_daily_quota_until_tomorrow(tmp_path, monkeypatch):
+    from hive import scout
+    from hive.providers import ScriptedProvider
+    monkeypatch.setattr(scout, "QUOTA_FILE", tmp_path / "quota.json")
+
+    def out_of_quota(role, system, user):
+        raise RuntimeError("openrouter: HTTP 429: Rate limit exceeded: free-models-per-day")
+
+    def slow(role, system, user):
+        raise TimeoutError("timed out")
+
+    ok = ScriptedProvider("groq", lambda *a: '{"score": 4, "claim": "c", "why": "w", "red_flags": []}')
+    spent, flaky = ScriptedProvider("openrouter", out_of_quota), ScriptedProvider("gemini", slow)
+    models = [spent, flaky, ok]
+    paper = {"title": "T", "abstract": "A" * 300, "published": "2026-12-12", "source": "arXiv preprint"}
+    sc = scout.screen(paper, models, want=2)
+    assert [s.get("score") for s in sc if "score" in s] == [4.0] and models == [ok]
+    assert scout.quota_out() == {"openrouter:scripted:openrouter"}       # a timeout is not a used-up quota
+    (tmp_path / "quota.json").write_text('{"date": "2000-01-01", "models": ["openrouter:scripted:openrouter"]}')
+    assert scout.quota_out() == set()                                    # a new day: tried again
