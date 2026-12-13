@@ -29,7 +29,7 @@ underneath it and autonomous research beside it.
   project above): `docs/lab/research/qer-x/` (report, decision ledger, raw results). Nonlinear simulator with an
   energy ledger on every run (`lab/qerx/`), a proved power ceiling, an independent solver, two optimisers, five
   configurations x five scenarios, energy flows and sensitivity. Result: no passive design beats an optimised single
-  resonator by more than ~9 %; a self-tuning resonator would be 3-6x better if its tuning used under ~130-160 uW.
+  resonator by more than 13-19 %, and only at one vibration strength (robustly: ~6 %); a self-tuning resonator would be 2.6-5x better if its tuning used under ~120-160 uW.
   Twelve permanent creator scout topics; eleven hive tasks. Simulation only; nothing built.
 
 ## Discovery alerts 🔭

@@ -1,0 +1,965 @@
+{
+ "source": "stage2-extended.json",
+ "results": [
+  {
+   "config": "single_conventional",
+   "scenario": "drift10-q",
+   "nominal_w": 5.0071446945682974e-05,
+   "accel_x0.5_per_a2": 0.9999999999977991,
+   "accel_x2_per_a2": 1.000000000001101,
+   "loss_x0.8": 1.1354168645809462,
+   "loss_x1.25": 0.869329930192597,
+   "builds_mean": 0.990687258172066,
+   "builds_worst": 0.9768862965830979,
+   "builds_counted": 16,
+   "spring_tolerance": 0.01,
+   "variants": {
+    "nominal": {
+     "band_mean_w": 5.0071446945682974e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "accel_x0.5": {
+     "band_mean_w": 5.007144694557277e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "accel_x2": {
+     "band_mean_w": 5.007144694573809e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "loss_x0.8": {
+     "band_mean_w": 5.6851965296098556e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "loss_x1.25": {
+     "band_mean_w": 4.35286074779329e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_0": {
+     "band_mean_w": 4.9720262890441944e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_1": {
+     "band_mean_w": 4.925765446613369e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_2": {
+     "band_mean_w": 5.003470246344844e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_3": {
+     "band_mean_w": 4.996719918447805e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_4": {
+     "band_mean_w": 4.941477191982302e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_5": {
+     "band_mean_w": 5.0064207389728045e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_6": {
+     "band_mean_w": 4.989613094832973e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_7": {
+     "band_mean_w": 4.973377566196658e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_8": {
+     "band_mean_w": 4.9757011782453476e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_9": {
+     "band_mean_w": 4.894348238164672e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_10": {
+     "band_mean_w": 5.002700364638303e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_11": {
+     "band_mean_w": 4.9341130984683224e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_12": {
+     "band_mean_w": 4.958983555062373e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_13": {
+     "band_mean_w": 4.897426920683928e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_14": {
+     "band_mean_w": 5.004676294892354e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_15": {
+     "band_mean_w": 4.8914110371325306e-05,
+     "within_travel": true,
+     "ok": true
+    }
+   }
+  },
+  {
+   "config": "ir_2to1",
+   "scenario": "drift10-q",
+   "nominal_w": 7.684188620491589e-05,
+   "accel_x0.5_per_a2": 0.8345908193209671,
+   "accel_x2_per_a2": 0.7142301588939255,
+   "loss_x0.8": 0.9714849075040911,
+   "loss_x1.25": 0.9282197208381983,
+   "builds_mean": 0.9632554695103546,
+   "builds_worst": 0.9202643252799461,
+   "builds_counted": 16,
+   "spring_tolerance": 0.01,
+   "variants": {
+    "nominal": {
+     "band_mean_w": 7.684188620491589e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "accel_x0.5": {
+     "band_mean_w": 6.413153276592927e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "accel_x2": {
+     "band_mean_w": 5.488279259384602e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "loss_x0.8": {
+     "band_mean_w": 7.465073271222261e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "loss_x1.25": {
+     "band_mean_w": 7.132615416180763e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_0": {
+     "band_mean_w": 7.439430559298095e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_1": {
+     "band_mean_w": 7.112129819195363e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_2": {
+     "band_mean_w": 7.071484656160532e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_3": {
+     "band_mean_w": 7.541148475223645e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_4": {
+     "band_mean_w": 7.265556177532205e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_5": {
+     "band_mean_w": 7.453866966338239e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_6": {
+     "band_mean_w": 7.265156429233284e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_7": {
+     "band_mean_w": 7.359398482657146e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_8": {
+     "band_mean_w": 7.468131207816583e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_9": {
+     "band_mean_w": 7.596659592115945e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_10": {
+     "band_mean_w": 7.129349302610959e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_11": {
+     "band_mean_w": 7.576177633227799e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_12": {
+     "band_mean_w": 7.16336815640806e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_13": {
+     "band_mean_w": 7.641301685304658e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_14": {
+     "band_mean_w": 7.65514190632575e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_15": {
+     "band_mean_w": 7.691086429555736e-05,
+     "within_travel": true,
+     "ok": true
+    }
+   }
+  },
+  {
+   "config": "two_nonlinear",
+   "scenario": "drift10-q",
+   "nominal_w": 7.40649785644201e-05,
+   "accel_x0.5_per_a2": 0.5788886873060054,
+   "accel_x2_per_a2": 0.8976507533153565,
+   "loss_x0.8": 1.0812605891835156,
+   "loss_x1.25": 0.9115094399111426,
+   "builds_mean": 0.9879423151828397,
+   "builds_worst": 0.9538766397315597,
+   "builds_counted": 16,
+   "spring_tolerance": 0.01,
+   "variants": {
+    "nominal": {
+     "band_mean_w": 7.40649785644201e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "accel_x0.5": {
+     "band_mean_w": 4.287537821650458e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "accel_x2": {
+     "band_mean_w": 6.648448380263743e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "loss_x0.8": {
+     "band_mean_w": 8.008354236042934e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "loss_x1.25": {
+     "band_mean_w": 6.751092712828535e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_0": {
+     "band_mean_w": 7.070293260753403e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_1": {
+     "band_mean_w": 7.405709095445083e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_2": {
+     "band_mean_w": 7.403880089904153e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_3": {
+     "band_mean_w": 7.419978683428447e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_4": {
+     "band_mean_w": 7.346683908708264e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_5": {
+     "band_mean_w": 7.06896756095176e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_6": {
+     "band_mean_w": 7.34690672295011e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_7": {
+     "band_mean_w": 7.064885287481905e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_8": {
+     "band_mean_w": 7.070133870081162e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_9": {
+     "band_mean_w": 7.421616539620188e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_10": {
+     "band_mean_w": 7.411543088749743e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_11": {
+     "band_mean_w": 7.418115396251812e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_12": {
+     "band_mean_w": 7.41159636335809e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_13": {
+     "band_mean_w": 7.407436789582804e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_14": {
+     "band_mean_w": 7.408516111992036e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_15": {
+     "band_mean_w": 7.398819465781974e-05,
+     "within_travel": true,
+     "ok": true
+    }
+   }
+  },
+  {
+   "config": "single_opt",
+   "scenario": "drift10-q",
+   "nominal_w": 6.574364418579089e-05,
+   "accel_x0.5_per_a2": 1.0,
+   "accel_x2_per_a2": 1.0,
+   "loss_x0.8": 1.059825491891154,
+   "loss_x1.25": 0.9324908745889955,
+   "builds_mean": 0.9993822034792464,
+   "builds_worst": 0.9960154441103971,
+   "builds_counted": 16,
+   "spring_tolerance": 0.01,
+   "variants": {
+    "nominal": {
+     "band_mean_w": 6.574364418579089e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "accel_x0.5": {
+     "band_mean_w": 6.574364418579089e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "accel_x2": {
+     "band_mean_w": 6.574364418579089e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "loss_x0.8": {
+     "band_mean_w": 6.967679003792283e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "loss_x1.25": {
+     "band_mean_w": 6.130534826547588e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_0": {
+     "band_mean_w": 6.564794019614432e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_1": {
+     "band_mean_w": 6.556230070638569e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_2": {
+     "band_mean_w": 6.571841849828341e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_3": {
+     "band_mean_w": 6.577771676544682e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_4": {
+     "band_mean_w": 6.58114991763409e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_5": {
+     "band_mean_w": 6.575356959721814e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_6": {
+     "band_mean_w": 6.568217031965864e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_7": {
+     "band_mean_w": 6.565042923086026e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_8": {
+     "band_mean_w": 6.57969651495269e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_9": {
+     "band_mean_w": 6.581716899709983e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_10": {
+     "band_mean_w": 6.576696672788707e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_11": {
+     "band_mean_w": 6.557861890503291e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_12": {
+     "band_mean_w": 6.562432288159416e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_13": {
+     "band_mean_w": 6.581725353682972e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_14": {
+     "band_mean_w": 6.576142220896458e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_15": {
+     "band_mean_w": 6.548168496114644e-05,
+     "within_travel": true,
+     "ok": true
+    }
+   }
+  },
+  {
+   "config": "single_conventional",
+   "scenario": "drift25-mass",
+   "nominal_w": 2.566686274526182e-05,
+   "accel_x0.5_per_a2": 0.9999999999920683,
+   "accel_x2_per_a2": 1.0000000000039662,
+   "loss_x0.8": 1.171033401794087,
+   "loss_x1.25": 0.8445293102592083,
+   "builds_mean": 0.964807793101913,
+   "builds_worst": 0.9015146635969068,
+   "builds_counted": 16,
+   "spring_tolerance": 0.01,
+   "variants": {
+    "nominal": {
+     "band_mean_w": 2.566686274526182e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "accel_x0.5": {
+     "band_mean_w": 2.566686274505824e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "accel_x2": {
+     "band_mean_w": 2.566686274536362e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "loss_x0.8": {
+     "band_mean_w": 3.005675359396587e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "loss_x1.25": {
+     "band_mean_w": 2.1676417890773733e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_0": {
+     "band_mean_w": 2.5026757227455954e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_1": {
+     "band_mean_w": 2.40622014999966e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_2": {
+     "band_mean_w": 2.559917209422901e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_3": {
+     "band_mean_w": 2.549932144618766e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_4": {
+     "band_mean_w": 2.4494358800474977e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_5": {
+     "band_mean_w": 2.56571171386208e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_6": {
+     "band_mean_w": 2.5352012093611977e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_7": {
+     "band_mean_w": 2.5052350514751244e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_8": {
+     "band_mean_w": 2.5137137459903272e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_9": {
+     "band_mean_w": 2.3432396169360957e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_10": {
+     "band_mean_w": 2.5597943255484726e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_11": {
+     "band_mean_w": 2.4252269918485767e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_12": {
+     "band_mean_w": 2.4773605282638154e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_13": {
+     "band_mean_w": 2.351193809355063e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_14": {
+     "band_mean_w": 2.562979308955783e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_15": {
+     "band_mean_w": 2.313905313338269e-05,
+     "within_travel": true,
+     "ok": true
+    }
+   }
+  },
+  {
+   "config": "ir_2to1",
+   "scenario": "drift25-mass",
+   "nominal_w": 3.893687332290941e-05,
+   "accel_x0.5_per_a2": 0.7635991286226164,
+   "accel_x2_per_a2": 0.8519998051338832,
+   "loss_x0.8": 1.0179420173300668,
+   "loss_x1.25": 0.9723040890171666,
+   "builds_mean": 0.9869039736595827,
+   "builds_worst": 0.9475742336073738,
+   "builds_counted": 16,
+   "spring_tolerance": 0.01,
+   "variants": {
+    "nominal": {
+     "band_mean_w": 3.893687332290941e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "accel_x0.5": {
+     "band_mean_w": 2.9732162540662823e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "accel_x2": {
+     "band_mean_w": 3.3174208483641515e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "loss_x0.8": {
+     "band_mean_w": 3.963547937884767e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "loss_x1.25": {
+     "band_mean_w": 3.7858481145408254e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_0": {
+     "band_mean_w": 3.723342893945846e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_1": {
+     "band_mean_w": 3.9005046911111446e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_2": {
+     "band_mean_w": 3.894008390098286e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_3": {
+     "band_mean_w": 3.797924569303667e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_4": {
+     "band_mean_w": 3.908143742196692e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_5": {
+     "band_mean_w": 3.717813794312942e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_6": {
+     "band_mean_w": 3.8966783270570134e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_7": {
+     "band_mean_w": 3.6895577898023284e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_8": {
+     "band_mean_w": 3.7521032076328324e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_9": {
+     "band_mean_w": 3.8460548923901526e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_10": {
+     "band_mean_w": 3.950358503062785e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_11": {
+     "band_mean_w": 3.841467301233705e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_12": {
+     "band_mean_w": 3.893315219048814e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_13": {
+     "band_mean_w": 3.8670634576792075e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_14": {
+     "band_mean_w": 3.891354713923927e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_15": {
+     "band_mean_w": 3.9134365140152084e-05,
+     "within_travel": true,
+     "ok": true
+    }
+   }
+  },
+  {
+   "config": "two_nonlinear",
+   "scenario": "drift25-mass",
+   "nominal_w": 3.486303707731478e-05,
+   "accel_x0.5_per_a2": 1.0173874607916342,
+   "accel_x2_per_a2": 0.9771407037336112,
+   "loss_x0.8": 1.0340447041785674,
+   "loss_x1.25": 0.9592095253297059,
+   "builds_mean": 0.9995504780086747,
+   "builds_worst": 0.9979719039519513,
+   "builds_counted": 16,
+   "spring_tolerance": 0.01,
+   "variants": {
+    "nominal": {
+     "band_mean_w": 3.486303707731478e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "accel_x0.5": {
+     "band_mean_w": 3.546921676757388e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "accel_x2": {
+     "band_mean_w": 3.406609258401834e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "loss_x0.8": {
+     "band_mean_w": 3.604993886137839e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "loss_x1.25": {
+     "band_mean_w": 3.3440957246483047e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_0": {
+     "band_mean_w": 3.483798385762273e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_1": {
+     "band_mean_w": 3.485716335691167e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_2": {
+     "band_mean_w": 3.4868342440951286e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_3": {
+     "band_mean_w": 3.4847372869899745e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_4": {
+     "band_mean_w": 3.487744528944246e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_5": {
+     "band_mean_w": 3.486577982124667e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_6": {
+     "band_mean_w": 3.4829192787973514e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_7": {
+     "band_mean_w": 3.4863569222280844e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_8": {
+     "band_mean_w": 3.4860805900294464e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_9": {
+     "band_mean_w": 3.484425306582632e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_10": {
+     "band_mean_w": 3.484027006962631e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_11": {
+     "band_mean_w": 3.486135432757186e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_12": {
+     "band_mean_w": 3.487113346140648e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_13": {
+     "band_mean_w": 3.47923314895953e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_14": {
+     "band_mean_w": 3.482851969276033e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_15": {
+     "band_mean_w": 3.481232835401621e-05,
+     "within_travel": true,
+     "ok": true
+    }
+   }
+  },
+  {
+   "config": "single_opt",
+   "scenario": "drift25-mass",
+   "nominal_w": 3.28161475672542e-05,
+   "accel_x0.5_per_a2": 1.0,
+   "accel_x2_per_a2": 1.0,
+   "loss_x0.8": 1.0362793490757545,
+   "loss_x1.25": 0.9576548711634666,
+   "builds_mean": 0.999864528710391,
+   "builds_worst": 0.9995660037547099,
+   "builds_counted": 16,
+   "spring_tolerance": 0.01,
+   "variants": {
+    "nominal": {
+     "band_mean_w": 3.28161475672542e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "accel_x0.5": {
+     "band_mean_w": 3.28161475672542e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "accel_x2": {
+     "band_mean_w": 3.28161475672542e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "loss_x0.8": {
+     "band_mean_w": 3.400669604016808e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "loss_x1.25": {
+     "band_mean_w": 3.1426543570600125e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_0": {
+     "band_mean_w": 3.281312410343709e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_1": {
+     "band_mean_w": 3.2807821582342583e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_2": {
+     "band_mean_w": 3.28158639799479e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_3": {
+     "band_mean_w": 3.2815369592050287e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_4": {
+     "band_mean_w": 3.281083757617582e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_5": {
+     "band_mean_w": 3.2816093380912404e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_6": {
+     "band_mean_w": 3.281472382531923e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_7": {
+     "band_mean_w": 3.2813253506696604e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_8": {
+     "band_mean_w": 3.281374908889095e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_9": {
+     "band_mean_w": 3.2805785512881705e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_10": {
+     "band_mean_w": 3.281581641002584e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_11": {
+     "band_mean_w": 3.2808933272106435e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_12": {
+     "band_mean_w": 3.281181287563712e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_13": {
+     "band_mean_w": 3.280617711462213e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_14": {
+     "band_mean_w": 3.281596343930099e-05,
+     "within_travel": true,
+     "ok": true
+    },
+    "build_15": {
+     "band_mean_w": 3.2801905482425124e-05,
+     "within_travel": true,
+     "ok": true
+    }
+   }
+  }
+ ]
+}

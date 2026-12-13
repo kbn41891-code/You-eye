@@ -43,17 +43,17 @@ conservation at work, and it is why the project never labels moving energy aroun
 
 | Trick | In plain words | What the simulations found |
 |---|---|---|
-| **Two or more linked resonators** | Two swings tied together, each with its own rhythm, so one of them responds when the shaking changes speed | Catches more when the shaking speed drifts, but each swing is lighter, so each catches less at its best. Net gain over a properly designed single swing: about 2 % (small drift) to 9 % (large drift) |
-| **2:1 internal resonance** | One swing's rhythm is exactly twice the other's, so they hand energy back and forth | The published "+100 % power" was compared with a poorly tuned device. Against a well-tuned one: no gain at a steady speed, up to 9 % with large drift, and only when the shaking is exactly as strong as designed for. At half strength it does worse than the simple design |
-| **Nonlinear springs** (springs that stiffen as they stretch) | The swing's rhythm changes with how far it swings, so it can follow a drifting speed | Same story: a few percent, tied to one shaking strength |
+| **Two or more linked resonators** | Two swings tied together, each with its own rhythm, so one of them responds when the shaking changes speed | Catches more when the shaking speed drifts, but each swing is lighter, so each catches less at its best. Net gain over a properly designed single swing: a few percent, up to 13-19 % at exactly the shaking strength it was designed for, but that gain disappears or reverses when the shaking is half or twice as strong. The one gain that held at every strength: 6 % |
+| **2:1 internal resonance** | One swing's rhythm is exactly twice the other's, so they hand energy back and forth | The published "+100 % power" was compared with a poorly tuned device. Against a well-tuned one: no gain at a steady speed; with drift up to 17-19 %, but only at the shaking strength it was designed for and only if it starts on the right "branch" (swept slowly, it settles lower). At half or double strength it does worse than the simple design |
+| **Nonlinear springs** (springs that stiffen as they stretch) | The swing's rhythm changes with how far it swings, so it can follow a drifting speed | Same story: up to 13 % at the design strength, 42 % worse at half strength; 6 % that holds at every strength |
 | **Smart switching electronics** (SSHI, SECE) | Collect the charge at the moment the crystal is squeezed hardest | Big gains (4x to 9x) on a stiff device that is hard to slow down. On a device that already collects enough to slow itself, the gain disappears: the ceiling again |
 | **Harvesting harder than "matched"** | Brake the swing more strongly than the textbook says | The quiet winner: it widens the range of speeds the device answers, giving 1.3x a conventional device under drift, for free |
-| **A resonator that retunes itself** | A swing that shortens or lengthens its own ropes to keep matching the shaking | The big prize: 3x the best passive device with ±10 % speed drift, 5.6x with ±25 % drift. But the retuning itself uses power |
+| **A resonator that retunes itself** | A swing that shortens or lengthens its own ropes to keep matching the shaking | The big prize: 2.6x the best passive device with ±10 % speed drift, 5x with ±25 % drift. But the retuning itself uses power |
 
 ## 5. The one number that now decides the project
 
 A self-tuning device only wins if the tuning uses less power than it gains. For the 10 gram test device the
-break-even is about **130 to 160 microwatts** on average (0.13 to 0.16 thousandths of a watt). A moving-magnet
+break-even is about **120 to 160 microwatts** on average (0.12 to 0.16 thousandths of a watt). A moving-magnet
 motor, a crystal that stiffens when charged, or a bank of switched capacitors might come in under that; nobody has
 measured it for a device like this. That is the hive's top task now (`qerx-control-power`).
 

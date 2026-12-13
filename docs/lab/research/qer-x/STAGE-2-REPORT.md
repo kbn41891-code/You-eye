@@ -19,13 +19,15 @@ computationally · **[new-sim]** newly simulated by this hive · **[theory]** th
 1. **Nothing passive beats one well-designed resonator by much.** At a steady frequency the single tuned resonator
    with matched harvesting is the best possible design: it reaches a ceiling no passive design can pass
    (proved, then confirmed on every design the optimisers tried). **[theory] [new-sim]**
-2. **When the frequency drifts, two resonators, nonlinear coupling and 2:1 internal resonance help only a little**:
-   +2 % over the optimised single resonator at ±10 % drift, about +9 % at ±25 % drift, and the nonlinear gain
-   shrinks when the vibration is weaker or stronger than designed. **[new-sim]**
+2. **When the frequency drifts, passive cleverness helps a little, and only at one vibration strength.** The
+   standard search found +2 % (±10 % drift) to +9 % (±25 %) over the optimised single resonator. A 3x longer,
+   wider search found nonlinear designs at +13 % to +19 %, but those gains belong to the exact vibration
+   strength they were designed for: at half or double that strength they shrink or turn into losses. The only
+   gain that held at every strength tested is +6 % (two nonlinearly coupled resonators, ±25 % drift). **[new-sim]**
 3. **Most of the gain over a conventional harvester comes from the electronics**: harvesting harder than
    "matched" widens the resonance. That alone gives 1.3x the conventional design under drift. **[new-sim]**
-4. **The big prize is a resonator that retunes itself**: 3x the best passive design at ±10 % drift, 5.6x at ±25 %.
-   It wins only if the tuning system uses less than about 130-160 microwatts on average for this 10 g device.
+4. **The big prize is a resonator that retunes itself**: 2.6x the best passive design found at ±10 % drift, 5.1x at ±25 %.
+   It wins only if the tuning system uses less than about 120-160 microwatts on average for this 10 g device.
    Whether a real tuning mechanism can do that is the open question, and it needs a measurement.
    **[theory] [needs-measurement]**
 5. **No energy is created anywhere.** Every run closes its energy books; "returned" energy (pushed back into the
@@ -186,7 +188,8 @@ control losses, which are not modelled yet. **[new-sim]**
 
 ## 10. Uncertainty and sensitivity **[new-sim]**
 
-Best designs held fixed while the world changes (`results/stage2-sensitivity.json`; power per unit vibration
+Best designs held fixed while the world changes (`results/stage2-sensitivity.json`, extended search:
+`results/stage2-extended-sensitivity.json`; power per unit vibration
 squared, nominal = 1.00):
 
 | Scenario | Configuration | Vibration x0.5 | Vibration x2 | Mechanical loss x0.8 | Loss x1.25 | 1 % spring error, worst of 16 builds |
@@ -199,6 +202,10 @@ squared, nominal = 1.00):
 | | single_opt | 1.00 | 1.00 | 1.04 | 0.96 | 1.00 |
 | | two_nonlinear | 1.07 | 0.95 | 1.05 | 0.95 | 1.00 |
 | | ir_2to1 | 0.79 | 0.91 | 1.02 | 0.95 | 0.98 |
+| Extended search, ±10 % | two_nonlinear | 0.58 | 0.90 | 1.08 | 0.91 | 0.95 |
+| | ir_2to1 | 0.84 | 0.71 | 0.97 | 0.93 | 0.92 |
+| Extended search, ±25 % | two_nonlinear | 1.02 | 0.98 | 1.03 | 0.96 | 1.00 |
+| | ir_2to1 | 0.76 | 0.85 | 1.02 | 0.97 | 0.95 |
 
 Linear designs scale exactly with vibration squared. The nonlinear designs are tuned to one vibration level:
 at half the design level the 2:1 internal-resonance design would harvest less than the optimised single
@@ -211,8 +218,8 @@ resonator. The optimised (harder-harvesting) designs are also the least sensitiv
 | Ceiling (no design above it) | 0 violations across every design both optimisers evaluated |
 | Energy books (input = loss + harvested + stored change) | Every counted run < 1e-4; best designs ≤ 5.8e-5 |
 | Halved step + longer run | ≤ 0.06 % change |
-| Independent solver (Dormand-Prince 5(4), separately written potential, numerical forces) | ≤ 0.42 % |
-| Slow sweep up vs down (hysteresis of nonlinear branches) | Agree except 2:1 IR at ±25 % drift: 35.6 vs 34.4 µW |
+| Independent solver (Dormand-Prince 5(4), separately written potential, numerical forces) | ≤ 0.42 % (standard search); extended search ≤ 0.01 % except the 2:1 design at ±25 % drift: 2.8 % (main solver lower) |
+| Slow sweep up vs down (hysteresis of nonlinear branches) | Agree except 2:1 IR: 35.6 vs 34.4 µW (standard, ±25 %); extended design at ±10 % drift: 76.8 µW from rest, 67.7 / 70.6 µW on slow sweeps |
 | Two optimisers, equal budget | Differential evolution won 21 of 25 and tied 1; random search beat it in the 3 drift studies of nonlinear coupling (by up to 5 %), a sign those searches had not converged |
 | Findings that changed the code | 1: peak travel sampled at a fixed phase (fixed). 2: ledger did not close for stiff 2:1 designs at 48 steps (automatic step refinement added). 3: search budget and box too small for nonlinear designs (extended search, Section 12). 4: nonlinear gains depend on vibration level (Section 10). 5: stiff designs rejected rather than refined (see Section 13) |
 
@@ -230,7 +237,31 @@ Standard search (budget 20), mean harvested µW, multiple of the conventional si
 | two_independent | 177.9 (0.89) | 174.7 (0.88) | 65.3 (1.30) | 65.3 (1.31) | 32.7 (1.27) |
 | single, conventional | 198.9 | 198.9 | 50.1 | 50.1 | 25.7 |
 
-EXTENDED_SEARCH_PLACEHOLDER
+Extended search (`results/stage2-extended.json`): 3x the budget (60 generations), every search range widened,
+for the three configurations that were still improving. Mean harvested µW, gain over the optimised single
+resonator, and the checks that decide whether the gain is usable:
+
+| Configuration | ±10 % drift (same Q) | slow sweep up / down | at half / double vibration (per A²) | ±25 % drift (mass) | slow sweep up / down | at half / double vibration |
+|---|---|---|---|---|---|---|
+| ir_2to1 | 76.8 (+17 %) | 67.7 / 70.6 | 0.84 / 0.71 | 38.9 (+19 %) | 38.0 / 37.9 | 0.76 / 0.85 |
+| two_nonlinear | 74.1 (+13 %) | 74.1 / 74.1 | 0.58 / 0.90 | 34.9 (+6 %) | 34.9 / 34.9 | 1.02 / 0.98 |
+| single_opt | 65.7 | 65.7 / 65.7 | 1.00 / 1.00 | 32.8 | 32.8 / 32.8 | 1.00 / 1.00 |
+
+What it shows **[new-sim]**:
+
+- The standard search was a lower bound (finding 3 confirmed): the longer, wider search raised the best
+  nonlinear designs by 10-20 %. The optimised single resonator did not move (it was already at its optimum).
+- **The bigger gains are narrower.** The 2:1 internal-resonance design at ±10 % drift reaches 76.8 µW only when
+  it starts on its high branch; a slow sweep of the frequency lands it on 67.7-70.6 µW (+3 % to +7 %). At half
+  the design vibration it harvests 64 µW and at double 55 µW per unit amplitude squared, both *below* the
+  simple design. The nonlinear coupling design at ±10 % drift loses 42 % at half vibration.
+- **The one robust gain:** two nonlinearly coupled resonators at ±25 % drift, +6 %, unchanged by sweep direction,
+  vibration strength (x0.5, x2), loss (±25 %) and 1 % spring errors.
+- Some best designs again sit on the edge of the (wider) search box: in both 2:1 designs the internal-resonance
+  partner shrank to the smallest mass allowed (2 %), and one coupling design put its lower resonator at the
+  lowest frequency allowed. Higher peaks may exist further out, with the same narrowness expected.
+- Less certain than the rest: the 2:1 design at ±25 % drift disagrees with the independent solver by 2.8 % at
+  50 Hz (the main solver reads lower) and one of its frequency points did not settle to a steady state.
 
 ## 13. Physical limitations identified
 
@@ -251,11 +282,14 @@ EXTENDED_SEARCH_PLACEHOLDER
 
 - **Steady, known frequency:** one resonator tuned to it, harvesting damping matched to the mechanical loss. It
   reaches the physical ceiling; nothing beats it. **[theory] [new-sim]**
-- **Drifting frequency, passive:** one resonator with harder-than-matched harvesting (simplest; within 2-9 % of
-  the best passive design). Two nonlinearly coupled resonators add up to 9 % at ±25 % drift, at the cost of a
-  more complex device that only delivers it near its design vibration level. **[new-sim]**
+- **Drifting frequency, passive:** one resonator with harder-than-matched harvesting (simplest). Nonlinear
+  designs beat it by 13-19 % at the exact vibration strength they were designed for (extended search), but lose
+  that gain, or fall below it, at half or double that strength. The only gain robust to vibration strength, sweep
+  direction, loss and build errors is +6 % (two nonlinearly coupled resonators, ±25 % drift), at the cost of a
+  more complex device. **[new-sim]**
 - **Drifting frequency, best possible:** a single resonator that retunes itself, *if* its tuning costs less than
-  the break-even control power: 132 µW (±10 % drift) or 163 µW (±25 %) for this 10 g, 0.1 g, Q = 50 device. It
+  the break-even control power: 123 µW (±10 % drift) or 160 µW (±25 %) for this 10 g, 0.1 g, Q = 50 device
+  (against the best passive designs of the extended search; 132 and 163 µW against the standard search). It
   scales with the device: break-even ≈ (1 − best passive share) × M A² / (16 ζ ω0). **[theory] [needs-measurement]**
 
 Recommendation for the hive: stop spending effort on passive multi-resonator and internal-resonance designs for

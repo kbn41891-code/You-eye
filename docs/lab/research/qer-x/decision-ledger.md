@@ -113,6 +113,15 @@ Run: `python -m lab.qerx run --budget 20` (one code version, 25 optimisations, 1
   So the standard run is a lower bound for these configurations. Action: an extended search (`--wide 1`,
   3x the budget, every range widened) for 2:1 internal resonance, nonlinear coupling and the optimised single,
   ±10 % and ±25 % drift: `results/stage2-extended.json`.
+  **Outcome (13 Dec):** confirmed. The extended search raised the best nonlinear designs by 10-20 % (2:1 internal
+  resonance 76.8 µW at ±10 %, 38.9 µW at ±25 %; nonlinear coupling 74.1 and 34.9 µW; the optimised single did not
+  move). The gains over the optimised single (+13 % to +19 %) are narrow: a slow sweep puts the ±10 % 2:1 design on
+  a lower branch (67.7-70.6 µW), and at half or double vibration the 2:1 designs and the ±10 % coupling design fall
+  to or below the single (`results/stage2-extended-sensitivity.json`). Only nonlinear coupling at ±25 % drift
+  (+6 %) is robust to every check. G-H3's verdict stands with this refinement: nonlinear gains are real but
+  belong to one vibration strength. New flag: the ±25 % 2:1 design differs from the independent solver by 2.8 %
+  (main solver lower) and one frequency point did not settle. Against these designs the adaptive ideal is 2.6x
+  (±10 %) and 5.1x (±25 %) the best passive design, and the break-even control power 123 uW and 160 uW.
 - **Finding 4 (sensitivity):** linear designs scale exactly with the square of the vibration amplitude (checked:
   1.000). The nonlinear designs do not: 2:1 internal resonance loses 21 % per unit amplitude squared at half the
   design amplitude and 9 % at double; two nonlinear resonators gain 6.5 % at half and lose 5 % at double. The tie
