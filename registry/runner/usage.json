@@ -1,10 +1,10 @@
 {
  "2026-12": {
-  "minutes": 200.0,
-  "runs": 21,
+  "minutes": 219.0,
+  "runs": 22,
   "last": {
-   "at": "2026-12-13T00:51:46Z",
-   "outcome": "failed: LedgerError: ref 890 does not exist"
+   "at": "2026-12-13T01:58:38Z",
+   "outcome": "ok"
   }
  }
 }

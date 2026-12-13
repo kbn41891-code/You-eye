@@ -1,17 +1,17 @@
 {
- "at": "2026-12-13T01:20:00Z",
+ "at": "2026-12-13T01:52:16Z",
  "resting": {
-  "gemini-3.6-flash": "2026-12-13T02:02:42Z",
-  "gemini-3-flash-preview": "2026-12-13T02:05:03Z",
-  "gemini-3.8-flash": "2026-12-13T02:05:04Z",
-  "groq:openai/gpt-oss-120b": "2026-12-13T13:19:29Z"
+  "gemini-3.6-flash": "2026-12-13T02:42:10Z",
+  "gemini-3-flash-preview": "2026-12-13T02:50:03Z",
+  "gemini-3.8-flash": "2026-12-13T02:50:07Z",
+  "gemini-3.5-flash": "2026-12-13T02:50:11Z"
  },
  "github_minutes_left_runner": 1050.0,
  "github_minutes_used_tests": null,
  "work_waiting_for_quota": [],
  "work_open": 6,
  "recent_plans": {
-  "total": 30,
+  "total": 32,
   "agreed": 0,
   "split": 0,
   "code_corrected": 0

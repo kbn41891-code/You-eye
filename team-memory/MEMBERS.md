@@ -18,6 +18,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
 | checker | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
 | checker | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
 | checker | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
@@ -63,6 +64,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
 | checker | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
 | checker | [work-40](2026-12-13/work-0040-qer-x-division-h-adversarial-scientific-verifica.md) | QER-X Division H (Adversarial Scientific Verification): independent hypotheses |
 | checker | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
@@ -110,6 +112,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
+| wrote the final version | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
 | checker | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
 | checker | [work-40](2026-12-13/work-0040-qer-x-division-h-adversarial-scientific-verifica.md) | QER-X Division H (Adversarial Scientific Verification): independent hypotheses |
 | open_floor | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
@@ -147,6 +151,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| open_floor | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
 | open_floor | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
 | checker | [work-40](2026-12-13/work-0040-qer-x-division-h-adversarial-scientific-verifica.md) | QER-X Division H (Adversarial Scientific Verification): independent hypotheses |
 | wrote the final version | [work-40](2026-12-13/work-0040-qer-x-division-h-adversarial-scientific-verifica.md) | QER-X Division H (Adversarial Scientific Verification): independent hypotheses |
@@ -215,6 +220,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
 | worker (individual) | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
 | worker (individual) | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
 | author (individual) | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
@@ -246,6 +252,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
 | checker | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
 | checker | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
 | wrote the final version | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
@@ -307,6 +314,10 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
+| author (individual) | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
+| worker (individual) | [work-42](2026-12-13/work-0042-qer-x-do-nested-two-stage-resonators-really-beat.md) | QER-X: do nested (two-stage) resonators really beat one tuned resonator? |
+| author (individual) | [work-42](2026-12-13/work-0042-qer-x-do-nested-two-stage-resonators-really-beat.md) | QER-X: do nested (two-stage) resonators really beat one tuned resonator? |
 | worker (individual) | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
 | author (individual) | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
 | worker (individual) | [work-40](2026-12-13/work-0040-qer-x-division-h-adversarial-scientific-verifica.md) | QER-X Division H (Adversarial Scientific Verification): independent hypotheses |
@@ -354,6 +365,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
 | peer reviewer | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
 | peer reviewer | [work-40](2026-12-13/work-0040-qer-x-division-h-adversarial-scientific-verifica.md) | QER-X Division H (Adversarial Scientific Verification): independent hypotheses |
 | checker | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
@@ -493,6 +505,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
 | peer reviewer | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
 | wrote the final version | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
 | peer reviewer | [work-40](2026-12-13/work-0040-qer-x-division-h-adversarial-scientific-verifica.md) | QER-X Division H (Adversarial Scientific Verification): independent hypotheses |
@@ -598,6 +611,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| asked for this task | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
+| asked for this task | [work-42](2026-12-13/work-0042-qer-x-do-nested-two-stage-resonators-really-beat.md) | QER-X: do nested (two-stage) resonators really beat one tuned resonator? |
 | asked for this task | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
 | asked for this task | [work-40](2026-12-13/work-0040-qer-x-division-h-adversarial-scientific-verifica.md) | QER-X Division H (Adversarial Scientific Verification): independent hypotheses |
 | asked for this task | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |

@@ -1,10 +1,10 @@
 # Team memory index
 
-Newest activity: 2026-12-13. 56 records over 4 days.
+Newest activity: 2026-12-13. 58 records over 4 days.
 
 | Day | Records active | Audit | Whole day |
 |---|---|---|---|
-| 2026-12-13 | 4 | [00-DAILY-AUDIT.md](2026-12-13/00-DAILY-AUDIT.md) | [ALL.md](2026-12-13/ALL.md) |
+| 2026-12-13 | 6 | [00-DAILY-AUDIT.md](2026-12-13/00-DAILY-AUDIT.md) | [ALL.md](2026-12-13/ALL.md) |
 | 2026-12-12 | 36 | [00-DAILY-AUDIT.md](2026-12-12/00-DAILY-AUDIT.md) | [ALL.md](2026-12-12/ALL.md) |
 | 2026-12-11 | 22 | [00-DAILY-AUDIT.md](2026-12-11/00-DAILY-AUDIT.md) | [ALL.md](2026-12-11/ALL.md) |
 | 2026-12-10 | 9 | [00-DAILY-AUDIT.md](2026-12-10/00-DAILY-AUDIT.md) | [ALL.md](2026-12-10/ALL.md) |
@@ -13,6 +13,8 @@ Newest activity: 2026-12-13. 56 records over 4 days.
 
 | Record | Type | Started | Title | Outcome |
 |---|---|---|---|---|
+| [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | Work task | 2026-12-13 | QER-X Division H: try to break the Stage 2 results | awaiting_approval (final version by gemini-3.1-flash-lite-preview) |
+| [work-42](2026-12-13/work-0042-qer-x-do-nested-two-stage-resonators-really-beat.md) | Work task | 2026-12-13 | QER-X: do nested (two-stage) resonators really beat one tuned resonator? | in_review |
 | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | Work task | 2026-12-13 | QER-X Division A (Nonlinear Dynamics): independent hypotheses | awaiting_approval (final version by openrouter:nvidia/nemotron-3-ultra-550b-a55b:free) |
 | [work-40](2026-12-13/work-0040-qer-x-division-h-adversarial-scientific-verifica.md) | Work task | 2026-12-13 | QER-X Division H (Adversarial Scientific Verification): independent hypotheses | awaiting_approval (final version by gemini-3.5-flash) |
 | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | Work task | 2026-12-13 | QER-X adaptive control: what does self-tuning really cost in power? | awaiting_approval (final version by gemini-3.8-flash) |
