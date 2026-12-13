@@ -18,6 +18,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
 | checker | [work-33](2026-12-12/work-0033-continuity-risk-scanner-auto-remediation.md) | Continuity Risk Scanner & Auto‑Remediation |
 | checker | [work-34](2026-12-12/work-0034-free-model-request-limit-tracker-alert-system.md) | Free‑Model Request‑Limit Tracker & Alert System |
 | checker | [work-31](2026-12-12/work-0031-automated-clock-time-sync-validator-for-relay-co.md) | Automated Clock & Time Sync Validator for Relay Connections |
@@ -60,6 +61,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
 | peer reviewer | [work-33](2026-12-12/work-0033-continuity-risk-scanner-auto-remediation.md) | Continuity Risk Scanner & Auto‑Remediation |
 | checker | [work-34](2026-12-12/work-0034-free-model-request-limit-tracker-alert-system.md) | Free‑Model Request‑Limit Tracker & Alert System |
 | peer reviewer | [work-31](2026-12-12/work-0031-automated-clock-time-sync-validator-for-relay-co.md) | Automated Clock & Time Sync Validator for Relay Connections |
@@ -102,6 +104,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
 | checker | [work-33](2026-12-12/work-0033-continuity-risk-scanner-auto-remediation.md) | Continuity Risk Scanner & Auto‑Remediation |
 | checker | [work-31](2026-12-12/work-0031-automated-clock-time-sync-validator-for-relay-co.md) | Automated Clock & Time Sync Validator for Relay Connections |
 | open_floor | [work-32](2026-12-12/work-0032-model-activation-failure-knowledge-base.md) | Model Activation Failure Knowledge Base |
@@ -135,6 +138,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | Role | Record | Title |
 |---|---|---|
 | asked for this task | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
+| open_floor | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
 | asked for this task | [work-36](2026-12-12/work-0036-internal-model-stagnation-root-cause-analysis.md) | Internal Model Stagnation Root Cause Analysis |
 | checker | [work-33](2026-12-12/work-0033-continuity-risk-scanner-auto-remediation.md) | Continuity Risk Scanner & Auto‑Remediation |
 | wrote the final version | [work-33](2026-12-12/work-0033-continuity-risk-scanner-auto-remediation.md) | Continuity Risk Scanner & Auto‑Remediation |
@@ -196,6 +200,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
 | worker (individual) | [work-34](2026-12-12/work-0034-free-model-request-limit-tracker-alert-system.md) | Free‑Model Request‑Limit Tracker & Alert System |
 | checker | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | wrote the final version | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
@@ -220,6 +225,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
 | open_floor | [work-34](2026-12-12/work-0034-free-model-request-limit-tracker-alert-system.md) | Free‑Model Request‑Limit Tracker & Alert System |
 | checker | [work-31](2026-12-12/work-0031-automated-clock-time-sync-validator-for-relay-co.md) | Automated Clock & Time Sync Validator for Relay Connections |
 | checker | [work-32](2026-12-12/work-0032-model-activation-failure-knowledge-base.md) | Model Activation Failure Knowledge Base |
@@ -276,6 +282,9 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
+| author (individual) | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
+| wrote the final version | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
 | worker (individual) | [work-33](2026-12-12/work-0033-continuity-risk-scanner-auto-remediation.md) | Continuity Risk Scanner & Auto‑Remediation |
 | author (individual) | [work-33](2026-12-12/work-0033-continuity-risk-scanner-auto-remediation.md) | Continuity Risk Scanner & Auto‑Remediation |
 | worker (individual) | [work-34](2026-12-12/work-0034-free-model-request-limit-tracker-alert-system.md) | Free‑Model Request‑Limit Tracker & Alert System |
@@ -314,6 +323,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| asked for this task | [work-37](2026-12-12/work-0037-automated-model-reliability-test-harness.md) | Automated Model Reliability Test Harness |
+| peer reviewer | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
 | asked for this task | [work-33](2026-12-12/work-0033-continuity-risk-scanner-auto-remediation.md) | Continuity Risk Scanner & Auto‑Remediation |
 | peer reviewer | [work-33](2026-12-12/work-0033-continuity-risk-scanner-auto-remediation.md) | Continuity Risk Scanner & Auto‑Remediation |
 | asked for this task | [work-34](2026-12-12/work-0034-free-model-request-limit-tracker-alert-system.md) | Free‑Model Request‑Limit Tracker & Alert System |
@@ -447,6 +458,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
 | peer reviewer | [work-34](2026-12-12/work-0034-free-model-request-limit-tracker-alert-system.md) | Free‑Model Request‑Limit Tracker & Alert System |
 | peer reviewer | [work-32](2026-12-12/work-0032-model-activation-failure-knowledge-base.md) | Model Activation Failure Knowledge Base |
 | peer reviewer | [work-30](2026-12-12/work-0030-automated-pre-flight-model-activation-validator.md) | Automated Pre‑flight Model Activation Validator |
