@@ -28,6 +28,7 @@ Only free models are used (those that passed `python -m hive.pool check`).
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
@@ -250,8 +251,16 @@ class Council:
                 failed["synthesis"] = str(e)[:160]
                 answer = max(answers.values(), key=len) + "\n\n(Merging failed; this is one mind's answer.)"
                 used = []
+        ep_id = hashlib.sha1((question + str(t0)).encode()).hexdigest()[:12]
         for o, info in notes.items():
             info["used"] = olabels[o] in used
+            if self.ledger is not None:  # retain what the observer watched, only on real runs (hive/retention.py)
+                try:
+                    from . import retention
+                    retention.watch(o, episode=ep_id, kind="debate", watched=f"Q: {question[:300]}",
+                                     input_text=info.get("note", ""), used=info["used"], ledger=self.ledger)
+                except Exception:
+                    pass
         turn = Turn(question, answer, answers, failed, round(time.time() - t0, 1), rounds, notes, used, stop)
         if self.ledger is not None:
             self._record(turn, labels, olabels)
@@ -272,12 +281,18 @@ class Council:
                 # room for the note, plus the research trail for observers that research first
                 seen = prepare(prov, OBSERVER_SYSTEM, user, full, 4500 if getattr(prov, "researcher", False) else 1500)
                 shown = seen["block"]
+                try:  # feed the observer everything it has learned so far (hive/retention.py); never fatal
+                    from . import retention
+                    mem = retention.memory_block(name)
+                except Exception:
+                    mem = ""
+                obs_user = (f"{mem}\n\n" if mem else "") + f"{user}\n\nTHE SENIOR MINDS' ANSWERS:\n{shown}"
                 if getattr(prov, "researcher", False):  # independent research before judging (hive/research.py)
                     from .research import observe
-                    r = observe(prov, f"{user}\n\nTHE SENIOR MINDS' ANSWERS:\n{shown}")
+                    r = observe(prov, obs_user)
                     text, trail = r["note"].strip(), r["research"]
                 else:
-                    text = prov.complete(OBSERVER_SYSTEM, f"{user}\n\nTHE SENIOR MINDS' ANSWERS:\n{shown}", max_tokens=600).text.strip()
+                    text = prov.complete(OBSERVER_SYSTEM, obs_user, max_tokens=600).text.strip()
             except ProviderError as e:
                 self.observer_outcomes[name] = f"error: {str(e)[:200]}"
                 continue
