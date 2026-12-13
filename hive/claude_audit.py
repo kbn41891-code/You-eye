@@ -34,7 +34,9 @@ PROMPT = """You are Manus, the independent auditor of Claude's work for the You-
 audit twice a day: check ALL the work Claude did since the last audit, find anything wrong, and find anything the
 creator asked for that Claude did not do or did only partly. Then write the fixes.
 
-Attached: commits.txt (every commit message since the last audit), changes.diff (the full diff), BACKLOG.md (the
+Attached: commits.txt (every commit message since the last audit), changes.diff (the full diff), council.txt (every
+question the council - Claude - answered since the last audit: the seats' draft, every finding and Claude's review;
+check those answers too), BACKLOG.md (the
 creator's asks, newest design first: everything the creator asked for is supposed to be there), HIVE-DESIGN.md
 (the creator's design; code that disagrees with it is wrong), decisions.md, CLAUDE.md (standing rules for Claude),
 notices.json (what Claude told the creator in the app).
@@ -54,6 +56,9 @@ F1. [severity high|medium|low] <what is wrong or missing> -- EVIDENCE: <how you 
     a unified diff against the files shown, or precise steps>
 F2. ...
 NOT DONE (creator asks with no work yet): one line each.
+YOUR OPINION: not just a work check - the creator wants your own view. Is the hive going in the right direction for
+what the creator is building? What would you do differently, what is Claude missing or overcomplicating, and what
+should come next? Be direct.
 """
 
 
@@ -92,9 +97,35 @@ def material(since: str | None) -> dict:
              ("HIVE-DESIGN.md", "text/markdown", read("docs/hive/HIVE-DESIGN.md")),
              ("decisions.md", "text/markdown", read("docs/decisions.md")),
              ("CLAUDE.md", "text/markdown", read("CLAUDE.md")),
-             ("notices.json", "application/json", read("registry/notices/notices.json"))]
+             ("notices.json", "application/json", read("registry/notices/notices.json")),
+             ("council.txt", "text/plain", _council_since(since).encode())]
     return {"files": files, "head": _git("rev-parse", "HEAD").strip(), "commits": log.count("\ncommit ") + bool(log),
             "cut": bool(cut)}
+
+
+_seen_cases: list[int] = []
+
+
+def _council_since(since_commit: str | None) -> str:
+    """The council's work since the last audit (its cases live in the ledger, not in git)."""
+    try:
+        from memory.ledger import default_ledger
+
+        from . import council_cases
+        led = default_ledger()
+        try:
+            last = _state().get("audited_case", 0)
+            out = []
+            for c in council_cases.cases(led):
+                if c["id"] > last and c["reviews"]:
+                    _seen_cases.append(c["id"])
+                    out.append(f"=== CASE #{c['id']} ({c['state']}) ===\n{c['material']}\n\n"
+                               f"{council_cases.findings(c)}\n\nFINAL: {council_cases._final_answer(c)}")
+            return "\n\n".join(out) or "(no council answers since the last audit)"
+        finally:
+            led.close()
+    except Exception as e:   # noqa: BLE001 - said, never hidden
+        return f"(the council's cases could not be read: {type(e).__name__}: {e})"
 
 
 def start(manus=None) -> dict:
@@ -110,7 +141,8 @@ def start(manus=None) -> dict:
     if not manus.available():
         return {"status": "waiting: Manus is not available now (its free share for today is used, or no key here)"}
     t = manus.start(PROMPT, profile="standard", files=m["files"])
-    st["pending"] = {"task_id": t["task_id"], "head": m["head"], "started": time.time(), "commits": m["commits"]}
+    st["pending"] = {"task_id": t["task_id"], "head": m["head"], "started": time.time(), "commits": m["commits"],
+                     "last_case": max(_seen_cases, default=st.get("audited_case", 0))}
     _save_state(st)
     return {"status": "sent to Manus", "task": t["task_id"], "commits": m["commits"]}
 
@@ -145,7 +177,8 @@ def collect(manus=None) -> dict:
                  "## What Claude did about each point\n\n"
                  + "".join(f"- {x}: (open)\n" for x in pts or ["(no numbered findings)"]))
     rel = str(f.relative_to(ROOT)) if f.is_relative_to(ROOT) else str(f)
-    st.update(pending=None, audited_head=p["head"], last={"file": rel, "points": pts})
+    st.update(pending=None, audited_head=p["head"], audited_case=p.get("last_case", st.get("audited_case", 0)),
+              last={"file": rel, "points": pts})
     _save_state(st)
     return {"status": "audit saved", "file": rel, "points": pts}
 

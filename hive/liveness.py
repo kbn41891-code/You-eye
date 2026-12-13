@@ -235,8 +235,8 @@ def _skills() -> dict:
 
 
 def council_members(led=None, live: bool = False) -> list[dict]:
-    """Claude and Manus, the council (docs/hive/HIVE-DESIGN.md). They review the seats' final draft and every finding;
-    they do not debate as seats, so they never change the readiness number of the debate."""
+    """Claude, who runs the council, and Manus, the auditor (decision 53). Neither debates as a seat, so neither
+    changes the readiness number of the debate."""
     out = []
     waiting = {}
     try:
@@ -272,16 +272,16 @@ def council_members(led=None, live: bool = False) -> list[dict]:
         st = "ready" if pct > 0 else "cooling"
         detail = (f"{max(0, allow - spent)} of today's {allow} free credits left ({reading['free']} free in the "
                   f"account; read {max(0, int(time.time()) - reading['at']) // 60} min ago)")
-    out.append({"name": "manus/max", "label": "Manus", "role": "council", "provider": "manus", "state": st,
-                "pct": pct, "detail": detail + (f"; {waiting['manus']} case(s) waiting for it" if waiting.get("manus") else ""),
-                "avail": round((pct or 0) / 100, 3), "participating": "council",
-                "why": "council — checks the final draft, every finding and Claude's review",
+    out.append({"name": "manus/max", "label": "Manus", "role": "auditor", "provider": "manus", "state": st,
+                "pct": pct, "detail": detail,
+                "avail": round((pct or 0) / 100, 3), "participating": "auditor",
+                "why": "auditor — checks ALL of Claude's work twice a day, fixes what is wrong or left undone, gives its opinion",
                 "proven": [], "probation": [], "known_for": ["reasoning", "research", "code"]})
     out.append({"name": "claude", "label": "Claude", "role": "council", "provider": "anthropic", "state": "unknown",
                 "pct": None, "avail": 0.6, "participating": "council",
                 "detail": ("reviews in Claude sessions; its plan's usage is not visible to the hive"
                            + (f"; {waiting['claude']} case(s) waiting for it" if waiting.get("claude") else "")),
-                "why": "council — reviews the final draft and every finding with Manus",
+                "why": "council — runs the final review of every answer, with every finding",
                 "proven": [], "probation": [], "known_for": ["reasoning", "code", "writing"]})
     return out
 

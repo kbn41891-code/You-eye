@@ -20,7 +20,8 @@ right. No answer is shortened, rushed or capped to save time.
 
 | Tier | Who | Role |
 |---|---|---|
-| Council | Claude + Manus (50/50 partners); any model that passes the blind senior test | Final deliberation over what the seats produced; split -> the creator decides |
+| Council | Claude runs it (the creator, 13 Dec afternoon: "I'll let you run the show"); any model that passes the blind senior test may join | Final review of what the seats produced, with every finding; anything Claude cannot settle -> the creator decides |
+| Auditor | Manus — not a council member | Twice a day audits ALL of Claude's work, the council's answers included: finds problems and anything left undone, writes the fixes, and gives its own opinion; Claude applies and documents (decision 53) |
 | Seats | Every agent that passed its activation test | Answer and debate, within their proven division |
 | Observers | Every newly acquired agent, automated or not | Watch, learn, give input only at the deadlock; earn a seat by useful input |
 
@@ -33,9 +34,9 @@ right. No answer is shortened, rushed or capped to save time.
    **reopens** the debate. If that detail lands in the final draft, the seats **discuss how valuable it was and vote**
    on whether it earns that observer a full seat (a judgement, not automatic).
 5. Repeat 2–4 until it stagnates with no useful observer detail left.
-6. **Council** (Claude + Manus) deliberates and debates over the final draft and all findings. Manus is required on
-   every question it is selected for; if it is unavailable the hive waits. If the council stays split, it goes to the
-   creator.
+6. **Council** (Claude) reviews the final draft and all findings and gives the answer, or corrects it. What Claude
+   cannot settle goes to the creator. Manus checks the council's answers in its twice-daily audit (decision 53),
+   not one by one.
 7. **All findings passed on** — every point, agreement and disagreement; nothing relevant left out; recorded
    permanently in the ledger.
 
@@ -84,15 +85,16 @@ and new kinds of What-If grow new validated models over time.
   button is a **fingerprint scan** (the phone's own biometric, via a passkey) so the hive knows it is the creator.
 - As many autonomous agents as possible work at once, with internet access: scanning for issues, fixing them,
   expanding, answering questions.
-- Manus checks Claude's work; if Manus is unavailable, Claude waits (decision 45, extended to all work).
+- Manus audits ALL of Claude's work twice a day — problems, anything left undone, fixes, and its own opinion — and
+  Claude applies and documents it (decisions 52-53). Claude does not wait for Manus change by change.
 
 ## What is real today (13 Dec)
 
 Honest status, kept current in `docs/BACKLOG.md`: tiers and switches exist. The question pipeline (section 3)
 is built in code and tested with scripted models (`hive/council.py` staged mode, `hive/council_cases.py`,
 `tests/test_pipeline.py`): seats debate to stagnation, observers speak only at the observer moment, useful input
-reopens the debate, used input goes to a seat discussion and vote, then a council case for Claude + Manus, and a
-split goes to the creator. It has NOT yet run on a live phone question. Claude's council turn happens in Claude
+reopens the debate, used input goes to a seat discussion and vote, then a council case for Claude, and what Claude
+cannot settle goes to the creator. It has NOT yet run on a live phone question. Claude's council turn happens in Claude
 sessions (CLAUDE.md rule 8), so a case waits until a session runs. Observer retention is built and under Manus's
 review. The apprentice has not improved over its untrained base and no lesson has ever been taught; persistent
 autonomous agents need the always-on foundation (decision 48) and the Kaggle GPU key.

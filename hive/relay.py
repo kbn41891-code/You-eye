@@ -283,17 +283,17 @@ def default_handler(req: dict) -> dict:
         minds = default_minds(1 if req["mode"] == "quick" else 4, off=off) + live  # quick stays quick
         obs = [] if req["mode"] == "quick" else [m for m in seats.pick_observers(led) if m[0] not in off]
         # The creator's pipeline (docs/hive/HIVE-DESIGN.md): the seats debate to stagnation, observers speak only at
-        # the observer moment, then the council - Claude and Manus, not a seat - reviews the draft and every finding.
-        # Each council member the creator switched off for this question is left out of its review.
+        # the observer moment, then the council - Claude, who runs it (decision 53) - reviews the draft and every
+        # finding. Manus is the auditor: it checks the council's answers in its twice-daily audit, not one by one.
         staged = req["mode"] != "quick"
         gone = off | switches.off_set()
-        council = tuple(m for m, key in (("claude", "claude"), ("manus", "manus/max")) if key not in gone) if staged else ()
+        council = ("claude",) if staged and "claude" not in gone else ()
         t = Council(minds, default_synth(), LedgerMemory(led), None, debate_rounds=MODES[req["mode"]], observers=obs, ledger=led,
                     timeout=900, staged=staged, council=council).ask(q)
         answer = t.answer
         if t.case:
-            answer += (f"\n\n(The seats' answer. The council - {' and '.join(c.capitalize() for c in council)} - is now "
-                       f"reviewing it with every finding, case #{t.case}; their answer will arrive in your notices.)")
+            answer += (f"\n\n(This is the seats' answer. Claude, who runs the council, will review it with every "
+                       f"finding at its next session (case #{t.case}); the reviewed answer arrives in your notices.)")
         return {"answer": answer, "minds": list(t.minds), "failed": t.failed, "rounds": len(t.rounds), "stop": t.stop,
                 "observers": {o: {k: v for k, v in i.items() if k != "reviews"} for o, i in t.observers.items()},
                 "used": t.used, "seconds": t.seconds, "stages": t.stages, "case": t.case,

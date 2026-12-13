@@ -1243,7 +1243,7 @@ if (typeof module !== "undefined") module.exports = HIVE;
     sum.innerHTML = `<b>${r.percent}%</b> capacity in the <b>${s.debating}</b> member(s) that actually answer — ${s.debating} of <b>${s.total_members}</b> join your next question${s.observing ? `, ${s.observing} review` : ""}.`
       + (s.formula ? `<br><small style="opacity:.7">${esc(s.formula)}</small>` : "");
     list.innerHTML = r.agents.map((a, i) => {
-      const inDebate = a.participating === true, isObs = a.participating === "observer", isCouncil = a.participating === "council";
+      const inDebate = a.participating === true, isObs = a.participating === "observer", isCouncil = a.participating === "council" || a.participating === "auditor";
       const specialist = /sits out text/i.test(a.why);
       const SK = { code: "coding", reasoning: "reasoning", writing: "writing", vision: "vision", image: "images", speech_out: "speech", speech_in: "listening", research: "research" };
       const sk = l => (l || []).map(d => SK[d] || d).join(", ");
@@ -1252,7 +1252,7 @@ if (typeof module !== "undefined") module.exports = HIVE;
         + (a.known_for && a.known_for.length ? `Known for: ${sk(a.known_for)}` : "");
       // Checked = this member takes part next. Default: whoever is in/reviewing, minus off, plus manual includes.
       let checked = (inDebate || isObs || isCouncil) ? !cloudOff[a.name] : !!cloudInclude[a.name];
-      const badge = isCouncil ? `<span class="whosin-badge b-in">COUNCIL</span>` : inDebate ? `<span class="whosin-badge b-in">IN</span>` : isObs ? `<span class="whosin-badge b-rev">REVIEWS</span>` : `<span class="whosin-badge b-out">out</span>`;
+      const badge = isCouncil ? `<span class="whosin-badge b-in">${a.participating === "auditor" ? "AUDITOR" : "COUNCIL"}</span>` : inDebate ? `<span class="whosin-badge b-in">IN</span>` : isObs ? `<span class="whosin-badge b-rev">REVIEWS</span>` : `<span class="whosin-badge b-out">out</span>`;
       const cap = a.pct != null ? `${a.pct}%` : (a.state === "ready" ? "ready" : a.state === "cooling" ? "cooling" : a.state === "offline" ? "offline" : "—");
       const dis = specialist ? "disabled" : "";
       return `<label class="whosin-row"><div class="grow"><div class="nm">${esc(a.label || a.name)}</div><div class="wy">${esc(a.why)}</div>`

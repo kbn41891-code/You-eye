@@ -14,7 +14,8 @@ Full spec: `docs/hive/HIVE-DESIGN.md`. Each line is a promise; tick it only when
 checked it.
 
 - **D1. Accuracy is the only goal.** "A year is fine if it's 100% accurate." Speed and cost never trump being right.
-- **D2. Tiers are earned.** Council = Claude + Manus (a model can earn its way up by a blind senior test). Seats =
+- **D2. Tiers are earned.** Council = Claude, who runs the show (creator, 13 Dec afternoon); Manus = auditor of all
+  Claude's work twice a day, with its opinion (decision 53). A model can earn a council place by a blind senior test. Seats =
   every agent that passed its activation test. Observers = every newly acquired agent starts here.
 - **D3. Question pipeline.** Seats debate (point out flaws, agree/disagree) until STAGNANT (no new points or
   conclusions) -> observers' moment: each gives input; a genuinely useful new detail REOPENS the debate -> if that
@@ -50,7 +51,8 @@ checked it.
   so the hive knows it is the creator authorising agents to do it.
 - **D11. Work like a hive.** As many autonomous agents as possible working at once with internet access: scanning
   for issues, fixing them, expanding, answering questions.
-- **D12. Manus checks Claude's work, always.** If Manus is unavailable, wait. (decision 45, extended to all work.)
+- **D12. Manus checks Claude's work, always** — now as two full audits a day with fixes and its opinion, not change
+  by change (decisions 52-53; `hive/claude_audit.py`).
 - **D13. Teams for everything, always working.** Standing teams of free models with internet access, including a
   team whose job is finding ways past the hive's current limits (always-on compute, more free GPU, more model
   capacity), and training new models all the time. Every APPROVED research finding must automatically become a

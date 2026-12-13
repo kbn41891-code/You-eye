@@ -1,31 +1,21 @@
-"""The council's review of a question: Claude and Manus deliberate on the seats' final draft and every finding.
+"""The council's review of a question: the final draft and every finding, reviewed before the creator gets the answer.
 
-The creator (2026-12-13, docs/hive/HIVE-DESIGN.md step 6-7): after the seats' debate and the observer moments, the
-final draft and ALL the findings go to the council (Claude + Manus). The council deliberates and debates over it and
-passes on all the findings, leaving nothing out. A split council goes to the creator. Accuracy over speed: a case
-waits for its members as long as it takes ("I don't care if it took a year ... if it was 100% accurate").
+The creator (2026-12-13, docs/hive/HIVE-DESIGN.md step 6-7; decision 53): after the seats' debate and the observer
+moments, the final draft and ALL the findings go to the council. Claude runs the council ("I'll let you run the
+show"): it reviews the draft and every finding and approves it, or gives the corrected answer. What it cannot settle
+goes to the creator. Manus is the AUDITOR, not a council member: its twice-daily audit (hive/claude_audit.py) checks
+the council's answers along with all of Claude's work. The code still supports a two-member council (another model
+that passes the blind senior test, or Manus if the creator adds it back): then the second member checks the first
+member's review, one more round follows a disagreement, and a split goes to the creator; a case never settles
+without a member it is waiting for.
 
-Flow (every step is an entry in the permanent ledger; nothing is kept anywhere else, so the runner, the phone's
-worker and Claude sessions all see the same cases and never edit the same file):
+Every step is an entry in the permanent ledger, so the runner, the phone's worker and Claude sessions all see the
+same cases and never edit the same file. Nothing here writes training data.
 
-  1. open      the staged council (hive/council.py) opens a case with the draft and every finding.
-  2. claude    Claude reviews it (a Claude session: `python -m hive.council_cases`): its verdict on the draft
-               (approve | changes | deny), its findings, and its proposed final answer.
-  3. manus     Manus checks the draft, every finding AND Claude's review independently (the creator: Manus checks
-               Claude's work, always). If Manus is not available (its free daily share is used, switched off, no
-               key), the case WAITS; it is never decided without it.
-  4. agree     Manus approves Claude's proposed answer: settled. The answer, with every finding from the seats, the
-               observers and both council members, goes to the creator.
-     split     otherwise Claude answers Manus's points with a revised answer (round 2) and Manus gives its final
-               word. Still split: escalated to the creator with both views; nothing is final until the creator decides.
-  A council of one (the creator switched the other off for this question) settles on that member's review.
-
-Manus's words are read-only for training (provider terms), like Claude's: this module never writes training data.
-
-  python -m hive.council_cases                       # cases waiting for Claude, and their material
+  python -m hive.council_cases                       # cases waiting for Claude
   python -m hive.council_cases show <id>
   python -m hive.council_cases review <id> approve|changes|deny --notes "..." --answer-file final.md
-  python -m hive.council_cases manus                 # start/collect Manus's checks (never waits; free credits only)
+  python -m hive.council_cases notify                # settled answers and splits into the app
   python -m hive.council_cases decide <id> "the creator's decision"
 """
 from __future__ import annotations
@@ -283,8 +273,9 @@ def notify(led, *, owner: str = "claude") -> list[str]:
             continue   # a Claude session already told the creator (one notice per case in the app)
         q = re.sub(r"\s+", " ", c["question"])[:80]
         if c["state"] == "settled":
+            who = " and ".join(m.capitalize() for m in c["council"])
             n = notices.add("update", f"Council answer: {q}",
-                            f"Claude and Manus agreed (case #{c['id']}). {_final_answer(c)[:420]}",
+                            f"{who} {'agreed' if len(c['council']) > 1 else 'reviewed it'} (case #{c['id']}). {_final_answer(c)[:420]}",
                             by="hive", key=f"council-case-{c['id']}", owner=owner)
         elif c["state"] == "decided_by_creator":   # the creator's call is in: the yellow card goes away
             key = f"council-case-{c['id']}"
