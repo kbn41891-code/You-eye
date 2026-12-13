@@ -20,6 +20,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 |---|---|---|
 | checker | [work-46](2026-12-13/work-0046-qer-x-division-b-magnetic-systems-independent-hy.md) | QER-X Division B (Magnetic Systems): independent hypotheses |
 | checker | [work-47](2026-12-13/work-0047-qer-x-division-c-piezoelectric-conversion-indepe.md) | QER-X Division C (Piezoelectric Conversion): independent hypotheses |
+| checker | [work-48](2026-12-13/work-0048-qer-x-division-d-electromagnetic-induction-indep.md) | QER-X Division D (Electromagnetic Induction): independent hypotheses |
 | checker | [work-45](2026-12-13/work-0045-ermha-team-10-independent-scientific-criticism-t.md) | ERMHA Team 10 (Independent scientific criticism): try to break the first pass |
 | wrote the final version | [work-45](2026-12-13/work-0045-ermha-team-10-independent-scientific-criticism-t.md) | ERMHA Team 10 (Independent scientific criticism): try to break the first pass |
 | checker | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
@@ -71,6 +72,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 |---|---|---|
 | checker | [work-46](2026-12-13/work-0046-qer-x-division-b-magnetic-systems-independent-hy.md) | QER-X Division B (Magnetic Systems): independent hypotheses |
 | checker | [work-47](2026-12-13/work-0047-qer-x-division-c-piezoelectric-conversion-indepe.md) | QER-X Division C (Piezoelectric Conversion): independent hypotheses |
+| checker | [work-48](2026-12-13/work-0048-qer-x-division-d-electromagnetic-induction-indep.md) | QER-X Division D (Electromagnetic Induction): independent hypotheses |
 | checker | [work-45](2026-12-13/work-0045-ermha-team-10-independent-scientific-criticism-t.md) | ERMHA Team 10 (Independent scientific criticism): try to break the first pass |
 | checker | [work-44](2026-12-13/work-0044-how-strongly-coupled-are-real-magnetoelectric-an.md) | How strongly coupled are real magnetoelectric and magnetostrictive harvesters? |
 | checker | [work-43](2026-12-13/work-0043-internal-resonance-energy-harvesters-what-the-ev.md) | Internal-resonance energy harvesters: what the evidence really shows |
@@ -126,6 +128,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 |---|---|---|
 | checker | [work-46](2026-12-13/work-0046-qer-x-division-b-magnetic-systems-independent-hy.md) | QER-X Division B (Magnetic Systems): independent hypotheses |
 | open_floor | [work-47](2026-12-13/work-0047-qer-x-division-c-piezoelectric-conversion-indepe.md) | QER-X Division C (Piezoelectric Conversion): independent hypotheses |
+| open_floor | [work-48](2026-12-13/work-0048-qer-x-division-d-electromagnetic-induction-indep.md) | QER-X Division D (Electromagnetic Induction): independent hypotheses |
 | checker | [work-45](2026-12-13/work-0045-ermha-team-10-independent-scientific-criticism-t.md) | ERMHA Team 10 (Independent scientific criticism): try to break the first pass |
 | checker | [work-44](2026-12-13/work-0044-how-strongly-coupled-are-real-magnetoelectric-an.md) | How strongly coupled are real magnetoelectric and magnetostrictive harvesters? |
 | checker | [work-43](2026-12-13/work-0043-internal-resonance-energy-harvesters-what-the-ev.md) | Internal-resonance energy harvesters: what the evidence really shows |
@@ -247,6 +250,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-49](2026-12-13/work-0049-qer-x-division-e-electrical-extraction-independe.md) | QER-X Division E (Electrical Extraction): independent hypotheses |
+| author (individual) | [work-49](2026-12-13/work-0049-qer-x-division-e-electrical-extraction-independe.md) | QER-X Division E (Electrical Extraction): independent hypotheses |
 | worker (individual) | [work-46](2026-12-13/work-0046-qer-x-division-b-magnetic-systems-independent-hy.md) | QER-X Division B (Magnetic Systems): independent hypotheses |
 | worker (individual) | [work-47](2026-12-13/work-0047-qer-x-division-c-piezoelectric-conversion-indepe.md) | QER-X Division C (Piezoelectric Conversion): independent hypotheses |
 | author (individual) | [work-47](2026-12-13/work-0047-qer-x-division-c-piezoelectric-conversion-indepe.md) | QER-X Division C (Piezoelectric Conversion): independent hypotheses |
@@ -292,6 +297,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | wrote the final version | [work-46](2026-12-13/work-0046-qer-x-division-b-magnetic-systems-independent-hy.md) | QER-X Division B (Magnetic Systems): independent hypotheses |
 | checker | [work-47](2026-12-13/work-0047-qer-x-division-c-piezoelectric-conversion-indepe.md) | QER-X Division C (Piezoelectric Conversion): independent hypotheses |
 | wrote the final version | [work-47](2026-12-13/work-0047-qer-x-division-c-piezoelectric-conversion-indepe.md) | QER-X Division C (Piezoelectric Conversion): independent hypotheses |
+| checker | [work-48](2026-12-13/work-0048-qer-x-division-d-electromagnetic-induction-indep.md) | QER-X Division D (Electromagnetic Induction): independent hypotheses |
+| wrote the final version | [work-48](2026-12-13/work-0048-qer-x-division-d-electromagnetic-induction-indep.md) | QER-X Division D (Electromagnetic Induction): independent hypotheses |
 | checker | [work-45](2026-12-13/work-0045-ermha-team-10-independent-scientific-criticism-t.md) | ERMHA Team 10 (Independent scientific criticism): try to break the first pass |
 | checker | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
 | checker | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
@@ -356,6 +363,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-49](2026-12-13/work-0049-qer-x-division-e-electrical-extraction-independe.md) | QER-X Division E (Electrical Extraction): independent hypotheses |
 | worker (individual) | [work-46](2026-12-13/work-0046-qer-x-division-b-magnetic-systems-independent-hy.md) | QER-X Division B (Magnetic Systems): independent hypotheses |
 | author (individual) | [work-46](2026-12-13/work-0046-qer-x-division-b-magnetic-systems-independent-hy.md) | QER-X Division B (Magnetic Systems): independent hypotheses |
 | peer reviewer | [work-47](2026-12-13/work-0047-qer-x-division-c-piezoelectric-conversion-indepe.md) | QER-X Division C (Piezoelectric Conversion): independent hypotheses |
@@ -422,6 +430,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 |---|---|---|
 | peer reviewer | [work-46](2026-12-13/work-0046-qer-x-division-b-magnetic-systems-independent-hy.md) | QER-X Division B (Magnetic Systems): independent hypotheses |
 | checker | [work-47](2026-12-13/work-0047-qer-x-division-c-piezoelectric-conversion-indepe.md) | QER-X Division C (Piezoelectric Conversion): independent hypotheses |
+| checker | [work-48](2026-12-13/work-0048-qer-x-division-d-electromagnetic-induction-indep.md) | QER-X Division D (Electromagnetic Induction): independent hypotheses |
 | peer reviewer | [work-45](2026-12-13/work-0045-ermha-team-10-independent-scientific-criticism-t.md) | ERMHA Team 10 (Independent scientific criticism): try to break the first pass |
 | peer reviewer | [work-44](2026-12-13/work-0044-how-strongly-coupled-are-real-magnetoelectric-an.md) | How strongly coupled are real magnetoelectric and magnetostrictive harvesters? |
 | peer reviewer | [work-43](2026-12-13/work-0043-internal-resonance-energy-harvesters-what-the-ev.md) | Internal-resonance energy harvesters: what the evidence really shows |
@@ -567,8 +576,10 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-49](2026-12-13/work-0049-qer-x-division-e-electrical-extraction-independe.md) | QER-X Division E (Electrical Extraction): independent hypotheses |
 | peer reviewer | [work-46](2026-12-13/work-0046-qer-x-division-b-magnetic-systems-independent-hy.md) | QER-X Division B (Magnetic Systems): independent hypotheses |
 | peer reviewer | [work-47](2026-12-13/work-0047-qer-x-division-c-piezoelectric-conversion-indepe.md) | QER-X Division C (Piezoelectric Conversion): independent hypotheses |
+| peer reviewer | [work-48](2026-12-13/work-0048-qer-x-division-d-electromagnetic-induction-indep.md) | QER-X Division D (Electromagnetic Induction): independent hypotheses |
 | peer reviewer | [work-45](2026-12-13/work-0045-ermha-team-10-independent-scientific-criticism-t.md) | ERMHA Team 10 (Independent scientific criticism): try to break the first pass |
 | peer reviewer | [work-44](2026-12-13/work-0044-how-strongly-coupled-are-real-magnetoelectric-an.md) | How strongly coupled are real magnetoelectric and magnetostrictive harvesters? |
 | wrote the final version | [work-44](2026-12-13/work-0044-how-strongly-coupled-are-real-magnetoelectric-an.md) | How strongly coupled are real magnetoelectric and magnetostrictive harvesters? |
@@ -683,6 +694,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| asked for this task | [work-51](2026-12-13/work-0051-ermha-team-1-electromagnetic-physics-independent.md) | ERMHA Team 1 (Electromagnetic physics): independent hypotheses |
 | asked for this task | [work-50](2026-12-13/work-0050-qer-x-materials-quartz-pzt-pvdf-magnetostrictive.md) | QER-X materials: quartz, PZT, PVDF, magnetostrictives and composites compared for harvesting |
 | asked for this task | [work-49](2026-12-13/work-0049-qer-x-division-e-electrical-extraction-independe.md) | QER-X Division E (Electrical Extraction): independent hypotheses |
 | asked for this task | [work-46](2026-12-13/work-0046-qer-x-division-b-magnetic-systems-independent-hy.md) | QER-X Division B (Magnetic Systems): independent hypotheses |

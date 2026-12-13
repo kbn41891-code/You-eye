@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T14:20:51Z",
+ "updated": "2026-12-13T15:32:06Z",
  "probe": {
   "container": "ok",
   "hf-datasets": "ok",
@@ -76,7 +76,7 @@
   "tests": {
    "runs": 6,
    "last": "2026-12-13T13:00:51Z",
-   "hours_since": 1.3,
+   "hours_since": 2.5,
    "overall": [
     73.2,
     70.4,
@@ -113,7 +113,7 @@
   "gpu_hours_left": 24.26,
   "gpu_refresh": "2026-12-12T00:00:00Z",
   "gpu_checked": "2026-12-11T04:18:16Z",
-  "storage_gb": 0.343,
+  "storage_gb": 0.359,
   "storage_safe_gb": 100,
   "runner_minutes_month": 269.0,
   "runner_runs_month": 25,
@@ -122,7 +122,7 @@
  },
  "work": {
   "approved": 31,
-  "awaiting_approval": 11,
+  "awaiting_approval": 12,
   "open": 7,
   "in_review": 1
  },
