@@ -18,6 +18,21 @@ with damping on the relative motion (viscous loss) and, for a magnetic or conduc
 relative motion. The sloshing frequency, damping and share depend on the cavity's shape, baffles and fill, so the
 optimiser chooses them inside wide ranges (design freedom), and the results report what it chose.
 
+Three variants of the liquid's freedom (the first run, "free", showed why they are needed):
+  "free":      sloshing loss down to zeta 0.002 and sloshing frequency up to 100 Hz (pure design freedom).
+               The optimiser then turns the liquid into a second, low-loss resonator INSIDE the mass and beats the
+               rigid ceiling: the "less loss" lever, not a property of the liquid (a solid mass on a low-loss
+               spring would do the same).
+  "fair-loss": the liquid loses at least as much as the structure (zeta >= 0.01, the reference Q = 50), as
+               Stage 2's two-resonator designs did. This is the comparison hypothesis G-H6 was written for.
+  "realistic": fair-loss, and the sloshing frequency limited to what a liquid in a ~5-10 mm cavity has: about
+               10-25 Hz for its first mode (gravity plus surface tension), so 2-25 Hz here.
+
+The true ceiling with a sloshing liquid counts the liquid's own loss as a second channel:
+  (M A)^2 / (8 c0) + (m_slosh A)^2 / (8 c_slosh)
+(the same Cauchy-Schwarz argument as limits.py, applied to the mass and to the relative motion). Every evaluated
+design is checked against it; the "rigid ceiling" (all mass moving together) is reported for comparison only.
+
 Property values are standard handbook figures (rounded), not measurements made here.
 """
 from __future__ import annotations
@@ -67,10 +82,14 @@ def solid_mass(name: str) -> float:
     return MATERIALS[name]["rho"] * VOLUME
 
 
-def bounds(fluid: str, fs) -> list:
+VARIANTS = {"free": (0.002, 100.0), "fair-loss": (PHYS["zeta"], 100.0), "realistic": (PHYS["zeta"], 25.0)}
+
+
+def bounds(fluid: str, fs, variant: str = "free") -> list:
     lo, hi = (0.8 * PHYS["f0"], 1.2 * PHYS["f0"]) if len(fs) == 1 else (0.9 * min(fs), 1.1 * max(fs))
     trans = MATERIALS[fluid]["transducer"]
-    return [(0.05, 0.7), (0.02, 1.0), (lo, hi), (-1.5, 2.5), (2.0, 100.0), (math.log10(0.002), math.log10(0.5)),
+    zmin, fmax = VARIANTS[variant]
+    return [(0.05, 0.7), (0.02, 1.0), (lo, hi), (-1.5, 2.5), (2.0, fmax), (math.log10(zmin), math.log10(0.5)),
             (-1.0, 2.0) if trans else (-9.0, -9.0)]
 
 
@@ -105,6 +124,14 @@ def rigid_ceiling(d: sim.Design) -> np.ndarray:
     return limits.ceiling(d.m.sum(1, keepdims=True), d.cm[:, :1], d.A)
 
 
+def full_ceiling(d: sim.Design) -> np.ndarray:
+    """The ceiling with the liquid's own loss counted: (M A)^2/(8 c0) + (m1 A)^2/(8 c_slosh). Infinite if the
+    liquid had no loss at all (never the case here: zeta >= 0.002)."""
+    M = d.m.sum(1, keepdims=True)
+    with np.errstate(divide="ignore"):
+        return limits.ceiling(M, d.cm[:, :1], d.A) + limits.ceiling(d.m[:, 1:], d.cr[:, None], d.A)
+
+
 def evaluate_filled(fluid, X, fs, law, steps=STEPS):
     d = build_filled(fluid, X, fs, law)
     r = sim.steady_resolved(d, SEED, SETTLE, WINDOW, steps, xcap=50 * PHYS["zmax"])
@@ -115,9 +142,14 @@ def evaluate_filled(fluid, X, fs, law, steps=STEPS):
     ok = (~r["diverged"] & np.isfinite(r["harvested"]) & (r["xmax"][:, 0] <= PHYS["zmax"])
           & (r["xmax"][:, 1] <= LIQUID_TRAVEL) & (r["residual"] < 1e-4)).reshape(P, nf).all(1)
     ceil = rigid_ceiling(d).reshape(P, nf)
+    full = full_ceiling(d).reshape(P, nf)
     score = np.where(ok, harv.mean(1), -1.0)
-    return score, {"harvested": harv, "rigid_ceiling": ceil, "ok": ok,
+    # checked: every run whose energy books close (travel limits do not matter for conservation)
+    counted = (~r["diverged"] & (r["residual"] < 1e-4)).reshape(P, nf) & np.isfinite(harv)
+    return score, {"harvested": harv, "rigid_ceiling": ceil, "full_ceiling": full, "ok": ok,
                    "above_rigid_ceiling": int(((harv > ceil * (1 + 1e-6)) & ok[:, None]).sum()),
+                   "above_full_ceiling": int((counted & (harv > full * (1 + 1e-6))).sum()),
+                   "evaluated": int(counted.sum()),
                    "input": r["input"].reshape(P, nf), "loss": r["mech_loss"].reshape(P, nf),
                    "mass_kg": d.m.sum(1).reshape(P, nf)[:, 0]}
 
@@ -148,21 +180,33 @@ def solid_best(name: str, fs, law) -> dict:
 
 
 def study(job) -> dict:
-    """job = (fluid, scenario, law, budget): DE and random search on equal budgets, best design re-checked."""
+    """job = (fluid, scenario, law, budget[, variant]): DE and random search on equal budgets, best design
+    re-checked; every evaluated design is checked against the full ceiling."""
     import time
-    fluid, scen, law, budget = job
+    fluid, scen, law, budget, *rest = job
+    variant = rest[0] if rest else "free"
     fs, _ = SCENARIOS[scen]
     t0 = time.time()
-    b = bounds(fluid, fs)
-    fobj = lambda X: evaluate_filled(fluid, X, fs, law)[0]
+    b = bounds(fluid, fs, variant)
+    tally = {"evaluated": 0, "above_full_ceiling": 0}
+
+    def fobj(X):
+        score, det = evaluate_filled(fluid, X, fs, law)
+        tally["evaluated"] += det["evaluated"]
+        tally["above_full_ceiling"] += det["above_full_ceiling"]
+        return score
     pop = 16
     x_de, s_de, hist = optimize.differential_evolution(fobj, b, pop=pop, gens=budget, seed=11)
     x_rs, s_rs = optimize.random_search(fobj, b, batch=pop, batches=budget + 1, seed=12)
     best, score = (x_de, s_de) if s_de >= s_rs else (x_rs, s_rs)
     _, det = evaluate_filled(fluid, best[None, :], fs, law)
-    return {"fluid": fluid, "scenario": scen, "law": law, "score_w": float(score), "de_w": float(s_de),
-            "random_search_w": float(s_rs), "params": best.tolist(), "param_names": PARAM_NAMES,
+    return {"fluid": fluid, "scenario": scen, "law": law, "variant": variant, "score_w": float(score),
+            "de_w": float(s_de), "random_search_w": float(s_rs), "params": best.tolist(), "param_names": PARAM_NAMES,
+            "bounds": [list(map(float, x)) for x in b],
+            "at_bound": [PARAM_NAMES[i] for i, (v, (lo, hi)) in enumerate(zip(best, b))
+                         if hi > lo and min(v - lo, hi - v) < 0.01 * (hi - lo)],
             "mass_g": float(det["mass_kg"][0] * 1e3), "rigid_ceiling_w": float(det["rigid_ceiling"][0].mean()),
+            "full_ceiling_w": float(det["full_ceiling"][0].mean()), "ceiling_check": tally,
             "above_rigid_ceiling_in_best": det["above_rigid_ceiling"], "per_frequency_w": det["harvested"][0].tolist(),
             "harvested_share_of_input": float(det["harvested"][0].sum() / det["input"][0].sum()),
             "de_history_w": hist, "seconds": round(time.time() - t0, 1)}
@@ -174,20 +218,21 @@ def heating_power_w(d_wire_m: float, length_m: float, delta_t: float, h: float) 
     return h * math.pi * d_wire_m * length_m * delta_t
 
 
-def run_all(out_dir, budget: int = 25, processes: int = 4) -> dict:
+def run_all(out_dir, budget: int = 25, processes: int = 4, variant: str = "free") -> dict:
     import json
     import time
     from multiprocessing import Pool
     t0 = time.time()
     scen = ["fixed-mass", "drift25-mass"]
-    jobs = [(fl, s, law, budget) for s in scen for law in LAWS for fl in FLUIDS]
+    jobs = [(fl, s, law, budget, variant) for s in scen for law in LAWS for fl in FLUIDS]
     with Pool(processes) as pool:
         filled = pool.map(study, jobs, chunksize=1)
     solids = [dict(solid_best(n, SCENARIOS[s][0], law), scenario=s, law=law) for s in scen for law in LAWS
               for n in SOLIDS]
-    data = {"volume_cm3": VOLUME * 1e6, "materials": MATERIALS, "laws": LAWS, "solids": solids, "filled": filled,
+    data = {"variant": variant, "liquid_limits": dict(zip(("zeta_min", "f_slosh_max_hz"), VARIANTS[variant])),
+            "volume_cm3": VOLUME * 1e6, "materials": MATERIALS, "laws": LAWS, "solids": solids, "filled": filled,
             "nitinol_heating_w": {f"h={h}": heating_power_w(0.25e-3, 0.05, 30.0, h) for h in (10, 25, 50, 100)},
             "wall_seconds": round(time.time() - t0, 1)}
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "materials.json").write_text(json.dumps(data, indent=1))
+    (out_dir / f"materials-{variant}.json").write_text(json.dumps(data, indent=1))
     return data

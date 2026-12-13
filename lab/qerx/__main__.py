@@ -1,7 +1,7 @@
 """python -m lab.qerx run [--budget N] [--configs a,b] [--scenarios x,y] [--wide 1] [--name f.json]
                                          run the Stage 2 comparison (--wide: the extended search ranges)
 python -m lab.qerx table [--name f.json]   print the results table
-python -m lab.qerx materials [--budget N]  the materials study (mercury, ferrofluid, galinstan, water fills; solids)
+python -m lab.qerx materials [--budget N] [--variant free|fair-loss|realistic]  materials study (liquid fills; solids)
 """
 from __future__ import annotations
 
@@ -51,13 +51,15 @@ def main(argv=None) -> int:
     opt = dict(zip(a[1::2], a[2::2]))
     if a[0] == "materials":
         from . import materials
-        data = materials.run_all(OUT, budget=int(opt.get("--budget", 25)))
+        data = materials.run_all(OUT, budget=int(opt.get("--budget", 25)), variant=opt.get("--variant", "free"))
         for s in data["solids"]:
             print(f"solid {s['material']:9s} {s['scenario']:13s} {s['law']:10s} {s['mass_g']:6.1f} g  {s['score_w'] * 1e6:8.1f} uW")
         for r in data["filled"]:
             print(f"fill  {r['fluid']:10s} {r['scenario']:13s} {r['law']:10s} {r['mass_g']:6.1f} g  {r['score_w'] * 1e6:8.1f} uW"
-                  f"  (rigid ceiling {r['rigid_ceiling_w'] * 1e6:.1f}; DE/RS {r['de_w'] * 1e6:.1f}/{r['random_search_w'] * 1e6:.1f})")
-        print(f"wall time {data['wall_seconds']} s; results: {OUT / 'materials.json'}")
+                  f"  (rigid ceiling {r['rigid_ceiling_w'] * 1e6:.1f}, full {r['full_ceiling_w'] * 1e6:.1f}; DE/RS "
+                  f"{r['de_w'] * 1e6:.1f}/{r['random_search_w'] * 1e6:.1f}; above full ceiling "
+                  f"{r['ceiling_check']['above_full_ceiling']} of {r['ceiling_check']['evaluated']}; at bound {r['at_bound']})")
+        print(f"wall time {data['wall_seconds']} s; results: {OUT / ('materials-' + data['variant'] + '.json')}")
         return 0
     name = opt.get("--name", "stage2-comparison.json")
     if a[0] == "table":

@@ -47,3 +47,27 @@ def test_non_transducing_liquids_harvest_nothing_from_their_own_motion():
 
 def test_nitinol_heating_estimate_is_the_textbook_formula():
     assert materials.heating_power_w(0.25e-3, 0.05, 30, 25) == pytest.approx(25 * math.pi * 0.25e-3 * 0.05 * 30)
+
+
+def test_sloshing_liquid_beats_rigid_ceiling_only_through_its_own_low_loss():
+    """The first materials run's best mercury design (low-loss sloshing, liquid as transducer) harvests above the
+    rigid ceiling but never above the full ceiling that counts the liquid's own loss; with the liquid as lossy as
+    the structure, the full ceiling falls back toward the rigid one."""
+    from lab.qerx import materials as mt
+    x = np.array([[0.7, 0.992, 56.316, -1.282, 100.0, math.log10(0.002), 1.304]])
+    fs = [50.0]
+    score, det = mt.evaluate_filled("mercury", x, fs, "same-Q")
+    assert det["ok"][0]
+    assert det["harvested"][0, 0] > 1.3 * det["rigid_ceiling"][0, 0]
+    assert det["harvested"][0, 0] <= det["full_ceiling"][0, 0]
+    assert det["above_full_ceiling"] == 0
+    lossy = x.copy(); lossy[0, 5] = math.log10(0.01)
+    _, det2 = mt.evaluate_filled("mercury", lossy, fs, "same-Q")
+    assert det2["full_ceiling"][0, 0] < det["full_ceiling"][0, 0]
+
+
+def test_variants_limit_the_liquid():
+    from lab.qerx import materials as mt
+    free, fair, real = (mt.bounds("mercury", [50.0], v) for v in ("free", "fair-loss", "realistic"))
+    assert free[5][0] < fair[5][0] == real[5][0] == math.log10(0.01)
+    assert real[4][1] == 25.0 < fair[4][1]

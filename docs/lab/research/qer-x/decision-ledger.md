@@ -151,3 +151,25 @@ Written before the simulator was extended or any materials run was made:
 - **G-H9 (mixtures).** Mercury does not mix with oil- or water-based ferrofluid, and nitinol particles float on
   mercury; neither mixture gives a property the separate materials lack. The safe analogue of "magnetic mercury"
   is gallium alloy with iron particles, which exists in the literature.
+
+## 2026-12-13 — Materials, first run: designs above the "rigid ceiling" (finding 6)
+
+The first materials run (`results/materials-free-run1.json`, liquid loss allowed down to zeta 0.002 and sloshing up
+to 100 Hz) found filled designs above the ceiling of the same mass moving rigidly: mercury 447.6 µW against a rigid
+ceiling of 299.7 µW (steady, same-Q). **Not an energy violation:** the energy books closed, and the ceiling that
+applies to a sloshing liquid counts the liquid's own loss as a second channel,
+(M A)²/(8 c0) + (m_slosh A)²/(8 c_slosh) (the same argument as `limits.py`, applied to the relative motion). The
+best design sits under it.
+
+**Cause:** the optimiser pushed the liquid's loss to the lowest value allowed (Q 250, five times less lossy than the
+structure) and its sloshing frequency to the top of its range (100 Hz). The liquid became a second, low-loss
+resonator inside the mass, used as its own harvester. That is the "less loss" lever, which a solid mass on a
+low-loss spring would give just as well; it is not a property of mercury. It also isn't physical for a liquid in a
+small cavity: the first sloshing mode of a 5-10 mm cavity is about 10-25 Hz (gravity plus surface tension), and
+small-tank sloshing loses more than the structure, not less.
+
+**Changes:** every evaluated design is now checked against the full ceiling (`materials.full_ceiling`); three
+variants are run: "free" (as before), "fair-loss" (liquid at least as lossy as the structure, the condition G-H6
+was written for) and "realistic" (fair-loss, sloshing at most 25 Hz). G-H6 is judged on "fair-loss" and
+"realistic". Tests: `test_sloshing_liquid_beats_rigid_ceiling_only_through_its_own_low_loss`,
+`test_variants_limit_the_liquid`.
