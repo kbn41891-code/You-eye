@@ -1,0 +1,16 @@
+{
+ "id": 50,
+ "title": "QER-X materials: quartz, PZT, PVDF, magnetostrictives and composites compared for harvesting",
+ "brief": "QER-X Stage 2 (creator's research directive; project page docs/lab/research/qer-x/README.md). Directive Section 8. For natural and synthetic quartz, PZT (hard and soft), PVDF, lead-free ceramics (KNN, BaTiO3), magnetostrictives (Terfenol-D, Galfenol, Metglas) and magnetoelectric composites, tabulate from published data: coupling coefficient (k31/k33), piezoelectric constants, permittivity, mechanical quality factor, allowable strain or stress, temperature limits, fatigue life and price class. Compute the coupling strength (k^2 times quality factor) a resonator made of each could reach. Say plainly that quartz, like every piezoelectric, converts mechanical work into charge and produces no energy without an external input. Judged on: every value with a DOI or handbook reference and its measurement conditions.",
+ "division": "reasoning",
+ "files": [],
+ "state": "open",
+ "added_by": "hive:feeder",
+ "created": "2026-12-13T14:06:53Z",
+ "attempts": [],
+ "reviews": [],
+ "history": [],
+ "ledger_id": 1021,
+ "priority": 7,
+ "source": "backlog:qerx-materials"
+}
