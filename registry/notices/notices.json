@@ -118,7 +118,7 @@
   "id": "Na44276d8",
   "kind": "update",
   "title": "New: pick the read-aloud voice",
-  "summary": "Menu, then Read-aloud voice (or the speaking-head button on the player): choose any voice on your phone, or one of the hive's 28 Kokoro voices, and tap Try. Phone voices appear after you install app 1.22 (download it from the hive-widget release). Kokoro voices run on the phone itself: the first one downloads about 90 MB once, best on Wi-Fi.",
+  "summary": "Menu, then Read-aloud voice (or the speaking-head button on the player): choose any voice on your phone, or one of the hive's 28 Kokoro voices, and tap Try. Phone voices appear after you install app 1.22 or newer (1.23 is out) (download it from the hive-widget release). Kokoro voices run on the phone itself: the first one downloads about 90 MB once, best on Wi-Fi.",
   "by": "claude",
   "at": "2026-12-13T00:20:28Z"
  },
