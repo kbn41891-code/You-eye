@@ -75,6 +75,13 @@ checked it.
    Claude grading (the current senior test uses Claude's grade: remove that bias); a public leaderboard as an
    independent second opinion; the top scorer above the bar takes the seat, Manus audits the result, the creator
    sees the scores before it starts.
+   **Status 2026-12-13: exam built (`hive/seat_exam.py`, 21 tests) and running** on all 23 verified free text models
+   plus Gemini 4 Hydrogen (free, 20 requests a day: finishes over two days on the same questions). 40 questions per
+   model, 9 categories counted equally (approve/reject flawed work, find the wrong step, 7-runner logic, code reading,
+   counting, routes, calendar, the hive's reasoning set, writing/fixing code); every answer computed or test-run.
+   Independent check: Artificial Analysis Intelligence Index v5 (13 Dec) ranks Gemini 4 Hydrogen 30th of 187; none of
+   the other free candidates is in its top 60. Not available free: Gemini 4 Neon/Carbon, Gemini Pro, Mistral; Cerebras
+   needs the creator's free key.
 
 0a. **Manus audits ALL of Claude's work twice a day (creator, 2026-12-13).** "A daily two audits from Manus checking
    all your work, fixing any work you didn't, and sending back to you an audit of your work and its addresses, and
