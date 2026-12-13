@@ -188,3 +188,58 @@ def test_wire_heating_copper_resistivity_and_runaway():
         _model(flat, "wire_joule_constant_r").outputs["temperature"]["value"], rel=1e-12)
     hot = engine.run("wire_joule_linear_r", wire | {"current": 20.0}, mc=False).models[0]
     assert not hot.ran and "runaway" in hot.error
+
+
+def test_heat_engines_against_curzon_ahlborn_table():
+    # Curzon & Ahlborn, Am. J. Phys. 43, 22 (1975), Table I: West Thurrock coal plant (UK), T_c 25 degC,
+    # T_h 565 degC: Carnot 0.64, max-power 0.40, observed 0.36; Larderello geothermal (80 / 250 degC): 0.32, 0.175, 0.16
+    for tc, th, carnot, ca in [(25, 565, 0.64, 0.40), (80, 250, 0.32, 0.175)]:
+        r = engine.run("heat_engine_efficiency", {"t_cold": {"value": tc, "unit": "degC"},
+                                                  "t_hot": {"value": th, "unit": "degC"},
+                                                  "heat_input": {"value": 1, "unit": "MW"}}, mc=False)
+        c, m = _model(r, "engine_carnot"), _model(r, "engine_curzon_ahlborn")
+        assert c.outputs["efficiency"]["value"] == pytest.approx(carnot, abs=0.006)
+        assert m.outputs["efficiency"]["value"] == pytest.approx(ca, abs=0.006)
+        assert c.valid and m.valid
+        assert c.outputs["entropy_generation"]["value"] == pytest.approx(0, abs=1e-9)   # reversible
+        assert m.outputs["entropy_generation"]["value"] > 0
+    cold = engine.run("engine_carnot", {"t_cold": 300.0, "t_hot": 290.0, "heat_input": 1.0}, mc=False).models[0]
+    assert not cold.ran
+
+
+def test_fresnel_glass_four_percent_brewster_and_critical_angle():
+    from lab.library.optics import fresnel_rs_rp
+    # Hecht, Optics, sec. 4.6: air-glass (n = 1.5) at normal incidence reflects 4 %
+    r = engine.run("reflectance", {"n_incident": 1.0, "n_transmitted": 1.5, "incidence_angle": 0.0}, mc=False)
+    for m in r.models:
+        assert m.outputs["reflectance"]["value"] == pytest.approx(0.04, rel=1e-9) and m.valid
+    # Brewster (1815): tan(theta_B) = n2 / n1 -> 56.31 deg, p-polarised reflectance vanishes
+    rs, rp, _ = fresnel_rs_rp(1.0, 1.5, math.atan(1.5))
+    assert rp == pytest.approx(0, abs=1e-15) and rs == pytest.approx(0.1479, abs=1e-4)
+    oblique = engine.run("reflectance", {"n_incident": 1.0, "n_transmitted": 1.5,
+                                         "incidence_angle": {"value": 70, "unit": "deg"}}, mc=False)
+    assert not _model(oblique, "reflectance_normal").valid and _model(oblique, "reflectance_fresnel").valid
+    # glass to air: critical angle asin(1/1.5) = 41.81 deg; beyond it everything is reflected
+    assert fresnel_rs_rp(1.5, 1.0, math.radians(41.7))[0] < 1
+    tir = engine.run("reflectance_fresnel", {"n_incident": 1.5, "n_transmitted": 1.0,
+                                             "incidence_angle": {"value": 42, "unit": "deg"}}, mc=False).models[0]
+    assert tir.outputs["reflectance"]["value"] == 1.0 and tir.valid
+
+
+def test_lc_resonance_and_rlc_energy_balance():
+    # f0 = 1 / (2 pi sqrt(LC)): 1 mH with 1 uF rings at 5.033 kHz (Halliday, Resnick & Walker, ch. 31)
+    raw = {"inductance": {"value": 1, "unit": "mH"}, "capacitance": {"value": 1, "unit": "uF"}, "v0": 10.0,
+           "time": {"value": 1, "unit": "ms"}, "resistance": 2.0}
+    r = engine.run("lc_circuit", raw, mc=False)
+    lc, rlc = _model(r, "circuit_lc_ideal"), _model(r, "circuit_rlc_series")
+    assert lc.outputs["resonant_frequency"]["value"] == pytest.approx(5032.92, abs=0.01)
+    # Q = sqrt(L/C) / R = 31.6 / 2 = 15.8; damped frequency w0 sqrt(1 - 1/(4Q^2))
+    assert rlc.outputs["quality_factor"]["value"] == pytest.approx(math.sqrt(1e3) / 2)
+    assert rlc.outputs["resonant_frequency"]["value"] == pytest.approx(
+        5032.92 * math.sqrt(1 - 1 / (4 * 250)), abs=0.01)
+    assert rlc.valid and all(c["ok"] for c in rlc.checks if c["kind"] in ("conservation", "numerical"))
+    assert not lc.valid   # envelope after 1 ms: exp(-1000 * 1e-3) = 37 %
+    low = engine.run("lc_circuit", raw | {"resistance": 0.001}, mc=False)
+    assert _model(low, "circuit_lc_ideal").valid   # envelope exp(-0.5 * 1e-3) = 99.95 %
+    over = engine.run("circuit_rlc_series", raw | {"resistance": 100.0}, mc=False).models[0]
+    assert not over.ran and "not oscillating" in over.error

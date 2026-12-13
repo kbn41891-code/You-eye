@@ -51,6 +51,8 @@ UNITS: dict[str, tuple[str, float, float]] = {
     "N/V": ("force_factor", 1, 0), "mN/V": ("force_factor", 1e-3, 0),
     "pF": ("capacitance", 1e-12, 0), "kHz": ("rate", 1e3, 0),
     "mW": ("power", 1e-3, 0), "uW": ("power", 1e-6, 0),
+    "H": ("inductance", 1, 0), "mH": ("inductance", 1e-3, 0), "uH": ("inductance", 1e-6, 0),
+    "kW": ("power", 1e3, 0), "MW": ("power", 1e6, 0),
 }
 
 
