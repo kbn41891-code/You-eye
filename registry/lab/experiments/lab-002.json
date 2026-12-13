@@ -15,7 +15,7 @@
   }
  ],
  "layers": 28,
- "status": "on trial",
+ "status": "broken",
  "created": "2026-12-12T00:37:55+00:00",
  "sessions": [
   {
@@ -133,6 +133,121 @@
    "same_model_as_before": true,
    "errors": [],
    "void": "unfair setup, cause of the failure not proven: the job ran the merged model with the base model's tokenizer and chat format (ChatML, end token <|endoftext|>) while each parent ran with its own. The merged model never stopped: all 28 replies ran 6,000-13,000 characters, mostly to the 2,500-token limit, and kept going after its answer. Either the wrong format caused this or the merge lost the ability to end a reply. Fixed 2026-12-12: the merged model now gets its main parent's tokenizer and chat format, and every model stops at any of the family's end tokens. The rerun decides: if it still never stops, the merge itself is broken and the trial ends."
+  },
+  {
+   "at": "2026-12-13T00:13:51+00:00",
+   "job": "youeye-lab-002-s2",
+   "seed": 181069884150918,
+   "kaggle_status": "complete",
+   "url": "https://www.kaggle.com/code/korynewman/youeye-lab-002-s2",
+   "graded": {
+    "merged": {
+     "skills": {
+      "reasoning": [
+       1,
+       6
+      ],
+      "coding": [
+       0,
+       6
+      ],
+      "research": [
+       0,
+       2
+      ],
+      "memory": [
+       0,
+       2
+      ]
+     },
+     "trust": {
+      "right": 1,
+      "asked": 8,
+      "consistent": 0,
+      "repeats": 4
+     },
+     "errors": 0
+    },
+    "Qwen/Qwen2.5-Math-1.5B-Instruct": {
+     "skills": {
+      "reasoning": [
+       0,
+       6
+      ],
+      "coding": [
+       2,
+       6
+      ],
+      "research": [
+       0,
+       2
+      ],
+      "memory": [
+       0,
+       2
+      ]
+     },
+     "trust": {
+      "right": 0,
+      "asked": 8,
+      "consistent": 0,
+      "repeats": 4
+     },
+     "errors": 0
+    },
+    "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B": {
+     "skills": {
+      "reasoning": [
+       4,
+       6
+      ],
+      "coding": [
+       2,
+       6
+      ],
+      "research": [
+       1,
+       2
+      ],
+      "memory": [
+       1,
+       2
+      ]
+     },
+     "trust": {
+      "right": 7,
+      "asked": 8,
+      "consistent": 2,
+      "repeats": 4
+     },
+     "errors": 0
+    }
+   },
+   "sha256": {
+    "merged": "6ce9945ad31db9b4d0c5ee40b23857462b73896b07fee169be15b7e5986a8de2",
+    "Qwen/Qwen2.5-Math-1.5B-Instruct": "ee2b2c906ac509993c2848989876493ea0f205017e189ae92420bf215f986a17",
+    "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B": "979060381d7c21df625f66d1e89d5e82698155cd3b0b66e77df70b9ed45701d8"
+   },
+   "timings": {
+    "download_s": 83,
+    "merge_s": 566,
+    "convert_s": 698,
+    "answer_s:merged": 7098,
+    "answer_s:Qwen/Qwen2.5-Math-1.5B-Instruct": 1280,
+    "answer_s:deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B": 2481
+   },
+   "unreadable": {
+    "merged": 0.96,
+    "Qwen/Qwen2.5-Math-1.5B-Instruct": 0.07,
+    "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B": 0.18
+   },
+   "merged_samples": [
+    "To determine how many lamps each shop receives, we will follow these steps:\n\n1. Calculate the total number of lamps received by the warehouse.\n2. Determine how many lamps are sold.\n3. Subtract the sold lamps from the total to find the remaining lamps.\n4. Add the lamps delivered by the supplier to th",
+    "To determine who finished third in the race, we need to analyze the given information step by step and establish the finishing order of the five runners: Ada, Bram, Jory, Kemi, and Pax.\n\nLet's break down the information:\n\n1. **Kemi finished immediately before Pax.**\n   - This means Kemi is before Pa",
+    "To determine the next number in the sequence 6, 18, 54, 162, 486, 1458, we need to identify the pattern or rule that generates the sequence.\n\nFirst, let's examine the relationship between consecutive terms:\n- 18 is 6 multiplied by 3.\n- 54 is 18 multiplied by 3.\n- 162 is 54 multiplied by 3.\n- 486 is "
+   ],
+   "same_model_as_before": true,
+   "errors": []
   }
  ],
  "reasoning": "The hive's weakest skills on the latest test: memory (62.5), coding (76.9), reasoning (82.1). qwen2.5-math-1.5b parents covering them: 3 skill matches across Qwen/Qwen2.5-Math-1.5B-Instruct, deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B. Method ties: 0 wins in 0 finished trials so far. Smaller families are tried first (1.5B). Parent weights follow how well each covers the weak skills (measured in earlier trials).",
@@ -153,62 +268,134 @@
  },
  "verdict": {
   "final": false,
-  "sessions": 0,
-  "days": 0,
+  "sessions": 1,
+  "days": 1,
   "merged": {
-   "skills": {},
-   "k": 0,
-   "n": 0,
-   "score": null,
-   "trust": null,
-   "trust_k": 0,
-   "trust_n": 0,
+   "skills": {
+    "reasoning": [
+     1,
+     6
+    ],
+    "coding": [
+     0,
+     6
+    ],
+    "research": [
+     0,
+     2
+    ],
+    "memory": [
+     0,
+     2
+    ]
+   },
+   "k": 1,
+   "n": 16,
+   "score": 6.2,
+   "trust": 8.3,
+   "trust_k": 1,
+   "trust_n": 12,
    "raw_trust": {
-    "right": 0,
-    "asked": 0,
+    "right": 1,
+    "asked": 8,
     "consistent": 0,
-    "repeats": 0
+    "repeats": 4
    }
   },
   "parents": {
    "Qwen/Qwen2.5-Math-1.5B-Instruct": {
-    "skills": {},
-    "k": 0,
-    "n": 0,
-    "score": null,
-    "trust": null,
+    "skills": {
+     "reasoning": [
+      0,
+      6
+     ],
+     "coding": [
+      2,
+      6
+     ],
+     "research": [
+      0,
+      2
+     ],
+     "memory": [
+      0,
+      2
+     ]
+    },
+    "k": 2,
+    "n": 16,
+    "score": 12.5,
+    "trust": 0.0,
     "trust_k": 0,
-    "trust_n": 0,
+    "trust_n": 12,
     "raw_trust": {
      "right": 0,
-     "asked": 0,
+     "asked": 8,
      "consistent": 0,
-     "repeats": 0
+     "repeats": 4
     }
    },
    "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B": {
-    "skills": {},
-    "k": 0,
-    "n": 0,
-    "score": null,
-    "trust": null,
-    "trust_k": 0,
-    "trust_n": 0,
+    "skills": {
+     "reasoning": [
+      4,
+      6
+     ],
+     "coding": [
+      2,
+      6
+     ],
+     "research": [
+      1,
+      2
+     ],
+     "memory": [
+      1,
+      2
+     ]
+    },
+    "k": 8,
+    "n": 16,
+    "score": 50.0,
+    "trust": 75.0,
+    "trust_k": 9,
+    "trust_n": 12,
     "raw_trust": {
-     "right": 0,
-     "asked": 0,
-     "consistent": 0,
-     "repeats": 0
+     "right": 7,
+     "asked": 8,
+     "consistent": 2,
+     "repeats": 4
     }
    }
   },
-  "best_parent": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+  "best_parent": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
   "better_than_best_parent": null,
-  "z": 0.0,
-  "trust_z_vs_best": 0.0,
-  "trust_worse": false,
-  "per_skill": {},
-  "call": "on trial (0 of 5 sessions, 0 days so far)"
+  "z": -2.75,
+  "trust_z_vs_best": 1.02,
+  "trust_worse": true,
+  "per_skill": {
+   "reasoning": {
+    "merged": "1/6",
+    "best_parent": "4/6",
+    "result": "no measurable difference"
+   },
+   "coding": {
+    "merged": "0/6",
+    "best_parent": "2/6",
+    "result": "no measurable difference"
+   },
+   "research": {
+    "merged": "0/2",
+    "best_parent": "1/2",
+    "result": "no measurable difference"
+   },
+   "memory": {
+    "merged": "0/2",
+    "best_parent": "1/2",
+    "result": "no measurable difference"
+   }
+  },
+  "call": "broken: the merged model's answers were unreadable while its parents' were fine; trial stopped (no point testing it for five days)"
  },
- "lesson": "Run a merged model with the tokenizer and chat format of the parent it mostly inherits, never the base model's while the parents use their own. Separately, Qwen2.5-Math-1.5B-Instruct degenerated into repeated '= = =' in session 1 (0/16), so it is a weak parent in this setup."
+ "lesson": "Run a merged model with the tokenizer and chat format of the parent it mostly inherits, never the base model's while the parents use their own. Separately, Qwen2.5-Math-1.5B-Instruct degenerated into repeated '= = =' in session 1 (0/16), so it is a weak parent in this setup. The rerun (13 Dec) settled the open question: with its main parent's tokenizer and chat format the merged model still never stopped (27 of 28 replies over 6,000 characters, median 7,934, against 1,194 and 1,585 for the parents), repeating its final answer in a loop. So this TIES merge itself lost the ability to end a reply; watch for the same in lab-003 (DARE-TIES also drops 40 % of each parent's changes)."
 }
