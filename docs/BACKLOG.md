@@ -78,6 +78,15 @@ W1. **What If becomes an open ecosystem of entity AIs (creator, 2026-12-13; full
    World, Experiment Exchange, Discovery Network. Public, free to use, no subscription. Non-negotiable: an entity's
    identity, provenance and safety limits can never be rewritten by itself; only its knowledge evolves, audited.
    Builds on the existing What-If engine (`hive/whatif.py`: safety screen, exact physics solvers, confidence tiers).
+   **Status 2026-12-13: first piece built (`hive/entities.py`, 11 tests).** 13 entities seeded with sealed identities
+   (fingerprint; only the creator can change identity; a tampered record is frozen); knowledge grows only with a
+   source; entity-to-entity talks where a turn that only agrees is sent back; complete AI experiment proposals with
+   every field, safety-screened, with a visible priority score (novelty, testability, low cost, completeness); human
+   experiments, replications and evidence; evidence teaches the entities (source cited); composite entities with
+   parents; entities pick their own unexplored pairings. First real talk (Water and Mud, free Gemini model) produced
+   experiment #1 (heated clay-water cracking, home or school lab). Next: runner step for daily entity research,
+   the app's Entity World / Experiment Exchange / Discovery Network screens, human submissions from the app, and
+   where the public version is hosted (the creator's decision: a free host).
 
 0b. **Fill the second council seat, fairly (creator, 2026-12-13).** "That empty council seat needs filled ... I don't
    think having you pick would be non-biased ... I want someone comparable in intelligence to you [ChatGPT's free

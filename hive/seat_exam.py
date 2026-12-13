@@ -566,8 +566,11 @@ def run(specs: list[str], *, seed: int | None = None, per: int = 3, make=None, w
         except Exception as e:   # noqa: BLE001
             res = [{"n": q["n"], "cat": q["cat"], "right": None, "unreached": f"could not set up: {e}"[:200]} for q in qs]
         else:
-            part = store / "partial" / f"{seed}-{level}-{re.sub(r'[^a-z0-9]+', '-', spec.lower())}.json"
-            saved = {x["n"]: x for x in (json.loads(part.read_text()) if part.exists() else [])
+            slug = re.sub(r'[^a-z0-9]+', '-', spec.lower())
+            part = store / "partial" / f"{seed}-{level}-{slug}.json"
+            old = store / "partial" / f"{seed}-{slug}.json"   # the first exam's answers (13 Dec), saved before levels
+            src = part if part.exists() else old if level == "first" and old.exists() else None
+            saved = {x["n"]: x for x in (json.loads(src.read_text()) if src else [])
                      if x.get("right") is not None}   # a model with a small daily limit finishes on a later day
             res = []
             for q in qs:

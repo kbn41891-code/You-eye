@@ -341,5 +341,21 @@
   "summary": "Your plan for What If as a world of entity AIs (Water, Mud, Rock and more) that talk, disagree, propose experiments, and learn from what people try for real is saved word for word as spec 06 and is backlog item W1. It starts right after the council-seat exam finishes. Nothing in the current What If engine changes until then.",
   "by": "claude",
   "at": "2026-12-13T15:50:54Z"
+ },
+ {
+  "id": "N449c6496",
+  "kind": "update",
+  "title": "What If: Water and Mud had their first conversation",
+  "summary": "The first piece of your entity world is working. 13 entities (Water, Mud, Rock, Copper, Iron, Oxygen, Hydrogen, Electricity, Magnetism, Heat, Plants, Cells, Organisms) each have their own locked identity that only you can change. Water and Mud talked on a free model, challenged each other in every turn, and proposed experiment #1: heating wet clay and watching how steam and cracking compete, safe for a home or school lab. Next: the entities research on their own every day, and the app screens.",
+  "by": "claude",
+  "at": "2026-12-13T16:10:22Z"
+ },
+ {
+  "id": "N93dae1d5",
+  "kind": "update",
+  "title": "Council-seat exam: first results",
+  "summary": "Same 40 computer-marked questions for every free model. So far: Muse Ember 100%, GPT-OSS 120B 93%, Qwen 3.8 93%, Gemini 4 Hydrogen 23 of 25 right so far. Several Gemini and free OpenRouter models ran out of their free daily limit partway; tomorrow at 3:17 AM Central a session finishes them on the same questions, runs a harder final round for the top models, and sends you one Approve/Deny card. Nobody joins the council until you approve.",
+  "by": "claude",
+  "at": "2026-12-13T16:10:22Z"
  }
 ]
