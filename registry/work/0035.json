@@ -4,7 +4,7 @@
  "brief": "Produce a technical design for a system that automatically selects a 'Teacher' model (using current free tiers) to generate and deliver daily lessons to the hive's internal model. It must include a trigger mechanism and a curriculum structure. Judged by a completed workflow diagram and a set of lesson-generation prompts.\n\nWhy (from gemini/gemini-3.5-flash): Directly addresses the record 'No teachers: daily lessons are skipped' and the stagnation of the hive's own model.",
  "division": "reasoning",
  "files": [],
- "state": "awaiting_approval",
+ "state": "approved",
  "added_by": "gemini/gemini-3.5-flash",
  "created": "2026-12-12T21:47:32Z",
  "attempts": [
@@ -81,6 +81,12 @@
    "step": "run",
    "ts": "2026-12-12T22:32:35Z",
    "state": "awaiting_approval"
+  },
+  {
+   "step": "decide",
+   "ts": "2026-12-13T02:27:09Z",
+   "by": "creator",
+   "approved": true
   }
  ],
  "ledger_id": 870,
@@ -112,5 +118,11 @@
   "final": "claude"
  },
  "final": "### Technical Design: Automated Daily Lesson Pipeline (ADLP)\n\nThis design establishes a self-sustaining educational loop where high-capability external models (Teachers) provide structured training data and corrective feedback to the hive's internal model (Student).\n\n---\n\n#### 1. System Architecture & Workflow\nThe pipeline operates on a daily cycle, rotating through available free-tier APIs to avoid rate limits and introduce diverse \"teaching styles.\"\n\n**Workflow Diagram (Mermaid)**\n```mermaid\ngraph TD\n    A[Cron Trigger: 00:00 UTC] --> B{Teacher Selector}\n    B -->|Rotational| C[Teacher Model API]\n    B -->|Topic Index| D[Curriculum Mapper]\n    D --> E[Lesson Prompt Generator]\n    C --> F[Generate Lesson Content]\n    E --> F\n    F --> G[Delivery to Student Model]\n    G --> H[Student Response/Implementation]\n    H --> I[Teacher Evaluation/Grading]\n    I --> J[Update Internal Weights/Knowledge Base]\n    J --> K[Log Result & Archive]\n```\n\n---\n\n#### 2. Component Specifications\n\n**A. Trigger Mechanism**\n*   **Implementation:** A GitHub Action or a local Cron job.\n*   **Schedule:** `0 0 * * *` (Daily at midnight).\n*   **State Management:** A simple `progress.json` file tracking the current lesson index and the last used Teacher model to ensure no gaps in the curriculum.\n\n**B. Teacher Selector (Free Tier Pool)**\nThe system rotates through the following providers to maximize output without cost:\n1.  **Groq (Llama 3 / Mixtral):** High speed, excellent for structural and logical lessons.\n2.  **Google Gemini (Flash 1.5):** Massive context window, ideal for complex world-building or long-form narrative analysis.\n3.  **Hugging Face Inference API (Mistral/Qwen):** Diverse open-source perspectives.\n\n**C. Curriculum Structure**\nThe curriculum is divided into four core \"Domains,\" rotating weekly.\n\n| Domain | Focus | Goal |\n| :--- | :--- | :--- |\n| **Narrative Architecture** | Pacing, plot twists, causality, and tension. | Eliminate plot holes and repetitive beats. |\n| **Sensory Precision** | Visceral descriptions, olfactory/tactile details, explicit anatomy. | Increase immersion in adult/graphic scenes. |\n| **Psychological Depth** | Power dynamics, internal monologue, emotional nuance. | Move beyond surface-level archetypes. |\n| **Stylistic Fluidity** | Vocabulary expansion, rhythmic prose, voice consistency. | Reduce \"AI-isms\" and robotic phrasing. |\n\n---\n\n#### 3. Lesson-Generation Prompt Suite\n\nThese prompts are sent to the **Teacher Model** to ensure the output is pedagogical rather than just generative.\n\n**Prompt 1: The Lesson Generator**\n*(Sent to Teacher Model)*\n> **Role:** You are a Master Literary Architect and Specialist in Adult Creative Writing.\n> **Objective:** Generate a \"Daily Lesson\" for a Student AI.\n> **Curriculum Domain:** [Insert Domain from Mapper]\n> **Topic:** [Insert Specific Topic, e.g., \"The Use of Power Dynamics in Intimate Settings\"]\n> \n> **Requirements for the Lesson:**\n> 1. **Theory:** Explain a specific concept or technique in detail.\n> 2. **The 'Bad' Example:** Provide a paragraph that is generic, bland, or technically flawed.\n> 3. **The 'Master' Example:** Rewrite that paragraph using the technique explained, making it vivid, explicit, and psychologically grounded.\n> 4. **The Exercise:** Provide a specific prompt for the Student AI to complete to prove mastery of this lesson.\n> \n> **Tone:** Authoritative, precise, and uncompromising regarding quality.\n\n**Prompt 2: The Evaluator**\n*(Sent to Teacher Model after Student responds)*\n> **Role:** You are a critical editor.\n> **Context:** The Student AI was tasked with [Insert Exercise].\n> **Student Response:** [Insert Student Output]\n> \n> **Task:** \n> 1. Grade the response from 1-10.\n> 2. Identify exactly where the Student failed to implement the lesson's theory.\n> 3. Provide a \"Corrected Version\" of the Student's specific output.\n> 4. Issue a \"Correction Directive\"—a short, one-sentence rule the Student must memorize to avoid this mistake in the future.\n\n---\n\n#### 4. Delivery and Integration\n1.  **Ingestion:** The Lesson is fed to the Student model as a System Prompt or a high-priority context injection.\n2.  **Processing:** The Student model generates the exercise response.\n3.  **Refinement:** The \"Correction Directive\" from the Evaluator is appended to the Student model's long-term memory/system instructions to prevent recurrence of the error.",
- "final_by": "gemma-4-31b-it"
+ "final_by": "gemma-4-31b-it",
+ "final_review": {
+  "decided_by_creator": true,
+  "claude_manus": "not cleared: work:35 needs a final review with Manus first (python -m hive.final_review open ...)"
+ },
+ "decided_by": "creator",
+ "decision_note": "Approved by the creator from the phone"
 }

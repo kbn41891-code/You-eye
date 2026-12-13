@@ -2,7 +2,7 @@
  "version": 2,
  "note": "The scout's research agenda. To add a topic yourself, put a plain text line (a string) anywhere in \"topics\": the scout adopts it permanently (origin: creator). The scout adds topics on its own (origin: grown) and rests grown topics that yield nothing. Readable table: docs/lab/scout-topics.md",
  "last_growth": 0.0,
- "seed_version": 4,
+ "seed_version": 6,
  "topics": [
   {
    "name": "room-temperature superconductor",
@@ -152,12 +152,14 @@
    "why": "",
    "proposer": "",
    "stats": {
-    "visits": 0,
-    "screened": 0,
-    "scores": [],
-    "best": null,
+    "visits": 1,
+    "screened": 1,
+    "scores": [
+     3.0
+    ],
+    "best": 3.0,
     "candidates": 0,
-    "last_visit": 0.0
+    "last_visit": 1797126888.7013493
    }
   },
   {
@@ -742,6 +744,198 @@
    "status": "active",
    "added": "2026-12-12T19:32:42Z",
    "why": "seed batch 4",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "internal resonance vibration energy harvesting",
+   "origin": "creator",
+   "status": "active",
+   "added": "2026-12-13T01:52:17Z",
+   "why": "creator's research project: multi-resonant energy recovery",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "synchronized switch harvesting on inductor",
+   "origin": "creator",
+   "status": "active",
+   "added": "2026-12-13T01:52:17Z",
+   "why": "creator's research project: multi-resonant energy recovery",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "synchronous electric charge extraction",
+   "origin": "creator",
+   "status": "active",
+   "added": "2026-12-13T01:52:17Z",
+   "why": "creator's research project: multi-resonant energy recovery",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "magnetoelectric energy harvesting",
+   "origin": "creator",
+   "status": "active",
+   "added": "2026-12-13T01:52:17Z",
+   "why": "creator's research project: multi-resonant energy recovery",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "magnetostrictive energy harvester",
+   "origin": "creator",
+   "status": "active",
+   "added": "2026-12-13T01:52:17Z",
+   "why": "creator's research project: multi-resonant energy recovery",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "nonlinear energy harvester bandwidth",
+   "origin": "creator",
+   "status": "active",
+   "added": "2026-12-13T01:52:17Z",
+   "why": "creator's research project: multi-resonant energy recovery",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "adaptive impedance matching energy harvesting",
+   "origin": "creator",
+   "status": "active",
+   "added": "2026-12-13T01:52:17Z",
+   "why": "creator's research project: multi-resonant energy recovery",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "electromagnetic vibration energy harvester",
+   "origin": "creator",
+   "status": "active",
+   "added": "2026-12-13T01:52:17Z",
+   "why": "creator's QER-X Stage 2 directive: literature monitoring",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "parametric resonance energy harvesting",
+   "origin": "creator",
+   "status": "active",
+   "added": "2026-12-13T01:52:17Z",
+   "why": "creator's QER-X Stage 2 directive: literature monitoring",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "hybrid piezoelectric electromagnetic energy harvester",
+   "origin": "creator",
+   "status": "active",
+   "added": "2026-12-13T01:52:17Z",
+   "why": "creator's QER-X Stage 2 directive: literature monitoring",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "frequency tuning energy harvester",
+   "origin": "creator",
+   "status": "active",
+   "added": "2026-12-13T01:52:17Z",
+   "why": "creator's QER-X Stage 2 directive: literature monitoring",
+   "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "magnetically coupled resonators energy harvesting",
+   "origin": "creator",
+   "status": "active",
+   "added": "2026-12-13T01:52:17Z",
+   "why": "creator's QER-X Stage 2 directive: literature monitoring",
    "proposer": "",
    "stats": {
     "visits": 0,

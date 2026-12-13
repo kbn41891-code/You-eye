@@ -295,6 +295,13 @@ def once(minutes: float = 15, *, holder: str = "github-actions", root: Path = RO
                 rep["health"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
             from hive import team_memory   # the creator's daily audit of all the hive's work
             rep["team_memory"] = team_memory.safe_update(led)
+            try:   # the permanent memory (hive/archive.py): search index up to date; the phone's copy, sealed
+                from hive import archive
+                rep["memory"] = {"indexed": archive.refresh(led)}
+                if secret:
+                    rep["memory"]["published"] = archive.publish_memory(secret, led)
+            except Exception as e:   # noqa: BLE001
+                rep["memory"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
             if secret:
                 try:
                     rep["inbox"] = inbox.publish(secret, inbox.snapshot(ledger=led))

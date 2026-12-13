@@ -48,11 +48,15 @@ ROOT = Path(__file__).resolve().parent.parent
 PREFIX = "backup/"
 
 
+REBUILT = ("archive.sqlite",)
+
+
 def targets(root: Path = ROOT) -> list[Path]:
     """Every file worth backing up that git does not hold."""
     found = sorted((root / ".memory").glob("*.sqlite")) + sorted((root / "projects").glob("*/*.sqlite"))
     found += sorted((root / ".memory" / "council").glob("*.json"))
-    return [p for p in found if p.is_file()]
+    # The search index of the permanent record (hive/archive.py) is rebuilt from the ledger, so it is not copied.
+    return [p for p in found if p.is_file() and p.name not in REBUILT]
 
 
 APPRENTICE_DIR = Path.home() / "models" / "youeye-apprentice"

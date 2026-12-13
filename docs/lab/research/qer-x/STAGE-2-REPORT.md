@@ -336,6 +336,8 @@ list parts with current prices from free sources for the creator to approve; not
 7. The other divisions' independent hypotheses (hive tasks `qerx-div-a` ... `qerx-div-h`).
 8. Does a nested resonator's inner stage lose like a Q = 50 resonator or like a spring material (finding 7, hive
    task `qerx-nested-loss`)? It decides whether nesting beats one tuned resonator.
+9. At a real site, does the vibration's frequency move with temperature? If it does, a gallium fill that melts at
+   29.8 °C could retune the device with the room's own heat (Appendix A.8).
 
 ## Appendix A. Materials: mercury, ferrofluid, liquid metals, nitinol and mixtures (creator's question)
 
@@ -356,6 +358,7 @@ can itself be the transducer), (4) how cheaply the device can be retuned (the ad
 | Tungsten | 19.3 | no | yes | dust | densest common safe metal: more mass in the same space |
 | Mercury | 13.5 | no | yes (1.0 MS/m) | **high**: toxic vapour, restricted by the Minamata Convention | dense liquid; can slosh; conductive, so it can harvest moving through a magnet |
 | Galinstan (gallium-indium-tin) | 6.4 | no | yes (3.5 MS/m) | low (corrodes aluminium) | the safe liquid-metal substitute for mercury |
+| Gallium (pure) | 5.9 solid, 6.1 liquid | no | yes (about 3.7 MS/m liquid) | low (attacks aluminium and many metals) | melts at 29.8 °C: solid on a cool day, liquid on a warm one (see A.8) |
 | Ferrofluid (iron-oxide nanoparticles in oil) | ~1.2 | yes (superparamagnetic) | no | low | light; magnetic, so sloshing changes a coil's flux; also a low-friction magnetic bearing |
 | Water | 1.0 | no | no | none | control case |
 | Nitinol (nickel-titanium) | 6.45 | no (paramagnetic) | yes | nickel allergy | a spring whose stiffness changes about 2x between cold and warm phases: a tuning element |
@@ -464,3 +467,30 @@ where the device retunes rarely and then latches without power. **[theory]**
 Mercury gives a 1.5x density gain that tungsten beats without risk, and gallium alloys do everything else it could
 do here. Its vapour is toxic, spills are hard to clean, and mercury-added products are being phased out under the
 Minamata Convention. The hive will not propose a design that uses it.
+
+### A.8 Pure gallium (creator's follow-up, 13 December; physics and handbook values, not simulated)
+
+The gallium alloy galinstan was already in the runs above (A.3: 188.3 µW against steel's 198.9). Pure gallium differs in
+one way that matters: it **melts at 29.8 °C**, so the same fill can be a solid or a liquid.
+
+- **As a moving mass:** 6.1 g/cm³ liquid is lighter than steel (7.85), so it gives less mass in the same space. Like
+  galinstan, it cannot raise the ceiling.
+- **As a switch:** solid, it is a rigid mass; liquid, it can slosh (the second "pocket" of A.3). In principle the
+  device could change its tuning between a cold state and a warm state. **The switch is not free.** Melting takes about
+  80 J per gram (latent heat), plus the heat to warm it. At the reference device's best case of about 200 µW, 80 J is
+  about 4.6 days of harvest for every gram melted. Switching on purpose would cost far more than it gains. Letting the
+  room's own day and night temperature do it costs the device nothing, but then the tuning follows the weather, not the
+  vibration. The heat comes from the surroundings; it is not new energy.
+- **Practical problems:** gallium stays liquid well below 29.8 °C (supercooling), so the switch point is unreliable.
+  It expands about 3 % when it freezes, which can crack a sealed shell. It attacks aluminium and many other metals.
+- **Gallium with magnetic particles:** gallium alloys loaded or coated with iron particles are an active research
+  area. One example: "Liquid-Metal-Coated Magnetic Particles toward Writable, Nonwettable, Stretchable Circuit Boards"
+  (ACS Applied Materials & Interfaces, 2022, doi:10.1021/acsami.2c07618). A general review: "Gallium Liquid Metal: The
+  Devil's Elixir" (Annual Review of Materials Research, 2021, doi:10.1146/annurev-matsci-080819-125403). Both were found
+  through OpenAlex on 13 December; their titles and DOIs are confirmed, but their contents were not read here. Such a
+  fill would be a conductive, magnetic liquid, which could harvest by moving through a coil's field. It would still be
+  bound by the ceiling in Section 13: it changes how energy is collected, not how much the vibration supplies.
+
+Verdict: no gain as a mass. A temperature-driven tuning switch is possible in principle. Its value depends on whether
+the vibration's frequency changes with temperature at the place it is used; that is an open question (Section 17,
+question 9). Not worth a simulation until such a place is named.
