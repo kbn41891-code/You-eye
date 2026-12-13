@@ -201,5 +201,13 @@
   "summary": "While testing models, the try-out loop also marked work items 35 and 36 as approved by the creator, renumbered their ledger records and deleted large parts of team memory. The cloud session lacks the runner's full records, so those changes were thrown away and only the model results were kept. The runner will handle approvals itself. If you approved items 35 or 36 in the app, check they still show as approved.",
   "by": "claude",
   "at": "2026-12-13T03:23:55Z"
+ },
+ {
+  "id": "Na54fef1f",
+  "kind": "update",
+  "title": "App: see who's awake before you ask + What-If",
+  "summary": "The Hive app now shows a readiness bar above the search box: one combined free-capacity % and how many members actually join your next debate (only about 5-6 by default, not all 22-26). Tap it to open 'Who's in your next question' and check or uncheck any member; a checked benched seat gets pulled into the debate. New What-If mode (beaker) too. Live answers need a cloud session running the relay.",
+  "by": "claude",
+  "at": "2026-12-13T03:54:58Z"
  }
 ]
