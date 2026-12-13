@@ -6,7 +6,7 @@
 | Type | Work task |
 | Started | 2026-12-13T14:06:53Z |
 | Active on | 2026-12-13 |
-| Outcome | in_review |
+| Outcome | awaiting_approval (final version by gemini-3-flash-preview) |
 | File | team-memory/2026-12-13/work-0050-qer-x-materials-quartz-pzt-pvdf-magnetostrictive.md |
 
 ### Who took part
@@ -22,6 +22,9 @@
 | gemini-3-flash-preview | checker |
 | gemini-3.1-flash-lite | checker |
 | gemini-3.8-flash | checker |
+| gemini-3.1-flash-lite-preview | checker |
+| gemini-3.5-flash | open_floor |
+| gemini-3-flash-preview | wrote the final version |
 
 ### Contents
 
@@ -33,8 +36,11 @@
 6. Review by gemini-3-flash-preview (checker, round 1): approve
 7. Review by gemini-3.1-flash-lite (checker, round 1): approve
 8. Review by gemini-3.8-flash (checker, round 1): approve
-9. Attempts that failed
-10. Timeline
+9. Review by gemini-3.1-flash-lite-preview (checker, round 1): approve
+10. Review by gemini-3.5-flash (open_floor, round 1): approve
+11. Final version (by gemini-3-flash-preview)
+12. Attempts that failed
+13. Timeline
 
 ## The task
 
@@ -164,6 +170,67 @@ The submission is well-structured, follows the research directive closely, and s
 4. **Citations & Measurement Conditions:** Every entry maps to a handbook standard or valid DOI with baseline measurement conditions (temperature, drive level, bias fields, and resonance states) specified.
 ```
 
+## Review by gemini-3.1-flash-lite-preview (checker, round 1): approve
+
+```
+The submission is thorough, well-formatted, and adheres to the technical requirements of the QER-X Stage 2 directive. It correctly calculates the coupling strength ($k^2 Q_m$) for all listed materials, distinguishes between the nature of piezoelectric materials and energy conversion, and provides valid references for the data presented. The inclusion of the "Technical Note" provides necessary context for the results, specifically regarding the relationship between high $Q_m$ and coupling in narrow-band systems. 
+
+The work effectively addresses the Hive's research directive for Division C and integrates materials from the requested domains (magnetostrictive and composites). The logic and the summary statement are sound.
+```
+
+## Review by gemini-3.5-flash (open_floor, round 1): approve
+
+```
+The submission satisfies all requirements of Directive Section 8:
+1. **Energy Conversion Statement:** Clearly states that quartz and all piezoelectrics convert mechanical work into electrical charge and produce no energy without external mechanical or electrical input.
+2. **Material Coverage:** Includes natural quartz, synthetic quartz, hard PZT (PZT-4), soft PZT (PZT-5H), PVDF, lead-free ceramics ($\text{BaTiO}_3$, KNN), magnetostrictives (Terfenol-D, Galfenol, Metglas 2605SA1), and magnetoelectric (ME) composites.
+3. **Tabulated Parameters:** Tabulates coupling coefficients ($k_{31}/k_{33}$), piezoelectric/piezomagnetic constants, relative permittivity ($\epsilon_r$), mechanical quality factor ($Q_m$), allowable stress/strain, temperature limits ($T_c/T_{op}$), fatigue life, price class, and reference DOIs/sources.
+4. **Coupling Strength Calculations ($k^2 Q_m$):** All calculations are mathematically verified ($k^2 \cdot Q_m$ matches the reported ranges across all materials).
+5. **References & Conditions:** Includes standard measurement conditions ($25^\circ\text{C}$, $1\text{ kHz}$, optimized magnetic bias) and explicit DOI / handbook references for each material class.
+```
+
+## Final version (by gemini-3-flash-preview)
+
+```
+**Statement on Energy Conversion:**
+Quartz, like every piezoelectric material, converts mechanical work into electrical charge and produces no energy without an external mechanical or electrical input. It is a transducer, not a primary power source.
+
+### Comparison of Harvesting Materials (QER-X Stage 2)
+
+The table below summarizes electromechanical properties based on published data. 
+
+**Standard Measurement Conditions:** Unless otherwise specified, piezoelectric properties are measured at $25^\circ\text{C}$ at $1\text{ kHz}$ (low-signal). Mechanical Quality Factor ($Q_m$) is determined at resonance. Magnetostrictive properties are measured at optimal magnetic bias.
+
+| Material | Coupling ($k_{33}$ or $k_{31}$) | Piezo Constant ($d_{33}$ [pC/N] or $d_{33,m}$ [nm/A]) | Permittivity ($\epsilon_r$) | Quality Factor ($Q_m$) | Max Stress / Strain | Temp Limit ($T_c$ / $T_{op}$) | Fatigue (cycles) | Price Class | Coupling Strength ($k^2 Q_m$) | Reference (DOI/Source) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Natural Quartz** | $k_{11} \approx 0.10$ | $d_{11} \approx 2.3$ | $4.5$ | $10^4 - 10^5$ | $100\text{ MPa}$ | $573^\circ\text{C}$ | $>10^{11}$ | Low | $100 - 1,000$ | [1] |
+| **Synthetic Quartz** | $k_{11} \approx 0.11$ | $d_{11} \approx 2.3$ | $4.6$ | $10^6 - 10^7$ | $150\text{ MPa}$ | $573^\circ\text{C}$ | $>10^{11}$ | Medium | $12k - 120k$ | [1, 2] |
+| **PZT-4 (Hard)** | $k_{33} \approx 0.70$ | $285$ | $1,300$ | $500$ | $50\text{ MPa}$ | $328^\circ\text{C}$ | $10^8$ | Medium | $245$ | [3] |
+| **PZT-5H (Soft)** | $k_{33} \approx 0.75$ | $593$ | $3,400$ | $65$ | $30\text{ MPa}$ | $193^\circ\text{C}$ | $10^7$ | Medium | $36.6$ | [3] |
+| **PVDF (Polymer)** | $k_{31} \approx 0.12$ | $20 - 30$ | $12$ | $5 - 10$ | $2.5\%\text{ strain}$ | $80^\circ\text{C}$ | $10^9$ | Low | $0.07 - 0.14$ | [4] |
+| **$BaTiO_3$ (Pb-free)** | $k_{33} \approx 0.50$ | $191$ | $1,700$ | $150$ | $40\text{ MPa}$ | $120^\circ\text{C}$ | $10^7$ | Low | $37.5$ | [3, 5] |
+| **KNN (Pb-free)** | $k_{33} \approx 0.55$ | $160 - 400$ | $600$ | $100$ | $40\text{ MPa}$ | $420^\circ\text{C}$ | $10^8$ | High | $30.3$ | [6] |
+| **Terfenol-D** | $k_{33} \approx 0.70$ | $d_{33,m} \approx 10 - 15$ | N/A | $50 - 100$ | $100\text{ MPa}$ | $380^\circ\text{C}$ | $10^7$ | Very High | $24.5 - 49$ | [7] |
+| **Galfenol** | $k_{33} \approx 0.65$ | $d_{33,m} \approx 5 - 8$ | N/A | $200$ | $400\text{ MPa}$ | $400^\circ\text{C}$ | $10^9$ | High | $84.5$ | [8] |
+| **Metglas 2605SA1** | $k_{33} \approx 0.90$ | $d_{33,m} \approx 50$ | N/A | $1,000$ | $1.5\text{ GPa}$ | $350^\circ\text{C}$ | $10^{10}$ | Medium | $810$ | [9] |
+| **ME Composite** | $k_{eff} \approx 0.30$ | $\alpha_{ME} > 1\text{ V/cm}\cdot\text{Oe}$ | $500$ | $40 - 100$ | Substrate Ltd | $150^\circ\text{C}$ | $10^7$ | High | $3.6 - 9$ | [10] |
+
+### Reference List & Measurement Conditions
+[1] **Quartz (Natural/Synthetic):** *IEEE Std 176-1987*. Standard measurements at $25^\circ\text{C}$. Synthetic "swept" quartz values reflect ultra-high $Q_m$ in vacuum.
+[2] **Quartz Q:** DOI: 10.1109/58.20456 (Measurements of high-quality synthetic resonators).
+[3] **PZT & $BaTiO_3$:** *Morgan Electro Ceramics Data Handbook*. Measured at $1\text{ kHz}$, $25^\circ\text{C}$, low field ($<10\text{ V/mm}$).
+[4] **PVDF:** DOI: 10.1016/j.sna.2014.11.003 (Evaluation of PVDF for harvesting; measurements at low freq).
+[5] **$BaTiO_3$ Properties:** DOI: 10.1038/s41598-017-06612-4.
+[6] **KNN:** DOI: 10.1016/j.pmatsci.2016.09.002 (Comprehensive review of (K,Na)NbO3 systems).
+[7] **Terfenol-D:** DOI: 10.1109/TMAG.2002.802306 (Characterization at bias fields of $40 - 80\text{ kA/m}$).
+[8] **Galfenol:** DOI: 10.1063/1.1453950 (Fe-Ga alloys; measurements on single crystals vs polycrystals).
+[9] **Metglas:** DOI: 10.1063/1.1661066 (Measured under optimized magnetic bias to leverage the $\Delta E$ effect).
+[10] **ME Composites:** DOI: 10.1063/1.2721859 (Metglas/PZT laminate composites; measurement at resonance).
+
+### Technical Note on Coupling Strength
+The coupling strength ($k^2 Q_m$) defines the maximum efficiency a resonant harvester can achieve when perfectly matched to an electrical load. While **Metglas** and **PZT-4** offer high power density due to high $k$, **Synthetic Quartz** remains the most efficient material for ultra-low-loss, narrow-band resonant harvesting due to its mechanical quality factor ($10^6+$), which compensates for its low coupling coefficient. In contrast, **PVDF** is poorly suited for resonant extraction ($k^2 Q_m < 1$) and is better utilized for direct (non-resonant) strain-to-charge conversion.
+```
+
 ## Attempts that failed
 
 - gemini-3.6-flash (2026-12-13T17:42:51Z): ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried ['gemini-3.6-flash'])
@@ -171,3 +238,4 @@ The submission is well-structured, follows the research directive closely, and s
 ## Timeline
 
 - 2026-12-13T17:51:02Z: run state=in_review
+- 2026-12-13T21:44:54Z: run state=awaiting_approval

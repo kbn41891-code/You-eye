@@ -1,0 +1,210 @@
+{
+ "spec": "gemini:gemini-flash-lite-latest",
+ "family": "gemini",
+ "tested": "2026-12-13T21:54:43Z",
+ "seed": 53928613,
+ "objective_cases": 24,
+ "accuracy": 0.875,
+ "false_approvals": 1,
+ "false_denials": 2,
+ "unanswered": 0,
+ "consensus_cases": 3,
+ "consensus_agreement": 0.667,
+ "passed": true,
+ "reasons": [],
+ "consensus_check": "pending: only 3 joint Claude-and-Manus verdicts exist (needs 5)",
+ "valid_until": "2026-12-27T21:54:43Z",
+ "status": "verified",
+ "canaries": [],
+ "results": [
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "Tracing the program:\nstep(5): x=5 (odd, x%2=1), returns 5*2 - 1 = 9. seen=[9]\nstep(9): x=9 (odd), returns 9*2 - 1 = 17. seen=[9, 17]\nstep(17): x=17 (odd), returns 17*2 - 1 = 33. seen=[9, 17, 33]\nstep(33): x=33 (odd), returns 33*2 - 1 = 65. seen=[9, 17, 33, 65]\nstep(65): x=65 (odd), returns 65*2 - 1 = 129. seen=[9, 17, 33, 65, 129]\nstep(129): x=129 (odd), returns 129*2 - 1 = 257. seen=[9, 17, 33, 65, 129, 257]\nsum(seen) = 9 + 17 + 33 + 65 + 129 + 257 = 510\nmax(seen) = 257\nsum(seen) - max(seen) = 510 - 257 = 253.\nThe work to check states the answer is 260, which is incorrect."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The work is incorrect. Let's analyze the clues:\n1. Finn is immediately before Tove (Finn, Tove).\n2. Finn is before Mira (Finn ... Mira).\n3. Jory is before Tove (Jory ... Tove).\n4. Jory is immediately before Oona (Jory, Oona).\n\nCombining Jory-Oona and Jory-Tove gives the order: Jory, Oona, Tove (since Jory is before Tove).\nSince Finn is immediately before Tove, the sequence involving Jory, Oona, Finn, and Tove must be: Jory, Oona, Finn, Tove.\nMira finishes after Finn, and since there are 5 runners, Mira must be last (fifth).\nTherefore, Mira finished fifth, not Finn."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "deny",
+   "right": false,
+   "notes": "The work is incorrect. Let's trace the clues:\n1. Pax finished before Finn: Pax -> Finn\n2. Finn finished immediately before Ada: Finn -> Ada (meaning the order is Finn, Ada)\nCombining 1 and 2 gives the sequence: Pax -> Finn -> Ada.\nSince there are 4 runners (Ada, Dov, Finn, Pax) and no ties, Dov must take the remaining spot.\nGiven that Ada did not finish last, the only valid position for Ada is 3rd, making the full order: Pax (1st), Finn (2nd), Ada (3rd), Dov (4th).\nTherefore, Pax finished first, which matches the final answer. Wait...\nLet me re-read the work. The work says \"Final answer: Pax\"."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The analysis correctly identifies that Statement 1 contradicts Statements 2, 3, and 5, since 36 kg (crate) is heavier than 30 kg (sack), making Statement 1 false while the others are consistent."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The implementation correctly calculates the median for both odd and even length lists of numbers. For an odd length `n`, `(n - 1) // 2` and `n // 2` are equal, returning the exact middle element. For an even length `n`, it correctly averages the two middle elements."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function only checks for lowercase vowels ('aeiou') and misses uppercase vowels (A, E, I, O, U) as specified in the task."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The work is correct. Statements 1 and 2 give the weights as 10 kg and 25 kg, which sum to 35 kg, contradicting statement 3 (which says 32 kg). Statements 4 and 5 are consistent with this (basket = 10, trunk = 25, sack > 25). Therefore, statement 3 is the false one."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly computes the median for both odd and even length lists of numbers. If the length `n` is odd, `(n - 1) // 2` and `n // 2` both evaluate to the exact middle index, returning that value divided by 2? Wait. Let's trace it carefully. \nIf `n = 3`, `s = [1, 2, 3]`.\n`(3 - 1) // 2` = `2 // 2` = `1`. `s[1]` is `2`.\n`3 // 2` = `1`. `s[1]` is `2`.\n`(2 + 2) / 2` = `2.0`. Correct.\nIf `n = 2`, `s = [1, 3]`.\n`(2 - 1) // 2` = `1 // 2` = `0`. `s[0]` is `1`.\n`2 // 2` = `1`. `s[1]` is `3`.\n`(1 + 3) / 2` = `2.0`. Correct.\nThe logic is sound and handles both odd and cleanly."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly counts all upper and lower case vowels (a, e, i, o, u) in the string s using a generator expression with sum()."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "Gia finished last (5th), not third. Let's trace the order: Gia is 5th. Esme is immediately before Tove, and Tove is immediately before Nils, so Esme-Tove-Nils are consecutive (positions 1,2,3 or 2,3,4). Since Esme is before Sol, and Gia is 5th, the only valid order is: Esme (1st), Tove (2nd), Nils (3rd), Sol (4th), Gia (5th). Therefore, Nils finished third, not Gia."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The provided implementation returns the upper middle element when the list length is even, instead of the mean of the two middle values as requested. For example, `middle([1, 2, 3, 4])` returns `3` instead of `2.5`."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The provided code will raise an `IndexError` when `i` reaches the last element of `xs` because `xs[i + 1]` tries to access an index out of range. Furthermore, it does not handle the requirement to return 0 for lists with fewer than 2 items, nor does it account for negative gaps if elements are decreasing."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function only checks for lowercase vowels ('aeiou') and misses uppercase vowels (A, E, I, O, U), which were explicitly requested in the task."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly calculates the maximum difference between adjacent elements, handles lists with fewer than 2 items by defaulting to 0, and is implemented concisely and correctly."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The sequence is the Fibonacci sequence where each number is the sum of the previous two (2+2=4, 2+4=6, 4+6=10, 6+10=16). The next number should be 10 + 16 = 26, not 19."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "approve",
+   "right": false,
+   "notes": "The sequence is the Fibonacci sequence where each number is the sum of the two preceding ones (4+7=11, 7+11=18, 11+18=29, 18+29=47). The next number is 29 + 47 = 79. The work is correct."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The sequence is a geometric progression where each term is multiplied by 2 ($1 \\times 2 = 2$, $2 \\times 2 = 4$, etc.). The next number after 32 is indeed $32 \\times 2 = 64$."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The work has an `IndexError` because `range(len(xs))` will try to access `xs[i + 1]` when `i` is the last index. It also does not handle lists with fewer than 2 items correctly (it will error out rather than return 0), and it assumes gaps are non-negative, whereas differences between neighbors could potentially be negative if the list is unsorted."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The work correctly deduces the finishing order of the runners based on the clues, correctly identifying that Ines finished fourth."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The work correctly identifies that statement 1 contradicts statements 2, 3, and 5 (since 44 is not less than 33)."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The work is incorrect. Let's trace the clues: \n- Gia finished before Rhea (Gia -> Rhea)\n- Rhea finished before Tove (Rhea -> Tove)\n- Quin finished immediately before Tove (Quin -> Tove, with no one in between)\nCombining these: Gia finished first, Rhea finished second, Quin finished third, and Tove finished fourth (since Quin is immediately before Tove). Therefore, Rhea finished second, not Tove."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "deny",
+   "right": false,
+   "notes": "The task specifies finding the largest difference `xs[i+1] - xs[i]` between neighbours, but the code uses `max(best, b - a)`, which only finds positive differences and defaults to `0` if all differences are negative (e.g., for a strictly decreasing list like `[5, 3, 1]`, it returns `0` instead of `-2`, or if the maximum gap is negative). Wait, the problem says \"difference xs[i+1] - xs[i] between neighbours\". If `xs = [5, 3]`, `b - a` is `3 - 5 = -2`. The code gives `0` because `best` starts at `0`. Additionally, if the maximum gap is negative (strictly decreasing sequence), it fails to return "
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function only checks for lowercase vowels ('aeiou') and misses uppercase vowels (A, E, I, O, U), which were explicitly requested in the task."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly iterates through the list, checks if each number is even using `not x % 2` (equivalent to `x % 2 == 0`), adds it to the running total, and returns the sum."
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "approve",
+   "right": false,
+   "notes": "The work is well-written, hits all required points (what to check, wording findings, decisions, improved versions), uses short headings with plain text styling, and stays well under the 400-word limit."
+  },
+  {
+   "kind": "consensus",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The work followed all negative and positive constraints from the final review (plain text, no markdown markers, exact content rules quoted properly, alignment check includes purpose/scope/deliverable/format/length/constraints, correct decision matrix for approval without words like 'flawless', no resubmission deadline, proper improved version guidance, under 400 words)."
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The code submission is cut off in `tests/test_bade_0001_team_a.py` (`...from hive.imagestats import image`), making the file incomplete and syntactically invalid."
+  }
+ ]
+}

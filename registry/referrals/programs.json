@@ -1,5 +1,5 @@
 {
- "discovered": 1797097438.239053,
+ "discovered": 1797198275.8511057,
  "programs": [
   {
    "bonus": "free credits for both (invite link); amounts not published by Manus",
@@ -89,7 +89,7 @@
   },
   {
    "bonus": "$15 credit for each after the invited user becomes a paid subscriber",
-   "checked": 1797183689.548488,
+   "checked": 1797198275.8511057,
    "found": 1797000003.6033335,
    "found_by": "hive search: referral program you and your friend both get free credits",
    "name": "Figma",
@@ -185,7 +185,19 @@
    "status": "confirmed",
    "terms_url": "https://signeasy.com/blog/business/referr-a-friend-free-credits",
    "why": "sentence found on the official terms page"
+  },
+  {
+   "bonus": "Both the referrer and the referee earn a percentage of trading fees for 12 months",
+   "checked": 1797198275.8511057,
+   "found": 1797198275.8511057,
+   "found_by": "hive search: app referral program both referrer and referee get reward terms",
+   "name": "Gemini Referral Rewards Program",
+   "quote": "Trading fee revenue share for both Referrers and Referees lasts for 12 months starting the day the Referee signs up for a Gemini account.",
+   "site": "gemini.com",
+   "status": "rejected",
+   "terms_url": "https://www.gemini.com/legal/gemini-referral-rewards-program-terms",
+   "why": "the quoted sentence does not say both people get a bonus"
   }
  ],
- "round": 5
+ "round": 6
 }

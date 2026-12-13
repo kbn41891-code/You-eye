@@ -249,6 +249,25 @@
    "valid_until": null,
    "status": "not verified",
    "canaries": []
+  },
+  "gemini:gemini-flash-lite-latest": {
+   "spec": "gemini:gemini-flash-lite-latest",
+   "family": "gemini",
+   "tested": "2026-12-13T21:54:43Z",
+   "seed": 53928613,
+   "objective_cases": 24,
+   "accuracy": 0.875,
+   "false_approvals": 1,
+   "false_denials": 2,
+   "unanswered": 0,
+   "consensus_cases": 3,
+   "consensus_agreement": 0.667,
+   "passed": true,
+   "reasons": [],
+   "consensus_check": "pending: only 3 joint Claude-and-Manus verdicts exist (needs 5)",
+   "valid_until": "2026-12-27T21:54:43Z",
+   "status": "verified",
+   "canaries": []
   }
  }
 }
