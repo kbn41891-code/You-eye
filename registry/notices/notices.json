@@ -155,6 +155,14 @@
   "at": "2026-12-13T00:35:54Z"
  },
  {
+  "id": "N8ab3b1bc",
+  "kind": "update",
+  "title": "Roster is 22 models; automated recruiting is idling on the Kaggle key",
+  "summary": "You have 19 seated members + 3 observers across coding, reasoning, vision, image (Z-Image-Turbo, FLUX.2), and speech. But the runner's automatic 3x/day GPU try-outs are NOT running because KAGGLE_API_TOKEN is still missing from GitHub Actions secrets, so about 28 of 30 free GPU hours go unused each week. Add that key (see the Kaggle action notice) and the hive starts recruiting on its own again. Remaining queue is mostly duplicates of models you already have.",
+  "by": "claude",
+  "at": "2026-12-13T03:19:38Z"
+ },
+ {
   "id": "N261d6b47",
   "kind": "update",
   "title": "The hive now remembers everything and can use the internet",
