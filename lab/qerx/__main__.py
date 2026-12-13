@@ -2,6 +2,7 @@
                                          run the Stage 2 comparison (--wide: the extended search ranges)
 python -m lab.qerx table [--name f.json]   print the results table
 python -m lab.qerx materials [--budget N] [--variant free|fair-loss|realistic]  materials study (liquid fills; solids)
+python -m lab.qerx nested                  nested steel resonator vs one tuned resonator, two loss laws
 """
 from __future__ import annotations
 
@@ -45,10 +46,15 @@ def table(data: dict) -> str:
 
 def main(argv=None) -> int:
     a = sys.argv[1:] if argv is None else argv
-    if not a or a[0] not in ("run", "table", "materials"):
+    if not a or a[0] not in ("run", "table", "materials", "nested"):
         print(__doc__)
         return 2
     opt = dict(zip(a[1::2], a[2::2]))
+    if a[0] == "nested":
+        from . import materials
+        data = materials.nested_check(OUT)
+        print(json.dumps(data, indent=1))
+        return 0
     if a[0] == "materials":
         from . import materials
         data = materials.run_all(OUT, budget=int(opt.get("--budget", 25)), variant=opt.get("--variant", "free"))

@@ -71,3 +71,16 @@ def test_variants_limit_the_liquid():
     free, fair, real = (mt.bounds("mercury", [50.0], v) for v in ("free", "fair-loss", "realistic"))
     assert free[5][0] < fair[5][0] == real[5][0] == math.log10(0.01)
     assert real[4][1] == 25.0 < fair[4][1]
+
+
+def test_nested_gain_depends_on_the_loss_law():
+    """Finding 7: a nested steel resonator beats one tuned resonator of the same mass only when a stiff inner spring
+    is allowed to lose less than a spring-material loss factor gives; with the loss-factor law the same design
+    falls below the single resonator. Never above the full ceiling either way."""
+    from lab.qerx import materials as mt
+    single = limits.single_tuned(mt.REF_MASS, PHYS["A"], PHYS["zeta"], W0)
+    x = np.array([[0.98, 60.03, 89.26, 0.17, 0.19]])
+    s_v, full_v, _ = mt.evaluate_nested(x, "viscous")
+    s_h, full_h, _ = mt.evaluate_nested(x, "loss-factor")
+    assert s_v[0] > 1.4 * single and s_v[0] <= full_v[0]
+    assert 0 < s_h[0] < single and s_h[0] <= full_h[0]

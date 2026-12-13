@@ -236,3 +236,62 @@ def run_all(out_dir, budget: int = 25, processes: int = 4, variant: str = "free"
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / f"materials-{variant}.json").write_text(json.dumps(data, indent=1))
     return data
+
+
+# ---- nested (series) resonator check (finding 7) ---------------------------------------------------------------
+def build_nested(X, law: str) -> sim.Design:
+    """A solid 10 g steel device built as a mass on a spring inside a frame on a spring, steady 50 Hz.
+    X columns: inner share of the mass, outer frequency, inner frequency, log10 ce0/c0, log10 cer/cr.
+    law "viscous": each stage loses like a Q = 50 resonator at its own frequency (the model the liquid study used).
+    law "loss-factor": each spring loses a fixed fraction (2 zeta = 0.02) of its stored energy per radian at the
+    drive frequency, so a stiffer spring loses more (the usual model of a spring material's internal loss)."""
+    X = np.atleast_2d(np.asarray(X, float))
+    P = X.shape[0]
+    s, fp, fsl, lce, lcer = X.T
+    M, w = REF_MASS, W0
+    m1 = s * M
+    wp, ws = 2 * math.pi * fp, 2 * math.pi * fsl
+    k0, kc = M * wp ** 2, m1 * ws ** 2
+    if law == "viscous":
+        c0, cr = np.full(P, REF_LOSS), 2 * PHYS["zeta"] * m1 * ws
+    else:
+        c0, cr = 2 * PHYS["zeta"] * k0 / w, 2 * PHYS["zeta"] * kc / w
+    z = np.zeros(P)
+    return sim.Design(m=np.stack([M - m1, m1], 1), k=np.stack([k0, z], 1), k3=np.zeros((P, 2)),
+                      cm=np.stack([c0, z], 1), ce=np.stack([c0 * 10.0 ** lce, z], 1), kc=kc, kappa=z, beta=z,
+                      A=np.full(P, PHYS["A"]), omega=np.full(P, w), cr=cr, cer=cr * 10.0 ** lcer)
+
+
+def evaluate_nested(X, law: str):
+    d = build_nested(X, law)
+    r = sim.steady_resolved(d, SEED, SETTLE, WINDOW, STEPS, xcap=50 * PHYS["zmax"])
+    ok = (~r["diverged"] & np.isfinite(r["harvested"]) & (r["xmax"].max(1) <= PHYS["zmax"]) & (r["residual"] < 1e-4))
+    return np.where(ok, r["harvested"], -1.0), full_ceiling(d), r
+
+
+def nested_check(out_dir=None, gens: int = 30) -> dict:
+    """Does a nested steel resonator beat one tuned resonator of the same 10 g at a steady 50 Hz? Under each loss law,
+    differential evolution over the five design numbers; every evaluated design checked against the full ceiling."""
+    import json
+    single = limits.single_tuned(REF_MASS, PHYS["A"], PHYS["zeta"], W0)
+    b = [(0.02, 0.98), (35.0, 75.0), (20.0, 150.0), (-1.5, 2.5), (-1.0, 2.0)]
+    out = {"single_tuned_w": single, "bounds": b}
+    for law in ("viscous", "loss-factor"):
+        tally = {"evaluated": 0, "above_full_ceiling": 0}
+
+        def f(X):
+            s, full, r = evaluate_nested(X, law)
+            counted = ~r["diverged"] & (r["residual"] < 1e-4) & np.isfinite(r["harvested"])
+            tally["evaluated"] += int(counted.sum())
+            tally["above_full_ceiling"] += int((counted & (r["harvested"] > full * (1 + 1e-6))).sum())
+            return s
+        x, s, _ = optimize.differential_evolution(f, b, pop=20, gens=gens, seed=3)
+        _, full, r = evaluate_nested(x[None, :], law)
+        out[law] = {"best_w": float(s), "vs_single": float(s / single), "full_ceiling_w": float(full[0]),
+                    "params": dict(zip(["inner_share", "f_outer_hz", "f_inner_hz", "log10_ce0_over_c0",
+                                        "log10_cer_over_cr"], map(float, x))),
+                    "xmax_mm": (r["xmax"][0] * 1e3).tolist(), "ceiling_check": tally}
+    if out_dir is not None:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        (out_dir / "nested-check.json").write_text(json.dumps(out, indent=1))
+    return out

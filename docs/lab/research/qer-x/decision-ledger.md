@@ -182,3 +182,27 @@ variants are run: "free" (as before), "fair-loss" (liquid at least as lossy as t
 was written for) and "realistic" (fair-loss, sloshing at most 25 Hz). G-H6 is judged on "fair-loss" and
 "realistic". Tests: `test_sloshing_liquid_beats_rigid_ceiling_only_through_its_own_low_loss`,
 `test_variants_limit_the_liquid`.
+
+## 2026-12-13 — Finding 7: nested resonators and the loss model
+
+The fair-loss materials run (liquid at least as lossy as the structure) still put a mercury-filled mass 27 % above
+the rigid ceiling (379.5 vs 299.7 µW, steady, same-Q), never above the full ceiling (0 of about 800 designs per
+study). So the gain was not only low liquid loss: it comes from the **nested layout** (a mass on a spring inside a
+frame on a spring, with the inner loss on the relative motion). Stage 2 never included that layout: its
+two-resonator designs hang each mass from the base, with loss relative to the base.
+
+Direct test (`python -m lab.qerx nested`, `results/nested-check.json`), solid steel, 10 g, steady 50 Hz:
+
+| Loss model | Best nested design | vs one tuned resonator (198.9 µW) |
+|---|---|---|
+| "viscous": each stage loses like Q = 50 at its own frequency (the model of the liquid study and of Stage 2) | 290.5 µW (98 % of the mass inside, outer 60 Hz, inner 89 Hz) | **1.46x** |
+| "loss-factor": each spring loses 2 % of its energy per radian at the drive frequency, so a stiffer spring loses more (the usual model of spring-material loss) | 193.5 µW | **0.97x** |
+
+**Verdict:** the nested gain is real in the viscous model (energy books close, full ceiling respected) but it
+comes from letting a stiff inner spring lose less than a spring material does. With the standard loss-factor model
+there is no gain, and Stage 2's headline (one tuned resonator is the best passive design at a steady frequency)
+stands. Which model fits a real device is **[needs-measurement]**: the loss of a stiff inner stage (a flexure, a
+membrane, or a liquid) relative to its stored energy. Published "dynamic magnifier" harvesters (an extra
+mass-spring stage between the base and the harvester) report large gains, but against the harvester alone, not
+against one tuned resonator of the same total mass; not yet checked here. Hive task added: `qerx-nested-loss`.
+Test: `test_nested_gain_depends_on_the_loss_law`.

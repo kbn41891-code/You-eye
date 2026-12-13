@@ -166,5 +166,12 @@
   "division": "reasoning",
   "title": "QER-X Division H: try to break the Stage 2 results",
   "brief": "QER-X Stage 2 (creator's research directive; report docs/lab/research/qer-x/STAGE-2-REPORT.md, code lab/qerx/, raw results docs/lab/research/qer-x/results/). Act as the adversarial division: find the strongest reason the conclusions could be wrong. In particular: (1) is the ceiling P <= sum (m_i A)^2 / (8 c_i) really valid for every passive nonlinear design (look for published counter-examples with DOIs); (2) could a design outside the search ranges, or a stiff design the fixed-step solver rejected, beat the optimised single resonator; (3) is a sinusoidal drifting tone a fair stand-in for real vibration; (4) is ideal viscous harvesting an unfair advantage for any configuration. Write your own view before reading the decision ledger. Judged on: concrete, checkable objections, each with what test would settle it; agreement without a test counts for nothing."
+ },
+ {
+  "key": "qerx-nested-loss",
+  "priority": 8,
+  "division": "reasoning",
+  "title": "QER-X: do nested (two-stage) resonators really beat one tuned resonator?",
+  "brief": "QER-X finding 7 (docs/lab/research/qer-x/decision-ledger.md, results/nested-check.json). A 10 g steel device built as a mass on a spring inside a frame on a spring harvests 1.46x one tuned resonator when each stage loses like a Q = 50 resonator at its own frequency, but 0.97x when each spring loses a fixed fraction of its energy per cycle at the drive frequency (stiffer spring, more loss). Find published measurements that decide which loss model fits: loss factor or Q of stiff flexures, membranes and small liquid-filled cavities near 50-150 Hz, and 'dynamic magnifier' or dual-mass (series) harvesters compared with ONE tuned resonator of the same total mass (most papers compare with the harvester alone). Judged on: numbers with DOIs, the baseline each paper used, and an honest yes/no on whether a same-mass gain has ever been measured."
  }
 ]

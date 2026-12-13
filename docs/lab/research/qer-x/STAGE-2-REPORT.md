@@ -18,7 +18,11 @@ computationally · **[new-sim]** newly simulated by this hive · **[theory]** th
 
 1. **Nothing passive beats one well-designed resonator by much.** At a steady frequency the single tuned resonator
    with matched harvesting is the best possible design: it reaches a ceiling no passive design can pass
-   (proved, then confirmed on every design the optimisers tried). **[theory] [new-sim]**
+   (proved, then confirmed on every design the optimisers tried). **[theory] [new-sim]** One caveat found later
+   (ledger finding 7): a *nested* layout, a mass on a spring inside a frame on a spring, has a higher ceiling,
+   and beats the single resonator by 46 % if its stiff inner spring loses as little as a Q = 50 resonator at its own
+   frequency; with the usual spring-material loss model it does not (0.97x). Which is true needs a measurement.
+   **[new-sim] [needs-measurement]**
 2. **When the frequency drifts, passive cleverness helps a little, and only at one vibration strength.** The
    standard search found +2 % (±10 % drift) to +9 % (±25 %) over the optimised single resonator. A 3x longer,
    wider search found nonlinear designs at +13 % to +19 %, but those gains belong to the exact vibration
@@ -266,7 +270,10 @@ What it shows **[new-sim]**:
 ## 13. Physical limitations identified
 
 - **The ceiling.** A sinusoidal vibration can give a device of mass M with mechanical loss c at most (M A)²/(8c);
-  coupling, nonlinearity and electronics redistribute energy, they cannot raise this. **[theory] [new-sim]**
+  coupling, nonlinearity and electronics redistribute energy, they cannot raise this. **[theory] [new-sim]** For a
+  nested layout (a mass moving inside another), the loss of the inner motion adds a second term,
+  (m_inner A)²/(8 c_inner): a higher ceiling, reachable only if the inner stage is low-loss (finding 7,
+  `results/nested-check.json`). **[theory] [new-sim]**
 - **Bandwidth costs peak.** Every passive design that widens its response lowers its peak. **[new-sim]**
 - **Returned energy** is unavoidable off resonance (10-12 % of the source's work at ±25 % drift). **[new-sim]**
 - **Nonlinear gains are tied to one vibration level** and to the branch the device is on (hysteresis seen
