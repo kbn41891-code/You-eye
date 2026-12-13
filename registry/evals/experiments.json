@@ -251,6 +251,116 @@
       "partial": false
      }
     }
+   },
+   {
+    "run": "2026-12-12-evening",
+    "at": "2026-12-13T05:56:42Z",
+    "scores": {
+     "reasoning": {
+      "score": 100.0,
+      "k": 3,
+      "n": 3
+     },
+     "coding": {
+      "score": 50.0,
+      "k": 1,
+      "n": 2
+     },
+     "research": {
+      "score": 100.0,
+      "k": 2,
+      "n": 2
+     },
+     "memory": {
+      "score": 0.0,
+      "k": 0,
+      "n": 1
+     },
+     "creativity": {
+      "score": null,
+      "k": null,
+      "n": 0
+     },
+     "retention": {
+      "score": 66.7,
+      "k": 2,
+      "n": 3
+     },
+     "generalization": {
+      "score": 100.0,
+      "k": 1,
+      "n": 1
+     },
+     "efficiency": {
+      "score": 75.0,
+      "k": null,
+      "n": 12
+     },
+     "collaboration": {
+      "score": null,
+      "k": null,
+      "n": 0
+     },
+     "overall": {
+      "score": 70.2,
+      "k": null,
+      "n": 7,
+      "partial": false
+     }
+    },
+    "control": {
+     "reasoning": {
+      "score": 100.0,
+      "k": 3,
+      "n": 3
+     },
+     "coding": {
+      "score": 50.0,
+      "k": 1,
+      "n": 2
+     },
+     "research": {
+      "score": 100.0,
+      "k": 2,
+      "n": 2
+     },
+     "memory": {
+      "score": 0.0,
+      "k": 0,
+      "n": 1
+     },
+     "creativity": {
+      "score": null,
+      "k": null,
+      "n": 0
+     },
+     "retention": {
+      "score": 66.7,
+      "k": 2,
+      "n": 3
+     },
+     "generalization": {
+      "score": 100.0,
+      "k": 1,
+      "n": 1
+     },
+     "efficiency": {
+      "score": 75.0,
+      "k": null,
+      "n": 12
+     },
+     "collaboration": {
+      "score": null,
+      "k": null,
+      "n": 0
+     },
+     "overall": {
+      "score": 70.2,
+      "k": null,
+      "n": 7,
+      "partial": false
+     }
+    }
    }
   ]
  }

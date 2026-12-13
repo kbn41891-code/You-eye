@@ -311,4 +311,3 @@ Optimize for discovering the most physically efficient configuration, even if th
 Investigate alternative configurations when they offer a measurable improvement.
 
 Preserve all simulations, assumptions, equations, raw results, and failed experiments so subsequent HIVE research cycles can build on actual evidence.
-</pasted_content id="f370">

@@ -1,10 +1,10 @@
 # Team memory index
 
-Newest activity: 2026-12-13. 60 records over 4 days.
+Newest activity: 2026-12-13. 65 records over 4 days.
 
 | Day | Records active | Audit | Whole day |
 |---|---|---|---|
-| 2026-12-13 | 10 | [00-DAILY-AUDIT.md](2026-12-13/00-DAILY-AUDIT.md) | [ALL.md](2026-12-13/ALL.md) |
+| 2026-12-13 | 15 | [00-DAILY-AUDIT.md](2026-12-13/00-DAILY-AUDIT.md) | [ALL.md](2026-12-13/ALL.md) |
 | 2026-12-12 | 36 | [00-DAILY-AUDIT.md](2026-12-12/00-DAILY-AUDIT.md) | [ALL.md](2026-12-12/ALL.md) |
 | 2026-12-11 | 22 | [00-DAILY-AUDIT.md](2026-12-11/00-DAILY-AUDIT.md) | [ALL.md](2026-12-11/ALL.md) |
 | 2026-12-10 | 9 | [00-DAILY-AUDIT.md](2026-12-10/00-DAILY-AUDIT.md) | [ALL.md](2026-12-10/ALL.md) |
@@ -13,14 +13,19 @@ Newest activity: 2026-12-13. 60 records over 4 days.
 
 | Record | Type | Started | Title | Outcome |
 |---|---|---|---|---|
-| [work-44](2026-12-13/work-0044-how-strongly-coupled-are-real-magnetoelectric-an.md) | Work task | 2026-12-13 | How strongly coupled are real magnetoelectric and magnetostrictive harvesters? | open |
-| [work-43](2026-12-13/work-0043-internal-resonance-energy-harvesters-what-the-ev.md) | Work task | 2026-12-13 | Internal-resonance energy harvesters: what the evidence really shows | open |
+| [work-49](2026-12-13/work-0049-qer-x-division-e-electrical-extraction-independe.md) | Work task | 2026-12-13 | QER-X Division E (Electrical Extraction): independent hypotheses | open |
+| [work-46](2026-12-13/work-0046-qer-x-division-b-magnetic-systems-independent-hy.md) | Work task | 2026-12-13 | QER-X Division B (Magnetic Systems): independent hypotheses | awaiting_approval (final version by gemini-3.8-flash) |
+| [work-47](2026-12-13/work-0047-qer-x-division-c-piezoelectric-conversion-indepe.md) | Work task | 2026-12-13 | QER-X Division C (Piezoelectric Conversion): independent hypotheses | in_review |
+| [work-48](2026-12-13/work-0048-qer-x-division-d-electromagnetic-induction-indep.md) | Work task | 2026-12-13 | QER-X Division D (Electromagnetic Induction): independent hypotheses | open |
+| [work-45](2026-12-13/work-0045-ermha-team-10-independent-scientific-criticism-t.md) | Work task | 2026-12-13 | ERMHA Team 10 (Independent scientific criticism): try to break the first pass | awaiting_approval (final version by gemini-3-flash-preview) |
+| [work-44](2026-12-13/work-0044-how-strongly-coupled-are-real-magnetoelectric-an.md) | Work task | 2026-12-13 | How strongly coupled are real magnetoelectric and magnetostrictive harvesters? | awaiting_approval (final version by openrouter:nvidia/nemotron-3-ultra-550b-a55b:free) |
+| [work-43](2026-12-13/work-0043-internal-resonance-energy-harvesters-what-the-ev.md) | Work task | 2026-12-13 | Internal-resonance energy harvesters: what the evidence really shows | awaiting_approval (final version by openrouter:nvidia/nemotron-3-ultra-550b-a55b:free) |
 | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | Work task | 2026-12-13 | QER-X Division H: try to break the Stage 2 results | awaiting_approval (final version by gemini-3.1-flash-lite-preview) |
 | [work-42](2026-12-13/work-0042-qer-x-do-nested-two-stage-resonators-really-beat.md) | Work task | 2026-12-13 | QER-X: do nested (two-stage) resonators really beat one tuned resonator? | awaiting_approval (final version by gemini-3.1-flash-lite-preview) |
 | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | Work task | 2026-12-13 | QER-X Division A (Nonlinear Dynamics): independent hypotheses | awaiting_approval (final version by openrouter:nvidia/nemotron-3-ultra-550b-a55b:free) |
 | [work-40](2026-12-13/work-0040-qer-x-division-h-adversarial-scientific-verifica.md) | Work task | 2026-12-13 | QER-X Division H (Adversarial Scientific Verification): independent hypotheses | awaiting_approval (final version by gemini-3.5-flash) |
 | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | Work task | 2026-12-13 | QER-X adaptive control: what does self-tuning really cost in power? | awaiting_approval (final version by gemini-3.8-flash) |
-| [work-37](2026-12-12/work-0037-automated-model-reliability-test-harness.md) | Work task | 2026-12-12 | Automated Model Reliability Test Harness | in_review |
+| [work-37](2026-12-12/work-0037-automated-model-reliability-test-harness.md) | Work task | 2026-12-12 | Automated Model Reliability Test Harness | awaiting_approval (final version by openrouter:nvidia/nemotron-3-ultra-550b-a55b:free) |
 | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Work task | 2026-12-12 | Automated Daily Lesson Pipeline Design | approved (final version by gemma-4-31b-it) |
 | [work-36](2026-12-12/work-0036-internal-model-stagnation-root-cause-analysis.md) | Work task | 2026-12-12 | Internal Model Stagnation Root Cause Analysis | approved (final version by gemini-3.6-flash) |
 | [work-33](2026-12-12/work-0033-continuity-risk-scanner-auto-remediation.md) | Work task | 2026-12-12 | Continuity Risk Scanner & Auto‑Remediation | approved (final version by gemini-3.5-flash) |

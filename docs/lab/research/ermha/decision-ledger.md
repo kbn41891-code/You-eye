@@ -83,3 +83,27 @@ without reading these first.
 
 Confidence: E-H1, E-H3, E-H6, E-H7 high (they follow from physics that QER-X already checked); E-H2 high; E-H5, E-H8,
 E-H9, E-H10 medium (numbers depend on geometry); E-H4 medium.
+
+## 2026-12-13 — First pass run; hypotheses graded (lead)
+
+Models in `lab/ermha/`, results in `results/first-pass.json`, report in `FEASIBILITY.md`.
+
+- **Confirmed:** E-H1, E-H2, E-H3, E-H5, E-H6, E-H7, E-H8 (tuning range corrected to 1.6–123 Hz for a gap of
+  80–12 mm), E-H9 and E-H10.
+- **Partly refuted: E-H4.** A fixed array does not raise the average power over an unknown frequency. A matched linear
+  oscillator's power curve has the same area, π m A²/8, whatever its tuning or Q. Splitting only reshapes the odds.
+  Retuning gives 20.6 times; a heavier load can at most double the average.
+- **E-H3 refinement.** π m S0/2 is the matched-load value. The power is still linear in mass, so the conclusion stands.
+- **E-H11:** not testable until a bench exists.
+
+Not predicted:
+- Earnshaw guide friction can stop the magnet: at 43.5 Hz with 0.2 mm clearance and μ 0.2, no motion.
+- The directive's two-magnet end adjuster tunes only 13–24 % downward, while its screw holds up to 26 N. Moving the end
+  magnet is the strong tuning knob.
+
+**Decisions.**
+- Recommend configuration J: one oscillator, an adjustable gap, one matched coil, a vented tube, flexure guidance.
+- No vacuum in the first prototype.
+- Isolate the oscillators rather than couple them.
+- Nothing is to be bought or built without the creator's approval.
+- The ten think-tank teams are queued as hive tasks. Team 10 is asked to break this pass.

@@ -159,14 +159,6 @@
   "at": "2026-12-13T00:35:54Z"
  },
  {
-  "id": "N8ab3b1bc",
-  "kind": "update",
-  "title": "Roster is 22 models; automated recruiting is idling on the Kaggle key",
-  "summary": "You have 19 seated members + 3 observers across coding, reasoning, vision, image (Z-Image-Turbo, FLUX.2), and speech. But the runner's automatic 3x/day GPU try-outs are NOT running because KAGGLE_API_TOKEN is still missing from GitHub Actions secrets, so about 28 of 30 free GPU hours go unused each week. Add that key (see the Kaggle action notice) and the hive starts recruiting on its own again. Remaining queue is mostly duplicates of models you already have.",
-  "by": "claude",
-  "at": "2026-12-13T03:19:38Z"
- },
- {
   "id": "N261d6b47",
   "kind": "update",
   "title": "The hive now remembers everything and can use the internet",
@@ -189,6 +181,30 @@
   "summary": "Gallium alloy (galinstan) was already in the tests: no better than steel as a mass. Pure gallium melts at 29.8 C, so in principle the room's own warmth could retune the device between a solid and a sloshing state. Melting it on purpose would cost about 4.6 days of harvest per gram, so only free, ambient heating makes sense. Written up in the QER-X report, Appendix A.8.",
   "by": "claude",
   "at": "2026-12-13T01:32:41Z"
+ },
+ {
+  "id": "Nd417608a",
+  "kind": "update",
+  "title": "Magnet array study (ERMHA): first results",
+  "summary": "Short answer: several magnets tuned to different Earth frequencies do not beat one well-tuned magnet of the same weight. The Earth signals (Schumann, Earth hum, tides) give a trillionth of a watt or less. What does work is your adjustable gap: retuning one magnet to the real vibration gives about 20 times more. New risk found: the magnet rubs on its tube (Earnshaw) and can stall, so it needs flexure guides. Report: docs/lab/research/ermha/FEASIBILITY.md. Ten hive teams will now try to prove this wrong.",
+  "by": "claude",
+  "at": "2026-12-13T05:22:51Z"
+ },
+ {
+  "id": "N6197ea6d",
+  "kind": "action",
+  "title": "ERMHA bench prototype: your call",
+  "summary": "The magnet study recommends one small test device: one magnet, an adjustable gap, one coil, a vented tube, flexure guides. Rough parts cost 85-140 (not checked). Nothing will be bought or built unless you say so. Say yes, no or later in the chat when you have read the report.",
+  "by": "claude",
+  "at": "2026-12-13T05:22:51Z"
+ },
+ {
+  "id": "N8ab3b1bc",
+  "kind": "update",
+  "title": "Roster is 22 models; automated recruiting is idling on the Kaggle key",
+  "summary": "You have 19 seated members + 3 observers across coding, reasoning, vision, image (Z-Image-Turbo, FLUX.2), and speech. But the runner's automatic 3x/day GPU try-outs are NOT running because KAGGLE_API_TOKEN is still missing from GitHub Actions secrets, so about 28 of 30 free GPU hours go unused each week. Add that key (see the Kaggle action notice) and the hive starts recruiting on its own again. Remaining queue is mostly duplicates of models you already have.",
+  "by": "claude",
+  "at": "2026-12-13T03:19:38Z"
  },
  {
   "id": "N58286914",
@@ -237,5 +253,29 @@
   "summary": "Thanks to Manus's audit: the % by the search box used to average all 26 members and read ~100% even though only ~5 actually answer a question. It now measures just the members that really answer, so it reads honestly (e.g. 80%) and drops when one of them is down. Tap the bar to see the exact formula and lineup.",
   "by": "claude",
   "at": "2026-12-13T12:36:22Z"
+ },
+ {
+  "id": "N05b34c44",
+  "kind": "update",
+  "title": "Atmospheric + Tesla system: first results",
+  "summary": "The air carries a little free electricity: a 1 m metal ball on a 30 m mast could give about 0.7 millionths of a watt, about 7.5 on a 100 m mast. A Tesla-style resonant coil raises voltage but adds no energy: every joule was put in by the generator. The receiver gets the transmitter's energy: half or more within 2 m, under 1% at 10 m, almost nothing at 100 m. The two sources can be told apart with a four-state test. Masts attract lightning: nothing gets built without you. Report: docs/lab/research/hybrid-atmospheric/README.md",
+  "by": "claude",
+  "at": "2026-12-13T05:38:24Z"
+ },
+ {
+  "id": "N93f559ac",
+  "kind": "update",
+  "title": "AI lab: third merged model broken, fourth started",
+  "summary": "The hive's third attempt at combining two small open models (lab-003) came out mostly unreadable again (86% of replies garbled; its parents 11-14%), so it scored zero. Likely cause: the merge methods tried so far (TIES and DARE) throw away part of each model's changes, and one parent changed a lot. The fourth attempt (lab-004) uses a gentler method (SLERP) and started on Kaggle's free GPUs; results in about 5 hours.",
+  "by": "claude",
+  "at": "2026-12-13T05:43:40Z"
+ },
+ {
+  "id": "N81e09b0c",
+  "kind": "update",
+  "title": "AI lab: first readable merged model",
+  "summary": "The fourth attempt at combining two small open models (lab-004, gentler SLERP method) worked: its answers are readable (14% garbled vs 18-21% for its parents) and it scored 50 against its best parent's 44, with better honesty (75 vs 67). That is one test of six questions per skill, so not proven yet: it needs four more sessions on different days before the hive trusts it.",
+  "by": "claude",
+  "at": "2026-12-13T10:45:14Z"
  }
 ]

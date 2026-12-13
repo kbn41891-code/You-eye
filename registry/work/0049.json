@@ -1,0 +1,16 @@
+{
+ "id": 49,
+ "title": "QER-X Division E (Electrical Extraction): independent hypotheses",
+ "brief": "QER-X Stage 2 (creator's research directive; project page docs/lab/research/qer-x/README.md). You are Division E, Electrical Extraction: rectification, SSHI, SECE, synchronized switching, adaptive electrical loading, storage and conversion losses. Write YOUR division's hypotheses before reading any other division's work: the eight divisions write in parallel and must stay independent (directive Section 2). For each hypothesis give: the statement, the physical mechanism, a measurable prediction, what result would refute it, and the published evidence (with DOIs). Then name the three simulations or measurements that would teach the most. Every hypothesis must respect energy conservation: redistributing energy is not creating it. Judged on: independence, falsifiability, sources.",
+ "division": "reasoning",
+ "files": [],
+ "state": "open",
+ "added_by": "hive:feeder",
+ "created": "2026-12-13T10:07:45Z",
+ "attempts": [],
+ "reviews": [],
+ "history": [],
+ "ledger_id": 1006,
+ "priority": 7,
+ "source": "backlog:qerx-div-e-hypotheses"
+}

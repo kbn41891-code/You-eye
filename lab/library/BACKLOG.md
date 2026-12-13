@@ -8,6 +8,9 @@ Grown by a daily scheduled session (rules: `CONTRIBUTING.md`). Competing pairs p
 - 2026-12-12 (run 1): column buckling (Euler vs Johnson; AISC C_c = 126.1), counterflow heat exchanger
   (effectiveness-NTU vs arithmetic-mean dT; Incropera Table 11.3), Joule-heated wire (constant R vs linear R(T)
   with runaway; CRC copper resistivity 300/400 K).
+- 2026-12-13 (run 2): heat-engine efficiency (Carnot vs Curzon-Ahlborn; their 1975 Table I power plants),
+  reflectance (normal incidence vs full Fresnel; 4 % air-glass, Brewster, critical angle), LC vs series RLC
+  (f0 = 5.033 kHz for 1 mH / 1 uF; energy balance by RK4).
 
 - 2026-12-12 (research project "multi-resonant energy recovery"): piezoelectric extraction circuits (plain
   rectifier vs SECE vs parallel SSHI; Guyomar 2005, Lefeuvre 2006; cycle-by-cycle circuit simulation, weak-coupling
@@ -27,10 +30,9 @@ Grown by a daily scheduled session (rules: `CONTRIBUTING.md`). Competing pairs p
 - Bernoulli / orifice flow with discharge coefficient (ISO 5167-2 Reader-Harris/Gallagher; needs the standard's
   equation checked against its worked example before use)
 - Thermal expansion and constrained thermal stress
-- LC / series RLC circuits (resonance, Q; energy check)
 - Sound: speed in ideal gas vs measured; acoustic Doppler
-- Optics: thin lens vs thick lens (lensmaker), Snell, Fresnel reflectance (4 % at normal incidence on glass)
-- Heat-engine efficiency: Carnot vs Otto vs Curzon-Ahlborn
+- Optics: thin lens vs thick lens (lensmaker)
+- Otto / Diesel / Rankine cycle efficiency vs real estimates
 - Battery discharge: ideal capacity vs Peukert
 - Wind turbine power (Betz limit) and photovoltaic output
 - Rocket equation: Tsiolkovsky vs with gravity loss

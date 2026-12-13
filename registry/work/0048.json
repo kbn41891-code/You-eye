@@ -1,0 +1,16 @@
+{
+ "id": 48,
+ "title": "QER-X Division D (Electromagnetic Induction): independent hypotheses",
+ "brief": "QER-X Stage 2 (creator's research directive; project page docs/lab/research/qer-x/README.md). You are Division D, Electromagnetic Induction: moving magnets and coils, flux variation, coil geometry, electromagnetic damping and hybrid induction-piezoelectric designs. Write YOUR division's hypotheses before reading any other division's work: the eight divisions write in parallel and must stay independent (directive Section 2). For each hypothesis give: the statement, the physical mechanism, a measurable prediction, what result would refute it, and the published evidence (with DOIs). Then name the three simulations or measurements that would teach the most. Every hypothesis must respect energy conservation: redistributing energy is not creating it. Judged on: independence, falsifiability, sources.",
+ "division": "reasoning",
+ "files": [],
+ "state": "open",
+ "added_by": "hive:feeder",
+ "created": "2026-12-13T06:52:07Z",
+ "attempts": [],
+ "reviews": [],
+ "history": [],
+ "ledger_id": 991,
+ "priority": 7,
+ "source": "backlog:qerx-div-d-hypotheses"
+}

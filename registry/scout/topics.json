@@ -170,12 +170,15 @@
    "why": "",
    "proposer": "",
    "stats": {
-    "visits": 0,
-    "screened": 0,
-    "scores": [],
-    "best": null,
+    "visits": 1,
+    "screened": 2,
+    "scores": [
+     4.0,
+     2.0
+    ],
+    "best": 4.0,
     "candidates": 0,
-    "last_visit": 0.0
+    "last_visit": 1797141703.7609463
    }
   },
   {
@@ -186,12 +189,15 @@
    "why": "",
    "proposer": "",
    "stats": {
-    "visits": 0,
-    "screened": 0,
-    "scores": [],
-    "best": null,
+    "visits": 1,
+    "screened": 2,
+    "scores": [
+     5.0,
+     5.0
+    ],
+    "best": 5.0,
     "candidates": 0,
-    "last_visit": 0.0
+    "last_visit": 1797145388.622809
    }
   },
   {
@@ -202,12 +208,14 @@
    "why": "",
    "proposer": "",
    "stats": {
-    "visits": 0,
-    "screened": 0,
-    "scores": [],
-    "best": null,
+    "visits": 1,
+    "screened": 1,
+    "scores": [
+     5.0
+    ],
+    "best": 5.0,
     "candidates": 0,
-    "last_visit": 0.0
+    "last_visit": 1797157215.488103
    }
   },
   {

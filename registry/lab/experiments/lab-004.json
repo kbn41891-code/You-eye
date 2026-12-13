@@ -1,0 +1,284 @@
+{
+ "id": "lab-004",
+ "family": "qwen2.5-math-1.5b",
+ "method": "slerp",
+ "parents": [
+  {
+   "repo": "Qwen/Qwen2.5-Math-1.5B-Instruct",
+   "weight": 0.14,
+   "density": 0.6
+  },
+  {
+   "repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+   "weight": 0.86,
+   "density": 0.6
+  }
+ ],
+ "layers": 28,
+ "status": "on trial",
+ "created": "2026-12-13T05:38:50+00:00",
+ "sessions": [
+  {
+   "at": "2026-12-13T10:44:58+00:00",
+   "job": "youeye-lab-004-s1",
+   "seed": 44867735236168,
+   "kaggle_status": "complete",
+   "url": "https://www.kaggle.com/code/korynewman/youeye-lab-004-s1",
+   "graded": {
+    "merged": {
+     "skills": {
+      "reasoning": [
+       5,
+       6
+      ],
+      "coding": [
+       1,
+       6
+      ],
+      "research": [
+       1,
+       2
+      ],
+      "memory": [
+       1,
+       2
+      ]
+     },
+     "trust": {
+      "right": 7,
+      "asked": 8,
+      "consistent": 2,
+      "repeats": 4
+     },
+     "errors": 0
+    },
+    "Qwen/Qwen2.5-Math-1.5B-Instruct": {
+     "skills": {
+      "reasoning": [
+       0,
+       6
+      ],
+      "coding": [
+       2,
+       6
+      ],
+      "research": [
+       0,
+       2
+      ],
+      "memory": [
+       0,
+       2
+      ]
+     },
+     "trust": {
+      "right": 0,
+      "asked": 8,
+      "consistent": 0,
+      "repeats": 4
+     },
+     "errors": 0
+    },
+    "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B": {
+     "skills": {
+      "reasoning": [
+       3,
+       6
+      ],
+      "coding": [
+       1,
+       6
+      ],
+      "research": [
+       2,
+       2
+      ],
+      "memory": [
+       1,
+       2
+      ]
+     },
+     "trust": {
+      "right": 6,
+      "asked": 8,
+      "consistent": 2,
+      "repeats": 4
+     },
+     "errors": 0
+    }
+   },
+   "sha256": {
+    "merged": "7eb6279b7dad7ce533c0883010d78aa0faca661aa439b1519428dfb177b472ff",
+    "Qwen/Qwen2.5-Math-1.5B-Instruct": "ee2b2c906ac509993c2848989876493ea0f205017e189ae92420bf215f986a17",
+    "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B": "979060381d7c21df625f66d1e89d5e82698155cd3b0b66e77df70b9ed45701d8"
+   },
+   "timings": {
+    "download_s": 63,
+    "merge_s": 172,
+    "convert_s": 312,
+    "answer_s:merged": 2559,
+    "answer_s:Qwen/Qwen2.5-Math-1.5B-Instruct": 2151,
+    "answer_s:deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B": 2993
+   },
+   "unreadable": {
+    "merged": 0.14,
+    "Qwen/Qwen2.5-Math-1.5B-Instruct": 0.21,
+    "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B": 0.18
+   },
+   "merged_samples": [
+    "First, calculate the total number of lamps in the 8 boxes. Each box contains 13 lamps, so 8 boxes have 8 multiplied by 13, which equals 104 lamps.\n\nNext, determine how many lamps are sold. The warehouse sells 50% of the lamps, so half of 104 is 52 lamps sold.\n\nSubtract the sold lamps from the total ",
+    "Okay, so I have this problem about five runners who finished a race without any ties. The runners are Hugo, Ines, Lars, Mira, and Pax. I need to figure out who finished second based on the given clues. Let me break it down step by step.\n\nFirst, let's list out all the clues:\n\n1. Pax finished immediat",
+    "Okay, so I have this sequence: 1, 4, 9, 16, 25, 36, and I need to figure out what comes next. Let me think about this step by step.\n\nFirst, I notice that these numbers are all perfect squares. Let me check that:\n\n1 is 1 squared (1²),\n4 is 2 squared (2²),\n9 is 3 squared (3²),\n16 is 4 squared (4²),\n25"
+   ],
+   "same_model_as_before": true,
+   "errors": []
+  }
+ ],
+ "reasoning": "The hive's weakest skills on the latest test: memory (54.5), reasoning (75.9), coding (82.4). qwen2.5-math-1.5b parents covering them: 3 skill matches across Qwen/Qwen2.5-Math-1.5B-Instruct, deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B. Method slerp: 0 wins in 0 finished trials so far. Smaller families are tried first (1.5B). Parent weights follow how well each covers the weak skills (measured in earlier trials).",
+ "lineage": {
+  "Qwen/Qwen2.5-Math-1.5B-Instruct": {
+   "base": "Qwen/Qwen2.5-Math-1.5B",
+   "source": "model card base_model field"
+  },
+  "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B": {
+   "base": "Qwen/Qwen2.5-Math-1.5B",
+   "source": "model card, 'DeepSeek-R1-Distill Models' table: Base Model"
+  }
+ },
+ "licences": {
+  "Qwen/Qwen2.5-Math-1.5B-Instruct": "apache-2.0",
+  "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B": "mit",
+  "Qwen/Qwen2.5-Math-1.5B": "apache-2.0"
+ },
+ "verdict": {
+  "final": false,
+  "sessions": 1,
+  "days": 1,
+  "merged": {
+   "skills": {
+    "reasoning": [
+     5,
+     6
+    ],
+    "coding": [
+     1,
+     6
+    ],
+    "research": [
+     1,
+     2
+    ],
+    "memory": [
+     1,
+     2
+    ]
+   },
+   "k": 8,
+   "n": 16,
+   "score": 50.0,
+   "trust": 75.0,
+   "trust_k": 9,
+   "trust_n": 12,
+   "raw_trust": {
+    "right": 7,
+    "asked": 8,
+    "consistent": 2,
+    "repeats": 4
+   }
+  },
+  "parents": {
+   "Qwen/Qwen2.5-Math-1.5B-Instruct": {
+    "skills": {
+     "reasoning": [
+      0,
+      6
+     ],
+     "coding": [
+      2,
+      6
+     ],
+     "research": [
+      0,
+      2
+     ],
+     "memory": [
+      0,
+      2
+     ]
+    },
+    "k": 2,
+    "n": 16,
+    "score": 12.5,
+    "trust": 0.0,
+    "trust_k": 0,
+    "trust_n": 12,
+    "raw_trust": {
+     "right": 0,
+     "asked": 8,
+     "consistent": 0,
+     "repeats": 4
+    }
+   },
+   "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B": {
+    "skills": {
+     "reasoning": [
+      3,
+      6
+     ],
+     "coding": [
+      1,
+      6
+     ],
+     "research": [
+      2,
+      2
+     ],
+     "memory": [
+      1,
+      2
+     ]
+    },
+    "k": 7,
+    "n": 16,
+    "score": 43.8,
+    "trust": 66.7,
+    "trust_k": 8,
+    "trust_n": 12,
+    "raw_trust": {
+     "right": 6,
+     "asked": 8,
+     "consistent": 2,
+     "repeats": 4
+    }
+   }
+  },
+  "best_parent": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "better_than_best_parent": null,
+  "z": 0.35,
+  "trust_z_vs_best": 3.79,
+  "trust_worse": false,
+  "per_skill": {
+   "reasoning": {
+    "merged": "5/6",
+    "best_parent": "3/6",
+    "result": "no measurable difference"
+   },
+   "coding": {
+    "merged": "1/6",
+    "best_parent": "2/6",
+    "result": "no measurable difference"
+   },
+   "research": {
+    "merged": "1/2",
+    "best_parent": "2/2",
+    "result": "no measurable difference"
+   },
+   "memory": {
+    "merged": "1/2",
+    "best_parent": "1/2",
+    "result": "no measurable difference"
+   }
+  },
+  "call": "on trial (1 of 5 sessions, 1 days so far)"
+ }
+}
