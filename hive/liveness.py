@@ -215,22 +215,27 @@ def agents(led=None, live: bool = False) -> list[dict]:
 
 
 def combined(ags: list[dict]) -> dict:
-    """One home-screen percentage = average availability across agents, with its make-up."""
-    picked = [a for a in ags if a["role"] in ("council", "seat")] or ags
-    if not picked:
-        return {"percent": 0, "counted": 0, "note": "no agents configured"}
-    pct = round(100 * sum(a["avail"] for a in picked) / len(picked))
-    ready = sum(1 for a in picked if a["state"] == "ready")
-    metered = sum(1 for a in picked if a["pct"] is not None)
+    """One home-screen percentage, measured over the agents that WILL actually answer this question
+    (participating is True) — NOT a roster average, which would read high while most members sit out.
+    A benched or specialist member does not inflate the number; if nothing would answer, it reads 0.
+    The denominator and make-up are returned so the app can show the formula on tap."""
     total = len(ags)
-    debating = sum(1 for a in ags if a["participating"] is True)
+    parts = [a for a in ags if a["participating"] is True]   # output reaches the final answer
     observing = sum(1 for a in ags if a["participating"] == "observer")
-    return {"percent": pct, "counted": len(picked), "ready": ready, "metered": metered,
-            "total_members": total, "debating": debating, "observing": observing,
-            "participation": f"{debating} of {total} members in the next debate"
+    denom = len(parts)
+    pct = round(100 * sum(a["avail"] for a in parts) / denom) if denom else 0
+    ready = sum(1 for a in parts if a["state"] == "ready")
+    metered = sum(1 for a in parts if a["pct"] is not None)
+    return {"percent": pct, "counted": denom, "ready": ready, "metered": metered,
+            "total_members": total, "debating": denom, "observing": observing,
+            "participation": f"{denom} of {total} members in the next debate"
                              + (f" (+{observing} reviewing)" if observing else ""),
-            "note": (f"average free capacity across {len(picked)} agents "
-                     f"({ready} ready now, {metered} with a live credit count)")}
+            "formula": (f"average free capacity of the {denom} member(s) that actually answer this "
+                        f"question" + (f"; {metered} read from a live credit count" if metered else
+                        "; none expose a live credit count, so this is their up/down state")
+                        if denom else "nothing is set to answer right now — the hive would be silent"),
+            "note": (f"{denom} of {total} members answer this question ({ready} ready now); "
+                     f"the other {total - denom - observing} sit out and do not change this number")}
 
 
 def report(led=None, live: bool = False) -> dict:

@@ -42,8 +42,20 @@ def test_specialists_sit_out_text_debates():
             assert a["participating"] is not True
 
 
-def test_combined_is_average_availability():
+def test_combined_measures_only_participants():
+    """The headline % is over the agents that actually answer, not a roster average (Manus audit, E).
+    A benched or specialist member must not change it."""
     rep = liveness.report()
-    picked = [a for a in rep["agents"] if a["role"] in ("council", "seat")] or rep["agents"]
-    expected = round(100 * sum(a["avail"] for a in picked) / len(picked))
+    parts = [a for a in rep["agents"] if a["participating"] is True]
+    expected = round(100 * sum(a["avail"] for a in parts) / len(parts)) if parts else 0
     assert rep["percent"] == expected
+    assert rep["summary"]["counted"] == len(parts)
+    # non-participants are excluded from the denominator
+    assert rep["summary"]["debating"] == len(parts)
+
+
+def test_zero_participants_reads_zero():
+    """If nothing would answer, the number is 0 (the hive would be silent) — never a misleading high."""
+    ags = [{"name": "x/y", "role": "seat", "provider": "local", "state": "offline", "pct": None,
+            "participating": False, "why": "offline", "avail": 0.0}]
+    assert liveness.combined(ags)["percent"] == 0

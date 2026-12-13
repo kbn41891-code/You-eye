@@ -29,7 +29,18 @@ _Last updated: 2026-12-13 by Claude (Opus 4.8)._
    too ugly." Current app icon is the plain honeycomb-skull (shipped 2026-12-13). Needs a free image route
    (see 4) to generate the brain-in-skull version, then swap the icon if the creator likes it.
 6. **What-If accuracy validation.** The physics solvers are exact, but the broader "matches reality" claim is
-   unproven. Add a backtest against known outcomes / a confidence number. Manus flagged this as over-claimed.
+   unproven. Manus's spec: a one-page backtest of **20–50 known outcomes, predicted vs actual, a hit rate and a
+   confidence-calibration number**. Until that exists, call it a scenario generator, not a validated predictor.
+
+10. **Billing honesty (Manus audit D).** Replace the yes/no "no money" claim with a **per-provider ledger**: key
+    present, payment method on file, plan, free quota, usage this period, overage rule. Add a **default-deny for
+    unpriced models** (a model with no known free status is never called), and report GitHub Actions minutes used
+    and repo visibility. Honest sentence until then: "no paid key is configured in the path we checked."
+
+11. **Readiness-panel refinements (Manus audit E).** The panel ships, but: show a toggle's **effect before asking**
+    ("adds it; costs ~X quota"); **disable** toggles for members that can't answer the chosen question type;
+    **warn on low quorum** when council seats are switched off. The headline % is now participant-based (fixed
+    2026-12-13), but these make the picker's promises match what actually happens.
 7. **In-app logo swap.** The empty "Your hive is ready" screen still shows the 🐝 emoji, not the skull.
 8. **Widget readout.** Show the combined readiness % / "who's in" on the Android home-screen widget.
    NOTE: touching `android/` triggers a build+publish — needs the app test gate (CLAUDE.md rule 4).
@@ -46,6 +57,9 @@ _Last updated: 2026-12-13 by Claude (Opus 4.8)._
 
 ## Recently done (keep short; prune older than ~2 weeks)
 
+- 2026-12-13 — **Readiness % honesty fix (Manus audit E).** The home number now measures only the members that
+  actually answer the question (was a 23-agent roster average that read ~100% while 5 debated; now ~80% and it
+  drops when a picked member is down). Formula shown on tap. `hive/liveness.combined`; new tests.
 - 2026-12-13 — **App icon = honeycomb-skull** (home screen, favicon, apple-touch). Deployed `3f46169f505d-fd4f48a`.
 - 2026-12-13 — **App: "who's awake before you ask" + picker + What-If mode.** Readiness bar (combined % +
   "N of M members in the next debate"), "Who's in" picker (deselect anyone, pull benched seats in, per-member

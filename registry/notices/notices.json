@@ -229,5 +229,13 @@
   "summary": "Claude now keeps a backlog of everything you've asked for in docs/BACKLOG.md and is required to read it at the start of every session (new standing rule). Open now: always-awake foundation, full app revamp + paste-your-own background, a watchdog that checks Claude's work, more recruiters (coding/image/sound), brain-in-skull icon, What-If accuracy check, in-app logo, widget readout. You shouldn't have to be Claude's memory anymore.",
   "by": "claude",
   "at": "2026-12-13T04:46:23Z"
+ },
+ {
+  "id": "N213c5205",
+  "kind": "update",
+  "title": "Readiness number now tells the truth",
+  "summary": "Thanks to Manus's audit: the % by the search box used to average all 26 members and read ~100% even though only ~5 actually answer a question. It now measures just the members that really answer, so it reads honestly (e.g. 80%) and drops when one of them is down. Tap the bar to see the exact formula and lineup.",
+  "by": "claude",
+  "at": "2026-12-13T12:36:22Z"
  }
 ]

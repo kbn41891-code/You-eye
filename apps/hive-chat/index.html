@@ -1213,7 +1213,7 @@ if (typeof module !== "undefined") module.exports = HIVE;
     $("live-pct").textContent = (r.percent ?? "?");
     const extra = s.observing ? ` · +${s.observing} reviewing` : "";
     $("live-part").innerHTML = `<b>${s.debating ?? "?"} of ${s.total_members ?? "?"} members in the next debate${extra}</b>`
-      + `<small>${r.percent}% free capacity awake — tap to choose who's in</small>`;
+      + `<small>${r.percent}% capacity in the ones that actually answer — tap to choose</small>`;
   }
   $("livebar").onclick = () => open("s-whosin");
 
@@ -1225,7 +1225,8 @@ if (typeof module !== "undefined") module.exports = HIVE;
     if (live || !r) { try { r = await fetchLive(live); } catch (e) { sum.textContent = "Couldn't reach the cloud hive (it answers only while a session runs). " + e.message; return; } }
     if (!r) { sum.textContent = "No answer from the cloud hive yet."; return; }
     const s = r.summary || {};
-    sum.innerHTML = `<b>${r.percent}%</b> of your hive's free capacity is awake — <b>${s.debating}</b> of <b>${s.total_members}</b> members would join your next question${s.observing ? `, ${s.observing} would review` : ""}.`;
+    sum.innerHTML = `<b>${r.percent}%</b> capacity in the <b>${s.debating}</b> member(s) that actually answer — ${s.debating} of <b>${s.total_members}</b> join your next question${s.observing ? `, ${s.observing} review` : ""}.`
+      + (s.formula ? `<br><small style="opacity:.7">${esc(s.formula)}</small>` : "");
     list.innerHTML = r.agents.map((a, i) => {
       const inDebate = a.participating === true, isObs = a.participating === "observer";
       const specialist = /sits out text/i.test(a.why);
