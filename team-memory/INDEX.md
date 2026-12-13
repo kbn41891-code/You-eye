@@ -15,8 +15,8 @@ Newest activity: 2026-12-13. 68 records over 4 days.
 |---|---|---|---|---|
 | [work-52](2026-12-13/work-0052-ermha-team-2-magnetic-materials-and-geometry-ind.md) | Work task | 2026-12-13 | ERMHA Team 2 (Magnetic materials and geometry): independent hypotheses | open |
 | [work-51](2026-12-13/work-0051-ermha-team-1-electromagnetic-physics-independent.md) | Work task | 2026-12-13 | ERMHA Team 1 (Electromagnetic physics): independent hypotheses | open |
-| [work-50](2026-12-13/work-0050-qer-x-materials-quartz-pzt-pvdf-magnetostrictive.md) | Work task | 2026-12-13 | QER-X materials: quartz, PZT, PVDF, magnetostrictives and composites compared for harvesting | open |
-| [work-49](2026-12-13/work-0049-qer-x-division-e-electrical-extraction-independe.md) | Work task | 2026-12-13 | QER-X Division E (Electrical Extraction): independent hypotheses | in_review |
+| [work-50](2026-12-13/work-0050-qer-x-materials-quartz-pzt-pvdf-magnetostrictive.md) | Work task | 2026-12-13 | QER-X materials: quartz, PZT, PVDF, magnetostrictives and composites compared for harvesting | in_review |
+| [work-49](2026-12-13/work-0049-qer-x-division-e-electrical-extraction-independe.md) | Work task | 2026-12-13 | QER-X Division E (Electrical Extraction): independent hypotheses | awaiting_approval (final version by gemini-3-flash-preview) |
 | [work-46](2026-12-13/work-0046-qer-x-division-b-magnetic-systems-independent-hy.md) | Work task | 2026-12-13 | QER-X Division B (Magnetic Systems): independent hypotheses | awaiting_approval (final version by gemini-3.8-flash) |
 | [work-47](2026-12-13/work-0047-qer-x-division-c-piezoelectric-conversion-indepe.md) | Work task | 2026-12-13 | QER-X Division C (Piezoelectric Conversion): independent hypotheses | awaiting_approval (final version by gemini-3.8-flash) |
 | [work-48](2026-12-13/work-0048-qer-x-division-d-electromagnetic-induction-indep.md) | Work task | 2026-12-13 | QER-X Division D (Electromagnetic Induction): independent hypotheses | awaiting_approval (final version by gemini-3.8-flash) |

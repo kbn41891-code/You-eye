@@ -18,6 +18,9 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-50](2026-12-13/work-0050-qer-x-materials-quartz-pzt-pvdf-magnetostrictive.md) | QER-X materials: quartz, PZT, PVDF, magnetostrictives and composites compared for harvesting |
+| checker | [work-49](2026-12-13/work-0049-qer-x-division-e-electrical-extraction-independe.md) | QER-X Division E (Electrical Extraction): independent hypotheses |
+| wrote the final version | [work-49](2026-12-13/work-0049-qer-x-division-e-electrical-extraction-independe.md) | QER-X Division E (Electrical Extraction): independent hypotheses |
 | checker | [work-46](2026-12-13/work-0046-qer-x-division-b-magnetic-systems-independent-hy.md) | QER-X Division B (Magnetic Systems): independent hypotheses |
 | checker | [work-47](2026-12-13/work-0047-qer-x-division-c-piezoelectric-conversion-indepe.md) | QER-X Division C (Piezoelectric Conversion): independent hypotheses |
 | checker | [work-48](2026-12-13/work-0048-qer-x-division-d-electromagnetic-induction-indep.md) | QER-X Division D (Electromagnetic Induction): independent hypotheses |
@@ -70,6 +73,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-50](2026-12-13/work-0050-qer-x-materials-quartz-pzt-pvdf-magnetostrictive.md) | QER-X materials: quartz, PZT, PVDF, magnetostrictives and composites compared for harvesting |
+| checker | [work-49](2026-12-13/work-0049-qer-x-division-e-electrical-extraction-independe.md) | QER-X Division E (Electrical Extraction): independent hypotheses |
 | checker | [work-46](2026-12-13/work-0046-qer-x-division-b-magnetic-systems-independent-hy.md) | QER-X Division B (Magnetic Systems): independent hypotheses |
 | checker | [work-47](2026-12-13/work-0047-qer-x-division-c-piezoelectric-conversion-indepe.md) | QER-X Division C (Piezoelectric Conversion): independent hypotheses |
 | checker | [work-48](2026-12-13/work-0048-qer-x-division-d-electromagnetic-induction-indep.md) | QER-X Division D (Electromagnetic Induction): independent hypotheses |
@@ -126,6 +131,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| open_floor | [work-49](2026-12-13/work-0049-qer-x-division-e-electrical-extraction-independe.md) | QER-X Division E (Electrical Extraction): independent hypotheses |
 | checker | [work-46](2026-12-13/work-0046-qer-x-division-b-magnetic-systems-independent-hy.md) | QER-X Division B (Magnetic Systems): independent hypotheses |
 | open_floor | [work-47](2026-12-13/work-0047-qer-x-division-c-piezoelectric-conversion-indepe.md) | QER-X Division C (Piezoelectric Conversion): independent hypotheses |
 | open_floor | [work-48](2026-12-13/work-0048-qer-x-division-d-electromagnetic-induction-indep.md) | QER-X Division D (Electromagnetic Induction): independent hypotheses |
@@ -250,6 +256,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-50](2026-12-13/work-0050-qer-x-materials-quartz-pzt-pvdf-magnetostrictive.md) | QER-X materials: quartz, PZT, PVDF, magnetostrictives and composites compared for harvesting |
 | worker (individual) | [work-49](2026-12-13/work-0049-qer-x-division-e-electrical-extraction-independe.md) | QER-X Division E (Electrical Extraction): independent hypotheses |
 | author (individual) | [work-49](2026-12-13/work-0049-qer-x-division-e-electrical-extraction-independe.md) | QER-X Division E (Electrical Extraction): independent hypotheses |
 | worker (individual) | [work-46](2026-12-13/work-0046-qer-x-division-b-magnetic-systems-independent-hy.md) | QER-X Division B (Magnetic Systems): independent hypotheses |
@@ -293,6 +300,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-50](2026-12-13/work-0050-qer-x-materials-quartz-pzt-pvdf-magnetostrictive.md) | QER-X materials: quartz, PZT, PVDF, magnetostrictives and composites compared for harvesting |
+| checker | [work-49](2026-12-13/work-0049-qer-x-division-e-electrical-extraction-independe.md) | QER-X Division E (Electrical Extraction): independent hypotheses |
 | checker | [work-46](2026-12-13/work-0046-qer-x-division-b-magnetic-systems-independent-hy.md) | QER-X Division B (Magnetic Systems): independent hypotheses |
 | wrote the final version | [work-46](2026-12-13/work-0046-qer-x-division-b-magnetic-systems-independent-hy.md) | QER-X Division B (Magnetic Systems): independent hypotheses |
 | checker | [work-47](2026-12-13/work-0047-qer-x-division-c-piezoelectric-conversion-indepe.md) | QER-X Division C (Piezoelectric Conversion): independent hypotheses |
@@ -363,6 +372,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-50](2026-12-13/work-0050-qer-x-materials-quartz-pzt-pvdf-magnetostrictive.md) | QER-X materials: quartz, PZT, PVDF, magnetostrictives and composites compared for harvesting |
+| author (individual) | [work-50](2026-12-13/work-0050-qer-x-materials-quartz-pzt-pvdf-magnetostrictive.md) | QER-X materials: quartz, PZT, PVDF, magnetostrictives and composites compared for harvesting |
 | peer reviewer | [work-49](2026-12-13/work-0049-qer-x-division-e-electrical-extraction-independe.md) | QER-X Division E (Electrical Extraction): independent hypotheses |
 | worker (individual) | [work-46](2026-12-13/work-0046-qer-x-division-b-magnetic-systems-independent-hy.md) | QER-X Division B (Magnetic Systems): independent hypotheses |
 | author (individual) | [work-46](2026-12-13/work-0046-qer-x-division-b-magnetic-systems-independent-hy.md) | QER-X Division B (Magnetic Systems): independent hypotheses |
@@ -428,6 +439,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-50](2026-12-13/work-0050-qer-x-materials-quartz-pzt-pvdf-magnetostrictive.md) | QER-X materials: quartz, PZT, PVDF, magnetostrictives and composites compared for harvesting |
 | checker | [work-49](2026-12-13/work-0049-qer-x-division-e-electrical-extraction-independe.md) | QER-X Division E (Electrical Extraction): independent hypotheses |
 | peer reviewer | [work-46](2026-12-13/work-0046-qer-x-division-b-magnetic-systems-independent-hy.md) | QER-X Division B (Magnetic Systems): independent hypotheses |
 | checker | [work-47](2026-12-13/work-0047-qer-x-division-c-piezoelectric-conversion-indepe.md) | QER-X Division C (Piezoelectric Conversion): independent hypotheses |
@@ -577,6 +589,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-50](2026-12-13/work-0050-qer-x-materials-quartz-pzt-pvdf-magnetostrictive.md) | QER-X materials: quartz, PZT, PVDF, magnetostrictives and composites compared for harvesting |
 | peer reviewer | [work-49](2026-12-13/work-0049-qer-x-division-e-electrical-extraction-independe.md) | QER-X Division E (Electrical Extraction): independent hypotheses |
 | peer reviewer | [work-46](2026-12-13/work-0046-qer-x-division-b-magnetic-systems-independent-hy.md) | QER-X Division B (Magnetic Systems): independent hypotheses |
 | peer reviewer | [work-47](2026-12-13/work-0047-qer-x-division-c-piezoelectric-conversion-indepe.md) | QER-X Division C (Piezoelectric Conversion): independent hypotheses |
