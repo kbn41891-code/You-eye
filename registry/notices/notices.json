@@ -153,5 +153,13 @@
   "summary": "Checked by simulation and published papers. Only weight matters: solid tungsten gives 2.5 times plain steel, a mercury filling 1.5 times, lighter liquids slightly less than steel. A real liquid sloshing inside adds nothing. Ferrofluid's real use is as a near-frictionless bearing (4-8 % more power, far less wear). Nitinol tunes by heat at 100 to 1000 times the affordable power. Mixtures add nothing new; mercury is not recommended (toxic). One open question: a weight on a spring inside another weight could beat one resonator, but only if its inner spring loses unusually little energy; the hive i",
   "by": "claude",
   "at": "2026-12-13T00:35:54Z"
+ },
+ {
+  "id": "N8ab3b1bc",
+  "kind": "update",
+  "title": "Roster is 22 models; automated recruiting is idling on the Kaggle key",
+  "summary": "You have 19 seated members + 3 observers across coding, reasoning, vision, image (Z-Image-Turbo, FLUX.2), and speech. But the runner's automatic 3x/day GPU try-outs are NOT running because KAGGLE_API_TOKEN is still missing from GitHub Actions secrets, so about 28 of 30 free GPU hours go unused each week. Add that key (see the Kaggle action notice) and the hive starts recruiting on its own again. Remaining queue is mostly duplicates of models you already have.",
+  "by": "claude",
+  "at": "2026-12-13T03:19:38Z"
  }
 ]
