@@ -357,5 +357,13 @@
   "summary": "Same 40 computer-marked questions for every free model. So far: Muse Ember 100%, GPT-OSS 120B 93%, Qwen 3.8 93%, Gemini 4 Hydrogen 23 of 25 right so far. Several Gemini and free OpenRouter models ran out of their free daily limit partway; tomorrow at 3:17 AM Central a session finishes them on the same questions, runs a harder final round for the top models, and sends you one Approve/Deny card. Nobody joins the council until you approve.",
   "by": "claude",
   "at": "2026-12-13T16:10:22Z"
+ },
+ {
+  "id": "Ned2f0ecb",
+  "kind": "action",
+  "title": "What If public page: OK to use a free public Hugging Face page?",
+  "summary": "Your vision says anyone can use What If without paying. My recommendation: a separate PUBLIC free Hugging Face page (your private hive app stays private and untouched). Visitors could browse the entities and experiments and send their own experiment ideas and measurements; nothing there can charge you, and no keys or personal details go on it. Reply 'yes public page' in the chat to go ahead, or name another free host.",
+  "by": "claude",
+  "at": "2026-12-13T16:17:16Z"
  }
 ]
