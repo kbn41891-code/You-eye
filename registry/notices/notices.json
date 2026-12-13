@@ -177,5 +177,21 @@
   "summary": "Gallium alloy (galinstan) was already in the tests: no better than steel as a mass. Pure gallium melts at 29.8 C, so in principle the room's own warmth could retune the device between a solid and a sloshing state. Melting it on purpose would cost about 4.6 days of harvest per gram, so only free, ambient heating makes sense. Written up in the QER-X report, Appendix A.8.",
   "by": "claude",
   "at": "2026-12-13T01:32:41Z"
+ },
+ {
+  "id": "Nd417608a",
+  "kind": "update",
+  "title": "Magnet array study (ERMHA): first results",
+  "summary": "Short answer: several magnets tuned to different Earth frequencies do not beat one well-tuned magnet of the same weight. The Earth signals (Schumann, Earth hum, tides) give a trillionth of a watt or less. What does work is your adjustable gap: retuning one magnet to the real vibration gives about 20 times more. New risk found: the magnet rubs on its tube (Earnshaw) and can stall, so it needs flexure guides. Report: docs/lab/research/ermha/FEASIBILITY.md. Ten hive teams will now try to prove this wrong.",
+  "by": "claude",
+  "at": "2026-12-13T05:22:51Z"
+ },
+ {
+  "id": "N6197ea6d",
+  "kind": "action",
+  "title": "ERMHA bench prototype: your call",
+  "summary": "The magnet study recommends one small test device: one magnet, an adjustable gap, one coil, a vented tube, flexure guides. Rough parts cost 85-140 (not checked). Nothing will be bought or built unless you say so. Say yes, no or later in the chat when you have read the report.",
+  "by": "claude",
+  "at": "2026-12-13T05:22:51Z"
  }
 ]

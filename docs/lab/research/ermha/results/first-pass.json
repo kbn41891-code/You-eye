@@ -1,0 +1,1888 @@
+{
+ "settings": {
+  "total_moving_mass_kg": 0.03,
+  "Q": 50.0,
+  "travel_m": 0.005,
+  "reference_magnet": {
+   "diameter_mm": 10,
+   "length_mm": 5,
+   "grade": "N52 (Br 1.43 T)",
+   "mass_g": 2.9452431127404313,
+   "moment_Am2": 0.446875
+  }
+ },
+ "sources": [
+  {
+   "category": "A",
+   "source": "Schumann resonance, fundamental",
+   "f_Hz": 7.83,
+   "amplitude": "~1 pT magnetic",
+   "label": "[verified] Wikipedia 'Schumann resonances' (~1 picotesla)",
+   "how_it_could_couple": "induction coil (electromagnetic, not mechanical)",
+   "best_W": {
+    "air coil 10,000 turns, 10 cm": 1.0850371041596206e-21,
+    "same with a core, mu_eff 100": 1.0850371041596203e-17,
+    "torque on a 1 A m^2 magnet (N m)": 1e-12,
+    "plane-wave power flux (W/m^2), c B^2 / mu0": 2.38732414637843e-10
+   }
+  },
+  {
+   "category": "B",
+   "source": "Earth's background free oscillations ('hum'), 2-7 mHz",
+   "f_Hz": 0.004,
+   "amplitude": "1e-11 m/s^2",
+   "label": "[verified] Tanimoto et al., GRL 1998, doi:10.1029/98GL01223: 'slightly less than one ngal' (1e-11 m/s^2)",
+   "how_it_could_couple": "inertial spring-mass (a gravimeter-like suspension)",
+   "spring_for_1kg_N_per_m": 0.000631654681669719,
+   "travel_for_Q_limited_power_m": 3.957858736028818e-07,
+   "best_W": {
+    "10 g, Q 50, travel 5 mm": 2.4867959858108635e-22,
+    "1000 g, Q 50, travel 5 mm": 2.4867959858108643e-20
+   }
+  },
+  {
+   "category": "B",
+   "source": "Earth tide M2 (gravity change felt by a spring-mass), 12.42 h",
+   "f_Hz": 2.2363559920922452e-05,
+   "amplitude": "1.15e-06 m/s^2",
+   "label": "[verified] Wikipedia 'Earth tide': M2 vertical 385 mm, about 3 uGal per cm -> ~115 uGal",
+   "how_it_could_couple": "inertial spring-mass (a gravimeter-like suspension)",
+   "spring_for_1kg_N_per_m": 1.9744294109399115e-08,
+   "travel_for_Q_limited_power_m": 1456.1168832221654,
+   "best_W": {
+    "10 g, Q 50, travel 5 mm": 4.039781808558232e-15,
+    "1000 g, Q 50, travel 5 mm": 4.039781808558232e-13
+   }
+  },
+  {
+   "category": "C",
+   "source": "Car engine compartment",
+   "f_Hz": 200,
+   "amplitude": "12 m/s^2",
+   "label": "[quoted] Roundy, Wright & Rabaey, Computer Communications 26 (2003), Table 1; not re-checked here",
+   "how_it_could_couple": "inertial spring-mass",
+   "best_W": {
+    "10 g, Q 50, travel 5 mm": 0.007161972439135289,
+    "1000 g, Q 50, travel 5 mm": 0.716197243913529
+   }
+  },
+  {
+   "category": "C",
+   "source": "Base of a 3-axis machine tool",
+   "f_Hz": 70,
+   "amplitude": "10 m/s^2",
+   "label": "[quoted] Roundy, Wright & Rabaey, Computer Communications 26 (2003), Table 1; not re-checked here",
+   "how_it_could_couple": "inertial spring-mass",
+   "best_W": {
+    "10 g, Q 50, travel 5 mm": 0.014210262776062086,
+    "1000 g, Q 50, travel 5 mm": 1.4210262776062084
+   }
+  },
+  {
+   "category": "C",
+   "source": "Clothes dryer",
+   "f_Hz": 121,
+   "amplitude": "3.5 m/s^2",
+   "label": "[quoted] Roundy, Wright & Rabaey, Computer Communications 26 (2003), Table 1; not re-checked here",
+   "how_it_could_couple": "inertial spring-mass",
+   "best_W": {
+    "10 g, Q 50, travel 5 mm": 0.0010070496140886973,
+    "1000 g, Q 50, travel 5 mm": 0.10070496140886973
+   }
+  },
+  {
+   "category": "C",
+   "source": "Car instrument panel",
+   "f_Hz": 13,
+   "amplitude": "3 m/s^2",
+   "label": "[quoted] Roundy, Wright & Rabaey, Computer Communications 26 (2003), Table 1; not re-checked here",
+   "how_it_could_couple": "inertial spring-mass",
+   "best_W": {
+    "10 g, Q 50, travel 5 mm": 0.004763689877167722,
+    "1000 g, Q 50, travel 5 mm": 0.4763689877167723
+   }
+  },
+  {
+   "category": "C",
+   "source": "Door frame just after closing",
+   "f_Hz": 125,
+   "amplitude": "3 m/s^2",
+   "label": "[quoted] Roundy, Wright & Rabaey, Computer Communications 26 (2003), Table 1; not re-checked here",
+   "how_it_could_couple": "inertial spring-mass",
+   "best_W": {
+    "10 g, Q 50, travel 5 mm": 0.000716197243913529,
+    "1000 g, Q 50, travel 5 mm": 0.07161972439135293
+   }
+  },
+  {
+   "category": "C",
+   "source": "Windows next to a busy road",
+   "f_Hz": 100,
+   "amplitude": "0.7 m/s^2",
+   "label": "[quoted] Roundy, Wright & Rabaey, Computer Communications 26 (2003), Table 1; not re-checked here",
+   "how_it_could_couple": "inertial spring-mass",
+   "best_W": {
+    "10 g, Q 50, travel 5 mm": 4.874120132189294e-05,
+    "1000 g, Q 50, travel 5 mm": 0.004874120132189294
+   }
+  },
+  {
+   "category": "C",
+   "source": "HVAC vents in an office building",
+   "f_Hz": 60,
+   "amplitude": "0.2 m/s^2",
+   "label": "[quoted] Roundy, Wright & Rabaey, Computer Communications 26 (2003), Table 1; not re-checked here",
+   "how_it_could_couple": "inertial spring-mass",
+   "best_W": {
+    "10 g, Q 50, travel 5 mm": 6.631455962162306e-06,
+    "1000 g, Q 50, travel 5 mm": 0.0006631455962162309
+   }
+  },
+  {
+   "category": "C",
+   "source": "Second-storey floor of a busy office",
+   "f_Hz": 100,
+   "amplitude": "0.2 m/s^2",
+   "label": "[quoted] Roundy, Wright & Rabaey, Computer Communications 26 (2003), Table 1; not re-checked here",
+   "how_it_could_couple": "inertial spring-mass",
+   "best_W": {
+    "10 g, Q 50, travel 5 mm": 3.978873577297383e-06,
+    "1000 g, Q 50, travel 5 mm": 0.0003978873577297384
+   }
+  }
+ ],
+ "frequency_targets_A0.1_10g": [
+  {
+   "f_Hz": 0.1,
+   "Q_limited_W": 0.0009947183943243459,
+   "with_travel_limit_W": 1.5701762012612906e-06,
+   "travel_needed_mm": 6332.573977646111,
+   "travel_limited": true,
+   "spring_N_per_m": 0.0039478417604357436
+  },
+  {
+   "f_Hz": 0.5,
+   "Q_limited_W": 0.0001989436788648692,
+   "with_travel_limit_W": 7.776465942273733e-06,
+   "travel_needed_mm": 253.30295910584445,
+   "travel_limited": true,
+   "spring_N_per_m": 0.09869604401089359
+  },
+  {
+   "f_Hz": 1,
+   "Q_limited_W": 9.94718394324346e-05,
+   "with_travel_limit_W": 1.5087837734342972e-05,
+   "travel_needed_mm": 63.32573977646111,
+   "travel_limited": true,
+   "spring_N_per_m": 0.39478417604357435
+  },
+  {
+   "f_Hz": 2,
+   "Q_limited_W": 4.97359197162173e-05,
+   "with_travel_limit_W": 2.6454922267049962e-05,
+   "travel_needed_mm": 15.831434944115278,
+   "travel_limited": true,
+   "spring_N_per_m": 1.5791367041742974
+  },
+  {
+   "f_Hz": 5,
+   "Q_limited_W": 1.989436788648692e-05,
+   "with_travel_limit_W": 1.989436788648692e-05,
+   "travel_needed_mm": 2.5330295910584444,
+   "travel_limited": false,
+   "spring_N_per_m": 9.869604401089358
+  },
+  {
+   "f_Hz": 7.83,
+   "Q_limited_W": 1.2703938624832003e-05,
+   "with_travel_limit_W": 1.2703938624832003e-05,
+   "travel_needed_mm": 1.0328963621343898,
+   "travel_limited": false,
+   "spring_N_per_m": 24.203783570637896
+  },
+  {
+   "f_Hz": 10,
+   "Q_limited_W": 9.94718394324346e-06,
+   "with_travel_limit_W": 9.94718394324346e-06,
+   "travel_needed_mm": 0.6332573977646111,
+   "travel_limited": false,
+   "spring_N_per_m": 39.47841760435743
+  },
+  {
+   "f_Hz": 14,
+   "Q_limited_W": 7.105131388031042e-06,
+   "with_travel_limit_W": 7.105131388031042e-06,
+   "travel_needed_mm": 0.3230905090635771,
+   "travel_limited": false,
+   "spring_N_per_m": 77.37769850454056
+  },
+  {
+   "f_Hz": 20,
+   "Q_limited_W": 4.97359197162173e-06,
+   "with_travel_limit_W": 4.97359197162173e-06,
+   "travel_needed_mm": 0.15831434944115277,
+   "travel_limited": false,
+   "spring_N_per_m": 157.91367041742973
+  },
+  {
+   "f_Hz": 30,
+   "Q_limited_W": 3.315727981081153e-06,
+   "with_travel_limit_W": 3.315727981081153e-06,
+   "travel_needed_mm": 0.07036193308495681,
+   "travel_limited": false,
+   "spring_N_per_m": 355.30575843921685
+  },
+  {
+   "f_Hz": 50,
+   "Q_limited_W": 1.9894367886486913e-06,
+   "with_travel_limit_W": 1.9894367886486913e-06,
+   "travel_needed_mm": 0.025330295910584444,
+   "travel_limited": false,
+   "spring_N_per_m": 986.9604401089358
+  }
+ ],
+ "frequency_targets_A1_10g": [
+  {
+   "f_Hz": 0.1,
+   "Q_limited_W": 0.09947183943243458,
+   "with_travel_limit_W": 1.570734314241536e-05,
+   "travel_needed_mm": 63325.739776461116,
+   "travel_limited": true,
+   "spring_N_per_m": 0.0039478417604357436
+  },
+  {
+   "f_Hz": 0.5,
+   "Q_limited_W": 0.019894367886486918,
+   "with_travel_limit_W": 7.84623006480441e-05,
+   "travel_needed_mm": 2533.0295910584446,
+   "travel_limited": true,
+   "spring_N_per_m": 0.09869604401089359
+  },
+  {
+   "f_Hz": 1,
+   "Q_limited_W": 0.009947183943243459,
+   "with_travel_limit_W": 0.00015645950714588368,
+   "travel_needed_mm": 633.2573977646111,
+   "travel_limited": true,
+   "spring_N_per_m": 0.39478417604357435
+  },
+  {
+   "f_Hz": 2,
+   "Q_limited_W": 0.0049735919716217296,
+   "with_travel_limit_W": 0.0003091982610901314,
+   "travel_needed_mm": 158.31434944115279,
+   "travel_limited": true,
+   "spring_N_per_m": 1.5791367041742974
+  },
+  {
+   "f_Hz": 5,
+   "Q_limited_W": 0.0019894367886486917,
+   "with_travel_limit_W": 0.0007078824716966988,
+   "travel_needed_mm": 25.330295910584443,
+   "travel_limited": true,
+   "spring_N_per_m": 9.869604401089358
+  },
+  {
+   "f_Hz": 7.83,
+   "Q_limited_W": 0.0012703938624832002,
+   "with_travel_limit_W": 0.0009322430756976711,
+   "travel_needed_mm": 10.3289636213439,
+   "travel_limited": true,
+   "spring_N_per_m": 24.203783570637896
+  },
+  {
+   "f_Hz": 10,
+   "Q_limited_W": 0.0009947183943243459,
+   "with_travel_limit_W": 0.0009506707931889002,
+   "travel_needed_mm": 6.332573977646111,
+   "travel_limited": true,
+   "spring_N_per_m": 39.47841760435743
+  },
+  {
+   "f_Hz": 14,
+   "Q_limited_W": 0.0007105131388031043,
+   "with_travel_limit_W": 0.0007105131388031043,
+   "travel_needed_mm": 3.2309050906357712,
+   "travel_limited": false,
+   "spring_N_per_m": 77.37769850454056
+  },
+  {
+   "f_Hz": 20,
+   "Q_limited_W": 0.0004973591971621729,
+   "with_travel_limit_W": 0.0004973591971621729,
+   "travel_needed_mm": 1.5831434944115277,
+   "travel_limited": false,
+   "spring_N_per_m": 157.91367041742973
+  },
+  {
+   "f_Hz": 30,
+   "Q_limited_W": 0.0003315727981081153,
+   "with_travel_limit_W": 0.0003315727981081153,
+   "travel_needed_mm": 0.7036193308495681,
+   "travel_limited": false,
+   "spring_N_per_m": 355.30575843921685
+  },
+  {
+   "f_Hz": 50,
+   "Q_limited_W": 0.00019894367886486914,
+   "with_travel_limit_W": 0.00019894367886486914,
+   "travel_needed_mm": 0.25330295910584444,
+   "travel_limited": false,
+   "spring_N_per_m": 986.9604401089358
+  }
+ ],
+ "magnetic_spring": [
+  {
+   "gap_mm": 12.0,
+   "f_Hz": 123.4224059268819,
+   "point_dipole_f_Hz": 182.0174894159751,
+   "k_N_per_m": 1771.2052952470358,
+   "radial_k_N_per_m": -885.6026476235179,
+   "force_on_each_end_N": 3.425411609448924,
+   "hardening_at_x": {
+    "x_mm": 2.0,
+    "extra_force_fraction": 0.07724781642182421
+   }
+  },
+  {
+   "gap_mm": 15.0,
+   "f_Hz": 80.04761693497906,
+   "point_dipole_f_Hz": 104.19289073356003,
+   "k_N_per_m": 745.0367582789941,
+   "radial_k_N_per_m": -372.51837913949703,
+   "force_on_each_end_N": 1.6652087448633668,
+   "hardening_at_x": {
+    "x_mm": 2.0,
+    "extra_force_fraction": 0.05785142951431599
+   }
+  },
+  {
+   "gap_mm": 20.0,
+   "f_Hz": 43.51166178532647,
+   "point_dipole_f_Hz": 50.75645077631206,
+   "k_N_per_m": 220.13658550595892,
+   "radial_k_N_per_m": -110.06829275297946,
+   "force_on_each_end_N": 0.6102920644997883,
+   "hardening_at_x": {
+    "x_mm": 2.0,
+    "extra_force_fraction": 0.038748538046496916
+   }
+  },
+  {
+   "gap_mm": 25.0,
+   "f_Hz": 26.292064770962945,
+   "point_dipole_f_Hz": 29.054687803508667,
+   "k_N_per_m": 80.37671874406848,
+   "radial_k_N_per_m": -40.18835937203424,
+   "force_on_each_end_N": 0.26860804904679003,
+   "hardening_at_x": {
+    "x_mm": 2.0,
+    "extra_force_fraction": 0.027164651871619316
+   }
+  },
+  {
+   "gap_mm": 30.0,
+   "f_Hz": 17.177155629106068,
+   "point_dipole_f_Hz": 18.418874897282322,
+   "k_N_per_m": 34.30705089214336,
+   "radial_k_N_per_m": -17.15352544607168,
+   "force_on_each_end_N": 0.13481826535125163,
+   "hardening_at_x": {
+    "x_mm": 2.0,
+    "extra_force_fraction": 0.019843232458832682
+   }
+  },
+  {
+   "gap_mm": 40.0,
+   "f_Hz": 8.625532653482654,
+   "point_dipole_f_Hz": 8.972557633222866,
+   "k_N_per_m": 8.650729515334575,
+   "radial_k_N_per_m": -4.325364757667288,
+   "force_on_each_end_N": 0.04441106782463608,
+   "hardening_at_x": {
+    "x_mm": 2.0,
+    "extra_force_fraction": 0.01173618239621832
+   }
+  },
+  {
+   "gap_mm": 50.0,
+   "f_Hz": 5.007939084810113,
+   "point_dipole_f_Hz": 5.1361916927797635,
+   "k_N_per_m": 2.9160768221486717,
+   "radial_k_N_per_m": -1.4580384110743358,
+   "force_on_each_end_N": 0.018536249296224102,
+   "hardening_at_x": {
+    "x_mm": 2.0,
+    "extra_force_fraction": 0.0076856244551464226
+   }
+  },
+  {
+   "gap_mm": 60.0,
+   "f_Hz": 3.1993038207708766,
+   "point_dipole_f_Hz": 3.256027835423751,
+   "k_N_per_m": 1.1901230186581526,
+   "radial_k_N_per_m": -0.5950615093290763,
+   "force_on_each_end_N": 0.00903134238868373,
+   "hardening_at_x": {
+    "x_mm": 2.0,
+    "extra_force_fraction": 0.005403616664738653
+   }
+  },
+  {
+   "gap_mm": 80.0,
+   "f_Hz": 1.570525169140713,
+   "point_dipole_f_Hz": 1.5861390867597518,
+   "k_N_per_m": 0.2867944134580559,
+   "radial_k_N_per_m": -0.14339720672902795,
+   "force_on_each_end_N": 0.0028869447680319876,
+   "hardening_at_x": {
+    "x_mm": 2.0,
+    "extra_force_fraction": 0.00307682194800174
+   }
+  }
+ ],
+ "gravity_sag_mm": {
+  "1 Hz": 248.49020288283342,
+  "3 Hz": 27.610022542537045,
+  "10 Hz": 2.484902028828334,
+  "30 Hz": 0.27610022542537055,
+  "50 Hz": 0.09939608115313336
+ },
+ "experiments": {
+  "S1 one tone: 50 Hz, 1 m/s^2": {
+   "best_frequency_Hz": 50.0,
+   "configs": {
+    "A single oscillator, one coil": {
+     "P_elec_uW": 596.8309959915923,
+     "P_in_uW": 1193.350733248374,
+     "ceiling_uW": 596.8310365946076,
+     "balance_residual_W": 0.0,
+     "travel_ok": true,
+     "freqs": [
+      50.0
+     ],
+     "note": "all 30 g in one oscillator tuned to the source's best frequency",
+     "vs_A": 1.0
+    },
+    "B2 two different frequencies (20, 50 Hz)": {
+     "P_elec_uW": 312.4910685536444,
+     "P_in_uW": 610.8850302489345,
+     "ceiling_uW": 1044.454314040563,
+     "balance_residual_W": 0.0,
+     "travel_ok": true,
+     "freqs": [
+      20,
+      50
+     ],
+     "note": "directive Section 2: arrangements of 2",
+     "vs_A": 0.5235838464362306
+    },
+    "C three different frequencies (7.83, 20, 50 Hz)": {
+     "P_elec_uW": 216.45903404353177,
+     "P_in_uW": 415.41444748873977,
+     "ceiling_uW": 1966.6967385102425,
+     "balance_residual_W": 5.421010862427522e-20,
+     "travel_ok": true,
+     "freqs": [
+      7.83,
+      20,
+      50
+     ],
+     "note": "directive targets",
+     "vs_A": 0.3626806172891548
+    },
+    "C* three tuned to the source's tones (14, 30, 50 Hz)": {
+     "P_elec_uW": 219.7290928363533,
+     "P_in_uW": 418.8499880851133,
+     "ceiling_uW": 1241.0296157760883,
+     "balance_residual_W": 5.421010862427522e-20,
+     "travel_ok": true,
+     "freqs": [
+      14,
+      30,
+      50
+     ],
+     "note": "the array's best case when the tones are known",
+     "vs_A": 0.3681596537580777
+    },
+    "D five different frequencies (5, 10, 20, 30, 50 Hz)": {
+     "P_elec_uW": 142.08429935622553,
+     "P_in_uW": 261.60953163728055,
+     "ceiling_uW": 2407.2185142649178,
+     "balance_residual_W": -1.3552527156068805e-20,
+     "travel_ok": true,
+     "freqs": [
+      5,
+      10,
+      20,
+      30,
+      50
+     ],
+     "note": "directive targets",
+     "vs_A": 0.23806454475468813
+    },
+    "E ten different frequencies (0.5-50 Hz)": {
+     "P_elec_uW": 83.22001005250912,
+     "P_in_uW": 143.00945449477942,
+     "ceiling_uW": 12242.42449792398,
+     "balance_residual_W": -1.3552527156068805e-20,
+     "travel_ok": true,
+     "freqs": [
+      0.5,
+      1,
+      2,
+      5,
+      7.83,
+      10,
+      14,
+      20,
+      30,
+      50
+     ],
+     "note": "directive targets except 0.1 Hz",
+     "vs_A": 0.1394364746660736
+    },
+    "G eleven directive targets (0.1-50 Hz)": {
+     "P_elec_uW": 77.15034434089517,
+     "P_in_uW": 131.50453445092987,
+     "ceiling_uW": 38258.160297867595,
+     "balance_residual_W": -1.3552527156068805e-20,
+     "travel_ok": true,
+     "freqs": [
+      0.1,
+      0.5,
+      1,
+      2,
+      5,
+      7.83,
+      10,
+      14,
+      20,
+      30,
+      50
+     ],
+     "note": "every target in directive Section 5",
+     "vs_A": 0.12926665146255575
+    },
+    "E20 twenty different frequencies (2.5-50 Hz)": {
+     "P_elec_uW": 76.54277195965,
+     "P_in_uW": 109.57413223743636,
+     "ceiling_uW": 2147.2426889705916,
+     "balance_residual_W": -6.776263578034403e-21,
+     "travel_ok": true,
+     "freqs": [
+      2.5,
+      5.0,
+      7.5,
+      10.0,
+      12.5,
+      15.0,
+      17.5,
+      20.0,
+      22.5,
+      25.0,
+      27.5,
+      30.0,
+      32.5,
+      35.0,
+      37.5,
+      40.0,
+      42.5,
+      45.0,
+      47.5,
+      50.0
+     ],
+     "note": "directive Section 2: arrangements of 20",
+     "vs_A": 0.12824865409759695
+    },
+    "F five identical at the best frequency": {
+     "P_elec_uW": 596.8309959915924,
+     "P_in_uW": 1193.350733248374,
+     "ceiling_uW": 596.8310365946074,
+     "balance_residual_W": -2.168404344971009e-19,
+     "travel_ok": true,
+     "freqs": [
+      50.0,
+      50.0,
+      50.0,
+      50.0,
+      50.0
+     ],
+     "note": "same total mass split five ways",
+     "vs_A": 1.0000000000000002
+    }
+   }
+  },
+  "S2 three tones: 14 Hz 0.3, 30 Hz 0.5, 50 Hz 1.0 m/s^2": {
+   "best_frequency_Hz": 50.0,
+   "configs": {
+    "A single oscillator, one coil": {
+     "P_elec_uW": 597.0485700346856,
+     "P_in_uW": 1193.7857678655519,
+     "ceiling_uW": 799.7535890367742,
+     "balance_residual_W": -4.963083675318166e-23,
+     "travel_ok": true,
+     "freqs": [
+      50.0
+     ],
+     "note": "all 30 g in one oscillator tuned to the source's best frequency",
+     "vs_A": 1.0
+    },
+    "B2 two different frequencies (20, 50 Hz)": {
+     "P_elec_uW": 322.187381244901,
+     "P_in_uW": 620.901075642399,
+     "ceiling_uW": 1399.5687808143546,
+     "balance_residual_W": 1.0521737391674512e-21,
+     "travel_ok": true,
+     "freqs": [
+      20,
+      50
+     ],
+     "note": "directive Section 2: arrangements of 2",
+     "vs_A": 0.539633452645542
+    },
+    "C three different frequencies (7.83, 20, 50 Hz)": {
+     "P_elec_uW": 227.83499960462464,
+     "P_in_uW": 427.0351590049857,
+     "ceiling_uW": 2635.373629603725,
+     "balance_residual_W": 8.255262513279216e-20,
+     "travel_ok": true,
+     "freqs": [
+      7.83,
+      20,
+      50
+     ],
+     "note": "directive targets",
+     "vs_A": 0.38160211922354753
+    },
+    "C* three tuned to the source's tones (14, 30, 50 Hz)": {
+     "P_elec_uW": 346.54768938028855,
+     "P_in_uW": 691.6247788974003,
+     "ceiling_uW": 1662.9796851399585,
+     "balance_residual_W": 6.776263578034403e-20,
+     "travel_ok": true,
+     "freqs": [
+      14,
+      30,
+      50
+     ],
+     "note": "the array's best case when the tones are known",
+     "vs_A": 0.5804346694275742
+    },
+    "D five different frequencies (5, 10, 20, 30, 50 Hz)": {
+     "P_elec_uW": 194.57659380392215,
+     "P_in_uW": 363.5969305255602,
+     "ceiling_uW": 3225.6728091149894,
+     "balance_residual_W": -2.0123649942190057e-20,
+     "travel_ok": true,
+     "freqs": [
+      5,
+      10,
+      20,
+      30,
+      50
+     ],
+     "note": "directive targets",
+     "vs_A": 0.32589742873451355
+    },
+    "E ten different frequencies (0.5-50 Hz)": {
+     "P_elec_uW": 131.75061637067782,
+     "P_in_uW": 235.4012349418214,
+     "ceiling_uW": 16404.848827218135,
+     "balance_residual_W": 3.3881317890172014e-21,
+     "travel_ok": true,
+     "freqs": [
+      0.5,
+      1,
+      2,
+      5,
+      7.83,
+      10,
+      14,
+      20,
+      30,
+      50
+     ],
+     "note": "directive targets except 0.1 Hz",
+     "vs_A": 0.22066984661402633
+    },
+    "G eleven directive targets (0.1-50 Hz)": {
+     "P_elec_uW": 122.75907594945149,
+     "P_in_uW": 216.98720985045404,
+     "ceiling_uW": 51265.93479914257,
+     "balance_residual_W": -3.049318610115481e-20,
+     "travel_ok": true,
+     "freqs": [
+      0.1,
+      0.5,
+      1,
+      2,
+      5,
+      7.83,
+      10,
+      14,
+      20,
+      30,
+      50
+     ],
+     "note": "every target in directive Section 5",
+     "vs_A": 0.2056098651108398
+    },
+    "E20 twenty different frequencies (2.5-50 Hz)": {
+     "P_elec_uW": 102.31816496017707,
+     "P_in_uW": 148.85248244467596,
+     "ceiling_uW": 2877.305203220593,
+     "balance_residual_W": -1.6464202912255463e-20,
+     "travel_ok": true,
+     "freqs": [
+      2.5,
+      5.0,
+      7.5,
+      10.0,
+      12.5,
+      15.0,
+      17.5,
+      20.0,
+      22.5,
+      25.0,
+      27.5,
+      30.0,
+      32.5,
+      35.0,
+      37.5,
+      40.0,
+      42.5,
+      45.0,
+      47.5,
+      50.0
+     ],
+     "note": "directive Section 2: arrangements of 20",
+     "vs_A": 0.17137326860063143
+    },
+    "F five identical at the best frequency": {
+     "P_elec_uW": 597.0485700346857,
+     "P_in_uW": 1193.7857678655519,
+     "ceiling_uW": 799.7535890367741,
+     "balance_residual_W": -2.168437432195511e-19,
+     "travel_ok": true,
+     "freqs": [
+      50.0,
+      50.0,
+      50.0,
+      50.0,
+      50.0
+     ],
+     "note": "same total mass split five ways",
+     "vs_A": 1.0000000000000002
+    }
+   }
+  },
+  "S3 flat random 1-60 Hz, 1 m/s^2 rms": {
+   "best_frequency_Hz": 30.0,
+   "configs": {
+    "A single oscillator, one coil": {
+     "P_elec_uW": 62.575521733692156,
+     "P_in_uW": 125.15104346738431,
+     "ceiling_uW": 127.11864406779661,
+     "balance_residual_W": 0.0,
+     "travel_ok": true,
+     "freqs": [
+      30.0
+     ],
+     "note": "all 30 g in one oscillator tuned to the source's best frequency",
+     "vs_A": 1.0
+    },
+    "B2 two different frequencies (20, 50 Hz)": {
+     "P_elec_uW": 61.68412401012097,
+     "P_in_uW": 123.36824802024194,
+     "ceiling_uW": 127.11864406779661,
+     "balance_residual_W": 0.0,
+     "travel_ok": true,
+     "freqs": [
+      20,
+      50
+     ],
+     "note": "directive Section 2: arrangements of 2",
+     "vs_A": 0.9857548495182384
+    },
+    "C three different frequencies (7.83, 20, 50 Hz)": {
+     "P_elec_uW": 62.23757680629283,
+     "P_in_uW": 124.47515361258566,
+     "ceiling_uW": 127.11864406779661,
+     "balance_residual_W": 0.0,
+     "travel_ok": true,
+     "freqs": [
+      7.83,
+      20,
+      50
+     ],
+     "note": "directive targets",
+     "vs_A": 0.9945994069560051
+    },
+    "C* three tuned to the source's tones (14, 30, 50 Hz)": {
+     "P_elec_uW": 62.0451770815874,
+     "P_in_uW": 124.0903541631748,
+     "ceiling_uW": 127.11864406779661,
+     "balance_residual_W": 0.0,
+     "travel_ok": true,
+     "freqs": [
+      14,
+      30,
+      50
+     ],
+     "note": "the array's best case when the tones are known",
+     "vs_A": 0.9915247266437219
+    },
+    "D five different frequencies (5, 10, 20, 30, 50 Hz)": {
+     "P_elec_uW": 62.52939818590582,
+     "P_in_uW": 125.05879637181164,
+     "ceiling_uW": 127.11864406779661,
+     "balance_residual_W": 0.0,
+     "travel_ok": false,
+     "freqs": [
+      5,
+      10,
+      20,
+      30,
+      50
+     ],
+     "note": "directive targets",
+     "vs_A": 0.999262913891751
+    },
+    "E ten different frequencies (0.5-50 Hz)": {
+     "P_elec_uW": 53.71550996121118,
+     "P_in_uW": 107.43101992242237,
+     "ceiling_uW": 127.11864406779661,
+     "balance_residual_W": 0.0,
+     "travel_ok": false,
+     "freqs": [
+      0.5,
+      1,
+      2,
+      5,
+      7.83,
+      10,
+      14,
+      20,
+      30,
+      50
+     ],
+     "note": "directive targets except 0.1 Hz",
+     "vs_A": 0.8584109005085525
+    },
+    "G eleven directive targets (0.1-50 Hz)": {
+     "P_elec_uW": 48.846849323980294,
+     "P_in_uW": 97.69369864796057,
+     "ceiling_uW": 127.11864406779661,
+     "balance_residual_W": -1.3552527156068805e-20,
+     "travel_ok": false,
+     "freqs": [
+      0.1,
+      0.5,
+      1,
+      2,
+      5,
+      7.83,
+      10,
+      14,
+      20,
+      30,
+      50
+     ],
+     "note": "every target in directive Section 5",
+     "vs_A": 0.7806063452712689
+    },
+    "E20 twenty different frequencies (2.5-50 Hz)": {
+     "P_elec_uW": 62.50566308662251,
+     "P_in_uW": 125.01132617324502,
+     "ceiling_uW": 127.11864406779661,
+     "balance_residual_W": 0.0,
+     "travel_ok": false,
+     "freqs": [
+      2.5,
+      5.0,
+      7.5,
+      10.0,
+      12.5,
+      15.0,
+      17.5,
+      20.0,
+      22.5,
+      25.0,
+      27.5,
+      30.0,
+      32.5,
+      35.0,
+      37.5,
+      40.0,
+      42.5,
+      45.0,
+      47.5,
+      50.0
+     ],
+     "note": "directive Section 2: arrangements of 20",
+     "vs_A": 0.9988836106334527
+    },
+    "F five identical at the best frequency": {
+     "P_elec_uW": 62.575521733692156,
+     "P_in_uW": 125.15104346738431,
+     "ceiling_uW": 127.11864406779661,
+     "balance_residual_W": 0.0,
+     "travel_ok": true,
+     "freqs": [
+      30.0,
+      30.0,
+      30.0,
+      30.0,
+      30.0
+     ],
+     "note": "same total mass split five ways",
+     "vs_A": 1.0
+    }
+   }
+  }
+ },
+ "unknown_tone_5_50Hz": {
+  "A fixed single, best fixed tuning": {
+   "freqs": [
+    6.0
+   ],
+   "avg_uW": 66.15099145855777,
+   "share_of_sites_over_10pct_of_tuned": 0.05153265215459796,
+   "worst_site_uW": 0.7118474035480769,
+   "vs_A": 1.0
+  },
+  "C three spread (10, 25, 40 Hz)": {
+   "freqs": [
+    10.0,
+    25.0,
+    40.0
+   ],
+   "avg_uW": 43.625361468907734,
+   "share_of_sites_over_10pct_of_tuned": 0.10573078631719236,
+   "worst_site_uW": 1.1172059901186207,
+   "vs_A": 0.6594815966777781
+  },
+  "D five spread (8, 16, 24, 32, 40 Hz)": {
+   "freqs": [
+    8.0,
+    16.0,
+    24.0,
+    32.0,
+    40.0
+   ],
+   "avg_uW": 44.831556547690305,
+   "share_of_sites_over_10pct_of_tuned": 0.11639271434917814,
+   "worst_site_uW": 1.845391321108607,
+   "vs_A": 0.6777155649401921
+  },
+  "E ten spread (5-50 Hz every 5 Hz)": {
+   "freqs": [
+    5.0,
+    10.0,
+    15.0,
+    20.0,
+    25.0,
+    30.0,
+    35.0,
+    40.0,
+    45.0,
+    50.0
+   ],
+   "avg_uW": 39.69958574973328,
+   "share_of_sites_over_10pct_of_tuned": 0.050199911150599734,
+   "worst_site_uW": 8.239154511880892,
+   "vs_A": 0.6001359144345441
+  },
+  "G eleven directive targets": {
+   "freqs": [
+    0.1,
+    0.5,
+    1.0,
+    2.0,
+    5.0,
+    7.83,
+    10.0,
+    14.0,
+    20.0,
+    30.0,
+    50.0
+   ],
+   "avg_uW": 40.48778502825098,
+   "share_of_sites_over_10pct_of_tuned": 0.016881386050644157,
+   "worst_site_uW": 5.9862233755461025,
+   "vs_A": 0.6120510688583669
+  },
+  "E' ten clustered where tones give most (8-17 Hz)": {
+   "freqs": [
+    8.0,
+    9.0,
+    10.0,
+    11.0,
+    12.0,
+    13.0,
+    14.0,
+    15.0,
+    16.0,
+    17.0
+   ],
+   "avg_uW": 45.83276250247125,
+   "share_of_sites_over_10pct_of_tuned": 0.06086183918258552,
+   "worst_site_uW": 0.34361225848732635,
+   "vs_A": 0.6928507266770828
+  },
+  "A single at 27 Hz, c_e = 4 x c_m": {
+   "freqs": [
+    27.0
+   ],
+   "avg_uW": 63.73546992255464,
+   "share_of_sites_over_10pct_of_tuned": 0.14127054642381165,
+   "worst_site_uW": 0.26001605270780054,
+   "vs_A": 0.9634847266421336
+  },
+  "D five spread, c_e = 4 x c_m": {
+   "freqs": [
+    8.0,
+    16.0,
+    24.0,
+    32.0,
+    40.0
+   ],
+   "avg_uW": 63.41868236168431,
+   "share_of_sites_over_10pct_of_tuned": 0.17370057752110174,
+   "worst_site_uW": 5.377802726160798,
+   "vs_A": 0.9586958708157051
+  },
+  "A single at 27 Hz, c_e = 8 x c_m": {
+   "freqs": [
+    27.0
+   ],
+   "avg_uW": 68.2610232657201,
+   "share_of_sites_over_10pct_of_tuned": 0.19102621057307864,
+   "worst_site_uW": 0.5196042635574366,
+   "vs_A": 1.0318972060832108
+  },
+  "D five spread, c_e = 8 x c_m": {
+   "freqs": [
+    8.0,
+    16.0,
+    24.0,
+    32.0,
+    40.0
+   ],
+   "avg_uW": 67.70350600022988,
+   "share_of_sites_over_10pct_of_tuned": 0.013771657041314972,
+   "worst_site_uW": 10.527351303843654,
+   "vs_A": 1.0234692558258136
+  },
+  "H/J single, spring retuned at each site": {
+   "freqs": "each site",
+   "avg_uW": 1361.8694977290188,
+   "share_of_sites_over_10pct_of_tuned": 1.0,
+   "worst_site_uW": 596.8310365946189,
+   "vs_A": 20.58728777454835
+  },
+  "single_fixed_scan_avg_uW": {
+   "5 Hz": 44.28751399911149,
+   "6 Hz": 66.15099145855777,
+   "7 Hz": 65.33909243781805,
+   "8 Hz": 61.2868543503727,
+   "9 Hz": 56.0472122919043,
+   "10 Hz": 49.983532130048964,
+   "11 Hz": 43.19545482471866,
+   "12 Hz": 41.3515006231408,
+   "13 Hz": 41.33506832784503,
+   "14 Hz": 41.31575182696776,
+   "15 Hz": 41.294329445874396,
+   "16 Hz": 41.2712308285525,
+   "17 Hz": 41.24669037528734,
+   "18 Hz": 41.22082522765033,
+   "19 Hz": 41.19367697575529,
+   "20 Hz": 41.16523467828633,
+   "21 Hz": 41.13544763430622,
+   "22 Hz": 41.10423216635239,
+   "23 Hz": 41.07147463781986,
+   "24 Hz": 41.03703187201993,
+   "25 Hz": 41.00072955411176,
+   "26 Hz": 40.962358840169266,
+   "27 Hz": 40.92167114877013,
+   "28 Hz": 40.878370901830614,
+   "29 Hz": 40.83210576775857,
+   "30 Hz": 40.782453702321185,
+   "31 Hz": 40.7289057365366,
+   "32 Hz": 40.67084296494391,
+   "33 Hz": 40.60750544690106,
+   "34 Hz": 40.537949592533714,
+   "35 Hz": 40.46098879822868,
+   "36 Hz": 40.375109155783015,
+   "37 Hz": 40.2783471295403,
+   "38 Hz": 40.16810755832751,
+   "39 Hz": 40.04088500175291,
+   "40 Hz": 39.891822722562445,
+   "41 Hz": 39.71398713226859,
+   "42 Hz": 39.49711813179033,
+   "43 Hz": 39.22535493841586,
+   "44 Hz": 38.87280935724249,
+   "45 Hz": 38.39419413521843,
+   "46 Hz": 37.70273605370832,
+   "47 Hz": 36.61030318264356,
+   "48 Hz": 34.63293218949425,
+   "49 Hz": 30.241761733577164,
+   "50 Hz": 19.735058331569135
+  }
+ },
+ "interference": {
+  "D five different (5-50 Hz), S1": {
+   "k_couple 0 N/m": {
+    "P_elec_uW": 142.08429935622553,
+    "ceiling_uW": 2407.2185142649178,
+    "balance_residual_W": -1.3552527156068805e-20
+   },
+   "k_couple 1.5 N/m": {
+    "P_elec_uW": 141.2457742667543,
+    "ceiling_uW": 2407.2185142649178,
+    "balance_residual_W": -4.0657581468206416e-20
+   },
+   "k_couple 15 N/m": {
+    "P_elec_uW": 113.7356600281431,
+    "ceiling_uW": 2407.2185142649178,
+    "balance_residual_W": -3.3881317890172014e-20
+   },
+   "k_couple 150 N/m": {
+    "P_elec_uW": 80.60205196630469,
+    "ceiling_uW": 2407.2185142649178,
+    "balance_residual_W": -6.776263578034403e-21
+   }
+  },
+  "F five identical at 50 Hz, S1": {
+   "k_couple 0 N/m": {
+    "P_elec_uW": 596.8309959915924,
+    "ceiling_uW": 596.8310365946074,
+    "balance_residual_W": -2.168404344971009e-19
+   },
+   "k_couple 1.5 N/m": {
+    "P_elec_uW": 596.8309963882361,
+    "ceiling_uW": 596.8310365946074,
+    "balance_residual_W": 2.168404344971009e-19
+   },
+   "k_couple 15 N/m": {
+    "P_elec_uW": 596.8310266247302,
+    "ceiling_uW": 596.8310365946074,
+    "balance_residual_W": 1.0842021724855044e-19
+   },
+   "k_couple 150 N/m": {
+    "P_elec_uW": 596.8310358938149,
+    "ceiling_uW": 596.8310365946074,
+    "balance_residual_W": 0.0
+   }
+  },
+  "neighbour coupling of 2.95 g magnets (point dipole), N/m": {
+   "pitch 30 mm": 19.723186728395063,
+   "pitch 50 mm": 1.533675,
+   "pitch 80 mm": 0.14626264572143555
+  }
+ },
+ "coils": {
+  "gauge_independence": [
+   {
+    "wire_mm": 0.1,
+    "turns": 3361.35239810083,
+    "R_ohm": 427.83293323027357,
+    "Bl_V_per_mps": -8.257986662646994,
+    "ce_max": 0.15939479741675525
+   },
+   {
+    "wire_mm": 0.2,
+    "turns": 840.3380995252076,
+    "R_ohm": 26.739558326892098,
+    "Bl_V_per_mps": -2.0644966656617485,
+    "ce_max": 0.15939479741675525
+   },
+   {
+    "wire_mm": 0.4,
+    "turns": 210.0845248813019,
+    "R_ohm": 1.6712223954307561,
+    "Bl_V_per_mps": -0.5161241664154371,
+    "ce_max": 0.15939479741675525
+   }
+  ],
+  "best_single_coil": {
+   "offset_mm": 6.0,
+   "length_mm": 10.0,
+   "ce_max": 0.17116801223263164,
+   "wire_0.1mm": {
+    "wire_mm": 0.1,
+    "turns": 4201.6904976260375,
+    "R_ohm": 534.7911665378421,
+    "Bl_V_per_mps": -9.567608945596213,
+    "ce_max": 0.1711680122326316
+   }
+  },
+  "two_opposed_coils_ce_max": 0.3423360244652633,
+  "load_power_2.95g_magnet_A1": [
+   {
+    "f_Hz": 5,
+    "c_m": 0.0018505508252042546,
+    "coil_ce_over_cm": 92.49570987262075,
+    "one_coil_uW": 187.83703312697097,
+    "two_coils_uW": 198.10435181486238,
+    "ceiling_uW": 585.9375000000001
+   },
+   {
+    "f_Hz": 10,
+    "c_m": 0.003701101650408509,
+    "coil_ce_over_cm": 46.247854936310375,
+    "one_coil_uW": 270.6703938614464,
+    "two_coils_uW": 275.3334180468595,
+    "ceiling_uW": 292.96875000000006
+   },
+   {
+    "f_Hz": 20,
+    "c_m": 0.007402203300817018,
+    "coil_ce_over_cm": 23.123927468155188,
+    "one_coil_uW": 140.4122105702298,
+    "two_coils_uW": 143.38403516160406,
+    "ceiling_uW": 146.48437500000003
+   },
+   {
+    "f_Hz": 50,
+    "c_m": 0.018505508252042547,
+    "coil_ce_over_cm": 9.249570987262075,
+    "one_coil_uW": 52.8770468599725,
+    "two_coils_uW": 55.58880966433382,
+    "ceiling_uW": 58.59375000000001
+   },
+   {
+    "f_Hz": 100,
+    "c_m": 0.037011016504085094,
+    "coil_ce_over_cm": 4.6247854936310375,
+    "one_coil_uW": 24.08834186592052,
+    "two_coils_uW": 26.43852342998625,
+    "ceiling_uW": 29.296875000000004
+   }
+  ],
+  "over_damping": {
+   "c_e = 0.25 x c_m": 0.64,
+   "c_e = 0.5 x c_m": 0.8888888888888888,
+   "c_e = 1 x c_m": 1.0,
+   "c_e = 2 x c_m": 0.8888888888888888,
+   "c_e = 4 x c_m": 0.64,
+   "c_e = 8 x c_m": 0.3950617283950617
+  }
+ },
+ "vacuum": {
+  "operating_point": {
+   "f_Hz": 50.0,
+   "A": 1.0,
+   "amplitude_mm": 0.25330295910584444,
+   "c_m_total_Q50": 0.018505508252042547
+  },
+  "atmosphere 1013 mbar": {
+   "vented_c": 3.83245102965284e-06,
+   "vented_share_of_c_m": 0.00020709785310705166,
+   "sealed_gap_0.1mm_c": 0.2127982476683038,
+   "sealed_vs_c_m": 11.499184176409539,
+   "sealed_air_spring_k": 1750.0659153956635,
+   "Kn": 0.0006799999999999999
+  },
+  "partial 100 mbar": {
+   "vented_c": 3.7823350897141284e-07,
+   "vented_share_of_c_m": 2.0438968971828444e-05,
+   "sealed_gap_0.1mm_c": 0.20700581921544575,
+   "sealed_vs_c_m": 11.186173132672401,
+   "sealed_air_spring_k": 172.71807701906374,
+   "Kn": 0.006890099999999999
+  },
+  "partial 10 mbar": {
+   "vented_c": 3.782335089714128e-08,
+   "vented_share_of_c_m": 2.043896897182844e-06,
+   "sealed_gap_0.1mm_c": 0.14869980178481687,
+   "sealed_vs_c_m": 8.03543462624995,
+   "sealed_air_spring_k": 17.271807701906376,
+   "Kn": 0.06890099999999999
+  },
+  "rough 1 mbar": {
+   "vented_c": 3.782335089714128e-09,
+   "vented_share_of_c_m": 2.0438968971828442e-07,
+   "sealed_gap_0.1mm_c": 0.029376195325569565,
+   "sealed_vs_c_m": 1.5874298033574499,
+   "sealed_air_spring_k": 1.7271807701906376,
+   "Kn": 0.6890099999999999
+  },
+  "high 1e-3 mbar": {
+   "vented_c": 3.782335089714128e-12,
+   "vented_share_of_c_m": 2.0438968971828443e-10,
+   "sealed_gap_0.1mm_c": 1.1359161495031826e-05,
+   "sealed_vs_c_m": 0.0006138259668592489,
+   "sealed_air_spring_k": 0.0017271807701906374,
+   "Kn": 689.0099999999999
+  },
+  "vacuum_gain_vented": {
+   "power_ratio_vacuum_vs_air": 1.0002071407515118,
+   "note": "if the rest of the loss stays"
+  }
+ },
+ "earnshaw_friction": {
+  "rows": [
+   {
+    "gap_mm": 20.0,
+    "f_Hz": 43.51166178532647,
+    "clearance_mm": 0.05,
+    "mu": 0.05,
+    "normal_N": 0.005503414637648973,
+    "friction_N": 0.00027517073188244867,
+    "drive_N": 0.0029452431127404313,
+    "power_factor": 0.7762361860652016,
+    "moves": true
+   },
+   {
+    "gap_mm": 20.0,
+    "f_Hz": 43.51166178532647,
+    "clearance_mm": 0.05,
+    "mu": 0.2,
+    "normal_N": 0.005503414637648973,
+    "friction_N": 0.0011006829275297947,
+    "drive_N": 0.0029452431127404313,
+    "power_factor": 0.2747549010683745,
+    "moves": true
+   },
+   {
+    "gap_mm": 20.0,
+    "f_Hz": 43.51166178532647,
+    "clearance_mm": 0.2,
+    "mu": 0.05,
+    "normal_N": 0.022013658550595894,
+    "friction_N": 0.0011006829275297947,
+    "drive_N": 0.0029452431127404313,
+    "power_factor": 0.2747549010683745,
+    "moves": true
+   },
+   {
+    "gap_mm": 20.0,
+    "f_Hz": 43.51166178532647,
+    "clearance_mm": 0.2,
+    "mu": 0.2,
+    "normal_N": 0.022013658550595894,
+    "friction_N": 0.004402731710119179,
+    "drive_N": 0.0029452431127404313,
+    "power_factor": 0.0,
+    "moves": false
+   },
+   {
+    "gap_mm": 30.0,
+    "f_Hz": 17.177155629106068,
+    "clearance_mm": 0.05,
+    "mu": 0.05,
+    "normal_N": 0.000857676272303584,
+    "friction_N": 4.2883813615179206e-05,
+    "drive_N": 0.0029452431127404313,
+    "power_factor": 0.9632660242535045,
+    "moves": true
+   },
+   {
+    "gap_mm": 30.0,
+    "f_Hz": 17.177155629106068,
+    "clearance_mm": 0.05,
+    "mu": 0.2,
+    "normal_N": 0.000857676272303584,
+    "friction_N": 0.00017153525446071682,
+    "drive_N": 0.0029452431127404313,
+    "power_factor": 0.857188356525817,
+    "moves": true
+   },
+   {
+    "gap_mm": 30.0,
+    "f_Hz": 17.177155629106068,
+    "clearance_mm": 0.2,
+    "mu": 0.05,
+    "normal_N": 0.003430705089214336,
+    "friction_N": 0.00017153525446071682,
+    "drive_N": 0.0029452431127404313,
+    "power_factor": 0.857188356525817,
+    "moves": true
+   },
+   {
+    "gap_mm": 30.0,
+    "f_Hz": 17.177155629106068,
+    "clearance_mm": 0.2,
+    "mu": 0.2,
+    "normal_N": 0.003430705089214336,
+    "friction_N": 0.0006861410178428673,
+    "drive_N": 0.0029452431127404313,
+    "power_factor": 0.49474157829205617,
+    "moves": true
+   },
+   {
+    "gap_mm": 40.0,
+    "f_Hz": 8.625532653482654,
+    "clearance_mm": 0.05,
+    "mu": 0.05,
+    "normal_N": 0.00021626823788336438,
+    "friction_N": 1.081341189416822e-05,
+    "drive_N": 0.0029452431127404313,
+    "power_factor": 0.9906724963079665,
+    "moves": true
+   },
+   {
+    "gap_mm": 40.0,
+    "f_Hz": 8.625532653482654,
+    "clearance_mm": 0.05,
+    "mu": 0.2,
+    "normal_N": 0.00021626823788336438,
+    "friction_N": 4.325364757667288e-05,
+    "drive_N": 0.0029452431127404313,
+    "power_factor": 0.9629522166219813,
+    "moves": true
+   },
+   {
+    "gap_mm": 40.0,
+    "f_Hz": 8.625532653482654,
+    "clearance_mm": 0.2,
+    "mu": 0.05,
+    "normal_N": 0.0008650729515334575,
+    "friction_N": 4.325364757667288e-05,
+    "drive_N": 0.0029452431127404313,
+    "power_factor": 0.9629522166219813,
+    "moves": true
+   },
+   {
+    "gap_mm": 40.0,
+    "f_Hz": 8.625532653482654,
+    "clearance_mm": 0.2,
+    "mu": 0.2,
+    "normal_N": 0.0008650729515334575,
+    "friction_N": 0.00017301459030669153,
+    "drive_N": 0.0029452431127404313,
+    "power_factor": 0.8560045687297627,
+    "moves": true
+   }
+  ]
+ },
+ "end_assembly": {
+  "pair_separation_scan": [
+   {
+    "inner_gap_mm": 15.0,
+    "pair_sep_mm": 6.0,
+    "k_N_per_m": 567.7319177835759,
+    "f_Hz": 69.87651106578114,
+    "radial_k_N_per_m": -283.86595889178795,
+    "screw_load_N": 25.84271082869589,
+    "inner_push_on_moving_N": 1.6652087448633668,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.06468566257380329
+    }
+   },
+   {
+    "inner_gap_mm": 15.0,
+    "pair_sep_mm": 8.0,
+    "k_N_per_m": 627.3156647737699,
+    "f_Hz": 73.451830497611,
+    "radial_k_N_per_m": -313.65783238688493,
+    "screw_load_N": 10.943192736150255,
+    "inner_push_on_moving_N": 1.6652087448633668,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.06286182767686277
+    }
+   },
+   {
+    "inner_gap_mm": 15.0,
+    "pair_sep_mm": 10.0,
+    "k_N_per_m": 664.6600395349255,
+    "f_Hz": 75.60653613973223,
+    "radial_k_N_per_m": -332.3300197674628,
+    "screw_load_N": 5.909775624922616,
+    "inner_push_on_moving_N": 1.6652087448633668,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.0615623529173157
+    }
+   },
+   {
+    "inner_gap_mm": 15.0,
+    "pair_sep_mm": 15.0,
+    "k_N_per_m": 710.7297073868507,
+    "f_Hz": 78.18290287180834,
+    "radial_k_N_per_m": -355.36485369342535,
+    "screw_load_N": 1.6652087448633668,
+    "inner_push_on_moving_N": 1.6652087448633668,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.05968609202686997
+    }
+   },
+   {
+    "inner_gap_mm": 15.0,
+    "pair_sep_mm": 20.0,
+    "k_N_per_m": 728.570310969169,
+    "f_Hz": 79.1580873463207,
+    "radial_k_N_per_m": -364.2851554845845,
+    "screw_load_N": 0.6102920644997883,
+    "inner_push_on_moving_N": 1.6652087448633668,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.05881923621476696
+    }
+   },
+   {
+    "inner_gap_mm": 15.0,
+    "pair_sep_mm": 30.0,
+    "k_N_per_m": 740.1563897221203,
+    "f_Hz": 79.78500993557722,
+    "radial_k_N_per_m": -370.0781948610601,
+    "screw_load_N": 0.13481826535125163,
+    "inner_push_on_moving_N": 1.6652087448633668,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.05817091500333798
+    }
+   },
+   {
+    "inner_gap_mm": 15.0,
+    "pair_sep_mm": 60.0,
+    "k_N_per_m": 744.6418178752335,
+    "f_Hz": 80.02639769409984,
+    "radial_k_N_per_m": -372.32090893761676,
+    "screw_load_N": 0.00903134238868373,
+    "inner_push_on_moving_N": 1.6652087448633668,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.05788025982617807
+    }
+   },
+   {
+    "inner_gap_mm": 15.0,
+    "pair_sep_mm": 200.0,
+    "k_N_per_m": 745.0346774778757,
+    "f_Hz": 80.04750515305335,
+    "radial_k_N_per_m": -372.51733873893784,
+    "screw_load_N": 7.472851005959313e-05,
+    "inner_push_on_moving_N": 1.6652087448633668,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.05785158988130781
+    }
+   },
+   {
+    "inner_gap_mm": 20.0,
+    "pair_sep_mm": 6.0,
+    "k_N_per_m": 153.0886988333341,
+    "f_Hz": 36.285333829733396,
+    "radial_k_N_per_m": -76.54434941666705,
+    "screw_load_N": 25.84271082869589,
+    "inner_push_on_moving_N": 0.6102920644997883,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.04458154540475465
+    }
+   },
+   {
+    "inner_gap_mm": 20.0,
+    "pair_sep_mm": 8.0,
+    "k_N_per_m": 172.67315381697676,
+    "f_Hz": 38.536473341558306,
+    "radial_k_N_per_m": -86.33657690848838,
+    "screw_load_N": 10.943192736150255,
+    "inner_push_on_moving_N": 0.6102920644997883,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.04324385898442725
+    }
+   },
+   {
+    "inner_gap_mm": 20.0,
+    "pair_sep_mm": 10.0,
+    "k_N_per_m": 185.82953461381555,
+    "f_Hz": 39.977619186416156,
+    "radial_k_N_per_m": -92.91476730690778,
+    "screw_load_N": 5.909775624922616,
+    "inner_push_on_moving_N": 0.6102920644997883,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.0422387544013699
+    }
+   },
+   {
+    "inner_gap_mm": 20.0,
+    "pair_sep_mm": 15.0,
+    "k_N_per_m": 203.67013819613393,
+    "f_Hz": 41.85267645777543,
+    "radial_k_N_per_m": -101.83506909806697,
+    "screw_load_N": 1.6652087448633668,
+    "inner_push_on_moving_N": 0.6102920644997883,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.04066614107040822
+    }
+   },
+   {
+    "inner_gap_mm": 20.0,
+    "pair_sep_mm": 20.0,
+    "k_N_per_m": 211.48585599062434,
+    "f_Hz": 42.648152337051414,
+    "radial_k_N_per_m": -105.74292799531217,
+    "screw_load_N": 0.6102920644997883,
+    "inner_push_on_moving_N": 0.6102920644997883,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.039853465755293485
+    }
+   },
+   {
+    "inner_gap_mm": 20.0,
+    "pair_sep_mm": 30.0,
+    "k_N_per_m": 217.22050868381024,
+    "f_Hz": 43.22250868984204,
+    "radial_k_N_per_m": -108.61025434190512,
+    "screw_load_N": 0.13481826535125163,
+    "inner_push_on_moving_N": 0.6102920644997883,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.03916554214477955
+    }
+   },
+   {
+    "inner_gap_mm": 20.0,
+    "pair_sep_mm": 60.0,
+    "k_N_per_m": 219.84979109250085,
+    "f_Hz": 43.48330900487836,
+    "radial_k_N_per_m": -109.92489554625043,
+    "screw_load_N": 0.00903134238868373,
+    "inner_push_on_moving_N": 0.6102920644997883,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.038795071858717986
+    }
+   },
+   {
+    "inner_gap_mm": 20.0,
+    "pair_sep_mm": 200.0,
+    "k_N_per_m": 220.1347304246013,
+    "f_Hz": 43.51147844950684,
+    "radial_k_N_per_m": -110.06736521230064,
+    "screw_load_N": 7.472851005959313e-05,
+    "inner_push_on_moving_N": 0.6102920644997883,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.038748861106419896
+    }
+   },
+   {
+    "inner_gap_mm": 30.0,
+    "pair_sep_mm": 6.0,
+    "k_N_per_m": 19.923782818999367,
+    "f_Hz": 13.090175121075058,
+    "radial_k_N_per_m": -9.961891409499684,
+    "screw_load_N": 25.84271082869589,
+    "inner_push_on_moving_N": 0.13481826535125163,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.023864932513127296
+    }
+   },
+   {
+    "inner_gap_mm": 30.0,
+    "pair_sep_mm": 8.0,
+    "k_N_per_m": 23.2215555743355,
+    "f_Hz": 14.13205150663448,
+    "radial_k_N_per_m": -11.61077778716775,
+    "screw_load_N": 10.943192736150255,
+    "inner_push_on_moving_N": 0.13481826535125163,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.023150995504810142
+    }
+   },
+   {
+    "inner_gap_mm": 30.0,
+    "pair_sep_mm": 10.0,
+    "k_N_per_m": 25.656321376808787,
+    "f_Hz": 14.854455962782174,
+    "radial_k_N_per_m": -12.828160688404393,
+    "screw_load_N": 5.909775624922616,
+    "inner_push_on_moving_N": 0.13481826535125163,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.022576745819105105
+    }
+   },
+   {
+    "inner_gap_mm": 30.0,
+    "pair_sep_mm": 15.0,
+    "k_N_per_m": 29.42668233526964,
+    "f_Hz": 15.908535726380954,
+    "radial_k_N_per_m": -14.71334116763482,
+    "screw_load_N": 1.6652087448633668,
+    "inner_push_on_moving_N": 0.13481826535125163,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.02157551120263359
+    }
+   },
+   {
+    "inner_gap_mm": 30.0,
+    "pair_sep_mm": 20.0,
+    "k_N_per_m": 31.39097406999469,
+    "f_Hz": 16.43092272604803,
+    "radial_k_N_per_m": -15.695487034997345,
+    "screw_load_N": 0.6102920644997883,
+    "inner_push_on_moving_N": 0.13481826535125163,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.020972618212624923
+    }
+   },
+   {
+    "inner_gap_mm": 30.0,
+    "pair_sep_mm": 30.0,
+    "k_N_per_m": 33.11692787348521,
+    "f_Hz": 16.87658527572836,
+    "radial_k_N_per_m": -16.558463936742605,
+    "screw_load_N": 0.13481826535125163,
+    "inner_push_on_moving_N": 0.13481826535125163,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.02036214892363219
+    }
+   },
+   {
+    "inner_gap_mm": 30.0,
+    "pair_sep_mm": 60.0,
+    "k_N_per_m": 34.147238551287074,
+    "f_Hz": 17.137100804476912,
+    "radial_k_N_per_m": -17.073619275643537,
+    "screw_load_N": 0.00903134238868373,
+    "inner_push_on_moving_N": 0.13481826535125163,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.01992468576138443
+    }
+   },
+   {
+    "inner_gap_mm": 30.0,
+    "pair_sep_mm": 200.0,
+    "k_N_per_m": 34.3055651826572,
+    "f_Hz": 17.176783686040398,
+    "radial_k_N_per_m": -17.1527825913286,
+    "screw_load_N": 7.472851005959313e-05,
+    "inner_push_on_moving_N": 0.13481826535125163,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.019844075489250462
+    }
+   }
+  ],
+  "inner_gap_scan": [
+   {
+    "inner_gap_mm": 12.0,
+    "pair_sep_mm": 200.0,
+    "k_N_per_m": 1771.2030631676346,
+    "f_Hz": 123.42232815817336,
+    "radial_k_N_per_m": -885.6015315838173,
+    "screw_load_N": 7.472851005959313e-05,
+    "inner_push_on_moving_N": 3.425411609448924,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.07724791321038338
+    }
+   },
+   {
+    "inner_gap_mm": 15.0,
+    "pair_sep_mm": 200.0,
+    "k_N_per_m": 745.0346774778757,
+    "f_Hz": 80.04750515305335,
+    "radial_k_N_per_m": -372.51733873893784,
+    "screw_load_N": 7.472851005959313e-05,
+    "inner_push_on_moving_N": 1.6652087448633668,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.05785158988130781
+    }
+   },
+   {
+    "inner_gap_mm": 20.0,
+    "pair_sep_mm": 200.0,
+    "k_N_per_m": 220.1347304246013,
+    "f_Hz": 43.51147844950684,
+    "radial_k_N_per_m": -110.06736521230064,
+    "screw_load_N": 7.472851005959313e-05,
+    "inner_push_on_moving_N": 0.6102920644997883,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.038748861106419896
+    }
+   },
+   {
+    "inner_gap_mm": 25.0,
+    "pair_sep_mm": 200.0,
+    "k_N_per_m": 80.37506063252945,
+    "f_Hz": 26.29179357675709,
+    "radial_k_N_per_m": -40.18753031626473,
+    "screw_load_N": 7.472851005959313e-05,
+    "inner_push_on_moving_N": 0.26860804904679003,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.027165204135696622
+    }
+   },
+   {
+    "inner_gap_mm": 30.0,
+    "pair_sep_mm": 200.0,
+    "k_N_per_m": 34.3055651826572,
+    "f_Hz": 17.176783686040398,
+    "radial_k_N_per_m": -17.1527825913286,
+    "screw_load_N": 7.472851005959313e-05,
+    "inner_push_on_moving_N": 0.13481826535125163,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.019844075489250462
+    }
+   },
+   {
+    "inner_gap_mm": 40.0,
+    "pair_sep_mm": 200.0,
+    "k_N_per_m": 8.649528352889956,
+    "f_Hz": 8.624933800776532,
+    "radial_k_N_per_m": -4.324764176444978,
+    "screw_load_N": 7.472851005959313e-05,
+    "inner_push_on_moving_N": 0.04441106782463608,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.011737764068093822
+    }
+   },
+   {
+    "inner_gap_mm": 60.0,
+    "pair_sep_mm": 200.0,
+    "k_N_per_m": 1.1893177653156761,
+    "f_Hz": 3.198221291492899,
+    "radial_k_N_per_m": -0.5946588826578381,
+    "screw_load_N": 7.472851005959313e-05,
+    "inner_push_on_moving_N": 0.00903134238868373,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.005407075280576148
+    }
+   },
+   {
+    "inner_gap_mm": 80.0,
+    "pair_sep_mm": 200.0,
+    "k_N_per_m": 0.2862383539686346,
+    "f_Hz": 1.569001901772526,
+    "radial_k_N_per_m": -0.1431191769843173,
+    "screw_load_N": 7.472851005959313e-05,
+    "inner_push_on_moving_N": 0.0028869447680319876,
+    "hardening_at_x": {
+     "x_mm": 2.0,
+     "extra_force_fraction": 0.0030823041836626
+    }
+   }
+  ],
+  "opposing_field_T": {
+   "face gap 0 mm": 0.5055813485483814,
+   "face gap 1 mm": 0.4090551782883221,
+   "face gap 3 mm": 0.23845432223295634
+  }
+ }
+}

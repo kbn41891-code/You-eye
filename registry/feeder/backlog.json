@@ -173,5 +173,75 @@
   "division": "reasoning",
   "title": "QER-X: do nested (two-stage) resonators really beat one tuned resonator?",
   "brief": "QER-X finding 7 (docs/lab/research/qer-x/decision-ledger.md, results/nested-check.json). A 10 g steel device built as a mass on a spring inside a frame on a spring harvests 1.46x one tuned resonator when each stage loses like a Q = 50 resonator at its own frequency, but 0.97x when each spring loses a fixed fraction of its energy per cycle at the drive frequency (stiffer spring, more loss). Find published measurements that decide which loss model fits: loss factor or Q of stiff flexures, membranes and small liquid-filled cavities near 50-150 Hz, and 'dynamic magnifier' or dual-mass (series) harvesters compared with ONE tuned resonator of the same total mass (most papers compare with the harvester alone). Judged on: numbers with DOIs, the baseline each paper used, and an honest yes/no on whether a same-mass gain has ever been measured."
+ },
+ {
+  "key": "ermha-team-1",
+  "priority": 7,
+  "division": "reasoning",
+  "title": "ERMHA Team 1 (Electromagnetic physics): independent hypotheses",
+  "brief": "ERMHA (creator's research directive, verbatim in docs/lab/research/ermha/DIRECTIVE.md). You are Team 1, Electromagnetic physics: Faraday induction from a moving magnet, coil flux gradients, eddy currents in nearby metal, mutual inductance between neighbouring coils, and whether any electromagnetic environmental field (Schumann resonances, mains fields) can drive or be harvested by the device. Write YOUR team's hypotheses on the central question (can several independently tuned magnetic oscillators at Earth-related frequencies harvest more useful energy than one optimised oscillator of the same total moving mass?) BEFORE reading the lead's decision ledger, FEASIBILITY.md or any other team's work: the ten teams must stay independent (directive Section 11). For each hypothesis give the statement, the mechanism, a measurable prediction, what result would refute it, and published evidence with DOIs. Then read docs/lab/research/ermha/FEASIBILITY.md and say where you disagree, with numbers. Energy supplied by a shaker or stored in magnets is never harvested environmental energy. Judged on: independence, falsifiability, sources, and honest disagreement."
+ },
+ {
+  "key": "ermha-team-2",
+  "priority": 7,
+  "division": "reasoning",
+  "title": "ERMHA Team 2 (Magnetic materials and geometry): independent hypotheses",
+  "brief": "ERMHA (creator's research directive, verbatim in docs/lab/research/ermha/DIRECTIVE.md). You are Team 2, Magnetic materials and geometry: magnet grades, coercivity and temperature, demagnetisation risk when like poles are pressed together, disc versus ring versus sphere magnets, Halbach and back-iron options, and how geometry sets the magnetic restoring force. Write YOUR team's hypotheses on the central question (can several independently tuned magnetic oscillators at Earth-related frequencies harvest more useful energy than one optimised oscillator of the same total moving mass?) BEFORE reading the lead's decision ledger, FEASIBILITY.md or any other team's work: the ten teams must stay independent (directive Section 11). For each hypothesis give the statement, the mechanism, a measurable prediction, what result would refute it, and published evidence with DOIs. Then read docs/lab/research/ermha/FEASIBILITY.md and say where you disagree, with numbers. Energy supplied by a shaker or stored in magnets is never harvested environmental energy. Judged on: independence, falsifiability, sources, and honest disagreement."
+ },
+ {
+  "key": "ermha-team-3",
+  "priority": 7,
+  "division": "reasoning",
+  "title": "ERMHA Team 3 (Mechanical oscillation): independent hypotheses",
+  "brief": "ERMHA (creator's research directive, verbatim in docs/lab/research/ermha/DIRECTIVE.md). You are Team 3, Mechanical oscillation: the moving magnet as a spring-mass oscillator: guidance (sliding tube, flexures, magnetic levitation), sideways instability (Earnshaw), friction, nonlinear (hardening) magnetic springs, travel limits, end stops and gravity sag. Write YOUR team's hypotheses on the central question (can several independently tuned magnetic oscillators at Earth-related frequencies harvest more useful energy than one optimised oscillator of the same total moving mass?) BEFORE reading the lead's decision ledger, FEASIBILITY.md or any other team's work: the ten teams must stay independent (directive Section 11). For each hypothesis give the statement, the mechanism, a measurable prediction, what result would refute it, and published evidence with DOIs. Then read docs/lab/research/ermha/FEASIBILITY.md and say where you disagree, with numbers. Energy supplied by a shaker or stored in magnets is never harvested environmental energy. Judged on: independence, falsifiability, sources, and honest disagreement."
+ },
+ {
+  "key": "ermha-team-4",
+  "priority": 7,
+  "division": "reasoning",
+  "title": "ERMHA Team 4 (Resonance and frequency analysis): independent hypotheses",
+  "brief": "ERMHA (creator's research directive, verbatim in docs/lab/research/ermha/DIRECTIVE.md). You are Team 4, Resonance and frequency analysis: which frequencies real environments actually offer (with measured spectra and accelerations), bandwidth versus Q, tuning and frequency tracking, and whether many fixed frequencies or one adjustable one serves an uncertain spectrum better. Write YOUR team's hypotheses on the central question (can several independently tuned magnetic oscillators at Earth-related frequencies harvest more useful energy than one optimised oscillator of the same total moving mass?) BEFORE reading the lead's decision ledger, FEASIBILITY.md or any other team's work: the ten teams must stay independent (directive Section 11). For each hypothesis give the statement, the mechanism, a measurable prediction, what result would refute it, and published evidence with DOIs. Then read docs/lab/research/ermha/FEASIBILITY.md and say where you disagree, with numbers. Energy supplied by a shaker or stored in magnets is never harvested environmental energy. Judged on: independence, falsifiability, sources, and honest disagreement."
+ },
+ {
+  "key": "ermha-team-5",
+  "priority": 7,
+  "division": "reasoning",
+  "title": "ERMHA Team 5 (Electrical engineering): independent hypotheses",
+  "brief": "ERMHA (creator's research directive, verbatim in docs/lab/research/ermha/DIRECTIVE.md). You are Team 5, Electrical engineering: coil design, the load that maximises power, rectification and power conditioning at microwatt to milliwatt levels, losses in diodes and converters, and measuring harvested power without the meter adding or taking energy. Write YOUR team's hypotheses on the central question (can several independently tuned magnetic oscillators at Earth-related frequencies harvest more useful energy than one optimised oscillator of the same total moving mass?) BEFORE reading the lead's decision ledger, FEASIBILITY.md or any other team's work: the ten teams must stay independent (directive Section 11). For each hypothesis give the statement, the mechanism, a measurable prediction, what result would refute it, and published evidence with DOIs. Then read docs/lab/research/ermha/FEASIBILITY.md and say where you disagree, with numbers. Energy supplied by a shaker or stored in magnets is never harvested environmental energy. Judged on: independence, falsifiability, sources, and honest disagreement."
+ },
+ {
+  "key": "ermha-team-6",
+  "priority": 7,
+  "division": "reasoning",
+  "title": "ERMHA Team 6 (Vacuum engineering): independent hypotheses",
+  "brief": "ERMHA (creator's research directive, verbatim in docs/lab/research/ermha/DIRECTIVE.md). You are Team 6, Vacuum engineering: when air damping matters for a magnet in a tube (vented, sealed, close-fitting), what pressure is needed to change it (Knudsen number), seal life, outgassing, cost, and loss of convective cooling of the coil. Write YOUR team's hypotheses on the central question (can several independently tuned magnetic oscillators at Earth-related frequencies harvest more useful energy than one optimised oscillator of the same total moving mass?) BEFORE reading the lead's decision ledger, FEASIBILITY.md or any other team's work: the ten teams must stay independent (directive Section 11). For each hypothesis give the statement, the mechanism, a measurable prediction, what result would refute it, and published evidence with DOIs. Then read docs/lab/research/ermha/FEASIBILITY.md and say where you disagree, with numbers. Energy supplied by a shaker or stored in magnets is never harvested environmental energy. Judged on: independence, falsifiability, sources, and honest disagreement."
+ },
+ {
+  "key": "ermha-team-7",
+  "priority": 7,
+  "division": "reasoning",
+  "title": "ERMHA Team 7 (Computational simulation): independent hypotheses",
+  "brief": "ERMHA (creator's research directive, verbatim in docs/lab/research/ermha/DIRECTIVE.md). You are Team 7, Computational simulation: which simulations are worth running next (finite-element magnetic fields, coupled magneto-mechanical time-domain models, Monte Carlo over uncertain parameters), what each would change in the conclusions, and checks that a simulation conserves energy. Write YOUR team's hypotheses on the central question (can several independently tuned magnetic oscillators at Earth-related frequencies harvest more useful energy than one optimised oscillator of the same total moving mass?) BEFORE reading the lead's decision ledger, FEASIBILITY.md or any other team's work: the ten teams must stay independent (directive Section 11). For each hypothesis give the statement, the mechanism, a measurable prediction, what result would refute it, and published evidence with DOIs. Then read docs/lab/research/ermha/FEASIBILITY.md and say where you disagree, with numbers. Energy supplied by a shaker or stored in magnets is never harvested environmental energy. Judged on: independence, falsifiability, sources, and honest disagreement."
+ },
+ {
+  "key": "ermha-team-8",
+  "priority": 7,
+  "division": "reasoning",
+  "title": "ERMHA Team 8 (Energy optimisation): independent hypotheses",
+  "brief": "ERMHA (creator's research directive, verbatim in docs/lab/research/ermha/DIRECTIVE.md). You are Team 8, Energy optimisation: the configuration that maximises useful electrical energy per unit of energy supplied (directive Section 14) under equal input, the trade-offs against cost, size and robustness, and the theoretical ceiling for a given moving mass. Write YOUR team's hypotheses on the central question (can several independently tuned magnetic oscillators at Earth-related frequencies harvest more useful energy than one optimised oscillator of the same total moving mass?) BEFORE reading the lead's decision ledger, FEASIBILITY.md or any other team's work: the ten teams must stay independent (directive Section 11). For each hypothesis give the statement, the mechanism, a measurable prediction, what result would refute it, and published evidence with DOIs. Then read docs/lab/research/ermha/FEASIBILITY.md and say where you disagree, with numbers. Energy supplied by a shaker or stored in magnets is never harvested environmental energy. Judged on: independence, falsifiability, sources, and honest disagreement."
+ },
+ {
+  "key": "ermha-team-9",
+  "priority": 7,
+  "division": "reasoning",
+  "title": "ERMHA Team 9 (Experimental validation): independent hypotheses",
+  "brief": "ERMHA (creator's research directive, verbatim in docs/lab/research/ermha/DIRECTIVE.md). You are Team 9, Experimental validation: a safe bench prototype and test plan: shaker calibration, accelerometer and power measurement, baseline and control runs (device locked, detuned, coil open), repeated trials, uncertainty, and how to tell real harvesting from electrical pickup such as mains hum. Write YOUR team's hypotheses on the central question (can several independently tuned magnetic oscillators at Earth-related frequencies harvest more useful energy than one optimised oscillator of the same total moving mass?) BEFORE reading the lead's decision ledger, FEASIBILITY.md or any other team's work: the ten teams must stay independent (directive Section 11). For each hypothesis give the statement, the mechanism, a measurable prediction, what result would refute it, and published evidence with DOIs. Then read docs/lab/research/ermha/FEASIBILITY.md and say where you disagree, with numbers. Energy supplied by a shaker or stored in magnets is never harvested environmental energy. Judged on: independence, falsifiability, sources, and honest disagreement."
+ },
+ {
+  "key": "ermha-team-10",
+  "priority": 8,
+  "division": "reasoning",
+  "title": "ERMHA Team 10 (Independent scientific criticism): try to break the first pass",
+  "brief": "ERMHA (creator's research directive, verbatim in docs/lab/research/ermha/DIRECTIVE.md). You are Team 10, Independent scientific criticism. Read docs/lab/research/ermha/FEASIBILITY.md, the model lab/ermha/model.py and the raw results docs/lab/research/ermha/results/first-pass.json, then try to break them: wrong equations, unfair comparisons (was every configuration given the same input and the same total moving mass?), assumptions that favour one answer, missing mechanisms that could let an array beat one oscillator (nonlinear springs, impacts, frequency up-conversion, non-stationary spectra), and claims labelled verified that are not. Also check the opposite bias: places where the report dismisses the creator's idea without examining its evidence (directive Section 11). Give each objection a test that would settle it. Judged on: specific, checkable objections with numbers and DOIs, not general doubt."
  }
 ]
