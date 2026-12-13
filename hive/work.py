@@ -255,18 +255,44 @@ def _coordinated(task: dict, order: list, user: str, *, ledger=None, cooldown: P
     return ranked
 
 
+def known(task: dict, ledger) -> str:
+    """What the hive already knows about the task (its permanent memory, hive/archive.py) and what the internet says,
+    looked up once per task and kept with it, so every round and reviewer sees the same material."""
+    if ledger is None:
+        return ""
+    from . import archive
+    if "memory" not in task:
+        task["memory"] = archive.context_block(f"{task['title']}\n{task['brief'][:1500]}", ledger, k=5, width=500,
+                                               exclude=(task.get("ledger_id"),))
+        try:
+            web = archive.web_brief(task["title"], ledger)
+            task["web"] = web["text"] if web["sources"] else ""
+        except Exception:   # noqa: BLE001 - the task goes ahead without it
+            task["web"] = ""
+    out = f"\n\nWHAT THE HIVE ALREADY KNOWS (its permanent memory; check before relying on it):\n{task['memory']}"
+    if task.get("web"):
+        out += f"\n\nFROM THE INTERNET (looked up for this task; weigh each source, cite what you use):\n{task['web']}"
+    return out
+
+
 def do_text_task(task: dict, ms: list[dv.Member], *, ledger=None, cooldown: Path = COOLDOWN,
-                 coordinate: bool = False) -> dict:
+                 coordinate: bool = False, deadline: float | None = None) -> dict:
+    """Write the work, then run the review chain. Past `deadline` the chain stops between reviews and the task is
+    left "in_review" with what is done; the next run carries on from the next reviewer (13 Dec 2026: one task's
+    reviews ran 14 minutes, past the runner's time limit, and the pass was stopped before it saved its ledger)."""
     div = task["division"]
     ms = [m for m in ms if runnable(m)]
-    user = f"TASK: {task['title']}\n\n{task['brief']}"
+    user = f"TASK: {task['title']}\n\n{task['brief']}" + known(task, ledger)
     rnd = task.get("round", 1)
     if task.get("feedback"):   # sent back: the same author revises first, with the final reviewers' list
         user += (f"\n\nYOUR PREVIOUS VERSION:\n{task['previous']}\n\nREQUIRED CHANGES FROM THE FINAL REVIEW "
                  f"(Claude and Manus):\n{task['feedback'][-1]}\n\nHand in the complete revised work.")
     tried = {a["member"] for a in task["attempts"] if a.get("round", 1) == rnd}
-    order = fits(dv.roster(available(ms, cooldown))[div], WORK_SYSTEM + user, 6000)
-    if task.get("feedback") and task.get("previous_by"):
+    resumed = task.get("state") == "in_review" and task.get("work") and task.get("chain")
+    order = [] if resumed else fits(dv.roster(available(ms, cooldown))[div], WORK_SYSTEM + user, 6000)
+    if resumed:
+        pass
+    elif task.get("feedback") and task.get("previous_by"):
         order = sorted(order, key=lambda m: m.name != task["previous_by"])
     elif coordinate and order:   # the two compute coordinators plan who does it and whether to split (hive/dispatch.py)
         order = _coordinated(task, order, user, ledger=ledger, cooldown=cooldown)
@@ -283,13 +309,21 @@ def do_text_task(task: dict, ms: list[dv.Member], *, ledger=None, cooldown: Path
         if task.get("state") != "in_review":
             task["state"] = "waiting_for_quota" if task["attempts"] else "no_member"
             return task
-    chain = dv.review_chain(div, task["author"], available(ms, cooldown))
-    task["chain"] = chain
+    if not resumed:
+        task["chain"] = dv.review_chain(div, task["author"], available(ms, cooldown))
+        task["current"], task["current_by"] = task["work"], task["author"]
+    chain = task["chain"]
     by = {m.name: m for m in ms}
-    current, current_by = task["work"], task["author"]
+    current, current_by = task.get("current", task["work"]), task.get("current_by", task["author"])
+    done = {(r["stage"], r["reviewer"]) for r in task["reviews"] if r.get("round", 1) == rnd}
     for stage_name in ("peers", "checkers", "open_floor"):
         names = chain[stage_name] if stage_name != "open_floor" else [chain["open_floor"]] if chain["open_floor"] else []
         for name in names:
+            if (stage_name, name) in done or name not in by:
+                continue
+            if deadline is not None and NOW() > deadline:   # out of time: carry on next run
+                task.update(state="in_review", current=current, current_by=current_by)
+                return task
             text, err = ask(by[name], reviewer_system(), f"{user}\n\nWORK BY {current_by}:\n{current}", ledger=ledger,
                             cooldown=cooldown)
             if not text:
@@ -300,7 +334,10 @@ def do_text_task(task: dict, ms: list[dv.Member], *, ledger=None, cooldown: Path
                 current, current_by, r["replaced_work"] = r["improved"], name, True
             r.pop("improved")
             task["reviews"].append(r)
+            task.update(current=current, current_by=current_by)
     task.update(final=current, final_by=current_by, state="awaiting_approval")
+    for k in ("current", "current_by"):
+        task.pop(k, None)
     return task
 
 
@@ -350,7 +387,7 @@ def run(*, ledger=None, store: Path = STORE, cooldown: Path = COOLDOWN, ms: list
     for task in sorted(tasks(store), key=lambda t: (-t.get("priority", 5), t["id"])):
         if len(done) >= max_tasks or NOW() - t0 > max_seconds:
             break
-        if task["state"] not in ("open", "waiting_for_quota"):
+        if task["state"] not in ("open", "waiting_for_quota", "in_review"):
             continue
         task = anchor(task, ledger=ledger, store=store)
         if not available(ms, cooldown):
@@ -359,7 +396,7 @@ def run(*, ledger=None, store: Path = STORE, cooldown: Path = COOLDOWN, ms: list
         if div == "code":
             task = do_code_task(task, ms, ledger=ledger, cooldown=cooldown)
         elif div in TEXT_DIVISIONS or div == "vision" and not task["files"]:
-            task = do_text_task(task, ms, ledger=ledger, cooldown=cooldown,
+            task = do_text_task(task, ms, ledger=ledger, cooldown=cooldown, deadline=t0 + max_seconds,
                                 coordinate=store == STORE if coordinate is None else coordinate)
         else:
             task["state"] = "waiting_for_kaggle"

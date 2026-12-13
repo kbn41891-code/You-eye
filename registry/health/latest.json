@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T21:57:36Z",
+ "updated": "2026-12-13T01:54:48Z",
  "probe": {
   "container": "ok",
   "hf-datasets": "ok",
@@ -48,13 +48,19 @@
     },
     {
      "id": "lab-002",
+     "status": "broken",
+     "sessions": 1,
+     "call": "broken: the merged model's answers were unreadable while its parents' were fine; trial stopped (no point testing it for five days)"
+    },
+    {
+     "id": "lab-003",
      "status": "on trial",
      "sessions": 0,
-     "call": "on trial (0 of 5 sessions, 0 days so far)"
+     "call": null
     }
    ],
-   "pending_job": "youeye-lab-002-s2",
-   "pending_hours": 2.8
+   "pending_job": "youeye-lab-003-s1",
+   "pending_hours": 1.7
   },
   "tryouts": {
    "queue": 30,
@@ -64,7 +70,7 @@
   "tests": {
    "runs": 4,
    "last": "2026-12-12T20:54:20Z",
-   "hours_since": 1.1,
+   "hours_since": 5.0,
    "overall": [
     73.0,
     78.0,
@@ -84,35 +90,36 @@
   }
  },
  "research": {
-  "screened_total": 45,
-  "screened_24h": 44,
+  "screened_total": 47,
+  "screened_24h": 46,
   "best_24h": 7.0,
   "best_ever": 7.0,
-  "last": "2026-12-12T21:57:36Z",
-  "topics": 44,
+  "last": "2026-12-13T01:54:48Z",
+  "topics": 56,
   "topics_grown": 0,
   "discoveries": 0
  },
  "experimental": {
-  "models": 30,
-  "questions": 17,
-  "measurements": 0
+  "models": 38,
+  "questions": 20,
+  "measurements": 3
  },
  "resources": {
   "gpu_hours_left": 24.26,
   "gpu_refresh": "2026-12-12T00:00:00Z",
   "gpu_checked": "2026-12-11T04:18:16Z",
-  "storage_gb": 0.261,
+  "storage_gb": 0.273,
   "storage_safe_gb": 100,
-  "runner_minutes_month": 172.0,
-  "runner_runs_month": 19,
-  "runner_last": "2026-12-12T20:29:56Z",
-  "runner_last_outcome": "ok"
+  "runner_minutes_month": 200.0,
+  "runner_runs_month": 21,
+  "runner_last": "2026-12-13T00:51:46Z",
+  "runner_last_outcome": "failed: LedgerError: ref 890 does not exist"
  },
  "work": {
-  "approved": 28,
-  "awaiting_approval": 1,
-  "open": 7
+  "approved": 29,
+  "awaiting_approval": 6,
+  "in_review": 1,
+  "open": 6
  },
  "problems": [
   "Add KAGGLE_API_TOKEN to GitHub",

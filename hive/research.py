@@ -5,8 +5,9 @@ Tools, all free and keyless:
   OPEN: <url>            read any public web page (read-only GET, text only, trimmed)
   RUN_JS: <code>         run a short JavaScript snippet in Node (10 s limit, temporary folder, no file-system access
                          outside it) with internet access through a gatekeeper
-  LOOKUP: <query>        the hive's knowledge base (memory/knowledge.py): every debate, every AI's answer and note,
-                         decisions, failures, fixes, code, docs and session work, each hit with its author
+  LOOKUP: <query>        the hive's permanent memory (hive/archive.py: every chat since the app began, every debate,
+                         every AI's answer and note, decisions, failures, internet lookups) and the knowledge base
+                         (memory/knowledge.py: code, docs and session work), each hit with its author
 
 Full internet, with one boundary: KEYED_HOSTS. This machine's network proxy attaches the creator's account keys to
 requests for those hosts, so research can never reach them (a page could otherwise trick the apprentice into using
@@ -58,7 +59,8 @@ SCHOLAR: <short query>           (scientific literature: arXiv, OpenAlex, Crossr
                                   peer-review status and retractions)
 COMPOUND: <chemical name>        (PubChem: formula, molar mass, structure)
 OPEN: <any web page url>
-LOOKUP: <query>                  (the hive's own knowledge base: past debates, decisions, failures, code, docs, work)
+LOOKUP: <query>                  (the hive's permanent memory: every chat since the app began, past debates, decisions,
+                                  failures, internet lookups, code, docs, work)
 RUN_JS:
 <a short JavaScript snippet that prints with console.log>
 NOTE: <your final note: a factual error you can show, a missed weakness or risk, a better idea, or a check to run;
@@ -116,15 +118,20 @@ def search(query: str, n: int = 3) -> list[dict]:
                             "snippet": f"{it.get('points', 0)} points, {it.get('num_comments', 0)} comments"})
     except Exception:
         pass
+    return out + wikipedia(query, 2)
+
+
+def wikipedia(query: str, n: int = 2) -> list[dict]:
+    """Wikipedia articles matching the query, each with its search snippet."""
+    q = urllib.parse.quote(query[:200])
     try:
-        for it in json.loads(_get(f"https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch={q}"
-                                  f"&format=json&srlimit=2"))["query"]["search"]:
-            out.append({"source": "Wikipedia", "title": it["title"],
-                        "url": "https://en.wikipedia.org/wiki/" + urllib.parse.quote(it["title"].replace(" ", "_")),
-                        "snippet": _text(it.get("snippet", ""))[:300]})
+        return [{"source": "Wikipedia", "title": it["title"],
+                 "url": "https://en.wikipedia.org/wiki/" + urllib.parse.quote(it["title"].replace(" ", "_")),
+                 "snippet": _text(it.get("snippet", ""))[:300]}
+                for it in json.loads(_get(f"https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch={q}"
+                                          f"&format=json&srlimit={int(n)}"))["query"]["search"]]
     except Exception:
-        pass
-    return out
+        return []
 
 
 def scholar(query: str, n: int = 4) -> list[dict]:
@@ -316,16 +323,31 @@ _MEM = None
 
 
 def lookup(query: str, k: int = 5) -> str:
-    """Search the hive's knowledge base (keyword + meaning); every hit names its source and author."""
+    """Search the hive's memory: the permanent record of everything since the app was created (hive/archive.py:
+    every chat, debate, decision, note, failure and internet lookup), then the knowledge base of docs and code
+    (keyword + meaning). Every hit names its source and author."""
     global _MEM
+    out = []
+    try:
+        from memory.ledger import default_ledger
+
+        from . import archive
+        led = default_ledger()
+        try:
+            out += [f"- {archive.label(h)}: {h['text'][:400]}" for h in archive.recall(query, k, ledger=led)]
+        finally:
+            led.close()
+    except Exception as e:  # noqa: BLE001 - reported, not hidden
+        out.append(f"(permanent record unavailable: {type(e).__name__}: {str(e)[:120]})")
     try:
         if _MEM is None:
             from memory import Memory, default_embedder
             _MEM = Memory(ROOT / ".memory", default_embedder())
         hits = _MEM.search(query, k, principal="research")
+        out += [f"- [{h.name} v{h.version}, by {h.agent}] {h.text[:400]}" for h in hits]
     except Exception as e:  # the knowledge base being unavailable is reported, not hidden
-        return f"knowledge base unavailable: {type(e).__name__}: {str(e)[:200]}"
-    return "\n".join(f"- [{h.name} v{h.version}, by {h.agent}] {h.text[:400]}" for h in hits) or "no results"
+        out.append(f"(knowledge base unavailable: {type(e).__name__}: {str(e)[:200]})")
+    return "\n".join(out) or "no results"
 
 
 def parse(reply: str) -> tuple[str, str]:
