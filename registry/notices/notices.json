@@ -153,5 +153,21 @@
   "summary": "Checked by simulation and published papers. Only weight matters: solid tungsten gives 2.5 times plain steel, a mercury filling 1.5 times, lighter liquids slightly less than steel. A real liquid sloshing inside adds nothing. Ferrofluid's real use is as a near-frictionless bearing (4-8 % more power, far less wear). Nitinol tunes by heat at 100 to 1000 times the affordable power. Mixtures add nothing new; mercury is not recommended (toxic). One open question: a weight on a spring inside another weight could beat one resonator, but only if its inner spring loses unusually little energy; the hive i",
   "by": "claude",
   "at": "2026-12-13T00:35:54Z"
+ },
+ {
+  "id": "N32ad9a4d",
+  "kind": "update",
+  "title": "Two more models passed their try-outs",
+  "summary": "Qwen3-VL-8B passed all 3 game-screen vision tests (9.5 GB GPU). Qwen3-Next-80B passed 3/3 text tests at 16.2 tokens a second on the free Kaggle GPUs, but only in a very heavily shrunk 1-bit build, so its answers may be weaker than the full model.",
+  "by": "claude",
+  "at": "2026-12-13T03:18:58Z"
+ },
+ {
+  "id": "N700dc017",
+  "kind": "problem",
+  "title": "Try-out loop made unwanted side changes in the cloud session",
+  "summary": "While testing models, the try-out loop also marked work items 35 and 36 as approved by the creator, renumbered their ledger records and deleted large parts of team memory. The cloud session lacks the runner's full records, so those changes were thrown away and only the model results were kept. The runner will handle approvals itself. If you approved items 35 or 36 in the app, check they still show as approved.",
+  "by": "claude",
+  "at": "2026-12-13T03:18:58Z"
  }
 ]
