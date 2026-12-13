@@ -161,7 +161,7 @@ def test_council_agrees_and_the_creator_gets_every_finding(led):
     assert "frame-rate check is the key point" in final.body and "I checked the frame-rate claim" in final.body
     CC.notify(led)
     n = [x for x in notices.load() if x.get("key") == f"council-case-{cid}"][0]
-    assert n["kind"] == "update" and "Claude and Manus agreed" in n["summary"]
+    assert n["kind"] == "update" and "Claude approved; Manus approved" in n["summary"]
 
 
 def test_split_council_goes_to_the_creator_after_a_second_round(led):
@@ -217,3 +217,91 @@ def test_a_council_of_one_settles_on_its_own_review(led):
         CC.manus_step(led, fm, off=set())
     st = CC.state(led, cid)
     assert st["state"] == "settled" and "add a caveat" in CC.findings(st)
+
+
+# ---- Manus review #4 -------------------------------------------------------------------------------------------
+
+def test_an_observer_that_speaks_at_two_moments_still_lands_and_reaches_the_vote(led):
+    """The most diligent observers must not be penalised: a note spanning two moments is judged without its markers."""
+    prompts = []
+    led.grant_seat("trainee", "observer", "test")
+    synth = ScriptedProvider("synth", lambda r, s, u: "We recommend 2D. Check the frame rate on old phones before "
+                             "choosing the engine, and measure battery drain during long play sessions.\nUSED: Mind 1, O1")
+    c = Council([seat("a", prompts), seat("b", prompts)], synth, debate_rounds=3,
+                observers=[observer("trainee", ("Check the frame rate on old phones before choosing the engine.",
+                                                 "Measure battery drain during long play sessions."), prompts)],
+                ledger=led, staged=True, council=("claude",))
+    t = c.ask("2D or 3D?")
+    info = t.observers["trainee"]
+    assert info["moments"] == [1, 2] and "[observer moment 2]" in info["note"]
+    assert info["promotion"]["result"] == "seat"
+
+
+def test_the_observer_loop_bound_is_recorded_never_silent(led):
+    prompts = []
+    led.grant_seat("trainee", "observer", "test")
+    c = Council([seat("a", prompts), seat("b", prompts)], SYNTH, debate_rounds=3,
+                observers=[observer("trainee", [f"New risk number {i}: check the cache on old phones." for i in range(9)],
+                                    prompts)], ledger=led, staged=True, council=("claude",), observer_cycles=2)
+    t = c.ask("2D or 3D?")
+    assert t.stages[-2]["stage"] == "observer moments stopped" or any(
+        s["stage"] == "observer moments stopped" for s in t.stages)
+    assert "observer moments stopped" in CC.state(led, t.case)["material"]
+
+
+def test_a_note_that_moved_no_seat_is_not_described_as_reopening_the_debate(led):
+    prompts = []
+    ask(led, prompts, move=False)
+    vote_prompts = [u for n, s, u in prompts if "earned a full seat" in s]
+    assert vote_prompts and all("did NOT move any seat" in u for u in vote_prompts)
+
+
+def test_a_tank_sized_case_keeps_the_findings_and_says_what_was_cut(led):
+    """Findings, reviews and the seat vote come before the long transcript, so a cut never takes them."""
+    long = "x" * 9000
+    prompts = []
+    led.grant_seat("trainee", "observer", "test")
+
+    def big(name):
+        def script(role, system, user):
+            prompts.append((name, system, user))
+            if "earned a full seat" in system:
+                return "VOTE: seat"
+            if "debate between independent minds" in system:
+                if "--- O1 ---" in user and "DEBATE ROUND 1." in user:
+                    return f"{long}\nO1: endorse - real\nCHANGED: yes\nVERDICT: agree"
+                return f"{long}\nCHANGED: yes\nVERDICT: disagree"
+            return f"{name}: {long}"
+        return (name, ScriptedProvider(name, script))
+    c = Council([big(n) for n in "abcd"], SYNTH, debate_rounds=5,
+                observers=[observer("trainee", ("Check the frame rate on old phones before choosing the engine.",),
+                                    prompts)], ledger=led, staged=True, council=("claude",))
+    t = c.ask("2D or 3D?")
+    st = CC.state(led, t.case)
+    assert len(st["material"]) < CC.MAX_MATERIAL + 400
+    for piece in ("observer trainee", "SEATS' REVIEWS", "SEAT VOTE", "USED"):
+        assert piece in st["material"], piece
+    assert "is cut here" in st["material"] and len(st["full_material"]) > CC.MAX_MATERIAL
+    assert st["full_material"].count("DEBATE ROUND") > st["material"].count("DEBATE ROUND")
+
+
+def test_a_case_whose_settling_was_never_written_is_recovered_and_reaches_the_phone(led):
+    cid = ask(led, [], council=("claude",)).case
+    led.add("note", f"Council case #{cid}: claude round 1: approve", body="Fine.", division="think_tank",
+            actor="claude", actor_type="ai", refs=[cid],
+            data={"council_case_ref": cid, "step": "review", "who": "claude", "round": 1, "verdict": "approve"})
+    assert CC.state(led, cid)["state"] == "ready_to_settle"   # the review landed, the settling did not
+    CC.notify(led)
+    assert CC.state(led, cid)["state"] == "settled"
+    assert [x for x in notices.load() if x.get("key") == f"council-case-{cid}"]
+
+
+def test_a_one_member_council_never_claims_an_agreement(led):
+    cid = ask(led, [], council=("claude",)).case
+    CC.review(led, cid, "claude", "approve", "Looks right.")
+    CC.notify(led)
+    CC.notify(led)                                              # twice: still one notice
+    ns = [x for x in notices.load() if x.get("key") == f"council-case-{cid}"]
+    assert len(ns) == 1
+    assert "agreed" not in ns[0]["summary"] and "Claude approved" in ns[0]["summary"]
+    assert "Manus" not in ns[0]["summary"]

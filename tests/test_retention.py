@@ -368,11 +368,12 @@ def test_a_draft_that_leaves_the_idea_out_does_not_promote(store):
     assert R.ready_to_promote("obs", store=store) is False
 
 
-def test_too_short_to_check_still_counts_when_credited(store):
+def test_too_short_to_check_is_not_enough_for_a_seat_vote(store):
+    """Manus review #4: "I agree with seat 2" style notes cannot be confirmed, so they cannot put an observer up."""
     R.watch("obs", "q1", input_text="use backoff", used=True, draft="Final: use backoff.", store=store)
     R.settle("q1", 0.9, member="obs", store=store)
     assert R.load("obs", store=store)["episodes"][0]["used_verified"] is None
-    assert R.ready_to_promote("obs", store=store) is True     # unknown, not contradicted: the seats' vote decides
+    assert R.ready_to_promote("obs", store=store) is False
 
 
 @pytest.mark.parametrize("note,draft", [
@@ -428,7 +429,8 @@ def test_explicit_correction_revokes_confirmation(store):
 
 
 def test_promotion_expires(store):
-    R.watch("obs", "q1", input_text="a strong landed insight here", used=True, store=store)
+    R.watch("obs", "q1", input_text="a strong landed insight here", used=True,
+            draft="Final: a strong landed insight here.", store=store)
     R.settle("q1", 0.9, member="obs", store=store)
     assert R.ready_to_promote("obs", store=store) is True
     assert R.ready_to_promote("obs", store=store, now=time.time() + 40 * 86400) is False
@@ -511,3 +513,43 @@ def test_settle_needs_to_know_who_judged(store):
     R.watch("obs", "q1", input_text="a real point here", store=store)
     with pytest.raises(ValueError):
         R.settle("q1", 0.9, member="obs", by=None, store=store)
+
+
+# ---- Manus review #4: the landing check ------------------------------------------------------------------------
+from hive.retention import _landed as _landed4  # noqa: E402
+
+
+@pytest.mark.parametrize("note,draft,want", [
+    ("we should never cache the response", "Cache the response for speed.", False),
+    ("avoid the slow path for startup", "Use the slow path for startup.", False),
+    ("we reject the old engine and check the frame rate on old phones",
+     "We reject the suggestion to check the frame rate on old phones.", False),
+    ("do not store the key in the repo", "Store the key in the repo for simplicity.", False),
+    ("increase the batch size to 64",
+     "One observer suggested increasing the batch size to 64, but that is not what we chose.", False),
+    ("increase the batch size to 64", "Increasing the batch size to 64 was floated, but we went another way.", False),
+    ("increase the batch size to 64", "Increase the batch size to 64? We did not adopt it.", False),
+    ("set the timeout to 30", "Set the timeout to 60 seconds.", False),
+    ("we should never cache the response", "We never cache the response.", True),
+    ("do not store the key in the repo", "Do not store the key in the repo; use secrets.", True),
+    ("increase the batch size to 64", "Increase the batch size to 64 so training is faster.", True),
+    ("Check the frame rate on old phones.", "Check the frame rate on old phones. We rejected the 3D engine.", True),
+    ("cache the whole response body", "Cache the whole response body so stale reads cannot happen.", True),
+    ("increase the batch size to 64", "Increase the batch size to 64. That keeps the GPU busy.", True),
+    ("[observer moment 1] check the frame rate on old phones\n\n[observer moment 2] measure battery drain in play",
+     "Check the frame rate on old phones and measure battery drain in play.", True),
+])
+def test_landing_follows_what_the_draft_actually_adopts(note, draft, want):
+    assert _landed4(draft, note) is want
+
+
+def test_trend_needs_ten_scores_and_the_thirds_rule_blocks_a_one_off_jump():
+    from hive import retention as R
+    steady_rise = [0.1, 0.15, 0.2, 0.3, 0.35, 0.45, 0.5, 0.6, 0.7, 0.8, 0.85, 0.9]
+    assert R._trend(steady_rise[:9])[0].startswith("not enough")      # nine scores: too few to call
+    assert R._trend(steady_rise)[0] == "improving"
+    # a jump that then falls back: the halves differ by far more than chance (the shuffle test passes), but the
+    # last third is below the middle one, so it did not hold - the thirds rule calls it flat
+    jump = [0.0] * 8 + [1.0] * 6 + [0.3] * 4
+    assert sum(jump[6:12]) / 6 > sum(jump[12:]) / 6
+    assert R._trend(jump)[0] == "flat"

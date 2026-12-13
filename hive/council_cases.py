@@ -54,7 +54,7 @@ def _steps(led, cid: int) -> list:
 def state(led, cid: int) -> dict:
     """Everything about one case, replayed from the ledger: its members, every review and where it stands."""
     e = led.get(cid)
-    d = e.data or {}
+    d = (e.data or {}) if e is not None else {}
     if d.get("council_case") is not True:
         raise KeyError(f"#{cid} is not a council case")
     council = [m for m in d.get("council", []) if m in MEMBERS]
@@ -71,7 +71,8 @@ def state(led, cid: int) -> dict:
         elif sd.get("step") == "creator":
             decision = {"decision": s.body, "entry": s.id}
     st = {"id": cid, "question": d.get("question", ""), "question_entry": d.get("question_entry"), "council": council,
-          "draft": d.get("draft", ""), "material": e.body, "reviews": reviews, "manus_started": started,
+          "draft": d.get("draft", ""), "material": e.body, "full_material": d.get("full_material") or e.body,
+          "reviews": reviews, "manus_started": started,
           "outcome": outcome, "creator": decision}
     st["state"], st["round"] = _where(st)
     return st
@@ -110,29 +111,37 @@ def open_case(led, question_entry: int, turn, labels: dict, olabels: dict, counc
     council = [m for m in council if m in MEMBERS]
     if not council:
         return None
+    # What the council must see comes first (the draft, how it was reached, every observer finding, the seats'
+    # reviews and vote); the long debate transcript comes last, so any cut falls on the transcript first.
     parts = [f"QUESTION:\n{turn.question}", f"THE SEATS' FINAL DRAFT:\n{turn.answer}",
+             "INPUT THE DRAFT CREDITS (USED): " + (", ".join(turn.used) if turn.used else "none"),
              "HOW IT WAS REACHED:\n" + "\n".join(f"- {s['stage']}: " + ", ".join(f"{k} {v}" for k, v in s.items() if k != "stage")
                                                  for s in turn.stages)]
+    for o, info in turn.observers.items():
+        rv = "\n".join(f"  - {m}: {r}" for m, r in info.get("reviews", {}).items()) or "  (not reviewed)"
+        pv = info.get("promotion")
+        vote = ""
+        if pv:
+            vote = (f"\nSEAT VOTE: {pv['for']} for, {pv['against']} against -> {pv['result']}\nTHE SEATS' DISCUSSION:\n"
+                    + "\n".join(f"  - {m} ({pv['votes'].get(m, 'no vote')}): {v[:1500]}" for m, v in pv.get("discussion", {}).items()))
+        parts.append(f"[{olabels.get(o, o)} = observer {o}] INPUT (used in the draft: {info.get('used')}):\n{info['note']}\n"
+                     f"SEATS' REVIEWS:\n{rv}" + vote)
+    if turn.failed:
+        parts.append("NOT ANSWERING: " + "; ".join(f"{k}: {v}" for k, v in turn.failed.items()))
     for name, first in turn.minds.items():
         parts.append(f"[{labels.get(name, name)} = {name}] FIRST ANSWER:\n{first}")
     for i, rnd in enumerate(turn.rounds, 1):
         for name, said in rnd.items():
             parts.append(f"[{labels.get(name, name)}] DEBATE ROUND {i}:\n{said}")
-    for o, info in turn.observers.items():
-        rv = "\n".join(f"  - {m}: {r}" for m, r in info.get("reviews", {}).items()) or "  (not reviewed)"
-        pv = info.get("promotion")
-        parts.append(f"[{olabels.get(o, o)} = observer {o}] INPUT (used in the draft: {info.get('used')}):\n{info['note']}\n"
-                     f"SEATS' REVIEWS:\n{rv}" + (f"\nSEAT VOTE: {pv['for']} for, {pv['against']} against -> {pv['result']}"
-                                                 if pv else ""))
-    if turn.failed:
-        parts.append("NOT ANSWERING: " + "; ".join(f"{k}: {v}" for k, v in turn.failed.items()))
-    body = "\n\n".join(parts)
-    if len(body) > MAX_MATERIAL:   # never silently: the full record stays in the question's ledger entry
-        body = body[:MAX_MATERIAL] + f"\n\n[... {len(body) - MAX_MATERIAL} more characters in ledger entry #{question_entry}]"
+    body = full = "\n\n".join(parts)
+    if len(body) > MAX_MATERIAL:   # never silently: say what was cut; the whole text is kept with this case
+        body = (body[:MAX_MATERIAL] + f"\n\n[... the rest of the debate transcript ({len(full) - MAX_MATERIAL} more "
+                "characters) is cut here; the whole material is kept in this case's record under 'full_material']")
     e = led.add("evidence", f"Council case: {turn.question[:120]}", body=body, division="think_tank",
                 actor="hive.council", actor_type="system", refs=[question_entry],
                 data={"council_case": True, "question_entry": question_entry, "question": turn.question[:4000],
-                      "draft": turn.answer, "council": council})
+                      "draft": turn.answer, "council": council,
+                      **({"full_material": full} if body != full else {})})
     return e.id
 
 
@@ -187,6 +196,30 @@ def settle(led, cid: int) -> dict:
     return state(led, cid)
 
 
+def settle_ready(led) -> list[int]:
+    """Recovery: settle every case whose reviews are all in but whose settling never got written (a failed write
+    after the last review). Without this such a case would sit unseen forever: nobody is waiting to review it."""
+    done = []
+    for c in cases(led, "ready_to_settle"):
+        if settle(led, c["id"])["state"] != "ready_to_settle":
+            done.append(c["id"])
+    return done
+
+
+_DID = {"approve": "approved", "changes": "changed it", "deny": "turned it down"}
+
+
+def who_said(st) -> str:
+    """Who actually reviewed the case and what each said: never a claim of agreement that did not happen."""
+    said = [f"{r['who'].capitalize()} {_DID.get(r['verdict'], r['verdict'])}"
+            for r in (_last(st, m) for m in st["council"]) if r]
+    if not said:
+        return "Nobody on the council reviewed it"
+    missing = [m.capitalize() for m in st["council"] if not _last(st, m)]
+    return ("Reviewed by the council: " + "; ".join(said) + "."
+            + (f" Not reviewed by {', '.join(missing)}." if missing else ""))
+
+
 def decide(led, cid: int, decision: str) -> dict:
     """The creator's decision on an escalated case (relayed by a Claude session from the chat, or the app)."""
     st = state(led, cid)
@@ -219,10 +252,11 @@ def manus_step(led, manus=None, *, off: set | None = None) -> list[dict]:
     without Manus: if it cannot run (its free daily share is used, switched off, no key) the case stays waiting."""
     from . import switches
     off = switches.off_set() | set(off or ())
-    out = []
+    out = [{"case": i, "status": "settled (its last review was in but the settling had not been written)"}
+           for i in settle_ready(led)]
     waiting = cases(led, "waiting_for_manus")
     if not waiting or "manus/max" in off or "manus" in off:
-        return [{"case": c["id"], "status": "waiting (Manus switched off)"} for c in waiting]
+        return out + [{"case": c["id"], "status": "waiting (Manus switched off)"} for c in waiting]
     if manus is None:
         from .manus import Manus
         manus = Manus(ledger=led)
@@ -267,15 +301,15 @@ def notify(led, *, owner: str = "claude") -> list[str]:
     """Settled answers (blue) and split councils (yellow, for the creator to decide) into the app's notices.
     owner "hive" when the runner calls it (its own file), "claude" from a Claude session (CLAUDE.md rule 6)."""
     from . import notices
+    settle_ready(led)   # a case whose settling was never written is settled now, not left unseen
     done, have = [], {n.get("key") for n in notices.all_notices()}
     for c in cases(led):
-        if owner == "hive" and f"council-case-{c['id']}" in have and c["state"] in ("settled", "escalated"):
-            continue   # a Claude session already told the creator (one notice per case in the app)
+        if f"council-case-{c['id']}" in have and c["state"] in ("settled", "escalated"):
+            continue   # the creator has already been told (one notice per case in the app)
         q = re.sub(r"\s+", " ", c["question"])[:80]
         if c["state"] == "settled":
-            who = " and ".join(m.capitalize() for m in c["council"])
             n = notices.add("update", f"Council answer: {q}",
-                            f"{who} {'agreed' if len(c['council']) > 1 else 'reviewed it'} (case #{c['id']}). {_final_answer(c)[:420]}",
+                            f"{who_said(c)} (case #{c['id']}) {_final_answer(c)[:420]}",
                             by="hive", key=f"council-case-{c['id']}", owner=owner)
         elif c["state"] == "decided_by_creator":   # the creator's call is in: the yellow card goes away
             key = f"council-case-{c['id']}"
@@ -313,6 +347,7 @@ def main(argv=None) -> int:
     r.add_argument("--notes", required=True); r.add_argument("--answer-file")
     sub.add_parser("manus")
     sub.add_parser("notify")
+    sub.add_parser("settle", help="settle any case whose reviews are all in (recovery after a failed write)")
     d = sub.add_parser("decide"); d.add_argument("id", type=int); d.add_argument("decision")
     a = ap.parse_args(argv)
     from memory.ledger import default_ledger
@@ -321,17 +356,22 @@ def main(argv=None) -> int:
         if a.cmd == "show":
             st = state(led, a.id)
             print(json.dumps({k: v for k, v in st.items() if k != "material"}, indent=1, default=str))
-            print("\n" + st["material"])
+            print("\n" + st["full_material"])
         elif a.cmd == "review":
             ans = Path(a.answer_file).read_text() if a.answer_file else None
             print(json.dumps(review(led, a.id, "claude", a.verdict, a.notes, ans)["state"]))
         elif a.cmd == "manus":
             print(json.dumps(manus_step(led), indent=1))
+        elif a.cmd == "settle":
+            print(json.dumps(settle_ready(led)))
         elif a.cmd == "notify":
             print(json.dumps(notify(led)))
         elif a.cmd == "decide":
             print(json.dumps(decide(led, a.id, a.decision)["state"]))
         else:
+            fixed = settle_ready(led)
+            if fixed:
+                print(f"settled {fixed}: their reviews were in but the settling had not been written")
             for c in cases(led):
                 if c["state"] not in ("settled", "decided_by_creator"):
                     print(f"#{c['id']} {c['state']} (round {c['round']}): {c['question'][:100]}")

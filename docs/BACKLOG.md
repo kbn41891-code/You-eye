@@ -82,6 +82,10 @@ checked it.
    plus everything the creator asked that day goes to Manus (free credits only); Manus checks it, says what is wrong
    or was left out, and writes the fixes; Claude applies them (Manus has no write access to the repo), runs the
    tests, and documents the audit and what was done about each point in `docs/audits/`, with a notice in the app.
+   **Status 2026-12-13: built (`hive/claude_audit.py`) and scheduled** — a fresh Claude session at 12:47 and 20:47
+   Central every day runs it end to end (start/collect, apply fixes, full suite, push, `answer`, council cases).
+   Uses the creator's Claude plan for those two sessions and Manus credits for the audits. Review #4 (done by hand
+   before the schedule existed) and every point's answer: `docs/audits/2026-12-13-review4-manus.md`.
 
 0. **Redo every notice / decision screen in the app (creator, 2026-12-13).** "Every one of the colored notification
    tabs when you click on them, that interface is very confusing and messy ... it's not even clear every time what

@@ -88,8 +88,8 @@ useful: a detail, risk, error or check none of them has covered. If it is useful
 Repeating or agreeing with a seat adds nothing: then reply exactly NOTHING TO ADD."""
 
 PROMOTION_SYSTEM = MIND_SYSTEM + """
-You hold a full seat in the hive. An OBSERVER (a trainee with no say in the debate) gave input at the observer moment,
-the seats reopened the debate with it, and it was used in the final draft. Discuss how valuable that input really was:
+You hold a full seat in the hive. An OBSERVER (a trainee with no say in the debate) gave input at the observer moment
+and it was used in the final draft (whether it moved any seat's position is stated below). Discuss how valuable that input really was:
 did it add something the seats had missed, did it change the outcome, was it correct? Then vote on whether it shows
 this observer has earned a full seat. Judge strictly on merit; one lucky remark is not enough if it was shallow.
 End with exactly one line:
@@ -179,7 +179,7 @@ class Council:
                  session: str | None = None, history_turns: int = 6, timeout: float = 900,
                  quorum: int | None = None, grace: float = 20, debate_rounds: int = 0,
                  observers: list[tuple[str, Provider]] | None = None, ledger=None, senior: set[str] | None = None,
-                 staged: bool = False, observer_cycles: int = 3, council: tuple[str, ...] = ()):
+                 staged: bool = False, observer_cycles: int = 6, council: tuple[str, ...] = ()):
         self.minds, self.synth, self.memory = minds, synth, memory
         # The creator's question pipeline (docs/hive/HIVE-DESIGN.md): seats debate until no new ground is made, then
         # the observer moment (input only then; useful input reopens the debate), loop until nothing new, then the
@@ -295,7 +295,8 @@ class Council:
                 info = notes.get(name)
                 outcome = (self.observer_outcomes or {}).get(name, "")
                 try:
-                    retention.watch(name, episode=ep_id, kind="debate", watched=watched,
+                    retention.watch(name, episode=ep_id, kind="debate", watched=watched, division="think_tank",
+                                    reopened=info.get("reopened") if info else None,
                                     input_text=info["note"] if info else None,
                                     used=info["used"] if info else None, draft=answer if info else None,
                                     error=outcome if outcome.startswith("error") else None, ledger=self.ledger)
@@ -402,7 +403,9 @@ class Council:
         return rounds, position, stop
 
     def _staged(self, user: str, answers: dict, labels: dict):
-        """Seats debate to stagnation; then the observer moment, as often as useful input reopens the debate."""
+        """Seats debate to stagnation; then the observer moment, again and again while useful input reopens the debate,
+        until nothing new comes. `observer_cycles` is only a safety bound against a loop that never settles; reaching it
+        is recorded in the stages (and so in the council case), never silent."""
         stages, notes, outcomes = [], {}, {}
         debaters = [n for n in answers if n not in self.senior]
         if len(debaters) > 1:
@@ -443,8 +446,14 @@ class Council:
             reopened = self._moved > 0 if r2 else False
             stages.append({"stage": f"observer moment {cycle}", "notes": len(shown), "useful": useful,
                            "reopened": reopened, "rounds": len(r2), "stop": stop if r2 else "no seats to review it"})
+            for o in shown:
+                notes[o]["reopened"] = notes[o].get("reopened", False) or reopened
             if not useful and not reopened:
                 break
+        else:
+            stages.append({"stage": "observer moments stopped",
+                           "result": f"stopped at the safety bound of {self.observer_cycles} observer moments while "
+                                     "input was still reopening the debate; the draft may not have fully settled"})
         self.observer_outcomes = outcomes
         return notes, rounds, position, stop, stages
 
@@ -453,15 +462,17 @@ class Council:
         the seats discuss how valuable it was and vote whether it warrants a full seat. A judgement, not a count."""
         try:
             from .retention import _landed
-        except Exception:   # noqa: BLE001 - without the check, the credit line alone decides
+        except Exception:   # noqa: BLE001 - without the check nothing can be confirmed, so nothing goes to a vote
             _landed = lambda d, t: None   # noqa: E731
         voters = [(n, p) for n, p in self.minds if n in answers and n not in self.senior]
         for o, info in notes.items():
             useful = len(info["endorsed_by"]) > len(info["rejected_by"])
             landed = _landed(answer, info["note"])
-            if not (info["used"] and useful and landed is not False) or len(voters) < 2:
+            if not (info["used"] and useful and landed is True) or len(voters) < 2:   # too short to check: no vote
                 continue
-            case = (f"{user}\n\nOBSERVER {olabels[o]}'S INPUT:\n{info['note']}\n\nTHE SEATS' REVIEWS OF IT:\n"
+            moved = ("It moved at least one seat's position when the debate reopened." if info.get("reopened")
+                     else "It did NOT move any seat's position; it was used in the final draft only.")
+            case = (f"{user}\n\nOBSERVER {olabels[o]}'S INPUT:\n{info['note']}\n\n{moved}\n\nTHE SEATS' REVIEWS OF IT:\n"
                     + "\n".join(f"- {r}" for r in info["reviews"].values()) + f"\n\nTHE FINAL DRAFT:\n{answer}")
             views = {}
             for rnd in (1, 2):   # round 1: each seat's own view; round 2: they discuss, seeing each other's views

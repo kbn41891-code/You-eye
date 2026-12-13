@@ -156,32 +156,79 @@ _NEG_REACH = 4
 _NUM = re.compile(r"\d+(?:\.\d+)?")
 
 
-def _negates(window: str, mine: set[str], own: set[str]) -> bool:
-    words = re.findall(r"[a-z0-9']+", window.lower())
-    if any(w in _REJECT and w not in own for w in words):
-        return True
+# Turning an idea down without a rejection word ("but that is not what we chose", "we went another way").
+_REJECT_PHRASES = ("not what we", "another way", "another route", "another approach", "different approach",
+                   "different route", "not adopt", "n't adopt", "decided against", "ruled out", "set aside", "passed on",
+                   "chose not", "not chosen", "not taken", "not follow", "n't follow", "not go with", "n't go with",
+                   "not going with", "not pursue", "n't pursue", "not worth", "turned down", "not needed",
+                   "not necessary", "not the way", "went with something else", "not something we")
+# A sentence that reports a suggestion ("one observer suggested ...") and carries a negator is turning it down.
+_ATTRIBUTION = set("""suggested suggests suggestion proposed proposes proposal recommended recommends recommendation
+raised floated considered observer observers someone""".split())
+# A following sentence that points back at the idea ("We did not adopt it.") is judged with it.
+_REFERS_BACK = {"it", "that", "this", "idea", "suggestion", "proposal", "advice", "recommendation"}
+# The observer's own moment markers, added when one note spans several observer moments; never content.
+_MOMENT_MARK = re.compile(r"\[observer moment \d+\]", re.I)
+
+
+def _words(s: str) -> list[str]:
+    return re.findall(r"[a-z0-9']+", (s or "").lower())
+
+
+def _negated(words: list[str], mine: set[str]) -> set[str]:
+    """The input's content words that a negator or rejection word governs (within the next few words)."""
+    out = set()
     for i, w in enumerate(words):
-        if w in _NEGATOR and w not in own and any(_stem(x) in mine for x in words[i + 1:i + 1 + _NEG_REACH]):
-            return True
-    return False
+        if w in _NEGATOR or w in _REJECT:
+            out |= {_stem(x) for x in words[i + 1:i + 1 + _NEG_REACH]} & mine
+    return out
+
+
+def _turned_down(sentence: str, text_l: str) -> bool:
+    """Does this sentence turn something down, in a way the input itself does not?"""
+    words = _words(sentence)
+    low = " ".join(words)
+    if any(w in _REJECT and w not in text_l.split() for w in words):
+        return True
+    if any(p in low and p not in text_l for p in _REJECT_PHRASES):
+        return True
+    own = text_l.split()
+    if _ATTRIBUTION & set(own) and any(w in _NEGATOR for w in own):
+        return False   # the input itself reports and negates a suggestion; judged by the words it negates
+    return bool(_ATTRIBUTION & set(words)) and any(w in _NEGATOR for w in words)
 
 
 def _landed(draft: str, text: str) -> bool | None:
     """Did the observer's content reach the final draft AS SOMETHING THE DRAFT ADOPTS? None when the input is too
     short to tell. Judged sentence by sentence (a two-sentence window): most of the input's content words must be
-    there, every number in the input must be there unchanged, and the passage must not reject it or negate one of
-    its words (unless the input itself says so). A draft that mentions the idea only to turn it down has not used it."""
+    there, every number in the input must be there unchanged, the words the input negates must be negated in the
+    draft and no others ("never cache" is not "cache"), and no sentence carrying the idea may turn it down — with a
+    rejection word, a phrase like "not what we chose", or a report of the suggestion with a negator. A draft that
+    mentions the idea only to turn it down has not used it. A short input whose number the draft changed is False."""
+    text = _MOMENT_MARK.sub(" ", text or "")
     mine = _content_tokens(text)
+    nums = set(_NUM.findall(text))
     if len(mine) < MIN_CONTENT_TOKENS:
+        if nums and not nums <= set(_NUM.findall(draft or "")):
+            return False   # too short to judge a landing, but the number it gave is not the one used
         return None
-    nums = set(_NUM.findall(text or ""))
-    own = set(re.findall(r"[a-z0-9']+", (text or "").lower()))
+    text_words = _words(text)
+    text_l = " ".join(text_words)
+    in_neg = _negated(text_words, mine)
     sents = [x for x in re.split(r"(?<=[.!?;:])\s+|\n+", draft or "") if x.strip()]
     for i in range(len(sents)):
-        window = " ".join(sents[i:i + 2])
-        if len(mine & _content_tokens(window)) / len(mine) < LANDED_OVERLAP:
+        pair = [s for s in sents[i:i + 2] if mine & _content_tokens(s)]   # only sentences that carry the idea
+        window = " ".join(pair)
+        present = mine & _content_tokens(window)
+        if not pair or len(present) / len(mine) < LANDED_OVERLAP:
             continue
-        if nums - set(_NUM.findall(window)) or _negates(window, mine, own):
+        if nums - set(_NUM.findall(window)):
+            continue
+        if _negated(_words(window), mine) & present != in_neg & present:
+            continue
+        after = sents[i + 1] if i + 1 < len(sents) else ""
+        refers_back = bool(_REFERS_BACK & set(_words(after))) and after not in pair   # "We did not adopt it."
+        if any(_turned_down(s, text_l) for s in pair + ([after] if refers_back else [])):
             continue
         return True
     return False
@@ -594,14 +641,15 @@ def memory_block(member: str, *, store: Path | None = None) -> str:
 
 
 def ready_to_promote(member: str, *, store: Path | None = None, now: float | None = None) -> bool:
-    """True when a recent, strong contribution landed in a final draft: the observer is up for a seat vote."""
+    """True when a recent, strong contribution was credited AND confirmed in the final draft: up for a seat vote."""
     st = load(member, store=store)
     now = now if now is not None else time.time()
     for e in st["episodes"]:
         if not _is_score(e.get("value")) or e["value"] < PROMOTE_MIN or not e["input"].strip():
             continue
-        if not (e["used"] is True or e["used_verified"] is True) or e["used_verified"] is False:
-            continue   # credited and not contradicted: a draft that turned it down is not a landing
+        if not (e["used"] is True and e["used_verified"] is True):
+            continue   # credited AND found in the draft as adopted: a note too short to check ("I agree with
+            #            seat 2") or one the draft turned down is not a landing
         t = _epoch(e["scored_at"])
         if t is not None and (now - t) / 86400 <= PROMOTE_WINDOW_DAYS:
             return True

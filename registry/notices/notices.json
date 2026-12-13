@@ -285,5 +285,53 @@
   "summary": "You were right. Hugging Face holds 0.3 GB of 100 GB because the hive is producing almost nothing to keep: its own model learned from only 7 examples, its permanent record has 516 entries in 5 days (mostly bookkeeping), it works about 20 minutes every 4 hours, it has no GPU because the Kaggle key is missing, and research you approved on 12 Dec was never acted on. Fix in progress: a Growth card with numbers that must go up (or it raises an alarm), turning every task, debate and result into training material, and turning approved research into action.",
   "by": "claude",
   "at": "2026-12-13T14:28:02Z"
+ },
+ {
+  "id": "Na9b288d0",
+  "kind": "update",
+  "title": "Your questions now go through the full council",
+  "summary": "When you ask the hive something in hive or tank mode: the seats debate first, observers may speak only when the debate stalls, useful input reopens it, then the seats vote on whether an observer earned a seat. Claude then reviews every answer with all the findings and the reviewed answer arrives here. Quick mode is unchanged.",
+  "by": "claude",
+  "at": "2026-12-13T15:10:39Z"
+ },
+ {
+  "id": "N360ba782",
+  "kind": "update",
+  "title": "Notice and decision screens redone",
+  "summary": "Every coloured notice screen now shows clear cards: what it is, who it is from, how long ago, and for decisions exactly what Approve, Deny and Send back will do.",
+  "by": "claude",
+  "at": "2026-12-13T15:10:39Z"
+ },
+ {
+  "id": "Ne5ba7067",
+  "kind": "update",
+  "title": "Claude runs the council; Manus audits twice a day",
+  "summary": "Your call: Claude reviews every council answer. Manus is no longer on the council: twice a day it audits all of Claude's work, fixes what is wrong or left undone, and gives its own opinion. Claude applies the fixes and the result shows up here.",
+  "by": "claude",
+  "at": "2026-12-13T15:10:39Z"
+ },
+ {
+  "id": "Na39207ee",
+  "kind": "update",
+  "title": "Manus credit counter fixed",
+  "summary": "The hive was counting the same Manus task several times (99 credits counted as 373), which wrongly stopped Manus work. Each task is now counted once at its highest reading. Your real credits were never affected.",
+  "by": "claude",
+  "at": "2026-12-13T15:10:39Z"
+ },
+ {
+  "id": "N8dfc2f75",
+  "kind": "update",
+  "title": "Manus review #4: all 6 problems fixed",
+  "summary": "Manus found 6 problems in the observer and council work (for example, rejected ideas could be counted as used, and a long debate could hide the observers' findings from review). All 6 are fixed and tested; details in docs/audits.",
+  "by": "claude",
+  "at": "2026-12-13T15:10:39Z"
+ },
+ {
+  "id": "N4191a889",
+  "kind": "update",
+  "title": "Second council seat: a fair exam, not Claude's pick",
+  "summary": "As you asked, the empty council seat will go to whichever free model scores best on a blind, machine-marked exam (reviewing work with planted mistakes, reasoning, maths, code, facts). Claude does not grade it. You will see the scores before anyone takes the seat.",
+  "by": "claude",
+  "at": "2026-12-13T15:10:39Z"
  }
 ]

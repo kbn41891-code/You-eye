@@ -262,8 +262,10 @@ def council_members(led=None, live: bool = False) -> list[dict]:
             cache["manus"] = reading
             CACHE.parent.mkdir(parents=True, exist_ok=True)
             CACHE.write_text(json.dumps(cache, indent=1) + "\n")
-        except Exception:   # noqa: BLE001
-            detail = "free credits could not be read on this machine (no key here)"
+        except Exception as e:   # noqa: BLE001 - say what actually went wrong, not a guess
+            import os
+            detail = ("free credits not read: no Manus key on this machine" if not os.environ.get("MANUS_API_KEY")
+                      else f"free credits could not be read just now ({type(e).__name__}); pull to refresh again")
     else:
         reading = _load_cache().get("manus")
     if reading and time.strftime("%Y-%m-%d", time.gmtime(reading["at"])) == time.strftime("%Y-%m-%d", time.gmtime()):
