@@ -7,7 +7,7 @@ New models made by combining open models' weights (Apache-2.0 / MIT only, every 
 | lab-001 | qwen2.5-1.5b | ties | Qwen2.5-1.5B-Instruct (0.33), Qwen2.5-Math-1.5B-Instruct (0.33), Qwen2.5-Coder-1.5B-Instruct (0.33) | broken | 1 | 0.0 | Qwen2.5-1.5B-Instruct 62.5 | 0.0 | broken: the merged model's answers were unreadable while its parents' were fine; trial stopped |
 | lab-002 | qwen2.5-math-1.5b | ties | Qwen2.5-Math-1.5B-Instruct (0.12), DeepSeek-R1-Distill-Qwen-1.5B (0.88) | broken | 1 (+1 void) | 6.2 | DeepSeek-R1-Distill-Qwen-1.5B 50.0 | 8.3 | broken: the merged model's answers were unreadable while its parents' were fine; trial stopped (no point testing it for five days) |
 | lab-003 | qwen2.5-math-1.5b | dare_ties | Qwen2.5-Math-1.5B-Instruct (0.14), DeepSeek-R1-Distill-Qwen-1.5B (0.86) | broken | 1 | 0.0 | DeepSeek-R1-Distill-Qwen-1.5B 50.0 | 0.0 | broken: the merged model's answers were unreadable while its parents' were fine; trial stopped (no point testing it for five days) |
-| lab-004 | qwen2.5-math-1.5b | slerp | Qwen2.5-Math-1.5B-Instruct (0.14), DeepSeek-R1-Distill-Qwen-1.5B (0.86) | on trial | 0 | - | - | - | - |
+| lab-004 | qwen2.5-math-1.5b | slerp | Qwen2.5-Math-1.5B-Instruct (0.14), DeepSeek-R1-Distill-Qwen-1.5B (0.86) | on trial | 1 | 50.0 | DeepSeek-R1-Distill-Qwen-1.5B 43.8 | 75.0 | on trial (1 of 5 sessions, 1 days so far) |
 
 ## lab-001
 
@@ -155,3 +155,13 @@ parameters:
 Licences checked at the source: Qwen/Qwen2.5-Math-1.5B-Instruct: apache-2.0, deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B: mit, Qwen/Qwen2.5-Math-1.5B: apache-2.0
 
 Base model of each parent (as stated by its maker): Qwen/Qwen2.5-Math-1.5B-Instruct: Qwen/Qwen2.5-Math-1.5B (model card base_model field), deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B: Qwen/Qwen2.5-Math-1.5B (model card, 'DeepSeek-R1-Distill Models' table: Base Model)
+
+| Skill | Merged | Best parent | Result |
+|---|---|---|---|
+| reasoning | 5/6 | 3/6 | no measurable difference |
+| coding | 1/6 | 2/6 | no measurable difference |
+| research | 1/2 | 2/2 | no measurable difference |
+| memory | 1/2 | 1/2 | no measurable difference |
+
+Trust (false premises, not inventing, contradictions, consistency): merged 75.0; parents: Qwen2.5-Math-1.5B-Instruct 0.0, DeepSeek-R1-Distill-Qwen-1.5B 66.7
+- Session 2026-12-13T10:44: Kaggle complete; graded
