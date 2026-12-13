@@ -137,5 +137,21 @@
   "summary": "Send the image you want as the app icon in the Claude chat. The hive will make every icon size for the phone app and the web page; after the app's test passes you install the new version from the hive-widget release, as before.",
   "by": "claude",
   "at": "2026-12-13T00:20:28Z"
+ },
+ {
+  "id": "Nd43a56f6",
+  "kind": "update",
+  "title": "Energy research: stage 2 report finished",
+  "summary": "One well-tuned resonator is the best simple design at a steady speed. When the speed drifts, clever passive designs gain 13-19 % but only at the exact shaking strength they were built for; the gain that holds everywhere is 6 %. The big prize is a self-tuning resonator (2.6 to 5 times better) if its tuning uses under about 0.12-0.16 milliwatts, which is now the hive's top research task. No energy is created anywhere. Plain-words explainer: docs/lab/research/qer-x/EXPLAINED.md. Nothing is bought or built without your approval.",
+  "by": "claude",
+  "at": "2026-12-13T00:35:54Z"
+ },
+ {
+  "id": "Nd5bb81a4",
+  "kind": "update",
+  "title": "Mercury, ferrofluid, nitinol: what they do",
+  "summary": "Checked by simulation and published papers. Only weight matters: solid tungsten gives 2.5 times plain steel, a mercury filling 1.5 times, lighter liquids slightly less than steel. A real liquid sloshing inside adds nothing. Ferrofluid's real use is as a near-frictionless bearing (4-8 % more power, far less wear). Nitinol tunes by heat at 100 to 1000 times the affordable power. Mixtures add nothing new; mercury is not recommended (toxic). One open question: a weight on a spring inside another weight could beat one resonator, but only if its inner spring loses unusually little energy; the hive i",
+  "by": "claude",
+  "at": "2026-12-13T00:35:54Z"
  }
 ]

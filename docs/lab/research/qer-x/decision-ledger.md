@@ -206,3 +206,19 @@ membrane, or a liquid) relative to its stored energy. Published "dynamic magnifi
 mass-spring stage between the base and the harvester) report large gains, but against the harvester alone, not
 against one tuned resonator of the same total mass; not yet checked here. Hive task added: `qerx-nested-loss`.
 Test: `test_nested_gain_depends_on_the_loss_law`.
+
+## 2026-12-13 — Verdicts on G-H6 to G-H9 (materials)
+
+Runs: `results/materials-realistic.json` (liquid at least as lossy as the structure, sloshing at most 25 Hz),
+`materials-fair-loss.json` (same, sloshing up to 100 Hz), `materials-free-run1.json` (liquid loss down to zeta
+0.002). Every evaluated design checked against the full ceiling: 0 above it.
+
+- **G-H6: confirmed for a realistic liquid.** Every fill at or under the rigid ceiling; ranking as predicted
+  (steady, same-Q: tungsten 488.9 > mercury fill 295.4 > steel 198.9 > water 190.1 ≈ galinstan 188.3 ≈ ferrofluid
+  187.8 µW; same order under drift). Rejected in the idealised model (fair-loss: mercury 379.5 µW, 27 % over the
+  rigid ceiling), traced in finding 7 to the nested layout and the loss model, not the liquid.
+- **G-H7: confirmed for a realistic liquid**; in the idealised model a transducing liquid lifts the design above
+  the rigid ceiling through the nested effect, never above the full ceiling.
+- **G-H8: confirmed** (literature; heating 12-118 mW against a 0.12-0.16 mW break-even).
+- **G-H9: confirmed** (literature; no simulation).
+- Disagreement recorded: none from other divisions yet (the materials division task `qerx-materials` has not run).

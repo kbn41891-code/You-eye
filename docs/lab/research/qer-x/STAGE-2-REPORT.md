@@ -36,9 +36,13 @@ computationally · **[new-sim]** newly simulated by this hive · **[theory]** th
    **[theory] [needs-measurement]**
 5. **No energy is created anywhere.** Every run closes its energy books; "returned" energy (pushed back into the
    vibration source) is 10-12 % of the work the source does under wide drift and ~0 at resonance. **[new-sim]**
+6. **Materials (Appendix A):** with a realistic liquid only density matters. Solid tungsten (2.5x plain steel)
+   beats a mercury fill (1.5x) with no hazard; ferrofluid's real value is as a low-friction bearing (+4-8 %
+   published); nitinol tunes by heat at 100-1000x the affordable control power; no mixture adds anything.
+   **[new-sim] [published]**
 
 So the directive's success test (*a reproducible improvement over a properly optimised baseline*) is **met only
-weakly for passive designs** (single-digit percent, amplitude-dependent) and **not yet tested for adaptive
+weakly for passive designs** (+6 % robustly; +13-19 % only at the design vibration strength) and **not yet tested for adaptive
 designs**, whose case rests on the control power, which is unmeasured.
 
 ## 1. Independent team hypotheses
@@ -326,9 +330,12 @@ list parts with current prices from free sources for the creator to approve; not
    mechanical and electrical nonlinearity (nonlinear coupling with SSHI or SECE), networks of internal resonances.
 4. Configurations 6, 9-11, 14-19 (many resonators, higher-order IR, magnet geometry, synchronised and hybrid
    circuits).
-5. Material choices including quartz (hive task `qerx-materials`).
+5. Material choices including quartz (hive task `qerx-materials`); the creator's liquid and nitinol questions are
+   answered in Appendix A.
 6. Bayesian, particle-swarm and gradient optimisers, and an uncertainty study for every nonlinear result.
 7. The other divisions' independent hypotheses (hive tasks `qerx-div-a` ... `qerx-div-h`).
+8. Does a nested resonator's inner stage lose like a Q = 50 resonator or like a spring material (finding 7, hive
+   task `qerx-nested-loss`)? It decides whether nesting beats one tuned resonator.
 
 ## Appendix A. Materials: mercury, ferrofluid, liquid metals, nitinol and mixtures (creator's question)
 
@@ -375,4 +382,84 @@ can itself be the transducer), (4) how cheaply the device can be retuned (the ad
 | Magnetorheological elastomer tunes a harvester's frequency with a magnet | (2014), doi:10.1155/2014/147421 | **[published]** |
 | Review of magnetostrictive harvesting | Smart Mater. Struct. (2017), doi:10.1088/1361-665x/aa8347 | **[published]** |
 
-MATERIALS_RESULTS_PLACEHOLDER
+### A.3 Simulated: what each fill does **[new-sim]**
+
+A steel moving mass of fixed outer size (1.27 cm³, the 10 g reference) with a cavity filled with liquid, or a solid
+mass of another metal. Every design optimised (differential evolution and random search on equal budgets), energy
+books closed, every evaluated design checked against the full ceiling (0 above it in any study). Mean harvested
+µW; "same-Q": loss grows with mass; "fixed loss": a heavier mass on the reference mount. **Realistic liquid**: at
+least as lossy as the structure, sloshing at most 25 Hz (`results/materials-realistic.json`).
+
+| Moving mass | Mass | Steady 50 Hz, same-Q | Steady, fixed loss | ±25 % drift, same-Q | ±25 % drift, fixed loss |
+|---|---|---|---|---|---|
+| Solid steel (reference) | 10.0 g | 198.9 | 198.9 | 32.8 | 32.8 |
+| **Solid tungsten** | 24.6 g | **488.9 (2.46x)** | **1202 (6.0x)** | **80.7 (2.46x)** | **117.8 (3.6x)** |
+| Steel shell + mercury | 15 g | 295.4 (1.49x) | 430.7 (2.17x) | 49.3 (1.50x) | 52.5 (1.60x) |
+| Steel shell + galinstan | 9.9 g | 188.3 | 193.2 | 32.3 | 32.4 |
+| Steel shell + ferrofluid | 9.6 g | 187.8 | 182.1 | 31.4 | 31.2 |
+| Steel shell + water | 9.6 g | 190.1 | 180.9 | 31.4 | 31.1 |
+
+What it shows:
+
+- **Only density matters.** With a realistic liquid, no fill beats the same mass moving rigidly: every filled
+  design sits at or just under the rigid ceiling, and sloshing never added anything. Mercury helps exactly
+  as much as its extra mass (1.5x); the lighter liquids are worse than solid steel, and the optimiser used as
+  little of them as it was allowed (5 % of the volume). Sloshing gave no extra bandwidth under ±25 % drift.
+- **Tungsten beats mercury in every case**, by 1.6x (same-Q) to 2.8x (fixed loss), with no hazard. With a
+  fixed-loss mount the gain grows with the square of the mass, which is why tungsten reaches 6x there; real mounts
+  sit between the two rules.
+- **With an idealised liquid the picture changes, and the cause is not the liquid.** Allowing the liquid to slosh
+  at up to 100 Hz put mercury 27 % above the rigid ceiling even when it was as lossy as the structure
+  (`results/materials-fair-loss.json`), and 49 % above with a very low-loss liquid
+  (`results/materials-free-run1.json`). Both come from the *nested* layout (finding 7): a solid mass on a stiff
+  inner spring does the same in the viscous loss model, and nothing in the spring-material loss model. A real
+  liquid in a 5-10 mm cavity sloshes at about 10-25 Hz, so this route is not open to it.
+- Not modelled: amplitude-dependent sloshing (the liquid-metal mass of Jackson & Stam changes its effective mass with
+  amplitude at 1 g, a nonlinear effect this linear sloshing model cannot show), surface tension pinning, and
+  magnetic forces on ferrofluid.
+
+### A.4 Combinations (literature and physics; not simulated)
+
+- **Mercury + ferrofluid:** they do not mix. Oil- or water-based ferrofluid (about 1.2 g/cm³) floats on mercury
+  (13.5 g/cm³) as a separate layer, so the pair has no property the two lack separately.
+- **Nitinol nanoparticles in a fluid (mercury included):** nitinol is not magnetic, so the particles do not make a
+  magnetic fluid; nitinol (6.45 g/cm³) floats on mercury; its shape-memory change weakens and shifts in grains
+  below about 50-150 nm; loose particles in a liquid cannot pass a shape change on to a spring. No route to a
+  useful fluid was found. **[published]** for each property; the combination itself is **[speculative]**.
+- **Magnetic liquid metal:** iron particles in mercury ("magnetic mercury") were made in the 1960s-80s; the safe
+  modern equivalent is gallium alloy with iron or nickel particles **[published]**. In this device it would act as
+  a dense, conductive, magnetically steerable mass: the simulation says a transducing liquid adds nothing beyond
+  the rigid ceiling at realistic sloshing, so its value would be tuning (a liquid-metal absorber whose frequency
+  is moved by a field, Guo & Zheng 2023), which brings it back to the control-power question.
+- **"More reactive" materials:** magnetic shape-memory alloys (Ni-Mn-Ga, up to ~10 % strain from a magnetic field
+  in foams), magnetostrictives and magnetorheological elastomers convert or tune; they do not add energy. Their
+  place is in the adaptive design, where their tuning power must come in under the break-even (hive task
+  `qerx-control-power`).
+- **Ferrofluid as a bearing:** the one published practical gain: +4 to +8 % power and much less wear in
+  electromagnetic harvesters, because it lowers friction loss (which raises the ceiling slightly). **[published]**
+
+### A.5 Nitinol as a tuning element
+
+Nitinol tunes a resonance by about 21 % **[published]**, but by heat. Holding a 0.25 mm x 50 mm wire 30 °C above
+the air costs about 12 to 118 mW (still air to light airflow; `materials.heating_power_w`), **100 to 1000 times**
+the break-even control power of the 10 g device (0.12-0.16 mW). It pays only where heat is free (a hot machine) or
+where the device retunes rarely and then latches without power. **[theory]**
+
+### A.6 Verdicts on the pre-registered hypotheses
+
+- **G-H6 (fluid-filled mass helps only through density): confirmed** for a realistic liquid, including the
+  predicted ranking (tungsten > mercury fill > solid steel > galinstan fill > ferrofluid or water fill). **Rejected
+  in the idealised model:** with sloshing up to 100 Hz the nested layout beats the rigid mass even with equal loss;
+  finding 7 traces that to the loss model, not the liquid.
+- **G-H7 (liquid as transducer cannot lift a design above the rigid ceiling): confirmed** for a realistic liquid;
+  in the idealised model it can, through the same nested effect, and never above the full ceiling.
+- **G-H8 (nitinol is a tuning element whose heating costs far more than the break-even): confirmed** (literature and
+  the heating estimate; not simulated).
+- **G-H9 (mixtures give nothing new; gallium alloy with iron is the safe magnetic liquid metal): confirmed** from
+  the literature; not simulated.
+
+### A.7 Mercury: not recommended
+
+Mercury gives a 1.5x density gain that tungsten beats without risk, and gallium alloys do everything else it could
+do here. Its vapour is toxic, spills are hard to clean, and mercury-added products are being phased out under the
+Minamata Convention. The hive will not propose a design that uses it.
