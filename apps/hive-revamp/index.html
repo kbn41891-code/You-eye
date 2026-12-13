@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hive — revamp v2</title>
+<link rel="icon" href="logo-96.png">
+<link rel="apple-touch-icon" href="logo-192.png">
 <style>
 /* ===== Design tokens — a whole "skin" is just these variables ===== */
 :root{
@@ -32,8 +34,9 @@ button:active{transform:scale(.96)}
 
 /* ===== Header ===== */
 header{display:flex;align-items:center;gap:11px;padding:max(14px,env(safe-area-inset-top)) 16px 12px}
-.ava{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:21px;flex:none;
-  background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:var(--shadow)}
+.ava{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:21px;flex:none;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:var(--shadow);background-size:cover;background-position:center}
+.ava.logo,.orb.logo{background:rgba(255,255,255,.04)!important;background-size:contain!important;background-repeat:no-repeat;background-position:center;box-shadow:none}
 .who{flex:1;min-width:0}
 .who b{font-size:17px;letter-spacing:-.01em}
 .who small{display:block;color:var(--dim);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -56,8 +59,8 @@ header{display:flex;align-items:center;gap:11px;padding:max(14px,env(safe-area-i
 
 /* hero / greeting */
 .hero{margin:auto;text-align:center;padding:26px 22px;max-width:420px}
-.hero .orb{width:84px;height:84px;margin:0 auto 16px;border-radius:26px;display:grid;place-items:center;font-size:42px;
-  background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:var(--glow);animation:float 5s ease-in-out infinite}
+.hero .orb{width:120px;height:120px;margin:0 auto 14px;border-radius:30px;display:grid;place-items:center;font-size:42px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:var(--glow);animation:float 5s ease-in-out infinite;background-size:contain;background-repeat:no-repeat;background-position:center}
 @keyframes float{50%{transform:translateY(-7px)}}
 .hero h1{font-size:25px;margin:0 0 6px;letter-spacing:-.02em}
 .hero p{color:var(--dim);margin:0 0 18px;font-size:14.5px}
@@ -219,7 +222,7 @@ const SECTIONS={hive:"🐝 Hive chat",whatif:"🧪 What If",approvals:"✅ Appro
 const EMOJI=["🐝","🧠","🚀","🦊","🌙","⚡","🛸","🔮","🐙","🌈"];
 
 let cfg=Object.assign({skin:"aurora",accent:null,wall:"",wallOn:false,round:null,font:null,voice:"",rate:100,
-  name:"Your Hive",status:"12 minds, working as one",avatar:"🐝",
+  name:"Your Hive",status:"12 minds, working as one",avatar:"logo",
   secs:[{id:"hive",on:true},{id:"whatif",on:true},{id:"approvals",on:true},{id:"jobs",on:true},{id:"discover",on:true}]},LS.g("cfg")||{});
 
 function apply(){
@@ -231,7 +234,10 @@ function apply(){
   r.setProperty("--round",(cfg.round??s.round)+"px");r.setProperty("--radius",(cfg.round??s.round)+"px");
   r.setProperty("--font","'"+(cfg.font||s.font).replace(/'/g,"")+"'");
   const ci=$("#customimg"); if(cfg.wallOn&&cfg.wall){ci.style.display="block";ci.style.backgroundImage=`linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.65)),url("${cfg.wall}")`;}else ci.style.display="none";
-  $("#nm").textContent=cfg.name;$("#st").textContent=cfg.status;$("#ava").textContent=cfg.avatar;
+  const av=$("#ava");
+  if(cfg.avatar==="logo"){av.classList.add("logo");av.textContent="";av.style.backgroundImage='url("logo-96.png")';}
+  else{av.classList.remove("logo");av.style.backgroundImage="";av.textContent=cfg.avatar;}
+  $("#nm").textContent=cfg.name;$("#st").textContent=cfg.status;
   LS.s("cfg",cfg); buildQuick();
 }
 
@@ -245,7 +251,7 @@ function build(){
   $("#round").value=cfg.round??SKINS[cfg.skin].round; $("#font").value=cfg.font||SKINS[cfg.skin].font;
   $("#wall").value=cfg.wall; $("#wallsw").classList.toggle("on",cfg.wallOn);
   $("#pfn").value=cfg.name; $("#pfs").value=cfg.status;
-  $("#emoji").innerHTML=EMOJI.map(e=>`<button data-e="${e}" style="${e===cfg.avatar?'outline:2px solid var(--accent)':''}">${e}</button>`).join("");
+  $("#emoji").innerHTML=`<button data-e="logo" style="background-image:url(logo-96.png);background-size:contain;background-repeat:no-repeat;background-position:center;${cfg.avatar==="logo"?'outline:2px solid var(--accent)':''}"></button>`+EMOJI.map(e=>`<button data-e="${e}" style="${e===cfg.avatar?'outline:2px solid var(--accent)':''}">${e}</button>`).join("");
   $$("#emoji button").forEach(b=>b.onclick=()=>{cfg.avatar=b.dataset.e;apply();build();});
   $("#secs").innerHTML=cfg.secs.map((x,i)=>`<div class="row" draggable="true" data-i="${i}"><span class="handle">⠿</span><div class="grow">${SECTIONS[x.id]}</div><div class="switch${x.on?' on':''}" data-s="${i}"><i></i></div></div>`).join("");
   $$('#secs .switch').forEach(sw=>sw.onclick=()=>{cfg.secs[sw.dataset.s].on=!cfg.secs[sw.dataset.s].on;apply();build();});
@@ -287,7 +293,8 @@ $("#wirun").onclick=()=>{if(!$("#wiq").value.trim())return;$("#wiout").innerHTML
 /* chat (mock) */
 const log=$("#log"),Q=$("#q");
 function bub(c,h){const d=document.createElement("div");d.className="msg "+c;d.innerHTML=h;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
-function hero(){log.innerHTML=`<div class="hero"><div class="orb">${cfg.avatar}</div><h1>${cfg.name}</h1><p>Clean to use, yours to style. Ask anything — or try:</p><div class="chips"><button>What should we build next?</button><button data-wi>🧪 What if I mix vinegar and baking soda?</button><button>Give me a game idea</button></div></div>`;
+function hero(){const orb=cfg.avatar==="logo"?'<div class="orb logo" style="background-image:url(logo-192.png)"></div>':`<div class="orb">${cfg.avatar}</div>`;
+  log.innerHTML=`<div class="hero">${orb}<h1>${cfg.name}</h1><p>Clean to use, yours to style. Ask anything — or try:</p><div class="chips"><button>What should we build next?</button><button data-wi>🧪 What if I mix vinegar and baking soda?</button><button>Give me a game idea</button></div></div>`;
   $$(".chips button").forEach(b=>b.onclick=()=>{if(b.hasAttribute("data-wi")){$("#wiq").value=b.textContent.slice(2).trim();open("#s-wi");}else{Q.value=b.textContent;Q.dispatchEvent(new Event("input"));ask();}});}
 Q.oninput=()=>{Q.style.height="auto";Q.style.height=Math.min(150,Q.scrollHeight)+"px";$("#send").disabled=!Q.value.trim();};
 function ask(){const t=Q.value.trim();if(!t)return;if(log.querySelector(".hero"))log.innerHTML="";bub("me",t);Q.value="";Q.style.height="auto";$("#send").disabled=true;
