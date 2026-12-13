@@ -153,5 +153,29 @@
   "summary": "Checked by simulation and published papers. Only weight matters: solid tungsten gives 2.5 times plain steel, a mercury filling 1.5 times, lighter liquids slightly less than steel. A real liquid sloshing inside adds nothing. Ferrofluid's real use is as a near-frictionless bearing (4-8 % more power, far less wear). Nitinol tunes by heat at 100 to 1000 times the affordable power. Mixtures add nothing new; mercury is not recommended (toxic). One open question: a weight on a spring inside another weight could beat one resonator, but only if its inner spring loses unusually little energy; the hive i",
   "by": "claude",
   "at": "2026-12-13T00:35:54Z"
+ },
+ {
+  "id": "N261d6b47",
+  "kind": "update",
+  "title": "The hive now remembers everything and can use the internet",
+  "summary": "Every question and answer in the app, in every mode and project, now goes sealed to the hive's permanent record and is kept for good. Before answering, the hive searches everything since the app began: chats, debates, decisions, research reports. It also looks things up on the internet (Wikipedia, research papers, Google Search) and remembers what it found. Answers show the memories used and the sources. Messages still on your phone are sent on the next app open; ones cleared earlier are gone. Internet lookups can be switched off under Projects.",
+  "by": "claude",
+  "at": "2026-12-13T01:32:41Z"
+ },
+ {
+  "id": "N5cb5b826",
+  "kind": "update",
+  "title": "Runner passes fixed (two causes)",
+  "summary": "Two runner passes failed overnight. 1) A task pointed at a record the saved ledger did not have (it was committed at 22:45 under the runner's name by a writer we could not identify), and that one task stopped the whole pass. Now such a task is re-recorded and the pass goes on, and a failed pass still saves its ledger. 2) One task's reviews ran 14 minutes, past the 20-minute limit, so the pass was stopped before saving. Reviews now pause at the time limit and carry on next pass. Tasks 39 and 40 lost their ledger entries and will be re-recorded automatically.",
+  "by": "claude",
+  "at": "2026-12-13T01:32:41Z"
+ },
+ {
+  "id": "Na6bc5f0a",
+  "kind": "update",
+  "title": "Gallium answered",
+  "summary": "Gallium alloy (galinstan) was already in the tests: no better than steel as a mass. Pure gallium melts at 29.8 C, so in principle the room's own warmth could retune the device between a solid and a sloshing state. Melting it on purpose would cost about 4.6 days of harvest per gram, so only free, ambient heating makes sense. Written up in the QER-X report, Appendix A.8.",
+  "by": "claude",
+  "at": "2026-12-13T01:32:41Z"
  }
 ]

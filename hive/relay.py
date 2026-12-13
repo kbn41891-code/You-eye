@@ -13,6 +13,7 @@ ntfy.sh, a free public message service (no account). The relay only ever carries
     ask     {question, mode: tank|hive|quick, context?}  -> the hive answers (cloud minds + observers)
     status  {}                                           -> members, leaderboard, last backup
     switch  {name, on}                                   -> switch a council member on or off (hive/switches.py)
+    log     {turns: [...]} or {part: {turn, i, n, enc, data}} -> chat turns into the permanent memory (hive/archive.py)
 - Audit: every request and reply is recorded in the ledger.
 
   python -m hive.relay serve [--once] [--interval 15]
@@ -42,9 +43,9 @@ MAX_AGE_S = 15 * 60
 MAX_QUESTION = 4000
 MAX_CONTEXT = 8000
 MAX_PER_HOUR = 20
-TYPES = ("ask", "status", "note", "decide", "whatif", "health", "switch")
+TYPES = ("ask", "status", "note", "decide", "whatif", "health", "switch", "log")
 WHATIF_DEPTHS = ("quick", "deep")
-QUEUED_TYPES = ("decide", "note", "switch")   # handled at the runner's next run, so they may wait hours
+QUEUED_TYPES = ("decide", "note", "switch", "log")   # handled at the runner's next run, so they may wait hours
 MAX_OFF = 200   # names in the off-list an ask may carry
 MAX_QUEUED_AGE_S = 26 * 3600
 MODES = {"quick": 0, "hive": 0, "tank": 3}  # debate rounds per mode
@@ -182,6 +183,9 @@ class Worker:
                 return "decide needs a short note"
         if req.get("type") == "note" and not (0 < len(str(req.get("text", "")).strip()) <= MAX_QUESTION):
             return "note needs text"
+        if req.get("type") == "log":   # chat turns for the permanent memory (hive/archive.py): not rate-limited
+            from .archive import check_log
+            return check_log(req)
         recent = self.db.execute("SELECT COUNT(*) FROM seen WHERE ts > ?", (time.time() - 3600,)).fetchone()[0]
         if recent >= MAX_PER_HOUR:
             return "rate limit: too many requests this hour"
@@ -193,13 +197,16 @@ class Worker:
         if why:
             self._audit("relay refused", why, req)
             return None if req is None else {"id": req.get("id"), "error": why}  # never answer forgeries
-        self.db.execute("INSERT INTO seen VALUES (?,?)", (req["id"], time.time())); self.db.commit()
+        # Chat turns sent for the archive do not count towards the hourly limit (their time is stored as 0).
+        self.db.execute("INSERT INTO seen VALUES (?,?)", (req["id"], 0 if req["type"] == "log" else time.time()))
+        self.db.commit()
         try:
             result = self.handler(req)
         except Exception as e:
             result = {"error": f"{type(e).__name__}: {str(e)[:200]}"}
         reply = {"id": req["id"], "ts": time.time(), **result}
-        self._audit("relay request", f"{req['type']}: {str(req.get('question', ''))[:100]}", req, reply)
+        if not (req["type"] == "log" and not reply.get("error")):   # an archived turn is its own ledger entry
+            self._audit("relay request", f"{req['type']}: {str(req.get('question', ''))[:100]}", req, reply)
         return reply
 
     def _audit(self, title, detail, req, reply=None):
@@ -216,7 +223,7 @@ class Worker:
                 continue
             self.db.execute("INSERT INTO seen VALUES (?,?)", (key, 0)); self.db.commit()
             reply = self.handle(msg["body"])
-            if reply is not None:
+            if reply is not None and not reply.pop("quiet", False):   # archived turns are confirmed by the inbox
                 publish(self.keys["resp"], seal(self.keys, reply))
                 n += 1
         return n
@@ -228,6 +235,9 @@ def default_handler(req: dict) -> dict:
     from . import seats, switches
     led = default_ledger()
     try:
+        if req["type"] == "log":   # chat turns from the phone, into the permanent memory (hive/archive.py)
+            from .archive import handle_log
+            return handle_log(req, led)
         if req["type"] in QUEUED_TYPES:
             from . import inbox
             return inbox.handle(req, led)
@@ -245,8 +255,16 @@ def default_handler(req: dict) -> dict:
             return {"answer": whatif.render(rec), "tier": rec.get("tier"), "whatif_id": rec["id"],
                     "capability": rec.get("capability"), "used": rec.get("council_used", []),
                     "seconds": rec.get("seconds")}
+        from .archive import LedgerMemory, web_brief
         from .council import Council, default_minds, default_synth
         q = req["question"] + (f"\n\nCONTEXT FROM THE PHONE:\n{req['context']}" if req.get("context") else "")
+        web = None
+        if req["mode"] != "quick":   # the internet, looked up first and remembered (hive/archive.py)
+            try:
+                web = web_brief(req["question"], led)
+                q += f"\n\nFROM THE INTERNET (looked up just now; weigh each source, cite what you use):\n{web['text']}"
+            except Exception:   # noqa: BLE001 - the answer goes ahead without it
+                web = None
         off = set(req.get("off") or ())   # members the creator switched off on the phone (counts at once)
         live = [] if req["mode"] == "quick" else [m for m in seats.pick_live_members(led) if m[0] not in off]
         minds = default_minds(1 if req["mode"] == "quick" else 4, off=off) + live  # quick stays quick
@@ -257,11 +275,12 @@ def default_handler(req: dict) -> dict:
             if Manus(ledger=led).available():
                 minds.append(("manus/max", ManusProvider("max", ledger=led)))
                 senior.add("manus/max")
-        t = Council(minds, default_synth(), None, None, debate_rounds=MODES[req["mode"]], observers=obs, ledger=led,
+        t = Council(minds, default_synth(), LedgerMemory(led), None, debate_rounds=MODES[req["mode"]], observers=obs, ledger=led,
                     senior=senior, timeout=2400 if senior else 900).ask(q)
         return {"answer": t.answer, "minds": list(t.minds), "failed": t.failed, "rounds": len(t.rounds), "stop": t.stop,
                 "observers": {o: {k: v for k, v in i.items() if k != "reviews"} for o, i in t.observers.items()},
-                "used": t.used, "seconds": t.seconds}
+                "used": t.used, "seconds": t.seconds,
+                "sources": [{"title": s["title"], "url": s["url"]} for s in (web or {}).get("sources", [])]}
     finally:
         led.close()
 

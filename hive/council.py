@@ -186,7 +186,8 @@ class Council:
             return f"(memory search failed: {type(e).__name__})"
         if not hits:
             return "(nothing relevant in project memory)"
-        return "\n\n".join(f"[{h.name} v{h.version}] {h.text[:700]}" for h in hits)
+        return "\n\n".join(f"[{h.name}{'' if getattr(h, 'version', None) is None else f' v{h.version}'}] {h.text[:700]}"
+                             for h in hits)
 
     def _conversation(self) -> str:
         recent = self.history[-self.history_turns:]

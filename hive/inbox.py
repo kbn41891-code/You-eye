@@ -198,6 +198,11 @@ def snapshot(store=None, ledger=None, reviews=None) -> dict:
     except Exception as e:  # noqa: BLE001 - a missing registry must not stop the inbox
         snap["resources"] = {"orange": [], "all": [], "storage": None, "error": str(e)[:200]}
     if ledger is not None:
+        try:   # the phone's chat turns the hive has archived (the app clears them from its outbox) and the monthly
+            from . import archive   # memory files it can search (hive/archive.py)
+            snap["archive"] = archive.status(ledger)
+        except Exception:   # noqa: BLE001
+            snap["archive"] = None
         recent = sorted(ledger.entries("approval") + ledger.entries("rejection"), key=lambda e: e.id)[-8:]
         snap["recent_decisions"] = [{"title": e.title, "by": e.actor, "at": e.ts} for e in reversed(recent)]
         notes = [e for e in sorted(ledger.entries("note"), key=lambda e: e.id) if e.actor == "creator"][-8:]

@@ -120,3 +120,25 @@ def test_task_pointing_at_a_lost_or_reused_ledger_entry_is_re_recorded_not_fatal
     assert led.get(done[0]["ledger_id"]).data["re_recorded_from"] in (890, other["ledger_id"])
     ok = work.add("Fine", "a normal task", "writing", ledger=led, store=store)
     assert work.anchor(ok, ledger=led, store=store)["ledger_id"] == ok["ledger_id"]   # a good entry is kept
+
+
+def test_reviews_stop_at_the_deadline_and_carry_on_next_run(env, monkeypatch):
+    clock = {"t": 1000.0}
+    monkeypatch.setattr(work, "NOW", lambda: clock["t"])
+    asked = []
+    real_ask = work.ask
+
+    def slow_ask(m, system, user, **kw):
+        asked.append(m.name)
+        clock["t"] += 400            # every answer takes 400 s
+        return real_ask(m, system, user, **kw)
+    monkeypatch.setattr(work, "ask", slow_ask)
+    t = work.add("Write intro", "write the game intro", "writing", ledger=env["led"], store=env["store"])
+    [t] = work.run(ledger=env["led"], store=env["store"], cooldown=env["cd"], ms=members(), max_seconds=700)
+    assert t["state"] == "in_review" and t["author"] == "a"         # author + one review, then out of time
+    assert [r["reviewer"] for r in t["reviews"]] == ["b"] and t["current"] == "first draft, with an ending"
+    first = list(asked)
+    [t] = work.run(ledger=env["led"], store=env["store"], cooldown=env["cd"], ms=members(), max_seconds=10_000)
+    assert t["state"] == "awaiting_approval" and t["final"] == "first draft, with an ending" and t["final_by"] == "b"
+    assert asked[len(first):].count("b") == 0 and "a" not in asked[len(first):]   # nobody asked twice, no rewrite
+    assert "current" not in t and any(r["stage"] == "checkers" for r in t["reviews"])

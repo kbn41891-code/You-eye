@@ -376,6 +376,12 @@
   <textarea id="n-add" placeholder="e.g. The first game is a lantern puzzle game for phones"></textarea>
   <button class="big" id="n-save" type="button">Remember it</button>
   <button class="big" id="p-clear" type="button">Clear this project's chat (memory stays)</button>
+  <h2 style="margin-top:18px">Permanent memory and the internet</h2>
+  <p>Every question and answer, in every project, is sent sealed to the hive's permanent record, which is kept for good
+     and backed up. Before answering, the hive searches everything since the app began, on this phone and in the cloud.</p>
+  <label class="row" style="gap:10px;align-items:center"><input type="checkbox" id="web-on" style="width:22px;height:22px">
+    <span class="grow">Look things up on the internet before answering (Wikipedia, research papers, Google Search)</span></label>
+  <p class="hint" id="mem-status"></p>
 </div></div>
 
 <div class="sheetwrap" id="s-keys"><div class="sheet">
@@ -551,11 +557,13 @@ const HIVE = (() => {
     return (f("GOALS", rules.goals) + f("REQUIREMENTS", rules.req) + f("MUST NEVER CHANGE (absolute; overrides any AI idea)", rules.never)
       + f("BUDGET", rules.budget) + f("HOW TO ANSWER", rules.style)) || "(none set)";
   }
-  function context(ctx, repo) {
+  function context(ctx, repo, perm = "", web = "") {
     const notes = (ctx.notes || []).slice(-40).map(n => `- ${n.text}`).join("\n") || "(empty)";
     const convo = (ctx.history || []).slice(-6).map(t => `Creator: ${t.q}\nHive: ${String(t.a).slice(0, 700)}`).join("\n") || "(new conversation)";
     return `CREATOR RULES:\n${rulesText(ctx.rules)}\nPROJECT "${ctx.project || "General"}" MEMORY (saved decisions and facts):\n${notes}\n\n`
+      + (perm ? `THE HIVE'S PERMANENT MEMORY (everything since the app began: chats, debates, decisions, research; check before relying on it):\n${perm}\n\n` : "")
       + (repo ? `PLATFORM DOCS (from the code repository's memory; may be out of date):\n${repo}\n\n` : "")
+      + (web ? `FROM THE INTERNET (looked up just now; weigh each source, cite what you use, say when sources disagree):\n${web}\n\n` : "")
       + `CONVERSATION SO FAR:\n${convo}`;
   }
 
@@ -608,7 +616,13 @@ GAP: <a skill or knowledge none of the minds had that the hive should research, 
     if (mode === "quick") minds = [QUICK_ORDER.map(id => minds.find(m => m.id === id)).find(Boolean) || minds[0]];
     onStatus("Checking memory…");
     const repo = mode === "quick" ? "" : await repoMemory(keys, question);
-    const user = `${context(ctx, repo)}\n\nCREATOR'S MESSAGE:\n${question}`;
+    const recalled = memorySearch(question, mode === "quick" ? 3 : 6);
+    let web = { text: "", sources: [] };
+    if (mode !== "quick" && ctx.web !== false) {
+      onStatus("Looking it up on the internet…");
+      try { web = await webLookup(question, keys); } catch (e) { /* the answer goes ahead without it */ }
+    }
+    const user = `${context(ctx, repo, memoryText(recalled, termsOf(question).map(stem)), web.text)}\n\nCREATOR'S MESSAGE:\n${question}`;
 
     const answers = {}, models = {}, failed = {};
     let done = 0;
@@ -673,7 +687,8 @@ GAP: <a skill or knowledge none of the minds had that the hive should research, 
       if (!raw) raw = answers[names[0]] + `\n\n(Merging failed: ${err}. This is one mind's answer.)`;
     }
     const { body, remember, gap } = splitTail(raw);
-    return { q: question, a: body, mode, remember, gap, minds: answers, models, debate, stop: debate.length ? stop : "", failed, seconds: secs(), at: Date.now() };
+    return { q: question, a: body, mode, remember, gap, minds: answers, models, debate, stop: debate.length ? stop : "", failed, seconds: secs(), at: Date.now(),
+             sources: web.sources, recalled: recalled.length };
   }
 
   // Live check of each mind: a tiny question, timed. Evidence for the Minds screen.
@@ -762,6 +777,120 @@ Reply with JSON only: [{"title": "...", "objective": "one or two sentences", "us
       return JSON.parse(new TextDecoder().decode(pt));
     } catch (e) { return null; }  // not made with our secret, or altered
   }
+  // ---- The hive's permanent memory (hive/archive.py): searched on this phone before every answer ----
+  const STOPW = new Set(("the and for are but not you your with this that have from what which when where who whom how why would could "
+    + "should will can our out about into than then them they their there these those was were been being its also just like any all some "
+    + "more most other such only own same very does did doing has had having let lets get got make made want need please tell give know "
+    + "think yes hey okay hive one two use used using way well much many now new here able").split(" "));
+  const termsOf = (s, n = 24) => { const out = [];
+    for (const w of String(s || "").toLowerCase().match(/[a-z0-9]+/g) || [])
+      if ((w.length >= 3 || (/^\d+$/.test(w) && w.length >= 2)) && !STOPW.has(w) && !out.includes(w)) out.push(w);
+    return out.slice(0, n); };
+  const stem = (w) => w.length > 5 ? w.replace(/(ings?|ed|es|s)$/, "") : w.length > 3 ? w.replace(/s$/, "") : w;
+  const MEM = { records: [], key: "", index: null };
+  async function loadMemory(secretHex, shards) {   // one sealed file per month (+ the repository's documents)
+    if (!secretHex || !shards || JSON.stringify(shards) === MEM.key) return MEM.records.length;
+    const k = await relayKeys(secretHex), recs = []; let all = true;
+    for (const [month, digest] of Object.entries(shards)) {
+      try {   // the digest is in the address, so an unchanged month comes from the phone's cache, not the network
+        const r = await fetch(`memory-${month}.json?v=${digest}`, { cache: "force-cache", credentials: "include" });
+        const d = r.ok ? await unseal(k, await r.text()) : null;
+        if (d && Array.isArray(d.records)) recs.push(...d.records); else all = false;
+      } catch (e) { all = false; }
+    }
+    if (recs.length) { MEM.records = recs; MEM.index = null; }
+    if (all) MEM.key = JSON.stringify(shards);
+    return MEM.records.length;
+  }
+  function memIndex() {
+    if (MEM.index) return MEM.index;
+    const df = new Map(), docs = MEM.records.map(r => {
+      const words = (`${r[4]} ${r[4]} ${r[5]}`.toLowerCase().match(/[a-z0-9]+/g) || []), tf = new Map();
+      for (const w of words) if (w.length >= 3 && !STOPW.has(w)) { const s = stem(w); tf.set(s, (tf.get(s) || 0) + 1); }
+      for (const w of tf.keys()) df.set(w, (df.get(w) || 0) + 1);
+      return { tf, len: words.length || 1 };
+    });
+    return (MEM.index = { df, docs, avg: docs.reduce((a, d) => a + d.len, 0) / (docs.length || 1) });
+  }
+  function memorySearch(question, k = 6) {   // BM25, the same ranking the hive uses
+    const qs = termsOf(question).map(stem);
+    if (!qs.length || !MEM.records.length) return [];
+    const { df, docs, avg } = memIndex(), N = docs.length, hits = [];
+    docs.forEach((d, i) => {
+      let sc = 0;
+      for (const w of qs) { const f = d.tf.get(w); if (!f) continue; const n = df.get(w);
+        sc += Math.log(1 + (N - n + 0.5) / (n + 0.5)) * f * 2.2 / (f + 1.2 * (0.25 + 0.75 * d.len / avg)); }
+      if (sc > 0) hits.push([sc, i]);
+    });
+    return hits.sort((a, b) => b[0] - a[0]).slice(0, k).map(([, i]) => MEM.records[i]);
+  }
+  function memoryText(recs, qs = []) {
+    return recs.map(([id, ts, kind, actor, title, text]) => {
+      const low = String(text).toLowerCase(), found = qs.map(w => low.indexOf(w)).filter(p => p >= 0);
+      const start = Math.max(0, (found.length ? Math.min(...found) : 0) - 120);
+      return (kind === "doc" ? `[${id}] ${title}` : `[#${id} ${String(ts).slice(0, 10)} ${kind} by ${actor}] ${title}`)
+        + `\n${start ? "…" : ""}${String(text).slice(start, start + 700)}`;
+    }).join("\n\n");
+  }
+
+  // ---- The internet, looked up before answering: Wikipedia and OpenAlex (free, no key), and Google Search through
+  // the Gemini key this app already uses. What was found goes into the permanent record with the answer. ----
+  async function quickFetch(url, ms = 12000) {
+    const ac = new AbortController(), t = setTimeout(() => ac.abort(), ms);
+    try { return await fetch(url, { signal: ac.signal }); } finally { clearTimeout(t); }
+  }
+  async function webLookup(question, keys) {
+    const words = encodeURIComponent(termsOf(question, 8).join(" ") || question.slice(0, 120)), sources = [], notes = [];
+    const jobs = [
+      (async () => {
+        const d = await (await quickFetch(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${words}&format=json&srlimit=3&origin=*`)).json();
+        for (const it of (d.query || {}).search || [])
+          sources.push({ title: `${it.title} (Wikipedia)`, url: "https://en.wikipedia.org/wiki/" + encodeURIComponent(it.title.replace(/ /g, "_")),
+                         snippet: String(it.snippet || "").replace(/<[^>]+>/g, "").replace(/&quot;/g, '"').replace(/&amp;/g, "&") });
+      })(),
+      (async () => {
+        const d = await (await quickFetch(`https://api.openalex.org/works?search=${words}&per-page=3&select=id,doi,display_name,publication_year,cited_by_count,is_retracted,primary_location`)).json();
+        for (const w of d.results || []) {
+          const venue = ((w.primary_location || {}).source || {}).display_name || "unknown venue";
+          sources.push({ title: `${w.display_name} (${w.publication_year || "?"}${w.is_retracted ? ", RETRACTED" : ""})`, url: w.doi || w.id,
+                         snippet: `${venue}, cited ${w.cited_by_count || 0} times` });
+        }
+      })(),
+      keys.gemini ? (async () => {
+        const r = await gemini(keys, "Search the internet for current, reliable facts that help answer the creator's question. Reply with the key facts in under 180 words, naming the source of each. Say plainly when sources disagree or nothing reliable was found.",
+          question, ["gemini-3.5-flash", "gemini-flash-latest", "gemini-3.6-flash"], { tools: [{ google_search: {} }] });
+        for (const c of ((r.grounding || {}).groundingChunks || []).slice(0, 6)) if (c.web && c.web.uri) sources.push({ title: c.web.title || "web page", url: c.web.uri, snippet: "" });
+        if (r.text.trim()) notes.push(`Web search summary (Google Search, through Gemini):\n${r.text.trim()}`);
+      })() : Promise.resolve(),
+    ];
+    await Promise.race([Promise.allSettled(jobs), sleep(25000)]);
+    const seen = new Set(), list = sources.filter(s => s.url && !seen.has(s.url) && seen.add(s.url)).slice(0, 12);
+    const text = notes.concat(list.map((s, i) => `[${i + 1}] ${s.title} ${s.url}${s.snippet ? "\n    " + s.snippet : ""}`)).join("\n");
+    return { text, sources: list.map(s => ({ title: s.title, url: s.url })) };
+  }
+
+  // ---- Every chat turn, sealed, into the hive's permanent record (relay request "log"; hive/archive.py) ----
+  async function archiveParts(turn) {
+    let bytes = enc.encode(JSON.stringify(turn)), how = "b64";
+    if (typeof CompressionStream !== "undefined") {
+      try {
+        bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer());
+        how = "deflate-raw+b64";
+      } catch (e) { bytes = enc.encode(JSON.stringify(turn)); how = "b64"; }
+    }
+    let bin = ""; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    const data = btoa(bin), size = 2600, n = Math.max(1, Math.ceil(data.length / size));   // each part stays under ntfy's 4 KB
+    if (n > 400) return [];
+    return Array.from({ length: n }, (_, i) => ({ turn: turn.id, i, n, enc: how, data: data.slice(i * size, (i + 1) * size) }));
+  }
+  async function relayPost(secretHex, payload) {   // one try, no waiting: the archive simply goes again later
+    try {
+      const k = await relayKeys(secretHex);
+      const r = await fetch(`${RELAY}/${k.req}`, { method: "POST", body: await seal(k, { id: newId(), ts: Date.now() / 1000, ...payload }) });
+      return r.ok;
+    } catch (e) { return false; }
+  }
+
   async function cloudAsk(secretHex, question, history, onStatus = () => {}, waitMin = 45, off = []) {
     if (!secretHex) throw new Error("This app copy has no cloud pairing yet.");
     const k = await relayKeys(secretHex), t0 = Date.now();
@@ -794,7 +923,7 @@ Reply with JSON only: [{"title": "...", "objective": "one or two sentences", "us
           for (const [o, info] of Object.entries(r.observers || {}))
             minds[`👁 ${o} (observer)`] = `${info.note}\n\n${info.used ? "✅ used in the answer" : "not used"} · endorsed by ${(info.endorsed_by || []).join(", ") || "nobody"} · rejected by ${(info.rejected_by || []).join(", ") || "nobody"}`;
           return { q: question, a: r.answer, mode: "cloud", minds, models: {}, debate: [], stop: r.stop ? `${r.rounds} rounds: ${r.stop}` : "",
-                   failed: r.failed || {}, seconds: Math.round((Date.now() - t0) / 1000), at: Date.now() };
+                   failed: r.failed || {}, seconds: Math.round((Date.now() - t0) / 1000), at: Date.now(), sources: r.sources || [] };
         }
       }
     }
@@ -808,7 +937,8 @@ Reply with JSON only: [{"title": "...", "objective": "one or two sentences", "us
       `The creator's message with the photo: ${question}`, "gemini-3.8-flash", { image: dataUrl.split(",")[1] });
     return r.text.trim();
   }
-  return { see, ask, test, missions, available, cloudAsk, relaySend, inbox, sealedFile, seal, unseal, relayKeys, MINDS, MODES, usage, splitTail };
+  return { see, ask, test, missions, available, cloudAsk, relaySend, inbox, sealedFile, seal, unseal, relayKeys, MINDS, MODES, usage, splitTail,
+           loadMemory, memorySearch, webLookup, archiveParts, relayPost, memoryCount: () => MEM.records.length };
 })();
 if (typeof module !== "undefined") module.exports = HIVE;
 </script>
@@ -833,6 +963,8 @@ if (typeof module !== "undefined") module.exports = HIVE;
   let enabled = store.get("hive.enabled", {});
   let mode = store.get("hive.mode", "tank");
   let missions = store.get("hive.missions", []);
+  let webOn = store.get("hive.web", true);
+  let archiveSent = store.get("hive.archive.sent", {});   // chat turn id -> when it was last sent to the archive
   let projects = store.get("hive.projects", null);
   if (!projects) {  // first run, or upgrade from the one-chat version
     projects = [{ id: "general", name: "General", history: store.get("hive.history", []), notes: [] }];
@@ -885,7 +1017,10 @@ if (typeof module !== "undefined") module.exports = HIVE;
       + (split[1] ? `<div class="clash"><b class="h">⚖ Where the minds still disagree</b>${md(split[1])}</div>` : "")
       + (t.remember ? `<div class="note">💾 Saved to project memory: ${esc(t.remember)}</div>` : "")
       + (t.gap ? `<div class="note">🔎 Gap found, added to Missions: ${esc(t.gap)}</div>` : "")
+      + ((t.sources || []).length ? `<details><summary>🌐 Looked up on the internet: ${t.sources.length} source${t.sources.length === 1 ? "" : "s"}</summary>`
+        + t.sources.map((x, i) => `<div class="mind">${i + 1}. <a href="${esc(/^https?:\/\//.test(x.url) ? x.url : "#")}" target="_blank" rel="noopener">${esc(x.title || x.url)}</a></div>`).join("") + `</details>` : "")
       + `<div class="meta">${MODE_NAME[t.mode] || "hive"} · ${minds.filter(([n]) => !n.startsWith("👁")).length} mind${minds.filter(([n]) => !n.startsWith("👁")).length === 1 ? "" : "s"} answered`
+      + (t.recalled ? ` · 🧠 ${t.recalled} memor${t.recalled === 1 ? "y" : "ies"} recalled` : "")
       + (debate.length ? ` · ${debate.length} debate round${debate.length === 1 ? "" : "s"}: ${esc(t.stop)}` : "")
       + (t.mode === "cloud" && t.stop ? ` · ${esc(t.stop)}` : "") + ` · ${t.seconds}s`
       + (fails.length ? ` · not answering: ${esc(fails.map(([n]) => n).join(", "))}` : "") + `</div>`
@@ -1048,6 +1183,7 @@ if (typeof module !== "undefined") module.exports = HIVE;
   };
 
   function renderProjects() {
+    memStatus();
     $("p-list").innerHTML = projects.map(p => `<div class="row"><div class="grow">${p.id === current ? "<b>" : ""}${esc(p.name)}${p.id === current ? "</b> (open)" : ""}`
       + `<small>${p.history.length} messages · ${p.notes.length} memories</small></div>`
       + (p.id === current ? "" : `<button class="chip" type="button" data-go="${p.id}">Open</button>`) + `</div>`).join("");
@@ -1064,7 +1200,12 @@ if (typeof module !== "undefined") module.exports = HIVE;
   };
   $("n-save").onclick = () => { const t = $("n-add").value.trim(); if (!t) return;
     proj().notes.push({ text: t, by: "you", at: Date.now() }); $("n-add").value = ""; saveProjects(); renderProjects(); };
-  $("p-clear").onclick = () => { if (confirm("Clear this project's chat? Its memory stays.")) { proj().history = []; saveProjects(); closeAll(); render(); } };
+  $("p-clear").onclick = () => {
+    const waiting = waitingTurns().filter(([q]) => q === proj()).length;
+    if (confirm("Clear this project's chat? Its memory stays." + (waiting ? `\n\n${waiting} message(s) have not reached the hive's permanent record yet and would be lost from it.` : "")))
+      { proj().history = []; saveProjects(); closeAll(); render(); } };
+  $("web-on").checked = webOn;
+  $("web-on").onchange = (e) => { webOn = e.target.checked; store.set("hive.web", webOn); };
 
   // ---- Decisions (the hive's inbox) ----
   const secret = () => (window.HIVE_RELAY || {}).secret;
@@ -1155,7 +1296,61 @@ if (typeof module !== "undefined") module.exports = HIVE;
   };
   async function loadInbox() {
     try { const b = await HIVE.inbox(secret()); if (b) { box = b; showPopup(); if ($("s-inbox").classList.contains("open")) renderInbox(); } } catch {}
+    try { archiveAck(box && box.archive); await HIVE.loadMemory(secret(), box && box.archive && box.archive.shards); } catch {}
+    memStatus(); archiveFlush();
   }
+
+  // ---- Every chat turn into the hive's permanent record (hive/archive.py). A turn stays waiting until the hive's
+  // inbox lists it as archived; if a runner pass missed it, it is sent again after 13 hours (ntfy keeps 12). ----
+  const turnId = (p, t) => { let a = 0x811c9dc5, b = 0x9747b28c; const str = `${p.id}|${t.at}|${t.q}`;
+    for (let i = 0; i < str.length; i++) { const c = str.charCodeAt(i); a = Math.imul(a ^ c, 16777619) >>> 0; b = Math.imul(b ^ c, 2246822519) >>> 0; }
+    return ("t" + a.toString(36) + b.toString(36)).padEnd(10, "0"); };
+  const waitingTurns = () => {
+    const out = [];
+    for (const p of projects) for (const t of p.history) {
+      if (t.archived || t.mode === "note" || !t.q) continue;   // notes already reach the hive as notes
+      if (!t.id) t.id = turnId(p, t);
+      out.push([p, t]);
+    }
+    return out;
+  };
+  let archiving = false, lastFlush = 0;
+  async function archiveFlush(force = false) {   // at most every 9 minutes, unless a new answer just arrived
+    const sec = secret();
+    if (!sec || archiving || !navigator.onLine || (!force && Date.now() - lastFlush < 9 * 60e3)) return;
+    archiving = true; lastFlush = Date.now(); let sent = 0;
+    try {
+      for (const [p, t] of waitingTurns()) {
+        if (archiveSent[t.id] && Date.now() - archiveSent[t.id] < 13 * 3600e3) continue;
+        const parts = await HIVE.archiveParts({ id: t.id, project: p.name, at: t.at, q: String(t.q), a: String(t.a || ""), mode: t.mode,
+          remember: t.remember || null, gap: t.gap || null, minds: t.minds || {}, models: t.models || {}, stop: t.stop || "",
+          debate: (t.debate || []).map(d => ({ round: d.round, said: d.said || {} })), failed: t.failed || {}, seconds: t.seconds, sources: t.sources || [] });
+        if (!parts.length) continue;
+        if (sent + parts.length > 60) break;   // a gentle pace for the free relay; the rest goes next time
+        let ok = true;
+        for (const part of parts) { if (!(await HIVE.relayPost(sec, { type: "log", part }))) { ok = false; break; } sent++; await new Promise(r => setTimeout(r, 700)); }
+        if (!ok) break;
+        archiveSent[t.id] = Date.now(); store.set("hive.archive.sent", archiveSent);
+      }
+    } finally { archiving = false; memStatus(); }
+  }
+  function archiveAck(a) {
+    if (!a || !Array.isArray(a.recent)) return;
+    const done = new Set(a.recent); let changed = false;
+    for (const p of projects) for (const t of p.history)
+      if (t.id && done.has(t.id) && !t.archived) { t.archived = true; delete archiveSent[t.id]; changed = true; }
+    const live = new Set(projects.flatMap(p => p.history.map(t => t.id)));
+    for (const id of Object.keys(archiveSent)) if (!live.has(id)) { delete archiveSent[id]; changed = true; }
+    if (changed) { saveProjects(); store.set("hive.archive.sent", archiveSent); }
+  }
+  function memStatus() {
+    const el = $("mem-status"); if (!el) return;
+    const waiting = waitingTurns().length, a = (box && box.archive) || {};
+    el.textContent = `On this phone: ${HIVE.memoryCount()} memories from the permanent record. `
+      + (a.turns != null ? `Chat turns archived so far: ${a.turns}. ` : "")
+      + (waiting ? `${waiting} waiting to be archived (the hive picks them up at its next run, every 4 hours).` : "Nothing waiting to be archived.");
+  }
+  setInterval(archiveFlush, 10 * 60e3);
   function renderInbox() {
     const items = box?.pending || [];
     $("inbox-meta").textContent = box ? `Updated by the hive ${new Date(box.ts * 1000).toLocaleString()}.` : "No inbox from the hive yet.";
@@ -1594,11 +1789,13 @@ if (typeof module !== "undefined") module.exports = HIVE;
     const status = bubble("hive", `<span class="status">Starting…</span><div class="meta">Keep this page open until the answer arrives.</div>`);
     try {
       const turn = mode === "cloud" ? await HIVE.cloudAsk((window.HIVE_RELAY || {}).secret, text, p.history,
-          (s) => { status.querySelector(".status").textContent = s; }, undefined, cloudOffList()) : await HIVE.ask(text, { keys: effKeys(), rules, notes: p.notes, history: p.history, project: p.name, mode, enabled,
+          (s) => { status.querySelector(".status").textContent = s; }, undefined, cloudOffList()) : await HIVE.ask(text, { keys: effKeys(), rules, notes: p.notes, history: p.history, project: p.name, mode, enabled, web: webOn,
         onStatus: (s) => { status.querySelector(".status").textContent = s; } });
       if (turn.remember) p.notes.push({ text: turn.remember, by: "hive", at: Date.now() });
       if (turn.gap) { missions.push({ title: "Research: " + turn.gap.slice(0, 80), objective: turn.gap, score: 0, status: "proposed" }); store.set("hive.missions", missions); }
+      turn.id = turnId(p, turn);
       p.history.push(turn); p.history = p.history.slice(-60); saveProjects();
+      setTimeout(() => archiveFlush(true), 3000);
       status.remove(); log.lastChild.remove(); renderTurn(turn);
       if (spoken) say(turn.a, log.lastChild);
       doneAlert(turn);

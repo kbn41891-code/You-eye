@@ -186,6 +186,11 @@ class Ledger:
         q += " ORDER BY id DESC" + (f" LIMIT {int(limit)}" if limit else "")
         return [self._row(r) for r in self.db.execute(q, args)]
 
+    def since(self, entry_id: int, limit: int | None = None) -> list[Entry]:
+        """Entries after `entry_id`, oldest first (for indexes that follow the ledger: hive/archive.py)."""
+        q = "SELECT * FROM entries WHERE id > ? ORDER BY id" + (f" LIMIT {int(limit)}" if limit else "")
+        return [self._row(r) for r in self.db.execute(q, (int(entry_id),))]
+
     def history(self, entry_id: int) -> list[Entry]:
         """The entry and everything that points to it (status changes, corrections, summaries), oldest first."""
         rows = [self.get(entry_id)] + [e for e in reversed(self.entries()) if entry_id in e.refs]
