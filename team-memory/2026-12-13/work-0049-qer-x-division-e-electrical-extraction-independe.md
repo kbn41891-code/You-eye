@@ -18,6 +18,7 @@
 | gemini-3.6-flash | author (individual) |
 | gemma-4-31b-it | peer reviewer |
 | openrouter:nvidia/nemotron-3-ultra-550b-a55b:free | peer reviewer |
+| groq:openai/gpt-oss-120b | checker |
 
 ### Contents
 
@@ -26,7 +27,8 @@
 3. The work (by gemini-3.6-flash, round 1)
 4. Review by gemma-4-31b-it (peer reviewer, round 1): reject
 5. Review by openrouter:nvidia/nemotron-3-ultra-550b-a55b:free (peer reviewer, round 1): error
-6. Timeline
+6. Review by groq:openai/gpt-oss-120b (checker, round 1): error
+7. Timeline
 
 ## The task
 
@@ -116,6 +118,13 @@ While the quality of the first hypothesis is high (it is falsifiable, technicall
 ProviderError: openrouter: HTTP 429: b'{"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&
 ```
 
+## Review by groq:openai/gpt-oss-120b (checker, round 1): error
+
+```
+ProviderError: groq: HTTP 429: b'{"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9cnhcwdehtac5s7mydebczb` service tier `on_demand` on tokens per day (TPD): Limit 20000
+```
+
 ## Timeline
 
 - 2026-12-13T15:31:04Z: run state=in_review
+- 2026-12-13T16:31:31Z: run state=in_review

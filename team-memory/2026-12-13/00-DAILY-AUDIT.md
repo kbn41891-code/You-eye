@@ -1,10 +1,10 @@
 # Daily audit: 2026-12-13
 
-Records active this day: **17** (started this day: 14)
+Records active this day: **18** (started this day: 15)
 
 | Type | Count |
 |---|---|
-| Work task | 17 |
+| Work task | 18 |
 
 ## Who did what
 
@@ -19,9 +19,9 @@ Records active this day: **17** (started this day: 14)
 | gemini-3.7-flash | checker: 2 |
 | gemini-3.8-flash | checker: 10; wrote the final version: 4 |
 | gemma-4-31b-it | author (individual): 11; peer reviewer: 4; worker (individual): 11; wrote the final version: 1 |
-| groq:openai/gpt-oss-120b | asked for this task: 1; checker: 4; peer reviewer: 10 |
+| groq:openai/gpt-oss-120b | asked for this task: 1; checker: 5; peer reviewer: 10 |
 | openrouter:nvidia/nemotron-3-ultra-550b-a55b:free | peer reviewer: 15; wrote the final version: 4 |
-| the work feeder (hive) | asked for this task: 14 |
+| the work feeder (hive) | asked for this task: 15 |
 
 ## Every record active this day
 
@@ -44,3 +44,4 @@ Records active this day: **17** (started this day: 14)
 | 15 | work-49 | Work task | QER-X Division E (Electrical Extraction): independent hypotheses | in_review | [work-0049-qer-x-division-e-electrical-extraction-independe.md](work-0049-qer-x-division-e-electrical-extraction-independe.md) |
 | 16 | work-50 | Work task | QER-X materials: quartz, PZT, PVDF, magnetostrictives and composites compared for harvesting | open | [work-0050-qer-x-materials-quartz-pzt-pvdf-magnetostrictive.md](work-0050-qer-x-materials-quartz-pzt-pvdf-magnetostrictive.md) |
 | 17 | work-51 | Work task | ERMHA Team 1 (Electromagnetic physics): independent hypotheses | open | [work-0051-ermha-team-1-electromagnetic-physics-independent.md](work-0051-ermha-team-1-electromagnetic-physics-independent.md) |
+| 18 | work-52 | Work task | ERMHA Team 2 (Magnetic materials and geometry): independent hypotheses | open | [work-0052-ermha-team-2-magnetic-materials-and-geometry-ind.md](work-0052-ermha-team-2-magnetic-materials-and-geometry-ind.md) |

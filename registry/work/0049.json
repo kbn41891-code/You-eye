@@ -32,12 +32,24 @@
    "round": 1,
    "verdict": "error",
    "notes": "ProviderError: openrouter: HTTP 429: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&"
+  },
+  {
+   "reviewer": "groq:openai/gpt-oss-120b",
+   "stage": "checkers",
+   "round": 1,
+   "verdict": "error",
+   "notes": "ProviderError: groq: HTTP 429: b'{\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9cnhcwdehtac5s7mydebczb` service tier `on_demand` on tokens per day (TPD): Limit 20000"
   }
  ],
  "history": [
   {
    "step": "run",
    "ts": "2026-12-13T15:31:04Z",
+   "state": "in_review"
+  },
+  {
+   "step": "run",
+   "ts": "2026-12-13T16:31:31Z",
    "state": "in_review"
   }
  ],

@@ -1,12 +1,12 @@
 {
- "at": "2026-12-13T15:31:04Z",
+ "at": "2026-12-13T16:31:31Z",
  "resting": {
-  "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": "2026-12-14T03:31:04Z"
+  "groq:openai/gpt-oss-120b": "2026-12-14T04:31:31Z"
  },
  "github_minutes_left_runner": 981.0,
  "github_minutes_used_tests": null,
  "work_waiting_for_quota": [],
- "work_open": 7,
+ "work_open": 8,
  "recent_plans": {
   "total": 40,
   "agreed": 0,
