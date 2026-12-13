@@ -280,11 +280,11 @@ def once(minutes: float = 15, *, holder: str = "github-actions", root: Path = RO
             except Exception as e:   # noqa: BLE001
                 rep["manus_duty"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
             rep["council_cases"] = {}   # the council's review of the creator's questions (hive/council_cases.py)
-            for part in ("manus", "notified"):   # separately: a Manus failure must not hold back answers already in
+            for part in ("seat", "manus", "notified"):   # separately: one failure must not hold back the others
                 try:
                     from hive import council_cases
-                    rep["council_cases"][part] = (council_cases.manus_step(led) if part == "manus"
-                                                  else council_cases.notify(led, owner="hive"))
+                    rep["council_cases"][part] = {"seat": council_cases.seat_step, "manus": council_cases.manus_step,
+                                                  "notified": lambda l: council_cases.notify(l, owner="hive")}[part](led)
                 except Exception as e:   # noqa: BLE001
                     rep["council_cases"][part] = f"failed: {type(e).__name__}: {str(e)[:200]}"
             try:   # the scout (hive/scout.py): new research screened every pass; 🔭 alerts for real finds

@@ -202,7 +202,8 @@ def _waiting_task(reviews_store=None, work_store=None) -> dict | None:
     reviewed = {r["subject"] for r in final_review.all_reviews(reviews_store or final_review.STORE)
                 if r["state"] not in ("manus_unavailable", "not_enough_sources")}
     tasks = [t for t in work.tasks(work_store or work.STORE)
-             if t["state"] == "awaiting_approval" and f"work:{t['id']}" not in reviewed]
+             if t["state"] == "awaiting_approval" and f"work:{t['id']}" not in reviewed
+             and not t.get("creator_only")]
     return min(tasks, key=lambda t: t["id"]) if tasks else None
 
 

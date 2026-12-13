@@ -607,6 +607,39 @@ def run(specs: list[str], *, seed: int | None = None, per: int = 3, make=None, w
     return out
 
 
+def propose(out: dict, *, ledger=None, store=None, final: dict | None = None) -> dict | None:
+    """The exam's winner goes to the creator as ONE approval card in the app (a work task only the creator can
+    decide: never Claude, Manus or the runner). Approve: the model takes the council seat. Deny: it stays empty.
+    `final` is the harder final round, when one was run among the top models."""
+    from . import work
+    store = store or work.STORE
+    pick = (final or {}).get("recommended") or out.get("recommended")
+    if not pick:
+        return None
+    for t in work.tasks(store):   # one open card at a time; an older unanswered one is left for the creator
+        if t.get("seat_exam") and t["state"] == "awaiting_approval":
+            return t
+    rows = "\n".join(f"{i}. {x['spec']}: {x['overall']:.0%}  (" + ", ".join(f"{c} {v:.0%}" for c, v in x["by_category"].items())
+                     + ")" for i, x in enumerate(out["ranking"], 1))
+    frows = ("\n\nFINAL ROUND (harder questions, top models only):\n" + "\n".join(
+        f"{i}. {x['spec']}: {x['overall']:.0%}" for i, x in enumerate(final["ranking"], 1))) if final else ""
+    text = (f"WHO SHOULD TAKE THE SECOND COUNCIL SEAT\n\nRecommended: {pick}\n\nHow it was chosen: every free model "
+            f"the hive can reach answered the same {out['questions']} questions; the computer marked every answer "
+            f"(no model and not Claude graded anything). Categories count equally. A model that could not be reached "
+            f"was not marked down.\n\nRANKING:\n{rows}{frows}"
+            + (f"\n\nNot ranked (could not be reached enough): {', '.join(out['not_ranked'])}" if out["not_ranked"] else "")
+            + "\n\nApprove: this model joins the council. Claude still reviews every answer first; the seat then "
+              "checks Claude's review, and if they still disagree after two rounds the question comes to you. "
+              "Deny: the seat stays empty and the council is Claude alone.")
+    t = work.add(f"Council seat: approve {pick.split(':', 1)[-1]}?", "The blind council-seat exam's result.", "reasoning",
+                 by="claude", ledger=ledger, store=store)
+    t.update(state="awaiting_approval", final=text, author="seat-exam", final_by="seat-exam", creator_only=True,
+             seat_exam={"spec": pick, "exam": out["exam"], "seed": out["seed"],
+                        "overall": next((x["overall"] for x in (final or out)["ranking"] if x["spec"] == pick), None)})
+    work.save(t, store)
+    return t
+
+
 def summary(out: dict, top: int = 6) -> str:
     rows = [f"{i}. {x['spec'].split(':', 1)[-1]}: {x['overall']:.0%}" for i, x in enumerate(out["ranking"][:top], 1)]
     return (f"{out['questions']} questions, marked by the computer, same for every model. " + "; ".join(rows)

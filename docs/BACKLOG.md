@@ -67,6 +67,18 @@ checked it.
 
 ## Open — in rough priority order
 
+W1. **What If becomes an open ecosystem of entity AIs (creator, 2026-12-13; full text: `specs/06-whatif-entity-ecosystem.md`).**
+   Queued after the council-seat work (rule 9). Independent, persistent entity AIs (Water, Mud, Rock, Copper, Iron,
+   Oxygen, Hydrogen, Electricity, Magnetism, Heat, Plants, Cells, organisms), each with identity, knowledge,
+   capabilities, limitations, relationships, memory, hypotheses, experiments and evolution; they talk to each other
+   and must NOT simply agree; they set their own research priorities. Two publishing systems: AI Potential Physical
+   Experiments (with reasoning, expected and alternative outcomes, materials, measurements, cost, risks) and Human
+   Potential Real-Life Experiments (anyone submits ideas, measurements, photos, replications). Evidence feeds back
+   into the entities; new composite entities are born from combinations (Water + Dirt = Mud). Three areas: Entity
+   World, Experiment Exchange, Discovery Network. Public, free to use, no subscription. Non-negotiable: an entity's
+   identity, provenance and safety limits can never be rewritten by itself; only its knowledge evolves, audited.
+   Builds on the existing What-If engine (`hive/whatif.py`: safety screen, exact physics solvers, confidence tiers).
+
 0b. **Fill the second council seat, fairly (creator, 2026-12-13).** "That empty council seat needs filled ... I don't
    think having you pick would be non-biased ... I want someone comparable in intelligence to you [ChatGPT's free
    signed-in tier level, not a dumbed-down one] going over the work each time the hive sends you a council case."

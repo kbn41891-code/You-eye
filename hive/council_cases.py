@@ -26,7 +26,7 @@ import re
 import sys
 from pathlib import Path
 
-MEMBERS = ("claude", "manus")
+MEMBERS = ("claude", "manus", "seat")   # "seat": the model that won the blind council-seat exam (hive/seat_exam.py)
 VERDICTS = ("approve", "changes", "deny")
 MAX_MATERIAL = 60000
 
@@ -58,7 +58,7 @@ def state(led, cid: int) -> dict:
     if d.get("council_case") is not True:
         raise KeyError(f"#{cid} is not a council case")
     council = [m for m in d.get("council", []) if m in MEMBERS]
-    reviews, started, outcome, decision = [], {}, None, None
+    reviews, started, outcome, decision, seat_spec = [], {}, None, None, None
     for s in _steps(led, cid):
         sd = s.data
         if sd.get("step") == "review":
@@ -70,10 +70,12 @@ def state(led, cid: int) -> dict:
             outcome = {"state": sd["step"], "entry": s.id, "answer": sd.get("answer")}
         elif sd.get("step") == "creator":
             decision = {"decision": s.body, "entry": s.id}
+        elif sd.get("step") == "seat_model":
+            seat_spec = sd.get("spec")
     st = {"id": cid, "question": d.get("question", ""), "question_entry": d.get("question_entry"), "council": council,
           "draft": d.get("draft", ""), "material": e.body, "full_material": d.get("full_material") or e.body,
           "reviews": reviews, "manus_started": started,
-          "outcome": outcome, "creator": decision}
+          "outcome": outcome, "creator": decision, "seat_spec": seat_spec}
     st["state"], st["round"] = _where(st)
     return st
 
@@ -90,12 +92,12 @@ def _where(st) -> tuple[str, int]:
         return st["outcome"]["state"], 0
     if not st["council"]:
         return "no_council", 0
+    second = st["council"][-1]   # Claude reviews first; the second member checks Claude's review and proposed answer
     for rnd in (1, 2):
-        if "claude" in st["council"] and not _last(st, "claude", rnd):
-            return "waiting_for_claude", rnd
-        if "manus" in st["council"] and not _last(st, "manus", rnd):
-            return "waiting_for_manus", rnd
-        if len(st["council"]) == 1 or _last(st, "manus", rnd) is None or _last(st, "manus", rnd)["verdict"] == "approve":
+        for m in st["council"]:
+            if not _last(st, m, rnd):
+                return f"waiting_for_{m}", rnd
+        if len(st["council"]) == 1 or _last(st, second, rnd)["verdict"] == "approve":
             return "ready_to_settle", rnd
     return "ready_to_settle", 2
 
@@ -184,7 +186,7 @@ def settle(led, cid: int) -> dict:
     verdicts = {m: (_last(st, m, rnd) or {}).get("verdict") for m in st["council"]}
     # Claude's verdict is on the seats' draft and it proposes the answer it stands behind; the council agrees when
     # Manus approves that answer. A council of one settles on its own review.
-    agree = verdicts.get("manus") == "approve" if len(st["council"]) > 1 else True
+    agree = verdicts.get(st["council"][-1]) == "approve" if len(st["council"]) > 1 else True
     final = _final_answer(st)
     step = "settled" if agree else "escalated"
     kind = "decision" if agree else "disagreement"
@@ -209,13 +211,20 @@ def settle_ready(led) -> list[int]:
 _DID = {"approve": "approved", "changes": "changed it", "deny": "turned it down"}
 
 
+def _name(who: str, st=None) -> str:
+    if who == "seat":
+        spec = (st or {}).get("seat_spec") or current_seat() or "a model"
+        return f"The council seat ({spec.split(':', 1)[-1]})"
+    return who.capitalize()
+
+
 def who_said(st) -> str:
     """Who actually reviewed the case and what each said: never a claim of agreement that did not happen."""
-    said = [f"{r['who'].capitalize()} {_DID.get(r['verdict'], r['verdict'])}"
+    said = [f"{_name(r['who'], st)} {_DID.get(r['verdict'], r['verdict'])}"
             for r in (_last(st, m) for m in st["council"]) if r]
     if not said:
         return "Nobody on the council reviewed it"
-    missing = [m.capitalize() for m in st["council"] if not _last(st, m)]
+    missing = [_name(m, st) for m in st["council"] if not _last(st, m)]
     return ("Reviewed by the council: " + "; ".join(said) + "."
             + (f" Not reviewed by {', '.join(missing)}." if missing else ""))
 
@@ -230,15 +239,67 @@ def decide(led, cid: int, decision: str) -> dict:
     return state(led, cid)
 
 
+# ---- the council seat (the exam's winner, once the creator approved it) -----------------------------
+SEAT_SYSTEM = MANUS_SYSTEM.replace("You sit on the You-eye hive's council with Claude.",
+                                   "You hold the second seat on the You-eye hive's council, with Claude.")
+
+
+def current_seat(store=None) -> str | None:
+    """The model in the council seat: the latest seat-exam winner the CREATOR approved in the app (a work task only
+    the creator can decide). None while nobody has been approved: the council is then Claude alone."""
+    from . import work
+    try:
+        won = [t for t in work.tasks(store or work.STORE) if t.get("seat_exam") and t["state"] == "approved"
+               and t.get("decided_by") == "creator"]
+    except Exception:   # noqa: BLE001 - no work store: no seat
+        return None
+    return max(won, key=lambda t: t["id"])["seat_exam"]["spec"] if won else None
+
+
+def seat_step(led, provider=None, *, spec: str | None = None) -> list[dict]:
+    """The council seat reviews every case waiting for it, at once (a free model: no waiting, no credits). If it
+    cannot be reached the case stays waiting; it is never settled without the seat's review."""
+    waiting = cases(led, "waiting_for_seat")
+    if not waiting:
+        return []
+    spec = spec or current_seat()
+    if provider is None:
+        if not spec:
+            return [{"case": c["id"], "status": "waiting (no council seat approved yet)"} for c in waiting]
+        from .providers import make_provider
+        provider = make_provider(spec)
+    out = []
+    for c in waiting:
+        try:
+            text = provider.complete(SEAT_SYSTEM, _member_prompt(c, "seat"), max_tokens=8000).text
+            verdict, notes = parse_manus(text)
+            if verdict == "unclear":
+                out.append({"case": c["id"], "status": "the seat's answer was unclear; asked again next time"})
+                continue
+            led.add("note", f"Council case #{c['id']}: seat is {spec or 'a model'}", division="think_tank",
+                    actor="hive.council", actor_type="system", refs=[c["id"]],
+                    data={"council_case_ref": c["id"], "step": "seat_model", "spec": spec})
+            review(led, c["id"], "seat", verdict, notes)
+            out.append({"case": c["id"], "status": f"seat: {verdict}", "state": state(led, c["id"])["state"]})
+        except Exception as e:   # noqa: BLE001 - one case's trouble must not stop the others; it stays waiting
+            out.append({"case": c["id"], "status": f"waiting ({type(e).__name__}: {str(e)[:160]})"})
+    return out
+
+
 # ---- Manus ------------------------------------------------------------------------------------------
-def _manus_prompt(st) -> str:
+def _member_prompt(st, who: str) -> str:
+    """The case, Claude's reviews and this member's own earlier ones (no system text: the caller adds its own)."""
     claude = [r for r in st["reviews"] if r["who"] == "claude"]
-    prior = [r for r in st["reviews"] if r["who"] == "manus"]
-    return (f"{MANUS_SYSTEM}\n\nTHE CASE:\n{st['material']}\n\n"
+    prior = [r for r in st["reviews"] if r["who"] == who]
+    return (f"THE CASE:\n{st['material']}\n\n"
             + "".join(f"CLAUDE'S REVIEW (round {r['round']}, {r['verdict']}):\n{r['notes']}\n\n" for r in claude)
             + "".join(f"YOUR EARLIER REVIEW (round {r['round']}, {r['verdict']}):\n{r['notes']}\n\n" for r in prior)
             + f"THE ANSWER CLAUDE PROPOSES AS FINAL:\n{_final_answer(st)}\n\n"
             + ("This is the FINAL round: Claude has answered your points. Give your final word." if st["round"] == 2 else ""))
+
+
+def _manus_prompt(st) -> str:
+    return f"{MANUS_SYSTEM}\n\n{_member_prompt(st, 'manus')}"
 
 
 def parse_manus(text: str) -> tuple[str, str]:

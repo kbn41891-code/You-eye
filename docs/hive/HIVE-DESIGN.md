@@ -20,7 +20,7 @@ right. No answer is shortened, rushed or capped to save time.
 
 | Tier | Who | Role |
 |---|---|---|
-| Council | Claude runs it (the creator, 13 Dec afternoon: "I'll let you run the show"); any model that passes the blind senior test may join | Final review of what the seats produced, with every finding; anything Claude cannot settle -> the creator decides |
+| Council | Claude runs it (the creator, 13 Dec afternoon: "I'll let you run the show"); the second seat goes to the winner of the blind council-seat exam, once the creator approves it (decision 54) | Final review of what the seats produced, with every finding; anything Claude cannot settle -> the creator decides |
 | Auditor | Manus — not a council member | Twice a day audits ALL of Claude's work, the council's answers included: finds problems and anything left undone, writes the fixes, and gives its own opinion; Claude applies and documents (decision 53) |
 | Seats | Every agent that passed its activation test | Answer and debate, within their proven division |
 | Observers | Every newly acquired agent, automated or not | Watch, learn, give input only at the deadlock; earn a seat by useful input |

@@ -196,6 +196,8 @@ def send_back(tid: int, feedback: str, *, by: str = "claude", ledger=None, store
     task = load(tid, store)
     if task["state"] != "awaiting_approval":
         raise ValueError(f"task #{tid} is {task['state']}")
+    if task.get("creator_only") and by != "creator":   # e.g. who takes the council seat: the creator's call alone
+        raise PermissionError(f"task #{tid} is the creator's decision alone")
     task = anchor(task, ledger=ledger, store=store)
     task.setdefault("feedback", []).append(feedback)
     task.update(previous=task.get("final"), previous_by=task.get("final_by"), state="open",
@@ -422,6 +424,8 @@ def decide(tid: int, approve: bool, by: str, note: str, *, final_text: str | Non
     task = load(tid, store)
     if task["state"] != "awaiting_approval":
         raise ValueError(f"task #{tid} is {task['state']}")
+    if task.get("creator_only") and by != "creator":   # e.g. who takes the council seat: the creator's call alone
+        raise PermissionError(f"task #{tid} is the creator's decision alone")
     task = anchor(task, ledger=ledger, store=store)
     from . import final_review
     if by == "hive":   # no Claude: only a review settled by Manus and verified sources (either way) counts

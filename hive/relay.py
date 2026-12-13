@@ -288,12 +288,19 @@ def default_handler(req: dict) -> dict:
         staged = req["mode"] != "quick"
         gone = off | switches.off_set()
         council = ("claude",) if staged and "claude" not in gone else ()
+        if council:   # the second seat: the blind exam's winner, once the creator approved it (hive/seat_exam.py)
+            from . import council_cases
+            seat = council_cases.current_seat()
+            if seat and seat not in gone:
+                council = ("claude", "seat")
         t = Council(minds, default_synth(), LedgerMemory(led), None, debate_rounds=MODES[req["mode"]], observers=obs, ledger=led,
                     timeout=900, staged=staged, council=council).ask(q)
         answer = t.answer
         if t.case:
             answer += (f"\n\n(This is the seats' answer. Claude, who runs the council, will review it with every "
-                       f"finding at its next session (case #{t.case}); the reviewed answer arrives in your notices.)")
+                       f"finding at its next session (case #{t.case})"
+                       + (", then the council seat checks Claude's review" if "seat" in council else "")
+                       + "; the reviewed answer arrives in your notices.)")
         return {"answer": answer, "minds": list(t.minds), "failed": t.failed, "rounds": len(t.rounds), "stop": t.stop,
                 "observers": {o: {k: v for k, v in i.items() if k != "reviews"} for o, i in t.observers.items()},
                 "used": t.used, "seconds": t.seconds, "stages": t.stages, "case": t.case,

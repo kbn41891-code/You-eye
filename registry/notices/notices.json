@@ -333,5 +333,13 @@
   "summary": "As you asked, the empty council seat will go to whichever free model scores best on a blind, machine-marked exam (reviewing work with planted mistakes, reasoning, maths, code, facts). Claude does not grade it. You will see the scores before anyone takes the seat.",
   "by": "claude",
   "at": "2026-12-13T15:10:39Z"
+ },
+ {
+  "id": "Nde83c42f",
+  "kind": "update",
+  "title": "Your What If vision is saved and queued",
+  "summary": "Your plan for What If as a world of entity AIs (Water, Mud, Rock and more) that talk, disagree, propose experiments, and learn from what people try for real is saved word for word as spec 06 and is backlog item W1. It starts right after the council-seat exam finishes. Nothing in the current What If engine changes until then.",
+  "by": "claude",
+  "at": "2026-12-13T15:50:54Z"
  }
 ]

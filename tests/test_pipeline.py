@@ -305,3 +305,64 @@ def test_a_one_member_council_never_claims_an_agreement(led):
     assert len(ns) == 1
     assert "agreed" not in ns[0]["summary"] and "Claude approved" in ns[0]["summary"]
     assert "Manus" not in ns[0]["summary"]
+
+
+# ---- the second council seat: the exam's winner, only once the creator approved it --------------------------------
+
+def _exam_out():
+    return {"exam": "2026-12-13T00:00:00Z", "seed": 1, "questions": 40, "recommended": "groq:model-a",
+            "ranking": [{"spec": "groq:model-a", "overall": 0.95, "by_category": {"logic": 1.0}},
+                        {"spec": "groq:model-b", "overall": 0.8, "by_category": {"logic": 0.7}}],
+            "not_ranked": {"gemini:x": "could not be reached"}}
+
+
+def test_only_the_creator_can_give_the_council_seat(led, tmp_path, monkeypatch):
+    from hive import manus_duty, seat_exam, work
+    store = tmp_path / "work"
+    monkeypatch.setattr(work, "STORE", store)
+    t = seat_exam.propose(_exam_out(), ledger=led, store=store)
+    assert t["state"] == "awaiting_approval" and t["creator_only"] and "model-a" in t["title"]
+    assert "computer marked every answer" in t["final"] and "Deny: the seat stays empty" in t["final"]
+    assert seat_exam.propose(_exam_out(), ledger=led, store=store)["id"] == t["id"]      # one card at a time
+    assert CC.current_seat(store) is None
+    for who in ("claude", "hive"):
+        with pytest.raises(PermissionError):
+            work.decide(t["id"], True, who, "looks good", ledger=led, store=store)
+    assert manus_duty._waiting_task(reviews_store=tmp_path / "rv", work_store=store) is None   # Manus never takes it
+    work.decide(t["id"], True, "creator", "yes", ledger=led, store=store)
+    assert CC.current_seat(store) == "groq:model-a"
+
+
+def test_the_seat_checks_claudes_review_and_a_split_goes_to_the_creator(led):
+    prompts = []
+    cid = ask(led, prompts, council=("claude", "seat")).case
+    assert CC.state(led, cid)["state"] == "waiting_for_claude"            # Claude reviews first
+    CC.review(led, cid, "claude", "changes", "Add the frame-rate caveat.", answer="2D, after a frame-rate check.")
+    assert CC.state(led, cid)["state"] == "waiting_for_seat"
+    seen = []
+    disagree = ScriptedProvider("seat", lambda r, s, u: (seen.append(u), "VERDICT: changes\nNOTES: 3D is fine.")[1])
+    CC.seat_step(led, disagree, spec="groq:model-a")
+    assert "CLAUDE'S REVIEW" in seen[0] and "2D, after a frame-rate check." in seen[0]
+    assert CC.state(led, cid)["state"] == "waiting_for_claude" and CC.state(led, cid)["round"] == 2
+    CC.review(led, cid, "claude", "approve", "Kept: most players have old phones.", answer="2D first.")
+    CC.seat_step(led, ScriptedProvider("seat", lambda r, s, u: "VERDICT: deny\nNOTES: still disagree"), spec="groq:model-a")
+    assert CC.state(led, cid)["state"] == "escalated"
+
+
+def test_when_the_seat_approves_the_phone_names_it_and_what_each_said(led):
+    cid = ask(led, [], council=("claude", "seat")).case
+    CC.review(led, cid, "claude", "approve", "Right.")
+    CC.seat_step(led, ScriptedProvider("seat", lambda r, s, u: "VERDICT: approve\nNOTES: checked"), spec="groq:model-a")
+    st = CC.state(led, cid)
+    assert st["state"] == "settled" and st["seat_spec"] == "groq:model-a"
+    CC.notify(led)
+    n = [x for x in notices.load() if x.get("key") == f"council-case-{cid}"][0]
+    assert "Claude approved; The council seat (model-a) approved" in n["summary"]
+
+
+def test_without_an_approved_seat_a_seat_case_waits_and_is_never_settled(led, monkeypatch):
+    monkeypatch.setattr(CC, "current_seat", lambda store=None: None)
+    cid = ask(led, [], council=("claude", "seat")).case
+    CC.review(led, cid, "claude", "approve", "Right.")
+    out = CC.seat_step(led)
+    assert "no council seat approved" in out[0]["status"] and CC.state(led, cid)["state"] == "waiting_for_seat"
