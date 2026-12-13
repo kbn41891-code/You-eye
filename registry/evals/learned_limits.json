@@ -1,7 +1,7 @@
 {
  "gemini-3-flash-preview": 50,
  "gemini-3.5-flash": 50,
- "gemini-3.6-flash": 50,
+ "gemini-3.6-flash": 25,
  "gemini-3.7-flash": 25,
  "gemini-3.8-flash": 25,
  "gemini-flash-latest": 25,
