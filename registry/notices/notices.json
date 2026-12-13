@@ -277,5 +277,13 @@
   "summary": "The fourth attempt at combining two small open models (lab-004, gentler SLERP method) worked: its answers are readable (14% garbled vs 18-21% for its parents) and it scored 50 against its best parent's 44, with better honesty (75 vs 67). That is one test of six questions per skill, so not proven yet: it needs four more sessions on different days before the hive trusts it.",
   "by": "claude",
   "at": "2026-12-13T10:45:14Z"
+ },
+ {
+  "id": "Nb1d1e5af",
+  "kind": "problem",
+  "title": "Why nothing is growing (the real numbers)",
+  "summary": "You were right. Hugging Face holds 0.3 GB of 100 GB because the hive is producing almost nothing to keep: its own model learned from only 7 examples, its permanent record has 516 entries in 5 days (mostly bookkeeping), it works about 20 minutes every 4 hours, it has no GPU because the Kaggle key is missing, and research you approved on 12 Dec was never acted on. Fix in progress: a Growth card with numbers that must go up (or it raises an alarm), turning every task, debate and result into training material, and turning approved research into action.",
+  "by": "claude",
+  "at": "2026-12-13T14:28:02Z"
  }
 ]

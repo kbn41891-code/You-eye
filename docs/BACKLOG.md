@@ -45,6 +45,17 @@ checked it.
 - **D11. Work like a hive.** As many autonomous agents as possible working at once with internet access: scanning
   for issues, fixing them, expanding, answering questions.
 - **D12. Manus checks Claude's work, always.** If Manus is unavailable, wait. (decision 45, extended to all work.)
+- **D13. Teams for everything, always working.** Standing teams of free models with internet access, including a
+  team whose job is finding ways past the hive's current limits (always-on compute, more free GPU, more model
+  capacity), and training new models all the time. Every APPROVED research finding must automatically become a
+  next step (a build task, or a one-touch approval) — tasks #2, #3, #11, #12 were approved on 12 Dec and nothing
+  was done with them. Honest limit: the free supply is large but not endless (OpenRouter and Gemini already hit
+  daily caps mid-task), so teams must be capacity-aware.
+- **D14. Visible growth, or an alarm.** WHY NOTHING GROWS (13 Dec): 0.326 GB of 100 GB used on Hugging Face; the
+  apprentice was trained on 7 examples; the ledger holds 516 entries in 5 days, mostly bookkeeping; the runner
+  works ~20 min every 4 h; no GPU (Kaggle key missing). Build a Growth card in the app with numbers that must climb
+  (models, training examples, lessons, trained versions, storage used, best score) — flat for a day = a yellow
+  problem notice. Harvest every work task, debate and verified outcome into the apprentice's training set on HF.
 
 ## Open — in rough priority order
 
