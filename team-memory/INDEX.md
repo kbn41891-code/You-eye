@@ -1,9 +1,10 @@
 # Team memory index
 
-Newest activity: 2026-12-12. 53 records over 3 days.
+Newest activity: 2026-12-13. 54 records over 4 days.
 
 | Day | Records active | Audit | Whole day |
 |---|---|---|---|
+| 2026-12-13 | 2 | [00-DAILY-AUDIT.md](2026-12-13/00-DAILY-AUDIT.md) | [ALL.md](2026-12-13/ALL.md) |
 | 2026-12-12 | 36 | [00-DAILY-AUDIT.md](2026-12-12/00-DAILY-AUDIT.md) | [ALL.md](2026-12-12/ALL.md) |
 | 2026-12-11 | 22 | [00-DAILY-AUDIT.md](2026-12-11/00-DAILY-AUDIT.md) | [ALL.md](2026-12-11/ALL.md) |
 | 2026-12-10 | 9 | [00-DAILY-AUDIT.md](2026-12-10/00-DAILY-AUDIT.md) | [ALL.md](2026-12-10/ALL.md) |
@@ -12,9 +13,10 @@ Newest activity: 2026-12-12. 53 records over 3 days.
 
 | Record | Type | Started | Title | Outcome |
 |---|---|---|---|---|
+| [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | Work task | 2026-12-13 | QER-X adaptive control: what does self-tuning really cost in power? | awaiting_approval (final version by gemini-3.8-flash) |
 | [work-37](2026-12-12/work-0037-automated-model-reliability-test-harness.md) | Work task | 2026-12-12 | Automated Model Reliability Test Harness | open |
 | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Work task | 2026-12-12 | Automated Daily Lesson Pipeline Design | awaiting_approval (final version by gemma-4-31b-it) |
-| [work-36](2026-12-12/work-0036-internal-model-stagnation-root-cause-analysis.md) | Work task | 2026-12-12 | Internal Model Stagnation Root Cause Analysis | open |
+| [work-36](2026-12-12/work-0036-internal-model-stagnation-root-cause-analysis.md) | Work task | 2026-12-12 | Internal Model Stagnation Root Cause Analysis | awaiting_approval (final version by gemini-3.6-flash) |
 | [work-33](2026-12-12/work-0033-continuity-risk-scanner-auto-remediation.md) | Work task | 2026-12-12 | Continuity Risk Scanner & Auto‑Remediation | approved (final version by gemini-3.5-flash) |
 | [work-34](2026-12-12/work-0034-free-model-request-limit-tracker-alert-system.md) | Work task | 2026-12-12 | Free‑Model Request‑Limit Tracker & Alert System | approved (final version by gemma-4-31b-it) |
 | [work-31](2026-12-12/work-0031-automated-clock-time-sync-validator-for-relay-co.md) | Work task | 2026-12-12 | Automated Clock & Time Sync Validator for Relay Connections | approved (final version by gemini-3-flash-preview) |

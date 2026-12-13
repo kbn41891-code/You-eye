@@ -18,6 +18,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
 | checker | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
 | checker | [work-33](2026-12-12/work-0033-continuity-risk-scanner-auto-remediation.md) | Continuity Risk Scanner & Auto‑Remediation |
 | checker | [work-34](2026-12-12/work-0034-free-model-request-limit-tracker-alert-system.md) | Free‑Model Request‑Limit Tracker & Alert System |
@@ -61,7 +62,9 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
 | checker | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
+| checker | [work-36](2026-12-12/work-0036-internal-model-stagnation-root-cause-analysis.md) | Internal Model Stagnation Root Cause Analysis |
 | peer reviewer | [work-33](2026-12-12/work-0033-continuity-risk-scanner-auto-remediation.md) | Continuity Risk Scanner & Auto‑Remediation |
 | checker | [work-34](2026-12-12/work-0034-free-model-request-limit-tracker-alert-system.md) | Free‑Model Request‑Limit Tracker & Alert System |
 | peer reviewer | [work-31](2026-12-12/work-0031-automated-clock-time-sync-validator-for-relay-co.md) | Automated Clock & Time Sync Validator for Relay Connections |
@@ -104,7 +107,9 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| open_floor | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
 | checker | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
+| checker | [work-36](2026-12-12/work-0036-internal-model-stagnation-root-cause-analysis.md) | Internal Model Stagnation Root Cause Analysis |
 | checker | [work-33](2026-12-12/work-0033-continuity-risk-scanner-auto-remediation.md) | Continuity Risk Scanner & Auto‑Remediation |
 | checker | [work-31](2026-12-12/work-0031-automated-clock-time-sync-validator-for-relay-co.md) | Automated Clock & Time Sync Validator for Relay Connections |
 | open_floor | [work-32](2026-12-12/work-0032-model-activation-failure-knowledge-base.md) | Model Activation Failure Knowledge Base |
@@ -140,6 +145,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | asked for this task | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
 | open_floor | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
 | asked for this task | [work-36](2026-12-12/work-0036-internal-model-stagnation-root-cause-analysis.md) | Internal Model Stagnation Root Cause Analysis |
+| open_floor | [work-36](2026-12-12/work-0036-internal-model-stagnation-root-cause-analysis.md) | Internal Model Stagnation Root Cause Analysis |
 | checker | [work-33](2026-12-12/work-0033-continuity-risk-scanner-auto-remediation.md) | Continuity Risk Scanner & Auto‑Remediation |
 | wrote the final version | [work-33](2026-12-12/work-0033-continuity-risk-scanner-auto-remediation.md) | Continuity Risk Scanner & Auto‑Remediation |
 | checker | [work-31](2026-12-12/work-0031-automated-clock-time-sync-validator-for-relay-co.md) | Automated Clock & Time Sync Validator for Relay Connections |
@@ -200,7 +206,12 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
+| author (individual) | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
 | worker (individual) | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
+| worker (individual) | [work-36](2026-12-12/work-0036-internal-model-stagnation-root-cause-analysis.md) | Internal Model Stagnation Root Cause Analysis |
+| author (individual) | [work-36](2026-12-12/work-0036-internal-model-stagnation-root-cause-analysis.md) | Internal Model Stagnation Root Cause Analysis |
+| wrote the final version | [work-36](2026-12-12/work-0036-internal-model-stagnation-root-cause-analysis.md) | Internal Model Stagnation Root Cause Analysis |
 | worker (individual) | [work-34](2026-12-12/work-0034-free-model-request-limit-tracker-alert-system.md) | Free‑Model Request‑Limit Tracker & Alert System |
 | checker | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | wrote the final version | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
@@ -225,7 +236,10 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
+| wrote the final version | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
 | checker | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
+| checker | [work-36](2026-12-12/work-0036-internal-model-stagnation-root-cause-analysis.md) | Internal Model Stagnation Root Cause Analysis |
 | open_floor | [work-34](2026-12-12/work-0034-free-model-request-limit-tracker-alert-system.md) | Free‑Model Request‑Limit Tracker & Alert System |
 | checker | [work-31](2026-12-12/work-0031-automated-clock-time-sync-validator-for-relay-co.md) | Automated Clock & Time Sync Validator for Relay Connections |
 | checker | [work-32](2026-12-12/work-0032-model-activation-failure-knowledge-base.md) | Model Activation Failure Knowledge Base |
@@ -282,9 +296,11 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
 | worker (individual) | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
 | author (individual) | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
 | wrote the final version | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
+| peer reviewer | [work-36](2026-12-12/work-0036-internal-model-stagnation-root-cause-analysis.md) | Internal Model Stagnation Root Cause Analysis |
 | worker (individual) | [work-33](2026-12-12/work-0033-continuity-risk-scanner-auto-remediation.md) | Continuity Risk Scanner & Auto‑Remediation |
 | author (individual) | [work-33](2026-12-12/work-0033-continuity-risk-scanner-auto-remediation.md) | Continuity Risk Scanner & Auto‑Remediation |
 | worker (individual) | [work-34](2026-12-12/work-0034-free-model-request-limit-tracker-alert-system.md) | Free‑Model Request‑Limit Tracker & Alert System |
@@ -323,8 +339,10 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
 | asked for this task | [work-37](2026-12-12/work-0037-automated-model-reliability-test-harness.md) | Automated Model Reliability Test Harness |
 | peer reviewer | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
+| checker | [work-36](2026-12-12/work-0036-internal-model-stagnation-root-cause-analysis.md) | Internal Model Stagnation Root Cause Analysis |
 | asked for this task | [work-33](2026-12-12/work-0033-continuity-risk-scanner-auto-remediation.md) | Continuity Risk Scanner & Auto‑Remediation |
 | peer reviewer | [work-33](2026-12-12/work-0033-continuity-risk-scanner-auto-remediation.md) | Continuity Risk Scanner & Auto‑Remediation |
 | asked for this task | [work-34](2026-12-12/work-0034-free-model-request-limit-tracker-alert-system.md) | Free‑Model Request‑Limit Tracker & Alert System |
@@ -458,7 +476,9 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
 | peer reviewer | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
+| peer reviewer | [work-36](2026-12-12/work-0036-internal-model-stagnation-root-cause-analysis.md) | Internal Model Stagnation Root Cause Analysis |
 | peer reviewer | [work-34](2026-12-12/work-0034-free-model-request-limit-tracker-alert-system.md) | Free‑Model Request‑Limit Tracker & Alert System |
 | peer reviewer | [work-32](2026-12-12/work-0032-model-activation-failure-knowledge-base.md) | Model Activation Failure Knowledge Base |
 | peer reviewer | [work-30](2026-12-12/work-0030-automated-pre-flight-model-activation-validator.md) | Automated Pre‑flight Model Activation Validator |
@@ -558,6 +578,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| asked for this task | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
 | asked for this task | [work-28](2026-12-12/work-0028-find-the-cause-and-a-fix-activation-failed-qwen.md) | Find the cause and a fix: Activation failed Qwen/Qwen2.5-Coder-7B-Instruct: ValueError: Failed to load model from fi |
 | asked for this task | [work-29](2026-12-12/work-0029-find-the-cause-and-a-fix-activation-failed-mistr.md) | Find the cause and a fix: Activation failed mistralai/Mamba-Codestral-7B-v0.1: no trusted GGUF build found |
 | asked for this task | [work-20](2026-12-12/work-0020-find-the-cause-and-a-fix-manus-senior-answer-los.md) | Find the cause and a fix: Manus senior answer lost after spending 18 credits |
