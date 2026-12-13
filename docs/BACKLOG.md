@@ -80,7 +80,6 @@ _Last updated: 2026-12-13 by Claude (Opus 4.8)._
   internet (Wikipedia, OpenAlex, Gemini search) and the lookups are remembered. Deployed `6d1c4e177e15-df4af00`;
   `docs/hive/permanent-memory.md`. Runner passes no longer time out on long reviews (decision 44).
 - 2026-12-13 — **Gallium** added to the QER-X materials appendix (A.8).
->>>>>>> 062dbc40e64eee7cc941b047269178fb12b174dd
 - 2026-12-13 — **App icon = honeycomb-skull** (home screen, favicon, apple-touch). Deployed `3f46169f505d-fd4f48a`.
 - 2026-12-13 — **App: "who's awake before you ask" + picker + What-If mode.** Readiness bar (combined % +
   "N of M members in the next debate"), "Who's in" picker (deselect anyone, pull benched seats in, per-member
