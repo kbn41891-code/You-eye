@@ -12,6 +12,9 @@ itself or any model. They are sealed with a fingerprint when the entity is creat
 and any other change is refused (and a record whose fingerprint no longer matches is flagged as tampered). Knowledge,
 capabilities, limitations, relationships, hypotheses and memory evolve, and every change records where it came from.
 
+Writer: the runner (one entity conversation every pass, hive/runner.py). Claude sessions change the code, not these
+files (CLAUDE.md rule 6: two writers to one file lost a runner pass on 2026-12-12).
+
 Each entity is independent in identity and memory but shares free models for its thinking (spec 06 section 5): no
 heavyweight model per entity. Numbers come from the validated solvers where one applies (hive/whatif_solvers.py);
 everything passes the What-If safety screen (hive/whatif.py).

@@ -287,6 +287,14 @@ def once(minutes: float = 15, *, holder: str = "github-actions", root: Path = RO
                                                   "notified": lambda l: council_cases.notify(l, owner="hive")}[part](led)
                 except Exception as e:   # noqa: BLE001
                     rep["council_cases"][part] = f"failed: {type(e).__name__}: {str(e)[:200]}"
+            try:   # What If's entity world (hive/entities.py, spec 06): entities pick their own next investigation
+                from hive import entities
+                entities.seed()
+                rep["entities"] = [{"experiment": x.get("id"), "entities": x["entities"],
+                                    "title": (x.get("proposal") or {}).get("title") or x.get("refused")}
+                                   for x in entities.research(1)]
+            except Exception as e:   # noqa: BLE001 - one free model being busy must not stop the pass
+                rep["entities"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
             try:   # the scout (hive/scout.py): new research screened every pass; 🔭 alerts for real finds
                 from hive import scout
                 from hive.relay import derive
