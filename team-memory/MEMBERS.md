@@ -18,6 +18,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
 | checker | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
 | checker | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
 | checker | [work-33](2026-12-12/work-0033-continuity-risk-scanner-auto-remediation.md) | Continuity Risk Scanner & Auto‑Remediation |
@@ -62,6 +63,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
+| checker | [work-40](2026-12-13/work-0040-qer-x-division-h-adversarial-scientific-verifica.md) | QER-X Division H (Adversarial Scientific Verification): independent hypotheses |
 | checker | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
 | checker | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
 | checker | [work-36](2026-12-12/work-0036-internal-model-stagnation-root-cause-analysis.md) | Internal Model Stagnation Root Cause Analysis |
@@ -107,6 +110,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
+| checker | [work-40](2026-12-13/work-0040-qer-x-division-h-adversarial-scientific-verifica.md) | QER-X Division H (Adversarial Scientific Verification): independent hypotheses |
 | open_floor | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
 | checker | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
 | checker | [work-36](2026-12-12/work-0036-internal-model-stagnation-root-cause-analysis.md) | Internal Model Stagnation Root Cause Analysis |
@@ -142,6 +147,9 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| open_floor | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
+| checker | [work-40](2026-12-13/work-0040-qer-x-division-h-adversarial-scientific-verifica.md) | QER-X Division H (Adversarial Scientific Verification): independent hypotheses |
+| wrote the final version | [work-40](2026-12-13/work-0040-qer-x-division-h-adversarial-scientific-verifica.md) | QER-X Division H (Adversarial Scientific Verification): independent hypotheses |
 | asked for this task | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
 | open_floor | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
 | asked for this task | [work-36](2026-12-12/work-0036-internal-model-stagnation-root-cause-analysis.md) | Internal Model Stagnation Root Cause Analysis |
@@ -183,6 +191,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-40](2026-12-13/work-0040-qer-x-division-h-adversarial-scientific-verifica.md) | QER-X Division H (Adversarial Scientific Verification): independent hypotheses |
 | checker | [work-33](2026-12-12/work-0033-continuity-risk-scanner-auto-remediation.md) | Continuity Risk Scanner & Auto‑Remediation |
 | checker | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | checker | [work-26](2026-12-12/work-0026-continuity-check-diagnostic-identify-and-remedia.md) | Continuity check diagnostic: identify and remediate the 1 at-risk continuity asset |
@@ -206,6 +215,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
 | worker (individual) | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
 | author (individual) | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
 | worker (individual) | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
@@ -236,6 +246,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
 | checker | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
 | wrote the final version | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
 | checker | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
@@ -296,6 +307,10 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
+| author (individual) | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
+| worker (individual) | [work-40](2026-12-13/work-0040-qer-x-division-h-adversarial-scientific-verifica.md) | QER-X Division H (Adversarial Scientific Verification): independent hypotheses |
+| author (individual) | [work-40](2026-12-13/work-0040-qer-x-division-h-adversarial-scientific-verifica.md) | QER-X Division H (Adversarial Scientific Verification): independent hypotheses |
 | peer reviewer | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
 | worker (individual) | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
 | author (individual) | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
@@ -339,6 +354,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
+| peer reviewer | [work-40](2026-12-13/work-0040-qer-x-division-h-adversarial-scientific-verifica.md) | QER-X Division H (Adversarial Scientific Verification): independent hypotheses |
 | checker | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
 | asked for this task | [work-37](2026-12-12/work-0037-automated-model-reliability-test-harness.md) | Automated Model Reliability Test Harness |
 | peer reviewer | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
@@ -476,6 +493,9 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
+| wrote the final version | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
+| peer reviewer | [work-40](2026-12-13/work-0040-qer-x-division-h-adversarial-scientific-verifica.md) | QER-X Division H (Adversarial Scientific Verification): independent hypotheses |
 | peer reviewer | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
 | peer reviewer | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
 | peer reviewer | [work-36](2026-12-12/work-0036-internal-model-stagnation-root-cause-analysis.md) | Internal Model Stagnation Root Cause Analysis |
@@ -578,6 +598,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| asked for this task | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
+| asked for this task | [work-40](2026-12-13/work-0040-qer-x-division-h-adversarial-scientific-verifica.md) | QER-X Division H (Adversarial Scientific Verification): independent hypotheses |
 | asked for this task | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
 | asked for this task | [work-28](2026-12-12/work-0028-find-the-cause-and-a-fix-activation-failed-qwen.md) | Find the cause and a fix: Activation failed Qwen/Qwen2.5-Coder-7B-Instruct: ValueError: Failed to load model from fi |
 | asked for this task | [work-29](2026-12-12/work-0029-find-the-cause-and-a-fix-activation-failed-mistr.md) | Find the cause and a fix: Activation failed mistralai/Mamba-Codestral-7B-v0.1: no trusted GGUF build found |
