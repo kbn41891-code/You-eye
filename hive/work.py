@@ -196,6 +196,7 @@ def send_back(tid: int, feedback: str, *, by: str = "claude", ledger=None, store
     task = load(tid, store)
     if task["state"] != "awaiting_approval":
         raise ValueError(f"task #{tid} is {task['state']}")
+    task = anchor(task, ledger=ledger, store=store)
     task.setdefault("feedback", []).append(feedback)
     task.update(previous=task.get("final"), previous_by=task.get("final_by"), state="open",
                 round=task.get("round", 1) + 1)
@@ -317,6 +318,29 @@ def do_code_task(task: dict, ms: list[dv.Member], *, ledger=None, cooldown: Path
     return task
 
 
+def anchor(task: dict, *, ledger=None, store: Path = STORE) -> dict:
+    """Make sure the ledger entry a task points to exists and is this task's own. If not (a copy of the ledger made
+    somewhere else was never kept, so the id is missing or now belongs to another entry: 13 Dec 2026, task #37
+    pointed at entry 890 of a lost copy and stopped every runner pass), record the task again and point to that."""
+    lid = task.get("ledger_id")
+    if ledger is None or not lid:
+        return task
+    try:
+        e = ledger.get(lid)
+        if (e.data or {}).get("work_task") == task["id"] or e.title.startswith(f"Work task #{task['id']} "):
+            return task
+    except Exception:   # noqa: BLE001 - missing entry: re-recorded below
+        pass
+    new = ledger.add("note", f"Work task #{task['id']} ({task['division']}): {task['title']}", body=task.get("brief", ""),
+                     division="development", actor="system", actor_type="system",
+                     data={"work_task": task["id"], "division": task["division"], "re_recorded_from": lid})
+    task.setdefault("history", []).append({"step": "re_recorded", "ts": _ts(), "old_ledger_id": lid,
+                                           "new_ledger_id": new.id})
+    task["ledger_id"] = new.id
+    save(task, store)
+    return task
+
+
 def run(*, ledger=None, store: Path = STORE, cooldown: Path = COOLDOWN, ms: list[dv.Member] | None = None,
         max_tasks: int = 20, max_seconds: float = 3 * 3600, coordinate: bool | None = None) -> list[dict]:
     """Work through open tasks until done, out of quota, or out of time. Image tasks wait for a Kaggle batch."""
@@ -328,6 +352,7 @@ def run(*, ledger=None, store: Path = STORE, cooldown: Path = COOLDOWN, ms: list
             break
         if task["state"] not in ("open", "waiting_for_quota"):
             continue
+        task = anchor(task, ledger=ledger, store=store)
         if not available(ms, cooldown):
             break                      # everyone is resting until their free limits reset
         div = task["division"]
@@ -360,6 +385,7 @@ def decide(tid: int, approve: bool, by: str, note: str, *, final_text: str | Non
     task = load(tid, store)
     if task["state"] != "awaiting_approval":
         raise ValueError(f"task #{tid} is {task['state']}")
+    task = anchor(task, ledger=ledger, store=store)
     from . import final_review
     if by == "hive":   # no Claude: only a review settled by Manus and verified sources (either way) counts
         rs = [r for r in final_review.all_reviews(reviews_store or final_review.STORE) if r["subject"] == f"work:{tid}"]

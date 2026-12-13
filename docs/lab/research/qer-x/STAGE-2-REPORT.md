@@ -386,7 +386,8 @@ can itself be the transducer), (4) how cheaply the device can be retuned (the ad
 
 A steel moving mass of fixed outer size (1.27 cm³, the 10 g reference) with a cavity filled with liquid, or a solid
 mass of another metal. Every design optimised (differential evolution and random search on equal budgets), energy
-books closed, every evaluated design checked against the full ceiling (0 above it in any study). Mean harvested
+books closed, every evaluated design checked against the full ceiling: 0 of 232,676 above it across the three
+liquid variants. Mean harvested
 µW; "same-Q": loss grows with mass; "fixed loss": a heavier mass on the reference mount. **Realistic liquid**: at
 least as lossy as the structure, sloshing at most 25 Hz (`results/materials-realistic.json`).
 

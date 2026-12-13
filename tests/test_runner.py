@@ -70,3 +70,25 @@ def test_restore_never_goes_backwards_but_catches_up(tmp_path):
     assert len(got.entries()) >= n_local - 1 and got.verify()["ok"]
     got.close()
     assert list((root / ".memory").glob("ledger.sqlite.before-restore-*"))   # moved aside, not deleted
+
+
+def test_failed_pass_still_saves_its_ledger_but_only_after_a_good_restore(tmp_path, monkeypatch):
+    """13 Dec 2026: a pass failed halfway, the workflow committed its task files anyway, and the ledger entries they
+    point to were never saved. Now a failed pass saves its ledger too, unless the restore itself failed (then
+    saving could replace the good copy with a smaller one)."""
+    from hive import resources
+    from memory import backup
+    monkeypatch.setattr(runner, "USAGE", tmp_path / "usage.json")
+    saved = []
+    monkeypatch.setattr(backup, "run", lambda root, **kw: saved.append(root) or {"backed_up": {}})
+
+    def boom(*a, **k):
+        raise RuntimeError("a step broke")
+    monkeypatch.setattr(resources, "load", boom)
+    monkeypatch.setattr(runner, "restore_all", lambda root=None: {"replaced": True})
+    rep = runner.once(5, backend=LocalBackend("lock", tmp_path / "b"), root=tmp_path)
+    assert rep["outcome"].startswith("failed: RuntimeError") and saved == [tmp_path] and rep["saved_after_failure"]
+    saved.clear()
+    monkeypatch.setattr(runner, "restore_all", boom)
+    rep = runner.once(5, backend=LocalBackend("lock", tmp_path / "b2"), root=tmp_path)
+    assert rep["outcome"].startswith("failed") and saved == [] and "saved_after_failure" not in rep

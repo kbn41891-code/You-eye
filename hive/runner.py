@@ -243,8 +243,11 @@ def once(minutes: float = 15, *, holder: str = "github-actions", root: Path = RO
                 referrals.save(d)
             except Exception as e:   # noqa: BLE001
                 rep["referrals"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
-            done = work.run(ledger=led, max_tasks=8, max_seconds=max(60, minutes * 60 - (time.time() - t0) - 300))
-            rep["work"] = [{"id": t["id"], "state": t["state"]} for t in done]
+            try:   # one bad task must not stop the pass (13 Dec 2026: a lost ledger entry stopped every pass)
+                done = work.run(ledger=led, max_tasks=8, max_seconds=max(60, minutes * 60 - (time.time() - t0) - 300))
+                rep["work"] = [{"id": t["id"], "state": t["state"]} for t in done]
+            except Exception as e:   # noqa: BLE001
+                done, rep["work"] = [], f"failed: {type(e).__name__}: {str(e)[:200]}"
             try:   # finished hive tests (hive/evals.py) into the permanent ledger; their problems become tasks
                 from hive import evals
                 rep["tests_recorded"] = evals.sync_ledger(led)
@@ -314,6 +317,15 @@ def once(minutes: float = 15, *, holder: str = "github-actions", root: Path = RO
         rep["outcome"] = "ok" if not rep["at_risk"] else "ok with risks"
     except Exception as e:  # noqa: BLE001 - the run's outcome is recorded either way
         rep["outcome"] = f"failed: {type(e).__name__}: {str(e)[:300]}"
+        if isinstance(rep.get("restored"), dict):
+            # The workflow still commits this pass's files; save the ledger they point to as well, or the next pass
+            # restores a ledger without those entries (13 Dec 2026). Only after a successful restore, so a broken
+            # start can never overwrite the saved ledger with a smaller one.
+            try:
+                from memory import backup
+                rep["saved_after_failure"] = bool(backup.run(root))
+            except Exception as e2:  # noqa: BLE001
+                rep["saved_after_failure"] = f"failed: {type(e2).__name__}: {str(e2)[:200]}"
     finally:
         release(holder, backend)
         record_minutes((time.time() - t0) / 60, rep["outcome"])

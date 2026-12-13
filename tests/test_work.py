@@ -98,3 +98,25 @@ def test_send_back_author_revises_with_feedback(env, monkeypatch):
 def test_runnable_excludes_kaggle_only():
     assert not work.runnable(dv.Member("x", "kaggle:x", ["image"], True))
     assert work.runnable(dv.Member("y", "cloud:groq:y", ["writing"], True))
+
+
+def test_task_pointing_at_a_lost_or_reused_ledger_entry_is_re_recorded_not_fatal(env):
+    """13 Dec 2026: task #37 pointed at ledger entry 890 of a copy of the ledger that was never kept, and every
+    runner pass stopped with "ref 890 does not exist". The task is now recorded again and the pass goes on; an id
+    that later belongs to another entry is caught the same way."""
+    import json
+    led, store = env["led"], env["store"]
+    lost = work.add("Write intro", "write the game intro", "writing", ledger=led, store=store)
+    lost["ledger_id"] = 890                                   # an entry this ledger never had
+    (store / f"{lost['id']:04d}.json").write_text(json.dumps(lost))
+    other = work.add("Other", "something else", "writing", store=store)
+    other["ledger_id"] = led.add("note", "an unrelated entry", division="development", actor="x").id
+    (store / f"{other['id']:04d}.json").write_text(json.dumps(other))
+    done = work.run(ledger=led, store=store, cooldown=env["cd"], ms=members())
+    assert {t["id"] for t in done} == {lost["id"], other["id"]}
+    for t in done:
+        e = led.get(t["ledger_id"])
+        assert e.data["work_task"] == t["id"] and any(h["step"] == "re_recorded" for h in t["history"])
+    assert led.get(done[0]["ledger_id"]).data["re_recorded_from"] in (890, other["ledger_id"])
+    ok = work.add("Fine", "a normal task", "writing", ledger=led, store=store)
+    assert work.anchor(ok, ledger=led, store=store)["ledger_id"] == ok["ledger_id"]   # a good entry is kept
