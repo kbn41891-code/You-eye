@@ -23,3 +23,7 @@ These come from the creator. They apply to every session, including scheduled on
    lost a whole runner pass on 2026-12-12. Claude sessions write only `registry/notices/notices.json`. Once the app's
    Hive health screen shows the runner has the Kaggle key, `python -m hive.lab step` leaves the lab to the runner.
    If a branch named `hive-runner-unsaved-<run id>` appears, a pass could not save: merge it into the runner branch.
+7. **The backlog is the creator's memory — read it first, keep it current** (creator, 2026-12-13: "someone needs
+   to be your reminder"). At the START of every session read `docs/BACKLOG.md`; when the creator asks for anything
+   new, add it there in the SAME session, before starting, so it can't be dropped; when you finish a backlog item,
+   move it to "Recently done" with the date and commit/version. Nothing the creator asked for gets silently dropped.

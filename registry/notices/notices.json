@@ -136,7 +136,11 @@
   "title": "Send the picture for the new app icon",
   "summary": "Send the image you want as the app icon in the Claude chat. The hive will make every icon size for the phone app and the web page; after the app's test passes you install the new version from the hive-widget release, as before.",
   "by": "claude",
-  "at": "2026-12-13T00:20:28Z"
+  "at": "2026-12-13T00:20:28Z",
+  "resolved": {
+   "at": "2026-12-13T04:45:11Z",
+   "how": "Done: the honeycomb-skull is now the app icon (home screen, favicon, apple-touch), deployed 3f46169f505d-fd4f48a."
+  }
  },
  {
   "id": "Nd43a56f6",
@@ -217,5 +221,13 @@
   "summary": "Claude keeps the hive on free services and skips paid models by default, but a key check can't see a card already saved at a provider. Please confirm: (1) GitHub has no payment method OR a $0 spend limit on Actions (Settings - Billing - Spending limit) so private-repo minute overage just stops instead of billing; (2) no model provider's free trial has your card on file (trial credit becomes paid when it ends); (3) you're OK that the Manus account is card-linked (Claude only ever uses its free refresh credits). Kaggle and GitHub free minutes don't bill without a card on file.",
   "by": "claude",
   "at": "2026-12-13T03:56:47Z"
+ },
+ {
+  "id": "Nf6a7b514",
+  "kind": "update",
+  "title": "Nothing gets dropped: a living to-do list",
+  "summary": "Claude now keeps a backlog of everything you've asked for in docs/BACKLOG.md and is required to read it at the start of every session (new standing rule). Open now: always-awake foundation, full app revamp + paste-your-own background, a watchdog that checks Claude's work, more recruiters (coding/image/sound), brain-in-skull icon, What-If accuracy check, in-app logo, widget readout. You shouldn't have to be Claude's memory anymore.",
+  "by": "claude",
+  "at": "2026-12-13T04:46:23Z"
  }
 ]
