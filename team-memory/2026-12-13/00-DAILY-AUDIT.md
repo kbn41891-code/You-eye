@@ -1,27 +1,27 @@
 # Daily audit: 2026-12-13
 
-Records active this day: **16** (started this day: 13)
+Records active this day: **17** (started this day: 14)
 
 | Type | Count |
 |---|---|
-| Work task | 16 |
+| Work task | 17 |
 
 ## Who did what
 
 | Member | Roles (number of records) |
 |---|---|
-| gemini-3-flash-preview | checker: 8; wrote the final version: 1 |
-| gemini-3.1-flash-lite | checker: 13 |
-| gemini-3.1-flash-lite-preview | checker: 11; open_floor: 2; wrote the final version: 2 |
+| gemini-3-flash-preview | checker: 9; wrote the final version: 1 |
+| gemini-3.1-flash-lite | checker: 14 |
+| gemini-3.1-flash-lite-preview | checker: 11; open_floor: 3; wrote the final version: 2 |
 | gemini-3.5-flash | asked for this task: 2; checker: 2; open_floor: 7; wrote the final version: 1 |
 | gemini-3.5-flash-lite | checker: 4 |
-| gemini-3.6-flash | author (individual): 3; peer reviewer: 1; worker (individual): 10; wrote the final version: 1 |
+| gemini-3.6-flash | author (individual): 4; peer reviewer: 1; worker (individual): 11; wrote the final version: 1 |
 | gemini-3.7-flash | checker: 2 |
-| gemini-3.8-flash | checker: 9; wrote the final version: 3 |
-| gemma-4-31b-it | author (individual): 11; peer reviewer: 3; worker (individual): 11; wrote the final version: 1 |
-| groq:openai/gpt-oss-120b | asked for this task: 1; checker: 3; peer reviewer: 10 |
-| openrouter:nvidia/nemotron-3-ultra-550b-a55b:free | peer reviewer: 13; wrote the final version: 4 |
-| the work feeder (hive) | asked for this task: 13 |
+| gemini-3.8-flash | checker: 10; wrote the final version: 4 |
+| gemma-4-31b-it | author (individual): 11; peer reviewer: 4; worker (individual): 11; wrote the final version: 1 |
+| groq:openai/gpt-oss-120b | asked for this task: 1; checker: 4; peer reviewer: 10 |
+| openrouter:nvidia/nemotron-3-ultra-550b-a55b:free | peer reviewer: 15; wrote the final version: 4 |
+| the work feeder (hive) | asked for this task: 14 |
 
 ## Every record active this day
 
@@ -40,6 +40,7 @@ Records active this day: **16** (started this day: 13)
 | 11 | work-45 | Work task | ERMHA Team 10 (Independent scientific criticism): try to break the first pass | awaiting_approval (final version by gemini-3-flash-preview) | [work-0045-ermha-team-10-independent-scientific-criticism-t.md](work-0045-ermha-team-10-independent-scientific-criticism-t.md) |
 | 12 | work-46 | Work task | QER-X Division B (Magnetic Systems): independent hypotheses | awaiting_approval (final version by gemini-3.8-flash) | [work-0046-qer-x-division-b-magnetic-systems-independent-hy.md](work-0046-qer-x-division-b-magnetic-systems-independent-hy.md) |
 | 13 | work-47 | Work task | QER-X Division C (Piezoelectric Conversion): independent hypotheses | awaiting_approval (final version by gemini-3.8-flash) | [work-0047-qer-x-division-c-piezoelectric-conversion-indepe.md](work-0047-qer-x-division-c-piezoelectric-conversion-indepe.md) |
-| 14 | work-48 | Work task | QER-X Division D (Electromagnetic Induction): independent hypotheses | in_review | [work-0048-qer-x-division-d-electromagnetic-induction-indep.md](work-0048-qer-x-division-d-electromagnetic-induction-indep.md) |
-| 15 | work-49 | Work task | QER-X Division E (Electrical Extraction): independent hypotheses | open | [work-0049-qer-x-division-e-electrical-extraction-independe.md](work-0049-qer-x-division-e-electrical-extraction-independe.md) |
+| 14 | work-48 | Work task | QER-X Division D (Electromagnetic Induction): independent hypotheses | awaiting_approval (final version by gemini-3.8-flash) | [work-0048-qer-x-division-d-electromagnetic-induction-indep.md](work-0048-qer-x-division-d-electromagnetic-induction-indep.md) |
+| 15 | work-49 | Work task | QER-X Division E (Electrical Extraction): independent hypotheses | in_review | [work-0049-qer-x-division-e-electrical-extraction-independe.md](work-0049-qer-x-division-e-electrical-extraction-independe.md) |
 | 16 | work-50 | Work task | QER-X materials: quartz, PZT, PVDF, magnetostrictives and composites compared for harvesting | open | [work-0050-qer-x-materials-quartz-pzt-pvdf-magnetostrictive.md](work-0050-qer-x-materials-quartz-pzt-pvdf-magnetostrictive.md) |
+| 17 | work-51 | Work task | ERMHA Team 1 (Electromagnetic physics): independent hypotheses | open | [work-0051-ermha-team-1-electromagnetic-physics-independent.md](work-0051-ermha-team-1-electromagnetic-physics-independent.md) |
