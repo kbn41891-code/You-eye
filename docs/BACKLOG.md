@@ -67,6 +67,15 @@ checked it.
 
 ## Open — in rough priority order
 
+0b. **Fill the second council seat, fairly (creator, 2026-12-13).** "That empty council seat needs filled ... I don't
+   think having you pick would be non-biased ... I want someone comparable in intelligence to you [ChatGPT's free
+   signed-in tier level, not a dumbed-down one] going over the work each time the hive sends you a council case."
+   Plan: a machine-graded council exam (answers with known right answers: reviewing work with planted errors,
+   reasoning, maths, code with tests, facts with sources) run blind on EVERY free model the hive can reach; no
+   Claude grading (the current senior test uses Claude's grade: remove that bias); a public leaderboard as an
+   independent second opinion; the top scorer above the bar takes the seat, Manus audits the result, the creator
+   sees the scores before it starts.
+
 0a. **Manus audits ALL of Claude's work twice a day (creator, 2026-12-13).** "A daily two audits from Manus checking
    all your work, fixing any work you didn't, and sending back to you an audit of your work and its addresses, and
    then you document that." Twice a day: everything Claude did that day (commits, diffs, notices, backlog changes)
