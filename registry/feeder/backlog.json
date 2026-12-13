@@ -243,5 +243,12 @@
   "division": "reasoning",
   "title": "ERMHA Team 10 (Independent scientific criticism): try to break the first pass",
   "brief": "ERMHA (creator's research directive, verbatim in docs/lab/research/ermha/DIRECTIVE.md). You are Team 10, Independent scientific criticism. Read docs/lab/research/ermha/FEASIBILITY.md, the model lab/ermha/model.py and the raw results docs/lab/research/ermha/results/first-pass.json, then try to break them: wrong equations, unfair comparisons (was every configuration given the same input and the same total moving mass?), assumptions that favour one answer, missing mechanisms that could let an array beat one oscillator (nonlinear springs, impacts, frequency up-conversion, non-stationary spectra), and claims labelled verified that are not. Also check the opposite bias: places where the report dismisses the creator's idea without examining its evidence (directive Section 11). Give each objection a test that would settle it. Judged on: specific, checkable objections with numbers and DOIs, not general doubt."
+ },
+ {
+  "key": "hybrid-atmos-critique",
+  "priority": 7,
+  "division": "reasoning",
+  "title": "Hybrid atmospheric + Tesla-style system: try to break the first pass",
+  "brief": "Creator's request verbatim in docs/lab/research/hybrid-atmospheric/REQUEST.md; first pass in README.md beside it, models lab/hybrid_atmos/model.py, raw numbers results/first-pass.json. Try to break it: (1) check every number labelled [unverified] (ionosphere potential about 250 kV, ion production about 10 pairs per cm^3 per s, capacitor self-discharge times, insulator surface leakage) against published sources with DOIs; (2) test the collector formula P = (E h)^2 sigma C / (4 eps0) against measured currents from real elevated collectors, kites, balloons or point-discharge experiments; (3) say what the lumped circuit model leaves out (ground-wave propagation, corona, space charge near the ground, wind) and whether any of it could change the conclusions; (4) find what Tesla's own patents and measurements actually claim for the receiving station, and whether any measurement since has shown more received power than the transmitter supplied. Energy supplied by the transmitter is never harvested atmospheric energy. Judged on: specific, checkable objections with numbers and DOIs."
  }
 ]

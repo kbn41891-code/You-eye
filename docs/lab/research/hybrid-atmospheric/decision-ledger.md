@@ -47,3 +47,32 @@ models until the creator approves more.
 
 Confidence: HA-H2 and HA-H3 high (energy conservation); HA-H1 high for fair weather (well-measured atmospheric
 electricity); HA-H4 and HA-H5 medium.
+
+## 2026-12-13 — First pass run; hypotheses graded (lead)
+
+Models in `lab/hybrid_atmos/`, results in `results/first-pass.json`, report in `README.md`.
+
+**Grades.**
+- **HA-H1 partly refuted.** The J·A·E·h bound is 10–1,000 times too low for an isolated conductor. The right matched
+  power is (E h)² σ C/(4ε0), from R_int = ε0/(σC). The per-area prediction holds below about 60 m and fails at 100 m
+  (2.4 µW per m² of cross-section for a 1 m ball). The area-averaged global cap of about 0.5 µW per m² of ground
+  stands; the ionosphere potential in it is unverified.
+- **HA-H2 confirmed.** Ring-up balance to 5 ppm; the steady state matches the phasor solution within 0.4 %.
+- **HA-H3 confirmed in principle, number corrected.** The receiver's output never exceeded transmitter input plus
+  atmosphere. The atmospheric share depends on distance, because the link efficiency falls from 50–70 % within
+  2–3 m to 9e-9 at 100 m. At long range the ground images give 1/d⁶ in power, and short monopoles radiate almost
+  nothing (2 m terminals at 205 kHz: 7e-5 radiation efficiency).
+- **HA-H4 confirmed in the model.** b = a + c to 4e-17 W. Real risk: corona rectification moves transmitter energy into
+  the DC branch, so the test design includes corona checks and an electrometer (the collector is a 1e12–1e13 Ω source).
+- **HA-H5 confirmed for typical parts and damp insulators** (1.5–12.5 % kept). A clean, dry, low-leakage build keeps
+  about half, against the 72 % dump-cycle ideal.
+
+**Design facts found.**
+- A resonant coil shorts DC to ground. A hybrid needs a blocking capacitor at the coil's base, with the DC load across
+  it.
+- "Collector off" in a real test means opening the DC loads, because the air cannot be switched off.
+
+**Decisions.**
+- No hardware, no outdoor work and no elevated terminal without the creator's approval; lightning and radio-licence
+  checks come first.
+- Critique queued as hive task `hybrid-atmos-critique`.
