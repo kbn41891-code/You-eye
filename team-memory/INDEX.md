@@ -1,10 +1,10 @@
 # Team memory index
 
-Newest activity: 2026-12-13. 61 records over 4 days.
+Newest activity: 2026-12-13. 64 records over 4 days.
 
 | Day | Records active | Audit | Whole day |
 |---|---|---|---|
-| 2026-12-13 | 11 | [00-DAILY-AUDIT.md](2026-12-13/00-DAILY-AUDIT.md) | [ALL.md](2026-12-13/ALL.md) |
+| 2026-12-13 | 14 | [00-DAILY-AUDIT.md](2026-12-13/00-DAILY-AUDIT.md) | [ALL.md](2026-12-13/ALL.md) |
 | 2026-12-12 | 36 | [00-DAILY-AUDIT.md](2026-12-12/00-DAILY-AUDIT.md) | [ALL.md](2026-12-12/ALL.md) |
 | 2026-12-11 | 22 | [00-DAILY-AUDIT.md](2026-12-11/00-DAILY-AUDIT.md) | [ALL.md](2026-12-11/ALL.md) |
 | 2026-12-10 | 9 | [00-DAILY-AUDIT.md](2026-12-10/00-DAILY-AUDIT.md) | [ALL.md](2026-12-10/ALL.md) |
@@ -13,8 +13,11 @@ Newest activity: 2026-12-13. 61 records over 4 days.
 
 | Record | Type | Started | Title | Outcome |
 |---|---|---|---|---|
+| [work-46](2026-12-13/work-0046-qer-x-division-b-magnetic-systems-independent-hy.md) | Work task | 2026-12-13 | QER-X Division B (Magnetic Systems): independent hypotheses | in_review |
+| [work-47](2026-12-13/work-0047-qer-x-division-c-piezoelectric-conversion-indepe.md) | Work task | 2026-12-13 | QER-X Division C (Piezoelectric Conversion): independent hypotheses | open |
+| [work-48](2026-12-13/work-0048-qer-x-division-d-electromagnetic-induction-indep.md) | Work task | 2026-12-13 | QER-X Division D (Electromagnetic Induction): independent hypotheses | open |
 | [work-45](2026-12-13/work-0045-ermha-team-10-independent-scientific-criticism-t.md) | Work task | 2026-12-13 | ERMHA Team 10 (Independent scientific criticism): try to break the first pass | awaiting_approval (final version by gemini-3-flash-preview) |
-| [work-44](2026-12-13/work-0044-how-strongly-coupled-are-real-magnetoelectric-an.md) | Work task | 2026-12-13 | How strongly coupled are real magnetoelectric and magnetostrictive harvesters? | in_review |
+| [work-44](2026-12-13/work-0044-how-strongly-coupled-are-real-magnetoelectric-an.md) | Work task | 2026-12-13 | How strongly coupled are real magnetoelectric and magnetostrictive harvesters? | awaiting_approval (final version by openrouter:nvidia/nemotron-3-ultra-550b-a55b:free) |
 | [work-43](2026-12-13/work-0043-internal-resonance-energy-harvesters-what-the-ev.md) | Work task | 2026-12-13 | Internal-resonance energy harvesters: what the evidence really shows | awaiting_approval (final version by openrouter:nvidia/nemotron-3-ultra-550b-a55b:free) |
 | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | Work task | 2026-12-13 | QER-X Division H: try to break the Stage 2 results | awaiting_approval (final version by gemini-3.1-flash-lite-preview) |
 | [work-42](2026-12-13/work-0042-qer-x-do-nested-two-stage-resonators-really-beat.md) | Work task | 2026-12-13 | QER-X: do nested (two-stage) resonators really beat one tuned resonator? | awaiting_approval (final version by gemini-3.1-flash-lite-preview) |

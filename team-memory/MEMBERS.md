@@ -68,6 +68,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | Role | Record | Title |
 |---|---|---|
 | checker | [work-45](2026-12-13/work-0045-ermha-team-10-independent-scientific-criticism-t.md) | ERMHA Team 10 (Independent scientific criticism): try to break the first pass |
+| checker | [work-44](2026-12-13/work-0044-how-strongly-coupled-are-real-magnetoelectric-an.md) | How strongly coupled are real magnetoelectric and magnetostrictive harvesters? |
 | checker | [work-43](2026-12-13/work-0043-internal-resonance-energy-harvesters-what-the-ev.md) | Internal-resonance energy harvesters: what the evidence really shows |
 | checker | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
 | checker | [work-42](2026-12-13/work-0042-qer-x-do-nested-two-stage-resonators-really-beat.md) | QER-X: do nested (two-stage) resonators really beat one tuned resonator? |
@@ -120,6 +121,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | Role | Record | Title |
 |---|---|---|
 | checker | [work-45](2026-12-13/work-0045-ermha-team-10-independent-scientific-criticism-t.md) | ERMHA Team 10 (Independent scientific criticism): try to break the first pass |
+| checker | [work-44](2026-12-13/work-0044-how-strongly-coupled-are-real-magnetoelectric-an.md) | How strongly coupled are real magnetoelectric and magnetostrictive harvesters? |
 | checker | [work-43](2026-12-13/work-0043-internal-resonance-energy-harvesters-what-the-ev.md) | Internal-resonance energy harvesters: what the evidence really shows |
 | checker | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
 | wrote the final version | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
@@ -211,6 +213,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-44](2026-12-13/work-0044-how-strongly-coupled-are-real-magnetoelectric-an.md) | How strongly coupled are real magnetoelectric and magnetostrictive harvesters? |
 | checker | [work-43](2026-12-13/work-0043-internal-resonance-energy-harvesters-what-the-ev.md) | Internal-resonance energy harvesters: what the evidence really shows |
 | checker | [work-42](2026-12-13/work-0042-qer-x-do-nested-two-stage-resonators-really-beat.md) | QER-X: do nested (two-stage) resonators really beat one tuned resonator? |
 | checker | [work-40](2026-12-13/work-0040-qer-x-division-h-adversarial-scientific-verifica.md) | QER-X Division H (Adversarial Scientific Verification): independent hypotheses |
@@ -237,6 +240,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-46](2026-12-13/work-0046-qer-x-division-b-magnetic-systems-independent-hy.md) | QER-X Division B (Magnetic Systems): independent hypotheses |
 | worker (individual) | [work-45](2026-12-13/work-0045-ermha-team-10-independent-scientific-criticism-t.md) | ERMHA Team 10 (Independent scientific criticism): try to break the first pass |
 | worker (individual) | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
 | worker (individual) | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
@@ -260,6 +264,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-44](2026-12-13/work-0044-how-strongly-coupled-are-real-magnetoelectric-an.md) | How strongly coupled are real magnetoelectric and magnetostrictive harvesters? |
 | checker | [work-42](2026-12-13/work-0042-qer-x-do-nested-two-stage-resonators-really-beat.md) | QER-X: do nested (two-stage) resonators really beat one tuned resonator? |
 | checker | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
 | checker | [work-21](2026-12-12/work-0021-find-the-cause-and-a-fix-activation-failed-micro.md) | Find the cause and a fix: Activation failed microsoft/Phi-4-reasoning: killed by out-of-memory |
@@ -336,6 +341,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-46](2026-12-13/work-0046-qer-x-division-b-magnetic-systems-independent-hy.md) | QER-X Division B (Magnetic Systems): independent hypotheses |
+| author (individual) | [work-46](2026-12-13/work-0046-qer-x-division-b-magnetic-systems-independent-hy.md) | QER-X Division B (Magnetic Systems): independent hypotheses |
 | worker (individual) | [work-45](2026-12-13/work-0045-ermha-team-10-independent-scientific-criticism-t.md) | ERMHA Team 10 (Independent scientific criticism): try to break the first pass |
 | author (individual) | [work-45](2026-12-13/work-0045-ermha-team-10-independent-scientific-criticism-t.md) | ERMHA Team 10 (Independent scientific criticism): try to break the first pass |
 | worker (individual) | [work-44](2026-12-13/work-0044-how-strongly-coupled-are-real-magnetoelectric-an.md) | How strongly coupled are real magnetoelectric and magnetostrictive harvesters? |
@@ -395,7 +402,9 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-46](2026-12-13/work-0046-qer-x-division-b-magnetic-systems-independent-hy.md) | QER-X Division B (Magnetic Systems): independent hypotheses |
 | peer reviewer | [work-45](2026-12-13/work-0045-ermha-team-10-independent-scientific-criticism-t.md) | ERMHA Team 10 (Independent scientific criticism): try to break the first pass |
+| peer reviewer | [work-44](2026-12-13/work-0044-how-strongly-coupled-are-real-magnetoelectric-an.md) | How strongly coupled are real magnetoelectric and magnetostrictive harvesters? |
 | peer reviewer | [work-43](2026-12-13/work-0043-internal-resonance-energy-harvesters-what-the-ev.md) | Internal-resonance energy harvesters: what the evidence really shows |
 | peer reviewer | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
 | peer reviewer | [work-42](2026-12-13/work-0042-qer-x-do-nested-two-stage-resonators-really-beat.md) | QER-X: do nested (two-stage) resonators really beat one tuned resonator? |
@@ -539,7 +548,10 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-46](2026-12-13/work-0046-qer-x-division-b-magnetic-systems-independent-hy.md) | QER-X Division B (Magnetic Systems): independent hypotheses |
 | peer reviewer | [work-45](2026-12-13/work-0045-ermha-team-10-independent-scientific-criticism-t.md) | ERMHA Team 10 (Independent scientific criticism): try to break the first pass |
+| peer reviewer | [work-44](2026-12-13/work-0044-how-strongly-coupled-are-real-magnetoelectric-an.md) | How strongly coupled are real magnetoelectric and magnetostrictive harvesters? |
+| wrote the final version | [work-44](2026-12-13/work-0044-how-strongly-coupled-are-real-magnetoelectric-an.md) | How strongly coupled are real magnetoelectric and magnetostrictive harvesters? |
 | peer reviewer | [work-43](2026-12-13/work-0043-internal-resonance-energy-harvesters-what-the-ev.md) | Internal-resonance energy harvesters: what the evidence really shows |
 | wrote the final version | [work-43](2026-12-13/work-0043-internal-resonance-energy-harvesters-what-the-ev.md) | Internal-resonance energy harvesters: what the evidence really shows |
 | peer reviewer | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
@@ -651,6 +663,9 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| asked for this task | [work-46](2026-12-13/work-0046-qer-x-division-b-magnetic-systems-independent-hy.md) | QER-X Division B (Magnetic Systems): independent hypotheses |
+| asked for this task | [work-47](2026-12-13/work-0047-qer-x-division-c-piezoelectric-conversion-indepe.md) | QER-X Division C (Piezoelectric Conversion): independent hypotheses |
+| asked for this task | [work-48](2026-12-13/work-0048-qer-x-division-d-electromagnetic-induction-indep.md) | QER-X Division D (Electromagnetic Induction): independent hypotheses |
 | asked for this task | [work-45](2026-12-13/work-0045-ermha-team-10-independent-scientific-criticism-t.md) | ERMHA Team 10 (Independent scientific criticism): try to break the first pass |
 | asked for this task | [work-44](2026-12-13/work-0044-how-strongly-coupled-are-real-magnetoelectric-an.md) | How strongly coupled are real magnetoelectric and magnetostrictive harvesters? |
 | asked for this task | [work-43](2026-12-13/work-0043-internal-resonance-energy-harvesters-what-the-ev.md) | Internal-resonance energy harvesters: what the evidence really shows |

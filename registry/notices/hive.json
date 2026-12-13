@@ -24,11 +24,12 @@
    "id": "Hc9a2ffd8",
    "kind": "problem",
    "title": "The hive's own model has not improved yet",
-   "summary": "In its latest test the apprentice scored 42.9, its untrained base 63.1 (few questions: no measurable difference). It learned from only 7 examples and 6 pairs; it needs far more lessons.",
+   "summary": "In its latest test the apprentice scored 70.2, its untrained base 70.2 (few questions: no measurable difference). It learned from only 7 examples and 6 pairs; it needs far more lessons.",
    "by": "hive health check",
    "at": "2026-12-12T20:26:50Z",
    "key": "health:train:apprentice-flat",
-   "ledger_id": 816
+   "ledger_id": 816,
+   "updated": "2026-12-13T07:03:08Z"
   },
   {
    "id": "Hd9c0b282",

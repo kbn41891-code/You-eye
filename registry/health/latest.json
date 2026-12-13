@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T06:01:43Z",
+ "updated": "2026-12-13T07:03:08Z",
  "probe": {
   "container": "ok",
   "hf-datasets": "ok",
@@ -30,8 +30,8 @@
    "trained": 1,
    "examples": 7,
    "pairs": 6,
-   "score": 42.9,
-   "foundation_score": 63.1
+   "score": 70.2,
+   "foundation_score": 70.2
   },
   "teachers": {
    "assigned": [],
@@ -66,7 +66,7 @@
     }
    ],
    "pending_job": "youeye-lab-004-s1",
-   "pending_hours": 0.4
+   "pending_hours": 1.4
   },
   "tryouts": {
    "queue": 30,
@@ -74,33 +74,32 @@
    "untested": 15
   },
   "tests": {
-   "runs": 4,
-   "last": "2026-12-12T20:54:20Z",
-   "hours_since": 9.1,
+   "runs": 5,
+   "last": "2026-12-13T05:56:42Z",
+   "hours_since": 1.1,
    "overall": [
-    73.0,
     78.0,
-    73.2
+    73.2,
+    70.4
    ],
    "skills": {
-    "reasoning": 75.9,
-    "coding": 82.4,
-    "research": 93.8,
-    "memory": 54.5,
-    "creativity": 48.0,
-    "collaboration": 53.3,
-    "efficiency": 80.1,
-    "retention": 84.8,
-    "generalization": 85.7
+    "reasoning": 74.1,
+    "coding": 75.0,
+    "research": 85.7,
+    "memory": 44.4,
+    "creativity": 57.8,
+    "efficiency": 72.3,
+    "retention": 74.1,
+    "generalization": 80.0
    }
   }
  },
  "research": {
-  "screened_total": 50,
-  "screened_24h": 48,
+  "screened_total": 52,
+  "screened_24h": 50,
   "best_24h": 7.0,
   "best_ever": 7.0,
-  "last": "2026-12-13T06:01:43Z",
+  "last": "2026-12-13T07:03:08Z",
   "topics": 56,
   "topics_grown": 0,
   "discoveries": 0
@@ -114,18 +113,18 @@
   "gpu_hours_left": 24.26,
   "gpu_refresh": "2026-12-12T00:00:00Z",
   "gpu_checked": "2026-12-11T04:18:16Z",
-  "storage_gb": 0.292,
+  "storage_gb": 0.309,
   "storage_safe_gb": 100,
-  "runner_minutes_month": 219.0,
-  "runner_runs_month": 22,
-  "runner_last": "2026-12-13T01:58:38Z",
+  "runner_minutes_month": 235.0,
+  "runner_runs_month": 23,
+  "runner_last": "2026-12-13T06:05:29Z",
   "runner_last_outcome": "ok"
  },
  "work": {
   "approved": 31,
-  "awaiting_approval": 8,
-  "in_review": 1,
-  "open": 5
+  "awaiting_approval": 9,
+  "open": 7,
+  "in_review": 1
  },
  "problems": [
   "Add KAGGLE_API_TOKEN to GitHub",
