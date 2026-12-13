@@ -258,7 +258,8 @@ class Council:
                 try:
                     from . import retention
                     retention.watch(o, episode=ep_id, kind="debate", watched=f"Q: {question[:300]}",
-                                     input_text=info.get("note", ""), used=info["used"], ledger=self.ledger)
+                                     input_text=info.get("note", ""), used=info["used"], draft=answer,
+                                     ledger=self.ledger)
                 except Exception:
                     pass
         turn = Turn(question, answer, answers, failed, round(time.time() - t0, 1), rounds, notes, used, stop)

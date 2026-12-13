@@ -5,7 +5,46 @@ updates it at the end** (CLAUDE.md rule 7). When you finish something here, move
 the date and the commit/version. When the creator asks for something new, add it here in the same session —
 before you start, so it can't be dropped. Plain words; this is for the creator.
 
-_Last updated: 2026-12-13 by Claude (Opus 4.8)._
+_Last updated: 2026-12-13 by Claude._
+
+## THE HIVE DESIGN — the creator's spec, 2026-12-13 (build ALL of this; it outranks the list below)
+
+The creator spelled this out over the morning of 13 Dec after finding that much of it was not built or not working.
+Full spec: `docs/hive/HIVE-DESIGN.md`. Each line is a promise; tick it only when it works AND is tested AND Manus
+checked it.
+
+- **D1. Accuracy is the only goal.** "A year is fine if it's 100% accurate." Speed and cost never trump being right.
+- **D2. Tiers are earned.** Council = Claude + Manus (a model can earn its way up by a blind senior test). Seats =
+  every agent that passed its activation test. Observers = every newly acquired agent starts here.
+- **D3. Question pipeline.** Seats debate (point out flaws, agree/disagree) until STAGNANT (no new points or
+  conclusions) -> observers' moment: each gives input; a genuinely useful new detail REOPENS the debate -> if that
+  detail lands in the final draft, the seats DISCUSS how valuable it was and VOTE on whether it earns that observer
+  a full seat -> when stagnant with nothing useful left, the final draft + all findings go to the COUNCIL (Claude +
+  Manus), which deliberates -> split council escalates to the creator -> all findings passed on, nothing left out.
+  STATUS: not built (the phone path is still 4 cloud minds + 1 seat, round cap, Manus only in tank mode).
+- **D4. Drop-down before every question.** Every agent listed with its PROVEN specialty (reasoning, coding,
+  writing, vision, image, song/sound, speech) and an honest capacity % (true balance where the provider exposes
+  one, else % of a daily budget the hive sets and counts; never faked). Select/deselect any, incl. Claude and Manus.
+- **D5. Observers learn and grow.** Everything watched and every input given is retained; growth is measured; no
+  observer sits unchanged for months. STATUS: retention module built and reworked after Manus review (in progress).
+- **D6. Ground rules for every trainable AI (observers and the apprentice).** The hive may NEVER rewrite its own
+  underlying training system without independent testing, version control and rollback. The three approaches are
+  the guidelines: (A) train from random initialisation on large datasets; (B) a hybrid intelligence — smaller
+  network + reasoning engines + memory + experiments + specialised learning modules; (C) an evolving multi-AI
+  learning ecosystem where models learn, compete, collaborate, experiment and develop better learning methods.
+- **D7. The apprentice watches EVERYTHING.** Every hive member's work — Claude's and Manus's included — every lesson,
+  failure, outcome and tested scenario, and learns from all of it. STATUS: stalled — scores identical to its
+  untrained base (70.2 = 70.2); no lesson has ever been taught.
+- **D8. What-If = a real simulator.** Produce as real a simulation as possible of what would physically result from
+  any What-If; it is broad, so it must expand and keep learning as it grows.
+- **D9. Autonomous and self-monitoring.** Everything monitored; anything running low is addressed automatically;
+  the hive expands without the creator. Only MAJOR changes go to the creator.
+- **D10. One-touch approvals.** Anything the hive needs to expand — ANYTHING — becomes one plain, readable "Agree"
+  button that says exactly what is being approved. If it needs further setup, it is a one-touch FINGERPRINT scan
+  so the hive knows it is the creator authorising agents to do it.
+- **D11. Work like a hive.** As many autonomous agents as possible working at once with internet access: scanning
+  for issues, fixing them, expanding, answering questions.
+- **D12. Manus checks Claude's work, always.** If Manus is unavailable, wait. (decision 45, extended to all work.)
 
 ## Open — in rough priority order
 
