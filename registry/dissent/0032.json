@@ -1,0 +1,41 @@
+{
+ "id": 32,
+ "subject": "work:36:round1",
+ "category": "review:reasoning",
+ "about": "Internal Model Stagnation Root Cause Analysis",
+ "asked": "2026-12-13T02:27:09Z",
+ "positions": {
+  "gemma-4-31b-it": {
+   "position": "approve",
+   "at": "2026-12-13T02:27:09Z",
+   "result": "right"
+  },
+  "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
+   "position": "approve",
+   "at": "2026-12-13T02:27:09Z",
+   "result": "right"
+  },
+  "groq:openai/gpt-oss-120b": {
+   "position": "approve",
+   "at": "2026-12-13T02:27:09Z",
+   "result": "right"
+  },
+  "gemini-3.1-flash-lite": {
+   "position": "approve",
+   "at": "2026-12-13T02:27:09Z",
+   "result": "right"
+  },
+  "gemini-3.1-flash-lite-preview": {
+   "position": "approve",
+   "at": "2026-12-13T02:27:09Z",
+   "result": "right"
+  }
+ },
+ "outcome": {
+  "what": "approved",
+  "by": "creator",
+  "evidence": "",
+  "at": "2026-12-13T02:27:09Z"
+ },
+ "disagreement": false
+}

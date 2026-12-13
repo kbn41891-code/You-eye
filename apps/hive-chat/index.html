@@ -200,7 +200,37 @@
   <button id="upd" class="c-update" type="button" hidden aria-label="A new version of the phone app is ready: tap to download">⬆</button>
 </div>
 <button id="work" type="button" hidden aria-label="What the hive is working on"></button>
+<style>
+#livebar{display:flex;align-items:center;gap:10px;width:calc(100% - 24px);margin:0 12px 6px;padding:8px 12px;border:1px solid var(--line);
+  border-radius:16px;background:var(--surface);color:var(--text);font:inherit;font-size:13px;text-align:left;cursor:pointer}
+#livebar:disabled{opacity:.6}
+#live-ring{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;color:#fff;
+  background:conic-gradient(var(--accent) 0,var(--accent) var(--pct,0%),rgba(128,128,128,.25) 0)}
+#live-ring span{width:26px;height:26px;border-radius:50%;background:var(--surface);color:var(--text);display:grid;place-items:center;font-size:11px}
+#live-part{line-height:1.25}
+#live-part b{font-size:13px}
+#live-part small{display:block;opacity:.7;font-size:11px}
+.live-go{flex:none;color:var(--accent);font-weight:600}
+.whosin-sum{margin:0 0 8px;font-size:14px}
+.whosin-row{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line)}
+.whosin-row .grow{min-width:0}
+.whosin-row .nm{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.whosin-row .wy{font-size:11px;opacity:.7}
+.whosin-badge{flex:none;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px}
+.b-in{background:rgba(46,160,67,.18);color:#2ea043}
+.b-out{background:rgba(128,128,128,.18);color:var(--text)}
+.b-rev{background:rgba(88,120,255,.18);color:#5878ff}
+.whosin-cap{flex:none;font-size:12px;font-weight:600;min-width:40px;text-align:right}
+.whosin-row input{flex:none;width:20px;height:20px}
+.whosin-note{font-size:12px;opacity:.75;margin-top:10px}
+.whosin-actions{margin-bottom:8px}
+</style>
 <main id="log"></main>
+<button id="livebar" type="button" hidden aria-label="Who is awake and in your next question">
+  <span id="live-ring"><span id="live-pct">—</span></span>
+  <span id="live-part" class="grow"><b>Checking who's awake…</b><small>tap to choose who's in</small></span>
+  <span class="live-go">Choose ▸</span>
+</button>
 <form id="ask">
   <div id="att" hidden><img id="att-img" alt="Photo to send"><span class="grow">Photo attached</span><button type="button" id="att-x">Remove</button></div>
   <div id="keys" hidden>
@@ -223,9 +253,18 @@
     <button type="button" data-mode="quick"><b>⚡ Quick</b><small>One fast mind. For simple things.</small></button>
     <button type="button" data-mode="cloud"><b>☁ Cloud hive</b><small>The full hive in the cloud, with recruited models. Only while a session is running.</small></button>
     <button type="button" data-mode="note"><b>✉ Tell the hive</b><small>A message, idea or instruction for the hive and Claude. Picked up within 4 hours.</small></button>
+    <button type="button" data-mode="whatif"><b>🧪 What If</b><small>Describe something to try in real life. The hive simulates the likely real-world outcome, with the physics worked out. Minutes.</small></button>
   </div>
   <div id="modehint"></div>
   <button class="big" type="button" data-open="s-council">🪑 Who sits on the council ▾</button>
+</div></div>
+
+<div class="sheetwrap" id="s-whosin"><div class="sheet">
+  <h2>Who's in your next question <button class="x" type="button">Close</button></h2>
+  <p class="whosin-sum" id="whosin-sum">Checking the hive…</p>
+  <div class="whosin-actions"><button id="whosin-refresh" class="big" type="button">↻ Check live now (reads each member's real free credits)</button></div>
+  <div id="whosin-list"></div>
+  <p class="whosin-note">A <b>checked</b> member takes part in your next question and in What-If. Unchecking removes it; checking a benched seat pulls it into the debate. Specialists (images, sound, vision) can't help with text questions, so they stay out. Numbers are each member's real free capacity where the provider reports it; otherwise a plain state.</p>
 </div></div>
 
 <div class="sheetwrap" id="s-invites"><div class="sheet">
@@ -891,12 +930,12 @@ Reply with JSON only: [{"title": "...", "objective": "one or two sentences", "us
     } catch (e) { return false; }
   }
 
-  async function cloudAsk(secretHex, question, history, onStatus = () => {}, waitMin = 45, off = []) {
+  async function cloudAsk(secretHex, question, history, onStatus = () => {}, waitMin = 45, off = [], include = []) {
     if (!secretHex) throw new Error("This app copy has no cloud pairing yet.");
     const k = await relayKeys(secretHex), t0 = Date.now();
     const id = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(36)).join("").slice(0, 20).padEnd(10, "x");
     const context = history.slice(-3).map(t => `Creator: ${t.q}\nHive: ${String(t.a).slice(0, 600)}`).join("\n").slice(0, 7000);
-    const body = await seal(k, { id, ts: Date.now() / 1000, type: "ask", question, mode: "tank", context, off: off.slice(0, 200) });
+    const body = await seal(k, { id, ts: Date.now() / 1000, type: "ask", question, mode: "tank", context, off: off.slice(0, 200), include: include.slice(0, 200) });
     for (let attempt = 0; ; attempt++) {  // the free relay rate-limits busy addresses: retry, and never fail silently
       let r = null; try { r = await fetch(`${RELAY}/${k.req}`, { method: "POST", body }); } catch (e) {}
       if (r && r.ok) { onStatus(`Delivered to the cloud relay${attempt ? ` (after ${attempt} retr${attempt === 1 ? "y" : "ies"})` : ""}.`); break; }
@@ -937,7 +976,48 @@ Reply with JSON only: [{"title": "...", "objective": "one or two sentences", "us
       `The creator's message with the photo: ${question}`, "gemini-3.8-flash", { image: dataUrl.split(",")[1] });
     return r.text.trim();
   }
-  return { see, ask, test, missions, available, cloudAsk, relaySend, inbox, sealedFile, seal, unseal, relayKeys, MINDS, MODES, usage, splitTail,
+  // Generic sealed request/response over the relay, reusing the same transport as cloudAsk.
+  async function cloudCall(secretHex, payload, waitMin = 5, onStatus = () => {}) {
+    if (!secretHex) throw new Error("This app copy has no cloud pairing yet.");
+    const k = await relayKeys(secretHex), t0 = Date.now();
+    const id = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(36)).join("").slice(0, 20).padEnd(10, "x");
+    const body = await seal(k, { id, ts: Date.now() / 1000, ...payload });
+    for (let attempt = 0; ; attempt++) {
+      let r = null; try { r = await fetch(`${RELAY}/${k.req}`, { method: "POST", body }); } catch (e) {}
+      if (r && r.ok) break;
+      if (attempt >= 5 || (r && ![429, 500, 502, 503, 504].includes(r.status)))
+        throw new Error(`Could not reach the cloud relay (${r ? "HTTP " + r.status : "network error"}). Try again in a minute.`);
+      onStatus(`Relay busy, retrying (${attempt + 1}/5)…`);
+      await sleep(Math.min(60000, 5000 * 2 ** attempt));
+    }
+    const since = Math.floor(t0 / 1000) - 5;
+    while (Date.now() - t0 < waitMin * 60e3) {
+      await sleep(6000);
+      let lines = [];
+      try { const r = await fetch(`${RELAY}/${k.resp}/json?poll=1&since=${since}`); if (!r.ok) continue; lines = (await r.text()).split("\n"); } catch (e) { continue; }
+      for (const line of lines) {
+        let ev; try { ev = JSON.parse(line); } catch { continue; }
+        if (ev.event !== "message") continue;
+        let b = ev.message;
+        if (ev.attachment) { try { b = await (await fetch(ev.attachment.url)).text(); } catch { continue; } }
+        const r = await unseal(k, b);
+        if (r && r.id === id) { if (r.error) throw new Error("Cloud hive refused: " + r.error); return r; }
+      }
+      onStatus(`Waiting for the hive… (${Math.round((Date.now() - t0) / 1000)}s)`);
+    }
+    throw new Error("No answer from the cloud hive. It answers only while a cloud session is running its relay.");
+  }
+  // Who is awake and how much free capacity is left, before you ask. live=true reads real remaining
+  // from providers that report it (one tiny request each); otherwise the last cached check (instant).
+  async function cloudLiveness(secretHex, live = false, onStatus = () => {}) {
+    return cloudCall(secretHex, { type: "liveness", live: !!live }, 3, onStatus);
+  }
+  // What-If: the hive simulates the real-world outcome. off/include pick which members take part.
+  async function cloudWhatif(secretHex, question, depth = "deep", off = [], include = [], onStatus = () => {}) {
+    return cloudCall(secretHex, { type: "whatif", question, depth, off: off.slice(0, 200), include: include.slice(0, 200) },
+      depth === "deep" ? 40 : 10, onStatus);
+  }
+  return { see, ask, test, missions, available, cloudAsk, cloudCall, cloudLiveness, cloudWhatif, relaySend, inbox, sealedFile, seal, unseal, relayKeys, MINDS, MODES, usage, splitTail,
            loadMemory, memorySearch, webLookup, archiveParts, relayPost, memoryCount: () => MEM.records.length };
 })();
 if (typeof module !== "undefined") module.exports = HIVE;
@@ -1047,8 +1127,9 @@ if (typeof module !== "undefined") module.exports = HIVE;
     proj().history.forEach(renderTurn);
     for (const b of document.querySelectorAll("#modes button")) b.classList.toggle("on", b.dataset.mode === mode);
     $("modehint").textContent = HIVE.MODES[mode];
-    q.placeholder = mode === "note" ? "Tell the hive…" : "Ask the hive…";
-    $("modechip").textContent = ({ tank: "🧠 Think tank", hive: "🐝 Hive", quick: "⚡ Quick", cloud: "☁ Cloud", note: "✉ Tell" })[mode] + " ▾";
+    q.placeholder = mode === "note" ? "Tell the hive…" : mode === "whatif" ? "Describe something to try in real life — no length limit…" : "Ask the hive…";
+    $("modechip").textContent = ({ tank: "🧠 Think tank", hive: "🐝 Hive", quick: "⚡ Quick", cloud: "☁ Cloud", note: "✉ Tell", whatif: "🧪 What If" })[mode] + " ▾";
+    renderLiveBar();
   }
 
   // Sheets
@@ -1072,6 +1153,7 @@ if (typeof module !== "undefined") module.exports = HIVE;
     }
     if (id === "s-minds") renderMinds();
     if (id === "s-council") renderCouncil();
+    if (id === "s-whosin") renderWhosIn();
     if (id === "s-voice") renderVoices();
     if (id === "s-missions") renderMissions();
     if (id === "s-projects") renderProjects();
@@ -1100,6 +1182,70 @@ if (typeof module !== "undefined") module.exports = HIVE;
   // Phone minds use the same switches as the Minds screen; cloud members are sent to the hive (hive/switches.py).
   let cloudOff = store.get("hive.cloudOff", {});          // name -> true when switched off from this phone
   const cloudOffList = () => Object.keys(cloudOff).filter(n => cloudOff[n]);
+  let cloudInclude = store.get("hive.cloudInclude", {});  // name -> true for a benched seat pulled INTO the debate
+  const cloudIncludeList = () => Object.keys(cloudInclude).filter(n => cloudInclude[n]);
+
+  // ---- Who's awake / who's in the next debate (relay type "liveness"; hive/liveness.py) ----
+  let liveCache = null, liveBusy = false;
+  async function fetchLive(live = false) {
+    const sec = secret();
+    if (!sec) return null;
+    liveCache = await HIVE.cloudLiveness(sec, live);
+    return liveCache;
+  }
+  async function renderLiveBar() {
+    const bar = $("livebar"), onChat = !document.querySelector(".sheetwrap.open");
+    bar.hidden = !(secret() && mode !== "note");
+    if (bar.hidden) return;
+    if (!liveCache && !liveBusy) {   // first paint: try cache quietly, do not block the UI
+      liveBusy = true;
+      try { await fetchLive(false); } catch (e) { liveCache = null; } finally { liveBusy = false; }
+    }
+    const r = liveCache;
+    if (!r) {
+      bar.style.setProperty("--pct", "0%");
+      $("live-pct").textContent = "?";
+      $("live-part").innerHTML = "<b>Tap to check who's awake</b><small>the cloud hive answers while a session is running</small>";
+      return;
+    }
+    const s = r.summary || {};
+    bar.style.setProperty("--pct", (r.percent || 0) + "%");
+    $("live-pct").textContent = (r.percent ?? "?");
+    const extra = s.observing ? ` · +${s.observing} reviewing` : "";
+    $("live-part").innerHTML = `<b>${s.debating ?? "?"} of ${s.total_members ?? "?"} members in the next debate${extra}</b>`
+      + `<small>${r.percent}% free capacity awake — tap to choose who's in</small>`;
+  }
+  $("livebar").onclick = () => open("s-whosin");
+
+  async function renderWhosIn(live = false) {
+    const sum = $("whosin-sum"), list = $("whosin-list");
+    if (!secret()) { sum.textContent = "This app copy has no cloud pairing yet."; list.innerHTML = ""; return; }
+    if (live || !liveCache) { sum.textContent = live ? "Reading each member's live free credits…" : "Checking the hive…"; }
+    let r = liveCache;
+    if (live || !r) { try { r = await fetchLive(live); } catch (e) { sum.textContent = "Couldn't reach the cloud hive (it answers only while a session runs). " + e.message; return; } }
+    if (!r) { sum.textContent = "No answer from the cloud hive yet."; return; }
+    const s = r.summary || {};
+    sum.innerHTML = `<b>${r.percent}%</b> of your hive's free capacity is awake — <b>${s.debating}</b> of <b>${s.total_members}</b> members would join your next question${s.observing ? `, ${s.observing} would review` : ""}.`;
+    list.innerHTML = r.agents.map((a, i) => {
+      const inDebate = a.participating === true, isObs = a.participating === "observer";
+      const specialist = /sits out text/i.test(a.why);
+      // Checked = this member takes part next. Default: whoever is in/reviewing, minus off, plus manual includes.
+      let checked = (inDebate || isObs) ? !cloudOff[a.name] : !!cloudInclude[a.name];
+      const badge = inDebate ? `<span class="whosin-badge b-in">IN</span>` : isObs ? `<span class="whosin-badge b-rev">REVIEWS</span>` : `<span class="whosin-badge b-out">out</span>`;
+      const cap = a.pct != null ? `${a.pct}%` : (a.state === "ready" ? "ready" : a.state === "cooling" ? "cooling" : a.state === "offline" ? "offline" : "—");
+      const dis = specialist ? "disabled" : "";
+      return `<label class="whosin-row"><div class="grow"><div class="nm">${esc(a.label || a.name)}</div><div class="wy">${esc(a.why)}</div></div>`
+        + `${badge}<span class="whosin-cap">${cap}</span><input type="checkbox" data-nm="${esc(a.name)}" data-in="${inDebate || isObs ? 1 : 0}" ${checked ? "checked" : ""} ${dis}></label>`;
+    }).join("");
+    list.querySelectorAll("input[data-nm]").forEach(c => c.onchange = () => {
+      const nm = c.dataset.nm, wasIn = c.dataset.in === "1";
+      if (wasIn) { if (c.checked) delete cloudOff[nm]; else cloudOff[nm] = true; }
+      else { if (c.checked) cloudInclude[nm] = true; else delete cloudInclude[nm]; }
+      store.set("hive.cloudOff", cloudOff); store.set("hive.cloudInclude", cloudInclude);
+      renderLiveBar();
+    });
+  }
+  $("whosin-refresh").onclick = async () => { $("whosin-refresh").disabled = true; try { await renderWhosIn(true); } finally { $("whosin-refresh").disabled = false; } };
   const COUNCIL_GROUPS = [["cloud mind", "☁ Cloud minds"], ["seat", "🪑 Seat members"], ["observer", "👁 Observers"],
     ["senior", "⭐ Senior seat (Manus, think tank only)"], ["not in the hive now", "Switched off, no longer in the hive"]];
   function renderCouncil() {
@@ -1788,9 +1934,18 @@ if (typeof module !== "undefined") module.exports = HIVE;
     }
     const status = bubble("hive", `<span class="status">Starting…</span><div class="meta">Keep this page open until the answer arrives.</div>`);
     try {
-      const turn = mode === "cloud" ? await HIVE.cloudAsk((window.HIVE_RELAY || {}).secret, text, p.history,
-          (s) => { status.querySelector(".status").textContent = s; }, undefined, cloudOffList()) : await HIVE.ask(text, { keys: effKeys(), rules, notes: p.notes, history: p.history, project: p.name, mode, enabled, web: webOn,
-        onStatus: (s) => { status.querySelector(".status").textContent = s; } });
+      const onS = (s) => { status.querySelector(".status").textContent = s; };
+      const sec = (window.HIVE_RELAY || {}).secret;
+      let turn;
+      if (mode === "whatif") {
+        const r = await HIVE.cloudWhatif(sec, text, "deep", cloudOffList(), cloudIncludeList(), onS);
+        turn = { q: text, a: r.answer || "(no answer)", mode: "whatif", minds: {}, models: {}, debate: [],
+                 seconds: r.seconds || 0, at: Date.now(), sources: [] };
+      } else if (mode === "cloud") {
+        turn = await HIVE.cloudAsk(sec, text, p.history, onS, undefined, cloudOffList(), cloudIncludeList());
+      } else {
+        turn = await HIVE.ask(text, { keys: effKeys(), rules, notes: p.notes, history: p.history, project: p.name, mode, enabled, web: webOn, onStatus: onS });
+      }
       if (turn.remember) p.notes.push({ text: turn.remember, by: "hive", at: Date.now() });
       if (turn.gap) { missions.push({ title: "Research: " + turn.gap.slice(0, 80), objective: turn.gap, score: 0, status: "proposed" }); store.set("hive.missions", missions); }
       turn.id = turnId(p, turn);
@@ -1800,7 +1955,7 @@ if (typeof module !== "undefined") module.exports = HIVE;
       if (spoken) say(turn.a, log.lastChild);
       doneAlert(turn);
     } catch (err) {
-      if (offlineError(err) && mode !== "cloud") { status.remove(); queueQuestion(text, mode); }
+      if (offlineError(err) && mode !== "cloud" && mode !== "whatif") { status.remove(); queueQuestion(text, mode); }
       else status.innerHTML = `<span class="status">${esc(err.message)}</span>`;
       setTalking(false);
     }

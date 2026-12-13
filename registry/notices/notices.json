@@ -136,7 +136,11 @@
   "title": "Send the picture for the new app icon",
   "summary": "Send the image you want as the app icon in the Claude chat. The hive will make every icon size for the phone app and the web page; after the app's test passes you install the new version from the hive-widget release, as before.",
   "by": "claude",
-  "at": "2026-12-13T00:20:28Z"
+  "at": "2026-12-13T00:20:28Z",
+  "resolved": {
+   "at": "2026-12-13T04:45:11Z",
+   "how": "Done: the honeycomb-skull is now the app icon (home screen, favicon, apple-touch), deployed 3f46169f505d-fd4f48a."
+  }
  },
  {
   "id": "Nd43a56f6",
@@ -193,5 +197,53 @@
   "summary": "The magnet study recommends one small test device: one magnet, an adjustable gap, one coil, a vented tube, flexure guides. Rough parts cost 85-140 (not checked). Nothing will be bought or built unless you say so. Say yes, no or later in the chat when you have read the report.",
   "by": "claude",
   "at": "2026-12-13T05:22:51Z"
+ },
+ {
+  "id": "N8ab3b1bc",
+  "kind": "update",
+  "title": "Roster is 22 models; automated recruiting is idling on the Kaggle key",
+  "summary": "You have 19 seated members + 3 observers across coding, reasoning, vision, image (Z-Image-Turbo, FLUX.2), and speech. But the runner's automatic 3x/day GPU try-outs are NOT running because KAGGLE_API_TOKEN is still missing from GitHub Actions secrets, so about 28 of 30 free GPU hours go unused each week. Add that key (see the Kaggle action notice) and the hive starts recruiting on its own again. Remaining queue is mostly duplicates of models you already have.",
+  "by": "claude",
+  "at": "2026-12-13T03:19:38Z"
+ },
+ {
+  "id": "N58286914",
+  "kind": "update",
+  "title": "Two more models passed their try-outs",
+  "summary": "Qwen3-VL-8B passed all 3 game-screen vision tests (9.5 GB GPU). Qwen3-Next-80B passed 3/3 text tests at 16.2 tokens a second on the free Kaggle GPUs, but only in a very heavily shrunk 1-bit build, so its answers may be weaker than the full model.",
+  "by": "claude",
+  "at": "2026-12-13T03:23:55Z"
+ },
+ {
+  "id": "Nb3b37a0e",
+  "kind": "problem",
+  "title": "Try-out loop made unwanted side changes in the cloud session",
+  "summary": "While testing models, the try-out loop also marked work items 35 and 36 as approved by the creator, renumbered their ledger records and deleted large parts of team memory. The cloud session lacks the runner's full records, so those changes were thrown away and only the model results were kept. The runner will handle approvals itself. If you approved items 35 or 36 in the app, check they still show as approved.",
+  "by": "claude",
+  "at": "2026-12-13T03:23:55Z"
+ },
+ {
+  "id": "Na54fef1f",
+  "kind": "update",
+  "title": "App: see who's awake before you ask + What-If",
+  "summary": "The Hive app now shows a readiness bar above the search box: one combined free-capacity % and how many members actually join your next debate (only about 5-6 by default, not all 22-26). Tap it to open 'Who's in your next question' and check or uncheck any member; a checked benched seat gets pulled into the debate. New What-If mode (beaker) too. Live answers need a cloud session running the relay.",
+  "by": "claude",
+  "at": "2026-12-13T03:54:58Z"
+ },
+ {
+  "id": "Nb91bd5ea",
+  "kind": "action",
+  "title": "Check nothing can bill your card (only you can see this)",
+  "summary": "Claude keeps the hive on free services and skips paid models by default, but a key check can't see a card already saved at a provider. Please confirm: (1) GitHub has no payment method OR a $0 spend limit on Actions (Settings - Billing - Spending limit) so private-repo minute overage just stops instead of billing; (2) no model provider's free trial has your card on file (trial credit becomes paid when it ends); (3) you're OK that the Manus account is card-linked (Claude only ever uses its free refresh credits). Kaggle and GitHub free minutes don't bill without a card on file.",
+  "by": "claude",
+  "at": "2026-12-13T03:56:47Z"
+ },
+ {
+  "id": "Nf6a7b514",
+  "kind": "update",
+  "title": "Nothing gets dropped: a living to-do list",
+  "summary": "Claude now keeps a backlog of everything you've asked for in docs/BACKLOG.md and is required to read it at the start of every session (new standing rule). Open now: always-awake foundation, full app revamp + paste-your-own background, a watchdog that checks Claude's work, more recruiters (coding/image/sound), brain-in-skull icon, What-If accuracy check, in-app logo, widget readout. You shouldn't have to be Claude's memory anymore.",
+  "by": "claude",
+  "at": "2026-12-13T04:46:23Z"
  }
 ]

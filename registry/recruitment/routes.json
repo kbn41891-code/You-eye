@@ -1,7 +1,7 @@
 {
  "gguf": {
-  "passes": 2,
-  "tries": 2
+  "passes": 3,
+  "tries": 3
  },
  "image-sequential": {
   "passes": 1,
@@ -12,7 +12,7 @@
   "tries": 7
  },
  "vision-fp16": {
-  "passes": 1,
-  "tries": 1
+  "passes": 2,
+  "tries": 2
  }
 }

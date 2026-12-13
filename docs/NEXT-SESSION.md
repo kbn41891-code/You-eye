@@ -1,4 +1,16 @@
-# Handoff for the next session (updated 2026-12-09, after steps 1-2)
+# Handoff for the next session
+
+> **CURRENT (2026-12-13).** Read `docs/BACKLOG.md` FIRST — it is the creator's living memory of every open
+> promise (CLAUDE.md rule 7). Latest standing decisions are 45–48 in `docs/decisions.md` (Manus verifies every
+> audit on free credits; the backlog is the creator's memory; name the system's biggest gap at every check-in;
+> the hive has no always-on self and the creator approved a capped paid floor for one always-on host — try the
+> free path first). Shipped 2026-12-13: the phone app now shows who's awake / who's in the next debate before
+> you ask, a "Who's in" picker (deselect anyone, pull benched seats in, per-member free capacity), a What-If
+> mode, and the honeycomb-skull app icon (`hive/liveness.py`, relay `liveness`/`include`; app deployed
+> `3f46169f505d-fd4f48a`). Biggest gap right now: **always-on autonomy** — the relay only serves while a cloud
+> session runs. Everything below this box is older history from 2026-12-09 and may be stale.
+
+# Older handoff (2026-12-09, after steps 1-2)
 
 > **Start every session with `python -m hive.runner lock`** (takes the writer lock and pulls anything the
 > scheduled runner did). **End with `python -m hive.resources continuity` then `python -m hive.runner unlock`.**

@@ -3172,16 +3172,16 @@
     },
     {
      "prompt": "Is any text cut off at the edge of the screen? Ans",
-     "passed": false,
-     "answer": "Yes, SCORE 42"
+     "passed": true,
+     "answer": "Yes, \"GAME OV\" is cut off at the edge of the screen."
     }
    ],
-   "passed": false,
-   "load_s": 149.7,
-   "tokens_per_s": 0.9,
-   "peak_gpu_gb": 4.1,
-   "where": "kaggle 2x T4, 4-bit",
-   "summary": "vision 2/3 game-screen tests, 4.1 GB GPU",
+   "passed": true,
+   "load_s": 127.7,
+   "tokens_per_s": 1.6,
+   "peak_gpu_gb": 9.5,
+   "where": "kaggle 2x T4, fp16",
+   "summary": "vision 3/3 game-screen tests, 9.5 GB GPU",
    "strict": true,
    "kind": "vision",
    "gguf_repo": "kaggle:Qwen/Qwen3-VL-8B-Instruct"
@@ -3361,13 +3361,40 @@
    "gguf_repo": "kaggle:mistralai/Mistral-Small-3.1-24B-Instruct-2503"
   },
   "Qwen/Qwen3-Next-80B-A3B-Instruct": {
-   "passed": false,
-   "tests": [],
-   "error": "OSError: [Errno 30] Read-only file system: '/root/.cache/huggingface/hub/models--Qwen--Qwen3-Next-80B-A3B-Instruct/blobs/e81006eeaa1152c67798640be46b710e87d44a307effca60cbdb7e9d1a3b268b.fea01dc8.incomplete'",
-   "trace": "^^^^^^\n    ...<14 lines>...\n        dry_run=dry_run,\n        ^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_validators.py\", line 89, in _inner_fn\n    return fn(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/huggingface_hub/utils/_http.py\", line 266, in _inner\n    return fn(*args, **kwargs)\n  File \"/usr/local/lib/python3.13/dist-packages/huggingface_hub/file_download.py\", line 1047, in hf_hub_download\n    return _hf_hub_download_to_cache_dir(\n        # Destination\n    ...<15 lines>...\n        dry_run=dry_run,\n    )\n  File \"/usr/local/lib/python3.13/dist-packages/huggingface_hub/file_download.py\", line 1285, in _hf_hub_download_to_cache_dir\n    _download_to_tmp_and_move(\n    ~~~~~~~~~~~~~~~~~~~~~~~~~^\n        incomplete_path=Path(blob_path + \".incomplete\"),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ...<8 lines>...\n        tqdm_class=tqdm_class,\n        ^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/usr/local/lib/python3.13/dist-packages/huggingface_hub/file_download.py\", line 2045, in _download_to_tmp_and_move\n    tmp_path.unlink(missing_ok=True)\n    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.13/pathlib/_local.py\", line 746, in unlink\n    os.unlink(self)\n    ~~~~~~~~~^^^^^^\nOSError: [Errno 30] Read-only file system: '/root/.cache/huggingface/hub/models--Qwen--Qwen3-Next-80B-A3B-Instruct/blobs/e81006eeaa1152c67798640be46b710e87d44a307effca60cbdb7e9d1a3b268b.fea01dc8.incomplete'\n",
-   "summary": "load or run failed: OSError: [Errno 30] Read-only file system: '/root/.cache/huggingface/hub/models--Qwen--Qwen3-Next-80B-A3B-Instruct/blobs/e81006eeaa1152c67798640be46b710e87d44a307effca60",
+   "tests": [
+    {
+     "prompt": "What is 17 + 25? Reply with only the num",
+     "passed": true,
+     "answer": "42"
+    },
+    {
+     "prompt": "Which is heavier, a kilogram of iron or ",
+     "passed": true,
+     "answer": "Both weigh the same \u2014 one kilogram is one kilogram, regardless of the material."
+    },
+    {
+     "prompt": "Write a JavaScript function named add th",
+     "passed": true,
+     "answer": "function add(a, b) {\n  return a + b;\n}"
+    }
+   ],
+   "passed": true,
+   "load_s": 207.3,
+   "tokens_per_s": 16.2,
+   "peak_gpu_gb": [
+    11.8,
+    11.5
+   ],
+   "disks_free_gb": {
+    "/tmp": 2696,
+    "/kaggle/working": 21,
+    "/root": 2696
+   },
+   "where": "kaggle 2x T4, llama.cpp (built from source with CUDA (/usr/local/cuda-13.0/bin/nvcc)), Qwen3-Next-80B-A3B-Instruct-UD-IQ1_S.gguf",
+   "summary": "3/3 tests, 16.2 tok/s on Kaggle 2x T4 (Qwen3-Next-80B-A3B-Instruct-UD-IQ1_S.gguf)",
    "strict": true,
-   "gguf_repo": "kaggle:Qwen/Qwen3-Next-80B-A3B-Instruct"
+   "gguf_file": "Qwen3-Next-80B-A3B-Instruct-UD-IQ1_S.gguf",
+   "gguf_repo": "kaggle-gguf:unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF"
   },
   "Tongyi-MAI/Z-Image-Turbo": {
    "tests": [

@@ -21,7 +21,9 @@
     "precision": "fp16"
    },
    "why": "retry: the first way scored 2/3 or ran out of memory (creator 2026-12-11: retry vision and image models too)",
-   "added": "2026-12-11"
+   "added": "2026-12-11",
+   "attempted": "2026-12-13T01:34:51Z",
+   "outcome": "vision 3/3 game-screen tests, 9.5 GB GPU"
   },
   {
    "repo": "Qwen/Qwen3-Next-80B-A3B-Instruct",
@@ -65,7 +67,8 @@
    "why": "too big for 2x T4 at 4-bit: expected to fail; test to confirm",
    "gguf": "unsloth/Qwen3-Next-80B-A3B-Instruct-GGUF",
    "note": "2026-12-11: the first GGUF try was cut off by a 27-minute limit set by mistake (too short to download 43 GB); retry with the normal time",
-   "outcome": "job ended cancelAcknowledged without a result"
+   "outcome": "3/3 tests, 16.2 tok/s on Kaggle 2x T4 (Qwen3-Next-80B-A3B-Instruct-UD-IQ1_S.gguf)",
+   "attempted": "2026-12-13T02:19:16Z"
   },
   {
    "repo": "mistralai/Devstral-Small-2-24B-Instruct-2512",
