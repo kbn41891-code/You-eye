@@ -21,12 +21,18 @@ checked it.
   detail lands in the final draft, the seats DISCUSS how valuable it was and VOTE on whether it earns that observer
   a full seat -> when stagnant with nothing useful left, the final draft + all findings go to the COUNCIL (Claude +
   Manus), which deliberates -> split council escalates to the creator -> all findings passed on, nothing left out.
-  STATUS: not built (the phone path is still 4 cloud minds + 1 seat, round cap, Manus only in tank mode).
+  STATUS (13 Dec, afternoon): BUILT in code and tested with scripted models (council.py staged mode,
+  council_cases.py, tests/test_pipeline.py); the phone's questions use it; Claude's council turn runs in Claude
+  sessions (CLAUDE.md rule 8). Waiting for Manus review #4 before it is pushed. Not yet run on a live question.
 - **D4. Drop-down before every question.** Every agent listed with its PROVEN specialty (reasoning, coding,
   writing, vision, image, song/sound, speech) and an honest capacity % (true balance where the provider exposes
   one, else % of a daily budget the hive sets and counts; never faked). Select/deselect any, incl. Claude and Manus.
+  STATUS: the picker now lists Claude and Manus as the council (Manus: % of today's free credits; Claude: no
+  number, its usage is not visible), cloud minds as seats, and each member's proven / not-yet-proven skills.
+  Still missing: a counted daily budget for Gemini/OpenRouter (they report no balance).
 - **D5. Observers learn and grow.** Everything watched and every input given is retained; growth is measured; no
-  observer sits unchanged for months. STATUS: retention module built and reworked after Manus review (in progress).
+  observer sits unchanged for months. STATUS: retention module built; Manus reviews #1-#3 found problems, all
+  fixed; review #4 pending.
 - **D6. Ground rules for every trainable AI (observers and the apprentice).** The hive may NEVER rewrite its own
   underlying training system without independent testing, version control and rollback. The three approaches are
   the guidelines: (A) train from random initialisation on large datasets; (B) a hybrid intelligence — smaller
@@ -58,6 +64,20 @@ checked it.
   problem notice. Harvest every work task, debate and verified outcome into the apprentice's training set on HF.
 
 ## Open — in rough priority order
+
+0a. **Manus audits ALL of Claude's work twice a day (creator, 2026-12-13).** "A daily two audits from Manus checking
+   all your work, fixing any work you didn't, and sending back to you an audit of your work and its addresses, and
+   then you document that." Twice a day: everything Claude did that day (commits, diffs, notices, backlog changes)
+   plus everything the creator asked that day goes to Manus (free credits only); Manus checks it, says what is wrong
+   or was left out, and writes the fixes; Claude applies them (Manus has no write access to the repo), runs the
+   tests, and documents the audit and what was done about each point in `docs/audits/`, with a notice in the app.
+
+0. **Redo every notice / decision screen in the app (creator, 2026-12-13).** "Every one of the colored notification
+   tabs when you click on them, that interface is very confusing and messy ... it's not even clear every time what
+   I'm approving, and I'm not just talking the decisions-for-me section ... the whole thing looks like a 70s startup
+   website." Every yellow/blue card and every approval must open to ONE clean screen that says in plain words: what
+   this is, what happens if you tap Agree, what happens if you don't, and one obvious button. Modern, calm design;
+   same layout for every kind of card. Verify with screenshots on a phone-sized screen before shipping.
 
 1. **Always-awake foundation.** The app goes dark the moment a cloud session ends, because only a running
    session serves the relay. Creator chose "a small paid floor" but then asked what it does; Claude explained

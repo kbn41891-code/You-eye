@@ -279,6 +279,12 @@ def once(minutes: float = 15, *, holder: str = "github-actions", root: Path = RO
                     ledger=led, qualify_seconds=min(manus_duty.QUALIFY_SECONDS, minutes * 60 - (time.time() - t0) - 180))
             except Exception as e:   # noqa: BLE001
                 rep["manus_duty"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
+            try:   # the council's review of the creator's questions (hive/council_cases.py): Manus checks, answers out
+                from hive import council_cases
+                rep["council_cases"] = {"manus": council_cases.manus_step(led),
+                                        "notified": council_cases.notify(led, owner="hive")}
+            except Exception as e:   # noqa: BLE001
+                rep["council_cases"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
             try:   # the scout (hive/scout.py): new research screened every pass; 🔭 alerts for real finds
                 from hive import scout
                 from hive.relay import derive

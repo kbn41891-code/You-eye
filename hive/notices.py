@@ -202,7 +202,7 @@ def for_app(*, now: float | None = None) -> dict:
     now = time.time() if now is None else now
     items = all_notices()
     row = lambda n: {"title": ("Your action: " if n["kind"] == "action" else "") + n["title"], "summary": n["summary"],
-                     "at": n.get("updated") or n["at"], "by": n.get("by", "claude")}
+                     "at": n.get("updated") or n["at"], "by": n.get("by", "claude"), "kind": n["kind"]}
     yellow = [row(n) for n in items if n["kind"] in ("action", "problem") and is_open(n)]
     blue = [row(n) for n in items if n["kind"] == "update" and now - _ts(n["at"]) <= UPDATE_HOURS * 3600]
     order = lambda rows: sorted(rows, key=lambda r: r["at"], reverse=True)

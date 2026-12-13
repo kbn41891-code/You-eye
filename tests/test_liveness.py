@@ -21,7 +21,8 @@ def test_every_agent_is_honest():
     for a in liveness.report()["agents"]:
         assert set(a) >= {"name", "role", "provider", "state", "pct", "participating", "why", "avail"}
         assert a["pct"] is None or (isinstance(a["pct"], int) and 0 <= a["pct"] <= 100)
-        assert a["participating"] in (True, False, "observer")
+        assert a["participating"] in (True, False, "observer", "council")
+        assert isinstance(a.get("proven"), list) and isinstance(a.get("probation"), list)
         assert a["state"] in ("ready", "cooling", "offline", "unknown")
         assert 0.0 <= a["avail"] <= 1.0
 
@@ -59,3 +60,15 @@ def test_zero_participants_reads_zero():
     ags = [{"name": "x/y", "role": "seat", "provider": "local", "state": "offline", "pct": None,
             "participating": False, "why": "offline", "avail": 0.0}]
     assert liveness.combined(ags)["percent"] == 0
+
+
+def test_the_council_is_claude_and_manus_and_cloud_minds_are_seats():
+    """The creator's design (docs/hive/HIVE-DESIGN.md): the council is Claude + Manus; every other member is a seat
+    or an observer. The council reviews after the debate, so it never changes the debate's readiness number."""
+    rep = liveness.report()
+    council = {a["name"] for a in rep["agents"] if a["role"] == "council"}
+    assert council == {"claude", "manus/max"}
+    assert all(a["participating"] == "council" for a in rep["agents"] if a["role"] == "council")
+    claude = next(a for a in rep["agents"] if a["name"] == "claude")
+    assert claude["pct"] is None                       # its usage is not visible to the hive: no invented number
+    assert not any(a["role"] == "council" and a["proven"] for a in rep["agents"])   # nothing claimed as proven

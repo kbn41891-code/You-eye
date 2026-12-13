@@ -82,6 +82,19 @@ show, a weakness or risk they missed, a better idea, or a check that should be r
 If you have nothing that adds value, reply exactly: NOTHING TO ADD
 """ + CONTENT_RULE
 
+OBSERVER_MOMENT = """THE SEATS HAVE DEBATED UNTIL NO NEW GROUND WAS BEING MADE. This is the observer moment: the only point
+where an observer may give input. Their current positions are below. Add something ONLY if it is genuinely new and
+useful: a detail, risk, error or check none of them has covered. If it is useful, the debate reopens with it.
+Repeating or agreeing with a seat adds nothing: then reply exactly NOTHING TO ADD."""
+
+PROMOTION_SYSTEM = MIND_SYSTEM + """
+You hold a full seat in the hive. An OBSERVER (a trainee with no say in the debate) gave input at the observer moment,
+the seats reopened the debate with it, and it was used in the final draft. Discuss how valuable that input really was:
+did it add something the seats had missed, did it change the outcome, was it correct? Then vote on whether it shows
+this observer has earned a full seat. Judge strictly on merit; one lucky remark is not enough if it was shallow.
+End with exactly one line:
+VOTE: seat or observer"""
+
 CREDIT_RULE = """
 After the answer add one final line listing whose input the answer actually used, by label:
 USED: Mind 1, Mind 3, O1   (or USED: none)"""
@@ -98,6 +111,8 @@ class Turn:
     observers: dict = field(default_factory=dict)    # observer -> {"note", "endorsed_by", "rejected_by", "used"}
     used: list = field(default_factory=list)         # labels the final answer credited
     stop: str = ""
+    stages: list = field(default_factory=list)       # staged pipeline: what happened at each step (HIVE-DESIGN.md)
+    case: int | None = None                          # council case (Claude + Manus) opened for this question
 
 
 def default_minds(n: int = 4, off: set[str] | None = None) -> list[tuple[str, Provider]]:
@@ -163,8 +178,13 @@ class Council:
     def __init__(self, minds: list[tuple[str, Provider]], synth: Provider, memory=None,
                  session: str | None = None, history_turns: int = 6, timeout: float = 900,
                  quorum: int | None = None, grace: float = 20, debate_rounds: int = 0,
-                 observers: list[tuple[str, Provider]] | None = None, ledger=None, senior: set[str] | None = None):
+                 observers: list[tuple[str, Provider]] | None = None, ledger=None, senior: set[str] | None = None,
+                 staged: bool = False, observer_cycles: int = 3, council: tuple[str, ...] = ()):
         self.minds, self.synth, self.memory = minds, synth, memory
+        # The creator's question pipeline (docs/hive/HIVE-DESIGN.md): seats debate until no new ground is made, then
+        # the observer moment (input only then; useful input reopens the debate), loop until nothing new, then the
+        # final draft; observer input used in it goes to a seat vote; then the council (Claude + Manus) reviews it.
+        self.staged, self.observer_cycles, self.council = staged, max(1, observer_cycles), tuple(council)
         # Senior seats: the hive's most capable (and costly) members. Their view carries the most weight in the
         # final answer, and they answer once: they do not spend a call on every debate round.
         self.senior = set(senior or ())
@@ -225,9 +245,13 @@ class Council:
         if not answers:
             raise ProviderError("no mind could answer: " + "; ".join(f"{k}: {v}" for k, v in failed.items()))
         labels = {name: f"Mind {i + 1}" for i, name in enumerate(answers)}
-        notes = self._observe(user, answers, labels)
-        rounds, position, stop = self._debate(user, answers, notes) if (self.debate_rounds or notes) and len(answers) > 1 \
-            else ([], dict(answers), "")
+        stages = []
+        if self.staged:
+            notes, rounds, position, stop, stages = self._staged(user, answers, labels)
+        else:
+            notes = self._observe(user, answers, labels)
+            rounds, position, stop = self._debate(user, answers, notes) if (self.debate_rounds or notes) and len(answers) > 1 \
+                else ([], dict(answers), "")
         olabels = {o: f"O{i + 1}" for i, o in enumerate(notes)}
         if len(answers) == 1 and not notes:
             answer, used = next(iter(answers.values())), [labels[next(iter(answers))]]
@@ -254,24 +278,40 @@ class Council:
         ep_id = hashlib.sha1((question + str(t0)).encode()).hexdigest()[:12]
         for o, info in notes.items():
             info["used"] = olabels[o] in used
-            if self.ledger is not None:  # retain what the observer watched, only on real runs (hive/retention.py)
+        if self.staged:   # observer input used in the final draft: the seats discuss its value and vote on a seat
+            self._promotion_votes(user, answers, notes, olabels, answer, stages)
+        if self.ledger is not None and self.observers:  # every observer keeps what it watched (hive/retention.py)
+            watched = (f"QUESTION:\n{question}\n\nFINAL ANSWER:\n{answer}\n\nSEATS' ANSWERS:\n"
+                       + "\n\n".join(f"[{labels[n]}] first answer:\n{a}"
+                                       + (f"\n[{labels[n]}] final position:\n{position[n]}"
+                                          if position.get(n, a) != a else "")
+                                       for n, a in answers.items()))
+            try:
+                from . import retention
+            except Exception as e:
+                retention = None
+                sys.stderr.write(f"[council] observer records unavailable: {type(e).__name__}: {e}\n")
+            for name, _prov in (self.observers if retention is not None else []):
+                info = notes.get(name)
+                outcome = (self.observer_outcomes or {}).get(name, "")
                 try:
-                    from . import retention
-                    retention.watch(o, episode=ep_id, kind="debate", watched=f"Q: {question[:300]}",
-                                     input_text=info.get("note", ""), used=info["used"], draft=answer,
-                                     ledger=self.ledger)
-                except Exception:
-                    pass
-        turn = Turn(question, answer, answers, failed, round(time.time() - t0, 1), rounds, notes, used, stop)
+                    retention.watch(name, episode=ep_id, kind="debate", watched=watched,
+                                    input_text=info["note"] if info else None,
+                                    used=info["used"] if info else None, draft=answer if info else None,
+                                    error=outcome if outcome.startswith("error") else None, ledger=self.ledger)
+                except Exception as e:  # never silently: an observer that stops learning must be visible
+                    sys.stderr.write(f"[council] observer record failed for {name}: {type(e).__name__}: {e}\n")
+        turn = Turn(question, answer, answers, failed, round(time.time() - t0, 1), rounds, notes, used, stop, stages)
         if self.ledger is not None:
             self._record(turn, labels, olabels)
         self.history.append(turn)
         self._save(turn)
         return turn
 
-    def _observe(self, user: str, answers: dict, labels: dict) -> dict:
+    def _observe(self, user: str, answers: dict, labels: dict, moment: str = "") -> dict:
         """Observer seats read the whole exchange and may add a note. One at a time (they share the CPU)."""
         notes, self.observer_outcomes = {}, {}
+        user = f"{user}\n\n{moment}" if moment else user
         if not self.observers:
             return notes
         from .fit import prepare
@@ -285,7 +325,8 @@ class Council:
                 try:  # feed the observer everything it has learned so far (hive/retention.py); never fatal
                     from . import retention
                     mem = retention.memory_block(name)
-                except Exception:
+                except Exception as e:
+                    sys.stderr.write(f"[council] observer memory unavailable for {name}: {type(e).__name__}: {e}\n")
                     mem = ""
                 obs_user = (f"{mem}\n\n" if mem else "") + f"{user}\n\nTHE SENIOR MINDS' ANSWERS:\n{shown}"
                 if getattr(prov, "researcher", False):  # independent research before judging (hive/research.py)
@@ -310,11 +351,12 @@ class Council:
                                "research": trail, "read": seen["mode"], "read_passes": seen["passes"]}
         return notes
 
-    def _debate(self, user: str, answers: dict, notes: dict):
+    def _debate(self, user: str, answers: dict, notes: dict, olabels: dict | None = None):
         """Rounds until verdict, no movement, or the cap. Observer notes are reviewed in every round."""
         position, rounds, stop = dict(answers), [], ""
-        olabels = {o: f"O{i + 1}" for i, o in enumerate(notes)}
-        obs_block = "\n\n".join(f"--- {olabels[o]} ---\n{info['note']}" for o, info in notes.items())
+        olabels = olabels or {o: f"O{i + 1}" for i, o in enumerate(notes)}
+        self._moved = 0   # how many times a seat changed its position (the staged pipeline: did input reopen it?)
+        obs_block = "\n\n".join(f"--- {olabels[o]} ---\n{info.get('pending', info['note'])}" for o, info in notes.items())
         cap = max(self.debate_rounds, 1)
         for rnd in range(1, cap + 1):
             said, changed, agree = {}, 0, 0
@@ -343,6 +385,7 @@ class Council:
                     said[name] = re.sub(r"^\W*(CHANGED|VERDICT|O\d+)\b.*$", "", text, flags=re.IGNORECASE | re.MULTILINE).strip()
             position.update(said)
             rounds.append(said)
+            self._moved += changed
             if len(said) < 2:
                 stop = "too few minds answering"
             elif agree == len(said):
@@ -358,6 +401,93 @@ class Council:
             info["rejected_by"] = sorted(n for n, r in info["reviews"].items() if r.startswith("reject"))
         return rounds, position, stop
 
+    def _staged(self, user: str, answers: dict, labels: dict):
+        """Seats debate to stagnation; then the observer moment, as often as useful input reopens the debate."""
+        stages, notes, outcomes = [], {}, {}
+        debaters = [n for n in answers if n not in self.senior]
+        if len(debaters) > 1:
+            rounds, position, stop = self._debate(user, answers, {})
+        else:
+            rounds, position, stop = [], dict(answers), "one seat answering: nothing to debate"
+        stages.append({"stage": "seats debate", "rounds": len(rounds), "stop": stop})
+        for cycle in range(1, self.observer_cycles + 1):
+            new = self._observe(user, position, labels, moment=OBSERVER_MOMENT)
+            for o, why in self.observer_outcomes.items():
+                if outcomes.get(o) != "note":
+                    outcomes[o] = why
+            if not new:
+                stages.append({"stage": f"observer moment {cycle}", "notes": 0,
+                               "result": "nothing new from the observers: the draft is final"})
+                break
+            for o, info in new.items():   # one record per observer; a later moment's input is added to it
+                if o in notes:
+                    notes[o]["note"] += f"\n\n[observer moment {cycle}] {info['note']}"
+                    notes[o]["research"] += info.get("research", [])
+                else:
+                    notes[o] = info
+                notes[o]["pending"] = info["note"]
+                notes[o]["moments"] = notes[o].get("moments", []) + [cycle]
+            olab = {o: f"O{i + 1}" for i, o in enumerate(notes)}
+            shown = {o: notes[o] for o in new}
+            if len(debaters) > 1:
+                r2, position, stop = self._debate(user, position, shown, olabels={o: olab[o] for o in shown})
+                rounds += r2
+            else:
+                r2 = []
+            for o in shown:
+                rv = notes[o]["reviews"]
+                notes[o]["endorsed_by"] = sorted(n for n, r in rv.items() if r.startswith("endorse"))
+                notes[o]["rejected_by"] = sorted(n for n, r in rv.items() if r.startswith("reject"))
+                notes[o].pop("pending", None)
+            useful = [olab[o] for o in shown if len(notes[o]["endorsed_by"]) > len(notes[o]["rejected_by"])]
+            reopened = self._moved > 0 if r2 else False
+            stages.append({"stage": f"observer moment {cycle}", "notes": len(shown), "useful": useful,
+                           "reopened": reopened, "rounds": len(r2), "stop": stop if r2 else "no seats to review it"})
+            if not useful and not reopened:
+                break
+        self.observer_outcomes = outcomes
+        return notes, rounds, position, stop, stages
+
+    def _promotion_votes(self, user: str, answers: dict, notes: dict, olabels: dict, answer: str, stages: list):
+        """Observer input that was genuinely useful (endorsed by the seats, credited, and found in the final draft):
+        the seats discuss how valuable it was and vote whether it warrants a full seat. A judgement, not a count."""
+        try:
+            from .retention import _landed
+        except Exception:   # noqa: BLE001 - without the check, the credit line alone decides
+            _landed = lambda d, t: None   # noqa: E731
+        voters = [(n, p) for n, p in self.minds if n in answers and n not in self.senior]
+        for o, info in notes.items():
+            useful = len(info["endorsed_by"]) > len(info["rejected_by"])
+            landed = _landed(answer, info["note"])
+            if not (info["used"] and useful and landed is not False) or len(voters) < 2:
+                continue
+            case = (f"{user}\n\nOBSERVER {olabels[o]}'S INPUT:\n{info['note']}\n\nTHE SEATS' REVIEWS OF IT:\n"
+                    + "\n".join(f"- {r}" for r in info["reviews"].values()) + f"\n\nTHE FINAL DRAFT:\n{answer}")
+            views = {}
+            for rnd in (1, 2):   # round 1: each seat's own view; round 2: they discuss, seeing each other's views
+                said = {}
+                for n, p in voters:
+                    extra = "" if rnd == 1 else "\n\nTHE OTHER SEATS' VIEWS:\n" + "\n\n".join(
+                        f"--- another seat ---\n{v}" for m, v in views.items() if m != n)
+                    try:
+                        said[n] = p.complete(PROMOTION_SYSTEM, case + extra, max_tokens=800).text.strip()
+                    except ProviderError:
+                        continue
+                views = {**views, **said}
+                if rnd == 1:
+                    first = dict(said)
+            votes = {}
+            for n, v in views.items():
+                m = re.search(r"VOTE\W*(seat|observer)", v, re.IGNORECASE)
+                if m:
+                    votes[n] = m.group(1).lower()
+            yes = sum(1 for v in votes.values() if v == "seat")
+            info["promotion"] = {"first_views": first, "discussion": views, "votes": votes, "for": yes,
+                                 "against": len(votes) - yes,
+                                 "result": "seat" if len(votes) >= 2 and yes > len(votes) - yes else "observer"}
+            stages.append({"stage": f"seat vote on {olabels[o]}", "for": yes, "against": len(votes) - yes,
+                           "result": info["promotion"]["result"]})
+
     def _record(self, turn: Turn, labels: dict, olabels: dict) -> None:
         """Question, contributions, reviews and seat evaluations go into the permanent ledger."""
         from . import seats
@@ -366,7 +496,7 @@ class Council:
                     actor_type="system", body=turn.answer[:8000],
                     data={"question": turn.question, "minds": list(turn.minds), "observers": list(turn.observers), "used": turn.used,
                           "observer_outcomes": dict(getattr(self, "observer_outcomes", {})),
-                          "rounds": len(turn.rounds), "stop": turn.stop, "seconds": turn.seconds})
+                          "rounds": len(turn.rounds), "stop": turn.stop, "seconds": turn.seconds, "stages": turn.stages})
         for name, first in turn.minds.items():
             led.contribution(name, q.id, used=labels[name] in turn.used, seat="seat", detail=first)
         for o, info in turn.observers.items():
@@ -375,7 +505,22 @@ class Council:
             led.contribution(o, q.id, used=info["used"], endorsed_by=info["endorsed_by"], seat="observer",
                              detail=f"NOTE:\n{info['note']}\n\nREVIEWS BY FULL MEMBERS:\n{reviews}"
                                     + (f"\n\nRESEARCH:{research}" if research else ""))
+        current = led.seats()
+        for o, info in turn.observers.items():   # the seats' vote on observer input (staged pipeline)
+            pv = info.get("promotion")
+            if not pv:
+                continue
+            d = led.add("decision", f"Seats voted {pv['for']}-{pv['against']} on {o}: {pv['result']}",
+                        body="\n\n".join(f"{m} ({pv['votes'].get(m, 'no vote')}):\n{v}" for m, v in pv["discussion"].items())[:8000],
+                        division="training", actor="hive.council", actor_type="system", refs=[q.id],
+                        data={"seat_vote": o, "votes": pv["votes"], "result": pv["result"]})
+            if pv["result"] == "seat" and current.get(o) == "observer":
+                led.grant_seat(o, "seat", f"The seats voted {pv['for']}-{pv['against']} that its input on question "
+                               f"#{q.id} earned a full seat (vote #{d.id})")
         seats.evaluate_all(led)
+        if self.staged and self.council:   # the council (Claude + Manus) reviews the draft and every finding
+            from . import council_cases
+            turn.case = council_cases.open_case(led, q.id, turn, labels, olabels, self.council)
         from .team_memory import is_real_ledger, safe_update
         if is_real_ledger(led):   # the creator's team memory, after every real debate (hive/team_memory.py)
             safe_update(led)

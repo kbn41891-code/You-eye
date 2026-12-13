@@ -14,7 +14,7 @@ class FakeManus:
         if "availableCredits" in url:
             return {"ok": True, **self.credits}
         if "task.create" in url:
-            return {"ok": True, "task_id": "t1"}
+            return {"ok": True, "task_id": f"t{sum('task.create' in c[1] for c in self.calls)}"}
         if "task.detail" in url:
             return {"ok": True, "task": {"status": "stopped", "credit_usage": 120}}
         return {"ok": True, "data": []}
@@ -131,3 +131,34 @@ def test_long_material_is_attached_whole_never_cut():
     assert text["type"] == "text" and len(text["text"]) < TEXT_LIMIT and "material.md" in text["text"]
     assert file["type"] == "file" and file["filename"] == "material.md"
     assert base64.b64decode(file["file_data"].split(",", 1)[1]).decode() == long   # the whole thing, end included
+
+
+def test_collect_counts_a_task_once_however_often_it_is_read(mk):
+    """A waiter reads a finished task many times; the day's spend must count it once (2026-12-13: 99 credits read as 373)."""
+    fake = FakeManus(FREE)
+    m = mk(fake)
+    for _ in range(5):
+        m.collect("t-done")
+    assert m.spent_today() == 120
+    m.db.execute("INSERT INTO spend VALUES (?,?,?)", (manus.time.strftime("%Y-%m-%d", manus.time.gmtime()), "t-done", 120))
+    assert m.spent_today() == 120          # old duplicate rows are not counted twice either
+
+
+def test_spend_is_corrected_upward_never_down(mk):
+    """Manus review #3: a task read while running (10, 40, 99) or before its bill settles must end at 99, not 10."""
+    m = mk(FakeManus(FREE))
+    for used in (10, 40, 99, 70):
+        m._record_spend("run", used)
+    assert m.spent_today() == 99
+    for used in (10, 20, 30):     # tasks without an id are never merged
+        m._record_spend(None, used)
+    assert m.spent_today() == 99 + 60
+
+
+def test_guard_refuses_once_corrected_spend_reaches_the_share(mk):
+    fake = FakeManus({**FREE, "total_credits": 300})   # share today = 300
+    m = mk(fake)
+    m._record_spend("big", 10)
+    assert m.available()
+    m._record_spend("big", 300)                       # the same task, read again after it finished
+    assert not m.available()

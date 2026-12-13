@@ -5,14 +5,15 @@ creator requirements 7 and 13).
   same `complete()` interface as every other provider, so the council treats it like any mind.
 - `members(ledger)`: who sits where, from the ledger's permission entries: observers and full seats.
 - `evaluate(ledger, module)`: a measurable review of an observer's record, written to the ledger every
-  time (history is never overwritten). Promotion to a full seat needs ALL of:
+  time (history is never overwritten). It never promotes: the seats vote on that (hive/council.py, staged
+  pipeline). A "strong record" means ALL of:
     * at least PROMOTE_MIN_COUNTED contributions that counted (used in a final answer, or endorsed by a
       full member other than itself),
     * over at least PROMOTE_MIN_QUESTIONS different questions,
     * a usefulness rate (counted / all contributions) of at least PROMOTE_MIN_RATE,
     * independent verification: endorsements from at least PROMOTE_MIN_ENDORSERS different full members,
       or at least one contribution used in a final answer.
-  A promotion is a new permission entry pointing to the evidence; nothing earlier is changed.
+  A promotion (by seat vote) is a new permission entry pointing to the vote; nothing earlier is changed.
   Full members keep their seat while mentoring observers (their endorsements and rejections, with
   reasons, are stored with each observer contribution as training feedback).
 """
@@ -338,15 +339,16 @@ def evaluate(ledger, module: str, record: bool = True) -> dict:
         f"independently verified ({PROMOTE_MIN_ENDORSERS}+ endorsing members, or used in a final answer)":
             len(s["endorsers"]) >= PROMOTE_MIN_ENDORSERS or s["used"] >= 1,
     }
-    promote = all(checks.values()) and ledger.seats().get(module) == "observer"
-    result = {"module": module, "stats": s, "checks": checks, "promoted": promote}
+    # The creator (2026-12-13, docs/hive/HIVE-DESIGN.md): an observer earns a full seat when the seats discuss its
+    # genuinely useful input and VOTE for it (council.py, _promotion_votes) - a judgement, never an automatic count.
+    # These numbers are the record the seats and the creator see; meeting them only marks a strong candidate.
+    strong = all(checks.values()) and ledger.seats().get(module) == "observer"
+    result = {"module": module, "stats": s, "checks": checks, "strong_record": strong, "promoted": False}
     if record:
-        ev = ledger.add("evidence", f"Seat evaluation {module}: {'PROMOTE' if promote else 'stays observer'} "
-                        f"({s['counted']}/{s['contributions']} counted, {s['questions']} questions)",
-                        division="training", actor="hive.seats", actor_type="system",
-                        refs=s["evidence"][-20:], data={"stats": s, "checks": checks})
-        if promote:
-            ledger.grant_seat(module, "seat", f"Met every promotion rule (evaluation #{ev.id})")
+        ledger.add("evidence", f"Seat evaluation {module}: {'strong record' if strong else 'stays observer'} "
+                   f"({s['counted']}/{s['contributions']} counted, {s['questions']} questions)",
+                   division="training", actor="hive.seats", actor_type="system",
+                   refs=s["evidence"][-20:], data={"stats": s, "checks": checks})
     return result
 
 

@@ -88,7 +88,11 @@ and new kinds of What-If grow new validated models over time.
 
 ## What is real today (13 Dec)
 
-Honest status, kept current in `docs/BACKLOG.md`: tiers and switches exist; the question pipeline above is NOT
-built (the phone path is a smaller council); observer retention is being built and reviewed; the apprentice has not
-improved over its untrained base and no lesson has ever been taught; persistent autonomous agents need the
-always-on foundation (decision 48) and the Kaggle GPU key.
+Honest status, kept current in `docs/BACKLOG.md`: tiers and switches exist. The question pipeline (section 3)
+is built in code and tested with scripted models (`hive/council.py` staged mode, `hive/council_cases.py`,
+`tests/test_pipeline.py`): seats debate to stagnation, observers speak only at the observer moment, useful input
+reopens the debate, used input goes to a seat discussion and vote, then a council case for Claude + Manus, and a
+split goes to the creator. It has NOT yet run on a live phone question. Claude's council turn happens in Claude
+sessions (CLAUDE.md rule 8), so a case waits until a session runs. Observer retention is built and under Manus's
+review. The apprentice has not improved over its untrained base and no lesson has ever been taught; persistent
+autonomous agents need the always-on foundation (decision 48) and the Kaggle GPU key.

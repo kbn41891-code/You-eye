@@ -27,3 +27,23 @@ These come from the creator. They apply to every session, including scheduled on
    to be your reminder"). At the START of every session read `docs/BACKLOG.md`; when the creator asks for anything
    new, add it there in the SAME session, before starting, so it can't be dropped; when you finish a backlog item,
    move it to "Recently done" with the date and commit/version. Nothing the creator asked for gets silently dropped.
+8. **Claude sits on the council with Manus — do the council's work every session** (creator, 2026-12-13,
+   `docs/hive/HIVE-DESIGN.md`). Run `python -m hive.council_cases` at the start of every session: for each case
+   waiting for Claude, read it (`show <id>`), check the seats' draft and every finding, and record your review
+   (`review <id> approve|changes|deny --notes "..." [--answer-file final.md]`; when you do not approve, propose the
+   answer you stand behind). Then `python -m hive.council_cases manus` (Manus checks your work; free credits only;
+   if Manus is unavailable the case waits — never decide without it) and `python -m hive.council_cases notify`.
+   A split council goes to the creator; record their decision with `decide <id> "..."`.
+9. **New asks mid-task wait their turn** (creator, 2026-12-13). When the creator sends a new request while you are
+   working, write it into `docs/BACKLOG.md` at once, FINISH the current task, then do the new one, unless the
+   creator says it comes first. Never let a new message end the task in hand.
+10. **Explain every change in the creator's terms, as you make it** (creator, 2026-12-13: "you write it in a way
+    that makes it sound like you're taking away a feature ... I say no ... possibly sabotaging the good work").
+    For each change say: what it means for the creator and the app, what stays the same, and why. Never describe
+    a change only in code terms ("tests never reach the phone"): say "practice runs were sending fake alerts to
+    your real phone; real alerts are unchanged".
+11. **Manus audits Claude's work twice a day — not change by change** (decision 52). Finished work that passes the
+    full test suite merges without waiting for Manus. At the start of every session run
+    `python -m hive.claude_audit collect` (and `start` if none is waiting): when an audit is in, apply Manus's
+    fixes, run the full suite, and record what was done about EVERY point with
+    `python -m hive.claude_audit answer docs/audits/<file>.md "F1: ... F2: ..."` (posts a notice to the app).

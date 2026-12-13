@@ -48,7 +48,7 @@ WHATIF_DEPTHS = ("quick", "deep")
 QUEUED_TYPES = ("decide", "note", "switch", "log")   # handled at the runner's next run, so they may wait hours
 MAX_OFF = 200   # names in the off-list an ask may carry
 MAX_QUEUED_AGE_S = 26 * 3600
-MODES = {"quick": 0, "hive": 0, "tank": 3}  # debate rounds per mode
+MODES = {"quick": 0, "hive": 3, "tank": 5}  # debate round cap per mode (the debate stops earlier once no new ground is made)
 
 
 # ---- crypto (same construction as the phone app's WebCrypto code) ------------------------------
@@ -282,17 +282,21 @@ def default_handler(req: dict) -> dict:
                      if m[0] in inc and m[0] not in have and m[0] not in off]
         minds = default_minds(1 if req["mode"] == "quick" else 4, off=off) + live  # quick stays quick
         obs = [] if req["mode"] == "quick" else [m for m in seats.pick_observers(led) if m[0] not in off]
-        senior = set()
-        if req["mode"] == "tank" and "manus/max" not in off | switches.off_set():  # top tier only: Manus's credits go where they matter most
-            from .manus import Manus, ManusProvider
-            if Manus(ledger=led).available():
-                minds.append(("manus/max", ManusProvider("max", ledger=led)))
-                senior.add("manus/max")
+        # The creator's pipeline (docs/hive/HIVE-DESIGN.md): the seats debate to stagnation, observers speak only at
+        # the observer moment, then the council - Claude and Manus, not a seat - reviews the draft and every finding.
+        # Each council member the creator switched off for this question is left out of its review.
+        staged = req["mode"] != "quick"
+        gone = off | switches.off_set()
+        council = tuple(m for m, key in (("claude", "claude"), ("manus", "manus/max")) if key not in gone) if staged else ()
         t = Council(minds, default_synth(), LedgerMemory(led), None, debate_rounds=MODES[req["mode"]], observers=obs, ledger=led,
-                    senior=senior, timeout=2400 if senior else 900).ask(q)
-        return {"answer": t.answer, "minds": list(t.minds), "failed": t.failed, "rounds": len(t.rounds), "stop": t.stop,
+                    timeout=900, staged=staged, council=council).ask(q)
+        answer = t.answer
+        if t.case:
+            answer += (f"\n\n(The seats' answer. The council - {' and '.join(c.capitalize() for c in council)} - is now "
+                       f"reviewing it with every finding, case #{t.case}; their answer will arrive in your notices.)")
+        return {"answer": answer, "minds": list(t.minds), "failed": t.failed, "rounds": len(t.rounds), "stop": t.stop,
                 "observers": {o: {k: v for k, v in i.items() if k != "reviews"} for o, i in t.observers.items()},
-                "used": t.used, "seconds": t.seconds,
+                "used": t.used, "seconds": t.seconds, "stages": t.stages, "case": t.case,
                 "sources": [{"title": s["title"], "url": s["url"]} for s in (web or {}).get("sources", [])]}
     finally:
         led.close()

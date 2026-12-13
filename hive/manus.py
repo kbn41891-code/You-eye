@@ -150,9 +150,28 @@ class Manus:
                                                           "refresh_credits", "free_credits", "event_credits")})
         return c
 
+    def _record_spend(self, task_id, used: int) -> None:
+        """One row per task, holding the HIGHEST amount ever read for it (a task read while running, or before the
+        bill settles, is corrected upward later), on the day of that reading. Never under-counts (Manus review #3);
+        a task read many times counts once (13 Dec: 99 credits had read as 373)."""
+        day = time.strftime("%Y-%m-%d", time.gmtime())
+        with self._lock:
+            if not task_id:   # no id: never merged with anything else
+                self.db.execute("INSERT INTO spend VALUES (?,?,?)", (day, task_id, used))
+            else:
+                row = self.db.execute("SELECT MAX(credits) FROM spend WHERE task_id=?", (task_id,)).fetchone()
+                if row[0] is None:
+                    self.db.execute("INSERT INTO spend VALUES (?,?,?)", (day, task_id, used))
+                elif used > row[0]:
+                    self.db.execute("DELETE FROM spend WHERE task_id=?", (task_id,))
+                    self.db.execute("INSERT INTO spend VALUES (?,?,?)", (day, task_id, used))
+            self.db.commit()
+
     def spent_today(self) -> int:
         day = time.strftime("%Y-%m-%d", time.gmtime())
-        return self.db.execute("SELECT COALESCE(SUM(credits),0) FROM spend WHERE day=?", (day,)).fetchone()[0]
+        # once per task: collect() can be called again after a task ends, and older rows hold repeats of one task
+        return self.db.execute("SELECT COALESCE(SUM(c),0) FROM (SELECT MAX(credits) AS c FROM spend WHERE day=? "
+                               "GROUP BY COALESCE(task_id, 'row-' || rowid))", (day,)).fetchone()[0]
 
     def check(self) -> dict:
         """Why a new task may not start (raises), or the credit reading that allows it."""
@@ -197,8 +216,7 @@ class Manus:
         after = self.credits()  # also runs the purchase tripwire
         # The task's own figure can lag; the drop in free credits is counted too, whichever is larger.
         used = max(int(task.get("credit_usage") or 0), free_credits(before) - free_credits(after))
-        self.db.execute("INSERT INTO spend VALUES (?,?,?)", (time.strftime("%Y-%m-%d", time.gmtime()), tid, used))
-        self.db.commit()
+        self._record_spend(tid, used)
         answer = next((m["assistant_message"]["content"] for m in msgs.get("messages", [])
                        if m.get("type") == "assistant_message"), "")
         out = {"task_id": tid, "answer": answer, "status": task.get("status"), "credits_used": used, "messages": msgs,
@@ -234,8 +252,7 @@ class Manus:
         self.credits()   # also runs the purchase tripwire
         used = int(task.get("credit_usage") or 0)
         with self._lock:
-            self.db.execute("INSERT INTO spend VALUES (?,?,?)", (time.strftime("%Y-%m-%d", time.gmtime()), task_id, used))
-            self.db.commit()
+            self._record_spend(task_id, used)
         answer = next((m["assistant_message"]["content"] for m in msgs.get("messages", [])
                        if m.get("type") == "assistant_message"), "")
         quota = any(m.get("type") == "error_message" and (m.get("error_message") or {}).get("error_type") == "quota_limit"

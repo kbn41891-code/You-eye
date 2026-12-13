@@ -108,6 +108,21 @@
   .pri { display:inline-block; min-width:26px; padding:1px 6px; margin-right:6px; border-radius:8px; background:var(--me);
     color:var(--accent); font-size:12px; font-weight:700; text-align:center; }
   #alerts-list ol { padding-left:22px; } #alerts-list li { margin:0 0 12px; } #alerts-list li small { color:var(--dim); display:block; white-space:pre-wrap; }
+  /* Notice cards (creator, 2026-12-13: every pop-up must say plainly what it is and what tapping does) */
+  .nintro { color:var(--dim); font-size:14px; line-height:1.45; margin:0 0 14px; }
+  .ncard { background:var(--surface2); border-radius:18px; padding:14px 16px 12px; margin:0 0 12px; border-left:4px solid var(--nc, var(--line)); }
+  .ntag { display:inline-block; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:3px 9px;
+    border-radius:999px; margin-bottom:8px; color:var(--nc); background:color-mix(in srgb, var(--nc) 16%, transparent); }
+  .ntitle { font-size:17px; font-weight:600; line-height:1.3; color:var(--text); }
+  .nbody { font-size:15px; line-height:1.5; color:var(--text); opacity:.88; margin-top:6px; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .nmeta { font-size:12.5px; color:var(--dim); margin-top:10px; }
+  .nempty { text-align:center; color:var(--dim); padding:28px 0; font-size:15px; }
+  .k-action { --nc:#ffc107; } .k-problem { --nc:#ff8a65; } .k-update { --nc:#64b5f6; } .k-done { --nc:#81c784; }
+  .k-low { --nc:#ffb74d; } .k-decide { --nc:#ef5350; }
+  .nbar { height:8px; border-radius:4px; background:#0004; margin-top:10px; overflow:hidden; } .nbar i { display:block; height:100%; background:var(--nc); }
+  .nwhat { margin:10px 0 0; padding:10px 12px; border-radius:12px; background:var(--surface); font-size:14px; line-height:1.5; }
+  .nwhat b { color:var(--text); } .nwhat div { margin:2px 0; color:var(--dim); }
+  .nlabel { font-size:12.5px; color:var(--dim); margin:12px 0 4px; }
   /* Read-aloud player (creator, 2026-12-11): one button pauses and resumes; tap anywhere on the bar to jump there. */
   #player { position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:10px; padding:8px 12px; background:var(--surface2); border-radius:0 0 16px 16px; }
   #player[hidden] { display:none; }
@@ -329,7 +344,7 @@
 
 <div class="sheetwrap" id="s-inbox"><div class="sheet">
   <h2>Decisions <button class="x" type="button">Close</button></h2>
-  <p>Work the hive finished. Your decision is final. The hive acts on it at its next run (every 4 hours).</p>
+  <p class="nintro">Finished work that needs your yes or no. Each card says what each button does. The hive carries out your choice at its next run (within 4 hours).</p>
   <div id="inbox-list"></div>
   <p id="inbox-meta"></p>
 </div></div>
@@ -1228,15 +1243,21 @@ if (typeof module !== "undefined") module.exports = HIVE;
     sum.innerHTML = `<b>${r.percent}%</b> capacity in the <b>${s.debating}</b> member(s) that actually answer — ${s.debating} of <b>${s.total_members}</b> join your next question${s.observing ? `, ${s.observing} review` : ""}.`
       + (s.formula ? `<br><small style="opacity:.7">${esc(s.formula)}</small>` : "");
     list.innerHTML = r.agents.map((a, i) => {
-      const inDebate = a.participating === true, isObs = a.participating === "observer";
+      const inDebate = a.participating === true, isObs = a.participating === "observer", isCouncil = a.participating === "council";
       const specialist = /sits out text/i.test(a.why);
+      const SK = { code: "coding", reasoning: "reasoning", writing: "writing", vision: "vision", image: "images", speech_out: "speech", speech_in: "listening", research: "research" };
+      const sk = l => (l || []).map(d => SK[d] || d).join(", ");
+      const skills = (a.proven && a.proven.length ? `Proven: ${sk(a.proven)}` : "")
+        + (a.probation && a.probation.length ? `${a.proven && a.proven.length ? " · " : ""}Not yet proven: ${sk(a.probation)}` : "")
+        + (a.known_for && a.known_for.length ? `Known for: ${sk(a.known_for)}` : "");
       // Checked = this member takes part next. Default: whoever is in/reviewing, minus off, plus manual includes.
-      let checked = (inDebate || isObs) ? !cloudOff[a.name] : !!cloudInclude[a.name];
-      const badge = inDebate ? `<span class="whosin-badge b-in">IN</span>` : isObs ? `<span class="whosin-badge b-rev">REVIEWS</span>` : `<span class="whosin-badge b-out">out</span>`;
+      let checked = (inDebate || isObs || isCouncil) ? !cloudOff[a.name] : !!cloudInclude[a.name];
+      const badge = isCouncil ? `<span class="whosin-badge b-in">COUNCIL</span>` : inDebate ? `<span class="whosin-badge b-in">IN</span>` : isObs ? `<span class="whosin-badge b-rev">REVIEWS</span>` : `<span class="whosin-badge b-out">out</span>`;
       const cap = a.pct != null ? `${a.pct}%` : (a.state === "ready" ? "ready" : a.state === "cooling" ? "cooling" : a.state === "offline" ? "offline" : "—");
       const dis = specialist ? "disabled" : "";
-      return `<label class="whosin-row"><div class="grow"><div class="nm">${esc(a.label || a.name)}</div><div class="wy">${esc(a.why)}</div></div>`
-        + `${badge}<span class="whosin-cap">${cap}</span><input type="checkbox" data-nm="${esc(a.name)}" data-in="${inDebate || isObs ? 1 : 0}" ${checked ? "checked" : ""} ${dis}></label>`;
+      return `<label class="whosin-row"><div class="grow"><div class="nm">${esc(a.label || a.name)}</div><div class="wy">${esc(a.why)}</div>`
+        + (skills ? `<div class="wy">${esc(skills)}</div>` : "") + (a.detail ? `<div class="wy" style="opacity:.7">${esc(a.detail)}</div>` : "") + `</div>`
+        + `${badge}<span class="whosin-cap">${cap}</span><input type="checkbox" data-nm="${esc(a.name)}" data-in="${inDebate || isObs || isCouncil ? 1 : 0}" ${checked ? "checked" : ""} ${dis}></label>`;
     }).join("");
     list.querySelectorAll("input[data-nm]").forEach(c => c.onchange = () => {
       const nm = c.dataset.nm, wasIn = c.dataset.in === "1";
@@ -1399,25 +1420,51 @@ if (typeof module !== "undefined") module.exports = HIVE;
     if (W && W.counts && box) try { W.counts(...["red", "yellow", "green", "blue"].map(total)); } catch {}
     if (W && W.low && box) try { W.low(alertItems("orange").length); } catch {}
   }
+  // ---- notice cards: one look for every pop-up ----
+  const ago = ts => { const t = typeof ts === "number" ? ts * (ts < 1e12 ? 1000 : 1) : Date.parse(ts); if (!t) return "";
+    const m = Math.round((Date.now() - t) / 60000);
+    return m < 1 ? "just now" : m < 60 ? `${m} min ago` : m < 1440 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} day${m < 2880 ? "" : "s"} ago`; };
+  const WHO = { claude: "Claude", hive: "the hive", runner: "the hive", creator: "you", system: "the hive" };
+  const KIND = { action: ["k-action", "You need to do this"], problem: ["k-problem", "The hive is handling this"],
+                 update: ["k-update", "New"], done: ["k-done", "Done"], low: ["k-low", "Running low"] };
+  function noticeKind(c, i) {
+    if (i.kind && KIND[i.kind]) return i.kind;
+    if (c === "yellow") return /^your action:/i.test(i.title || "") ? "action" : "problem";
+    return c === "green" ? "done" : c === "orange" ? "low" : "update";
+  }
+  function ncard(kind, title, body, meta, extra = "") {
+    const [cls, tag] = KIND[kind] || KIND.update;
+    return `<div class="ncard ${cls}"><span class="ntag">${esc(tag)}</span><div class="ntitle">${esc(title)}</div>`
+      + (body ? `<div class="nbody">${esc(body)}</div>` : "") + extra + (meta ? `<div class="nmeta">${esc(meta)}</div>` : "") + `</div>`;
+  }
+  const INTRO = {
+    yellow: "Things that are wrong or missing. Cards marked “You need to do this” are the only ones that need you; the hive is fixing the rest on its own — nothing to tap.",
+    blue: "What changed in the hive in the last 48 hours. Just so you know — nothing to do.",
+    green: "Work that was finished and approved in the last 48 hours. Nothing to do.",
+    orange: "What the hive is running low on, most urgent first. The hive slows down to stay inside free limits; it never pays for more.",
+  };
   function openLow() {
     const r = box?.resources || { all: [] }, st = r.storage;
     const pct = x => Math.round(x * 100);
-    $("alerts-title").textContent = COLOURS.orange + (r.orange?.length ? ` (${r.orange.length})` : "");
-    $("alerts-list").innerHTML = (st ? `<p><b>Safe long-term storage: ${st.free_gb.toFixed(1)} GB free of ${st.safe_gb} GB</b> `
-        + `(${st.places.map(p => `${esc(p.id)} ${p.safe_gb ?? "?"} GB`).join(" + ")}). Free, permanent places only; the cloud work disk is not counted.</p>` : "")
-      + `<p>Most lacking first. Orange count = under half left.</p><ol>${(r.all || []).map(i => `<li>${esc(i.title)}`
-        + `<div class="meter"><i style="width:${pct(i.left)}%"></i></div><small>${pct(i.left)}% left · ${esc(i.summary)}</small></li>`).join("")}</ol>`;
+    $("alerts-title").textContent = "Running low";
+    $("alerts-list").innerHTML = `<p class="nintro">${INTRO.orange}</p>`
+      + (st ? ncard("low", `Long-term storage: ${st.free_gb.toFixed(1)} GB free of ${st.safe_gb} GB`,
+          `Free, permanent places only: ${st.places.map(p => `${p.id} ${p.safe_gb ?? "?"} GB`).join(" + ")}.`, "") : "")
+      + ((r.all || []).length ? r.all.map(i => ncard(i.left < 0.5 ? "low" : "done", i.title, i.summary, `${pct(i.left)}% left`,
+          `<div class="nbar"><i style="width:${pct(i.left)}%"></i></div>`)).join("") : `<p class="nempty">Nothing is running low.</p>`);
     open("s-alerts");
   }
   function openAlerts(c) {
     if (c === "orange") return openLow();
+    if (c === "red") { closeAll(); return open("s-inbox"); }   // decisions have their own screen, with the buttons
     const items = alertItems(c);
-    $("alerts-title").textContent = COLOURS[c] + (items.length ? ` (${items.length})` : "");
-    const since = c === "red" ? "" : `<p>From the last 48 hours.</p>`;
-    $("alerts-list").innerHTML = (items.length ? since + `<ol>${items.map(i => `<li>${esc(i.title)}<small>${esc(i.summary || "")}`
-        + `${i.at ? ` · ${new Date(i.at).toLocaleString()}` : ""}</small></li>`).join("")}</ol>` : `<p>Nothing here right now.</p>`)
-      + (c === "red" && items.length ? `<button class="big primary" type="button" id="alerts-go">Open the decisions</button>` : "");
-    if ($("alerts-go")) $("alerts-go").onclick = () => { closeAll(); open("s-inbox"); };
+    const TITLES = { yellow: "Problems", blue: "Hive updates", green: "Done" };
+    $("alerts-title").textContent = TITLES[c] || "";
+    const sorted = c === "yellow" ? [...items].sort((a, b) => (noticeKind(c, b) === "action") - (noticeKind(c, a) === "action")) : items;
+    $("alerts-list").innerHTML = `<p class="nintro">${INTRO[c] || ""}</p>` + (sorted.length
+      ? sorted.map(i => ncard(noticeKind(c, i), (i.title || "").replace(/^your action:\s*/i, ""), i.summary || "",
+          [ago(i.at), i.by ? `from ${WHO[i.by] || i.by}` : ""].filter(Boolean).join(" · "))).join("")
+      : `<p class="nempty">Nothing here right now.</p>`);
     open("s-alerts");
   }
   document.querySelectorAll("#dots .dot").forEach(d => d.onclick = () => openAlerts(d.dataset.alert));
@@ -1500,18 +1547,25 @@ if (typeof module !== "undefined") module.exports = HIVE;
   setInterval(archiveFlush, 10 * 60e3);
   function renderInbox() {
     const items = box?.pending || [];
-    $("inbox-meta").textContent = box ? `Updated by the hive ${new Date(box.ts * 1000).toLocaleString()}.` : "No inbox from the hive yet.";
-    if (!items.length) { $("inbox-list").innerHTML = `<p>Nothing is waiting for you.</p>`; return; }
+    $("inbox-meta").textContent = box ? `Updated by the hive ${ago(box.ts)}.` : "No inbox from the hive yet.";
+    if (!items.length) { $("inbox-list").innerHTML = `<p class="nempty">Nothing is waiting for you.</p>`; return; }
     $("inbox-list").innerHTML = items.map(p => {
       const done = sent[p.id] && sent[p.id].round === p.round ? sent[p.id] : null, fr = p.final_review || {};
-      return `<div class="card" data-task="${p.id}"><h3>#${p.id} ${esc(p.title)}</h3>`
-        + `<div class="sub">${esc(p.division)} · by ${esc(p.author || "?")} · round ${p.round}</div>`
-        + `<div class="${fr.checked ? "checked" : "warn"}">${fr.checked ? "✅" : "⚠️"} ${esc(fr.text || "")}</div>`
-        + `<details><summary>Read the work</summary><div class="work">${esc(p.work || "(no text)")}</div></details>`
-        + `<details><summary>What the hive's reviewers said (${p.reviews.length})</summary>${p.reviews.map(r =>
+      const verdicts = p.reviews.map(r => r.verdict);
+      const ok = verdicts.filter(v => /approve/i.test(v)).length;
+      return `<div class="ncard k-decide card" data-task="${p.id}"><span class="ntag">Your decision</span>`
+        + `<div class="ntitle">${esc(p.title)}</div>`
+        + `<div class="nmeta" style="margin-top:4px">Task #${p.id} · ${esc(p.division)} work by ${esc(p.author || "?")}`
+        + `${p.round > 1 ? ` · version ${p.round}` : ""}</div>`
+        + `<div class="nwhat">${fr.checked ? "✅" : "⚠️"} <b>${esc(fr.text || (fr.checked ? "Checked by Claude and Manus." : "Not checked by Claude and Manus yet."))}</b>`
+        + (p.reviews.length ? `<div>${ok} of ${p.reviews.length} hive reviewer${p.reviews.length === 1 ? "" : "s"} approved it.</div>` : "") + `</div>`
+        + `<details><summary>Read the work itself</summary><div class="work">${esc(p.work || "(no text)")}</div></details>`
+        + `<details><summary>What each reviewer said</summary>${p.reviews.map(r =>
             `<div class="mind"><b>${esc(r.by)}</b>: ${esc(r.verdict)}<br><small>${esc(r.notes)}</small></div>`).join("")}</details>`
-        + (done ? `<div class="queued">⏳ ${VERB[done.decision]} by you ${new Date(done.at).toLocaleString()}. The hive applies it at its next run.</div>`
-          : `<textarea placeholder="Note (needed to send back; optional otherwise)" data-note></textarea>`
+        + (done ? `<div class="nwhat">⏳ You chose <b>${VERB[done.decision].toLowerCase()}</b> ${ago(done.at / 1000)}. The hive carries it out at its next run (within 4 hours).</div>`
+          : `<div class="nwhat"><div><b>Approve</b> — the hive puts this work into use.</div>`
+          + `<div><b>Deny</b> — it is thrown away.</div><div><b>Send back</b> — it is redone; say what to change below.</div></div>`
+          + `<div class="nlabel">What should change? (only needed for Send back)</div><textarea placeholder="e.g. make the text shorter" data-note></textarea>`
           + `<div class="acts"><button class="yes" type="button" data-d="approve">Approve</button>`
           + `<button class="no" type="button" data-d="deny">Deny</button><button type="button" data-d="send_back">Send back</button></div>`)
         + `</div>`;

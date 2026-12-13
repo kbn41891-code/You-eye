@@ -175,8 +175,8 @@ def agents(led=None, live: bool = False) -> list[dict]:
             avail = (pct / 100.0) if pct is not None else _STATE_AVAIL.get(st, 0.6)
             # Will this agent actually take part in the NEXT debate? (the hive's real selection)
             low = name.lower()
-            if role == "council":
-                part, why = True, "council mind — always debates"
+            if role == "seat" and name in council_names:
+                part, why = True, "cloud seat — debates every question"
             elif role == "observer":
                 part, why = "observer", "reviews the debate (doesn't vote)"
             elif name in live_names:
@@ -187,18 +187,23 @@ def agents(led=None, live: bool = False) -> list[dict]:
                 part, why = False, "offline right now"
             else:
                 part, why = False, f"ready, but the hive uses {_per_q} local seat(s) per question — tap to add"
+            sk = skills.get(_key(name)) or {}
             out.append({"name": name, "label": _model_of(name), "role": role, "provider": prov,
                         "state": st, "pct": pct, "detail": detail, "avail": round(avail, 3),
-                        "participating": part, "why": why})
+                        "participating": part, "why": why,
+                        "proven": sk.get("proven", []), "probation": sk.get("probation", [])})
 
         from .council import default_minds
         from . import seats as _seats
         _per_q = getattr(_seats, "LOCAL_SEATS_PER_QUESTION", 1)
-        council_names = [m[0] for m in default_minds(4)]
+        council_names = [m[0] for m in default_minds(4)]   # the cloud minds: SEATS in the creator's design
+        skills = _skills()
+        out.extend(council_members(led, live=live))                    # the council: Claude and Manus (HIVE-DESIGN.md)
+        seen.update(a["name"] for a in out)
         live_names = {m[0] for m in _seats.pick_live_members(led)}
         obs_names = {m[0] for m in _seats.pick_observers(led)}
         for name in council_names:
-            add(name, "council")
+            add(name, "seat")
         groups = seats.members(led)
         for repo in groups.get("seat", []):
             add(repo, "observer" if repo in obs_names else "seat")
@@ -207,11 +212,78 @@ def agents(led=None, live: bool = False) -> list[dict]:
 
         if live:
             CACHE.parent.mkdir(parents=True, exist_ok=True)
-            CACHE.write_text(json.dumps({"groq": cache, "at": int(time.time())}, indent=1) + "\n")
+            CACHE.write_text(json.dumps({**_load_cache(), "groq": cache, "at": int(time.time())}, indent=1) + "\n")
         return out
     finally:
         if close:
             led.close()
+
+
+def _key(name: str) -> str:
+    return _model_of(name).lower()
+
+
+def _skills() -> dict:
+    """What each member has PROVEN it does well (hive/divisions.py: evidence only), and what it is on probation for."""
+    try:
+        from . import divisions
+        return {_key(m.name): {"proven": list(m.proven_in),
+                               "probation": [d for d in m.divisions if d not in m.proven_in]}
+                for m in divisions.members()}
+    except Exception:   # noqa: BLE001 - no evidence readable: show none rather than guess
+        return {}
+
+
+def council_members(led=None, live: bool = False) -> list[dict]:
+    """Claude and Manus, the council (docs/hive/HIVE-DESIGN.md). They review the seats' final draft and every finding;
+    they do not debate as seats, so they never change the readiness number of the debate."""
+    out = []
+    waiting = {}
+    try:
+        from . import council_cases
+        if led is not None:
+            for c in council_cases.cases(led):
+                if c["state"].startswith("waiting_for_"):
+                    who = c["state"].split("_")[-1]
+                    waiting[who] = waiting.get(who, 0) + 1
+    except Exception:   # noqa: BLE001
+        pass
+    # Manus: a real number - today's share of its FREE credits left (hive/manus.py pacing; never paid credits)
+    # Read live only on an explicit refresh (like Groq); otherwise the last reading, with its age.
+    pct, st, detail = None, "unknown", "free credits not read yet — pull to refresh"
+    reading = None
+    if live:
+        try:
+            from .manus import Manus, allowance, free_credits
+            m = Manus()
+            c = m.credits()
+            reading = {"allow": allowance(c), "spent": m.spent_today(), "free": free_credits(c), "at": int(time.time())}
+            cache = _load_cache()
+            cache["manus"] = reading
+            CACHE.parent.mkdir(parents=True, exist_ok=True)
+            CACHE.write_text(json.dumps(cache, indent=1) + "\n")
+        except Exception:   # noqa: BLE001
+            detail = "free credits could not be read on this machine (no key here)"
+    else:
+        reading = _load_cache().get("manus")
+    if reading and time.strftime("%Y-%m-%d", time.gmtime(reading["at"])) == time.strftime("%Y-%m-%d", time.gmtime()):
+        allow, spent = reading["allow"], reading["spent"]
+        pct = max(0, min(100, round(100 * (allow - spent) / allow))) if allow else 0
+        st = "ready" if pct > 0 else "cooling"
+        detail = (f"{max(0, allow - spent)} of today's {allow} free credits left ({reading['free']} free in the "
+                  f"account; read {max(0, int(time.time()) - reading['at']) // 60} min ago)")
+    out.append({"name": "manus/max", "label": "Manus", "role": "council", "provider": "manus", "state": st,
+                "pct": pct, "detail": detail + (f"; {waiting['manus']} case(s) waiting for it" if waiting.get("manus") else ""),
+                "avail": round((pct or 0) / 100, 3), "participating": "council",
+                "why": "council — checks the final draft, every finding and Claude's review",
+                "proven": [], "probation": [], "known_for": ["reasoning", "research", "code"]})
+    out.append({"name": "claude", "label": "Claude", "role": "council", "provider": "anthropic", "state": "unknown",
+                "pct": None, "avail": 0.6, "participating": "council",
+                "detail": ("reviews in Claude sessions; its plan's usage is not visible to the hive"
+                           + (f"; {waiting['claude']} case(s) waiting for it" if waiting.get("claude") else "")),
+                "why": "council — reviews the final draft and every finding with Manus",
+                "proven": [], "probation": [], "known_for": ["reasoning", "code", "writing"]})
+    return out
 
 
 def combined(ags: list[dict]) -> dict:

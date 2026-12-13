@@ -65,19 +65,18 @@ def test_nothing_to_add_is_silence(led):
     assert c.ask("x").observers == {}
 
 
-def test_promotion_after_enough_verified_contributions(led):
+def test_a_strong_record_is_noted_but_never_promotes_by_itself(led):
+    """The creator (2026-12-13): an observer earns a seat by the seats' vote on its input (tests/test_pipeline.py),
+    never by a count."""
     led.grant_seat("trainee", "observer", "test")
     for i in range(3):
         c = Council([mind("a"), mind("b")], synth("Mind 1, O1" if i == 2 else "Mind 2"), debate_rounds=1,
                     observers=[observer("trainee", f"Useful point {i}")], ledger=led)
         c.ask(f"question {i}")
-    assert led.seats()["trainee"] == "seat"
+    assert led.seats()["trainee"] == "observer"
     evals = [e for e in led.entries("evidence") if e.title.startswith("Seat evaluation trainee")]
-    assert len(evals) == 3 and "PROMOTE" in evals[0].title  # every evaluation kept, newest first
-    perm = led.entries("permission")[0]
-    assert perm.data == {"module": "trainee", "seat": "seat"} and "evaluation #" in perm.body
-    # once seated it is no longer evaluated as an observer
-    assert seats.evaluate(led, "trainee", record=False)["promoted"] is False
+    assert len(evals) == 3 and "strong record" in evals[0].title  # every evaluation kept, newest first
+    assert not led.entries("permission", ) or all(e.data["seat"] == "observer" for e in led.entries("permission"))
 
 
 def test_self_endorsement_and_single_endorser_are_not_enough(led):
