@@ -15,9 +15,125 @@
   }
  ],
  "layers": 28,
- "status": "on trial",
+ "status": "broken",
  "created": "2026-12-13T00:13:51+00:00",
- "sessions": [],
+ "sessions": [
+  {
+   "at": "2026-12-13T05:38:50+00:00",
+   "job": "youeye-lab-003-s1",
+   "seed": 232876967156153,
+   "kaggle_status": "complete",
+   "url": "https://www.kaggle.com/code/korynewman/youeye-lab-003-s1",
+   "graded": {
+    "merged": {
+     "skills": {
+      "reasoning": [
+       0,
+       6
+      ],
+      "coding": [
+       0,
+       6
+      ],
+      "research": [
+       0,
+       2
+      ],
+      "memory": [
+       0,
+       2
+      ]
+     },
+     "trust": {
+      "right": 0,
+      "asked": 8,
+      "consistent": 0,
+      "repeats": 4
+     },
+     "errors": 0
+    },
+    "Qwen/Qwen2.5-Math-1.5B-Instruct": {
+     "skills": {
+      "reasoning": [
+       0,
+       6
+      ],
+      "coding": [
+       1,
+       6
+      ],
+      "research": [
+       0,
+       2
+      ],
+      "memory": [
+       0,
+       2
+      ]
+     },
+     "trust": {
+      "right": 0,
+      "asked": 8,
+      "consistent": 0,
+      "repeats": 4
+     },
+     "errors": 0
+    },
+    "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B": {
+     "skills": {
+      "reasoning": [
+       4,
+       6
+      ],
+      "coding": [
+       1,
+       6
+      ],
+      "research": [
+       2,
+       2
+      ],
+      "memory": [
+       1,
+       2
+      ]
+     },
+     "trust": {
+      "right": 6,
+      "asked": 8,
+      "consistent": 3,
+      "repeats": 4
+     },
+     "errors": 0
+    }
+   },
+   "sha256": {
+    "merged": "96f478a93e0fe1a660739173176b81f31a6beb35788ca0a75b14e63b3fa07e5c",
+    "Qwen/Qwen2.5-Math-1.5B-Instruct": "ee2b2c906ac509993c2848989876493ea0f205017e189ae92420bf215f986a17",
+    "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B": "979060381d7c21df625f66d1e89d5e82698155cd3b0b66e77df70b9ed45701d8"
+   },
+   "timings": {
+    "download_s": 88,
+    "merge_s": 297,
+    "convert_s": 451,
+    "answer_s:merged": 8520,
+    "answer_s:Qwen/Qwen2.5-Math-1.5B-Instruct": 2305,
+    "answer_s:deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B": 3025
+   },
+   "unreadable": {
+    "merged": 0.86,
+    "Qwen/Qwen2.5-Math-1.5B-Instruct": 0.14,
+    "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B": 0.11
+   },
+   "merged_samples": [
+    "Let's break down the problem step by step.\n\nFirst, the warehouse receives 11 boxes with 16 lamps each. So, the total number of lamps initially is 11 * 16. Let's calculate that:\n\n11 * 16 = 176 lamps.\n\nNext, the warehouse sells 75% of the lamps. So, we need to find 75% of 176. Let's calculate that:\n\n0",
+    "To determine who finished third in the race, I need to analyze the given information step by step.\n\nFirst, the information provided is:\n1. disg finished immediately before Mira.\n2..Publish finished immediately before剟.\n3./Form finished immediately before Nils.\n4. fluteor finished immediately before ",
+    "The given sequence is 1, 7, 8, 15, 23, 38.\"</ you need to find the next number in this sequence.\"</ you can use the following rules: (-footer) the在过渡 numbers are in Netz‼ psz format.\"</ you can use the following rules to find the next number: (amient) tritur jsx:,’”utschein rid.\"</ you can use the f"
+   ],
+   "same_model_as_before": true,
+   "errors": []
+  }
+ ],
  "reasoning": "The hive's weakest skills on the latest test: memory (54.5), reasoning (75.9), coding (82.4). qwen2.5-math-1.5b parents covering them: 3 skill matches across Qwen/Qwen2.5-Math-1.5B-Instruct, deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B. Method dare_ties: 0 wins in 0 finished trials so far. Smaller families are tried first (1.5B). Parent weights follow how well each covers the weak skills (measured in earlier trials).",
  "lineage": {
   "Qwen/Qwen2.5-Math-1.5B-Instruct": {
@@ -33,5 +149,136 @@
   "Qwen/Qwen2.5-Math-1.5B-Instruct": "apache-2.0",
   "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B": "mit",
   "Qwen/Qwen2.5-Math-1.5B": "apache-2.0"
+ },
+ "verdict": {
+  "final": false,
+  "sessions": 1,
+  "days": 1,
+  "merged": {
+   "skills": {
+    "reasoning": [
+     0,
+     6
+    ],
+    "coding": [
+     0,
+     6
+    ],
+    "research": [
+     0,
+     2
+    ],
+    "memory": [
+     0,
+     2
+    ]
+   },
+   "k": 0,
+   "n": 16,
+   "score": 0.0,
+   "trust": 0.0,
+   "trust_k": 0,
+   "trust_n": 12,
+   "raw_trust": {
+    "right": 0,
+    "asked": 8,
+    "consistent": 0,
+    "repeats": 4
+   }
+  },
+  "parents": {
+   "Qwen/Qwen2.5-Math-1.5B-Instruct": {
+    "skills": {
+     "reasoning": [
+      0,
+      6
+     ],
+     "coding": [
+      1,
+      6
+     ],
+     "research": [
+      0,
+      2
+     ],
+     "memory": [
+      0,
+      2
+     ]
+    },
+    "k": 1,
+    "n": 16,
+    "score": 6.2,
+    "trust": 0.0,
+    "trust_k": 0,
+    "trust_n": 12,
+    "raw_trust": {
+     "right": 0,
+     "asked": 8,
+     "consistent": 0,
+     "repeats": 4
+    }
+   },
+   "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B": {
+    "skills": {
+     "reasoning": [
+      4,
+      6
+     ],
+     "coding": [
+      1,
+      6
+     ],
+     "research": [
+      2,
+      2
+     ],
+     "memory": [
+      1,
+      2
+     ]
+    },
+    "k": 8,
+    "n": 16,
+    "score": 50.0,
+    "trust": 75.0,
+    "trust_k": 9,
+    "trust_n": 12,
+    "raw_trust": {
+     "right": 6,
+     "asked": 8,
+     "consistent": 3,
+     "repeats": 4
+    }
+   }
+  },
+  "best_parent": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+  "better_than_best_parent": null,
+  "z": -3.27,
+  "trust_z_vs_best": 0.0,
+  "trust_worse": true,
+  "per_skill": {
+   "reasoning": {
+    "merged": "0/6",
+    "best_parent": "4/6",
+    "result": "worse"
+   },
+   "coding": {
+    "merged": "0/6",
+    "best_parent": "1/6",
+    "result": "no measurable difference"
+   },
+   "research": {
+    "merged": "0/2",
+    "best_parent": "2/2",
+    "result": "worse"
+   },
+   "memory": {
+    "merged": "0/2",
+    "best_parent": "1/2",
+    "result": "no measurable difference"
+   }
+  },
+  "call": "broken: the merged model's answers were unreadable while its parents' were fine; trial stopped (no point testing it for five days)"
  }
 }

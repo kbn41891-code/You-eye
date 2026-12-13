@@ -253,5 +253,13 @@
   "summary": "The air carries a little free electricity: a 1 m metal ball on a 30 m mast could give about 0.7 millionths of a watt, about 7.5 on a 100 m mast. A Tesla-style resonant coil raises voltage but adds no energy: every joule was put in by the generator. The receiver gets the transmitter's energy: half or more within 2 m, under 1% at 10 m, almost nothing at 100 m. The two sources can be told apart with a four-state test. Masts attract lightning: nothing gets built without you. Report: docs/lab/research/hybrid-atmospheric/README.md",
   "by": "claude",
   "at": "2026-12-13T05:38:24Z"
+ },
+ {
+  "id": "N93f559ac",
+  "kind": "update",
+  "title": "AI lab: third merged model broken, fourth started",
+  "summary": "The hive's third attempt at combining two small open models (lab-003) came out mostly unreadable again (86% of replies garbled; its parents 11-14%), so it scored zero. Likely cause: the merge methods tried so far (TIES and DARE) throw away part of each model's changes, and one parent changed a lot. The fourth attempt (lab-004) uses a gentler method (SLERP) and started on Kaggle's free GPUs; results in about 5 hours.",
+  "by": "claude",
+  "at": "2026-12-13T05:43:40Z"
  }
 ]
