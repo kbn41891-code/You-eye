@@ -105,5 +105,37 @@
   "summary": "The lab now models what happens when taking energy out slows the vibration. Result: the big textbook gains of SSHI and SECE (4x to 10x) only hold for weakly coupled parts. For your example part the real gain of SSHI is about 35 %, and strongly coupled parts already get close to the maximum with a plain rectifier, so there the only way to more power is a stronger source or less mechanical loss. This matches three published studies, and every result is checked by a full simulation. Next the hive looks up how strongly coupled real magnetoelectric parts are; stage 3 is the internal-resonance model",
   "by": "claude",
   "at": "2026-12-12T22:41:07Z"
+ },
+ {
+  "id": "N8a20a066",
+  "kind": "update",
+  "title": "New: switch council members on or off",
+  "summary": "Menu, then Council seats: every cloud mind, seat member, observer and the senior seat has a tick box, in drop-down groups, with All on and All off. Anything you switch off sits out of every council until you switch it back on. Each switch is written in the hive's ledger. The app updates itself to this version.",
+  "by": "claude",
+  "at": "2026-12-13T00:20:28Z"
+ },
+ {
+  "id": "Na44276d8",
+  "kind": "update",
+  "title": "New: pick the read-aloud voice",
+  "summary": "Menu, then Read-aloud voice (or the speaking-head button on the player): choose any voice on your phone, or one of the hive's 28 Kokoro voices, and tap Try. Phone voices appear after you install app 1.22 (download it from the hive-widget release). Kokoro voices run on the phone itself: the first one downloads about 90 MB once, best on Wi-Fi.",
+  "by": "claude",
+  "at": "2026-12-13T00:20:28Z"
+ },
+ {
+  "id": "N664d8ead",
+  "kind": "update",
+  "title": "AI lab: second merge also broken",
+  "summary": "The lab-002 rerun used the right tokenizer and chat format, and the merged model still never ended a reply (27 of 28 answers ran past 6,000 characters, repeating its answer), so that merge recipe itself is broken: score 6 against its better parent's 50. The lab moved on by itself: lab-003 tries a different merge method on the same two parents and is running on Kaggle now; checked again about 05:15 UTC.",
+  "by": "claude",
+  "at": "2026-12-13T00:20:28Z"
+ },
+ {
+  "id": "N77fa17bc",
+  "kind": "action",
+  "title": "Send the picture for the new app icon",
+  "summary": "Send the image you want as the app icon in the Claude chat. The hive will make every icon size for the phone app and the web page; after the app's test passes you install the new version from the hive-widget release, as before.",
+  "by": "claude",
+  "at": "2026-12-13T00:20:28Z"
  }
 ]
