@@ -12,6 +12,7 @@ Active: 56 · Resting: 0
 | nuclear fusion plasma confinement | seed | active | 1 | 9 | 6.0 | 0 | 2026-12-12 |  |
 | room-temperature superconductor | seed | active | 1 | 3 | 6.0 | 0 | 2026-12-12 |  |
 | carbon capture sorbent | seed | active | 1 | 8 | 5.0 | 0 | 2026-12-12 |  |
+| metamaterial | seed | active | 1 | 1 | 5.0 | 0 | 2026-12-12 |  |
 | quantum error correction threshold | seed | active | 1 | 2 | 5.0 | 0 | 2026-12-12 |  |
 | protein design de novo | seed | active | 1 | 2 | 4.0 | 0 | 2026-12-12 |  |
 | antibiotic discovery machine learning | seed | active | 1 | 1 | 3.0 | 0 | 2026-12-12 |  |
@@ -45,7 +46,6 @@ Active: 56 · Resting: 0
 | magnetostrictive energy harvester | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's research project: multi-resonant energy recovery |
 | malaria vaccine | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 2 |
 | metal additive manufacturing fatigue | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 3 |
-| metamaterial | seed | active | 0 | 0 | - | 0 | 2026-12-12 |  |
 | neuromorphic computing hardware | seed | active | 0 | 0 | - | 0 | 2026-12-12 |  |
 | neutrino mass measurement | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 4 |
 | nitrogen fixation catalyst ambient | seed | active | 0 | 0 | - | 0 | 2026-12-12 |  |
