@@ -238,11 +238,12 @@ def _review_block(question: str, parsed: dict, solved: dict | None) -> str:
     return "\n".join(block)
 
 
-def deliberate(question: str, parsed: dict, solved: dict | None):
-    """Full multi-model council review. Returns (text, used_labels) or (None, []) if unavailable."""
+def deliberate(question: str, parsed: dict, solved: dict | None, off=None):
+    """Full multi-model council review. Returns (text, used_labels) or (None, []) if unavailable.
+    `off` is a set of member names the creator deselected in the app's picker."""
     try:
         from .council import Council, default_minds, default_synth
-        minds = default_minds(4)
+        minds = default_minds(4, off=set(off or ()))
     except SystemExit:
         return None, []
     except Exception:
@@ -280,7 +281,7 @@ def sources(query: str, n: int = 4) -> list[dict]:
 # ---- run + report --------------------------------------------------------------------------
 
 def run(text: str, *, provider=None, depth: str = "deep", with_council: bool = True,
-        with_sources: bool | None = None) -> dict:
+        with_sources: bool | None = None, off=None) -> dict:
     """depth: 'deep' = full multi-model panel + web sources (minutes);
              'quick' = one fast model, no web sources (seconds)."""
     if depth == "quick":
@@ -321,7 +322,7 @@ def run(text: str, *, provider=None, depth: str = "deep", with_council: bool = T
     council_text, used = (None, [])
     if with_council:
         council_text, used = review_fast(text, parsed, solved) if depth == "quick" \
-            else deliberate(text, parsed, solved)
+            else deliberate(text, parsed, solved, off=off)
     rec["depth"] = depth
     rec["council"] = council_text
     rec["council_used"] = used

@@ -259,7 +259,7 @@ def default_handler(req: dict) -> dict:
             return liveness.report(led, live=bool(req.get("live")))
         if req["type"] == "whatif":
             from . import whatif
-            rec = whatif.run(req["question"], depth=req.get("depth", "deep"))
+            rec = whatif.run(req["question"], depth=req.get("depth", "deep"), off=set(req.get("off") or ()))
             return {"answer": whatif.render(rec), "tier": rec.get("tier"), "whatif_id": rec["id"],
                     "capability": rec.get("capability"), "used": rec.get("council_used", []),
                     "seconds": rec.get("seconds")}
