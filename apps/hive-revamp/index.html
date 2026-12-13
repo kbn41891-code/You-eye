@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hive — revamp preview</title>
+<style>
+/* ---- Theme variables: everything the user can customise lives here, applied live ---- */
+:root{
+  --accent:#6c8cff; --accent2:#9a6cff;
+  --bg:#0b0f1a; --surface:#141a2b; --surface2:#1d2540; --line:#2a3355;
+  --text:#eef2ff; --dim:#9aa6c8;
+  --radius:22px; --bubble-radius:20px;
+  --font:'system-ui';
+  --wall:none; --wall-dim:.0;
+  --msgme:var(--accent);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:var(--font),system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);
+  background:var(--bg);overflow:hidden;-webkit-tap-highlight-color:transparent}
+#wallpaper{position:fixed;inset:0;background:var(--wall);background-size:cover;background-position:center;z-index:0}
+#wallpaper::after{content:"";position:absolute;inset:0;background:var(--bg);opacity:var(--wall-dim)}
+#app{position:relative;z-index:1;display:flex;flex-direction:column;height:100dvh;max-width:720px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer;border:none;background:none}
+button:active{transform:scale(.97)}
+.fade{transition:opacity .2s,transform .2s}
+
+/* ---- Top bar ---- */
+header{display:flex;align-items:center;gap:10px;padding:max(12px,env(safe-area-inset-top)) 14px 10px}
+header .ava{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:20px;flex:none;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 2px 10px #0006}
+header .who{flex:1;min-width:0;line-height:1.1}
+header .who b{font-size:16px}
+header .who small{color:var(--dim);font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{width:40px;height:40px;border-radius:14px;background:var(--surface);display:grid;place-items:center;flex:none;font-size:19px}
+.iconbtn svg{width:22px;height:22px;fill:var(--text)}
+
+/* ---- Chat ---- */
+#log{flex:1;overflow:auto;padding:8px 14px 4px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.msg{max-width:86%;padding:12px 15px;border-radius:var(--bubble-radius);font-size:15px;line-height:1.45;white-space:pre-wrap;word-wrap:break-word;animation:pop .18s ease}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+.msg.me{align-self:flex-end;background:var(--msgme);color:#fff;border-bottom-right-radius:6px}
+.msg.ai{align-self:flex-start;background:var(--surface);border-bottom-left-radius:6px}
+.msg.ai .tag{display:block;font-size:11px;color:var(--dim);margin-bottom:3px;font-weight:600}
+.msg.ai code{background:var(--surface2);padding:1px 5px;border-radius:6px;font-size:13px}
+.msg.ai .tools{display:flex;gap:8px;margin-top:8px}
+.msg.ai .tools button{font-size:12px;color:var(--dim);background:var(--surface2);padding:4px 10px;border-radius:12px}
+.welcome{margin:auto;text-align:center;color:var(--dim);padding:30px 20px}
+.welcome .logo{font-size:52px}
+.welcome h2{color:var(--text);margin:10px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.chips button{background:var(--surface);border:1px solid var(--line);padding:8px 13px;border-radius:16px;font-size:13px;color:var(--text)}
+
+/* ---- Composer ---- */
+#dock{padding:6px 10px calc(8px + env(safe-area-inset-bottom))}
+#bar{display:flex;align-items:flex-end;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:6px 6px 6px 8px}
+#mode{flex:none;height:38px;padding:0 12px;border-radius:19px;background:var(--surface2);color:var(--accent);font-weight:700;font-size:13px;white-space:nowrap}
+#q{flex:1;border:none;background:none;color:var(--text);font-size:16px;resize:none;max-height:140px;padding:9px 2px;outline:none;line-height:1.35}
+#q::placeholder{color:var(--dim)}
+#send{width:40px;height:40px;border-radius:50%;background:var(--accent);display:grid;place-items:center;flex:none}
+#send svg{width:22px;height:22px;fill:#fff}
+#send:disabled{opacity:.4}
+.quickrow{display:flex;gap:8px;overflow:auto;padding:8px 4px 2px;scrollbar-width:none}
+.quickrow::-webkit-scrollbar{display:none}
+.quickrow button{flex:none;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:7px 13px;font-size:13px;color:var(--dim)}
+.quickrow button .e{font-size:15px}
+
+/* ---- Sheets (settings etc.) ---- */
+.scrim{position:fixed;inset:0;background:#0008;backdrop-filter:blur(2px);z-index:20;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--surface);border-radius:26px 26px 0 0;
+  max-width:720px;margin:0 auto;max-height:92dvh;overflow:auto;transform:translateY(102%);transition:transform .26s cubic-bezier(.2,.8,.2,1);
+  padding:8px 18px calc(24px + env(safe-area-inset-bottom))}
+.sheet.on{transform:translateY(0)}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:8px auto 14px}
+.sheet h3{margin:4px 0 2px;font-size:20px}
+.sheet .sub{color:var(--dim);font-size:13px;margin:0 0 16px}
+.group{margin:18px 0}
+.group>label{font-size:13px;color:var(--dim);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:none}
+.row .grow{flex:1;min-width:0}
+.row .grow small{display:block;color:var(--dim);font-size:12px}
+.seg{display:flex;background:var(--surface2);border-radius:14px;padding:3px;gap:3px}
+.seg button{flex:1;padding:8px 6px;border-radius:11px;font-size:13px;color:var(--dim)}
+.seg button.on{background:var(--accent);color:#fff;font-weight:700}
+.swatches{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid transparent}
+.sw.on{border-color:var(--text);box-shadow:0 0 0 2px var(--bg) inset}
+select,input[type=text],input[type=url]{width:100%;background:var(--surface2);color:var(--text);border:1px solid var(--line);
+  border-radius:12px;padding:11px 12px;font-size:15px;margin-top:6px}
+input[type=color]{width:46px;height:34px;border:none;background:none;padding:0}
+.switch{width:46px;height:28px;border-radius:14px;background:var(--surface2);position:relative;flex:none;transition:background .15s}
+.switch.on{background:var(--accent)}
+.switch i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}
+.switch.on i{left:21px}
+.handle{color:var(--dim);font-size:20px;cursor:grab;padding:0 2px}
+.btn{display:block;width:100%;text-align:center;background:var(--accent);color:#fff;font-weight:700;padding:13px;border-radius:16px;margin-top:8px}
+.btn.ghost{background:var(--surface2);color:var(--text)}
+.health{margin:6px 0 0;padding:10px 12px;border-radius:14px;background:var(--surface2);font-size:13px;color:var(--dim)}
+.health b{color:var(--text)}
+.pill{display:inline-block;background:var(--surface2);border-radius:12px;padding:3px 9px;font-size:12px;color:var(--dim);margin-left:6px}
+</style>
+</head>
+<body>
+<div id="wallpaper"></div>
+<div id="app">
+  <header>
+    <button class="ava" id="ava" aria-label="Your profile">🐝</button>
+    <div class="who"><b id="dispname">Your Hive</b><small id="statusline">12 minds · tap ⚙ to make it yours</small></div>
+    <button class="iconbtn" id="beaker" aria-label="What If">🧪</button>
+    <button class="iconbtn" id="gear" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7zm7.4-2.5a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.3 7.3 0 0 0-1.7-1l-.4-2.5H9.1l-.4 2.5a7.3 7.3 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.3 7.3 0 0 0 1.7 1l.4 2.5h5.8l.4-2.5a7.3 7.3 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6z"/></svg></button>
+  </header>
+
+  <div id="log"></div>
+
+  <div id="dock">
+    <div class="quickrow" id="quickrow"></div>
+    <div id="bar">
+      <button id="mode">🐝 Hive ▾</button>
+      <textarea id="q" rows="1" placeholder="Ask your hive anything…"></textarea>
+      <button id="send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-4 8 4 8z"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<!-- Scrim + sheets -->
+<div class="scrim" id="scrim"></div>
+
+<div class="sheet" id="s-settings">
+  <div class="grab"></div>
+  <h3>Make it yours</h3>
+  <p class="sub">Everything here updates live. This is a preview — nothing is saved to the cloud.</p>
+
+  <div class="group">
+    <label>Theme</label>
+    <div class="seg" id="theme-seg">
+      <button data-theme="dark" class="on">Dark</button>
+      <button data-theme="light">Light</button>
+      <button data-theme="mid">Midnight</button>
+      <button data-theme="paper">Paper</button>
+    </div>
+  </div>
+
+  <div class="group">
+    <label>Accent colour</label>
+    <div class="swatches" id="swatches"></div>
+    <div class="row"><div class="grow">Custom accent</div><input type="color" id="accent-pick" value="#6c8cff"></div>
+  </div>
+
+  <div class="group">
+    <label>Wallpaper</label>
+    <div class="seg" id="wall-seg">
+      <button data-wall="none" class="on">None</button>
+      <button data-wall="aurora">Aurora</button>
+      <button data-wall="sunset">Sunset</button>
+      <button data-wall="mesh">Mesh</button>
+    </div>
+    <input type="url" id="wall-url" placeholder="…or paste an image URL for your own backdrop">
+    <div class="row"><div class="grow">Dim the wallpaper</div><input type="range" id="wall-dim" min="0" max="80" value="0" style="width:160px"></div>
+  </div>
+
+  <div class="group">
+    <label>Shape &amp; font</label>
+    <div class="row"><div class="grow">Rounded corners</div><input type="range" id="round" min="8" max="30" value="22" style="width:160px"></div>
+    <div class="row"><div class="grow">Font</div>
+      <select id="font" style="width:auto;margin:0">
+        <option value="system-ui">Default</option>
+        <option value="Georgia">Serif</option>
+        <option value="'Courier New'">Mono</option>
+        <option value="'Trebuchet MS'">Trebuchet</option>
+        <option value="'Comic Sans MS'">Comic</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="group">
+    <label>Voice (read-aloud)</label>
+    <p class="sub" style="margin:4px 0 0">The one thing that used to be buried — now right here.</p>
+    <select id="voice"></select>
+    <div class="row"><div class="grow">Speaking speed</div><input type="range" id="rate" min="70" max="140" value="100" style="width:160px"></div>
+    <button class="btn ghost" id="voice-test">▶ Hear this voice</button>
+  </div>
+
+  <div class="group">
+    <label>What's on your screen</label>
+    <p class="sub" style="margin:4px 0 10px">Drag to reorder, switch off what you don't use.</p>
+    <div id="sections"></div>
+  </div>
+
+  <div class="group">
+    <label>Your profile</label>
+    <div class="row"><div class="grow">Display name</div><input type="text" id="pf-name" value="Your Hive" style="width:auto;margin:0;max-width:60%"></div>
+    <div class="row"><div class="grow">Avatar</div>
+      <div id="emoji" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"></div>
+    </div>
+    <div class="row"><div class="grow">Status line <small>your little bio, MySpace-style</small></div></div>
+    <input type="text" id="pf-status" value="12 minds · tap ⚙ to make it yours" placeholder="Say something…">
+  </div>
+
+  <button class="btn" id="settings-done">Done</button>
+</div>
+
+<div class="sheet" id="s-mode">
+  <div class="grab"></div>
+  <h3>How should it answer?</h3>
+  <p class="sub">Pick the brainpower. You can change it any time.</p>
+  <div id="modes"></div>
+</div>
+
+<div class="sheet" id="s-whatif">
+  <div class="grab"></div>
+  <h3>🧪 What If</h3>
+  <p class="sub">Describe something you want to try in the real world. The hive predicts what would happen — exact physics where it applies, then the real-world corrections.</p>
+  <div class="health" id="wi-health">✅ Cloud hive at <b>100%</b> — all free models and the full council available.</div>
+  <div class="seg" id="wi-depth" style="margin-top:12px">
+    <button data-depth="quick" class="on">⚡ Quick (seconds)</button>
+    <button data-depth="deep">🔬 Deep panel (minutes)</button>
+  </div>
+  <textarea id="wi-q" rows="4" placeholder="e.g. If I drop a 2 kg steel ball from a 100 m building, how fast does it hit and how long does it take?" style="width:100%;background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:12px;font-size:15px;margin-top:12px;resize:none"></textarea>
+  <button class="btn" id="wi-run">Predict it</button>
+  <div id="wi-out" style="margin-top:14px"></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={g:k=>{try{return JSON.parse(localStorage.getItem("hv."+k))}catch(e){return null}},s:(k,v)=>localStorage.setItem("hv."+k,JSON.stringify(v))};
+
+/* ---------- Theme / customization ---------- */
+const THEMES={
+  dark:{bg:"#0b0f1a",surface:"#141a2b",surface2:"#1d2540",line:"#2a3355",text:"#eef2ff",dim:"#9aa6c8"},
+  light:{bg:"#f3f5fb",surface:"#ffffff",surface2:"#eef1f9",line:"#e2e7f2",text:"#141a2b",dim:"#5b6480"},
+  mid:{bg:"#05070f",surface:"#0d1324",surface2:"#141c33",line:"#1e2746",text:"#e9eeff",dim:"#8a95ba"},
+  paper:{bg:"#1a1712",surface:"#241f18",surface2:"#2e2820",line:"#3a3226",text:"#f3ebdd",dim:"#b6a88e"},
+};
+const ACCENTS=["#6c8cff","#10b981","#f43f5e","#f59e0b","#a855f7","#06b6d4","#ec4899","#84cc16"];
+const WALLS={
+  none:"none",
+  aurora:"linear-gradient(135deg,#0b0f1a 0%,#1b2a4a 40%,#2b1b4a 100%)",
+  sunset:"linear-gradient(160deg,#2a1020,#5a2140 45%,#b5543a)",
+  mesh:"radial-gradient(at 20% 20%,#2b1b4a,transparent 50%),radial-gradient(at 80% 30%,#1b3a4a,transparent 50%),radial-gradient(at 50% 90%,#4a1b3a,transparent 50%),#0b0f1a",
+};
+const SECTIONS=[["hive","🐝 Hive chat"],["whatif","🧪 What If"],["approvals","✅ Approvals"],["jobs","🧩 Jobs & tools"],["discover","🔭 Discoveries"]];
+const EMOJI=["🐝","🧠","🚀","🦊","🌙","⚡","🛸","🎛️","🐙","🔮"];
+
+let cfg=Object.assign({theme:"dark",accent:"#6c8cff",wall:"none",wallUrl:"",wallDim:0,round:22,font:"system-ui",
+  voice:"",rate:100,name:"Your Hive",status:"12 minds · tap ⚙ to make it yours",avatar:"🐝",
+  sections:SECTIONS.map(s=>({id:s[0],on:true}))},store.g("cfg")||{});
+
+function apply(){
+  const r=document.documentElement.style, t=THEMES[cfg.theme]||THEMES.dark;
+  for(const k in t) r.setProperty("--"+k,t[k]);
+  r.setProperty("--accent",cfg.accent);
+  r.setProperty("--accent2",shift(cfg.accent));
+  r.setProperty("--radius",cfg.round+"px");
+  r.setProperty("--bubble-radius",Math.max(10,cfg.round-2)+"px");
+  r.setProperty("--font","'"+cfg.font.replace(/'/g,"")+"'");
+  r.setProperty("--wall",cfg.wallUrl?`url("${cfg.wallUrl}")`:(WALLS[cfg.wall]||"none"));
+  r.setProperty("--wall-dim",(cfg.wallDim/100).toString());
+  $("#dispname").textContent=cfg.name; $("#statusline").textContent=cfg.status;
+  $("#ava").textContent=cfg.avatar;
+  store.s("cfg",cfg);
+}
+function shift(hex){ // make a second accent for gradients
+  const n=parseInt(hex.slice(1),16); let r=(n>>16)+20,g=((n>>8)&255)+10,b=(n&255)+40;
+  const c=x=>Math.max(0,Math.min(255,x)); return "#"+((c(r)<<16)|(c(g)<<8)|c(b)).toString(16).padStart(6,"0");
+}
+
+/* ---------- Build settings controls ---------- */
+function buildSettings(){
+  $("#swatches").innerHTML=ACCENTS.map(c=>`<button class="sw${c===cfg.accent?" on":""}" style="background:${c}" data-a="${c}"></button>`).join("");
+  $$("#swatches .sw").forEach(b=>b.onclick=()=>{cfg.accent=b.dataset.a;$("#accent-pick").value=b.dataset.a;apply();buildSettings();});
+  $("#accent-pick").value=cfg.accent;
+  $$("#theme-seg button").forEach(b=>b.classList.toggle("on",b.dataset.theme===cfg.theme));
+  $$("#wall-seg button").forEach(b=>b.classList.toggle("on",!cfg.wallUrl&&b.dataset.wall===cfg.wall));
+  $("#round").value=cfg.round; $("#wall-dim").value=cfg.wallDim; $("#font").value=cfg.font;
+  $("#pf-name").value=cfg.name; $("#pf-status").value=cfg.status; $("#wall-url").value=cfg.wallUrl;
+  $("#emoji").innerHTML=EMOJI.map(e=>`<button class="iconbtn" style="width:34px;height:34px;font-size:18px;${e===cfg.avatar?'outline:2px solid var(--accent)':''}" data-e="${e}">${e}</button>`).join("");
+  $$("#emoji button").forEach(b=>b.onclick=()=>{cfg.avatar=b.dataset.e;apply();buildSettings();});
+  $("#sections").innerHTML=cfg.sections.map((s,i)=>{
+    const name=(SECTIONS.find(x=>x[0]===s.id)||["",s.id])[1];
+    return `<div class="row" draggable="true" data-i="${i}"><span class="handle">⠿</span><div class="grow">${name}</div>
+      <div class="switch${s.on?' on':''}" data-t="${i}"><i></i></div></div>`;
+  }).join("");
+  $$('#sections .switch').forEach(sw=>sw.onclick=()=>{const i=sw.dataset.t;cfg.sections[i].on=!cfg.sections[i].on;apply();buildSettings();});
+  dragReorder();
+}
+function dragReorder(){
+  let drag=null;
+  $$("#sections .row").forEach(row=>{
+    row.ondragstart=()=>{drag=+row.dataset.i;};
+    row.ondragover=e=>e.preventDefault();
+    row.ondrop=()=>{const to=+row.dataset.i;const m=cfg.sections.splice(drag,1)[0];cfg.sections.splice(to,0,m);apply();buildSettings();};
+  });
+}
+$$("#theme-seg button").forEach(b=>b.onclick=()=>{cfg.theme=b.dataset.theme;apply();buildSettings();});
+$$("#wall-seg button").forEach(b=>b.onclick=()=>{cfg.wall=b.dataset.wall;cfg.wallUrl="";apply();buildSettings();});
+$("#accent-pick").oninput=e=>{cfg.accent=e.target.value;apply();buildSettings();};
+$("#round").oninput=e=>{cfg.round=+e.target.value;apply();};
+$("#wall-dim").oninput=e=>{cfg.wallDim=+e.target.value;apply();};
+$("#wall-url").onchange=e=>{cfg.wallUrl=e.target.value.trim();apply();buildSettings();};
+$("#font").onchange=e=>{cfg.font=e.target.value;apply();};
+$("#pf-name").oninput=e=>{cfg.name=e.target.value;apply();};
+$("#pf-status").oninput=e=>{cfg.status=e.target.value;apply();};
+
+/* ---------- Voices (the pain point, now one tap) ---------- */
+function loadVoices(){
+  const v=speechSynthesis.getVoices();
+  $("#voice").innerHTML=v.map(x=>`<option value="${x.name}"${x.name===cfg.voice?" selected":""}>${x.name} (${x.lang})</option>`).join("")||"<option>No device voices found</option>";
+}
+speechSynthesis.onvoiceschanged=loadVoices; loadVoices();
+$("#voice").onchange=e=>{cfg.voice=e.target.value;apply();};
+$("#rate").oninput=e=>{cfg.rate=+e.target.value;apply();};
+$("#voice-test").onclick=()=>{
+  const u=new SpeechSynthesisUtterance("This is how your hive will sound when it reads to you.");
+  const v=speechSynthesis.getVoices().find(x=>x.name===cfg.voice); if(v)u.voice=v; u.rate=cfg.rate/100;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+};
+
+/* ---------- Sheets ---------- */
+function openSheet(id){$("#scrim").classList.add("on");$(id).classList.add("on");}
+function closeSheets(){$("#scrim").classList.remove("on");$$(".sheet").forEach(s=>s.classList.remove("on"));}
+$("#scrim").onclick=closeSheets;
+$("#gear").onclick=()=>{buildSettings();openSheet("#s-settings");};
+$("#settings-done").onclick=closeSheets;
+$("#ava").onclick=()=>{buildSettings();openSheet("#s-settings");};
+
+/* ---------- Modes ---------- */
+const MODES=[["tank","🧠 Think tank","Every mind answers, then they debate until they agree. Best answers; a few minutes."],
+ ["hive","🐝 Hive","Every mind answers, then one combined reply. About a minute."],
+ ["quick","⚡ Quick","One fast mind. For simple things."],
+ ["cloud","☁ Cloud hive","The full hive in the cloud, with recruited models."]];
+let mode=store.g("mode")||"hive";
+function modeLabel(){const m=MODES.find(x=>x[0]===mode);return m?m[1]+" ▾":"🐝 Hive ▾";}
+$("#mode").textContent=modeLabel();
+$("#mode").onclick=()=>{
+  $("#modes").innerHTML=MODES.map(m=>`<div class="row" data-m="${m[0]}"><div class="grow"><b>${m[1]}</b><small>${m[2]}</small></div>${m[0]===mode?'<span style="color:var(--accent)">✓</span>':''}</div>`).join("");
+  $$("#modes .row").forEach(r=>r.onclick=()=>{mode=r.dataset.m;store.s("mode",mode);$("#mode").textContent=modeLabel();closeSheets();});
+  openSheet("#s-mode");
+};
+
+/* ---------- What If (mock prediction in the preview) ---------- */
+let wiDepth="quick";
+$$("#wi-depth button").forEach(b=>b.onclick=()=>{wiDepth=b.dataset.depth;$$("#wi-depth button").forEach(x=>x.classList.toggle("on",x===b));});
+$("#beaker").onclick=()=>openSheet("#s-whatif");
+$("#wi-run").onclick=()=>{
+  const q=$("#wi-q").value.trim(); if(!q)return;
+  $("#wi-out").innerHTML=`<div class="msg ai" style="max-width:100%"><span class="tag">Predicting… (preview uses a sample result)</span></div>`;
+  setTimeout(()=>{
+    $("#wi-out").innerHTML=`<div class="msg ai" style="max-width:100%">
+      <span class="tag">🧪 What If · validated-physics · ${wiDepth==="quick"?"5 s":"4 min"}</span>
+      <b>Calculated:</b> fall time <code>4.52 s</code>, impact speed <code>44.3 m/s</code> (≈159 km/h).<br>
+      <b>Real-world:</b> air resistance trims the speed ~2–4%; a 2 kg steel ball barely slows over 100 m.<br>
+      <b>Danger:</b> ~1.8 kJ at impact — can crack concrete. Clear the area.
+      <div class="tools"><button>🔊 Read</button><button>Copy</button><button>Save report</button></div></div>
+    <p class="sub" style="margin-top:8px">In the real app this comes from the hive's lab engine over the encrypted relay.</p>`;
+  },700);
+};
+
+/* ---------- Chat (mock, to show the feel) ---------- */
+const log=$("#log");
+function bubble(cls,html){const d=document.createElement("div");d.className="msg "+cls;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
+function welcome(){
+  log.innerHTML=`<div class="welcome"><div class="logo">${cfg.avatar}</div><h2>${cfg.name}</h2>
+    <div>Clean to use. Yours to style. Ask anything, or try:</div>
+    <div class="chips">
+      <button>What should we build next?</button>
+      <button>🧪 What if I mix baking soda and vinegar?</button>
+      <button>Give me a game idea</button>
+    </div></div>`;
+  $$(".chips button").forEach(b=>b.onclick=()=>{if(b.textContent.startsWith("🧪")){$("#wi-q").value=b.textContent.slice(2).trim();openSheet("#s-whatif");}else{$("#q").value=b.textContent;ask();}});
+}
+const Q=$("#q");
+Q.oninput=()=>{Q.style.height="auto";Q.style.height=Math.min(140,Q.scrollHeight)+"px";$("#send").disabled=!Q.value.trim();};
+function ask(){
+  const text=Q.value.trim(); if(!text)return;
+  if(log.querySelector(".welcome"))log.innerHTML="";
+  bubble("me",text); Q.value="";Q.style.height="auto";$("#send").disabled=true;
+  const a=bubble("ai",`<span class="tag">${modeLabel().replace(" ▾","")}</span><span style="color:var(--dim)">thinking…</span>`);
+  setTimeout(()=>{a.innerHTML=`<span class="tag">${modeLabel().replace(" ▾","")}</span>This is a preview of the new look — in the real app your hive answers here, in whatever theme and voice you set. Tap ⚙ to restyle everything live.
+    <div class="tools"><button onclick="speakLast()">🔊 Read</button><button>Copy</button></div>`;},600);
+}
+$("#send").onclick=ask;
+Q.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();ask();}});
+window.speakLast=()=>{const u=new SpeechSynthesisUtterance("This is a preview of the new look.");const v=speechSynthesis.getVoices().find(x=>x.name===cfg.voice);if(v)u.voice=v;u.rate=cfg.rate/100;speechSynthesis.cancel();speechSynthesis.speak(u);};
+
+/* quick row reflects enabled sections */
+function buildQuick(){
+  const map={whatif:["🧪","What If",()=>openSheet("#s-whatif")],approvals:["✅","Approvals",()=>{}],jobs:["🧩","Jobs",()=>{}],discover:["🔭","Discoveries",()=>{}]};
+  $("#quickrow").innerHTML=cfg.sections.filter(s=>s.on&&map[s.id]).map(s=>`<button data-id="${s.id}"><span class="e">${map[s.id][0]}</span> ${map[s.id][1]}</button>`).join("");
+  $$("#quickrow button").forEach(b=>b.onclick=map[b.dataset.id][2]);
+}
+const _apply=apply; apply=function(){_apply();buildQuick();};
+
+apply(); welcome(); buildQuick();
+</script>
+</body>
+</html>
