@@ -43,7 +43,7 @@ MAX_AGE_S = 15 * 60
 MAX_QUESTION = 4000
 MAX_CONTEXT = 8000
 MAX_PER_HOUR = 20
-TYPES = ("ask", "status", "note", "decide", "whatif", "health", "switch", "log")
+TYPES = ("ask", "status", "note", "decide", "whatif", "health", "liveness", "switch", "log")
 WHATIF_DEPTHS = ("quick", "deep")
 QUEUED_TYPES = ("decide", "note", "switch", "log")   # handled at the runner's next run, so they may wait hours
 MAX_OFF = 200   # names in the off-list an ask may carry
@@ -176,6 +176,11 @@ class Worker:
             off = req["off"]
             if not isinstance(off, list) or len(off) > MAX_OFF or not all(valid_name(n) for n in off):
                 return "off must be a list of member names"
+        if "include" in req:
+            from .switches import valid_name
+            inc = req["include"]
+            if not isinstance(inc, list) or len(inc) > MAX_OFF or not all(valid_name(n) for n in inc):
+                return "include must be a list of member names"
         if req.get("type") == "decide":
             if not isinstance(req.get("task"), int) or req.get("decision") not in ("approve", "deny", "send_back"):
                 return "decide needs a task number and a decision of approve/deny/send_back"
@@ -249,6 +254,9 @@ def default_handler(req: dict) -> dict:
         if req["type"] == "health":
             from . import whatif
             return {"capability": whatif.capability()}
+        if req["type"] == "liveness":
+            from . import liveness
+            return liveness.report(led, live=bool(req.get("live")))
         if req["type"] == "whatif":
             from . import whatif
             rec = whatif.run(req["question"], depth=req.get("depth", "deep"))
@@ -266,7 +274,12 @@ def default_handler(req: dict) -> dict:
             except Exception:   # noqa: BLE001 - the answer goes ahead without it
                 web = None
         off = set(req.get("off") or ())   # members the creator switched off on the phone (counts at once)
+        inc = set(req.get("include") or ())  # benched seats the creator pulled INTO this debate from the picker
         live = [] if req["mode"] == "quick" else [m for m in seats.pick_live_members(led) if m[0] not in off]
+        if inc and req["mode"] != "quick":  # add explicitly-picked seats the per-question cap left out
+            have = {m[0] for m in live}
+            live += [m for m in seats.local_members(led, "seat", live_only=True)
+                     if m[0] in inc and m[0] not in have and m[0] not in off]
         minds = default_minds(1 if req["mode"] == "quick" else 4, off=off) + live  # quick stays quick
         obs = [] if req["mode"] == "quick" else [m for m in seats.pick_observers(led) if m[0] not in off]
         senior = set()

@@ -1,0 +1,265 @@
+"""Live readiness of the hive, for the home screen, the What-If picker and the widget.
+
+Returns ONE combined percentage (how much of the hive is actually awake and how much free
+capacity it has), plus, for every agent the creator can pick, whether it is reachable right now
+and how much free capacity is left.
+
+Honesty rules (standing rule 5 — never fabricate a number):
+  * Groq agents: a real "percent of today's free requests left", read live from the provider's
+    `x-ratelimit-remaining-requests` header. Read ONLY on an explicit refresh (live=True), so
+    merely opening the screen never spends quota; the last read is cached in the registry.
+  * Gemini / OpenRouter free tiers report NO remaining count, so we show a true STATE
+    (ready / cooling down + reset / offline), never an invented percentage.
+  * Local GPU seats: state from whether the runner has run successfully lately; the free GPU
+    budget is shared and weekly, so it is shown as a note, not a fake per-agent percent.
+
+The combined percentage is the average per-agent availability (0..1), and its make-up is
+returned so the app can show exactly how it was figured — no black box.
+"""
+from __future__ import annotations
+
+import json
+import os
+import time
+import urllib.request
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+CACHE = HERE.parent / "registry" / "runner" / "liveness-cache.json"   # written only on a live refresh
+
+# How a stored last-check status maps to a 0..1 availability when no live number is known.
+_STATE_AVAIL = {"ready": 1.0, "cooling": 0.2, "offline": 0.0, "unknown": 0.6}
+
+# Names that are clearly image / sound / vision / speech specialists: they sit out a TEXT debate.
+_SPECIALIST = ("flux", "z-image", "kokoro", "piper", "whisper", "-vl", "stable-audio", "musicgen", "sd-")
+
+
+def _provider(name: str) -> str:
+    if name.startswith("gemini/") or name.startswith("gemini:"):
+        return "gemini"
+    if name.startswith("local"):
+        return "local"
+    if ":" in name:
+        return name.split(":", 1)[0]
+    if "/" in name:   # a bare HF repo id -> a local (GPU) model
+        return "local"
+    return name
+
+
+def _model_of(name: str) -> str:
+    """The provider's own model id inside an agent name (for a live header read)."""
+    if ":" in name:
+        return name.split(":", 1)[1]
+    if name.startswith("gemini/"):
+        return name.split("/", 1)[1]
+    return name
+
+
+def _pool_status() -> dict[str, str]:
+    """id/name -> 'ready' | 'cooling' | 'offline', from the last pool verification (no network)."""
+    try:
+        from .pool import load
+        rows = load()
+    except Exception:
+        return {}
+    out: dict[str, str] = {}
+    for r in rows:
+        if r.get("capability") != "text":
+            continue
+        st = r.get("status")
+        state = "ready" if st == "passed" else "cooling" if st in ("quota", "busy") else "offline" if st in ("unavailable", "failed") else None
+        if state is None:
+            continue
+        rid = r.get("id") or ""
+        out[rid] = state
+        out[f"{r.get('provider')}:{rid}"] = state
+        out[f"{r.get('provider')}/{rid}"] = state
+    return out
+
+
+def _groq_remaining(model: str, timeout: float = 12.0) -> dict | None:
+    """One tiny live request to Groq; returns {'pct', 'remaining', 'limit'} from the daily
+    request headers, or None if it could not be read. Costs one free request."""
+    url = "https://api.groq.com/openai/v1/chat/completions"
+    body = json.dumps({"model": model, "max_tokens": 1,
+                       "messages": [{"role": "user", "content": "."}]}).encode()
+    key = os.environ.get("GROQ_API_KEY", "") or "injected-by-proxy"
+    req = urllib.request.Request(url, data=body, headers={
+        "Content-Type": "application/json", "Authorization": f"Bearer {key}",
+        "User-Agent": "youeye-hive/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            h = r.headers
+            r.read()
+    except urllib.error.HTTPError as e:   # headers are present on a 429 too
+        h = e.headers
+    except Exception:
+        return None
+    rem, lim = h.get("x-ratelimit-remaining-requests"), h.get("x-ratelimit-limit-requests")
+    if rem is None or lim is None or not str(lim).isdigit() or int(lim) <= 0:
+        return None
+    rem_i, lim_i = int(float(rem)), int(lim)
+    return {"pct": max(0, min(100, round(100 * rem_i / lim_i))), "remaining": rem_i, "limit": lim_i}
+
+
+def _load_cache() -> dict:
+    try:
+        return json.loads(CACHE.read_text())
+    except (OSError, ValueError):
+        return {}
+
+
+def _runner_recent(hours: float = 6.0) -> bool:
+    """True if the GPU runner finished a pass OK within `hours` — the signal local seats are alive."""
+    try:
+        d = json.loads((HERE.parent / "registry" / "runner" / "usage.json").read_text())
+        for month in d.values():
+            last = month.get("last") or {}
+            if last.get("outcome") == "ok" and last.get("at"):
+                t = time.mktime(time.strptime(last["at"], "%Y-%m-%dT%H:%M:%SZ")) - time.timezone
+                if (time.time() - t) <= hours * 3600:
+                    return True
+    except (OSError, ValueError, KeyError):
+        pass
+    return False
+
+
+def agents(led=None, live: bool = False) -> list[dict]:
+    """Every pickable agent with its honest availability.
+
+    Each: {name, label, role, provider, state, pct (int|None), detail, avail (0..1)}.
+    `pct` is a real number only where the provider reports one (Groq, on a live refresh);
+    elsewhere it is None and `state` carries the truth.
+    """
+    from .council import default_minds
+    from . import seats
+    close = False
+    if led is None:
+        from memory.ledger import default_ledger
+        led = default_ledger()
+        close = True
+    try:
+        status = _pool_status()
+        cache = _load_cache().get("groq", {})
+        out: list[dict] = []
+        seen: set[str] = set()
+
+        def add(name: str, role: str):
+            if name in seen:
+                return
+            seen.add(name)
+            prov = _provider(name)
+            st = status.get(name) or status.get(_model_of(name)) or "unknown"
+            pct, detail = None, ""
+            if prov == "groq":
+                model = _model_of(name)
+                info = _groq_remaining(model) if live else cache.get(model)
+                if info:
+                    pct = info["pct"]
+                    st = "ready" if pct > 5 else "cooling"
+                    detail = f"{info['remaining']}/{info['limit']} free requests left today"
+                    if live:
+                        cache[model] = {**info, "at": int(time.time())}
+                else:
+                    detail = "free tier; remaining not read yet — pull to refresh"
+            elif prov in ("gemini", "openrouter"):
+                detail = {"ready": "ready (free tier; provider reports no remaining count)",
+                          "cooling": "cooling down — temporarily rate-limited",
+                          "offline": "not reachable at last check",
+                          "unknown": "not checked yet"}[st]
+            elif prov == "local":
+                alive = _runner_recent()
+                st = "ready" if alive else "offline"
+                detail = ("runs on the free weekly GPU (shared budget)" if alive
+                          else "GPU runner not active right now")
+            avail = (pct / 100.0) if pct is not None else _STATE_AVAIL.get(st, 0.6)
+            # Will this agent actually take part in the NEXT debate? (the hive's real selection)
+            low = name.lower()
+            if role == "council":
+                part, why = True, "council mind — always debates"
+            elif role == "observer":
+                part, why = "observer", "reviews the debate (doesn't vote)"
+            elif name in live_names:
+                part, why = True, "in the debate this round"
+            elif any(s in low for s in _SPECIALIST):
+                part, why = False, "specialist (images / sound / vision) — sits out text questions"
+            elif st == "offline":
+                part, why = False, "offline right now"
+            else:
+                part, why = False, f"ready, but the hive uses {_per_q} local seat(s) per question — tap to add"
+            out.append({"name": name, "label": _model_of(name), "role": role, "provider": prov,
+                        "state": st, "pct": pct, "detail": detail, "avail": round(avail, 3),
+                        "participating": part, "why": why})
+
+        from .council import default_minds
+        from . import seats as _seats
+        _per_q = getattr(_seats, "LOCAL_SEATS_PER_QUESTION", 1)
+        council_names = [m[0] for m in default_minds(4)]
+        live_names = {m[0] for m in _seats.pick_live_members(led)}
+        obs_names = {m[0] for m in _seats.pick_observers(led)}
+        for name in council_names:
+            add(name, "council")
+        groups = seats.members(led)
+        for repo in groups.get("seat", []):
+            add(repo, "observer" if repo in obs_names else "seat")
+        for repo in groups.get("observer", []):
+            add(repo, "observer")
+
+        if live:
+            CACHE.parent.mkdir(parents=True, exist_ok=True)
+            CACHE.write_text(json.dumps({"groq": cache, "at": int(time.time())}, indent=1) + "\n")
+        return out
+    finally:
+        if close:
+            led.close()
+
+
+def combined(ags: list[dict]) -> dict:
+    """One home-screen percentage = average availability across agents, with its make-up."""
+    picked = [a for a in ags if a["role"] in ("council", "seat")] or ags
+    if not picked:
+        return {"percent": 0, "counted": 0, "note": "no agents configured"}
+    pct = round(100 * sum(a["avail"] for a in picked) / len(picked))
+    ready = sum(1 for a in picked if a["state"] == "ready")
+    metered = sum(1 for a in picked if a["pct"] is not None)
+    total = len(ags)
+    debating = sum(1 for a in ags if a["participating"] is True)
+    observing = sum(1 for a in ags if a["participating"] == "observer")
+    return {"percent": pct, "counted": len(picked), "ready": ready, "metered": metered,
+            "total_members": total, "debating": debating, "observing": observing,
+            "participation": f"{debating} of {total} members in the next debate"
+                             + (f" (+{observing} reviewing)" if observing else ""),
+            "note": (f"average free capacity across {len(picked)} agents "
+                     f"({ready} ready now, {metered} with a live credit count)")}
+
+
+def report(led=None, live: bool = False) -> dict:
+    """Everything the home screen, the picker and the widget need, in one call."""
+    ags = agents(led, live=live)
+    comb = combined(ags)
+    return {"as_of": int(time.time()), "live": live, "percent": comb["percent"],
+            "summary": comb, "agents": ags}
+
+
+def _cli() -> None:
+    import argparse
+    p = argparse.ArgumentParser(description="Hive readiness: combined % and per-agent capacity.")
+    p.add_argument("--live", action="store_true", help="read live remaining from providers that report it (spends 1 free request each)")
+    p.add_argument("--json", action="store_true")
+    a = p.parse_args()
+    rep = report(live=a.live)
+    if a.json:
+        print(json.dumps(rep, indent=1))
+        return
+    print(f"HIVE READINESS: {rep['percent']}%  —  {rep['summary']['participation']}")
+    print(f"  {rep['summary']['note']}")
+    print(f"{'agent':40s} {'role':9s} {'in?':4s} {'cap':>5s}  why / detail")
+    print("-" * 100)
+    for ag in rep["agents"]:
+        cap = f"{ag['pct']}%" if ag["pct"] is not None else "  · "
+        mark = "IN" if ag["participating"] is True else "rev" if ag["participating"] == "observer" else "out"
+        print(f"{ag['name'][:40]:40s} {ag['role']:9s} {mark:4s} {cap:>5s}  {ag['why']}")
+
+
+if __name__ == "__main__":
+    _cli()
