@@ -98,7 +98,12 @@
    "ledger_id": 896
   },
   "N77fa17bc": {
-   "ledger_id": 897
+   "ledger_id": 897,
+   "resolved": {
+    "at": "2026-12-13T04:45:11Z",
+    "how": "Done: the honeycomb-skull is now the app icon (home screen, favicon, apple-touch), deployed 3f46169f505d-fd4f48a.",
+    "ledger_id": 966
+   }
   },
   "Nd43a56f6": {
    "ledger_id": 898
@@ -114,6 +119,36 @@
   },
   "Na6bc5f0a": {
    "ledger_id": 902
+  },
+  "Nd417608a": {
+   "ledger_id": 967
+  },
+  "N6197ea6d": {
+   "ledger_id": 968
+  },
+  "N8ab3b1bc": {
+   "ledger_id": 969
+  },
+  "N58286914": {
+   "ledger_id": 970
+  },
+  "Nb3b37a0e": {
+   "ledger_id": 971
+  },
+  "Na54fef1f": {
+   "ledger_id": 972
+  },
+  "Nb91bd5ea": {
+   "ledger_id": 973
+  },
+  "Nf6a7b514": {
+   "ledger_id": 974
+  },
+  "N05b34c44": {
+   "ledger_id": 975
+  },
+  "N93f559ac": {
+   "ledger_id": 976
   }
  }
 }

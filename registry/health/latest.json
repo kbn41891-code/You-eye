@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T01:54:48Z",
+ "updated": "2026-12-13T06:01:43Z",
  "probe": {
   "container": "ok",
   "hf-datasets": "ok",
@@ -54,23 +54,29 @@
     },
     {
      "id": "lab-003",
+     "status": "broken",
+     "sessions": 1,
+     "call": "broken: the merged model's answers were unreadable while its parents' were fine; trial stopped (no point testing it for five days)"
+    },
+    {
+     "id": "lab-004",
      "status": "on trial",
      "sessions": 0,
      "call": null
     }
    ],
-   "pending_job": "youeye-lab-003-s1",
-   "pending_hours": 1.7
+   "pending_job": "youeye-lab-004-s1",
+   "pending_hours": 0.4
   },
   "tryouts": {
    "queue": 30,
-   "tested": 13,
-   "untested": 17
+   "tested": 15,
+   "untested": 15
   },
   "tests": {
    "runs": 4,
    "last": "2026-12-12T20:54:20Z",
-   "hours_since": 5.0,
+   "hours_since": 9.1,
    "overall": [
     73.0,
     78.0,
@@ -90,11 +96,11 @@
   }
  },
  "research": {
-  "screened_total": 47,
-  "screened_24h": 46,
+  "screened_total": 50,
+  "screened_24h": 48,
   "best_24h": 7.0,
   "best_ever": 7.0,
-  "last": "2026-12-13T01:54:48Z",
+  "last": "2026-12-13T06:01:43Z",
   "topics": 56,
   "topics_grown": 0,
   "discoveries": 0
@@ -108,18 +114,18 @@
   "gpu_hours_left": 24.26,
   "gpu_refresh": "2026-12-12T00:00:00Z",
   "gpu_checked": "2026-12-11T04:18:16Z",
-  "storage_gb": 0.273,
+  "storage_gb": 0.292,
   "storage_safe_gb": 100,
-  "runner_minutes_month": 200.0,
-  "runner_runs_month": 21,
-  "runner_last": "2026-12-13T00:51:46Z",
-  "runner_last_outcome": "failed: LedgerError: ref 890 does not exist"
+  "runner_minutes_month": 219.0,
+  "runner_runs_month": 22,
+  "runner_last": "2026-12-13T01:58:38Z",
+  "runner_last_outcome": "ok"
  },
  "work": {
-  "approved": 29,
-  "awaiting_approval": 6,
+  "approved": 31,
+  "awaiting_approval": 8,
   "in_review": 1,
-  "open": 6
+  "open": 5
  },
  "problems": [
   "Add KAGGLE_API_TOKEN to GitHub",

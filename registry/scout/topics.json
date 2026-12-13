@@ -170,12 +170,15 @@
    "why": "",
    "proposer": "",
    "stats": {
-    "visits": 0,
-    "screened": 0,
-    "scores": [],
-    "best": null,
+    "visits": 1,
+    "screened": 2,
+    "scores": [
+     4.0,
+     2.0
+    ],
+    "best": 4.0,
     "candidates": 0,
-    "last_visit": 0.0
+    "last_visit": 1797141703.7609463
    }
   },
   {

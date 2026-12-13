@@ -18,9 +18,12 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-45](2026-12-13/work-0045-ermha-team-10-independent-scientific-criticism-t.md) | ERMHA Team 10 (Independent scientific criticism): try to break the first pass |
+| wrote the final version | [work-45](2026-12-13/work-0045-ermha-team-10-independent-scientific-criticism-t.md) | ERMHA Team 10 (Independent scientific criticism): try to break the first pass |
 | checker | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
 | checker | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
 | checker | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
+| checker | [work-37](2026-12-12/work-0037-automated-model-reliability-test-harness.md) | Automated Model Reliability Test Harness |
 | checker | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
 | checker | [work-33](2026-12-12/work-0033-continuity-risk-scanner-auto-remediation.md) | Continuity Risk Scanner & Auto‑Remediation |
 | checker | [work-34](2026-12-12/work-0034-free-model-request-limit-tracker-alert-system.md) | Free‑Model Request‑Limit Tracker & Alert System |
@@ -64,11 +67,14 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-45](2026-12-13/work-0045-ermha-team-10-independent-scientific-criticism-t.md) | ERMHA Team 10 (Independent scientific criticism): try to break the first pass |
+| checker | [work-43](2026-12-13/work-0043-internal-resonance-energy-harvesters-what-the-ev.md) | Internal-resonance energy harvesters: what the evidence really shows |
 | checker | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
 | checker | [work-42](2026-12-13/work-0042-qer-x-do-nested-two-stage-resonators-really-beat.md) | QER-X: do nested (two-stage) resonators really beat one tuned resonator? |
 | checker | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
 | checker | [work-40](2026-12-13/work-0040-qer-x-division-h-adversarial-scientific-verifica.md) | QER-X Division H (Adversarial Scientific Verification): independent hypotheses |
 | checker | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
+| checker | [work-37](2026-12-12/work-0037-automated-model-reliability-test-harness.md) | Automated Model Reliability Test Harness |
 | checker | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
 | checker | [work-36](2026-12-12/work-0036-internal-model-stagnation-root-cause-analysis.md) | Internal Model Stagnation Root Cause Analysis |
 | peer reviewer | [work-33](2026-12-12/work-0033-continuity-risk-scanner-auto-remediation.md) | Continuity Risk Scanner & Auto‑Remediation |
@@ -113,6 +119,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-45](2026-12-13/work-0045-ermha-team-10-independent-scientific-criticism-t.md) | ERMHA Team 10 (Independent scientific criticism): try to break the first pass |
+| checker | [work-43](2026-12-13/work-0043-internal-resonance-energy-harvesters-what-the-ev.md) | Internal-resonance energy harvesters: what the evidence really shows |
 | checker | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
 | wrote the final version | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
 | checker | [work-42](2026-12-13/work-0042-qer-x-do-nested-two-stage-resonators-really-beat.md) | QER-X: do nested (two-stage) resonators really beat one tuned resonator? |
@@ -120,6 +128,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | checker | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
 | checker | [work-40](2026-12-13/work-0040-qer-x-division-h-adversarial-scientific-verifica.md) | QER-X Division H (Adversarial Scientific Verification): independent hypotheses |
 | open_floor | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
+| checker | [work-37](2026-12-12/work-0037-automated-model-reliability-test-harness.md) | Automated Model Reliability Test Harness |
 | checker | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
 | checker | [work-36](2026-12-12/work-0036-internal-model-stagnation-root-cause-analysis.md) | Internal Model Stagnation Root Cause Analysis |
 | checker | [work-33](2026-12-12/work-0033-continuity-risk-scanner-auto-remediation.md) | Continuity Risk Scanner & Auto‑Remediation |
@@ -154,10 +163,13 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| open_floor | [work-45](2026-12-13/work-0045-ermha-team-10-independent-scientific-criticism-t.md) | ERMHA Team 10 (Independent scientific criticism): try to break the first pass |
+| checker | [work-43](2026-12-13/work-0043-internal-resonance-energy-harvesters-what-the-ev.md) | Internal-resonance energy harvesters: what the evidence really shows |
 | open_floor | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
 | open_floor | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
 | checker | [work-40](2026-12-13/work-0040-qer-x-division-h-adversarial-scientific-verifica.md) | QER-X Division H (Adversarial Scientific Verification): independent hypotheses |
 | wrote the final version | [work-40](2026-12-13/work-0040-qer-x-division-h-adversarial-scientific-verifica.md) | QER-X Division H (Adversarial Scientific Verification): independent hypotheses |
+| open_floor | [work-37](2026-12-12/work-0037-automated-model-reliability-test-harness.md) | Automated Model Reliability Test Harness |
 | asked for this task | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
 | open_floor | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
 | asked for this task | [work-36](2026-12-12/work-0036-internal-model-stagnation-root-cause-analysis.md) | Internal Model Stagnation Root Cause Analysis |
@@ -199,6 +211,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-43](2026-12-13/work-0043-internal-resonance-energy-harvesters-what-the-ev.md) | Internal-resonance energy harvesters: what the evidence really shows |
 | checker | [work-42](2026-12-13/work-0042-qer-x-do-nested-two-stage-resonators-really-beat.md) | QER-X: do nested (two-stage) resonators really beat one tuned resonator? |
 | checker | [work-40](2026-12-13/work-0040-qer-x-division-h-adversarial-scientific-verifica.md) | QER-X Division H (Adversarial Scientific Verification): independent hypotheses |
 | checker | [work-33](2026-12-12/work-0033-continuity-risk-scanner-auto-remediation.md) | Continuity Risk Scanner & Auto‑Remediation |
@@ -224,6 +237,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-45](2026-12-13/work-0045-ermha-team-10-independent-scientific-criticism-t.md) | ERMHA Team 10 (Independent scientific criticism): try to break the first pass |
 | worker (individual) | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
 | worker (individual) | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
 | worker (individual) | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
@@ -258,10 +272,12 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-45](2026-12-13/work-0045-ermha-team-10-independent-scientific-criticism-t.md) | ERMHA Team 10 (Independent scientific criticism): try to break the first pass |
 | checker | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
 | checker | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
 | checker | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
 | wrote the final version | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
+| checker | [work-37](2026-12-12/work-0037-automated-model-reliability-test-harness.md) | Automated Model Reliability Test Harness |
 | checker | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
 | checker | [work-36](2026-12-12/work-0036-internal-model-stagnation-root-cause-analysis.md) | Internal Model Stagnation Root Cause Analysis |
 | open_floor | [work-34](2026-12-12/work-0034-free-model-request-limit-tracker-alert-system.md) | Free‑Model Request‑Limit Tracker & Alert System |
@@ -320,6 +336,12 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-45](2026-12-13/work-0045-ermha-team-10-independent-scientific-criticism-t.md) | ERMHA Team 10 (Independent scientific criticism): try to break the first pass |
+| author (individual) | [work-45](2026-12-13/work-0045-ermha-team-10-independent-scientific-criticism-t.md) | ERMHA Team 10 (Independent scientific criticism): try to break the first pass |
+| worker (individual) | [work-44](2026-12-13/work-0044-how-strongly-coupled-are-real-magnetoelectric-an.md) | How strongly coupled are real magnetoelectric and magnetostrictive harvesters? |
+| author (individual) | [work-44](2026-12-13/work-0044-how-strongly-coupled-are-real-magnetoelectric-an.md) | How strongly coupled are real magnetoelectric and magnetostrictive harvesters? |
+| worker (individual) | [work-43](2026-12-13/work-0043-internal-resonance-energy-harvesters-what-the-ev.md) | Internal-resonance energy harvesters: what the evidence really shows |
+| author (individual) | [work-43](2026-12-13/work-0043-internal-resonance-energy-harvesters-what-the-ev.md) | Internal-resonance energy harvesters: what the evidence really shows |
 | worker (individual) | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
 | author (individual) | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
 | worker (individual) | [work-42](2026-12-13/work-0042-qer-x-do-nested-two-stage-resonators-really-beat.md) | QER-X: do nested (two-stage) resonators really beat one tuned resonator? |
@@ -373,6 +395,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-45](2026-12-13/work-0045-ermha-team-10-independent-scientific-criticism-t.md) | ERMHA Team 10 (Independent scientific criticism): try to break the first pass |
+| peer reviewer | [work-43](2026-12-13/work-0043-internal-resonance-energy-harvesters-what-the-ev.md) | Internal-resonance energy harvesters: what the evidence really shows |
 | peer reviewer | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
 | peer reviewer | [work-42](2026-12-13/work-0042-qer-x-do-nested-two-stage-resonators-really-beat.md) | QER-X: do nested (two-stage) resonators really beat one tuned resonator? |
 | peer reviewer | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
@@ -515,6 +539,9 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-45](2026-12-13/work-0045-ermha-team-10-independent-scientific-criticism-t.md) | ERMHA Team 10 (Independent scientific criticism): try to break the first pass |
+| peer reviewer | [work-43](2026-12-13/work-0043-internal-resonance-energy-harvesters-what-the-ev.md) | Internal-resonance energy harvesters: what the evidence really shows |
+| wrote the final version | [work-43](2026-12-13/work-0043-internal-resonance-energy-harvesters-what-the-ev.md) | Internal-resonance energy harvesters: what the evidence really shows |
 | peer reviewer | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
 | peer reviewer | [work-42](2026-12-13/work-0042-qer-x-do-nested-two-stage-resonators-really-beat.md) | QER-X: do nested (two-stage) resonators really beat one tuned resonator? |
 | peer reviewer | [work-39](2026-12-13/work-0039-qer-x-division-a-nonlinear-dynamics-independent.md) | QER-X Division A (Nonlinear Dynamics): independent hypotheses |
@@ -522,6 +549,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | peer reviewer | [work-40](2026-12-13/work-0040-qer-x-division-h-adversarial-scientific-verifica.md) | QER-X Division H (Adversarial Scientific Verification): independent hypotheses |
 | peer reviewer | [work-38](2026-12-13/work-0038-qer-x-adaptive-control-what-does-self-tuning-rea.md) | QER-X adaptive control: what does self-tuning really cost in power? |
 | peer reviewer | [work-37](2026-12-12/work-0037-automated-model-reliability-test-harness.md) | Automated Model Reliability Test Harness |
+| wrote the final version | [work-37](2026-12-12/work-0037-automated-model-reliability-test-harness.md) | Automated Model Reliability Test Harness |
 | peer reviewer | [work-35](2026-12-12/work-0035-automated-daily-lesson-pipeline-design.md) | Automated Daily Lesson Pipeline Design |
 | peer reviewer | [work-36](2026-12-12/work-0036-internal-model-stagnation-root-cause-analysis.md) | Internal Model Stagnation Root Cause Analysis |
 | peer reviewer | [work-34](2026-12-12/work-0034-free-model-request-limit-tracker-alert-system.md) | Free‑Model Request‑Limit Tracker & Alert System |
@@ -623,6 +651,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| asked for this task | [work-45](2026-12-13/work-0045-ermha-team-10-independent-scientific-criticism-t.md) | ERMHA Team 10 (Independent scientific criticism): try to break the first pass |
 | asked for this task | [work-44](2026-12-13/work-0044-how-strongly-coupled-are-real-magnetoelectric-an.md) | How strongly coupled are real magnetoelectric and magnetostrictive harvesters? |
 | asked for this task | [work-43](2026-12-13/work-0043-internal-resonance-energy-harvesters-what-the-ev.md) | Internal-resonance energy harvesters: what the evidence really shows |
 | asked for this task | [work-41](2026-12-13/work-0041-qer-x-division-h-try-to-break-the-stage-2-result.md) | QER-X Division H: try to break the Stage 2 results |
