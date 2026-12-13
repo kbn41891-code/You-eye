@@ -58,7 +58,7 @@ Active: 56 · Resting: 0
 | sustainable aviation fuel | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 3 |
 | synchronized switch harvesting on inductor | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's research project: multi-resonant energy recovery |
 | synchronous electric charge extraction | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's research project: multi-resonant energy recovery |
-| thermoelectric material figure of merit | seed | active | 0 | 0 | - | 0 | 2026-12-12 |  |
+| thermoelectric material figure of merit | seed | active | 1 | 0 | - | 0 | 2026-12-12 |  |
 | topological material | seed | active | 0 | 0 | - | 0 | 2026-12-12 |  |
 | type 1 diabetes cell therapy | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 2 |
 | wide-bandgap power electronics | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 3 |

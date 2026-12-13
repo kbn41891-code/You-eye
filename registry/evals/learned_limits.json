@@ -5,6 +5,7 @@
  "gemini-3.7-flash": 25,
  "gemini-3.8-flash": 25,
  "gemini-flash-latest": 25,
+ "gemini-flash-lite-latest": 50,
  "gemma-4-31b-it": 50,
  "groq:qwen/qwen3.8-27b": 250,
  "openrouter:liquid/lfm-3-1.7b:free": 25,
