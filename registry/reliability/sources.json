@@ -289,6 +289,28 @@
    "valid_until": null,
    "status": "not verified",
    "canaries": []
+  },
+  "groq:allam-2-7b": {
+   "spec": "groq:allam-2-7b",
+   "family": "allam",
+   "tested": "2026-12-14T06:58:27Z",
+   "seed": 2046257668,
+   "objective_cases": 24,
+   "accuracy": 0.5,
+   "false_approvals": 9,
+   "false_denials": 3,
+   "unanswered": 2,
+   "consensus_cases": 3,
+   "consensus_agreement": 0.333,
+   "passed": false,
+   "reasons": [
+    "accuracy 0.50 below 0.85",
+    "approved 9 flawed cases (allowed 1)"
+   ],
+   "consensus_check": "pending: only 3 joint Claude-and-Manus verdicts exist (needs 5)",
+   "valid_until": null,
+   "status": "not verified",
+   "canaries": []
   }
  }
 }

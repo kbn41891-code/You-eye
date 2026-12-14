@@ -18,6 +18,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-53](2026-12-13/work-0053-ermha-team-3-mechanical-oscillation-independent.md) | ERMHA Team 3 (Mechanical oscillation): independent hypotheses |
 | checker | [work-52](2026-12-13/work-0052-ermha-team-2-magnetic-materials-and-geometry-ind.md) | ERMHA Team 2 (Magnetic materials and geometry): independent hypotheses |
 | checker | [work-51](2026-12-13/work-0051-ermha-team-1-electromagnetic-physics-independent.md) | ERMHA Team 1 (Electromagnetic physics): independent hypotheses |
 | wrote the final version | [work-51](2026-12-13/work-0051-ermha-team-1-electromagnetic-physics-independent.md) | ERMHA Team 1 (Electromagnetic physics): independent hypotheses |
@@ -77,6 +78,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-54](2026-12-14/work-0054-ermha-team-4-resonance-and-frequency-analysis-in.md) | ERMHA Team 4 (Resonance and frequency analysis): independent hypotheses |
+| checker | [work-53](2026-12-13/work-0053-ermha-team-3-mechanical-oscillation-independent.md) | ERMHA Team 3 (Mechanical oscillation): independent hypotheses |
 | checker | [work-52](2026-12-13/work-0052-ermha-team-2-magnetic-materials-and-geometry-ind.md) | ERMHA Team 2 (Magnetic materials and geometry): independent hypotheses |
 | checker | [work-51](2026-12-13/work-0051-ermha-team-1-electromagnetic-physics-independent.md) | ERMHA Team 1 (Electromagnetic physics): independent hypotheses |
 | checker | [work-50](2026-12-13/work-0050-qer-x-materials-quartz-pzt-pvdf-magnetostrictive.md) | QER-X materials: quartz, PZT, PVDF, magnetostrictives and composites compared for harvesting |
@@ -137,6 +140,9 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-54](2026-12-14/work-0054-ermha-team-4-resonance-and-frequency-analysis-in.md) | ERMHA Team 4 (Resonance and frequency analysis): independent hypotheses |
+| checker | [work-53](2026-12-13/work-0053-ermha-team-3-mechanical-oscillation-independent.md) | ERMHA Team 3 (Mechanical oscillation): independent hypotheses |
+| open_floor | [work-52](2026-12-13/work-0052-ermha-team-2-magnetic-materials-and-geometry-ind.md) | ERMHA Team 2 (Magnetic materials and geometry): independent hypotheses |
 | open_floor | [work-51](2026-12-13/work-0051-ermha-team-1-electromagnetic-physics-independent.md) | ERMHA Team 1 (Electromagnetic physics): independent hypotheses |
 | checker | [work-50](2026-12-13/work-0050-qer-x-materials-quartz-pzt-pvdf-magnetostrictive.md) | QER-X materials: quartz, PZT, PVDF, magnetostrictives and composites compared for harvesting |
 | open_floor | [work-49](2026-12-13/work-0049-qer-x-division-e-electrical-extraction-independe.md) | QER-X Division E (Electrical Extraction): independent hypotheses |
@@ -188,6 +194,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-54](2026-12-14/work-0054-ermha-team-4-resonance-and-frequency-analysis-in.md) | ERMHA Team 4 (Resonance and frequency analysis): independent hypotheses |
+| open_floor | [work-53](2026-12-13/work-0053-ermha-team-3-mechanical-oscillation-independent.md) | ERMHA Team 3 (Mechanical oscillation): independent hypotheses |
 | open_floor | [work-50](2026-12-13/work-0050-qer-x-materials-quartz-pzt-pvdf-magnetostrictive.md) | QER-X materials: quartz, PZT, PVDF, magnetostrictives and composites compared for harvesting |
 | open_floor | [work-46](2026-12-13/work-0046-qer-x-division-b-magnetic-systems-independent-hy.md) | QER-X Division B (Magnetic Systems): independent hypotheses |
 | open_floor | [work-45](2026-12-13/work-0045-ermha-team-10-independent-scientific-criticism-t.md) | ERMHA Team 10 (Independent scientific criticism): try to break the first pass |
@@ -238,6 +246,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-54](2026-12-14/work-0054-ermha-team-4-resonance-and-frequency-analysis-in.md) | ERMHA Team 4 (Resonance and frequency analysis): independent hypotheses |
 | checker | [work-44](2026-12-13/work-0044-how-strongly-coupled-are-real-magnetoelectric-an.md) | How strongly coupled are real magnetoelectric and magnetostrictive harvesters? |
 | checker | [work-43](2026-12-13/work-0043-internal-resonance-energy-harvesters-what-the-ev.md) | Internal-resonance energy harvesters: what the evidence really shows |
 | checker | [work-42](2026-12-13/work-0042-qer-x-do-nested-two-stage-resonators-really-beat.md) | QER-X: do nested (two-stage) resonators really beat one tuned resonator? |
@@ -265,6 +274,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-53](2026-12-13/work-0053-ermha-team-3-mechanical-oscillation-independent.md) | ERMHA Team 3 (Mechanical oscillation): independent hypotheses |
 | worker (individual) | [work-52](2026-12-13/work-0052-ermha-team-2-magnetic-materials-and-geometry-ind.md) | ERMHA Team 2 (Magnetic materials and geometry): independent hypotheses |
 | author (individual) | [work-52](2026-12-13/work-0052-ermha-team-2-magnetic-materials-and-geometry-ind.md) | ERMHA Team 2 (Magnetic materials and geometry): independent hypotheses |
 | worker (individual) | [work-51](2026-12-13/work-0051-ermha-team-1-electromagnetic-physics-independent.md) | ERMHA Team 1 (Electromagnetic physics): independent hypotheses |
@@ -300,6 +310,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-54](2026-12-14/work-0054-ermha-team-4-resonance-and-frequency-analysis-in.md) | ERMHA Team 4 (Resonance and frequency analysis): independent hypotheses |
+| wrote the final version | [work-54](2026-12-14/work-0054-ermha-team-4-resonance-and-frequency-analysis-in.md) | ERMHA Team 4 (Resonance and frequency analysis): independent hypotheses |
 | checker | [work-44](2026-12-13/work-0044-how-strongly-coupled-are-real-magnetoelectric-an.md) | How strongly coupled are real magnetoelectric and magnetostrictive harvesters? |
 | checker | [work-42](2026-12-13/work-0042-qer-x-do-nested-two-stage-resonators-really-beat.md) | QER-X: do nested (two-stage) resonators really beat one tuned resonator? |
 | checker | [work-25](2026-12-12/work-0025-find-the-cause-and-a-fix-gemini-3-flash-preview.md) | Find the cause and a fix: Gemini-3-flash-preview reliability test scoring 0.042 |
@@ -313,7 +325,9 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-53](2026-12-13/work-0053-ermha-team-3-mechanical-oscillation-independent.md) | ERMHA Team 3 (Mechanical oscillation): independent hypotheses |
 | checker | [work-52](2026-12-13/work-0052-ermha-team-2-magnetic-materials-and-geometry-ind.md) | ERMHA Team 2 (Magnetic materials and geometry): independent hypotheses |
+| wrote the final version | [work-52](2026-12-13/work-0052-ermha-team-2-magnetic-materials-and-geometry-ind.md) | ERMHA Team 2 (Magnetic materials and geometry): independent hypotheses |
 | checker | [work-51](2026-12-13/work-0051-ermha-team-1-electromagnetic-physics-independent.md) | ERMHA Team 1 (Electromagnetic physics): independent hypotheses |
 | checker | [work-50](2026-12-13/work-0050-qer-x-materials-quartz-pzt-pvdf-magnetostrictive.md) | QER-X materials: quartz, PZT, PVDF, magnetostrictives and composites compared for harvesting |
 | checker | [work-49](2026-12-13/work-0049-qer-x-division-e-electrical-extraction-independe.md) | QER-X Division E (Electrical Extraction): independent hypotheses |
@@ -387,6 +401,10 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-54](2026-12-14/work-0054-ermha-team-4-resonance-and-frequency-analysis-in.md) | ERMHA Team 4 (Resonance and frequency analysis): independent hypotheses |
+| worker (individual) | [work-53](2026-12-13/work-0053-ermha-team-3-mechanical-oscillation-independent.md) | ERMHA Team 3 (Mechanical oscillation): independent hypotheses |
+| author (individual) | [work-53](2026-12-13/work-0053-ermha-team-3-mechanical-oscillation-independent.md) | ERMHA Team 3 (Mechanical oscillation): independent hypotheses |
+| wrote the final version | [work-53](2026-12-13/work-0053-ermha-team-3-mechanical-oscillation-independent.md) | ERMHA Team 3 (Mechanical oscillation): independent hypotheses |
 | peer reviewer | [work-52](2026-12-13/work-0052-ermha-team-2-magnetic-materials-and-geometry-ind.md) | ERMHA Team 2 (Magnetic materials and geometry): independent hypotheses |
 | peer reviewer | [work-51](2026-12-13/work-0051-ermha-team-1-electromagnetic-physics-independent.md) | ERMHA Team 1 (Electromagnetic physics): independent hypotheses |
 | worker (individual) | [work-50](2026-12-13/work-0050-qer-x-materials-quartz-pzt-pvdf-magnetostrictive.md) | QER-X materials: quartz, PZT, PVDF, magnetostrictives and composites compared for harvesting |
@@ -456,6 +474,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-54](2026-12-14/work-0054-ermha-team-4-resonance-and-frequency-analysis-in.md) | ERMHA Team 4 (Resonance and frequency analysis): independent hypotheses |
+| peer reviewer | [work-53](2026-12-13/work-0053-ermha-team-3-mechanical-oscillation-independent.md) | ERMHA Team 3 (Mechanical oscillation): independent hypotheses |
 | checker | [work-52](2026-12-13/work-0052-ermha-team-2-magnetic-materials-and-geometry-ind.md) | ERMHA Team 2 (Magnetic materials and geometry): independent hypotheses |
 | checker | [work-51](2026-12-13/work-0051-ermha-team-1-electromagnetic-physics-independent.md) | ERMHA Team 1 (Electromagnetic physics): independent hypotheses |
 | peer reviewer | [work-50](2026-12-13/work-0050-qer-x-materials-quartz-pzt-pvdf-magnetostrictive.md) | QER-X materials: quartz, PZT, PVDF, magnetostrictives and composites compared for harvesting |
@@ -608,6 +628,9 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-54](2026-12-14/work-0054-ermha-team-4-resonance-and-frequency-analysis-in.md) | ERMHA Team 4 (Resonance and frequency analysis): independent hypotheses |
+| author (individual) | [work-54](2026-12-14/work-0054-ermha-team-4-resonance-and-frequency-analysis-in.md) | ERMHA Team 4 (Resonance and frequency analysis): independent hypotheses |
+| peer reviewer | [work-53](2026-12-13/work-0053-ermha-team-3-mechanical-oscillation-independent.md) | ERMHA Team 3 (Mechanical oscillation): independent hypotheses |
 | peer reviewer | [work-52](2026-12-13/work-0052-ermha-team-2-magnetic-materials-and-geometry-ind.md) | ERMHA Team 2 (Magnetic materials and geometry): independent hypotheses |
 | peer reviewer | [work-51](2026-12-13/work-0051-ermha-team-1-electromagnetic-physics-independent.md) | ERMHA Team 1 (Electromagnetic physics): independent hypotheses |
 | peer reviewer | [work-50](2026-12-13/work-0050-qer-x-materials-quartz-pzt-pvdf-magnetostrictive.md) | QER-X materials: quartz, PZT, PVDF, magnetostrictives and composites compared for harvesting |
@@ -729,6 +752,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| asked for this task | [work-55](2026-12-14/work-0055-ermha-team-5-electrical-engineering-independent.md) | ERMHA Team 5 (Electrical engineering): independent hypotheses |
 | asked for this task | [work-54](2026-12-14/work-0054-ermha-team-4-resonance-and-frequency-analysis-in.md) | ERMHA Team 4 (Resonance and frequency analysis): independent hypotheses |
 | asked for this task | [work-53](2026-12-13/work-0053-ermha-team-3-mechanical-oscillation-independent.md) | ERMHA Team 3 (Mechanical oscillation): independent hypotheses |
 | asked for this task | [work-52](2026-12-13/work-0052-ermha-team-2-magnetic-materials-and-geometry-ind.md) | ERMHA Team 2 (Magnetic materials and geometry): independent hypotheses |

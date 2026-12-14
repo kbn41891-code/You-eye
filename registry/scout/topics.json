@@ -274,12 +274,12 @@
    "why": "",
    "proposer": "",
    "stats": {
-    "visits": 0,
+    "visits": 1,
     "screened": 0,
     "scores": [],
     "best": null,
     "candidates": 0,
-    "last_visit": 0.0
+    "last_visit": 1797231578.6212506
    }
   },
   {

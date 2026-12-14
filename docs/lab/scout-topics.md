@@ -29,7 +29,7 @@ Active: 56 · Resting: 0
 | desalination membrane | seed | active | 1 | 0 | - | 0 | 2026-12-12 |  |
 | electrochemical ammonia synthesis | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 3 |
 | electromagnetic vibration energy harvester | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's QER-X Stage 2 directive: literature monitoring |
-| enzyme plastic degradation | seed | active | 0 | 0 | - | 0 | 2026-12-12 |  |
+| enzyme plastic degradation | seed | active | 1 | 0 | - | 0 | 2026-12-12 |  |
 | exoplanet atmosphere biosignature | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 4 |
 | fast radio burst origin | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 4 |
 | frequency tuning energy harvester | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's QER-X Stage 2 directive: literature monitoring |

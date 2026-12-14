@@ -29,7 +29,12 @@
    "at": "2026-12-12T20:26:50Z",
    "key": "health:train:apprentice-flat",
    "ledger_id": 816,
-   "updated": "2026-12-13T07:03:08Z"
+   "updated": "2026-12-13T07:03:08Z",
+   "resolved": {
+    "at": "2026-12-14T06:59:38Z",
+    "how": "checked by the runner: fixed",
+    "ledger_id": 1095
+   }
   },
   {
    "id": "Hd9c0b282",
