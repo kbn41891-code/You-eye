@@ -16,6 +16,7 @@ Active: 56 · Resting: 0
 | metamaterial | seed | active | 1 | 1 | 5.0 | 0 | 2026-12-12 |  |
 | neuromorphic computing hardware | seed | active | 1 | 1 | 5.0 | 0 | 2026-12-12 |  |
 | quantum error correction threshold | seed | active | 1 | 2 | 5.0 | 0 | 2026-12-12 |  |
+| nitrogen fixation catalyst ambient | seed | active | 1 | 1 | 4.0 | 0 | 2026-12-12 |  |
 | protein design de novo | seed | active | 1 | 2 | 4.0 | 0 | 2026-12-12 |  |
 | antibiotic discovery machine learning | seed | active | 1 | 1 | 3.0 | 0 | 2026-12-12 |  |
 | Alzheimer disease treatment | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 2 |
@@ -48,7 +49,6 @@ Active: 56 · Resting: 0
 | malaria vaccine | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 2 |
 | metal additive manufacturing fatigue | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 3 |
 | neutrino mass measurement | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 4 |
-| nitrogen fixation catalyst ambient | seed | active | 0 | 0 | - | 0 | 2026-12-12 |  |
 | nonlinear energy harvester bandwidth | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's research project: multi-resonant energy recovery |
 | parametric resonance energy harvesting | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's QER-X Stage 2 directive: literature monitoring |
 | quantum sensing | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 4 |

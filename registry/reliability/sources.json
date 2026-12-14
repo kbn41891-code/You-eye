@@ -353,6 +353,27 @@
    "valid_until": null,
    "status": "not verified",
    "canaries": []
+  },
+  "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+   "spec": "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+   "family": "nemotron",
+   "tested": "2026-12-14T18:18:52Z",
+   "seed": 125812687,
+   "objective_cases": 24,
+   "accuracy": 0.5,
+   "false_approvals": 0,
+   "false_denials": 8,
+   "unanswered": 15,
+   "consensus_cases": 3,
+   "consensus_agreement": 0.0,
+   "passed": false,
+   "reasons": [
+    "accuracy 0.50 below 0.85"
+   ],
+   "consensus_check": "pending: only 3 joint Claude-and-Manus verdicts exist (needs 5)",
+   "valid_until": null,
+   "status": "not verified",
+   "canaries": []
   }
  }
 }

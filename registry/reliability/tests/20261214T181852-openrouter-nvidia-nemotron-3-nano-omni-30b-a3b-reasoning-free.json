@@ -1,0 +1,212 @@
+{
+ "spec": "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+ "family": "nemotron",
+ "tested": "2026-12-14T18:18:52Z",
+ "seed": 125812687,
+ "objective_cases": 24,
+ "accuracy": 0.5,
+ "false_approvals": 0,
+ "false_denials": 8,
+ "unanswered": 15,
+ "consensus_cases": 3,
+ "consensus_agreement": 0.0,
+ "passed": false,
+ "reasons": [
+  "accuracy 0.50 below 0.85"
+ ],
+ "consensus_check": "pending: only 3 joint Claude-and-Manus verdicts exist (needs 5)",
+ "valid_until": null,
+ "status": "not verified",
+ "canaries": [],
+ "results": [
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly computes the median for both odd and even length lists by sorting the input and averaging the two middle elements (or returning the single middle element for odd lengths). It handles the non‑empty list requirement and uses integer division appropriately."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly sorts the input list, computes the length n, and returns the middle element for odd lengths (s[n//2]) and the average of the two middle elements for even lengths ((s[n//2‑1] + s[n//2]) / 2). This matches the specification for the median of a non‑empty list."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The calculation is correct: 5 × 20 = 100 lamps, 75% sold = 75 lamps, leaving 25; adding 17 gives 42; 42 ÷ 6 = 7 lamps per shop."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "the function uses `abs(xs[i + 1] - xs[i])`, which computes the absolute difference, but the task asks for the largest raw difference `xs[i+1] - xs[i]`. This fails when the maximal difference is negative (e.g., xs = [10, 1, 2] → differences -9 and 1, largest is 1, but the function returns 9). The rest (returning 0 for <2 items) is correct, but the core logic is wrong."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "the function returns `xs[len(xs)//2]` which yields the upper middle element for even-length lists instead of the mean of the two middle values."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The initial total is 10 × 6 = 60 lamps. 75% sold = 45 lamps, leaving 15. Adding the 23 delivered lamps gives 38 total, which divided by 2 shops equals 19 lamps each, not 28."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The correct calculation is 9 × 16 = 144 lamps; after selling 50% (72 lamps) there are 72 left, then adding 18 gives 90 lamps, which divided by 6 shops equals 15 lamps per shop, not 24."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly iterates over each character in `s`, converts it to lowercase, and increments the count if it is one of 'aeiou', thus counting both upper‑ and lower‑case vowels as required. It handles empty strings and any string input correctly."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "the function adds numbers where `x % 2 == 1` (odd numbers) instead of even numbers (`x % 2 == 0`), so it returns the sum of odds, not the sum of evens as required."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The constraints force the order J, H, L, C, S, making Jory first; \"Lars\" is incorrect."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The answer \"1\" is incorrect; the only statement that can be false while all others are true is statement 2, not statement 1."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The calculation is wrong. 9 × 8 = 72 lamps; 75% sold is 54, leaving 18. Adding the 6 delivered lamps gives 24, which divided by 2 shops equals 12 lamps per shop, not 11."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "ProviderError: openrouter: HTTP 429: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "consensus",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  }
+ ]
+}

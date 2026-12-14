@@ -1,27 +1,27 @@
 # Daily audit: 2026-12-14
 
-Records active this day: **8** (started this day: 5)
+Records active this day: **9** (started this day: 6)
 
 | Type | Count |
 |---|---|
-| Work task | 8 |
+| Work task | 9 |
 
 ## Who did what
 
 | Member | Roles (number of records) |
 |---|---|
-| gemini-3-flash-preview | checker: 5; wrote the final version: 1 |
-| gemini-3.1-flash-lite | checker: 5; peer reviewer: 1 |
-| gemini-3.1-flash-lite-preview | checker: 3; open_floor: 3; wrote the final version: 1 |
-| gemini-3.5-flash | checker: 1; open_floor: 2 |
+| gemini-3-flash-preview | checker: 6; wrote the final version: 1 |
+| gemini-3.1-flash-lite | checker: 6; peer reviewer: 1 |
+| gemini-3.1-flash-lite-preview | checker: 4; open_floor: 3; wrote the final version: 1 |
+| gemini-3.5-flash | checker: 1; open_floor: 3 |
 | gemini-3.5-flash-lite | checker: 1 |
-| gemini-3.6-flash | author (individual): 3; worker (individual): 5 |
+| gemini-3.6-flash | author (individual): 3; worker (individual): 6 |
 | gemini-3.7-flash | checker: 1; wrote the final version: 1 |
-| gemini-3.8-flash | checker: 5; wrote the final version: 2 |
-| gemma-4-31b-it | author (individual): 2; peer reviewer: 3; worker (individual): 3; wrote the final version: 1 |
-| groq:openai/gpt-oss-120b | checker: 3; peer reviewer: 3 |
-| openrouter:nvidia/nemotron-3-ultra-550b-a55b:free | author (individual): 1; peer reviewer: 5; worker (individual): 1 |
-| the work feeder (hive) | asked for this task: 8 |
+| gemini-3.8-flash | checker: 6; wrote the final version: 3 |
+| gemma-4-31b-it | author (individual): 3; peer reviewer: 3; worker (individual): 4; wrote the final version: 1 |
+| groq:openai/gpt-oss-120b | checker: 3; peer reviewer: 4 |
+| openrouter:nvidia/nemotron-3-ultra-550b-a55b:free | author (individual): 1; peer reviewer: 6; worker (individual): 1 |
+| the work feeder (hive) | asked for this task: 9 |
 
 ## Every record active this day
 
@@ -33,5 +33,6 @@ Records active this day: **8** (started this day: 5)
 | 4 | work-54 | Work task | ERMHA Team 4 (Resonance and frequency analysis): independent hypotheses | awaiting_approval (final version by gemini-3.7-flash) | [work-0054-ermha-team-4-resonance-and-frequency-analysis-in.md](work-0054-ermha-team-4-resonance-and-frequency-analysis-in.md) |
 | 5 | work-55 | Work task | ERMHA Team 5 (Electrical engineering): independent hypotheses | awaiting_approval (final version by gemini-3.8-flash) | [work-0055-ermha-team-5-electrical-engineering-independent.md](work-0055-ermha-team-5-electrical-engineering-independent.md) |
 | 6 | work-56 | Work task | ERMHA Team 6 (Vacuum engineering): independent hypotheses | awaiting_approval (final version by gemini-3.1-flash-lite-preview) | [work-0056-ermha-team-6-vacuum-engineering-independent-hypo.md](work-0056-ermha-team-6-vacuum-engineering-independent-hypo.md) |
-| 7 | work-57 | Work task | ERMHA Team 7 (Computational simulation): independent hypotheses | open | [work-0057-ermha-team-7-computational-simulation-independen.md](work-0057-ermha-team-7-computational-simulation-independen.md) |
+| 7 | work-57 | Work task | ERMHA Team 7 (Computational simulation): independent hypotheses | awaiting_approval (final version by gemini-3.8-flash) | [work-0057-ermha-team-7-computational-simulation-independen.md](work-0057-ermha-team-7-computational-simulation-independen.md) |
 | 8 | work-58 | Work task | ERMHA Team 8 (Energy optimisation): independent hypotheses | open | [work-0058-ermha-team-8-energy-optimisation-independent-hyp.md](work-0058-ermha-team-8-energy-optimisation-independent-hyp.md) |
+| 9 | work-59 | Work task | ERMHA Team 9 (Experimental validation): independent hypotheses | open | [work-0059-ermha-team-9-experimental-validation-independent.md](work-0059-ermha-team-9-experimental-validation-independent.md) |
