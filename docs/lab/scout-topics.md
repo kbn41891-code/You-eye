@@ -21,7 +21,7 @@ Active: 56 · Resting: 0
 | Hubble tension | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 4 |
 | adaptive impedance matching energy harvesting | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's research project: multi-resonant energy recovery |
 | antimicrobial resistance | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 2 |
-| battery recycling | seed | active | 0 | 0 | - | 0 | 2026-12-12 |  |
+| battery recycling | seed | active | 1 | 0 | - | 0 | 2026-12-12 |  |
 | cancer immunotherapy | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 2 |
 | chemical recycling of plastics | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 3 |
 | climate model emulator | seed | active | 0 | 0 | - | 0 | 2026-12-12 |  |

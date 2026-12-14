@@ -10,17 +10,17 @@ Records active this day: **19** (started this day: 16)
 
 | Member | Roles (number of records) |
 |---|---|
-| gemini-3-flash-preview | checker: 12; wrote the final version: 3 |
-| gemini-3.1-flash-lite | checker: 16 |
-| gemini-3.1-flash-lite-preview | checker: 12; open_floor: 4; wrote the final version: 2 |
+| gemini-3-flash-preview | checker: 13; wrote the final version: 4 |
+| gemini-3.1-flash-lite | checker: 18 |
+| gemini-3.1-flash-lite-preview | checker: 12; open_floor: 5; wrote the final version: 2 |
 | gemini-3.5-flash | asked for this task: 2; checker: 2; open_floor: 8; wrote the final version: 1 |
 | gemini-3.5-flash-lite | checker: 4 |
-| gemini-3.6-flash | author (individual): 5; peer reviewer: 1; worker (individual): 13; wrote the final version: 1 |
+| gemini-3.6-flash | author (individual): 6; peer reviewer: 1; worker (individual): 14; wrote the final version: 1 |
 | gemini-3.7-flash | checker: 2 |
-| gemini-3.8-flash | checker: 12; wrote the final version: 4 |
-| gemma-4-31b-it | author (individual): 12; peer reviewer: 5; worker (individual): 12; wrote the final version: 1 |
-| groq:openai/gpt-oss-120b | asked for this task: 1; checker: 6; peer reviewer: 11 |
-| openrouter:nvidia/nemotron-3-ultra-550b-a55b:free | peer reviewer: 17; wrote the final version: 4 |
+| gemini-3.8-flash | checker: 14; wrote the final version: 4 |
+| gemma-4-31b-it | author (individual): 12; peer reviewer: 6; worker (individual): 12; wrote the final version: 1 |
+| groq:openai/gpt-oss-120b | asked for this task: 1; checker: 7; peer reviewer: 11 |
+| openrouter:nvidia/nemotron-3-ultra-550b-a55b:free | peer reviewer: 18; wrote the final version: 4 |
 | the work feeder (hive) | asked for this task: 16 |
 
 ## Every record active this day
@@ -43,6 +43,6 @@ Records active this day: **19** (started this day: 16)
 | 14 | work-48 | Work task | QER-X Division D (Electromagnetic Induction): independent hypotheses | awaiting_approval (final version by gemini-3.8-flash) | [work-0048-qer-x-division-d-electromagnetic-induction-indep.md](work-0048-qer-x-division-d-electromagnetic-induction-indep.md) |
 | 15 | work-49 | Work task | QER-X Division E (Electrical Extraction): independent hypotheses | awaiting_approval (final version by gemini-3-flash-preview) | [work-0049-qer-x-division-e-electrical-extraction-independe.md](work-0049-qer-x-division-e-electrical-extraction-independe.md) |
 | 16 | work-50 | Work task | QER-X materials: quartz, PZT, PVDF, magnetostrictives and composites compared for harvesting | awaiting_approval (final version by gemini-3-flash-preview) | [work-0050-qer-x-materials-quartz-pzt-pvdf-magnetostrictive.md](work-0050-qer-x-materials-quartz-pzt-pvdf-magnetostrictive.md) |
-| 17 | work-51 | Work task | ERMHA Team 1 (Electromagnetic physics): independent hypotheses | in_review | [work-0051-ermha-team-1-electromagnetic-physics-independent.md](work-0051-ermha-team-1-electromagnetic-physics-independent.md) |
-| 18 | work-52 | Work task | ERMHA Team 2 (Magnetic materials and geometry): independent hypotheses | open | [work-0052-ermha-team-2-magnetic-materials-and-geometry-ind.md](work-0052-ermha-team-2-magnetic-materials-and-geometry-ind.md) |
+| 17 | work-51 | Work task | ERMHA Team 1 (Electromagnetic physics): independent hypotheses | awaiting_approval (final version by gemini-3-flash-preview) | [work-0051-ermha-team-1-electromagnetic-physics-independent.md](work-0051-ermha-team-1-electromagnetic-physics-independent.md) |
+| 18 | work-52 | Work task | ERMHA Team 2 (Magnetic materials and geometry): independent hypotheses | in_review | [work-0052-ermha-team-2-magnetic-materials-and-geometry-ind.md](work-0052-ermha-team-2-magnetic-materials-and-geometry-ind.md) |
 | 19 | work-53 | Work task | ERMHA Team 3 (Mechanical oscillation): independent hypotheses | open | [work-0053-ermha-team-3-mechanical-oscillation-independent.md](work-0053-ermha-team-3-mechanical-oscillation-independent.md) |

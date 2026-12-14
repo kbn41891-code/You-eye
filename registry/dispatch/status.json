@@ -1,14 +1,12 @@
 {
- "at": "2026-12-13T21:52:56Z",
- "resting": {
-  "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": "2026-12-14T09:52:19Z"
- },
+ "at": "2026-12-14T02:47:31Z",
+ "resting": {},
  "github_minutes_left_runner": 981.0,
  "github_minutes_used_tests": null,
  "work_waiting_for_quota": [],
  "work_open": 7,
  "recent_plans": {
-  "total": 42,
+  "total": 43,
   "agreed": 0,
   "split": 0,
   "code_corrected": 0

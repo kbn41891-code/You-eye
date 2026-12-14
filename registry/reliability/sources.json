@@ -268,6 +268,27 @@
    "valid_until": "2026-12-27T21:54:43Z",
    "status": "verified",
    "canaries": []
+  },
+  "gemini:gemma-4-31b-it": {
+   "spec": "gemini:gemma-4-31b-it",
+   "family": "gemma",
+   "tested": "2026-12-14T02:50:35Z",
+   "seed": 1258302308,
+   "objective_cases": 24,
+   "accuracy": 0.083,
+   "false_approvals": 0,
+   "false_denials": 12,
+   "unanswered": 25,
+   "consensus_cases": 3,
+   "consensus_agreement": 0.0,
+   "passed": false,
+   "reasons": [
+    "accuracy 0.08 below 0.85"
+   ],
+   "consensus_check": "pending: only 3 joint Claude-and-Manus verdicts exist (needs 5)",
+   "valid_until": null,
+   "status": "not verified",
+   "canaries": []
   }
  }
 }
