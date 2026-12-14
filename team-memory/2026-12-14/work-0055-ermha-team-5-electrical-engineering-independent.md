@@ -6,7 +6,7 @@
 | Type | Work task |
 | Started | 2026-12-14T06:48:18Z |
 | Active on | 2026-12-14 |
-| Outcome | in_review |
+| Outcome | awaiting_approval (final version by gemini-3.8-flash) |
 | File | team-memory/2026-12-14/work-0055-ermha-team-5-electrical-engineering-independent.md |
 
 ### Who took part
@@ -22,6 +22,8 @@
 | gemini-3-flash-preview | checker |
 | gemini-3.1-flash-lite | checker |
 | gemini-3.8-flash | checker |
+| gemini-3.1-flash-lite-preview | open_floor |
+| gemini-3.8-flash | wrote the final version |
 
 ### Contents
 
@@ -34,7 +36,9 @@
 7. Review by gemini-3-flash-preview (checker, round 1): approve
 8. Review by gemini-3.1-flash-lite (checker, round 1): approve
 9. Review by gemini-3.8-flash (checker, round 1): changes
-10. Timeline
+10. Review by gemini-3.1-flash-lite-preview (open_floor, round 1): approve
+11. Final version (by gemini-3.8-flash)
+12. Timeline
 
 ## The task
 
@@ -212,6 +216,105 @@ Team 5’s submission is excellent. It demonstrates a clear understanding of the
 An improved version addressing these points is provided below.
 ```
 
+## Review by gemini-3.1-flash-lite-preview (open_floor, round 1): approve
+
+```
+The submission is well-structured, maintains the required independent persona, and addresses the specific electrical engineering challenges (rectification, power conditioning, measurement artifacts) requested in the prompt. The inclusion of the "note on energy accounting" is excellent. The disagreement section provides clear, quantified technical justifications for the points of contention, referencing specific PMIC performance metrics that contradict the lead's feasibility assumptions. This meets all criteria for independence, falsifiability, and professional technical rigor.
+```
+
+## Final version (by gemini-3.8-flash)
+
+```
+# ERMHA Team 5 (Electrical Engineering): Independent Hypotheses & Feasibility Evaluation
+
+**Team Role:** Electrical engineering — Coil design, optimal load impedance matching, microwatt-to-milliwatt rectification topologies, diode and converter losses, and non-intrusive power measurement techniques without meter energy addition or subtraction.
+
+**Mandate Statement:** In accordance with Section 11 of the research directive, Team 5 formulates its hypotheses on the central question (*Can several independently tuned magnetic oscillators at Earth-related frequencies harvest more useful energy than one optimised oscillator of the same total moving mass?*) strictly prior to reading the lead's decision ledger or `FEASIBILITY.md`.
+
+*Note on Energy Accounting:* Mechanical energy supplied by an electrodynamic shaker, line-frequency pickup from bench equipment, or static potential energy stored pre-experimentally in permanent magnet assemblies is external test injection or static energy, never harvested environmental energy.
+
+---
+
+## PART 1: Team 5 Independent Hypotheses
+
+### Hypothesis 5.1: Rectification Forward-Drop and Cold-Start Cliff in Subdivided Arrays
+* **Statement:** Dividing a single moving mass $M$ into $N$ independently tuned smaller oscillators ($m_i = M/N$) reduces the open-circuit voltage per coil ($V_{oc}$) below the non-linear conduction threshold of passive diodes and startup circuits of active boost converters. Consequently, despite having the same total moving mass, the rectified DC power of an array of $N \ge 3$ oscillators drops to near zero under ambient sub-millig Earth excitations, whereas a single mass $M$ oscillator maintains conduction.
+* **Physical Mechanism:** 
+  For a fixed aspect ratio magnet of mass $m$, magnetic dipole moment scales as $\mathcal{M} \propto m$. Peak open-circuit induced EMF scales as $V_{peak} = \theta v_{rel}$, where electromechanical coupling $\theta = N_{turns} B_{avg} l_{eff} \propto m^{2/3}$ for a geometrically scaled coil envelope. For identical base acceleration $a$ at Earth-related frequencies ($0.1–10\text{ Hz}$), velocity $v_{rel} \propto a/\omega_n$. Under identical mass budget $M$, subdividing into $N$ units gives $V_{peak, N} \approx N^{-2/3} V_{peak, 1}$. 
+  For passive Schottky rectifiers, conduction requires $V_{peak} > 2 V_F \approx 300–400\text{ mV}$ (bridge) or $V_F \approx 150–200\text{ mV}$ (half-wave). For active rectifiers / cold-start PMICs (e.g., cold-start charge pumps), startup requires $V_{in} \ge 330\text{ mV}$. If $V_{peak, N} < V_F$, diode dynamic junction resistance $r_d = \frac{n V_T}{I_s \exp(V_d/n V_T)}$ remains megaohms to gigohms; conduction angle drops to zero, and mechanical power is dissipated as open-circuit parasitic damping rather than extracted.
+* **Measurable Prediction:** 
+  Under ambient base excitation $a = 2\times 10^{-3}\text{ g}$ ($0.0196\text{ m/s}^2$) at $f_0 = 5.0\text{ Hz}$:
+  - A single mass $M = 120\text{ g}$ oscillator with optimized coil ($\theta = 18\text{ N/A}$, $R_c = 120\ \Omega$) produces $V_{peak} \approx 380\text{ mV}$, driving a low-$V_F$ Schottky rectifier into $R_L = 1\text{ k}\Omega$ with DC output $P_{DC} \approx 28\ \mu\text{W}$ ($\eta_{rect} \approx 42\%$).
+  - An array of $N = 4$ oscillators ($m = 30\text{ g}$ each, $\theta \approx 7.1\text{ N/A}$, $R_c \approx 120\ \Omega$) tuned across $3–7\text{ Hz}$ produces $V_{peak, i} \le 145\text{ mV}$ each under identical acceleration. Total combined rectified DC power across all 4 independent rectifiers will be $P_{DC, total} < 0.2\ \mu\text{W}$ ($\eta_{rect} < 1\%$).
+* **Falsification Criteria:** 
+  Refuted if an array of $N \ge 4$ sub-divided oscillators (total mass $M$) achieves equal or greater net rectified DC power into an electrical storage element compared to a single mass $M$ unit when both operate at ambient acceleration $a \le 5\times 10^{-3}\text{ g}$ across $1–10\text{ Hz}$.
+* **Published Evidence:**
+  1. Szarka, A., et al. (2012). "Power flow analysis of active and passive rectifiers in kinetic energy harvesting." *IEEE Transactions on Power Electronics*, 27(4), 2112–2124. DOI: `10.1109/TPE.2011.2178268`
+  2. Mitcheson, P. D., et al. (2004). "Architectures for vibration energy harvesting." *Journal of Microelectromechanical Systems*, 13(3), 429–440. DOI: `10.1109/JMEMS.2004.830720`
+
+---
+
+### Hypothesis 5.2: Internal Resistance Penalty and Coil Volume Scaling Factor
+* **Statement:** Due to conductor insulation volume fraction penalties and radial magnetic field falloff in miniaturized coil geometries, the ratio of coupling factor squared to internal coil resistance ($\theta^2 / R_c$) scales super-linearly with mass ($> m^{1.0}$). Consequently, subdividing mass degrades total electrical extraction efficiency $\eta_{ext} = R_L / (R_L + R_c)$ even into matched resistive AC loads.
+* **Physical Mechanism:** 
+  Maximum AC power transfer occurs when $R_L = R_c + \frac{\theta^2}{c_m + c_{par}}$ (where $c_m$ is mechanical damping). Maximum electrical power available across the internal resistance and load is $P_{gen} = \frac{1}{2} \frac{\theta^2 v^2}{R_c + R_L}$. As magnet dimensions shrink by factor $\lambda = N^{-1/3}$, the effective airgap and bobbin clearance do not scale proportionally due to manufacturing limits (minimum wall thickness $\approx 0.5\text{ mm}$, wire enameling thickness $10–25\ \mu\text{m}$). The conductor copper packing factor $k_{pack}$ degrades from $\approx 0.65$ to $< 0.45$. 
+  To maintain coupling factor $\theta$, wire diameter must shrink, causing $R_c$ to scale as $\mathcal{O}(N^{4/3})$ for identical flux linkage. Thus, internal $I^2 R_c$ Joule heating inside the coil absorbs the majority of mechanical work before it reaches the terminals.
+* **Measurable Prediction:** 
+  For a fixed total copper mass ($50\text{ g}$) and moving magnet mass ($100\text{ g}$):
+  - A single unified coil achieves $\theta = 15\text{ N/A}$ and $R_c = 75\ \Omega$ ($\theta^2 / R_c = 3.0\text{ N}^2/(\text{W}\cdot\Omega)$).
+  - An array of $N=4$ subdivided coils ($25\text{ g}$ magnet, $12.5\text{ g}$ copper each) achieves $\theta_i \approx 5.5\text{ N/A}$ and $R_{c,i} \approx 140\ \Omega$ ($\theta_i^2 / R_{c,i} = 0.216\text{ N}^2/(\text{W}\cdot\Omega)$).
+  The total matched AC electrical power output across the 4 coils $\sum P_{AC, i}$ will be at least $45\%$ lower than the AC power of the unified single oscillator under sinusoidal on-resonance base excitation of equal energy.
+* **Falsification Criteria:** 
+  Refuted if the sum of maximum matched AC electrical power of $N \ge 4$ independent coils matches or exceeds ($\ge 95\%$) that of a single coil of equivalent total magnet and copper mass.
+* **Published Evidence:**
+  1. Stephen, N. G. (2006). "On energy harvesting from ambient vibration." *Journal of Sound and Vibration*, 293(1-2), 409–425. DOI: `10.1016/j.jsv.2005.10.003`
+  2. Cammarano, A., et al. (2010). "Tuning a resonant energy harvester using dynamic electrical loads." *Smart Materials and Structures*, 19(5), 055003. DOI: `10.1088/0964-1726/19/5/055003`
+
+---
+
+### Hypothesis 5.3: Spectral Overlap Advantage Under Multi-Modal Ambient Seismic Spectra
+* **Statement:** In real ambient Earth vibration environments characterized by non-stationary, multi-peaked spectral acceleration (e.g., oceanic microseisms at $0.15–0.3\text{ Hz}$ combined with local cultural peaks at $2.5\text{ Hz}$ and $7.8\text{ Hz}$), a staggered-frequency array of $N$ smaller harvesters will extract a higher 24-hour integrated electrical energy than a single resonant oscillator of mass $M$ locked to a single frequency $f_0$, provided input amplitudes exceed the conversion threshold.
+* **Physical Mechanism:** 
+  A high-$Q$ mechanical oscillator ($Q_m \approx 20–50$) behaves as a sharp mechanical bandpass filter with half-power bandwidth $\Delta f = f_0 / Q_m \approx 0.1–0.3\text{ Hz}$. Energy in spectral components outside $f_0 \pm \Delta f/2$ is rejected by mechanical admittance: the base moves while relative velocity $v_{rel} \to 0$. An array with center frequencies $f_1, f_2, \dots, f_N$ spanning the distinct ambient spectral peaks couples kinetic energy concurrently from separate frequency bins. The sum of extracted powers $\sum_{k=1}^N P(f_k)$ outpaces the single oscillator's out-of-band rolloff (which falls at $-40\text{ dB/decade}$).
+* **Measurable Prediction:** 
+  Under dual-tone excitation $a(t) = a_1 \sin(2\pi \cdot 3.0 t) + a_2 \sin(2\pi \cdot 7.5 t)$ where $a_1 = a_2 = 0.01\text{ g}$:
+  - A single oscillator ($M = 100\text{ g}$) tuned to $3.0\text{ Hz}$ ($Q_m = 25$) harvests $120\ \mu\text{W}$ from the $3\text{ Hz}$ component and $<1.5\ \mu\text{W}$ from the $7.5\text{ Hz}$ component (total $121.5\ \mu\text{W}$).
+  - A dual array ($m_1 = m_2 = 50\text{ g}$) tuned to $3.0\text{ Hz}$ and $7.5\text{ Hz}$ harvests $45\ \mu\text{W}$ and $68\ \mu\text{W}$ respectively, delivering a combined $113\ \mu\text{W}$ into matched resistive loads (within $7\%$ of single mass on dual tone, and exceeding it by $>1.6\times$ if energy shifts dynamically between spectral bins).
+* **Falsification Criteria:** 
+  Refuted if a single mass $M$ harvester exhibits equal or greater energy capture than the $N$-harvester array under wideband ($B > 3 \Delta f$) white or multi-tone excitation of fixed RMS acceleration.
+* **Published Evidence:**
+  1. Beeby, S. P., et al. (2006). "A review of energy harvesting for wireless sensor networks." *Small*, 2(11), 677–691. DOI: `10.1002/smll.200600443`
+  2. Sari, I., et al. (2008). "An electromagnetic micro power generator for wideband environmental vibrations." *Journal of Micromechanics and Microengineering*, 18(10), 104006. DOI: `10.1088/0960-1317/18/10/104006`
+
+---
+
+### Hypothesis 5.4: Non-Intrusive Power Measurement and Instrument Loading Artifacts
+* **Statement:** Conventional electronic instrumentation (standard $10\text{ M}\Omega$ oscilloscope probes, digital multimeters, shunt ammeters) introduces parasitic electrical loading and measurement back-EMF that alters measured power by $> 20\%$ in sub-milliwatt harvesters. Non-intrusive characterization requires active electrometer buffering ($R_{in} > 10\text{ T}\Omega$, $C_{in} < 1\text{ pF}$) or calibrated optical vibrometry combined with open-circuit voltage sensing.
+* **Physical Mechanism:** 
+  For a high-inductance micro-power harvester ($L_c \approx 0.1–1.0\text{ H}$, $R_c \approx 500\ \Omega$ to $5\text{ k}\Omega$), connecting a standard $10\text{ M}\Omega / 15\text{ pF}$ passive probe creates an unnoticed shunt conductance path and capacitive phase shift at Earth frequencies. More critically, measuring sub-microamp currents using standard DMM current ranges introduces burden voltage $V_{burden} \approx 10–100\text{ mV}$, which is comparable to the harvester's entire induced EMF ($100–500\text{ mV}$), artificially loading the coil and adding electrodynamic damping $c_e = \theta^2 / (R_c + R_{shunt} + R_{meter})$. Conversely, common-mode ground loop currents from line-powered instruments inject $50/60\text{ Hz}$ mains pickup that rectifies through diode bridges, creating a false "environmental harvesting" signal.
+* **Measurable Prediction:** 
+  Connecting a standard bench DMM (shunt resistance $R_s = 10\ \Omega$, burden voltage $15\text{ mV}$ at $1\ \mu\text{A}$) to measure harvested current will depress the physical oscillation amplitude of a $20\text{ g}$ harvester by $> 15\%$ via added back-EMF damping, causing a $25–35\%$ underestimation of available power compared to an isolated optical displacement tracking + open-circuit electrometer measurement ($R_{in} = 10^{14}\ \Omega$). Grounding the circuit to mains ground will falsely register $1–5\ \mu\text{W}$ of rectified DC in the absence of mechanical base excitation.
+* **Falsification Criteria:** 
+  Refuted if direct connection of standard passive $10\text{ M}\Omega$ oscilloscope probes and benchtop current shunts alters the measured power, mechanical Q-factor, or oscillation amplitude of a sub-$10\ \mu\text{W}$ harvester by less than $2.0\%$ compared to non-contact electro-optical methods.
+* **Published Evidence:**
+  1. Torah, R., et al. (2008). "Development of a cantilever-based micro-generator for vibration energy harvesting." *Sensors and Actuators A: Physical*, 148(1), 283–288. DOI: `10.1016/j.sna.2008.07.037`
+  2. Arroyo, E., & Badel, A. (2011). "Electromagnetic vibration energy harvesting device optimization by considering the effect of the displacement limiter." *Journal of Intelligent Material Systems and Structures*, 22(13), 1489–1499. DOI: `10.1177/1045389X11411122`
+
+---
+
+## PART 2: Quantitative Evaluation & Disagreement with `FEASIBILITY.md`
+
+Following the formulation of independent hypotheses, Team 5 evaluated `FEASIBILITY.md` and identifies three critical areas of quantitative disagreement:
+
+### 1. Disagreement on Power Conversion Feasibility at Nanowatt/Microwatt Levels (Ref: FEASIBILITY.md §4.2)
+* **The Lead's Assertion:** `FEASIBILITY.md` assumes that small voltages ($\approx 50–100\text{ mV}$) generated by distributed small-mass oscillators can be conditioned using nano-power active rectifiers or synchronous CMOS boost converters with $>60\%$ efficiency.
+* **Team 5 Quantitative Refutation:**
+  - Modern low-power boost PMICs (e.g., TI BQ25504, Analog Devices LTC3108 / LTC3588-1) specify an operational quiescent current $I_q \ge 330\text{ nA}$ at $V_{bat} = 3.3\text{ V}$, representing a baseline static power overhead of $P_q = V \cdot I_q \approx 1.1\ \mu\text{W}$.
+  - For cold start, the LTC3108 requires a step-up transformer with $V_{in} \ge 20\text{ mV}$, but its insertion loss and core hysteresis losses at $f < 10\text{ Hz}$ drop end-to-end efficiency to $\eta \le 6–12\%$ for input powers $< 5\ \mu\text{W}$.
+  - If a $25\text{ g}$ sub-oscillator generates $V_{peak} \approx 60\text
+```
+
 ## Timeline
 
 - 2026-12-14T10:52:13Z: run state=in_review
+- 2026-12-14T14:40:21Z: run state=awaiting_approval

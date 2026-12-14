@@ -1,10 +1,10 @@
 # Team memory index
 
-Newest activity: 2026-12-14. 73 records over 5 days.
+Newest activity: 2026-12-14. 74 records over 5 days.
 
 | Day | Records active | Audit | Whole day |
 |---|---|---|---|
-| 2026-12-14 | 7 | [00-DAILY-AUDIT.md](2026-12-14/00-DAILY-AUDIT.md) | [ALL.md](2026-12-14/ALL.md) |
+| 2026-12-14 | 8 | [00-DAILY-AUDIT.md](2026-12-14/00-DAILY-AUDIT.md) | [ALL.md](2026-12-14/ALL.md) |
 | 2026-12-13 | 19 | [00-DAILY-AUDIT.md](2026-12-13/00-DAILY-AUDIT.md) | [ALL.md](2026-12-13/ALL.md) |
 | 2026-12-12 | 36 | [00-DAILY-AUDIT.md](2026-12-12/00-DAILY-AUDIT.md) | [ALL.md](2026-12-12/ALL.md) |
 | 2026-12-11 | 22 | [00-DAILY-AUDIT.md](2026-12-11/00-DAILY-AUDIT.md) | [ALL.md](2026-12-11/ALL.md) |
@@ -14,9 +14,10 @@ Newest activity: 2026-12-14. 73 records over 5 days.
 
 | Record | Type | Started | Title | Outcome |
 |---|---|---|---|---|
-| [work-56](2026-12-14/work-0056-ermha-team-6-vacuum-engineering-independent-hypo.md) | Work task | 2026-12-14 | ERMHA Team 6 (Vacuum engineering): independent hypotheses | open |
+| [work-58](2026-12-14/work-0058-ermha-team-8-energy-optimisation-independent-hyp.md) | Work task | 2026-12-14 | ERMHA Team 8 (Energy optimisation): independent hypotheses | open |
+| [work-56](2026-12-14/work-0056-ermha-team-6-vacuum-engineering-independent-hypo.md) | Work task | 2026-12-14 | ERMHA Team 6 (Vacuum engineering): independent hypotheses | awaiting_approval (final version by gemini-3.1-flash-lite-preview) |
 | [work-57](2026-12-14/work-0057-ermha-team-7-computational-simulation-independen.md) | Work task | 2026-12-14 | ERMHA Team 7 (Computational simulation): independent hypotheses | open |
-| [work-55](2026-12-14/work-0055-ermha-team-5-electrical-engineering-independent.md) | Work task | 2026-12-14 | ERMHA Team 5 (Electrical engineering): independent hypotheses | in_review |
+| [work-55](2026-12-14/work-0055-ermha-team-5-electrical-engineering-independent.md) | Work task | 2026-12-14 | ERMHA Team 5 (Electrical engineering): independent hypotheses | awaiting_approval (final version by gemini-3.8-flash) |
 | [work-54](2026-12-14/work-0054-ermha-team-4-resonance-and-frequency-analysis-in.md) | Work task | 2026-12-14 | ERMHA Team 4 (Resonance and frequency analysis): independent hypotheses | awaiting_approval (final version by gemini-3.7-flash) |
 | [work-53](2026-12-13/work-0053-ermha-team-3-mechanical-oscillation-independent.md) | Work task | 2026-12-13 | ERMHA Team 3 (Mechanical oscillation): independent hypotheses | awaiting_approval (final version by gemma-4-31b-it) |
 | [work-52](2026-12-13/work-0052-ermha-team-2-magnetic-materials-and-geometry-ind.md) | Work task | 2026-12-13 | ERMHA Team 2 (Magnetic materials and geometry): independent hypotheses | awaiting_approval (final version by gemini-3.8-flash) |

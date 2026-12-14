@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T10:55:20Z",
+ "updated": "2026-12-14T14:53:16Z",
  "probe": {
   "container": "ok",
   "hf-datasets": "ok",
@@ -76,7 +76,7 @@
   "tests": {
    "runs": 8,
    "last": "2026-12-14T05:39:12Z",
-   "hours_since": 5.3,
+   "hours_since": 9.2,
    "overall": [
     77.7,
     71.1,
@@ -95,11 +95,11 @@
   }
  },
  "research": {
-  "screened_total": 54,
-  "screened_24h": 0,
-  "best_24h": null,
+  "screened_total": 55,
+  "screened_24h": 1,
+  "best_24h": 5.0,
   "best_ever": 7.0,
-  "last": "2026-12-14T10:55:20Z",
+  "last": "2026-12-14T14:53:16Z",
   "topics": 56,
   "topics_grown": 0,
   "discoveries": 0
@@ -113,22 +113,20 @@
   "gpu_hours_left": 24.26,
   "gpu_refresh": "2026-12-12T00:00:00Z",
   "gpu_checked": "2026-12-11T04:18:16Z",
-  "storage_gb": 0.412,
+  "storage_gb": 0.43,
   "storage_safe_gb": 100,
-  "runner_minutes_month": 304.0,
-  "runner_runs_month": 27,
-  "runner_last": "2026-12-14T07:02:20Z",
+  "runner_minutes_month": 323.0,
+  "runner_runs_month": 28,
+  "runner_last": "2026-12-14T11:00:00Z",
   "runner_last_outcome": "ok"
  },
  "work": {
   "approved": 31,
-  "awaiting_approval": 18,
   "open": 7,
-  "in_review": 1
+  "awaiting_approval": 20
  },
  "problems": [
   "Add KAGGLE_API_TOKEN to GitHub",
-  "No teachers: daily lessons are skipped",
-  "The research scout screened nothing today"
+  "No teachers: daily lessons are skipped"
  ]
 }

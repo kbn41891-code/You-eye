@@ -54,7 +54,12 @@
    "by": "hive health check",
    "at": "2026-12-14T10:55:20Z",
    "key": "health:scout:idle",
-   "ledger_id": 1112
+   "ledger_id": 1112,
+   "resolved": {
+    "at": "2026-12-14T14:53:16Z",
+    "how": "checked by the runner: fixed",
+    "ledger_id": 1131
+   }
   }
  ],
  "state": {

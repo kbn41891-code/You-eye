@@ -18,6 +18,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-56](2026-12-14/work-0056-ermha-team-6-vacuum-engineering-independent-hypo.md) | ERMHA Team 6 (Vacuum engineering): independent hypotheses |
 | checker | [work-55](2026-12-14/work-0055-ermha-team-5-electrical-engineering-independent.md) | ERMHA Team 5 (Electrical engineering): independent hypotheses |
 | checker | [work-53](2026-12-13/work-0053-ermha-team-3-mechanical-oscillation-independent.md) | ERMHA Team 3 (Mechanical oscillation): independent hypotheses |
 | checker | [work-52](2026-12-13/work-0052-ermha-team-2-magnetic-materials-and-geometry-ind.md) | ERMHA Team 2 (Magnetic materials and geometry): independent hypotheses |
@@ -79,6 +80,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-56](2026-12-14/work-0056-ermha-team-6-vacuum-engineering-independent-hypo.md) | ERMHA Team 6 (Vacuum engineering): independent hypotheses |
 | checker | [work-55](2026-12-14/work-0055-ermha-team-5-electrical-engineering-independent.md) | ERMHA Team 5 (Electrical engineering): independent hypotheses |
 | peer reviewer | [work-54](2026-12-14/work-0054-ermha-team-4-resonance-and-frequency-analysis-in.md) | ERMHA Team 4 (Resonance and frequency analysis): independent hypotheses |
 | checker | [work-53](2026-12-13/work-0053-ermha-team-3-mechanical-oscillation-independent.md) | ERMHA Team 3 (Mechanical oscillation): independent hypotheses |
@@ -142,6 +144,9 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-56](2026-12-14/work-0056-ermha-team-6-vacuum-engineering-independent-hypo.md) | ERMHA Team 6 (Vacuum engineering): independent hypotheses |
+| wrote the final version | [work-56](2026-12-14/work-0056-ermha-team-6-vacuum-engineering-independent-hypo.md) | ERMHA Team 6 (Vacuum engineering): independent hypotheses |
+| open_floor | [work-55](2026-12-14/work-0055-ermha-team-5-electrical-engineering-independent.md) | ERMHA Team 5 (Electrical engineering): independent hypotheses |
 | checker | [work-54](2026-12-14/work-0054-ermha-team-4-resonance-and-frequency-analysis-in.md) | ERMHA Team 4 (Resonance and frequency analysis): independent hypotheses |
 | checker | [work-53](2026-12-13/work-0053-ermha-team-3-mechanical-oscillation-independent.md) | ERMHA Team 3 (Mechanical oscillation): independent hypotheses |
 | open_floor | [work-52](2026-12-13/work-0052-ermha-team-2-magnetic-materials-and-geometry-ind.md) | ERMHA Team 2 (Magnetic materials and geometry): independent hypotheses |
@@ -196,6 +201,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| open_floor | [work-56](2026-12-14/work-0056-ermha-team-6-vacuum-engineering-independent-hypo.md) | ERMHA Team 6 (Vacuum engineering): independent hypotheses |
 | checker | [work-54](2026-12-14/work-0054-ermha-team-4-resonance-and-frequency-analysis-in.md) | ERMHA Team 4 (Resonance and frequency analysis): independent hypotheses |
 | open_floor | [work-53](2026-12-13/work-0053-ermha-team-3-mechanical-oscillation-independent.md) | ERMHA Team 3 (Mechanical oscillation): independent hypotheses |
 | open_floor | [work-50](2026-12-13/work-0050-qer-x-materials-quartz-pzt-pvdf-magnetostrictive.md) | QER-X materials: quartz, PZT, PVDF, magnetostrictives and composites compared for harvesting |
@@ -276,6 +282,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-56](2026-12-14/work-0056-ermha-team-6-vacuum-engineering-independent-hypo.md) | ERMHA Team 6 (Vacuum engineering): independent hypotheses |
 | worker (individual) | [work-55](2026-12-14/work-0055-ermha-team-5-electrical-engineering-independent.md) | ERMHA Team 5 (Electrical engineering): independent hypotheses |
 | author (individual) | [work-55](2026-12-14/work-0055-ermha-team-5-electrical-engineering-independent.md) | ERMHA Team 5 (Electrical engineering): independent hypotheses |
 | worker (individual) | [work-53](2026-12-13/work-0053-ermha-team-3-mechanical-oscillation-independent.md) | ERMHA Team 3 (Mechanical oscillation): independent hypotheses |
@@ -329,7 +336,9 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-56](2026-12-14/work-0056-ermha-team-6-vacuum-engineering-independent-hypo.md) | ERMHA Team 6 (Vacuum engineering): independent hypotheses |
 | checker | [work-55](2026-12-14/work-0055-ermha-team-5-electrical-engineering-independent.md) | ERMHA Team 5 (Electrical engineering): independent hypotheses |
+| wrote the final version | [work-55](2026-12-14/work-0055-ermha-team-5-electrical-engineering-independent.md) | ERMHA Team 5 (Electrical engineering): independent hypotheses |
 | checker | [work-53](2026-12-13/work-0053-ermha-team-3-mechanical-oscillation-independent.md) | ERMHA Team 3 (Mechanical oscillation): independent hypotheses |
 | checker | [work-52](2026-12-13/work-0052-ermha-team-2-magnetic-materials-and-geometry-ind.md) | ERMHA Team 2 (Magnetic materials and geometry): independent hypotheses |
 | wrote the final version | [work-52](2026-12-13/work-0052-ermha-team-2-magnetic-materials-and-geometry-ind.md) | ERMHA Team 2 (Magnetic materials and geometry): independent hypotheses |
@@ -406,6 +415,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-56](2026-12-14/work-0056-ermha-team-6-vacuum-engineering-independent-hypo.md) | ERMHA Team 6 (Vacuum engineering): independent hypotheses |
+| author (individual) | [work-56](2026-12-14/work-0056-ermha-team-6-vacuum-engineering-independent-hypo.md) | ERMHA Team 6 (Vacuum engineering): independent hypotheses |
 | peer reviewer | [work-55](2026-12-14/work-0055-ermha-team-5-electrical-engineering-independent.md) | ERMHA Team 5 (Electrical engineering): independent hypotheses |
 | worker (individual) | [work-54](2026-12-14/work-0054-ermha-team-4-resonance-and-frequency-analysis-in.md) | ERMHA Team 4 (Resonance and frequency analysis): independent hypotheses |
 | worker (individual) | [work-53](2026-12-13/work-0053-ermha-team-3-mechanical-oscillation-independent.md) | ERMHA Team 3 (Mechanical oscillation): independent hypotheses |
@@ -480,6 +491,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-56](2026-12-14/work-0056-ermha-team-6-vacuum-engineering-independent-hypo.md) | ERMHA Team 6 (Vacuum engineering): independent hypotheses |
 | checker | [work-55](2026-12-14/work-0055-ermha-team-5-electrical-engineering-independent.md) | ERMHA Team 5 (Electrical engineering): independent hypotheses |
 | peer reviewer | [work-54](2026-12-14/work-0054-ermha-team-4-resonance-and-frequency-analysis-in.md) | ERMHA Team 4 (Resonance and frequency analysis): independent hypotheses |
 | peer reviewer | [work-53](2026-12-13/work-0053-ermha-team-3-mechanical-oscillation-independent.md) | ERMHA Team 3 (Mechanical oscillation): independent hypotheses |
@@ -635,6 +647,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-56](2026-12-14/work-0056-ermha-team-6-vacuum-engineering-independent-hypo.md) | ERMHA Team 6 (Vacuum engineering): independent hypotheses |
 | peer reviewer | [work-55](2026-12-14/work-0055-ermha-team-5-electrical-engineering-independent.md) | ERMHA Team 5 (Electrical engineering): independent hypotheses |
 | worker (individual) | [work-54](2026-12-14/work-0054-ermha-team-4-resonance-and-frequency-analysis-in.md) | ERMHA Team 4 (Resonance and frequency analysis): independent hypotheses |
 | author (individual) | [work-54](2026-12-14/work-0054-ermha-team-4-resonance-and-frequency-analysis-in.md) | ERMHA Team 4 (Resonance and frequency analysis): independent hypotheses |
@@ -760,6 +773,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| asked for this task | [work-58](2026-12-14/work-0058-ermha-team-8-energy-optimisation-independent-hyp.md) | ERMHA Team 8 (Energy optimisation): independent hypotheses |
 | asked for this task | [work-56](2026-12-14/work-0056-ermha-team-6-vacuum-engineering-independent-hypo.md) | ERMHA Team 6 (Vacuum engineering): independent hypotheses |
 | asked for this task | [work-57](2026-12-14/work-0057-ermha-team-7-computational-simulation-independen.md) | ERMHA Team 7 (Computational simulation): independent hypotheses |
 | asked for this task | [work-55](2026-12-14/work-0055-ermha-team-5-electrical-engineering-independent.md) | ERMHA Team 5 (Electrical engineering): independent hypotheses |

@@ -9,6 +9,7 @@ Active: 56 · Resting: 0
 | perovskite solar cell efficiency | seed | active | 1 | 7 | 7.0 | 0 | 2026-12-12 |  |
 | solid-state battery electrolyte | seed | active | 1 | 10 | 7.0 | 0 | 2026-12-12 |  |
 | catalyst for green hydrogen electrolysis | seed | active | 1 | 1 | 6.0 | 0 | 2026-12-12 |  |
+| gene therapy delivery | seed | active | 1 | 1 | 6.0 | 0 | 2026-12-12 |  |
 | nuclear fusion plasma confinement | seed | active | 1 | 9 | 6.0 | 0 | 2026-12-12 |  |
 | room-temperature superconductor | seed | active | 1 | 3 | 6.0 | 0 | 2026-12-12 |  |
 | carbon capture sorbent | seed | active | 1 | 8 | 5.0 | 0 | 2026-12-12 |  |
@@ -34,7 +35,6 @@ Active: 56 · Resting: 0
 | exoplanet atmosphere biosignature | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 4 |
 | fast radio burst origin | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 4 |
 | frequency tuning energy harvester | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's QER-X Stage 2 directive: literature monitoring |
-| gene therapy delivery | seed | active | 0 | 0 | - | 0 | 2026-12-12 |  |
 | gravitational wave astronomy | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 4 |
 | high-entropy alloy | seed | active | 0 | 0 | - | 0 | 2026-12-12 |  |
 | hybrid piezoelectric electromagnetic energy harvester | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's QER-X Stage 2 directive: literature monitoring |
