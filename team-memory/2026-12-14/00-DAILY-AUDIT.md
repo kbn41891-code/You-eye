@@ -1,27 +1,27 @@
 # Daily audit: 2026-12-14
 
-Records active this day: **9** (started this day: 6)
+Records active this day: **10** (started this day: 7)
 
 | Type | Count |
 |---|---|
-| Work task | 9 |
+| Work task | 10 |
 
 ## Who did what
 
 | Member | Roles (number of records) |
 |---|---|
-| gemini-3-flash-preview | checker: 6; wrote the final version: 1 |
+| gemini-3-flash-preview | checker: 7; wrote the final version: 1 |
 | gemini-3.1-flash-lite | checker: 6; peer reviewer: 1 |
 | gemini-3.1-flash-lite-preview | checker: 4; open_floor: 3; wrote the final version: 1 |
 | gemini-3.5-flash | checker: 1; open_floor: 3 |
 | gemini-3.5-flash-lite | checker: 1 |
-| gemini-3.6-flash | author (individual): 3; worker (individual): 6 |
+| gemini-3.6-flash | author (individual): 4; worker (individual): 7 |
 | gemini-3.7-flash | checker: 1; wrote the final version: 1 |
 | gemini-3.8-flash | checker: 6; wrote the final version: 3 |
-| gemma-4-31b-it | author (individual): 3; peer reviewer: 3; worker (individual): 4; wrote the final version: 1 |
-| groq:openai/gpt-oss-120b | checker: 3; peer reviewer: 4 |
-| openrouter:nvidia/nemotron-3-ultra-550b-a55b:free | author (individual): 1; peer reviewer: 6; worker (individual): 1 |
-| the work feeder (hive) | asked for this task: 9 |
+| gemma-4-31b-it | author (individual): 3; peer reviewer: 4; worker (individual): 4; wrote the final version: 1 |
+| groq:openai/gpt-oss-120b | checker: 4; peer reviewer: 4 |
+| openrouter:nvidia/nemotron-3-ultra-550b-a55b:free | author (individual): 1; peer reviewer: 7; worker (individual): 1 |
+| the work feeder (hive) | asked for this task: 10 |
 
 ## Every record active this day
 
@@ -34,5 +34,6 @@ Records active this day: **9** (started this day: 6)
 | 5 | work-55 | Work task | ERMHA Team 5 (Electrical engineering): independent hypotheses | awaiting_approval (final version by gemini-3.8-flash) | [work-0055-ermha-team-5-electrical-engineering-independent.md](work-0055-ermha-team-5-electrical-engineering-independent.md) |
 | 6 | work-56 | Work task | ERMHA Team 6 (Vacuum engineering): independent hypotheses | awaiting_approval (final version by gemini-3.1-flash-lite-preview) | [work-0056-ermha-team-6-vacuum-engineering-independent-hypo.md](work-0056-ermha-team-6-vacuum-engineering-independent-hypo.md) |
 | 7 | work-57 | Work task | ERMHA Team 7 (Computational simulation): independent hypotheses | awaiting_approval (final version by gemini-3.8-flash) | [work-0057-ermha-team-7-computational-simulation-independen.md](work-0057-ermha-team-7-computational-simulation-independen.md) |
-| 8 | work-58 | Work task | ERMHA Team 8 (Energy optimisation): independent hypotheses | open | [work-0058-ermha-team-8-energy-optimisation-independent-hyp.md](work-0058-ermha-team-8-energy-optimisation-independent-hyp.md) |
+| 8 | work-58 | Work task | ERMHA Team 8 (Energy optimisation): independent hypotheses | in_review | [work-0058-ermha-team-8-energy-optimisation-independent-hyp.md](work-0058-ermha-team-8-energy-optimisation-independent-hyp.md) |
 | 9 | work-59 | Work task | ERMHA Team 9 (Experimental validation): independent hypotheses | open | [work-0059-ermha-team-9-experimental-validation-independent.md](work-0059-ermha-team-9-experimental-validation-independent.md) |
+| 10 | work-60 | Work task | Hybrid atmospheric + Tesla-style system: try to break the first pass | open | [work-0060-hybrid-atmospheric-tesla-style-system-try-to-bre.md](work-0060-hybrid-atmospheric-tesla-style-system-try-to-bre.md) |

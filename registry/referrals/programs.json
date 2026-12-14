@@ -1,5 +1,5 @@
 {
- "discovered": 1797198275.8511057,
+ "discovered": 1797284719.8131232,
  "programs": [
   {
    "bonus": "free credits for both (invite link); amounts not published by Manus",
@@ -89,7 +89,7 @@
   },
   {
    "bonus": "$15 credit for each after the invited user becomes a paid subscriber",
-   "checked": 1797271451.5023754,
+   "checked": 1797284719.8131232,
    "found": 1797000003.6033335,
    "found_by": "hive search: referral program you and your friend both get free credits",
    "name": "Figma",
@@ -197,7 +197,32 @@
    "status": "rejected",
    "terms_url": "https://www.gemini.com/legal/gemini-referral-rewards-program-terms",
    "why": "the quoted sentence does not say both people get a bonus"
+  },
+  {
+   "bonus": "Each user receives 1,500 AI credits when the invited person signs up and completes onboarding, with no purchase required.",
+   "checked": 1797284719.8131232,
+   "found": 1797284719.8131232,
+   "found_by": "hive search: AI tool referral both get free credits official terms",
+   "name": "Draftl",
+   "quote": "You both get 1,500 credits.",
+   "site": "draftl.com",
+   "status": "rejected",
+   "terms_url": "https://draftl.com/referrals",
+   "why": "the quoted sentence does not say both people get a bonus"
+  },
+  {
+   "bonus": "Both the referrer and the new user earn free credits after the invited user creates an account.",
+   "checked": 1797284719.8131232,
+   "found": 1797284719.8131232,
+   "found_by": "hive search: AI tool referral both get free credits official terms",
+   "free_signup": "not stated on the terms page",
+   "name": "MiniToolAI",
+   "quote": "both of you will get free credits.",
+   "site": "minitoolai.com",
+   "status": "confirmed",
+   "terms_url": "https://minitoolai.com/ru/referral",
+   "why": "sentence found on the official terms page"
   }
  ],
- "round": 6
+ "round": 7
 }

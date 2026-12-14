@@ -18,6 +18,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-58](2026-12-14/work-0058-ermha-team-8-energy-optimisation-independent-hyp.md) | ERMHA Team 8 (Energy optimisation): independent hypotheses |
 | checker | [work-56](2026-12-14/work-0056-ermha-team-6-vacuum-engineering-independent-hypo.md) | ERMHA Team 6 (Vacuum engineering): independent hypotheses |
 | checker | [work-57](2026-12-14/work-0057-ermha-team-7-computational-simulation-independen.md) | ERMHA Team 7 (Computational simulation): independent hypotheses |
 | checker | [work-55](2026-12-14/work-0055-ermha-team-5-electrical-engineering-independent.md) | ERMHA Team 5 (Electrical engineering): independent hypotheses |
@@ -286,6 +287,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-58](2026-12-14/work-0058-ermha-team-8-energy-optimisation-independent-hyp.md) | ERMHA Team 8 (Energy optimisation): independent hypotheses |
+| author (individual) | [work-58](2026-12-14/work-0058-ermha-team-8-energy-optimisation-independent-hyp.md) | ERMHA Team 8 (Energy optimisation): independent hypotheses |
 | worker (individual) | [work-56](2026-12-14/work-0056-ermha-team-6-vacuum-engineering-independent-hypo.md) | ERMHA Team 6 (Vacuum engineering): independent hypotheses |
 | worker (individual) | [work-57](2026-12-14/work-0057-ermha-team-7-computational-simulation-independen.md) | ERMHA Team 7 (Computational simulation): independent hypotheses |
 | worker (individual) | [work-55](2026-12-14/work-0055-ermha-team-5-electrical-engineering-independent.md) | ERMHA Team 5 (Electrical engineering): independent hypotheses |
@@ -422,6 +425,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-58](2026-12-14/work-0058-ermha-team-8-energy-optimisation-independent-hyp.md) | ERMHA Team 8 (Energy optimisation): independent hypotheses |
 | worker (individual) | [work-56](2026-12-14/work-0056-ermha-team-6-vacuum-engineering-independent-hypo.md) | ERMHA Team 6 (Vacuum engineering): independent hypotheses |
 | author (individual) | [work-56](2026-12-14/work-0056-ermha-team-6-vacuum-engineering-independent-hypo.md) | ERMHA Team 6 (Vacuum engineering): independent hypotheses |
 | worker (individual) | [work-57](2026-12-14/work-0057-ermha-team-7-computational-simulation-independen.md) | ERMHA Team 7 (Computational simulation): independent hypotheses |
@@ -500,6 +504,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-58](2026-12-14/work-0058-ermha-team-8-energy-optimisation-independent-hyp.md) | ERMHA Team 8 (Energy optimisation): independent hypotheses |
 | peer reviewer | [work-56](2026-12-14/work-0056-ermha-team-6-vacuum-engineering-independent-hypo.md) | ERMHA Team 6 (Vacuum engineering): independent hypotheses |
 | peer reviewer | [work-57](2026-12-14/work-0057-ermha-team-7-computational-simulation-independen.md) | ERMHA Team 7 (Computational simulation): independent hypotheses |
 | checker | [work-55](2026-12-14/work-0055-ermha-team-5-electrical-engineering-independent.md) | ERMHA Team 5 (Electrical engineering): independent hypotheses |
@@ -657,6 +662,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-58](2026-12-14/work-0058-ermha-team-8-energy-optimisation-independent-hyp.md) | ERMHA Team 8 (Energy optimisation): independent hypotheses |
 | peer reviewer | [work-56](2026-12-14/work-0056-ermha-team-6-vacuum-engineering-independent-hypo.md) | ERMHA Team 6 (Vacuum engineering): independent hypotheses |
 | peer reviewer | [work-57](2026-12-14/work-0057-ermha-team-7-computational-simulation-independen.md) | ERMHA Team 7 (Computational simulation): independent hypotheses |
 | peer reviewer | [work-55](2026-12-14/work-0055-ermha-team-5-electrical-engineering-independent.md) | ERMHA Team 5 (Electrical engineering): independent hypotheses |
@@ -784,6 +790,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| asked for this task | [work-60](2026-12-14/work-0060-hybrid-atmospheric-tesla-style-system-try-to-bre.md) | Hybrid atmospheric + Tesla-style system: try to break the first pass |
 | asked for this task | [work-59](2026-12-14/work-0059-ermha-team-9-experimental-validation-independent.md) | ERMHA Team 9 (Experimental validation): independent hypotheses |
 | asked for this task | [work-58](2026-12-14/work-0058-ermha-team-8-energy-optimisation-independent-hyp.md) | ERMHA Team 8 (Energy optimisation): independent hypotheses |
 | asked for this task | [work-56](2026-12-14/work-0056-ermha-team-6-vacuum-engineering-independent-hypo.md) | ERMHA Team 6 (Vacuum engineering): independent hypotheses |

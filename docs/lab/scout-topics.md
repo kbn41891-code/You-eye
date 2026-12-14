@@ -13,6 +13,7 @@ Active: 56 · Resting: 0
 | nuclear fusion plasma confinement | seed | active | 1 | 9 | 6.0 | 0 | 2026-12-12 |  |
 | room-temperature superconductor | seed | active | 1 | 3 | 6.0 | 0 | 2026-12-12 |  |
 | carbon capture sorbent | seed | active | 1 | 8 | 5.0 | 0 | 2026-12-12 |  |
+| high-entropy alloy | seed | active | 1 | 2 | 5.0 | 0 | 2026-12-12 |  |
 | metamaterial | seed | active | 1 | 1 | 5.0 | 0 | 2026-12-12 |  |
 | neuromorphic computing hardware | seed | active | 1 | 1 | 5.0 | 0 | 2026-12-12 |  |
 | quantum error correction threshold | seed | active | 1 | 2 | 5.0 | 0 | 2026-12-12 |  |
@@ -37,7 +38,6 @@ Active: 56 · Resting: 0
 | fast radio burst origin | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 4 |
 | frequency tuning energy harvester | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's QER-X Stage 2 directive: literature monitoring |
 | gravitational wave astronomy | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 4 |
-| high-entropy alloy | seed | active | 0 | 0 | - | 0 | 2026-12-12 |  |
 | hybrid piezoelectric electromagnetic energy harvester | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's QER-X Stage 2 directive: literature monitoring |
 | internal resonance vibration energy harvesting | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's research project: multi-resonant energy recovery |
 | lithium extraction from brine | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 3 |

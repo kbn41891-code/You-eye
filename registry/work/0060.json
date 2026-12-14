@@ -1,0 +1,16 @@
+{
+ "id": 60,
+ "title": "Hybrid atmospheric + Tesla-style system: try to break the first pass",
+ "brief": "Creator's request verbatim in docs/lab/research/hybrid-atmospheric/REQUEST.md; first pass in README.md beside it, models lab/hybrid_atmos/model.py, raw numbers results/first-pass.json. Try to break it: (1) check every number labelled [unverified] (ionosphere potential about 250 kV, ion production about 10 pairs per cm^3 per s, capacitor self-discharge times, insulator surface leakage) against published sources with DOIs; (2) test the collector formula P = (E h)^2 sigma C / (4 eps0) against measured currents from real elevated collectors, kites, balloons or point-discharge experiments; (3) say what the lumped circuit model leaves out (ground-wave propagation, corona, space charge near the ground, wind) and whether any of it could change the conclusions; (4) find what Tesla's own patents and measurements actually claim for the receiving station, and whether any measurement since has shown more received power than the transmitter supplied. Energy supplied by the transmitter is never harvested atmospheric energy. Judged on: specific, checkable objections with numbers and DOIs.",
+ "division": "reasoning",
+ "files": [],
+ "state": "open",
+ "added_by": "hive:feeder",
+ "created": "2026-12-14T21:45:19Z",
+ "attempts": [],
+ "reviews": [],
+ "history": [],
+ "ledger_id": 1164,
+ "priority": 7,
+ "source": "backlog:hybrid-atmos-critique"
+}
