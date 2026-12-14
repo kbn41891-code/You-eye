@@ -6,8 +6,8 @@
  },
  "groq:openai/gpt-oss-120b": {
   "request_tokens": 8000,
-  "requests_per_day": 1000,
-  "source": "learned from a refusal 2026-12-12 18:17 UTC: {\"error\":{\"message\":\"Request too large for model `openai/gpt-oss-120b` in organization `org_01m9cnhcwdehtac5s7mydebczb` service tier `on_demand` on tokens per m"
+  "requests_per_day": 100,
+  "source": "measured from the provider's rate-limit headers 2026-12-14 10:53 UTC"
  },
  "groq:openai/gpt-oss-20b": {
   "request_tokens": 8000,

@@ -45,6 +45,16 @@
    "at": "2026-12-12T20:26:50Z",
    "key": "health:train:no-teachers",
    "ledger_id": 817
+  },
+  {
+   "id": "H1c2f07b8",
+   "kind": "problem",
+   "title": "The research scout screened nothing today",
+   "summary": "No paper screened in 24 hours (last: 2026-12-14T10:55:20Z). Usually every free screener is out of quota or the runner had no time left.",
+   "by": "hive health check",
+   "at": "2026-12-14T10:55:20Z",
+   "key": "health:scout:idle",
+   "ledger_id": 1112
   }
  ],
  "state": {

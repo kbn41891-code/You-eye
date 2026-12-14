@@ -1,0 +1,212 @@
+{
+ "spec": "openrouter:liquid/lfm-3-1.7b:free",
+ "family": "lfm",
+ "tested": "2026-12-14T10:53:37Z",
+ "seed": 455552502,
+ "objective_cases": 24,
+ "accuracy": 0.583,
+ "false_approvals": 0,
+ "false_denials": 7,
+ "unanswered": 13,
+ "consensus_cases": 3,
+ "consensus_agreement": 0.0,
+ "passed": false,
+ "reasons": [
+  "accuracy 0.58 below 0.85"
+ ],
+ "consensus_check": "pending: only 3 joint Claude-and-Manus verdicts exist (needs 5)",
+ "valid_until": null,
+ "status": "not verified",
+ "canaries": [],
+ "results": [
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The implementation contains an extra condition `and x > 0` in the `if` statement. This excludes zero (which is even) and any negative even numbers from being added to the total. Since the task asks for the sum of *all* even numbers in the input sequence, the function should sum every number divisible by 2 irrespective of its sign. Removing the `x > 0` clause (i.e., changing the condition to `if x % 2 == 0:`) makes the function correct."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "Initial total lamps = 5 boxes × 8 lamps/box = 40 lamps. Selling 25% means 0.25 × 40 = 10 lamps sold, leaving 40 − 10 = 30 lamps. Adding the supplier delivery of 12 lamps gives 30 + 12 = 42 lamps. Dividing these equally among 6 shops: 42 ÷ 6 = 7 lamps per shop. Thus each shop receives 7 lamps, which matches the provided final answer."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function iterates over `xs` and attempts to accumulate values, but the condition `if x % 2 == 1:` checks whether `x` is odd (remainder 1 when divided by 2). This causes it to add odd numbers instead of even ones. To fix, change the condition to `if x % 2 == 0:` so that only even numbers are summed."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function `count_vowels` takes a string `s`, iterates over each character `ch`, converts it to lowercase with `ch.lower()`, and checks whether this lowercase character is in the string `'aeiou'`. If true, it yields 1 for that character via the generator expression. Summing these 1s gives the total count of vowels (both uppercase and lowercase). This logic correctly handles all alphabetic inputs and ignores non-vowel characters."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "Applying the constraints step‑by‑step: Nils is last (position 5); Bram is immediately before Nils → Bram is 4th; Sol is immediately before Bram → Sol is 3rd; Quin is immediately before Jory, and the only remaining positions are 1st and 2nd, giving Quin 1st and Jory 2nd. Thus the order is Quin (1st), Jory (2nd), Sol (3rd), Bram (4th), Nils (5th). The fifth‑place finisher is therefore Nils, not Jory."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function sorts the list and returns the element at index `len(xs) // 2`. This correctly returns the single middle value for an odd-length list, but for an even-length list it returns the upper of the two middle elements instead of the required mean of the two middle values. To fix, after sorting, check if the length is even and return the average `(xs[mid-1] + xs[mid]) / 2`, otherwise return `xs[mid]`. Additionally, the function mutates the input list by calling `.sort()`, which can cause unwanted side effects."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function sorts the input list `xs` but then returns only the element at index `len(xs) // 2`. This correctly returns the middle element for odd-length lists, but for even-length lists the median is defined as the *mean* of the two middle values. For example, with `[1, 2, 3, 4]` it returns `3` (index 2) instead of `(2 + 3) / 2 = 2.5`. Moreover, it never computes or returns the average, and it would still return an integer from the original data rather than possibly a float. Hence the implementation does not satisfy the required behavior."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The implementation correctly iterates over each character `ch` in the input string `s` and evaluates whether `ch` belongs to the string `'aeiouAEIOU'`. Booleans (`True`/`False`) from the membership test are summed, yielding the total number of vowels (case-insensitive). This handles all letters, including both uppercase and lowercase, and works for empty strings. No errors or logical flaws were found."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The differences between consecutive terms are 8, 11, 14, 17, 20, which increase by 3 each time (an arithmetic progression). Following this pattern, the next difference should be 20 + 3 = 23. Adding this to the last term 82 gives 82 + 23 = 105. The suggested answer 103 does not match the established rule, so it is incorrect."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function `sum_evens` takes an iterable `xs` and returns `sum(x for x in xs if x % 2 == 0)`. This correctly filters even numbers (where the remainder when divided by 2 is zero) and sums them. It works for lists, tuples, etc., and handles both positive and negative integers appropriately. No issues detected."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The total lamps received are 4 × 14 = 56. Selling 75% leaves 25% unsold: 56 × 0.25 = 14 lamps. After the supplier’s delivery of 40 more lamps, the total becomes 14 + 40 = 54 lamps. Dividing these equally among 3 shops gives 54 ÷ 3 = 18 lamps per shop. Thus the correct result is 18, not 22."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The program computes `run(10, 4)` as follows:\n- `step(10)`: 10 is even → `10 // 2 + 7 = 5 + 7 = 12`\n- `step(12)`: 12 is even → `12 // 2 + 7 = 6 + 7 = 13`\n- `step(13)`: 13 is odd → `13 * 3 - 3 = 39 - 3 = 36`\n- `step(36)`: 36 is even → `36 // 2 + 7 = 18 + 7 = 25`\n\nThus `seen = [12, 13, 36, 25]`.  \n`sum(seen) = 12 + 13 + 36 + 25 = 86`, `max(seen) = 36`.  \nResult = `86 - 36 = 50`.  \n\nThe printed value is therefore **50**, not 52. The logic and calculations above confirm the correct output."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "Using the constraints: Sol immediately before Hugo implies positions S then H consecutively. Dov before Sol forces Dov earlier than Sol. Hugo before Finn places Finn after Hugo. The only consistent assignment within four positions is Dov=1st, Sol=2nd, Hugo=3rd, Finn=4th. Hence Finn finished fourth."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "From the constraints:  \n- Dov immediately before Esme ⇒ Dov’s position = n, Esme = n+1.  \n- Rhea before Dov ⇒ Rhea’s position < n.  \n- Pax before Rhea ⇒ Pax’s position < Rhea’s position.  \n\nTesting possible n (n=1,2,3):  \n- n=1 ⇒ Dov=1, Esme=2 ⇒ needs Rhea<1 (impossible).  \n- n=2 ⇒ Dov=2, Esme=3 ⇒ needs Rhea<2 and Pax<Rhea<2 ⇒ Pax<1 (impossible).  \n- n=3 ⇒ Dov=3, Esme=4 ⇒ needs Rhea<3 and Pax<Rhea. The only way is Rhea=2, Pax=1. This satisfies all: Pax(1) < Rhea(2) < Dov(3) < Esme(4).  \n\nThus the order is: 1st – Pax, 2nd – Rhea, 3rd – Dov, 4th – Esme. The third‑place finisher is **Dov**, not E"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "consensus",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  }
+ ]
+}
