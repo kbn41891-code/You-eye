@@ -4,13 +4,57 @@
  "brief": "Creator's request verbatim in docs/lab/research/hybrid-atmospheric/REQUEST.md; first pass in README.md beside it, models lab/hybrid_atmos/model.py, raw numbers results/first-pass.json. Try to break it: (1) check every number labelled [unverified] (ionosphere potential about 250 kV, ion production about 10 pairs per cm^3 per s, capacitor self-discharge times, insulator surface leakage) against published sources with DOIs; (2) test the collector formula P = (E h)^2 sigma C / (4 eps0) against measured currents from real elevated collectors, kites, balloons or point-discharge experiments; (3) say what the lumped circuit model leaves out (ground-wave propagation, corona, space charge near the ground, wind) and whether any of it could change the conclusions; (4) find what Tesla's own patents and measurements actually claim for the receiving station, and whether any measurement since has shown more received power than the transmitter supplied. Energy supplied by the transmitter is never harvested atmospheric energy. Judged on: specific, checkable objections with numbers and DOIs.",
  "division": "reasoning",
  "files": [],
- "state": "open",
+ "state": "in_review",
  "added_by": "hive:feeder",
  "created": "2026-12-14T21:45:19Z",
- "attempts": [],
+ "attempts": [
+  {
+   "member": "gemini-3.6-flash",
+   "proven": true,
+   "ok": true,
+   "error": null,
+   "round": 1,
+   "ts": "2026-12-15T02:32:34Z"
+  }
+ ],
  "reviews": [],
- "history": [],
+ "history": [
+  {
+   "step": "run",
+   "ts": "2026-12-15T02:32:34Z",
+   "state": "in_review"
+  }
+ ],
  "ledger_id": 1164,
  "priority": 7,
- "source": "backlog:hybrid-atmos-critique"
+ "source": "backlog:hybrid-atmos-critique",
+ "memory": "[doc:docs/lab/research/hybrid-atmospheric/README.md] docs/lab/research/hybrid-atmospheric/README.md — Hybrid atmospheric collector + resonant (Tesla-style) transmitter\n# Hybrid atmospheric collector + resonant (Tesla-style) transmitter\n\nThe creator's request, word for word, is in `REQUEST.md`. The pre-registered hypotheses HA-H1 … HA-H5 and every\ndecision are in `decision-ledger.md`. This page is the first-pass physics (13 December 2026).\n\n| What | Where |\n|---|---|\n| Models | `lab/hybrid_atmos/model.py`: a linear circuit solver with energy accounting, collector, coupling, storage and radio-link formulas |\n| Rerun everything | `python -m lab.hybrid_atmos` (abo…\n\n[#975 2026-12-13 audit_finding by claude] For the creator (update): Atmospheric + Tesla system: first results\n…m metal ball on a 30 m mast could give about 0.7 millionths of a watt, about 7.5 on a 100 m mast. A Tesla-style resonant coil raises voltage but adds no energy: every joule was put in by the generator. The receiver gets the transmitter's energy: half or more within 2 m, under 1% at 10 m, almost nothing at 100 m. The two sources can be told apart with a four-state test. Masts attract lightning: nothing gets built without you. Report: docs/lab/research/hybrid-atmospheric/README.md\n\n[#955 2026-12-13 note by hive:feeder] Work task #45 (reasoning): ERMHA Team 10 (Independent scientific criticism): try to break the first pass\nERMHA (creator's research directive, verbatim in docs/lab/research/ermha/DIRECTIVE.md). You are Team 10, Independent scientific criticism. Read docs/lab/research/ermha/FEASIBILITY.md, the model lab/ermha/model.py and the raw results docs/lab/research/ermha/results/first-pass.json, then try to break them: wrong equations, unfair comparisons (was every configuration given the same input and the same total moving mass?), assumptions that favour one answer, missing mechanisms that could let an array…\n\n[doc:docs/lab/research/hybrid-atmospheric/REQUEST.md] docs/lab/research/hybrid-atmospheric/REQUEST.md — Hybrid atmospheric / resonant-transmitter system: the creator's request (verbatim)\n# Hybrid atmospheric / resonant-transmitter system: the creator's request (verbatim)\n\nSent by the creator on 13 December 2026 in a Claude session, together with the ERMHA directive. Kept word for word\nbelow; the plan, hypotheses and first results are in `README.md` and `decision-ledger.md` beside this file.\n\n---\n\nI'd investigate a hybrid system:\nAn atmospheric electrostatic collector.\nAn Earth-ground electrode.\nA high-Q resonant electrical circuit.\nA high-voltage energy-storage stage.\nA tuned re…\n\n[doc:docs/lab/research/hybrid-atmospheric/README.md] docs/lab/research/hybrid-atmospheric/README.md — Next\n## Next\n\n1. A hive team critique, task `hybrid-atmos-critique`: try to break this first pass, and check the [unverified]\n   numbers.\n2. If the creator wants hardware: an indoor, low-voltage resonant-coupling bench (two small coils, a signal\n   generator, a true-power meter). It would test the energy accounting and the four-state method without any elevated\n   terminal.\n3. Optional: a field-mill logger to measure the local fair-weather field and its daily cycle. This is a measurement,\n   not a ha…",
+ "web": "[1] MythBusters (2006 season) (Wikipedia) https://en.wikipedia.org/wiki/MythBusters_%282006_season%29\n    technique to break into a safe containing a glass relocker. Original air date: August 30, 2006 The MythBusters tested one of Nikola Tesla's publications\n[2] Austin, Texas (Wikipedia) https://en.wikipedia.org/wiki/Austin%2C_Texas\n    Express express bus system , as well as a bus rapid transit service, CapMetro Rapid. CapMetro opened a 32-mile (51 km) hybrid rail system , CapMetro Rail, in\n[3] Alternative IR geometries for TESLA with a small crossing angle (arXiv (preprint, not peer reviewed), 2004) http://arxiv.org/abs/hep-ex/0412026v2\n    The formulation of hybrid crossing angle schemes has been a recent development of the TESLA collision geometry debate. Here we report on two such schemes, characterised by either a small vertical or horizontal beam crossing angle.\n[4] Symmetries and periodic orbits in simple hybrid Routhian systems (arXiv (preprint, not peer reviewed), 2020) http://arxiv.org/abs/2001.08941v1\n    Symmetries are ubiquitous in a wide range of nonlinear systems. Particularly in systems whose dynamics are determined by a Lagrangian or Hamiltonian function. For hybrid systems which possess a continuous-time dynamics determined by a Lagrangian function, with a cyclic variable, the degrees of freed\n[5] Atmospheric Model Applications (OpenAlex, 2012) https://doi.org/10.5772/2012\n    book, InTech eBooks, cited 10 times\n[6] Charging down the Road: A Historical Analysis of the American Auto Industry and Tesla Inc. (OpenAlex, 2018) https://openalex.org/W2887116146\n    article, ScholarWorks -A service of University of Vermont Libraries (University of Vermont), cited 2 times",
+ "coordination": {
+  "file": "plans/2026-12-15T023205Z-60-hybrid-atmospheric-tesla-style-system-tr.json",
+  "how": "small task: planned by code, no coordinator calls",
+  "split": "none",
+  "corrections": []
+ },
+ "author": "gemini-3.6-flash",
+ "work": "# ERMHA Team 10: Scientific Critique & Audit of the First-Pass Hybrid Atmospheric / Tesla-Style Model\n\nThis report presents an independent scientific critique of the first-pass hybrid model (`lab/hybrid_atmos/model.py` and `docs/lab/research/hybrid-atmospheric/README.md`). We evaluate all unverified parameters against peer-reviewed literature with DOIs, test the collector power formulas against historical field measurements, analyze unmodelled field physics, and audit Nikola Tesla's original patents against modern conservation laws.\n\n---\n\n## 1. Verification of `[unverified]` Parameters Against Peer-Reviewed Literature\n\n| Parameter | First-Pass Value | Peer-Reviewed Literature Range | Status & DOI / Reference |\n| :--- | :--- | :--- | :--- |\n| **Ionospheric Potential ($V_I$)** | $\\approx 250\\text{ kV}$ | $200\\text{ kV} - 300\\text{ kV}$ (mean $\\approx 240 - 250\\text{ kV}$) | **Verified.** Rycroft et al. (2008), *Space Sci. Rev.*, 137(1-4), 83–105. [DOI: 10.1007/s11214-008-9368-6]. Markson (2007), *Bull. Amer. Meteor. Soc.*, 88(2), 223–241 [DOI: 10.1175/BAMS-88-2-223]. |\n|",
+ "chain": {
+  "division": "reasoning",
+  "author": "gemini-3.6-flash",
+  "peers": [
+   "gemma-4-31b-it",
+   "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free"
+  ],
+  "checkers": [
+   "groq:openai/gpt-oss-120b",
+   "gemini-3-flash-preview",
+   "gemini-3.1-flash-lite",
+   "gemini-3.8-flash"
+  ],
+  "open_floor": "gemini-3.1-flash-lite-preview",
+  "automatic": null,
+  "final": "claude"
+ },
+ "current": "# ERMHA Team 10: Scientific Critique & Audit of the First-Pass Hybrid Atmospheric / Tesla-Style Model\n\nThis report presents an independent scientific critique of the first-pass hybrid model (`lab/hybrid_atmos/model.py` and `docs/lab/research/hybrid-atmospheric/README.md`). We evaluate all unverified parameters against peer-reviewed literature with DOIs, test the collector power formulas against historical field measurements, analyze unmodelled field physics, and audit Nikola Tesla's original patents against modern conservation laws.\n\n---\n\n## 1. Verification of `[unverified]` Parameters Against Peer-Reviewed Literature\n\n| Parameter | First-Pass Value | Peer-Reviewed Literature Range | Status & DOI / Reference |\n| :--- | :--- | :--- | :--- |\n| **Ionospheric Potential ($V_I$)** | $\\approx 250\\text{ kV}$ | $200\\text{ kV} - 300\\text{ kV}$ (mean $\\approx 240 - 250\\text{ kV}$) | **Verified.** Rycroft et al. (2008), *Space Sci. Rev.*, 137(1-4), 83–105. [DOI: 10.1007/s11214-008-9368-6]. Markson (2007), *Bull. Amer. Meteor. Soc.*, 88(2), 223–241 [DOI: 10.1175/BAMS-88-2-223]. |\n|",
+ "current_by": "gemini-3.6-flash"
 }

@@ -1,0 +1,16 @@
+{
+ "id": 61,
+ "title": "Design a lab model of two magnet-coupled resonators with 2:1 internal resonance",
+ "brief": "Research project 'multi-resonant energy recovery' (docs/lab/research/resonant-energy-recovery.md). Write the equations of a reduced-order model of two magnetically coupled resonators that can show 2:1 internal resonance (quadratic coupling), with parameters taken from Sensors 22, 7657 (2022) or the papers it builds on, and the tests that would show it reproduces that paper's reported behaviour. It must fit the lab's rules (lab/library/CONTRIBUTING.md): published source, checks on the actual numbers, an energy ledger, and a competing linear model. Judged on: cited equations and parameters, and a test that could fail.",
+ "division": "reasoning",
+ "files": [],
+ "state": "open",
+ "added_by": "hive:feeder",
+ "created": "2026-12-15T02:25:20Z",
+ "attempts": [],
+ "reviews": [],
+ "history": [],
+ "ledger_id": 1179,
+ "priority": 6,
+ "source": "backlog:resonant-nonlinear-model"
+}

@@ -1,9 +1,10 @@
 # Team memory index
 
-Newest activity: 2026-12-14. 76 records over 5 days.
+Newest activity: 2026-12-15. 77 records over 6 days.
 
 | Day | Records active | Audit | Whole day |
 |---|---|---|---|
+| 2026-12-15 | 4 | [00-DAILY-AUDIT.md](2026-12-15/00-DAILY-AUDIT.md) | [ALL.md](2026-12-15/ALL.md) |
 | 2026-12-14 | 10 | [00-DAILY-AUDIT.md](2026-12-14/00-DAILY-AUDIT.md) | [ALL.md](2026-12-14/ALL.md) |
 | 2026-12-13 | 19 | [00-DAILY-AUDIT.md](2026-12-13/00-DAILY-AUDIT.md) | [ALL.md](2026-12-13/ALL.md) |
 | 2026-12-12 | 36 | [00-DAILY-AUDIT.md](2026-12-12/00-DAILY-AUDIT.md) | [ALL.md](2026-12-12/ALL.md) |
@@ -14,9 +15,10 @@ Newest activity: 2026-12-14. 76 records over 5 days.
 
 | Record | Type | Started | Title | Outcome |
 |---|---|---|---|---|
-| [work-60](2026-12-14/work-0060-hybrid-atmospheric-tesla-style-system-try-to-bre.md) | Work task | 2026-12-14 | Hybrid atmospheric + Tesla-style system: try to break the first pass | open |
-| [work-59](2026-12-14/work-0059-ermha-team-9-experimental-validation-independent.md) | Work task | 2026-12-14 | ERMHA Team 9 (Experimental validation): independent hypotheses | open |
-| [work-58](2026-12-14/work-0058-ermha-team-8-energy-optimisation-independent-hyp.md) | Work task | 2026-12-14 | ERMHA Team 8 (Energy optimisation): independent hypotheses | in_review |
+| [work-61](2026-12-15/work-0061-design-a-lab-model-of-two-magnet-coupled-resonat.md) | Work task | 2026-12-15 | Design a lab model of two magnet-coupled resonators with 2:1 internal resonance | open |
+| [work-60](2026-12-14/work-0060-hybrid-atmospheric-tesla-style-system-try-to-bre.md) | Work task | 2026-12-14 | Hybrid atmospheric + Tesla-style system: try to break the first pass | in_review |
+| [work-59](2026-12-14/work-0059-ermha-team-9-experimental-validation-independent.md) | Work task | 2026-12-14 | ERMHA Team 9 (Experimental validation): independent hypotheses | awaiting_approval (final version by gemini-3.8-flash) |
+| [work-58](2026-12-14/work-0058-ermha-team-8-energy-optimisation-independent-hyp.md) | Work task | 2026-12-14 | ERMHA Team 8 (Energy optimisation): independent hypotheses | awaiting_approval (final version by gemini-3-flash-preview) |
 | [work-56](2026-12-14/work-0056-ermha-team-6-vacuum-engineering-independent-hypo.md) | Work task | 2026-12-14 | ERMHA Team 6 (Vacuum engineering): independent hypotheses | awaiting_approval (final version by gemini-3.1-flash-lite-preview) |
 | [work-57](2026-12-14/work-0057-ermha-team-7-computational-simulation-independen.md) | Work task | 2026-12-14 | ERMHA Team 7 (Computational simulation): independent hypotheses | awaiting_approval (final version by gemini-3.8-flash) |
 | [work-55](2026-12-14/work-0055-ermha-team-5-electrical-engineering-independent.md) | Work task | 2026-12-14 | ERMHA Team 5 (Electrical engineering): independent hypotheses | awaiting_approval (final version by gemini-3.8-flash) |
