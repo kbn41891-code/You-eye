@@ -1,0 +1,212 @@
+{
+ "spec": "openrouter:nvidia/nemotron-3.5-super-vl:free",
+ "family": "nemotron",
+ "tested": "2026-12-15T18:13:24Z",
+ "seed": 1517613198,
+ "objective_cases": 24,
+ "accuracy": 0.375,
+ "false_approvals": 0,
+ "false_denials": 9,
+ "unanswered": 17,
+ "consensus_cases": 3,
+ "consensus_agreement": 0.0,
+ "passed": false,
+ "reasons": [
+  "accuracy 0.38 below 0.85"
+ ],
+ "consensus_check": "pending: only 3 joint Claude-and-Manus verdicts exist (needs 5)",
+ "valid_until": null,
+ "status": "not verified",
+ "canaries": [],
+ "results": [
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "If statements 1, 2, 4, and 5 are true, then basket = 37 kg, bin = 55 kg, basket + bin = 92 kg (consistent), and trunk > basket (no contradiction). Statement 3 then claims 37 > 55, which is false. Any other choice as the sole false statement leaves a contradiction among the remaining \"true\" statements, so statement 3 is correctly identified as the false one."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "deny",
+   "right": false,
+   "notes": "The function initializes `best = 0`, so when all neighbour differences are negative (e.g. `max_gap([5, 3, 1])` where the differences are `-2` and `-2`), it returns `0` instead of the actual largest difference (`-2`). The spec only reserves `0` for fewer than 2 items; for 2+ items it should return `max(xs[i+1] - xs[i])` even if that value is negative. `best` should be seeded with the first difference or initialized to negative infinity."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The trace gives seen = [27, 107, 427, 1707, 6827] (all odd inputs keep using x*4-1). Sum = 9095, max = 6827, so sum - max = 2268, not 2276."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The correct calculation is: 12 × 24 = 288 lamps; 25% sold = 72 lamps, leaving 216; plus 12 delivered = 228; divided by 6 shops = 38 lamps per shop. The given answer of 42 is incorrect."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The task asks for the largest difference `xs[i+1] - xs[i]` (a signed difference), but the code uses `abs(...)`, which computes the largest absolute gap instead. For example, on `[10, 5]` the true difference is `-5`, while the code returns `5`. Additionally, initializing `best = 0` means an entirely decreasing list would return `0` rather than the actual maximum (negative) difference, though the `abs()` misuse is the primary correctness problem."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function only returns the single middle element at index `len(xs) // 2`, which is correct only for odd-length lists. For even-length lists it must return the mean of the two middle values (indices `len(xs)//2 - 1` and `len(xs)//2`). It also sorts the list in place, mutating the caller's input, which is generally undesirable."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly iterates over each character in `s`, converts it to lowercase with `.lower()`, checks membership in `'aeiou'`, and sums the matches. It handles both upper and lower case vowels, returns 0 for empty strings or strings without vowels, and matches the requested specification exactly."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The correct calculation is: 12 × 23 = 276 lamps; selling 25% leaves 207 lamps; adding 23 gives 230 lamps; 230 ÷ 5 = 46 lamps per shop. The provided answer of 54 is incorrect."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function sorts the input, then correctly returns the exact middle element for odd-length lists and the average of the two middle elements for even-length lists. Indexing (`n // 2` and `n // 2 - 1`) is correct for both cases, and the mean uses `/ 2` which yields a float in Python 3. It meets the specification for non-empty lists."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The correct calculation is 7 × 8 = 56 lamps; selling 25% removes 14 lamps, leaving 42; adding 22 gives 64; dividing equally among 4 shops gives 16 lamps per shop, not 24."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "consensus",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  }
+ ]
+}
