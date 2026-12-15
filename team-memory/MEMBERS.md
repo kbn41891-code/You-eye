@@ -85,6 +85,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-61](2026-12-15/work-0061-design-a-lab-model-of-two-magnet-coupled-resonat.md) | Design a lab model of two magnet-coupled resonators with 2:1 internal resonance |
 | checker | [work-60](2026-12-14/work-0060-hybrid-atmospheric-tesla-style-system-try-to-bre.md) | Hybrid atmospheric + Tesla-style system: try to break the first pass |
 | checker | [work-59](2026-12-14/work-0059-ermha-team-9-experimental-validation-independent.md) | ERMHA Team 9 (Experimental validation): independent hypotheses |
 | checker | [work-58](2026-12-14/work-0058-ermha-team-8-energy-optimisation-independent-hyp.md) | ERMHA Team 8 (Energy optimisation): independent hypotheses |
@@ -153,6 +154,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-61](2026-12-15/work-0061-design-a-lab-model-of-two-magnet-coupled-resonat.md) | Design a lab model of two magnet-coupled resonators with 2:1 internal resonance |
 | open_floor | [work-60](2026-12-14/work-0060-hybrid-atmospheric-tesla-style-system-try-to-bre.md) | Hybrid atmospheric + Tesla-style system: try to break the first pass |
 | open_floor | [work-59](2026-12-14/work-0059-ermha-team-9-experimental-validation-independent.md) | ERMHA Team 9 (Experimental validation): independent hypotheses |
 | open_floor | [work-58](2026-12-14/work-0058-ermha-team-8-energy-optimisation-independent-hyp.md) | ERMHA Team 8 (Energy optimisation): independent hypotheses |
@@ -214,6 +216,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-61](2026-12-15/work-0061-design-a-lab-model-of-two-magnet-coupled-resonat.md) | Design a lab model of two magnet-coupled resonators with 2:1 internal resonance |
+| wrote the final version | [work-61](2026-12-15/work-0061-design-a-lab-model-of-two-magnet-coupled-resonat.md) | Design a lab model of two magnet-coupled resonators with 2:1 internal resonance |
 | open_floor | [work-56](2026-12-14/work-0056-ermha-team-6-vacuum-engineering-independent-hypo.md) | ERMHA Team 6 (Vacuum engineering): independent hypotheses |
 | open_floor | [work-57](2026-12-14/work-0057-ermha-team-7-computational-simulation-independen.md) | ERMHA Team 7 (Computational simulation): independent hypotheses |
 | checker | [work-54](2026-12-14/work-0054-ermha-team-4-resonance-and-frequency-analysis-in.md) | ERMHA Team 4 (Resonance and frequency analysis): independent hypotheses |
@@ -296,6 +300,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-62](2026-12-15/work-0062-qer-x-division-f-mechanical-engineering-independ.md) | QER-X Division F (Mechanical Engineering): independent hypotheses |
+| author (individual) | [work-62](2026-12-15/work-0062-qer-x-division-f-mechanical-engineering-independ.md) | QER-X Division F (Mechanical Engineering): independent hypotheses |
 | worker (individual) | [work-61](2026-12-15/work-0061-design-a-lab-model-of-two-magnet-coupled-resonat.md) | Design a lab model of two magnet-coupled resonators with 2:1 internal resonance |
 | author (individual) | [work-61](2026-12-15/work-0061-design-a-lab-model-of-two-magnet-coupled-resonat.md) | Design a lab model of two magnet-coupled resonators with 2:1 internal resonance |
 | worker (individual) | [work-60](2026-12-14/work-0060-hybrid-atmospheric-tesla-style-system-try-to-bre.md) | Hybrid atmospheric + Tesla-style system: try to break the first pass |
@@ -444,6 +450,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-62](2026-12-15/work-0062-qer-x-division-f-mechanical-engineering-independ.md) | QER-X Division F (Mechanical Engineering): independent hypotheses |
 | peer reviewer | [work-61](2026-12-15/work-0061-design-a-lab-model-of-two-magnet-coupled-resonat.md) | Design a lab model of two magnet-coupled resonators with 2:1 internal resonance |
 | peer reviewer | [work-60](2026-12-14/work-0060-hybrid-atmospheric-tesla-style-system-try-to-bre.md) | Hybrid atmospheric + Tesla-style system: try to break the first pass |
 | peer reviewer | [work-59](2026-12-14/work-0059-ermha-team-9-experimental-validation-independent.md) | ERMHA Team 9 (Experimental validation): independent hypotheses |
@@ -526,6 +533,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-61](2026-12-15/work-0061-design-a-lab-model-of-two-magnet-coupled-resonat.md) | Design a lab model of two magnet-coupled resonators with 2:1 internal resonance |
 | checker | [work-60](2026-12-14/work-0060-hybrid-atmospheric-tesla-style-system-try-to-bre.md) | Hybrid atmospheric + Tesla-style system: try to break the first pass |
 | checker | [work-59](2026-12-14/work-0059-ermha-team-9-experimental-validation-independent.md) | ERMHA Team 9 (Experimental validation): independent hypotheses |
 | checker | [work-58](2026-12-14/work-0058-ermha-team-8-energy-optimisation-independent-hyp.md) | ERMHA Team 8 (Energy optimisation): independent hypotheses |
@@ -818,6 +826,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| asked for this task | [work-64](2026-12-15/work-0064-how-much-reflected-electrical-energy-in-a-harves.md) | How much 'reflected' electrical energy in a harvester can be recovered? |
 | asked for this task | [work-62](2026-12-15/work-0062-qer-x-division-f-mechanical-engineering-independ.md) | QER-X Division F (Mechanical Engineering): independent hypotheses |
 | asked for this task | [work-63](2026-12-15/work-0063-qer-x-division-g-computational-physics-independe.md) | QER-X Division G (Computational Physics): independent hypotheses |
 | asked for this task | [work-61](2026-12-15/work-0061-design-a-lab-model-of-two-magnet-coupled-resonat.md) | Design a lab model of two magnet-coupled resonators with 2:1 internal resonance |

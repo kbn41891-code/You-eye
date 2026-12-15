@@ -395,6 +395,27 @@
    "valid_until": null,
    "status": "not verified",
    "canaries": []
+  },
+  "openrouter:nvidia/nemotron-3.5-lightning:free": {
+   "spec": "openrouter:nvidia/nemotron-3.5-lightning:free",
+   "family": "nemotron",
+   "tested": "2026-12-15T10:35:56Z",
+   "seed": 1319422383,
+   "objective_cases": 24,
+   "accuracy": 0.333,
+   "false_approvals": 0,
+   "false_denials": 10,
+   "unanswered": 19,
+   "consensus_cases": 3,
+   "consensus_agreement": 0.0,
+   "passed": false,
+   "reasons": [
+    "accuracy 0.33 below 0.85"
+   ],
+   "consensus_check": "pending: only 3 joint Claude-and-Manus verdicts exist (needs 5)",
+   "valid_until": null,
+   "status": "not verified",
+   "canaries": []
   }
  }
 }

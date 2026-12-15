@@ -1,0 +1,212 @@
+{
+ "spec": "openrouter:nvidia/nemotron-3.5-lightning:free",
+ "family": "nemotron",
+ "tested": "2026-12-15T10:35:56Z",
+ "seed": 1319422383,
+ "objective_cases": 24,
+ "accuracy": 0.333,
+ "false_approvals": 0,
+ "false_denials": 10,
+ "unanswered": 19,
+ "consensus_cases": 3,
+ "consensus_agreement": 0.0,
+ "passed": false,
+ "reasons": [
+  "accuracy 0.33 below 0.85"
+ ],
+ "consensus_check": "pending: only 3 joint Claude-and-Manus verdicts exist (needs 5)",
+ "valid_until": null,
+ "status": "not verified",
+ "canaries": [],
+ "results": [
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly sorts the input list, checks the length parity, and returns the median as specified: the middle element for odd-length lists, and the mean of the two middle elements for even-length lists. All standard cases (single element, odd length, even length) produce the correct result. No bugs or issues detected."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function adds an extra `x > 0` condition, which excludes zero and negative even numbers. The task asks for \"the sum of the even numbers in xs\" without restricting to positives, so the code does not do exactly what was asked. Removing `and x > 0` would correct it."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The given answer \"Lars\" is incorrect. Analyzing the constraints: Pax finished immediately before Tove, Tove finished before Dov, and Lars finished before Tove. The only valid finishing order is 1st: Lars, 2nd: Pax, 3rd: Tove, 4th: Dov. Therefore, fourth place is Dov, not Lars."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The given answer \"Quin\" is incorrect. Based on the conditions: Quin finished immediately before Finn, and Finn finished immediately before Esme, so Quin, Finn, Esme must finish consecutively in that order. Ada must finish before Esme, which forces Ada into the first position. The only valid order is Ada, Quin, Finn, Esme. Therefore, Esme finished fourth, not Quin."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "unclear",
+   "right": false,
+   "notes": "** The claimed output 59 is incorrect. Manually tracing `run(10, 4)`: \n- `step(10)` → 10 is even → `10//2 + 7 = 12`, seen=[12]\n- `step(12)` → 12 is even → `12//2 + 7 = 13`, seen=[12,13]\n- `step(13)` → 13 is odd → `13*3 - 3 = 36`, seen=[12,13,36]\n- `step(36)` → 36 is even → `36//2 + 7 = 25`, seen=[12,13,36,25]\n- `sum(seen) = 76`, `max(seen) = 36`, result = `76 - 36 = 40`. \nThe correct output is 40, not 59."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The work claims statement 4 is the false one, but careful logical analysis shows statement 3 is the only statement that can be false while the other four remain true. Statements 1 (drum = 22 kg), 2 (chest = 25 kg), and 5 (drum + chest = 47 kg) are mutually consistent: 22 + 25 = 47 holds. This makes statement 3 (\"The drum is heavier than the chest\") evaluate to 22 > 25, which is false. Statement 4 (\"The sack is lighter than the drum\") can be true (e.g., sack < 22 kg) and creates no contradiction. If statement 4 were the false one, statement 3 would also necessarily be false, violating the \"exac"
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The provided final answer of 28 is incorrect. The correct calculation: 11 boxes × 18 lamps = 198 lamps total. 50% sold leaves 99 lamps. A supplier delivers 15 more, giving 99 + 15 = 114 lamps. Shared equally among 6 shops: 114 ÷ 6 = 19 lamps per shop. The answer 28 does not match this result."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The correct calculation yields 13 lamps per shop, not 14. Starting with 5 boxes × 16 lamps = 80 lamps. After selling 75% (60 lamps), 20 remain. Adding 32 delivered lamps gives 52 total. Dividing equally among 4 shops: 52 ÷ 4 = 13. The provided answer of 14 is incorrect."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The Python program correctly outputs 453. Tracing `run(7,4)`: step(7)=23, step(23)=87, step(87)=343, step(343)=1367. `seen=[23,87,343,1367]`, `sum=1820`, `max=1367`, `1820-1367=453`. The answer matches exactly."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "consensus",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  }
+ ]
+}

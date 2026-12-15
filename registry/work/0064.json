@@ -1,0 +1,16 @@
+{
+ "id": 64,
+ "title": "How much 'reflected' electrical energy in a harvester can be recovered?",
+ "brief": "Research project 'multi-resonant energy recovery' (docs/lab/research/resonant-energy-recovery.md). In a magnetostrictive or piezoelectric harvester feeding a rectifier, where does energy bounce back or circulate instead of reaching the load (impedance mismatch, reactive energy in the element's capacitance or inductance), and how much of it could passive matching, adaptive matching or recirculation recover? Separate what is recoverable (stored, reactive) from what is already heat (hysteresis, eddy currents, resistance). Judged on: published measurements with DOIs, and an estimate as a percentage of input with its uncertainty.",
+ "division": "reasoning",
+ "files": [],
+ "state": "open",
+ "added_by": "hive:feeder",
+ "created": "2026-12-15T10:26:05Z",
+ "attempts": [],
+ "reviews": [],
+ "history": [],
+ "ledger_id": 1214,
+ "priority": 5,
+ "source": "backlog:resonant-reflected-energy"
+}

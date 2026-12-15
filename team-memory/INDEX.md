@@ -1,10 +1,10 @@
 # Team memory index
 
-Newest activity: 2026-12-15. 79 records over 6 days.
+Newest activity: 2026-12-15. 80 records over 6 days.
 
 | Day | Records active | Audit | Whole day |
 |---|---|---|---|
-| 2026-12-15 | 6 | [00-DAILY-AUDIT.md](2026-12-15/00-DAILY-AUDIT.md) | [ALL.md](2026-12-15/ALL.md) |
+| 2026-12-15 | 7 | [00-DAILY-AUDIT.md](2026-12-15/00-DAILY-AUDIT.md) | [ALL.md](2026-12-15/ALL.md) |
 | 2026-12-14 | 10 | [00-DAILY-AUDIT.md](2026-12-14/00-DAILY-AUDIT.md) | [ALL.md](2026-12-14/ALL.md) |
 | 2026-12-13 | 19 | [00-DAILY-AUDIT.md](2026-12-13/00-DAILY-AUDIT.md) | [ALL.md](2026-12-13/ALL.md) |
 | 2026-12-12 | 36 | [00-DAILY-AUDIT.md](2026-12-12/00-DAILY-AUDIT.md) | [ALL.md](2026-12-12/ALL.md) |
@@ -15,9 +15,10 @@ Newest activity: 2026-12-15. 79 records over 6 days.
 
 | Record | Type | Started | Title | Outcome |
 |---|---|---|---|---|
-| [work-62](2026-12-15/work-0062-qer-x-division-f-mechanical-engineering-independ.md) | Work task | 2026-12-15 | QER-X Division F (Mechanical Engineering): independent hypotheses | open |
+| [work-64](2026-12-15/work-0064-how-much-reflected-electrical-energy-in-a-harves.md) | Work task | 2026-12-15 | How much 'reflected' electrical energy in a harvester can be recovered? | open |
+| [work-62](2026-12-15/work-0062-qer-x-division-f-mechanical-engineering-independ.md) | Work task | 2026-12-15 | QER-X Division F (Mechanical Engineering): independent hypotheses | in_review |
 | [work-63](2026-12-15/work-0063-qer-x-division-g-computational-physics-independe.md) | Work task | 2026-12-15 | QER-X Division G (Computational Physics): independent hypotheses | open |
-| [work-61](2026-12-15/work-0061-design-a-lab-model-of-two-magnet-coupled-resonat.md) | Work task | 2026-12-15 | Design a lab model of two magnet-coupled resonators with 2:1 internal resonance | in_review |
+| [work-61](2026-12-15/work-0061-design-a-lab-model-of-two-magnet-coupled-resonat.md) | Work task | 2026-12-15 | Design a lab model of two magnet-coupled resonators with 2:1 internal resonance | awaiting_approval (final version by gemini-3.5-flash) |
 | [work-60](2026-12-14/work-0060-hybrid-atmospheric-tesla-style-system-try-to-bre.md) | Work task | 2026-12-14 | Hybrid atmospheric + Tesla-style system: try to break the first pass | awaiting_approval (final version by openrouter:nvidia/nemotron-3-ultra-550b-a55b:free) |
 | [work-59](2026-12-14/work-0059-ermha-team-9-experimental-validation-independent.md) | Work task | 2026-12-14 | ERMHA Team 9 (Experimental validation): independent hypotheses | awaiting_approval (final version by gemini-3.8-flash) |
 | [work-58](2026-12-14/work-0058-ermha-team-8-energy-optimisation-independent-hyp.md) | Work task | 2026-12-14 | ERMHA Team 8 (Energy optimisation): independent hypotheses | awaiting_approval (final version by gemini-3-flash-preview) |

@@ -27,7 +27,7 @@ Active: 56 · Resting: 0
 | adaptive impedance matching energy harvesting | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's research project: multi-resonant energy recovery |
 | antimicrobial resistance | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 2 |
 | battery recycling | seed | active | 1 | 0 | - | 0 | 2026-12-12 |  |
-| cancer immunotherapy | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 2 |
+| cancer immunotherapy | seed | active | 1 | 0 | - | 0 | 2026-12-12 | seed batch 2 |
 | chemical recycling of plastics | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 3 |
 | dark matter detection | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 4 |
 | desalination membrane | seed | active | 1 | 0 | - | 0 | 2026-12-12 |  |
