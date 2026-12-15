@@ -1,10 +1,14 @@
 {
- "at": "2026-12-15T02:32:34Z",
- "resting": {},
- "github_minutes_left_runner": 875.0,
+ "at": "2026-12-15T06:35:19Z",
+ "resting": {
+  "gemini-3-flash-preview": "2026-12-15T07:28:07Z",
+  "gemini-3.8-flash": "2026-12-15T07:29:24Z",
+  "gemma-4-31b-it": "2026-12-15T07:32:40Z"
+ },
+ "github_minutes_left_runner": 858.0,
  "github_minutes_used_tests": null,
  "work_waiting_for_quota": [],
- "work_open": 6,
+ "work_open": 7,
  "recent_plans": {
   "total": 50,
   "agreed": 0,

@@ -1,0 +1,16 @@
+{
+ "id": 63,
+ "title": "QER-X Division G (Computational Physics): independent hypotheses",
+ "brief": "QER-X Stage 2 (creator's research directive; project page docs/lab/research/qer-x/README.md). You are Division G, Computational Physics: coupled nonlinear equations, numerical integration, circuit simulation, optimisation and uncertainty (note: the Claude session's pre-registered hypotheses are in docs/lab/research/qer-x/decision-ledger.md; write yours without reading them). Write YOUR division's hypotheses before reading any other division's work: the eight divisions write in parallel and must stay independent (directive Section 2). For each hypothesis give: the statement, the physical mechanism, a measurable prediction, what result would refute it, and the published evidence (with DOIs). Then name the three simulations or measurements that would teach the most. Every hypothesis must respect energy conservation: redistributing energy is not creating it. Judged on: independence, falsifiability, sources.",
+ "division": "reasoning",
+ "files": [],
+ "state": "open",
+ "added_by": "hive:feeder",
+ "created": "2026-12-15T06:25:00Z",
+ "attempts": [],
+ "reviews": [],
+ "history": [],
+ "ledger_id": 1199,
+ "priority": 6,
+ "source": "backlog:qerx-div-g-hypotheses"
+}
