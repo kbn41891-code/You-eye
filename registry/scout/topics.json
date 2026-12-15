@@ -413,12 +413,14 @@
    "why": "seed batch 2",
    "proposer": "",
    "stats": {
-    "visits": 0,
-    "screened": 0,
-    "scores": [],
-    "best": null,
+    "visits": 1,
+    "screened": 1,
+    "scores": [
+     5.0
+    ],
+    "best": 5.0,
     "candidates": 0,
-    "last_visit": 0.0
+    "last_visit": 1797346119.0279145
    }
   },
   {

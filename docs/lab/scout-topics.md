@@ -13,6 +13,7 @@ Active: 56 · Resting: 0
 | gene therapy delivery | seed | active | 1 | 1 | 6.0 | 0 | 2026-12-12 |  |
 | nuclear fusion plasma confinement | seed | active | 1 | 9 | 6.0 | 0 | 2026-12-12 |  |
 | room-temperature superconductor | seed | active | 1 | 3 | 6.0 | 0 | 2026-12-12 |  |
+| antimicrobial resistance | seed | active | 1 | 1 | 5.0 | 0 | 2026-12-12 | seed batch 2 |
 | carbon capture sorbent | seed | active | 1 | 8 | 5.0 | 0 | 2026-12-12 |  |
 | high-entropy alloy | seed | active | 1 | 2 | 5.0 | 0 | 2026-12-12 |  |
 | metamaterial | seed | active | 1 | 1 | 5.0 | 0 | 2026-12-12 |  |
@@ -25,7 +26,6 @@ Active: 56 · Resting: 0
 | CRISPR gene editing therapy | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 2 |
 | Hubble tension | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 4 |
 | adaptive impedance matching energy harvesting | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's research project: multi-resonant energy recovery |
-| antimicrobial resistance | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 2 |
 | battery recycling | seed | active | 1 | 0 | - | 0 | 2026-12-12 |  |
 | cancer immunotherapy | seed | active | 1 | 0 | - | 0 | 2026-12-12 | seed batch 2 |
 | chemical recycling of plastics | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 3 |
