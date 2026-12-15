@@ -1,5 +1,5 @@
 {
- "discovered": 1797284719.8131232,
+ "discovered": 1797371503.4224942,
  "programs": [
   {
    "bonus": "free credits for both (invite link); amounts not published by Manus",
@@ -89,7 +89,7 @@
   },
   {
    "bonus": "$15 credit for each after the invited user becomes a paid subscriber",
-   "checked": 1797357745.2148376,
+   "checked": 1797371503.4224942,
    "found": 1797000003.6033335,
    "found_by": "hive search: referral program you and your friend both get free credits",
    "name": "Figma",
@@ -224,5 +224,5 @@
    "why": "sentence found on the official terms page"
   }
  ],
- "round": 7
+ "round": 8
 }

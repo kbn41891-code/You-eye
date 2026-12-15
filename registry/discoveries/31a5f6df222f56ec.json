@@ -1,0 +1,61 @@
+{
+ "id": "31a5f6df222f56ec",
+ "tier": "interesting",
+ "status": "UNVERIFIED",
+ "found": "2026-12-15T22:04:38Z",
+ "kind": "literature",
+ "key": "MED:43187780",
+ "title": "Exagamglogene autotemcel CRISPR gene editing in transfusion-dependent β-thalassemia: final results of the phase 3 CLIMB THAL-111 trial.",
+ "evidence": "the authors' own claim in a peer-reviewed article (journal: Nature medicine (via Europe PMC)); AI screening only",
+ "summary": "Exagamglogene autotemcel (exa‑cel) achieved transfusion independence in 98 % of patients with transfusion‑dependent β‑thalassemia, with durable effects over a median of 4.9 years of follow‑up.",
+ "why": "If confirmed, this would provide a near‑curative, one‑time therapy for TDT, dramatically reducing transfusion burden, iron overload, and associated morbidity, and could shift the standard of care from chronic transfusion/chelation to gene‑edited autologous stem‑cell transplantation.",
+ "screens": [
+  {
+   "model": "groq:openai/gpt-oss-120b",
+   "score": 8.0,
+   "claim": "Exagamglogene autotemcel (exa‑cel) achieved transfusion independence in 98 % of patients with transfusion‑dependent β‑thalassemia, with durable effects over a median of 4.9 years of follow‑up.",
+   "reason": "If confirmed, this would provide a near‑curative, one‑time therapy for TDT, dramatically reducing transfusion burden, iron overload, and associated morbidity, and could shift the standard of care from chronic transfusion/chelation to gene‑edited autologous stem‑cell transplantation.",
+   "red_flags": [
+    "Single‑arm phase 3 design with no concurrent control group reported in the abstract.",
+    "High incidence of grade ≥ 3 adverse events (≈ 90 % of patients), reflecting substantial toxicity from conditioning and transplantation.",
+    "Relatively modest sample size (n = 56) for a pivotal trial.",
+    "Long‑term safety beyond the reported follow‑up (up to 7.4 years) remains unknown."
+   ]
+  },
+  {
+   "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+   "error": "ProviderError: openrouter: HTTP 429: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 fre"
+  },
+  {
+   "model": "gemini:gemini-3-flash-preview",
+   "score": 9.0,
+   "claim": "Exagamglogene autotemcel (exa-cel) CRISPR-Cas9 gene editing achieved durable transfusion independence in 98.2% of patients with transfusion-dependent β-thalassemia over a mean follow-up of 4.9 years.",
+   "reason": "This represents the final Phase 3 validation of the first CRISPR-based therapy, demonstrating a functional cure for a major genetic disease and confirming the long-term stability of ex vivo gene editing.",
+   "red_flags": [
+    "High rate of severe adverse events (89.3% Grade 3+) due to myeloablative conditioning",
+    "Small sample size (N=56) typical of orphan disease trials"
+   ]
+  }
+ ],
+ "screen_scores": [
+  8.0,
+  9.0
+ ],
+ "screeners": [
+  "groq:openai/gpt-oss-120b",
+  "gemini:gemini-3-flash-preview"
+ ],
+ "skeptic": "skeptic unavailable (ProviderError) Prior work:",
+ "skeptic_disqualifies": true,
+ "retracted": false,
+ "topic": "CRISPR gene editing therapy",
+ "sources": [
+  "https://doi.org/10.1038/s41591-026-04801-z",
+  "https://openalex.org/W7251663103"
+ ],
+ "verify": [
+  "Read the full paper, especially methods and error bars.",
+  "Search for an independent replication (SCHOLAR) in the coming months."
+ ],
+ "alerted": false
+}
