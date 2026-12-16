@@ -1,0 +1,16 @@
+{
+ "id": 74,
+ "title": "Incremental Backup Integrity Monitoring & Alert System",
+ "brief": "Design and implement a lightweight daemon that, after each backup run, computes SHA‑256 hashes of every backed‑up file, stores them in a local ledger, and compares them to the previous ledger entry. On any mismatch or missing entry, automatically create a GitHub‑issue labeled `backup‑integrity` with a detailed diff and a severity score. Success is measured by a 100 % pass rate over 30 consecutive backup cycles and zero unaddressed integrity alerts.\n\nWhy (from groq:openai/gpt-oss-120b): Repeated logs show \"Continuity check: 1 at risk\" indicating backup gaps. Continuous hash verification will catch silent corruption early, improving reliability without external services.",
+ "division": "writing",
+ "files": [],
+ "state": "open",
+ "added_by": "groq:openai/gpt-oss-120b",
+ "created": "2026-12-16T21:24:32Z",
+ "attempts": [],
+ "reviews": [],
+ "history": [],
+ "ledger_id": 1332,
+ "priority": 7,
+ "source": "proposed:incremental-backup-integrity-monitoring-alert-system"
+}
