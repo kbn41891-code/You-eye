@@ -91,6 +91,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-70](2026-12-16/work-0070-automated-task-prioritization-engine.md) | Automated Task Prioritization Engine |
 | checker | [work-69](2026-12-16/work-0069-model-output-consistency-validator.md) | Model Output Consistency Validator |
 | checker | [work-68](2026-12-16/work-0068-continuous-backup-coverage-auditor.md) | Continuous Backup Coverage Auditor |
 | open_floor | [work-67](2026-12-15/work-0067-reliability-test-validation-framework.md) | Reliability Test Validation Framework |
@@ -166,6 +167,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-70](2026-12-16/work-0070-automated-task-prioritization-engine.md) | Automated Task Prioritization Engine |
 | open_floor | [work-68](2026-12-16/work-0068-continuous-backup-coverage-auditor.md) | Continuous Backup Coverage Auditor |
 | open_floor | [work-66](2026-12-15/work-0066-automated-test-scheduler-deadline-monitor.md) | Automated Test Scheduler & Deadline Monitor |
 | open_floor | [work-65](2026-12-15/work-0065-automated-reliability-test-scheduler-deadline-mo.md) | Automated Reliability Test Scheduler & Deadline Monitor |
@@ -232,6 +234,9 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| asked for this task | [work-71](2026-12-16/work-0071-continuity-risk-root-cause-diagnosis-remediation.md) | Continuity Risk Root-Cause Diagnosis & Remediation Protocol |
+| asked for this task | [work-72](2026-12-16/work-0072-free-model-accuracy-thresholding-fallback-matrix.md) | Free-Model Accuracy Thresholding & Fallback Matrix Design |
+| checker | [work-70](2026-12-16/work-0070-automated-task-prioritization-engine.md) | Automated Task Prioritization Engine |
 | checker | [work-61](2026-12-15/work-0061-design-a-lab-model-of-two-magnet-coupled-resonat.md) | Design a lab model of two magnet-coupled resonators with 2:1 internal resonance |
 | wrote the final version | [work-61](2026-12-15/work-0061-design-a-lab-model-of-two-magnet-coupled-resonat.md) | Design a lab model of two magnet-coupled resonators with 2:1 internal resonance |
 | open_floor | [work-56](2026-12-14/work-0056-ermha-team-6-vacuum-engineering-independent-hypo.md) | ERMHA Team 6 (Vacuum engineering): independent hypotheses |
@@ -288,6 +293,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-70](2026-12-16/work-0070-automated-task-prioritization-engine.md) | Automated Task Prioritization Engine |
 | checker | [work-54](2026-12-14/work-0054-ermha-team-4-resonance-and-frequency-analysis-in.md) | ERMHA Team 4 (Resonance and frequency analysis): independent hypotheses |
 | checker | [work-44](2026-12-13/work-0044-how-strongly-coupled-are-real-magnetoelectric-an.md) | How strongly coupled are real magnetoelectric and magnetostrictive harvesters? |
 | checker | [work-43](2026-12-13/work-0043-internal-resonance-energy-harvesters-what-the-ev.md) | Internal-resonance energy harvesters: what the evidence really shows |
@@ -316,6 +322,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-71](2026-12-16/work-0071-continuity-risk-root-cause-diagnosis-remediation.md) | Continuity Risk Root-Cause Diagnosis & Remediation Protocol |
+| author (individual) | [work-71](2026-12-16/work-0071-continuity-risk-root-cause-diagnosis-remediation.md) | Continuity Risk Root-Cause Diagnosis & Remediation Protocol |
 | worker (individual) | [work-69](2026-12-16/work-0069-model-output-consistency-validator.md) | Model Output Consistency Validator |
 | worker (individual) | [work-68](2026-12-16/work-0068-continuous-backup-coverage-auditor.md) | Continuous Backup Coverage Auditor |
 | author (individual) | [work-68](2026-12-16/work-0068-continuous-backup-coverage-auditor.md) | Continuous Backup Coverage Auditor |
@@ -378,6 +386,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-70](2026-12-16/work-0070-automated-task-prioritization-engine.md) | Automated Task Prioritization Engine |
+| wrote the final version | [work-70](2026-12-16/work-0070-automated-task-prioritization-engine.md) | Automated Task Prioritization Engine |
 | checker | [work-54](2026-12-14/work-0054-ermha-team-4-resonance-and-frequency-analysis-in.md) | ERMHA Team 4 (Resonance and frequency analysis): independent hypotheses |
 | wrote the final version | [work-54](2026-12-14/work-0054-ermha-team-4-resonance-and-frequency-analysis-in.md) | ERMHA Team 4 (Resonance and frequency analysis): independent hypotheses |
 | checker | [work-44](2026-12-13/work-0044-how-strongly-coupled-are-real-magnetoelectric-an.md) | How strongly coupled are real magnetoelectric and magnetostrictive harvesters? |
@@ -484,6 +494,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-71](2026-12-16/work-0071-continuity-risk-root-cause-diagnosis-remediation.md) | Continuity Risk Root-Cause Diagnosis & Remediation Protocol |
 | worker (individual) | [work-70](2026-12-16/work-0070-automated-task-prioritization-engine.md) | Automated Task Prioritization Engine |
 | worker (individual) | [work-69](2026-12-16/work-0069-model-output-consistency-validator.md) | Model Output Consistency Validator |
 | author (individual) | [work-69](2026-12-16/work-0069-model-output-consistency-validator.md) | Model Output Consistency Validator |
@@ -578,6 +589,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | Role | Record | Title |
 |---|---|---|
 | asked for this task | [work-70](2026-12-16/work-0070-automated-task-prioritization-engine.md) | Automated Task Prioritization Engine |
+| peer reviewer | [work-70](2026-12-16/work-0070-automated-task-prioritization-engine.md) | Automated Task Prioritization Engine |
 | asked for this task | [work-69](2026-12-16/work-0069-model-output-consistency-validator.md) | Model Output Consistency Validator |
 | peer reviewer | [work-69](2026-12-16/work-0069-model-output-consistency-validator.md) | Model Output Consistency Validator |
 | asked for this task | [work-68](2026-12-16/work-0068-continuous-backup-coverage-auditor.md) | Continuous Backup Coverage Auditor |
