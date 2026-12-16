@@ -1,0 +1,212 @@
+{
+ "spec": "openrouter:~recursive/flint-latest:free",
+ "family": "flint",
+ "tested": "2026-12-16T05:35:15Z",
+ "seed": 6867047,
+ "objective_cases": 24,
+ "accuracy": 0.125,
+ "false_approvals": 0,
+ "false_denials": 11,
+ "unanswered": 24,
+ "consensus_cases": 3,
+ "consensus_agreement": 0.0,
+ "passed": false,
+ "reasons": [
+  "accuracy 0.12 below 0.85"
+ ],
+ "consensus_check": "pending: only 3 joint Claude-and-Manus verdicts exist (needs 5)",
+ "valid_until": null,
+ "status": "not verified",
+ "canaries": [],
+ "results": [
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "For even-length lists the function returns sorted(xs)[len(xs)//2], the upper-middle element, instead of the mean of the two middle values. E.g., middle([1, 2, 3, 4]) returns 3, but the median should be 2.5. Odd-length lists happen to work, but the required even-length handling is missing."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function sums the wrong numbers. The condition `if x % 2 == 1` selects odd values (x % 2 == 1 for odd x), so the total accumulates odd numbers. The task requires summing even numbers, so the condition must check for evenness (e.g., `if x % 2 == 0`)."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The constraints imply the order Ada, Lars, Bram, Tove, Pax, so Ada finished first."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "consensus",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  }
+ ]
+}
