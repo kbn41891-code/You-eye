@@ -18,6 +18,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-71](2026-12-16/work-0071-continuity-risk-root-cause-diagnosis-remediation.md) | Continuity Risk Root-Cause Diagnosis & Remediation Protocol |
 | checker | [work-69](2026-12-16/work-0069-model-output-consistency-validator.md) | Model Output Consistency Validator |
 | checker | [work-68](2026-12-16/work-0068-continuous-backup-coverage-auditor.md) | Continuous Backup Coverage Auditor |
 | checker | [work-67](2026-12-15/work-0067-reliability-test-validation-framework.md) | Reliability Test Validation Framework |
@@ -91,6 +92,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-71](2026-12-16/work-0071-continuity-risk-root-cause-diagnosis-remediation.md) | Continuity Risk Root-Cause Diagnosis & Remediation Protocol |
 | peer reviewer | [work-70](2026-12-16/work-0070-automated-task-prioritization-engine.md) | Automated Task Prioritization Engine |
 | checker | [work-69](2026-12-16/work-0069-model-output-consistency-validator.md) | Model Output Consistency Validator |
 | checker | [work-68](2026-12-16/work-0068-continuous-backup-coverage-auditor.md) | Continuous Backup Coverage Auditor |
@@ -403,6 +405,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-71](2026-12-16/work-0071-continuity-risk-root-cause-diagnosis-remediation.md) | Continuity Risk Root-Cause Diagnosis & Remediation Protocol |
 | open_floor | [work-69](2026-12-16/work-0069-model-output-consistency-validator.md) | Model Output Consistency Validator |
 | checker | [work-68](2026-12-16/work-0068-continuous-backup-coverage-auditor.md) | Continuous Backup Coverage Auditor |
 | checker | [work-66](2026-12-15/work-0066-automated-test-scheduler-deadline-monitor.md) | Automated Test Scheduler & Deadline Monitor |
@@ -588,6 +591,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| asked for this task | [work-73](2026-12-16/work-0073-local-resource-utilization-auto-scaler-for-ci-ru.md) | Local Resource Utilization Auto‑Scaler for CI Runners |
+| checker | [work-71](2026-12-16/work-0071-continuity-risk-root-cause-diagnosis-remediation.md) | Continuity Risk Root-Cause Diagnosis & Remediation Protocol |
 | asked for this task | [work-70](2026-12-16/work-0070-automated-task-prioritization-engine.md) | Automated Task Prioritization Engine |
 | peer reviewer | [work-70](2026-12-16/work-0070-automated-task-prioritization-engine.md) | Automated Task Prioritization Engine |
 | asked for this task | [work-69](2026-12-16/work-0069-model-output-consistency-validator.md) | Model Output Consistency Validator |
@@ -762,6 +767,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-71](2026-12-16/work-0071-continuity-risk-root-cause-diagnosis-remediation.md) | Continuity Risk Root-Cause Diagnosis & Remediation Protocol |
 | worker (individual) | [work-70](2026-12-16/work-0070-automated-task-prioritization-engine.md) | Automated Task Prioritization Engine |
 | author (individual) | [work-70](2026-12-16/work-0070-automated-task-prioritization-engine.md) | Automated Task Prioritization Engine |
 | peer reviewer | [work-69](2026-12-16/work-0069-model-output-consistency-validator.md) | Model Output Consistency Validator |

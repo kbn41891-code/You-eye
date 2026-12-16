@@ -1,0 +1,16 @@
+{
+ "id": 73,
+ "title": "Local Resource Utilization Auto‑Scaler for CI Runners",
+ "brief": "Write a bash/python script that monitors CPU, memory, and I/O of the self‑hosted GitHub‑Actions runners, spins up or down additional Docker containers to keep utilization between 40‑70 % and records scaling decisions in a log. Success is judged by a reduction of average runner queue time by ≥30 % over a 7‑day test period and a log file showing no missed scaling events.\n\nWhy (from groq:openai/gpt-oss-120b): Current runners often sit idle or become bottlenecks, slowing task throughput. Automatic scaling will make the hive faster and more reliable without external services.",
+ "division": "writing",
+ "files": [],
+ "state": "open",
+ "added_by": "groq:openai/gpt-oss-120b",
+ "created": "2026-12-16T13:40:19Z",
+ "attempts": [],
+ "reviews": [],
+ "history": [],
+ "ledger_id": 1317,
+ "priority": 7,
+ "source": "proposed:local-resource-utilization-auto-scaler-for-ci-runners"
+}
