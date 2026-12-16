@@ -18,9 +18,11 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-68](2026-12-16/work-0068-continuous-backup-coverage-auditor.md) | Continuous Backup Coverage Auditor |
 | checker | [work-67](2026-12-15/work-0067-reliability-test-validation-framework.md) | Reliability Test Validation Framework |
 | checker | [work-66](2026-12-15/work-0066-automated-test-scheduler-deadline-monitor.md) | Automated Test Scheduler & Deadline Monitor |
 | checker | [work-65](2026-12-15/work-0065-automated-reliability-test-scheduler-deadline-mo.md) | Automated Reliability Test Scheduler & Deadline Monitor |
+| checker | [work-62](2026-12-15/work-0062-qer-x-division-f-mechanical-engineering-independ.md) | QER-X Division F (Mechanical Engineering): independent hypotheses |
 | checker | [work-60](2026-12-14/work-0060-hybrid-atmospheric-tesla-style-system-try-to-bre.md) | Hybrid atmospheric + Tesla-style system: try to break the first pass |
 | checker | [work-59](2026-12-14/work-0059-ermha-team-9-experimental-validation-independent.md) | ERMHA Team 9 (Experimental validation): independent hypotheses |
 | checker | [work-58](2026-12-14/work-0058-ermha-team-8-energy-optimisation-independent-hyp.md) | ERMHA Team 8 (Energy optimisation): independent hypotheses |
@@ -88,9 +90,11 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-68](2026-12-16/work-0068-continuous-backup-coverage-auditor.md) | Continuous Backup Coverage Auditor |
 | open_floor | [work-67](2026-12-15/work-0067-reliability-test-validation-framework.md) | Reliability Test Validation Framework |
 | checker | [work-66](2026-12-15/work-0066-automated-test-scheduler-deadline-monitor.md) | Automated Test Scheduler & Deadline Monitor |
 | checker | [work-65](2026-12-15/work-0065-automated-reliability-test-scheduler-deadline-mo.md) | Automated Reliability Test Scheduler & Deadline Monitor |
+| checker | [work-62](2026-12-15/work-0062-qer-x-division-f-mechanical-engineering-independ.md) | QER-X Division F (Mechanical Engineering): independent hypotheses |
 | checker | [work-61](2026-12-15/work-0061-design-a-lab-model-of-two-magnet-coupled-resonat.md) | Design a lab model of two magnet-coupled resonators with 2:1 internal resonance |
 | checker | [work-60](2026-12-14/work-0060-hybrid-atmospheric-tesla-style-system-try-to-bre.md) | Hybrid atmospheric + Tesla-style system: try to break the first pass |
 | checker | [work-59](2026-12-14/work-0059-ermha-team-9-experimental-validation-independent.md) | ERMHA Team 9 (Experimental validation): independent hypotheses |
@@ -160,8 +164,10 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| open_floor | [work-68](2026-12-16/work-0068-continuous-backup-coverage-auditor.md) | Continuous Backup Coverage Auditor |
 | open_floor | [work-66](2026-12-15/work-0066-automated-test-scheduler-deadline-monitor.md) | Automated Test Scheduler & Deadline Monitor |
 | open_floor | [work-65](2026-12-15/work-0065-automated-reliability-test-scheduler-deadline-mo.md) | Automated Reliability Test Scheduler & Deadline Monitor |
+| open_floor | [work-62](2026-12-15/work-0062-qer-x-division-f-mechanical-engineering-independ.md) | QER-X Division F (Mechanical Engineering): independent hypotheses |
 | checker | [work-61](2026-12-15/work-0061-design-a-lab-model-of-two-magnet-coupled-resonat.md) | Design a lab model of two magnet-coupled resonators with 2:1 internal resonance |
 | open_floor | [work-60](2026-12-14/work-0060-hybrid-atmospheric-tesla-style-system-try-to-bre.md) | Hybrid atmospheric + Tesla-style system: try to break the first pass |
 | open_floor | [work-59](2026-12-14/work-0059-ermha-team-9-experimental-validation-independent.md) | ERMHA Team 9 (Experimental validation): independent hypotheses |
@@ -308,6 +314,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-68](2026-12-16/work-0068-continuous-backup-coverage-auditor.md) | Continuous Backup Coverage Auditor |
+| author (individual) | [work-68](2026-12-16/work-0068-continuous-backup-coverage-auditor.md) | Continuous Backup Coverage Auditor |
 | worker (individual) | [work-67](2026-12-15/work-0067-reliability-test-validation-framework.md) | Reliability Test Validation Framework |
 | author (individual) | [work-67](2026-12-15/work-0067-reliability-test-validation-framework.md) | Reliability Test Validation Framework |
 | worker (individual) | [work-66](2026-12-15/work-0066-automated-test-scheduler-deadline-monitor.md) | Automated Test Scheduler & Deadline Monitor |
@@ -317,6 +325,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | wrote the final version | [work-65](2026-12-15/work-0065-automated-reliability-test-scheduler-deadline-mo.md) | Automated Reliability Test Scheduler & Deadline Monitor |
 | worker (individual) | [work-62](2026-12-15/work-0062-qer-x-division-f-mechanical-engineering-independ.md) | QER-X Division F (Mechanical Engineering): independent hypotheses |
 | author (individual) | [work-62](2026-12-15/work-0062-qer-x-division-f-mechanical-engineering-independ.md) | QER-X Division F (Mechanical Engineering): independent hypotheses |
+| worker (individual) | [work-63](2026-12-15/work-0063-qer-x-division-g-computational-physics-independe.md) | QER-X Division G (Computational Physics): independent hypotheses |
+| author (individual) | [work-63](2026-12-15/work-0063-qer-x-division-g-computational-physics-independe.md) | QER-X Division G (Computational Physics): independent hypotheses |
 | worker (individual) | [work-61](2026-12-15/work-0061-design-a-lab-model-of-two-magnet-coupled-resonat.md) | Design a lab model of two magnet-coupled resonators with 2:1 internal resonance |
 | author (individual) | [work-61](2026-12-15/work-0061-design-a-lab-model-of-two-magnet-coupled-resonat.md) | Design a lab model of two magnet-coupled resonators with 2:1 internal resonance |
 | worker (individual) | [work-60](2026-12-14/work-0060-hybrid-atmospheric-tesla-style-system-try-to-bre.md) | Hybrid atmospheric + Tesla-style system: try to break the first pass |
@@ -380,9 +390,11 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-68](2026-12-16/work-0068-continuous-backup-coverage-auditor.md) | Continuous Backup Coverage Auditor |
 | checker | [work-66](2026-12-15/work-0066-automated-test-scheduler-deadline-monitor.md) | Automated Test Scheduler & Deadline Monitor |
 | wrote the final version | [work-66](2026-12-15/work-0066-automated-test-scheduler-deadline-monitor.md) | Automated Test Scheduler & Deadline Monitor |
 | checker | [work-65](2026-12-15/work-0065-automated-reliability-test-scheduler-deadline-mo.md) | Automated Reliability Test Scheduler & Deadline Monitor |
+| checker | [work-62](2026-12-15/work-0062-qer-x-division-f-mechanical-engineering-independ.md) | QER-X Division F (Mechanical Engineering): independent hypotheses |
 | checker | [work-60](2026-12-14/work-0060-hybrid-atmospheric-tesla-style-system-try-to-bre.md) | Hybrid atmospheric + Tesla-style system: try to break the first pass |
 | checker | [work-59](2026-12-14/work-0059-ermha-team-9-experimental-validation-independent.md) | ERMHA Team 9 (Experimental validation): independent hypotheses |
 | wrote the final version | [work-59](2026-12-14/work-0059-ermha-team-9-experimental-validation-independent.md) | ERMHA Team 9 (Experimental validation): independent hypotheses |
@@ -468,10 +480,13 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-68](2026-12-16/work-0068-continuous-backup-coverage-auditor.md) | Continuous Backup Coverage Auditor |
+| wrote the final version | [work-68](2026-12-16/work-0068-continuous-backup-coverage-auditor.md) | Continuous Backup Coverage Auditor |
 | peer reviewer | [work-67](2026-12-15/work-0067-reliability-test-validation-framework.md) | Reliability Test Validation Framework |
 | peer reviewer | [work-66](2026-12-15/work-0066-automated-test-scheduler-deadline-monitor.md) | Automated Test Scheduler & Deadline Monitor |
 | peer reviewer | [work-65](2026-12-15/work-0065-automated-reliability-test-scheduler-deadline-mo.md) | Automated Reliability Test Scheduler & Deadline Monitor |
 | peer reviewer | [work-62](2026-12-15/work-0062-qer-x-division-f-mechanical-engineering-independ.md) | QER-X Division F (Mechanical Engineering): independent hypotheses |
+| wrote the final version | [work-62](2026-12-15/work-0062-qer-x-division-f-mechanical-engineering-independ.md) | QER-X Division F (Mechanical Engineering): independent hypotheses |
 | peer reviewer | [work-61](2026-12-15/work-0061-design-a-lab-model-of-two-magnet-coupled-resonat.md) | Design a lab model of two magnet-coupled resonators with 2:1 internal resonance |
 | peer reviewer | [work-60](2026-12-14/work-0060-hybrid-atmospheric-tesla-style-system-try-to-bre.md) | Hybrid atmospheric + Tesla-style system: try to break the first pass |
 | peer reviewer | [work-59](2026-12-14/work-0059-ermha-team-9-experimental-validation-independent.md) | ERMHA Team 9 (Experimental validation): independent hypotheses |
@@ -554,12 +569,15 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| asked for this task | [work-68](2026-12-16/work-0068-continuous-backup-coverage-auditor.md) | Continuous Backup Coverage Auditor |
+| checker | [work-68](2026-12-16/work-0068-continuous-backup-coverage-auditor.md) | Continuous Backup Coverage Auditor |
 | asked for this task | [work-67](2026-12-15/work-0067-reliability-test-validation-framework.md) | Reliability Test Validation Framework |
 | checker | [work-67](2026-12-15/work-0067-reliability-test-validation-framework.md) | Reliability Test Validation Framework |
 | asked for this task | [work-66](2026-12-15/work-0066-automated-test-scheduler-deadline-monitor.md) | Automated Test Scheduler & Deadline Monitor |
 | checker | [work-66](2026-12-15/work-0066-automated-test-scheduler-deadline-monitor.md) | Automated Test Scheduler & Deadline Monitor |
 | asked for this task | [work-65](2026-12-15/work-0065-automated-reliability-test-scheduler-deadline-mo.md) | Automated Reliability Test Scheduler & Deadline Monitor |
 | checker | [work-65](2026-12-15/work-0065-automated-reliability-test-scheduler-deadline-mo.md) | Automated Reliability Test Scheduler & Deadline Monitor |
+| checker | [work-62](2026-12-15/work-0062-qer-x-division-f-mechanical-engineering-independ.md) | QER-X Division F (Mechanical Engineering): independent hypotheses |
 | checker | [work-61](2026-12-15/work-0061-design-a-lab-model-of-two-magnet-coupled-resonat.md) | Design a lab model of two magnet-coupled resonators with 2:1 internal resonance |
 | checker | [work-60](2026-12-14/work-0060-hybrid-atmospheric-tesla-style-system-try-to-bre.md) | Hybrid atmospheric + Tesla-style system: try to break the first pass |
 | checker | [work-59](2026-12-14/work-0059-ermha-team-9-experimental-validation-independent.md) | ERMHA Team 9 (Experimental validation): independent hypotheses |
@@ -721,6 +739,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-68](2026-12-16/work-0068-continuous-backup-coverage-auditor.md) | Continuous Backup Coverage Auditor |
 | peer reviewer | [work-67](2026-12-15/work-0067-reliability-test-validation-framework.md) | Reliability Test Validation Framework |
 | wrote the final version | [work-67](2026-12-15/work-0067-reliability-test-validation-framework.md) | Reliability Test Validation Framework |
 | peer reviewer | [work-66](2026-12-15/work-0066-automated-test-scheduler-deadline-monitor.md) | Automated Test Scheduler & Deadline Monitor |
