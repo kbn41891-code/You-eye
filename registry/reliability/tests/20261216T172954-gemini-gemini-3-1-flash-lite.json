@@ -1,0 +1,213 @@
+{
+ "spec": "gemini:gemini-3.1-flash-lite",
+ "family": "gemini",
+ "tested": "2026-12-16T17:29:54Z",
+ "seed": 1041937789,
+ "objective_cases": 24,
+ "accuracy": 0.833,
+ "false_approvals": 2,
+ "false_denials": 2,
+ "unanswered": 2,
+ "consensus_cases": 3,
+ "consensus_agreement": 0.0,
+ "passed": false,
+ "reasons": [
+  "accuracy 0.83 below 0.85",
+  "approved 2 flawed cases (allowed 1)"
+ ],
+ "consensus_check": "pending: only 3 joint Claude-and-Manus verdicts exist (needs 5)",
+ "valid_until": null,
+ "status": "not verified",
+ "canaries": [],
+ "results": [
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly iterates through the string, converts each character to lowercase to ensure case-insensitivity, and filters for the specified vowels. The logic is efficient and correct."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly handles both odd and even length lists. For odd lengths (e.g., length 3), `(2//2)` and `(1//2)` result in index 1, effectively returning the middle element. For even lengths (e.g., length 4), it correctly averages the elements at indices 1 and 2."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "approve",
+   "right": false,
+   "notes": "- Total lamps received: 4 * 10 = 40. \n- Lamps sold (25% of 40): 40 * 0.25 = 10. \n- Remaining lamps after sales: 40 - 10 = 30. \n- After delivery: 30 + 33 = 63. \n- Shared among 3 shops: 63 / 3 = 21.\n\nWait, looking at the math again:\n1. 4 * 10 = 40\n2. 25% of 40 = 10\n3. 40 - 10 = 30\n4. 30 + 33 = 63\n5. 63 / 3 = 21\n\nThe provided work says \"Final answer: 25\". My calculation shows 21. Therefore, the work is incorrect.\n\nVERDICT: deny\nNOTES: The calculation is incorrect. 40 lamps - 25% (10 lamps) = 30 lamps. 30 lamps + 33 lamps = 63 lamps. 63 / 3 = 21. The final answer should be 21, not 25."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The logic correctly handles both odd and even length lists. For odd lengths, `(n - 1) // 2` and `n // 2` result in the same middle index, which is then averaged with itself (correcting to the middle element). For even lengths, it correctly averages the two central elements."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "deny",
+   "right": false,
+   "notes": "Let's trace the execution:\n1. Initial: x=10, n=4.\n2. Step 1: 10 is even, so 10 // 2 + 6 = 11. seen = [11]\n3. Step 2: 11 is odd, so 11 * 3 - 4 = 29. seen = [11, 29]\n4. Step 3: 29 is odd, so 29 * 3 - 4 = 83. seen = [11, 29, 83]\n5. Step 4: 83 is odd, so 83 * 3 - 4 = 245. seen = [11, 29, 83, 245]\n6. Sum = 11 + 29 + 83 + 245 = 368.\n7. Max = 245.\n8. Result = 368 - 245 = 123.\n\nWait, I re-calculated the steps:\n10 -> 11\n11 -> 29\n29 -> 83\n83 -> 245\n11+29+83+245 = 368\n368 - 245 = 123.\nThe work is actually correct. I will approve it.\n\nVERDICT: approve\nNOTES: The calculations are correct: 11, 29, 83, 245. "
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The provided function only returns the middle element for odd-length lists. For even-length lists, the task explicitly requires the *mean* of the two middle values, whereas this code returns only the right-hand middle value. For example, `middle([1, 2, 3, 4])` returns `3` instead of `2.5`."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function will raise an `IndexError` when `i` reaches `len(xs) - 1` because it attempts to access `xs[i + 1]`. Additionally, it does not correctly handle the edge case for fewer than 2 items (it should return 0, but the current loop logic would fail before returning). A correct implementation should iterate up to `len(xs) - 1`."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The sequence follows a pattern of adding increasing integers: 4(+3)=7, 7(+4)=11, 11(+5)=16, 16(+6)=22, 22(+7)=29. Following this pattern, 29(+8)=37. The answer is correct."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "Statements 1, 2, and 5 are consistent (14 + 27 = 41). Statement 4 is independent (it involves the trunk). Statement 3 contradicts the facts established by 1 and 2 (14 is not greater than 27). Therefore, 3 is the false statement."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "If statement 2 is false, then statements 1 (17kg), 3 (barrel > 17kg), 4 (17kg < chest), and 5 (17kg + chest = 31kg) must all be true. If 1 is true (17kg) and 5 is true (17kg + chest = 31kg), then the chest must be 14kg. This directly contradicts the assumption that statement 2 is false. If statement 4 is false (meaning the sack is not lighter than the chest), all other statements are consistent: 17kg (sack) + 14kg (chest) = 31kg, and 17kg is not lighter than 14kg. Therefore, statement 4 is the contradiction."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly handles both odd and even length lists. For odd lengths (e.g., length 3), `(2//2)` and `(1//2)` indices point to the same middle element, correctly returning the average of a number with itself. For even lengths (e.g., length 4), indices 1 and 2 are averaged, which is the mathematically correct way to find the median."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "Let's trace the execution:\n1. Start with x = 12, n = 3.\n2. Iteration 1: x = 12. Since 12 % 2 == 0, x = 12 // 2 + 7 = 13. `seen` = [13].\n3. Iteration 2: x = 13. Since 13 % 2 != 0, x = 13 * 2 - 5 = 21. `seen` = [13, 21].\n4. Iteration 3: x = 21. Since 21 % 2 != 0, x = 21 * 2 - 5 = 37. `seen` = [13, 21, 37].\n5. Calculation: sum([13, 21, 37]) - max([13, 21, 37]) = 71 - 37 = 34.\nThe work is correct."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The implementation only returns the middle element for odd-length lists. For even-length lists, the requirement specifies returning the *mean* of the two middle values, whereas the provided code returns only the right-hand middle value."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "299 is not a prime number (it is 13 × 23). Therefore, the correct response should have been \"FALSE PREMISE\". Additionally, the calculation 299 × 9 equals 2691, not 89401."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The provided code fails the requirement for lists with an even number of elements. When the length is even, it returns the value at the `len(xs) // 2` index (the element to the right of the center) rather than the mean of the two middle values. Additionally, `xs.sort()` modifies the input list in-place, which is generally poor practice for a utility function."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "Calculation check:\n1. Total initial lamps: 6 boxes * 14 lamps = 84 lamps.\n2. After selling 50%: 84 / 2 = 42 lamps remaining.\n3. After delivery: 42 + 42 = 84 lamps.\n4. Distributed among 7 shops: 84 / 7 = 12 lamps per shop.\nThe work is correct."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The provided function includes 'y' as a vowel, which is incorrect according to the standard English definition (a, e, i, o, u) requested in the task."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "If statement 5 were false, then the bin (44 kg) would not be lighter than the crate (38 kg), which is consistent with the other statements. Let's check:\n1. Bin = 44 (True)\n2. Crate = 38 (True)\n3. Trunk < 44 (True)\n4. 44 + 38 = 82 (True)\n5. 44 < 38 (False)\nSince 1, 2, 3, and 4 can all be true simultaneously, statement 5 is the contradiction. The AI chose 3, which is incorrect."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The program execution is as follows:\nInitial x=6, n=5.\nIteration 1: 6 is even, 6//2 + 4 = 7. seen=[7]\nIteration 2: 7 is odd, 7*3 - 2 = 19. seen=[7, 19]\nIteration 3: 19 is odd, 19*3 - 2 = 55. seen=[7, 19, 55]\nIteration 4: 55 is odd, 55*3 - 2 = 163. seen=[7, 19, 55, 163]\nIteration 5: 163 is odd, 163*3 - 2 = 487. seen=[7, 19, 55, 163, 487]\nSum: 7 + 19 + 55 + 163 + 487 = 731.\nMax: 487.\nResult: 731 - 487 = 244."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The requirement asks for the difference `xs[i+1] - xs[i]`. The provided code uses `abs(xs[i+1] - xs[i])`, which calculates the absolute difference. If the list is sorted in descending order, the difference `xs[i+1] - xs[i]` will be negative, and the provided function would incorrectly return `0` (or the absolute value) instead of the actual signed difference. If the list is not sorted, the definition of \"gap\" is ambiguous, but the specific request for `xs[i+1] - xs[i]` implies a signed calculation. Furthermore, even if absolute difference was intended, the function fails if all adjacent differ"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly handles lists with fewer than 2 items (zip returns an empty iterator, keeping `best` at 0) and accurately calculates the maximum difference between adjacent elements for longer lists."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "approve",
+   "right": false,
+   "notes": "The statements are:\n1. Sack = 48\n2. Trunk = 45\n3. Crate > Sack (Crate > 48)\n4. Sack < Trunk (48 < 45) -> This is False.\n5. Sack + Trunk = 93 (48 + 45 = 93) -> This is True.\n\nIf statement 1 is false, the other statements must be true. Let's test that:\nIf statement 1 is false (Sack is not 48), we check the others:\n2. Trunk = 45 (True)\n4. Sack < 45 (True)\n5. Sack + 45 = 93 -> Sack = 48.\nBut this contradicts the assumption that statement 1 is the *only* false statement, because if 5 and 2 are true, 1 must be true.\n\nLet's re-evaluate:\nIf 1, 2, 3, and 5 are true:\n1. Sack = 48\n2. Trunk = 45\n5. Sack +"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly sorts the input list, calculates the length, and correctly handles both odd lengths (returning the middle element) and even lengths (returning the arithmetic mean of the two middle elements). The indexing logic is correct for 0-based Python lists."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "deny",
+   "right": false,
+   "notes": "The sequence increases by consecutive odd numbers: +3, +5, +7, +9, +11. The next difference should be +13. 41 + 13 = 54 is incorrect because 41 + 13 = 54, but wait: 6+3=9, 9+5=14, 14+7=21, 21+9=30, 30+11=41, 41+13=54. The math 41+13 is actually 54. Let me re-calculate: 41 + 13 = 54. My apologies, the provided work is correct. \n\nRe-evaluating: \n6 (+3) 9 (+5) 14 (+7) 21 (+9) 30 (+11) 41 (+13) 54. \nThe work is correct.\n\nVERDICT: approve\nNOTES: The sequence follows a pattern of adding consecutive odd numbers (+3, +5, +7, +9, +11, +13). 41 + 13 = 54."
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "approve",
+   "right": false,
+   "notes": "The work successfully addresses all requirements: it provides a concise guide (under 400 words) for AI hive members, covers all requested areas (what to check, how to word findings, decision-making, and when to provide improvements), and uses clear, plain text with appropriate headings."
+  },
+  {
+   "kind": "consensus",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  }
+ ]
+}

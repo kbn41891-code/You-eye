@@ -17,8 +17,8 @@ Newest activity: 2026-12-16. 89 records over 7 days.
 | Record | Type | Started | Title | Outcome |
 |---|---|---|---|---|
 | [work-73](2026-12-16/work-0073-local-resource-utilization-auto-scaler-for-ci-ru.md) | Work task | 2026-12-16 | Local Resource Utilization Auto‑Scaler for CI Runners | open |
-| [work-71](2026-12-16/work-0071-continuity-risk-root-cause-diagnosis-remediation.md) | Work task | 2026-12-16 | Continuity Risk Root-Cause Diagnosis & Remediation Protocol | in_review |
-| [work-72](2026-12-16/work-0072-free-model-accuracy-thresholding-fallback-matrix.md) | Work task | 2026-12-16 | Free-Model Accuracy Thresholding & Fallback Matrix Design | open |
+| [work-71](2026-12-16/work-0071-continuity-risk-root-cause-diagnosis-remediation.md) | Work task | 2026-12-16 | Continuity Risk Root-Cause Diagnosis & Remediation Protocol | awaiting_approval (final version by gemini-3.8-flash) |
+| [work-72](2026-12-16/work-0072-free-model-accuracy-thresholding-fallback-matrix.md) | Work task | 2026-12-16 | Free-Model Accuracy Thresholding & Fallback Matrix Design | in_review |
 | [work-70](2026-12-16/work-0070-automated-task-prioritization-engine.md) | Work task | 2026-12-16 | Automated Task Prioritization Engine | awaiting_approval (final version by gemini-3.7-flash) |
 | [work-69](2026-12-16/work-0069-model-output-consistency-validator.md) | Work task | 2026-12-16 | Model Output Consistency Validator | awaiting_approval (final version by gemma-4-31b-it) |
 | [work-68](2026-12-16/work-0068-continuous-backup-coverage-auditor.md) | Work task | 2026-12-16 | Continuous Backup Coverage Auditor | awaiting_approval (final version by gemma-4-31b-it) |
