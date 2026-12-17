@@ -18,8 +18,8 @@ Newest activity: 2026-12-17. 94 records over 8 days.
 | Record | Type | Started | Title | Outcome |
 |---|---|---|---|---|
 | [work-78](2026-12-17/work-0078-continuity-risk-automated-detection-auto-remedia.md) | Work task | 2026-12-17 | Continuity Risk Automated Detection & Auto‑Remediation Dashboard | open |
-| [work-77](2026-12-17/work-0077-daily-automated-backup-restoration-validation.md) | Work task | 2026-12-17 | Daily Automated Backup Restoration Validation | open |
-| [work-76](2026-12-17/work-0076-self-healing-continuity-risk-detector-remediator.md) | Work task | 2026-12-17 | Self‑Healing Continuity Risk Detector & Remediator | in_review |
+| [work-77](2026-12-17/work-0077-daily-automated-backup-restoration-validation.md) | Work task | 2026-12-17 | Daily Automated Backup Restoration Validation | in_review |
+| [work-76](2026-12-17/work-0076-self-healing-continuity-risk-detector-remediator.md) | Work task | 2026-12-17 | Self‑Healing Continuity Risk Detector & Remediator | awaiting_approval (final version by gemini-3.8-flash) |
 | [work-75](2026-12-17/work-0075-continuity-risk-remediation-implementation-verif.md) | Work task | 2026-12-17 | Continuity Risk Remediation Implementation & Verification | awaiting_approval (final version by gemini-3.8-flash) |
 | [work-74](2026-12-16/work-0074-incremental-backup-integrity-monitoring-alert-sy.md) | Work task | 2026-12-16 | Incremental Backup Integrity Monitoring & Alert System | awaiting_approval (final version by gemini-3-flash-preview) |
 | [work-73](2026-12-16/work-0073-local-resource-utilization-auto-scaler-for-ci-ru.md) | Work task | 2026-12-16 | Local Resource Utilization Auto‑Scaler for CI Runners | awaiting_approval (final version by gemini-3-flash-preview) |
