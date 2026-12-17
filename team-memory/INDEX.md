@@ -1,10 +1,10 @@
 # Team memory index
 
-Newest activity: 2026-12-17. 93 records over 8 days.
+Newest activity: 2026-12-17. 94 records over 8 days.
 
 | Day | Records active | Audit | Whole day |
 |---|---|---|---|
-| 2026-12-17 | 5 | [00-DAILY-AUDIT.md](2026-12-17/00-DAILY-AUDIT.md) | [ALL.md](2026-12-17/ALL.md) |
+| 2026-12-17 | 6 | [00-DAILY-AUDIT.md](2026-12-17/00-DAILY-AUDIT.md) | [ALL.md](2026-12-17/ALL.md) |
 | 2026-12-16 | 9 | [00-DAILY-AUDIT.md](2026-12-16/00-DAILY-AUDIT.md) | [ALL.md](2026-12-16/ALL.md) |
 | 2026-12-15 | 10 | [00-DAILY-AUDIT.md](2026-12-15/00-DAILY-AUDIT.md) | [ALL.md](2026-12-15/ALL.md) |
 | 2026-12-14 | 10 | [00-DAILY-AUDIT.md](2026-12-14/00-DAILY-AUDIT.md) | [ALL.md](2026-12-14/ALL.md) |
@@ -17,6 +17,7 @@ Newest activity: 2026-12-17. 93 records over 8 days.
 
 | Record | Type | Started | Title | Outcome |
 |---|---|---|---|---|
+| [work-78](2026-12-17/work-0078-continuity-risk-automated-detection-auto-remedia.md) | Work task | 2026-12-17 | Continuity Risk Automated Detection & Auto‑Remediation Dashboard | open |
 | [work-77](2026-12-17/work-0077-daily-automated-backup-restoration-validation.md) | Work task | 2026-12-17 | Daily Automated Backup Restoration Validation | open |
 | [work-76](2026-12-17/work-0076-self-healing-continuity-risk-detector-remediator.md) | Work task | 2026-12-17 | Self‑Healing Continuity Risk Detector & Remediator | in_review |
 | [work-75](2026-12-17/work-0075-continuity-risk-remediation-implementation-verif.md) | Work task | 2026-12-17 | Continuity Risk Remediation Implementation & Verification | awaiting_approval (final version by gemini-3.8-flash) |
