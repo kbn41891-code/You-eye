@@ -1,6 +1,8 @@
 {
- "at": "2026-12-17T05:35:50Z",
- "resting": {},
+ "at": "2026-12-17T09:41:07Z",
+ "resting": {
+  "gemma-4-31b-it": "2026-12-17T10:41:07Z"
+ },
  "github_minutes_left_runner": 743.0,
  "github_minutes_used_tests": null,
  "work_waiting_for_quota": [],

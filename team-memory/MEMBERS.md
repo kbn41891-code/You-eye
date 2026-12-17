@@ -18,6 +18,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-75](2026-12-17/work-0075-continuity-risk-remediation-implementation-verif.md) | Continuity Risk Remediation Implementation & Verification |
 | checker | [work-74](2026-12-16/work-0074-incremental-backup-integrity-monitoring-alert-sy.md) | Incremental Backup Integrity Monitoring & Alert System |
 | wrote the final version | [work-74](2026-12-16/work-0074-incremental-backup-integrity-monitoring-alert-sy.md) | Incremental Backup Integrity Monitoring & Alert System |
 | checker | [work-73](2026-12-16/work-0073-local-resource-utilization-auto-scaler-for-ci-ru.md) | Local Resource Utilization Auto‑Scaler for CI Runners |
@@ -98,6 +99,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-75](2026-12-17/work-0075-continuity-risk-remediation-implementation-verif.md) | Continuity Risk Remediation Implementation & Verification |
 | open_floor | [work-74](2026-12-16/work-0074-incremental-backup-integrity-monitoring-alert-sy.md) | Incremental Backup Integrity Monitoring & Alert System |
 | open_floor | [work-73](2026-12-16/work-0073-local-resource-utilization-auto-scaler-for-ci-ru.md) | Local Resource Utilization Auto‑Scaler for CI Runners |
 | checker | [work-71](2026-12-16/work-0071-continuity-risk-root-cause-diagnosis-remediation.md) | Continuity Risk Root-Cause Diagnosis & Remediation Protocol |
@@ -178,6 +180,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| open_floor | [work-75](2026-12-17/work-0075-continuity-risk-remediation-implementation-verif.md) | Continuity Risk Remediation Implementation & Verification |
 | open_floor | [work-71](2026-12-16/work-0071-continuity-risk-root-cause-diagnosis-remediation.md) | Continuity Risk Root-Cause Diagnosis & Remediation Protocol |
 | checker | [work-70](2026-12-16/work-0070-automated-task-prioritization-engine.md) | Automated Task Prioritization Engine |
 | open_floor | [work-68](2026-12-16/work-0068-continuous-backup-coverage-auditor.md) | Continuous Backup Coverage Auditor |
@@ -334,6 +337,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-76](2026-12-17/work-0076-self-healing-continuity-risk-detector-remediator.md) | Self‑Healing Continuity Risk Detector & Remediator |
+| author (individual) | [work-76](2026-12-17/work-0076-self-healing-continuity-risk-detector-remediator.md) | Self‑Healing Continuity Risk Detector & Remediator |
 | worker (individual) | [work-75](2026-12-17/work-0075-continuity-risk-remediation-implementation-verif.md) | Continuity Risk Remediation Implementation & Verification |
 | author (individual) | [work-75](2026-12-17/work-0075-continuity-risk-remediation-implementation-verif.md) | Continuity Risk Remediation Implementation & Verification |
 | worker (individual) | [work-74](2026-12-16/work-0074-incremental-backup-integrity-monitoring-alert-sy.md) | Incremental Backup Integrity Monitoring & Alert System |
@@ -423,6 +428,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-75](2026-12-17/work-0075-continuity-risk-remediation-implementation-verif.md) | Continuity Risk Remediation Implementation & Verification |
+| wrote the final version | [work-75](2026-12-17/work-0075-continuity-risk-remediation-implementation-verif.md) | Continuity Risk Remediation Implementation & Verification |
 | checker | [work-71](2026-12-16/work-0071-continuity-risk-root-cause-diagnosis-remediation.md) | Continuity Risk Root-Cause Diagnosis & Remediation Protocol |
 | wrote the final version | [work-71](2026-12-16/work-0071-continuity-risk-root-cause-diagnosis-remediation.md) | Continuity Risk Root-Cause Diagnosis & Remediation Protocol |
 | open_floor | [work-69](2026-12-16/work-0069-model-output-consistency-validator.md) | Model Output Consistency Validator |
@@ -516,6 +523,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-76](2026-12-17/work-0076-self-healing-continuity-risk-detector-remediator.md) | Self‑Healing Continuity Risk Detector & Remediator |
 | peer reviewer | [work-75](2026-12-17/work-0075-continuity-risk-remediation-implementation-verif.md) | Continuity Risk Remediation Implementation & Verification |
 | peer reviewer | [work-74](2026-12-16/work-0074-incremental-backup-integrity-monitoring-alert-sy.md) | Incremental Backup Integrity Monitoring & Alert System |
 | peer reviewer | [work-73](2026-12-16/work-0073-local-resource-utilization-auto-scaler-for-ci-ru.md) | Local Resource Utilization Auto‑Scaler for CI Runners |
@@ -614,7 +622,9 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| asked for this task | [work-77](2026-12-17/work-0077-daily-automated-backup-restoration-validation.md) | Daily Automated Backup Restoration Validation |
 | asked for this task | [work-76](2026-12-17/work-0076-self-healing-continuity-risk-detector-remediator.md) | Self‑Healing Continuity Risk Detector & Remediator |
+| checker | [work-75](2026-12-17/work-0075-continuity-risk-remediation-implementation-verif.md) | Continuity Risk Remediation Implementation & Verification |
 | asked for this task | [work-74](2026-12-16/work-0074-incremental-backup-integrity-monitoring-alert-sy.md) | Incremental Backup Integrity Monitoring & Alert System |
 | checker | [work-74](2026-12-16/work-0074-incremental-backup-integrity-monitoring-alert-sy.md) | Incremental Backup Integrity Monitoring & Alert System |
 | asked for this task | [work-73](2026-12-16/work-0073-local-resource-utilization-auto-scaler-for-ci-ru.md) | Local Resource Utilization Auto‑Scaler for CI Runners |

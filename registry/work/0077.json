@@ -1,0 +1,16 @@
+{
+ "id": 77,
+ "title": "Daily Automated Backup Restoration Validation",
+ "brief": "Build a script that, each day, selects the latest verified backup, restores it to a sandbox, computes SHA‑256 hashes for all files, and compares them to the source repository. Log success/failure, time taken, and any mismatched files. Success is defined as ≥ 99.9 % of files matching and restoration completing within the allotted CI window for three consecutive runs.\n\nWhy (from groq:openai/gpt-oss-120b): Repeated continuity‑risk alerts indicate backup integrity is a weak point. An automated, measurable validation loop will catch corruption early, reduce manual restore effort, and provide a clear KPI (restore match rate) for reliability.",
+ "division": "writing",
+ "files": [],
+ "state": "open",
+ "added_by": "groq:openai/gpt-oss-120b",
+ "created": "2026-12-17T09:30:56Z",
+ "attempts": [],
+ "reviews": [],
+ "history": [],
+ "ledger_id": 1352,
+ "priority": 7,
+ "source": "proposed:daily-automated-backup-restoration-validation"
+}

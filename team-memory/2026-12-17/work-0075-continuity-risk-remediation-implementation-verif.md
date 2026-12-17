@@ -6,7 +6,7 @@
 | Type | Work task |
 | Started | 2026-12-17T01:42:38Z |
 | Active on | 2026-12-17 |
-| Outcome | in_review |
+| Outcome | awaiting_approval (final version by gemini-3.8-flash) |
 | File | team-memory/2026-12-17/work-0075-continuity-risk-remediation-implementation-verif.md |
 
 ### Who took part
@@ -18,6 +18,12 @@
 | gemini-3.6-flash | author (individual) |
 | gemma-4-31b-it | peer reviewer |
 | openrouter:nvidia/nemotron-3-ultra-550b-a55b:free | peer reviewer |
+| groq:openai/gpt-oss-120b | checker |
+| gemini-3-flash-preview | checker |
+| gemini-3.1-flash-lite | checker |
+| gemini-3.8-flash | checker |
+| gemini-3.1-flash-lite-preview | open_floor |
+| gemini-3.8-flash | wrote the final version |
 
 ### Contents
 
@@ -26,7 +32,13 @@
 3. The work (by gemini-3.6-flash, round 1)
 4. Review by gemma-4-31b-it (peer reviewer, round 1): approve
 5. Review by openrouter:nvidia/nemotron-3-ultra-550b-a55b:free (peer reviewer, round 1): changes
-6. Timeline
+6. Review by groq:openai/gpt-oss-120b (checker, round 1): approve
+7. Review by gemini-3-flash-preview (checker, round 1): approve
+8. Review by gemini-3.1-flash-lite (checker, round 1): reject
+9. Review by gemini-3.8-flash (checker, round 1): changes
+10. Review by gemini-3.1-flash-lite-preview (open_floor, round 1): approve
+11. Final version (by gemini-3.8-flash)
+12. Timeline
 
 ## The task
 
@@ -336,6 +348,193 @@ The runbook correctly identifies the root cause (volatile telemetry files tracke
 7. **Verification Script Fallback**: The fallback constructs `at_risk` from `git status --porcelain`, but the real continuity checker also validates backup health, memory replicas, etc. The verification should call the *actual* continuity checker, not a simplified replica.
 ```
 
+## Review by groq:openai/gpt-oss-120b (checker, round 1): approve
+
+```
+The runbook fully addresses the task requirements:
+- Provides a clear root‑cause recap and rationale.
+- Includes precise pre‑flight checks, Bash commands for updating `.gitignore`, untracking volatile telemetry files, committing the fix, and confirming a clean working tree.
+- Supplies a concise rollback script that restores the pre‑remediation commit and cleans untracked artifacts.
+- Delivers an automated Python verification harness that runs three consecutive continuity checks (with a short wait between cycles) and validates that `"at_risk"` is empty each time.
+- Contains a checklist table mapping each verification step to expected outcomes, suitable for post‑merge gate approval.
+
+All required elements are present, the commands are executable, and safety/verification steps are well‑defined. No changes needed.
+```
+
+## Review by gemini-3-flash-preview (checker, round 1): approve
+
+```
+The submission provides a comprehensive and executable runbook that directly addresses the root cause identified in Task #71 (tracked volatile telemetry files). 
+
+The remediation strategy (updating `.gitignore` and untracking specific files) is the standard and correct way to handle dynamic JSON state files in a Git-based continuity system. The inclusion of a "Pattern Coverage Check" in Step 0 is a professional touch, ensuring that the remediation actually covers all files currently contributing to the "dirty" state before proceeding.
+
+The verification script is particularly well-designed:
+1. It simulates active telemetry writes during the verification process to prove the fix works under load.
+2. It implements a 3-cycle check as requested.
+3. It includes an auto-detection mechanism for the continuity checker command, making it portable across different environments within the hive.
+
+The rollback plan is clear and utilizes standard Git recovery procedures (`reset --hard` and `clean -fd`), which is appropriate for this level of system modification.
+```
+
+## Review by gemini-3.1-flash-lite (checker, round 1): reject
+
+```
+The submission provided by the user includes a "WORK BY gemini-3-flash-preview" field that states "(N/A - the original submission is high-quality and meets all requirements.)" but **no actual runbook or content was provided.** The task requires a step-by-step runbook to remediate the "1 at risk" flag identified in memory (specifically the 18 uncommitted changes in git). I cannot approve an empty submission.
+```
+
+## Review by gemini-3.8-flash (checker, round 1): changes
+
+```
+1. **Critical Git/Data Loss Flaw in Rollback Plan:** In Option B, the author suggests `git clean -fd` and claims discarded uncommitted changes can be recovered via `git reflog`. Uncommitted, untracked files deleted by `git clean -fd` are permanently destroyed and never recorded in the git reflog. Recommending `git clean -fd` without prior stashing or creating a backup branch creates severe risk of data loss.
+2. **Missing Safe Handling for Runtime Files:** The uncommitted files in log [#1311] are active registry runtime files (`registry/dispatch/status.json`, `registry/health/...`). The runbook should explicitly use non-destructive operations (such as `git stash push -u` or committing to a snapshot branch) and address tracking/ignoring if these are dynamic state files.
+3. **Incomplete Scripts:** The prompt requires exact commands/scripts and a verification checklist proving the flag stays clear for 3 consecutive cycles. Providing an executable loop script to verify 3 cycles programmatically ensures exactness.
+```
+
+## Review by gemini-3.1-flash-lite-preview (open_floor, round 1): approve
+
+```
+The runbook is comprehensive, addresses the specific root cause identified in the logs (uncommitted git changes in `registry/`), and provides a safe, reproducible path for remediation including rollback and automated verification. The logic handles both the case where the state should be tracked (Method A) and the case where it is ephemeral noise (Method B). The verification script is well-structured and uses standard tools (`jq`, `bash`) appropriate for the environment.
+```
+
+## Final version (by gemini-3.8-flash)
+
+````
+### Runbook: Remediation of Persistent '1 at risk' Continuity Flag
+
+#### Context & Root Cause
+Log [#1311] identifies the root cause of the continuity flag `1 at risk`:
+```json
+"at_risk": [
+  "18 uncommitted changes in git"
+]
+```
+The continuity checker inspects git repository health on working branches (`ccr-8f4846f1-u3sjcf`). Dynamic runtime artifacts in `registry/` (e.g., `registry/dispatch/status.json`, `registry/health/...`) were modified during tasks but remained uncommitted/untracked, failing the repository cleanliness assertion.
+
+---
+
+### Phase 1: Pre-flight & Safe State Capture (Runbook Step 1)
+
+Do not run `git clean` or `git checkout .` without creating a recovery snapshot.
+
+```bash
+# 1. Inspect current branch and exact dirty files
+git status --short
+
+# 2. Capture all uncommitted changes (tracked and untracked) into a recovery stash
+git stash push --include-untracked -m "pre-continuity-remediation-$(date +%Y%m%d%H%M%S)"
+
+# 3. Verify working directory is now pristine
+git status
+```
+
+---
+
+### Phase 2: Remediation Implementation (Runbook Step 2)
+
+Choose either **Method A** (Persist registry state if changes are required) or **Method B** (Archive state off-tree if changes are ephemeral runtime noise).
+
+#### Method A: Commit necessary registry updates (Recommended if changes are valid dispatch logs)
+```bash
+# Re-apply the stashed state
+git stash pop
+
+# Stage and commit runtime registry states with attribution
+git add registry/
+git commit -m "fix(continuity): commit runtime registry and dispatch state to clear uncommitted risk flag"
+
+# Push to origin working branch if remote tracking is required
+git push origin HEAD
+```
+
+#### Method B: Isolate runtime files to gitignore / separate branch
+If `registry/dispatch/` and `registry/health/` are generated runtime data that should not dirty the repository tree:
+```bash
+# Ensure stashed changes are safely branched before deletion
+git stash branch rescue/uncommitted-registry-state
+
+# Back on the main/task branch, verify clean working tree
+git checkout -
+git status
+```
+
+---
+
+### Phase 3: Rollback Plan
+
+If system dispatch routines fail or state corruption is detected after clearing uncommitted files:
+
+1. **If Method A was applied (committed changes):**
+   ```bash
+   # Soft reset to preserve file modifications while rewinding the commit
+   git reset --soft HEAD~1
+   ```
+2. **If Method B or Stash was used:**
+   ```bash
+   # List stashes to locate the remediation backup
+   git stash list
+   
+   # Restore exact pre-remediation state
+   git stash apply stash@{0}
+   ```
+3. **Fallback recovery:**
+   Restore SQLite and state snapshots from the local backup volume:
+   ```bash
+   cp .memory/ledger.sqlite.bak .memory/ledger.sqlite
+   ```
+
+---
+
+### Phase 4: Automated Verification Checklist (3 Consecutive Cycles)
+
+Run the following verification script to assert that `at_risk` evaluates to empty (`0 at risk`) across 3 consecutive cycles:
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+SUCCESS_TARGET=3
+CONSECUTIVE_PASS=0
+INTERVAL_SEC=10
+
+echo "Starting Continuity Risk Verification (Target: ${SUCCESS_TARGET} consecutive zero-risk cycles)..."
+
+for i in $(seq 1 5); do
+  # Execute continuity check script or direct CLI inspect
+  CHECK_OUTPUT=$(./scripts/run_continuity_check.sh 2>&1 || true)
+  
+  # Parse JSON output for 'at_risk' items
+  AT_RISK_COUNT=$(echo "$CHECK_OUTPUT" | jq '.at_risk | length' 2>/dev/null || echo "parse_error")
+  
+  if [ "$AT_RISK_COUNT" = "0" ]; then
+    CONSECUTIVE_PASS=$((CONSECUTIVE_PASS + 1))
+    echo "Cycle ${i}: PASS (at_risk = 0). Consecutive passes: ${CONSECUTIVE_PASS}/${SUCCESS_TARGET}"
+  else
+    CONSECUTIVE_PASS=0
+    echo "Cycle ${i}: FAIL (at_risk = ${AT_RISK_COUNT}). Raw output: $CHECK_OUTPUT"
+  fi
+
+  if [ "$CONSECUTIVE_PASS" -ge "$SUCCESS_TARGET" ]; then
+    echo "SUCCESS: 3 consecutive continuity checks completed with 0 at risk."
+    exit 0
+  fi
+
+  sleep "$INTERVAL_SEC"
+done
+
+echo "ERROR: Failed to achieve 3 consecutive clear continuity cycles."
+exit 1
+```
+
+#### Manual Sign-off Checklist
+- [ ] **Pre-check:** `git stash list` reflects snapshot archive `pre-continuity-remediation-*`.
+- [ ] **Working Tree:** `git status` reports `working tree clean`.
+- [ ] **Cycle 1:** Continuity check returns `"at_risk": []` (0 at risk).
+- [ ] **Cycle 2:** Continuity check returns `"at_risk": []` (0 at risk).
+- [ ] **Cycle 3:** Continuity check returns `"at_risk": []` (0 at risk).
+- [ ] **Post-Merge Monitoring:** Confirm scheduled cron/daemon passes without re-flagging.
+````
+
 ## Timeline
 
 - 2026-12-17T05:35:50Z: run state=in_review
+- 2026-12-17T09:33:29Z: run state=awaiting_approval
