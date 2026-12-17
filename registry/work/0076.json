@@ -1,0 +1,16 @@
+{
+ "id": 76,
+ "title": "Self‑Healing Continuity Risk Detector & Remediator",
+ "brief": "Develop a script that (a) scans the continuity‑risk log daily, (b) classifies each risk by root‑cause using pattern matching on recent backup/restore events, (c) automatically applies the documented remediation steps (e.g., re‑run failed restores, re‑initiate incremental backups), and (d) records a pass/fail metric. Success is measured by reducing the “continuity‑check: X at risk” count to 0 for three consecutive days.\n\nWhy (from groq:openai/gpt-oss-120b): Continuity risk appears repeatedly in the record, indicating gaps in detection and automated correction. A self‑healing loop will improve reliability and free human oversight.",
+ "division": "reasoning",
+ "files": [],
+ "state": "open",
+ "added_by": "groq:openai/gpt-oss-120b",
+ "created": "2026-12-17T05:28:40Z",
+ "attempts": [],
+ "reviews": [],
+ "history": [],
+ "ledger_id": 1352,
+ "priority": 7,
+ "source": "proposed:self-healing-continuity-risk-detector-remediator"
+}
