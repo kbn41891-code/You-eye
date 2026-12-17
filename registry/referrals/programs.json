@@ -1,5 +1,5 @@
 {
- "discovered": 1797371503.4224942,
+ "discovered": 1797471758.650994,
  "programs": [
   {
    "bonus": "free credits for both (invite link); amounts not published by Manus",
@@ -89,7 +89,7 @@
   },
   {
    "bonus": "$15 credit for each after the invited user becomes a paid subscriber",
-   "checked": 1797456272.6631355,
+   "checked": 1797471758.650994,
    "found": 1797000003.6033335,
    "found_by": "hive search: referral program you and your friend both get free credits",
    "name": "Figma",
@@ -222,7 +222,57 @@
    "status": "confirmed",
    "terms_url": "https://minitoolai.com/ru/referral",
    "why": "sentence found on the official terms page"
+  },
+  {
+   "bonus": "500 free credits for both inviter and invitee upon sign\u2011up",
+   "checked": 1797471758.650994,
+   "found": 1797471758.650994,
+   "found_by": "hive search: referral program you and your friend both get free credits",
+   "free_signup": "Free to join",
+   "name": "Vidwip",
+   "quote": "Invite a friend to Vidwip. When they sign up with your code, you both get 500 free credits.",
+   "site": "vidwip.com",
+   "status": "confirmed",
+   "terms_url": "https://vidwip.com/referral-program",
+   "why": "sentence found on the official terms page"
+  },
+  {
+   "bonus": "Bonus credits for both parties after the friend\u2019s first paid subscription",
+   "checked": 1797471758.650994,
+   "found": 1797471758.650994,
+   "found_by": "hive search: referral program you and your friend both get free credits",
+   "name": "Meshy",
+   "quote": "When a friend signs up with your link and starts their first paid subscription, you and your friend each receive bonus credits.",
+   "site": "meshy.ai",
+   "status": "rejected",
+   "terms_url": "https://help.meshy.ai/en/articles/9991982-can-i-get-free-credits",
+   "why": "the bonus needs the friend to pay or subscribe: not a free sign-up bonus"
+  },
+  {
+   "bonus": "$1.00 worth of credits for both inviter and invitee immediately after sign\u2011up",
+   "checked": 1797471758.650994,
+   "found": 1797471758.650994,
+   "found_by": "hive search: referral program you and your friend both get free credits",
+   "name": "Vibecode",
+   "quote": "When your friend creates an account using your link, you both get $1.00 worth of credits instantly.",
+   "site": "vibecode.dev",
+   "status": "rejected",
+   "terms_url": "https://vibecode.dev/referral",
+   "why": "the sentence is not on the official terms page"
+  },
+  {
+   "bonus": "15 free credits for both inviter and invitee after onboarding",
+   "checked": 1797471758.650994,
+   "found": 1797471758.650994,
+   "found_by": "hive search: referral program you and your friend both get free credits",
+   "free_signup": "Free plan",
+   "name": "StudioPro",
+   "quote": "When someone signs up using your link and completes onboarding, both of you receive 15 bonus credits automatically.",
+   "site": "studiopro.cc",
+   "status": "confirmed",
+   "terms_url": "https://www.studiopro.cc/blog/studio-pro-referral-program-free-credits",
+   "why": "sentence found on the official terms page"
   }
  ],
- "round": 8
+ "round": 9
 }

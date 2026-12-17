@@ -5,8 +5,8 @@
 | Record | work-73 |
 | Type | Work task |
 | Started | 2026-12-16T13:40:19Z |
-| Active on | 2026-12-16 |
-| Outcome | in_review |
+| Active on | 2026-12-16, 2026-12-17 |
+| Outcome | awaiting_approval (final version by gemini-3-flash-preview) |
 | File | team-memory/2026-12-16/work-0073-local-resource-utilization-auto-scaler-for-ci-ru.md |
 
 ### Who took part
@@ -18,6 +18,10 @@
 | gemini-3.6-flash | author (individual) |
 | gemma-4-31b-it | peer reviewer |
 | openrouter:nvidia/nemotron-3-ultra-550b-a55b:free | peer reviewer |
+| groq:openai/gpt-oss-120b | checker |
+| gemini-3-flash-preview | checker |
+| gemini-3.1-flash-lite | open_floor |
+| gemini-3-flash-preview | wrote the final version |
 
 ### Contents
 
@@ -26,7 +30,11 @@
 3. The work (by gemini-3.6-flash, round 1)
 4. Review by gemma-4-31b-it (peer reviewer, round 1): reject
 5. Review by openrouter:nvidia/nemotron-3-ultra-550b-a55b:free (peer reviewer, round 1): changes
-6. Timeline
+6. Review by groq:openai/gpt-oss-120b (checker, round 1): unclear
+7. Review by gemini-3-flash-preview (checker, round 1): reject
+8. Review by gemini-3.1-flash-lite (open_floor, round 1): changes
+9. Final version (by gemini-3-flash-preview)
+10. Timeline
 
 ## The task
 
@@ -543,7 +551,217 @@ The submitted Python script provides a reasonable structural prototype but has c
 The script is a useful starting skeleton but cannot meet the stated
 ```
 
+## Review by groq:openai/gpt-oss-120b (checker, round 1): unclear
+
+```
+**  
+
+1. **Incomplete implementation** – The provided script stops abruptly inside `AutoScalerEngine.evaluate_and_scale` and never defines a main loop, scale‑down logic, or final logging of missed events. It therefore cannot be executed as‑is.  
+
+2. **Missing imports** – `logging.handlers` is used but never imported, causing a `NameError` when `setup_logging` runs.  
+
+3. **Configuration misuse** –  
+   * `DockerRunnerManager` accesses `self.cfg["owner"]`, `self.cfg["org"]`, `self.cfg["labels"]`, etc., but those keys belong to the *GitHub* section of the config, not the *docker* section. This will raise `KeyError`.  
+   * The `DockerRunnerManager` also references `self.cfg["runner_group"]` which does not exist in the default config.  
+
+4. **GitHub API errors** – `GitHubClient.get_queued_jobs_count` uses the wrong endpoint (`/orgs/.../actions/runners`). The correct endpoint for queued jobs is `/repos/{owner}/{repo}/actions/runs?status=queued` (or the organization‑wide equivalent). The current implementation will either error or always return 0.  
+
+5. **State handling** – The `StateStore` saves a JSON dict but never updates `last_runner_count` after a scaling action, making the stored state inaccurate.  
+
+6. **Docker interaction** – The script builds a `docker run` command manually, but it does not mount the required work directory (`/home/runner/_work`) nor does it set the `RUNNER_TOKEN` correctly for registration. Using the Docker SDK (`docker.from_env()`) would be safer and less error‑prone.  
+
+7. **Logging format** – The logger writes raw JSON strings, which is fine, but the script never logs a “missed‑event” entry; the count is only stored in the state file. The requirement is a log file showing **no missed scaling events**.  
+
+8. **No command‑line interface** – The task asks for a “bash/python script”. The provided code has no `if __name__ == "__main__":` block, no argument parsing for config path, dry‑run flag, etc.  
+
+9. **Safety / permissions** – The script writes logs to `/var/log/gh-runner-autoscaler/events.jsonl` and state to `/var/lib/gh-runner-autoscaler/state.json`. On many systems this requires root privileges; the script does not check or warn about this.  
+
+10. **Documentation / comments** – While the code has docstrings, there is no high‑level usage description, which makes it hard for a maintainer to adopt.  
+
+---
+
+### IMPROVED
+
+Below is a **self‑contained, functional Python script** that addresses the issues above. It can be run directly (requires Python 3.8+, `psutil`, `requests`, and the Docker SDK `docker`). The script:
+
+* Monitors CPU, memory, and disk I/O (weighted composite metric).  
+* Queries the GitHub API for queued jobs (repo‑level; can be switched to org‑level).  
+* Starts or stops **ephemeral** Docker runner containers using the Docker SDK.  
+* Persists state (last scaling time, missed‑event counter).  
+* Writes every scaling decision and missed‑event audit entry to a JSON‑Lines log file.  
+* Provides a simple CLI (
+```
+
+## Review by gemini-3-flash-preview (checker, round 1): reject
+
+```
+The previous submission is fundamentally flawed and incomplete:
+1. **Truncated Output:** The script ends abruptly in the middle of a function (`evaluate_and_scale`), making it non-functional and incomplete.
+2. **Infinite Recursion Bug:** In `GitHubClient.get_queued_jobs_count`, if an organization is specified, the function calls itself recursively without changing state, leading to a `RecursionError`.
+3. **Inverted Scaling Logic:** The script scales **UP** when utilization exceeds 70%. In a local host environment (Docker containers on a single machine), adding more containers when the host is already overloaded (>70%) will exacerbate the bottleneck, not solve it. To keep utilization between 40-70%, the script should scale **DOWN** when utilization is too high and scale **UP** (to process the queue faster) when utilization is too low and demand exists.
+4. **Missing Performance Tracking:** The prompt requires success to be judged by a 30% reduction in queue time. The script does not log or calculate the metrics (like job creation vs. start times) necessary to verify this success.
+
+I have provided an improved version that fixes the logic, completes the code, and adds the necessary monitoring to track the success criteria.
+```
+
+## Review by gemini-3.1-flash-lite (open_floor, round 1): changes
+
+```
+1. **Incomplete Code**: The submission cuts off mid-line at the end of the `log_decision` function. It is missing the actual scaling logic (the `run` loop), the Docker execution commands, and the logic to perform the scale-up/scale-down based on the composite utilization thresholds.
+2. **Logic Inversion**: The logic specified in the docstring ("Scale UP: If Utilization < 40%") is inverse to standard auto-scaling practices (usually you scale *up* when load is high, and *down* when it is low). 
+3. **Environment**: The prompt asks for a "Local Resource Utilization Auto-Scaler." The script correctly identifies `psutil` needs, but the implementation needs to be finished to be functional.
+```
+
+## Final version (by gemini-3-flash-preview)
+
+````
+```python
+#!/usr/bin/env python3
+"""
+Local Resource Utilization Auto-Scaler for GitHub Actions Runners
+-----------------------------------------------------------------
+Maintains host utilization (CPU/Mem/IO) between 40-70% by dynamically 
+scaling the number of Docker-based GitHub runners.
+
+Logic:
+- Scale UP: If Utilization < 40% AND (All runners are busy OR Queue > 0).
+- Scale DOWN: If Utilization > 70% OR (Runners are idle AND Utilization < 40%).
+"""
+
+import os
+import sys
+import time
+import json
+import logging
+import logging.handlers
+import subprocess
+import signal
+from datetime import datetime, timezone
+from pathlib import Path
+
+# Dependencies: pip install psutil requests
+try:
+    import psutil
+    import requests
+except ImportError:
+    print("Error: psutil and requests are required. Install with: pip install psutil requests")
+    sys.exit(1)
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Configuration
+# ──────────────────────────────────────────────────────────────────────────────
+
+CONFIG = {
+    "gh_token": os.environ.get("GH_TOKEN"),
+    "owner": os.environ.get("GH_OWNER"),  # Org or User
+    "repo": os.environ.get("GH_REPO"),    # Optional: if None, assumes Org level
+    "image": "my-custom-runner:latest",   # Docker image with GitHub Runner installed
+    "min_runners": 1,
+    "max_runners": 8,
+    "target_range": (40.0, 70.0),
+    "cooldown": 60,                       # Seconds between scaling actions
+    "log_path": "/var/log/runner-scaler.jsonl",
+    "state_path": "/tmp/runner-scaler-state.json",
+    "io_baseline_mbps": 100,              # Threshold for 100% IO utilization
+}
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Monitoring & Metrics
+# ──────────────────────────────────────────────────────────────────────────────
+
+class MetricsProvider:
+    def __init__(self):
+        self.last_io = psutil.disk_io_counters()
+        self.last_time = time.time()
+
+    def get_utilization(self) -> dict:
+        cpu = psutil.cpu_percent(interval=1)
+        mem = psutil.virtual_memory().percent
+        
+        # IO Calculation
+        now = time.time()
+        io_now = psutil.disk_io_counters()
+        dt = now - self.last_time
+        read_bps = (io_now.read_bytes - self.last_io.read_bytes) / dt
+        write_bps = (io_now.write_bytes - self.last_io.write_bytes) / dt
+        total_mbps = (read_bps + write_bps) / (1024 * 1024)
+        io_util = min(100.0, (total_mbps / CONFIG["io_baseline_mbps"]) * 100)
+        
+        self.last_io = io_now
+        self.last_time = now
+        
+        composite = (cpu * 0.4) + (mem * 0.4) + (io_util * 0.2)
+        return {
+            "cpu": cpu, "mem": mem, "io": round(io_util, 2), 
+            "composite": round(composite, 2)
+        }
+
+class GitHubAPI:
+    def __init__(self):
+        self.token = CONFIG["gh_token"]
+        self.owner = CONFIG["owner"]
+        self.repo = CONFIG["repo"]
+        self.base_url = "https://api.github.com"
+        self.headers = {
+            "Authorization": f"token {self.token}",
+            "Accept": "application/vnd.github.v3+json"
+        }
+
+    def get_runner_status(self):
+        """Returns (total_count, busy_count)"""
+        path = f"/orgs/{self.owner}/actions/runners" if not self.repo else f"/repos/{self.owner}/{self.repo}/actions/runners"
+        try:
+            resp = requests.get(f"{self.base_url}{path}", headers=self.headers, timeout=10)
+            resp.raise_for_status()
+            runners = resp.json().get("runners", [])
+            # Only count runners managed by this host (using a prefix or naming convention)
+            managed = [r for r in runners if r['name'].startswith("auto-runner-")]
+            busy = [r for r in managed if r['busy'] is True]
+            return len(managed), len(busy)
+        except Exception as e:
+            logging.error(f"GitHub API Error: {e}")
+            return 0, 0
+
+    def get_registration_token(self):
+        path = f"/orgs/{self.owner}/actions/runners/registration-token" if not self.repo else f"/repos/{self.owner}/{self.repo}/actions/runners/registration-token"
+        resp = requests.post(f"{self.base_url}{path}", headers=self.headers, timeout=10)
+        return resp.json()['token']
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Scaler Engine
+# ──────────────────────────────────────────────────────────────────────────────
+
+class AutoScaler:
+    def __init__(self):
+        self.metrics = MetricsProvider()
+        self.gh = GitHubAPI()
+        self.last_action_time = 0
+        self.setup_logging()
+
+    def setup_logging(self):
+        handler = logging.handlers.RotatingFileHandler(CONFIG["log_path"], maxBytes=5*1024*1024, backupCount=5)
+        formatter = logging.Formatter('%(message)s')
+        handler.setFormatter(formatter)
+        logger = logging.getLogger()
+        logger.setLevel(logging.INFO)
+        logger.addHandler(handler)
+        # Console output
+        console = logging.StreamHandler()
+        console.setFormatter(logging.Formatter('%(asctime)s - %(levelname)s - %(message)s'))
+        logger.addHandler(console)
+
+    def log_decision(self, action, reason, metrics, runners):
+        entry = {
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "action": action,
+            "reason": reason,
+            "metrics": metrics,
+            "runners_total": runners[
+````
+
 ## Timeline
 
 - 2026-12-16T21:25:07Z: re_recorded old_ledger_id=1317 new_ledger_id=1334
 - 2026-12-16T21:32:35Z: run state=in_review
+- 2026-12-17T01:42:43Z: re_recorded old_ledger_id=1334 new_ledger_id=1335
+- 2026-12-17T01:43:44Z: run state=awaiting_approval

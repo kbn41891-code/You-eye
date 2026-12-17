@@ -24,7 +24,7 @@
   "replacement": "next session's container (re-clone; restore .memory from backups; re-download public weights)",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-16T21:24:24Z",
+  "measured_at": "2026-12-17T01:42:08Z",
   "sources": [
    "measured by probe"
   ],
@@ -55,7 +55,7 @@
   "sources": [
    "Kaggle API /kernels/quota (measured by probe)"
   ],
-  "notes": "probe failed 2026-12-16T21:24:28Z: RuntimeError: Kaggle /kernels/quota: HTTP 401 b'{\"code\":401,\"message\":\"Unauthenticated\"}'"
+  "notes": "probe failed 2026-12-17T01:42:09Z: RuntimeError: Kaggle /kernels/quota: HTTP 401 b'{\"code\":401,\"message\":\"Unauthenticated\"}'"
  },
  {
   "id": "hf-datasets",
@@ -80,7 +80,7 @@
   "replacement": "GitHub repository for small files; other providers need the creator's accounts",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-16T21:24:25Z",
+  "measured_at": "2026-12-17T01:42:08Z",
   "sources": [
    "storage/hf_backend.py docstring",
    "backup restore checks in the ledger"
@@ -110,7 +110,7 @@
   "replacement": "hf-datasets",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-16T21:24:28Z",
+  "measured_at": "2026-12-17T01:42:09Z",
   "sources": [
    "used every session"
   ],
@@ -135,7 +135,7 @@
   "replacement": "groq-free, openrouter-free, local GGUF models",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-16T21:24:29Z",
+  "measured_at": "2026-12-17T01:42:09Z",
   "sources": [
    "live use; quota errors recorded in work_cooldown.json"
   ],
@@ -162,7 +162,7 @@
   "replacement": "gemini-free, openrouter-free",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-16T21:24:29Z",
+  "measured_at": "2026-12-17T01:42:10Z",
   "sources": [
    "onboarding connection check"
   ],
@@ -189,7 +189,7 @@
   "replacement": "gemini-free, groq-free",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-16T21:24:29Z",
+  "measured_at": "2026-12-17T01:42:10Z",
   "sources": [
    "onboarding connection check"
   ],
@@ -227,7 +227,7 @@
   "sources": [
    "Manus API usage.availableCredits (measured by probe)"
   ],
-  "notes": "probe failed 2026-12-16T21:24:29Z: RuntimeError: Manus /v2/usage.availableCredits: {'code': '401', 'message': '{\"error\":{\"code\":\"unauthenticated\",\"message\":\"invalid api key\"},\"ok\":false,\"request_id\":\"fcb16292-"
+  "notes": "probe failed 2026-12-17T01:42:09Z: RuntimeError: Manus /v2/usage.availableCredits: {'code': '401', 'message': '{\"error\":{\"code\":\"unauthenticated\",\"message\":\"invalid api key\"},\"ok\":false,\"request_id\":\"3f74368c-"
  },
  {
   "id": "local-models",
@@ -252,7 +252,7 @@
   "replacement": "re-download from the source repositories recorded in the registry",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-16T21:24:28Z",
+  "measured_at": "2026-12-17T01:42:09Z",
   "sources": [
    "measured by probe"
   ],

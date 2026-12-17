@@ -18,6 +18,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-73](2026-12-16/work-0073-local-resource-utilization-auto-scaler-for-ci-ru.md) | Local Resource Utilization Auto‑Scaler for CI Runners |
+| wrote the final version | [work-73](2026-12-16/work-0073-local-resource-utilization-auto-scaler-for-ci-ru.md) | Local Resource Utilization Auto‑Scaler for CI Runners |
 | checker | [work-71](2026-12-16/work-0071-continuity-risk-root-cause-diagnosis-remediation.md) | Continuity Risk Root-Cause Diagnosis & Remediation Protocol |
 | checker | [work-72](2026-12-16/work-0072-free-model-accuracy-thresholding-fallback-matrix.md) | Free-Model Accuracy Thresholding & Fallback Matrix Design |
 | wrote the final version | [work-72](2026-12-16/work-0072-free-model-accuracy-thresholding-fallback-matrix.md) | Free-Model Accuracy Thresholding & Fallback Matrix Design |
@@ -94,6 +96,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| open_floor | [work-73](2026-12-16/work-0073-local-resource-utilization-auto-scaler-for-ci-ru.md) | Local Resource Utilization Auto‑Scaler for CI Runners |
 | checker | [work-71](2026-12-16/work-0071-continuity-risk-root-cause-diagnosis-remediation.md) | Continuity Risk Root-Cause Diagnosis & Remediation Protocol |
 | open_floor | [work-72](2026-12-16/work-0072-free-model-accuracy-thresholding-fallback-matrix.md) | Free-Model Accuracy Thresholding & Fallback Matrix Design |
 | peer reviewer | [work-70](2026-12-16/work-0070-automated-task-prioritization-engine.md) | Automated Task Prioritization Engine |
@@ -328,6 +331,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-74](2026-12-16/work-0074-incremental-backup-integrity-monitoring-alert-sy.md) | Incremental Backup Integrity Monitoring & Alert System |
+| author (individual) | [work-74](2026-12-16/work-0074-incremental-backup-integrity-monitoring-alert-sy.md) | Incremental Backup Integrity Monitoring & Alert System |
 | worker (individual) | [work-73](2026-12-16/work-0073-local-resource-utilization-auto-scaler-for-ci-ru.md) | Local Resource Utilization Auto‑Scaler for CI Runners |
 | author (individual) | [work-73](2026-12-16/work-0073-local-resource-utilization-auto-scaler-for-ci-ru.md) | Local Resource Utilization Auto‑Scaler for CI Runners |
 | worker (individual) | [work-71](2026-12-16/work-0071-continuity-risk-root-cause-diagnosis-remediation.md) | Continuity Risk Root-Cause Diagnosis & Remediation Protocol |
@@ -506,6 +511,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-74](2026-12-16/work-0074-incremental-backup-integrity-monitoring-alert-sy.md) | Incremental Backup Integrity Monitoring & Alert System |
 | peer reviewer | [work-73](2026-12-16/work-0073-local-resource-utilization-auto-scaler-for-ci-ru.md) | Local Resource Utilization Auto‑Scaler for CI Runners |
 | peer reviewer | [work-71](2026-12-16/work-0071-continuity-risk-root-cause-diagnosis-remediation.md) | Continuity Risk Root-Cause Diagnosis & Remediation Protocol |
 | peer reviewer | [work-72](2026-12-16/work-0072-free-model-accuracy-thresholding-fallback-matrix.md) | Free-Model Accuracy Thresholding & Fallback Matrix Design |
@@ -604,6 +610,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 |---|---|---|
 | asked for this task | [work-74](2026-12-16/work-0074-incremental-backup-integrity-monitoring-alert-sy.md) | Incremental Backup Integrity Monitoring & Alert System |
 | asked for this task | [work-73](2026-12-16/work-0073-local-resource-utilization-auto-scaler-for-ci-ru.md) | Local Resource Utilization Auto‑Scaler for CI Runners |
+| checker | [work-73](2026-12-16/work-0073-local-resource-utilization-auto-scaler-for-ci-ru.md) | Local Resource Utilization Auto‑Scaler for CI Runners |
 | checker | [work-71](2026-12-16/work-0071-continuity-risk-root-cause-diagnosis-remediation.md) | Continuity Risk Root-Cause Diagnosis & Remediation Protocol |
 | checker | [work-72](2026-12-16/work-0072-free-model-accuracy-thresholding-fallback-matrix.md) | Free-Model Accuracy Thresholding & Fallback Matrix Design |
 | asked for this task | [work-70](2026-12-16/work-0070-automated-task-prioritization-engine.md) | Automated Task Prioritization Engine |
@@ -780,6 +787,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| asked for this task | [work-75](2026-12-17/work-0075-continuity-risk-remediation-implementation-verif.md) | Continuity Risk Remediation Implementation & Verification |
 | peer reviewer | [work-73](2026-12-16/work-0073-local-resource-utilization-auto-scaler-for-ci-ru.md) | Local Resource Utilization Auto‑Scaler for CI Runners |
 | peer reviewer | [work-71](2026-12-16/work-0071-continuity-risk-root-cause-diagnosis-remediation.md) | Continuity Risk Root-Cause Diagnosis & Remediation Protocol |
 | peer reviewer | [work-72](2026-12-16/work-0072-free-model-accuracy-thresholding-fallback-matrix.md) | Free-Model Accuracy Thresholding & Fallback Matrix Design |
