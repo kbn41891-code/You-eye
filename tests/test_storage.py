@@ -3,6 +3,8 @@
 Remote providers are not connected yet, so failures and full quotas are simulated with
 SimulatedBackend alongside real LocalBackend directories on disk.
 """
+import time
+
 import pytest
 
 from storage import (LocalBackend, ObjectStore, PermissionDenied, SimulatedBackend, StoreError)
@@ -158,6 +160,39 @@ def test_backup_recovery_of_manifest(tmp_path):
     recovered = ObjectStore.recover(tmp_path / "manifest2.sqlite", [local, remote])
     assert recovered.get("critical/requirements") == b"must keep"
     recovered.close()
+
+
+def test_recovery_downloads_only_the_newest_manifest(tmp_path):
+    """Finding the newest backup index must not download every older one (the runner lost nine minutes)."""
+    from storage.backends import BackendError
+    remote = SimulatedBackend("sim")
+    store = ObjectStore(tmp_path / "m.sqlite", [remote])
+    for i in range(5):
+        store.put(f"doc/{i}", b"v%d" % i, **META)
+        store.backup_manifest()
+        time.sleep(0.01)
+    store.close()
+    manifests = sorted(k for k in remote.keys() if "manifest" in k)
+    assert len(manifests) >= 2
+    fetched = []
+    real_get = remote.get
+
+    def get(key):
+        fetched.append(key)
+        if key == manifests[-1] and broken:
+            raise BackendError("newest copy unreadable")
+        return real_get(key)
+    remote.get = get
+    broken = False
+    rec = ObjectStore.recover(tmp_path / "r.sqlite", [remote])
+    assert [k for k in fetched if "manifest" in k] == [manifests[-1]]
+    assert rec.get("doc/4") == b"v4"
+    rec.close()
+    fetched.clear()
+    broken = True   # the newest is unreadable: the next newest is used, still not all of them
+    rec = ObjectStore.recover(tmp_path / "r2.sqlite", [remote])
+    assert [k for k in fetched if "manifest" in k] == manifests[-1:-3:-1]
+    rec.close()
 
 
 def test_restore_after_losing_local_disk(tmp_path):
