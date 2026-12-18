@@ -647,6 +647,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 |---|---|---|
 | asked for this task | [work-81](2026-12-18/work-0081-incremental-backup-hash-ledger-with-cryptographi.md) | Incremental Backup Hash Ledger with Cryptographic Verification |
 | asked for this task | [work-79](2026-12-18/work-0079-self-hosted-ci-runner-pool-with-auto-scaling-on.md) | Self‑Hosted CI Runner Pool with Auto‑Scaling on Free Compute |
+| checker | [work-79](2026-12-18/work-0079-self-hosted-ci-runner-pool-with-auto-scaling-on.md) | Self‑Hosted CI Runner Pool with Auto‑Scaling on Free Compute |
 | asked for this task | [work-80](2026-12-18/work-0080-nightly-backup-hash-ledger-automated-alert-syste.md) | Nightly Backup Hash Ledger & Automated Alert System |
 | asked for this task | [work-78](2026-12-17/work-0078-continuity-risk-automated-detection-auto-remedia.md) | Continuity Risk Automated Detection & Auto‑Remediation Dashboard |
 | checker | [work-78](2026-12-17/work-0078-continuity-risk-automated-detection-auto-remedia.md) | Continuity Risk Automated Detection & Auto‑Remediation Dashboard |

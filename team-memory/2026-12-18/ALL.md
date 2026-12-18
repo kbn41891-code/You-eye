@@ -1038,6 +1038,7 @@ def generate_html_dashboard(risk_count: int, remediated: bool, history: List[Dic
 | gemini-3.6-flash | author (individual) |
 | gemma-4-31b-it | peer reviewer |
 | openrouter:nvidia/nemotron-3-ultra-550b-a55b:free | peer reviewer |
+| groq:openai/gpt-oss-120b | checker |
 
 ### Contents
 
@@ -1046,7 +1047,8 @@ def generate_html_dashboard(risk_count: int, remediated: bool, history: List[Dic
 3. The work (by gemini-3.6-flash, round 1)
 4. Review by gemma-4-31b-it (peer reviewer, round 1): error
 5. Review by openrouter:nvidia/nemotron-3-ultra-550b-a55b:free (peer reviewer, round 1): error
-6. Timeline
+6. Review by groq:openai/gpt-oss-120b (checker, round 1): error
+7. Timeline
 
 ## The task
 
@@ -1445,10 +1447,17 @@ OutOfTime: stopped after 656s: out of time in this pass for work tasks
 ProviderError: openrouter: HTTP 429: b'{"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&
 ```
 
+## Review by groq:openai/gpt-oss-120b (checker, round 1): error
+
+```
+OutOfTime: stopped after 120s: out of time in this pass for work tasks
+```
+
 ## Timeline
 
 - 2026-12-18T01:16:55Z: run state=in_review
 - 2026-12-18T01:32:41Z: run state=in_review
+- 2026-12-18T01:51:01Z: run state=in_review
 
 
 ---
