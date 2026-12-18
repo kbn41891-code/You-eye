@@ -57,5 +57,6 @@
   "Read the full paper, especially methods and error bars.",
   "Search for an independent replication (SCHOLAR) in the coming months."
  ],
- "alerted": false
+ "alerted": true,
+ "alerted_day": "2026-12-18"
 }

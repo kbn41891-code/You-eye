@@ -84,18 +84,18 @@
   "gemini:gemini-3-flash-preview": {
    "spec": "gemini:gemini-3-flash-preview",
    "family": "gemini",
-   "tested": "2026-12-12T06:22:07Z",
-   "seed": 1766610071,
+   "tested": "2026-12-18T02:27:47Z",
+   "seed": 795447571,
    "objective_cases": 24,
-   "accuracy": 0.042,
+   "accuracy": 0.0,
    "false_approvals": 0,
-   "false_denials": 11,
-   "unanswered": 25,
+   "false_denials": 12,
+   "unanswered": 27,
    "consensus_cases": 3,
    "consensus_agreement": 0.0,
    "passed": false,
    "reasons": [
-    "accuracy 0.04 below 0.85"
+    "accuracy 0.00 below 0.85"
    ],
    "consensus_check": "pending: only 3 joint Claude-and-Manus verdicts exist (needs 5)",
    "valid_until": null,
