@@ -31,6 +31,13 @@
    "round": 1,
    "verdict": "error",
    "notes": "ProviderError: openrouter: HTTP 429: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&"
+  },
+  {
+   "reviewer": "groq:openai/gpt-oss-120b",
+   "stage": "checkers",
+   "round": 1,
+   "verdict": "error",
+   "notes": "OutOfTime: stopped after 120s: out of time in this pass for work tasks"
   }
  ],
  "history": [
@@ -42,6 +49,11 @@
   {
    "step": "run",
    "ts": "2026-12-18T01:32:41Z",
+   "state": "in_review"
+  },
+  {
+   "step": "run",
+   "ts": "2026-12-18T01:51:01Z",
    "state": "in_review"
   }
  ],

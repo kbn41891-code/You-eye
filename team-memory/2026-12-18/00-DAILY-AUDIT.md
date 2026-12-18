@@ -16,7 +16,7 @@ Records active this day: **4** (started this day: 3)
 | gemini-3.6-flash | author (individual): 2; worker (individual): 2 |
 | gemini-3.8-flash | checker: 1; wrote the final version: 1 |
 | gemma-4-31b-it | peer reviewer: 2 |
-| groq:openai/gpt-oss-120b | asked for this task: 4; checker: 1 |
+| groq:openai/gpt-oss-120b | asked for this task: 4; checker: 2 |
 | openrouter:nvidia/nemotron-3-ultra-550b-a55b:free | peer reviewer: 2 |
 
 ## Every record active this day
