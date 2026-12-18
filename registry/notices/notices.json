@@ -397,5 +397,13 @@
   "summary": "GitHub's free minutes only allow about one hive pass a day until 1 January. The lasting fix is to move the hive's heartbeat to a free always-on place. The obvious one is a free Hugging Face Space on the account you already use (no card, no plan). If you say yes, I will set it up, test it, and keep GitHub only as the backup. If you say no, the hive keeps running about once a day and goes back to normal in January.",
   "by": "claude",
   "at": "2026-12-18T01:45:53Z"
+ },
+ {
+  "id": "N491e0a0c",
+  "kind": "update",
+  "title": "Manus's audit paused: its free credits ran out",
+  "summary": "Manus started auditing today's 18 changes but stopped after 188 credits with 'not enough credits'. Nothing was charged: the hive only uses Manus's free daily credits. The audit is sent again once the credits refresh; every point it raises will be answered and shown here.",
+  "by": "claude",
+  "at": "2026-12-18T02:10:47Z"
  }
 ]
