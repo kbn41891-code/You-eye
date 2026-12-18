@@ -1,0 +1,58 @@
+{
+ "id": "98d11b98fd8c9179",
+ "tier": "interesting",
+ "status": "UNVERIFIED",
+ "found": "2026-12-18T02:32:30Z",
+ "kind": "literature",
+ "key": "MED:43190465",
+ "title": "Knock-in genome editing using single adeno-associated virus vectors treats inherited liver diseases in mice.",
+ "evidence": "the authors' own claim in a peer-reviewed article (journal: The Journal of clinical investigation (via Europe PMC)); AI screening only",
+ "summary": "An all-in-one AAV vector system utilizing a compact Cas12f effector enables efficient NHEJ-mediated gene knock-in to treat multiple inherited metabolic liver disorders in mice.",
+ "why": "By bypassing the efficiency limitations of homology-directed repair, this approach provides a more clinically viable, simplified vector platform for potentially curative gene therapy in monogenic liver diseases.",
+ "screens": [
+  {
+   "model": "groq:openai/gpt-oss-120b",
+   "error": "OutOfTime: stopped after 29s: out of time in this pass for the scout"
+  },
+  {
+   "model": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+   "error": "ProviderError: openrouter: HTTP 429: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 fre"
+  },
+  {
+   "model": "gemini:gemini-3-flash-preview",
+   "score": 7.0,
+   "claim": "An all-in-one AAV vector system utilizing a compact Cas12f effector enables efficient NHEJ-mediated gene knock-in to treat multiple inherited metabolic liver disorders in mice.",
+   "reason": "By bypassing the efficiency limitations of homology-directed repair, this approach provides a more clinically viable, simplified vector platform for potentially curative gene therapy in monogenic liver diseases.",
+   "red_flags": [
+    "Results presented as human benefit from mouse models; potential for off-target integration not explicitly quantified beyond germline transmission."
+   ]
+  },
+  {
+   "model": "openrouter:nvidia/nemotron-3.5-super-vl:free",
+   "error": "ProviderError: openrouter: HTTP 429: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 fre"
+  }
+ ],
+ "screen_scores": [
+  7.0
+ ],
+ "screeners": [
+  "gemini:gemini-3-flash-preview"
+ ],
+ "skeptic": "The observed therapeutic effect is likely attributable to high-level transient expression or stable integration occurring at a frequency lower than reported, potentially confounded by the high expression levels of the Albumin locus (Alb) acting as a strong promoter for the integrated transgene rather than systemic correction of the entire liver population. Prior work: Previous studies on NHEJ-mediated knock-in (e.g., HITI - Homology-Independent Targeted Integration) using Cas9 have established that AAV-mediated donor delivery can achieve gene insertion, though often with low efficiency and high rates of indel-associated mutagenesis.",
+ "skeptic_disqualifies": false,
+ "retracted": false,
+ "topic": "CRISPR gene editing therapy",
+ "sources": [
+  "https://doi.org/10.1172/jci198667",
+  "https://openalex.org/W4412775217"
+ ],
+ "verify": [
+  "Read the full paper, especially methods and error bars.",
+  "Deep sequencing of the target locus to quantify exact knock-in efficiency versus random integration versus episomal persistence",
+  "Assess the durability of the therapeutic effect over a period exceeding 6 months to distinguish between stable integration and sustained episomal expression",
+  "Detailed karyotyping or off-target analysis using unbiased genome-wide methods (like GUIDE-seq or Digenome-seq) to evaluate the oncogenic risk associated with NHEJ-mediated insertions",
+  "Search for an independent replication (SCHOLAR) in the coming months."
+ ],
+ "alerted": true,
+ "alerted_day": "2026-12-18"
+}

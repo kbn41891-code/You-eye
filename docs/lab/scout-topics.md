@@ -6,6 +6,7 @@ Active: 56 · Resting: 0
 
 | Topic | Origin | Status | Visits | Papers | Best | Candidates | Added | Why |
 |---|---|---|---|---|---|---|---|---|
+| CRISPR gene editing therapy | seed | active | 1 | 1 | 7.0 | 1 | 2026-12-12 | seed batch 2 |
 | perovskite solar cell efficiency | seed | active | 1 | 7 | 7.0 | 0 | 2026-12-12 |  |
 | solid-state battery electrolyte | seed | active | 1 | 10 | 7.0 | 0 | 2026-12-12 |  |
 | catalyst for green hydrogen electrolysis | seed | active | 1 | 1 | 6.0 | 0 | 2026-12-12 |  |
@@ -23,7 +24,6 @@ Active: 56 · Resting: 0
 | protein design de novo | seed | active | 1 | 2 | 4.0 | 0 | 2026-12-12 |  |
 | antibiotic discovery machine learning | seed | active | 1 | 1 | 3.0 | 0 | 2026-12-12 |  |
 | Alzheimer disease treatment | seed | active | 1 | 0 | - | 0 | 2026-12-12 | seed batch 2 |
-| CRISPR gene editing therapy | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 2 |
 | Hubble tension | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 4 |
 | adaptive impedance matching energy harvesting | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's research project: multi-resonant energy recovery |
 | battery recycling | seed | active | 1 | 0 | - | 0 | 2026-12-12 |  |

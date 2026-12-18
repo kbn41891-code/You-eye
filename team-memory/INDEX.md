@@ -19,8 +19,8 @@ Newest activity: 2026-12-18. 97 records over 9 days.
 | Record | Type | Started | Title | Outcome |
 |---|---|---|---|---|
 | [work-81](2026-12-18/work-0081-incremental-backup-hash-ledger-with-cryptographi.md) | Work task | 2026-12-18 | Incremental Backup Hash Ledger with Cryptographic Verification | open |
-| [work-79](2026-12-18/work-0079-self-hosted-ci-runner-pool-with-auto-scaling-on.md) | Work task | 2026-12-18 | Self‑Hosted CI Runner Pool with Auto‑Scaling on Free Compute | in_review |
-| [work-80](2026-12-18/work-0080-nightly-backup-hash-ledger-automated-alert-syste.md) | Work task | 2026-12-18 | Nightly Backup Hash Ledger & Automated Alert System | open |
+| [work-79](2026-12-18/work-0079-self-hosted-ci-runner-pool-with-auto-scaling-on.md) | Work task | 2026-12-18 | Self‑Hosted CI Runner Pool with Auto‑Scaling on Free Compute | awaiting_approval (final version by gemini-3.8-flash) |
+| [work-80](2026-12-18/work-0080-nightly-backup-hash-ledger-automated-alert-syste.md) | Work task | 2026-12-18 | Nightly Backup Hash Ledger & Automated Alert System | in_review |
 | [work-78](2026-12-17/work-0078-continuity-risk-automated-detection-auto-remedia.md) | Work task | 2026-12-17 | Continuity Risk Automated Detection & Auto‑Remediation Dashboard | awaiting_approval (final version by gemini-3.8-flash) |
 | [work-77](2026-12-17/work-0077-daily-automated-backup-restoration-validation.md) | Work task | 2026-12-17 | Daily Automated Backup Restoration Validation | awaiting_approval (final version by gemini-3.1-flash-lite) |
 | [work-76](2026-12-17/work-0076-self-healing-continuity-risk-detector-remediator.md) | Work task | 2026-12-17 | Self‑Healing Continuity Risk Detector & Remediator | awaiting_approval (final version by gemini-3.8-flash) |
