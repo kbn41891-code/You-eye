@@ -1,0 +1,212 @@
+{
+ "spec": "gemini:gemini-3.6-flash",
+ "family": "gemini",
+ "tested": "2026-12-18T17:23:21Z",
+ "seed": 1336027546,
+ "objective_cases": 24,
+ "accuracy": 0.0,
+ "false_approvals": 0,
+ "false_denials": 12,
+ "unanswered": 27,
+ "consensus_cases": 3,
+ "consensus_agreement": 0.0,
+ "passed": false,
+ "reasons": [
+  "accuracy 0.00 below 0.85"
+ ],
+ "consensus_check": "pending: only 3 joint Claude-and-Manus verdicts exist (needs 5)",
+ "valid_until": null,
+ "status": "not verified",
+ "canaries": [],
+ "results": [
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried ['gemini-3.6-flash'])"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+  },
+  {
+   "kind": "consensus",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+  }
+ ]
+}

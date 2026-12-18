@@ -1,0 +1,46 @@
+{
+ "id": "9f9d7f620f8e4a85",
+ "tier": "interesting",
+ "status": "UNVERIFIED",
+ "found": "2026-12-18T17:26:47Z",
+ "kind": "literature",
+ "key": "MED:43158201",
+ "title": "Solubility-Driven MgSO4 Backflow for Chemical-Free Selective Lithium Crystallization from Low-Quality Sulfate-Type Salt-Lake Brines.",
+ "evidence": "the authors' own claim in a peer-reviewed article (journal: Environmental science & technology (via Europe PMC)); AI screening only",
+ "summary": "A 3D solar evaporator design regulates MgSO4 backflow through transport distance control, enabling selective Li2SO4 crystallization from high-magnesium sulfate-type brines without chemical additives.",
+ "why": "This approach addresses a significant bottleneck in lithium extraction from sulfate-rich salt lakes, potentially lowering the environmental and economic cost of lithium production compared to traditional chemical precipitation methods.",
+ "screens": [
+  {
+   "model": "gemini:gemini-3-flash-preview",
+   "score": 7.0,
+   "claim": "A 3D solar evaporator design regulates MgSO4 backflow through transport distance control, enabling selective Li2SO4 crystallization from high-magnesium sulfate-type brines without chemical additives.",
+   "reason": "This approach addresses a significant bottleneck in lithium extraction from sulfate-rich salt lakes, potentially lowering the environmental and economic cost of lithium production compared to traditional chemical precipitation methods.",
+   "red_flags": [
+    "Scale is limited to lab-based proof of concept",
+    "The 'industrial-grade' label is a laboratory performance metric and may not translate to real-world evaporation ponds with complex brine impurities and environmental variability."
+   ]
+  }
+ ],
+ "screen_scores": [
+  7.0
+ ],
+ "screeners": [
+  "gemini:gemini-3-flash-preview"
+ ],
+ "skeptic": "The observed 'selective crystallization' is likely a transient kinetic effect based on concentration gradients and differential diffusion rates, rather than a robust thermodynamic separation. The system relies on the assumption that MgSO4, which has lower solubility at high concentrations and is prone to forming complex salts (like bloedite or epsomite), can be kept in the liquid phase through geometry alone while Li2SO4 precipitates. This ignores the common-ion effect and the reality that as water evaporates, the entire local solution will eventually reach the saturation point of all species present, leading to co-precipitation regardless of transport distance. Prior work: Fractional crystallization and solar pond technology for salt-lake brine processing; existing research on 3D evaporators for desalination and mineral harvesting; established thermodynamics of the Li-Mg-SO4-H2O system.",
+ "skeptic_disqualifies": false,
+ "retracted": false,
+ "topic": "lithium extraction from brine",
+ "sources": [
+  "https://doi.org/10.1021/acs.est.6c13068",
+  "https://openalex.org/W7249630441"
+ ],
+ "verify": [
+  "Read the full paper, especially methods and error bars.",
+  "Perform long-term stability testing beyond the reported proof-of-concept to determine the steady-state saturation point of the evaporator surface.",
+  "Verify if the 'backflow' mechanism holds when trace impurities common in real salt lakes (Ca, B, K) are present, as these significantly alter solubility curves.",
+  "Check for salt entrapment within the 3D evaporator structure, which would eventually lead to pore clogging and performance degradation.",
+  "Search for an independent replication (SCHOLAR) in the coming months."
+ ],
+ "alerted": false
+}

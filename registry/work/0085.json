@@ -25,11 +25,24 @@
    "ts": "2026-12-18T13:43:04Z"
   }
  ],
- "reviews": [],
+ "reviews": [
+  {
+   "reviewer": "gemma-4-31b-it",
+   "stage": "peers",
+   "round": 1,
+   "verdict": "error",
+   "notes": "OutOfTime: stopped after 375s: out of time in this pass for work tasks"
+  }
+ ],
  "history": [
   {
    "step": "run",
    "ts": "2026-12-18T13:43:04Z",
+   "state": "in_review"
+  },
+  {
+   "step": "run",
+   "ts": "2026-12-18T17:23:20Z",
    "state": "in_review"
   }
  ],

@@ -18,8 +18,32 @@
  "capabilities": [],
  "limitations": [],
  "hypotheses": [],
- "memory": [],
- "experiments": [],
- "relationships": {},
- "seal": "f06e24b9b0e7a0e58b62814a3fdc543c2ce2ed0fa44833ea0809898ea77cc355"
+ "memory": [
+  {
+   "text": "talked with Organisms: experiment #5 proposed",
+   "source": "conversation, experiment #5",
+   "by": "entities.talk",
+   "at": "2026-12-18T17:23:41Z"
+  }
+ ],
+ "experiments": [
+  {
+   "text": "#5: Sub‑µT Oscillating Magnetic Field Effects on Neuronal Metabolism and Signaling",
+   "source": "conversation, experiment #5",
+   "by": "entities.talk",
+   "at": "2026-12-18T17:23:41Z"
+  }
+ ],
+ "relationships": {
+  "organisms": [
+   {
+    "note": "Magnetism provides a three‑axis Helmholtz coil system with active feedback to null the Earth field and superimpose sinusoidal fields from 0.1 µT to 5 µT at 1 kHz. Organisms supplies cultured mouse cortical neurons (wild‑type and CRY‑knockout) expressing a calcium‑GECI and a voltage‑sensitive fluorescent protein, together with a micro‑fluidic plastic chip that allows simultaneous NADH autofluorescence imaging and oxygen‑consumption measurement (via a benchtop dissolved‑O₂ sensor). The experiment alternates field polarity every 30 s and includes non‑magnetic fluorescent bead references to contro",
+    "source": "conversation, experiment #5",
+    "by": "entities.talk",
+    "at": "2026-12-18T17:23:41Z"
+   }
+  ]
+ },
+ "seal": "f06e24b9b0e7a0e58b62814a3fdc543c2ce2ed0fa44833ea0809898ea77cc355",
+ "claims": []
 }

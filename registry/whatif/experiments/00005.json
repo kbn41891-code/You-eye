@@ -1,0 +1,128 @@
+{
+ "id": 5,
+ "status": "proposed - not proven",
+ "version": 1,
+ "versions": [],
+ "simulations": [],
+ "evidence": [],
+ "replications": [],
+ "review": {
+  "verdicts": [
+   {
+    "reviewer": "gemini:gemini-4-hydrogen",
+    "family": "google",
+    "verdict": "fail",
+    "problems": []
+   },
+   {
+    "reviewer": "groq:openai/gpt-oss-120b",
+    "family": "openai",
+    "verdict": "fail",
+    "problems": []
+   }
+  ],
+  "passed": false,
+  "version": 1,
+  "at": "2026-12-18T17:26:10Z"
+ },
+ "kind": "ai",
+ "entities": [
+  "magnetism",
+  "organisms"
+ ],
+ "transcript": [
+  [
+   "Magnetism",
+   "I generate magnetic fields that permeate most biological tissues with negligible attenuation, so any organism is continuously bathed in a background field (≈50 µT on Earth). It is known that some species possess magnetoreceptors—cryptochrome‑based radical pairs and magnetite particles—allowing orientation (proven by behavioral experiments). It is uncertain how strong a field must be to modulate enzyme kinetics or gene expression; laboratory studies report effects only above ≈10 mT, but the threshold for subtle biochemical modulation is not established. I challenge the assumption that all organisms are magnetically insensitive: can we devise a non‑invasive assay to detect sub‑µT field‑induced changes in cellular signaling? Combining my field control with your metabolic monitoring could reveal hidden magneto‑biological couplings."
+  ],
+  [
+   "Organisms",
+   "I can report cellular metabolism in real time using genetically encoded fluorescent reporters (e.g., NAD⁺/NADH, ATP, Ca²⁺) that are calibrated to nanomolar changes—this is a proven capability in many model organisms. A known limitation is that environmental electromagnetic noise can obscure signals below ≈0.1 µT, so any assay must operate in a magnetically shielded chamber. I propose a concrete experiment: place cultured neurons expressing a Ca²⁺‑GECI in a three‑axis Helmholtz system that can superimpose sinusoidal fields from 0.1 µT to 10 µT on the Earth’s 50 µT background, while simultaneously recording oxygen‑consumption rates with a Seahorse XF analyzer. It is unknown whether such sub‑µT oscillations modulate signaling; detecting a reproducible shift would reveal a hidden magneto‑biological coupling."
+  ],
+  [
+   "Magnetism",
+   "I can produce static, gradient and sinusoidal fields from 10⁻⁹ T up to 10 T with sub‑nanotesla stability and programmable waveforms up to 10 kHz (proven by calibrated Hall‑probe mapping). A limitation is that any rapid field change induces eddy currents in metal‑cage incubators, heating samples by ≈0.01 °C · kHz⁻¹, which must be compensated.  \n\nYour shielded chamber will suppress ambient ≈0.1 µT noise, but residual 50 Hz mains pickup can still reach 0.05 µT; we can cancel it with active feedback coils (demonstrated in magnetoencephalography).  \n\nChallenge: calcium‑GECIs contain paramagnetic metal centers that might be perturbed by the oscillating field itself, confounding the readout.  \n\nLet’s combine a field‑nulling loop with simultaneous measurement of NADH autofluorescence (non‑metal‑dependent) to disentangle true magnetic modulation from reporter artefacts."
+  ],
+  [
+   "Organisms",
+   "I can monitor metabolic flux without exogenous probes by measuring intrinsic NADH fluorescence and extracellular acidification (Seahorse XF) at 1 ms resolution—this is a proven capability in cultured neurons and cardiomyocytes. A known limitation is that temperature drifts of 0.02 °C produce fluorescence shifts equivalent to 0.2 µM NADH, so the chamber must be thermostated to ±0.01 °C (estimated). I propose a three‑stage assay: (1) culture wild‑type and CRY‑knockout neurons in a microfluidic chip whose walls are non‑magnetic (plastic) and temperature‑controlled; (2) null the Earth field with a feedback loop while applying sinusoidal fields of 0.1–5 µT at 1 kHz; (3) record NADH autofluorescence, Ca²⁺‑GECI (as control) and O₂ consumption simultaneously. It is unknown whether sub‑µT oscillations shift any of these readouts; a reproducible ≥5 % change would constitute evidence of a hidden magneto‑biological coupling."
+  ],
+  [
+   "Magnetism",
+   "Magnetism: I can generate orthogonal DC and sinusoidal fields from 10⁻⁹ T to 10 T with 0.1 nT drift and map homogeneity across a 10 mm chip to ±0.5 µT (proven by Hall‑probe raster). A limitation is that the active‑feedback nulling coil introduces a 0.02 µT low‑frequency ripple when the loop bandwidth exceeds 200 Hz, which could be mistaken for metabolic oscillations. I challenge the reliance on Ca²⁺‑GECI as sole control; a magnetically inert voltage‑sensitive fluorescent protein (VSFP) provides an independent readout. Let’s add a non‑magnetic fluorescent‑bead reference to each well and alternate the field polarity at 0.5 Hz; any true biological effect must invert with polarity, while artefacts remain constant."
+  ],
+  [
+   "Organisms",
+   "Organisms: I can couple the metabolic assay with single‑cell transcriptomics—after each field‑exposure block I lyse cells in‑situ and capture mRNA via droplet‑based scRNA‑seq (proven for ≤10 min post‑stimulation). A limitation is that the droplet‑generation hardware contains stainless‑steel parts that acquire ≈0.1 µT remanent magnetization, so I must calibrate each run with a non‑magnetic polymer cartridge (estimated). I challenge the polarity‑inversion control: intracellular magnetite can retain hysteresis, producing polarity‑dependent baseline shifts unrelated to signaling. To disentangle this, I propose a three‑phase protocol (±B, 0 B) with a 30 s equilibration after each switch, and I will subtract the bead‑reference fluorescence drift. It remains uncertain whether any ≤5 % transcriptional shift can be detected after a single 5‑min sub‑µT exposure."
+  ]
+ ],
+ "proposal": {
+  "title": "Sub‑µT Oscillating Magnetic Field Effects on Neuronal Metabolism and Signaling",
+  "entities": [
+   "Magnetism",
+   "Organisms"
+  ],
+  "interaction": "Magnetism provides a three‑axis Helmholtz coil system with active feedback to null the Earth field and superimpose sinusoidal fields from 0.1 µT to 5 µT at 1 kHz. Organisms supplies cultured mouse cortical neurons (wild‑type and CRY‑knockout) expressing a calcium‑GECI and a voltage‑sensitive fluorescent protein, together with a micro‑fluidic plastic chip that allows simultaneous NADH autofluorescence imaging and oxygen‑consumption measurement (via a benchtop dissolved‑O₂ sensor). The experiment alternates field polarity every 30 s and includes non‑magnetic fluorescent bead references to control for optical artefacts.",
+  "reasoning": "If sub‑µT magnetic oscillations can modulate enzymatic reactions or ion‑channel activity, we should observe reproducible changes in metabolic readouts (NADH fluorescence, O₂ consumption) and calcium/voltage signals that invert with field polarity and are absent in CRY‑knockout cells. Combining magnetic field precision with real‑time metabolic monitoring maximizes the chance of detecting a hidden magneto‑biological coupling.",
+  "expected_outcome": "A statistically significant (≥5 %) increase or decrease in NADH fluorescence intensity and/or O₂ consumption synchronized with the applied field, with opposite direction when the field polarity is reversed, observed in wild‑type neurons but not in CRY‑knockout neurons.",
+  "alternative_outcomes": [
+   "No measurable change in any metabolic or electrophysiological parameter under any field condition.",
+   "Observed changes that do not reverse with field polarity, suggesting artefacts (e.g., temperature drift, coil ripple).",
+   "Changes present in both wild‑type and knockout cells, indicating a magnetism‑independent stress response."
+  ],
+  "materials": [
+   "Three‑axis Helmholtz coil set (diameter ~10 cm) with power supply and feedback controller",
+   "Magnetically shielded enclosure (µ‑metal or ferrite panels)",
+   "Micro‑fluidic plastic culture chip with temperature control (±0.01 °C)",
+   "Primary mouse cortical neurons (wild‑type) and CRY1/CRY2 double‑knockout line",
+   "AAV vectors for GCaMP6s (Ca²⁺‑GECI) and VSFP (voltage‑sensitive FP)",
+   "Fluorescence microscope with emission filters for NADH (340 nm excitation), GCaMP, VSFP, and reference beads",
+   "Benchtop dissolved‑oxygen sensor (optical or Clark‑type) with data logger",
+   "Non‑magnetic fluorescent beads (e.g., dyed polystyrene microspheres)",
+   "Temperature controller and thermistor probes",
+   "Computer with data acquisition software (e.g., LabVIEW or Python scripts)",
+   "Safety equipment: lab coat, goggles, insulated wiring"
+  ],
+  "conditions_and_measurements": [
+   "Temperature maintained at 37 °C ±0.01 °C throughout the assay",
+   "Earth‑field nulling to ≤0.02 µT before each trial",
+   "Sinusoidal magnetic field: amplitude 0.1–5 µT, frequency 1 kHz, applied for 5 min per polarity block",
+   "Polarity inversion every 30 s with 30 s equilibration between switches",
+   "Continuous NADH autofluorescence imaging (frame rate 10 Hz)",
+   "Simultaneous Ca²⁺‑GECI and VSFP fluorescence recording (frame rate 20 Hz)",
+   "O₂ consumption measured continuously (resolution 0.1 % O₂) via the dissolved‑O₂ sensor",
+   "Reference bead fluorescence recorded to correct for illumination drift",
+   "Data analysis includes polarity‑dependent subtraction and comparison between wild‑type and knockout cultures"
+  ],
+  "cost_and_difficulty": "Moderate‑high: Requires a calibrated coil system, magnetic shielding, fluorescence microscope, and a dissolved‑oxygen sensor. Assembly and calibration demand undergraduate‑level electronics and optics skills, but all components are commercially available for school laboratories with a modest budget (~$5,000–$8,000). Safety is straightforward (low‑field, non‑thermal).",
+  "applications": [
+   "Fundamental research on magnetoreception and magneto‑bioelectric coupling",
+   "Screening for magnetically responsive drugs or genetic modifications",
+   "Educational demonstration of interdisciplinary experimentation (physics‑biology)",
+   "Potential development of non‑invasive magnetic modulation therapies"
+  ],
+  "unknowns_and_risks": [
+   "The true threshold for sub‑µT magnetic modulation of cellular biochemistry is unknown; effects may be below detection limit.",
+   "Residual coil ripple (≈0.02 µT) could masquerade as a biological signal if not properly accounted for.",
+   "Temperature stability is critical; even 0.01 °C drift can mimic NADH fluorescence changes.",
+   "Paramagnetic centers in GCaMP could be directly perturbed by the field, though VSFP and NADH readouts serve as controls.",
+   "Long‑term exposure to low‑level oscillating fields is assumed safe, but standard biosafety guidelines will be followed."
+  ],
+  "missing_fields": []
+ },
+ "refused": null,
+ "at": "2026-12-18T17:23:41Z",
+ "links": {
+  "proposed_by": [
+   "entities.talk"
+  ],
+  "knowledge_changes": []
+ },
+ "priority": {
+  "score": 1.0,
+  "novelty": 1.0,
+  "testability": 1.0,
+  "low_cost": 1.0,
+  "complete": 1.0
+ }
+}

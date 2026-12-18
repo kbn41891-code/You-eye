@@ -1,0 +1,59 @@
+{
+ "id": "a56a650ec7b97f45",
+ "tier": "interesting",
+ "status": "UNVERIFIED",
+ "found": "2026-12-18T17:26:19Z",
+ "kind": "literature",
+ "key": "MED:43187248",
+ "title": "Organic-Inorganic Interphase Architecture Enables Efficient Lithium-Mediated Nitrogen Reduction.",
+ "evidence": "the authors' own claim in a peer-reviewed article (journal: Advanced materials (Deerfield Beach, Fla.) (via Europe PMC)); AI screening only",
+ "summary": "An organic‑rich solid electrolyte interphase (SEI) architecture enables lithium‑mediated nitrogen reduction to achieve a faradaic efficiency of ~81 % for ammonia synthesis in a continuous‑flow system, outperforming inorganic‑dominant SEIs.",
+ "why": "If reproducible, this would markedly improve the efficiency of ambient‑condition electrochemical ammonia production, moving the technology closer to practical, scalable alternatives to Haber‑Bosch.",
+ "screens": [
+  {
+   "model": "groq:openai/gpt-oss-120b",
+   "score": 7.0,
+   "claim": "An organic‑rich solid electrolyte interphase (SEI) architecture enables lithium‑mediated nitrogen reduction to achieve a faradaic efficiency of ~81 % for ammonia synthesis in a continuous‑flow system, outperforming inorganic‑dominant SEIs.",
+   "reason": "If reproducible, this would markedly improve the efficiency of ambient‑condition electrochemical ammonia production, moving the technology closer to practical, scalable alternatives to Haber‑Bosch.",
+   "red_flags": [
+    "Only faradaic efficiency reported; no data on ammonia production rate, energy consumption, or long‑term stability.",
+    "Performance demonstrated on a relatively small 25 cm² electrode; scalability not shown.",
+    "Potential over‑emphasis on efficiency without independent verification or comparison to state‑of‑the‑art benchmarks."
+   ]
+  },
+  {
+   "model": "gemini:gemini-3-flash-preview",
+   "score": 7.0,
+   "claim": "Engineering an organic-rich solid electrolyte interphase (SEI) with dispersed inorganic nanoparticles significantly improves Faradaic efficiency for lithium-mediated ammonia synthesis (Li-NRR) in continuous-flow systems.",
+   "reason": "Achieving 81% Faradaic efficiency at a 25 cm2 scale represents a major step toward practical electrochemical ammonia production, as low selectivity is the primary bottleneck for replacing the Haber-Bosch process.",
+   "red_flags": [
+    "Scale-up of gas-diffusion electrodes often encounters stability issues over long-term operation not fully addressed here.",
+    "Requires high-purity nitrogen and specialized electrolyte components that may impact overall system cost and sustainability compared to current methods."
+   ]
+  }
+ ],
+ "screen_scores": [
+  7.0,
+  7.0
+ ],
+ "screeners": [
+  "groq:openai/gpt-oss-120b",
+  "gemini:gemini-3-flash-preview"
+ ],
+ "skeptic": "The observed high Faradaic Efficiency (FE) is likely an artifact of insufficient accounting for background nitrogen contamination in the system (e.g., in reagents, catalysts, or carrier gas) and the difficulty of accurately quantifying ammonia at trace levels, combined with potential overestimation of current dedicated to ammonia formation versus hydrogen evolution in a dynamic continuous-flow system. Prior work: The field of Li-NRR is notorious for 'false positives' due to nitrogen contamination, as detailed in papers by Andersen et al. (2019) and various consensus reports on NRR benchmarking, which emphasize the necessity of rigorous isotopic labeling (15N2) and blank tests.",
+ "skeptic_disqualifies": false,
+ "retracted": false,
+ "topic": "electrochemical ammonia synthesis",
+ "sources": [
+  "https://doi.org/10.1002/adma.76119",
+  "https://openalex.org/W7252494019"
+ ],
+ "verify": [
+  "Read the full paper, especially methods and error bars.",
+  "Perform rigorous 15N2 isotope-labeling experiments to confirm ammonia origin",
+  "Quantify N contamination in all reagents and cell components through prolonged blank tests",
+  "Check mass balance of N species (including N2H4 byproduct) to ensure FE measurements are not inflated by hydrogen evolution measurement inaccuracies",
+  "Search for an independent replication (SCHOLAR) in the coming months."
+ ],
+ "alerted": false
+}

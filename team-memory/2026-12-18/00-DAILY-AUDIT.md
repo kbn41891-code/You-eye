@@ -1,10 +1,10 @@
 # Daily audit: 2026-12-18
 
-Records active this day: **8** (started this day: 7)
+Records active this day: **10** (started this day: 9)
 
 | Type | Count |
 |---|---|
-| Work task | 8 |
+| Work task | 10 |
 
 ## Who did what
 
@@ -13,11 +13,11 @@ Records active this day: **8** (started this day: 7)
 | gemini-3-flash-preview | checker: 4; peer reviewer: 1 |
 | gemini-3.1-flash-lite | checker: 6; peer reviewer: 1; wrote the final version: 1 |
 | gemini-3.1-flash-lite-preview | checker: 3; open_floor: 3; wrote the final version: 2 |
-| gemini-3.5-flash | open_floor: 2 |
+| gemini-3.5-flash | asked for this task: 2; open_floor: 2 |
 | gemini-3.5-flash-lite | checker: 1 |
 | gemini-3.6-flash | author (individual): 4; worker (individual): 6; wrote the final version: 1 |
 | gemini-3.8-flash | checker: 4; open_floor: 1; wrote the final version: 3 |
-| gemma-4-31b-it | author (individual): 3; peer reviewer: 4; worker (individual): 4 |
+| gemma-4-31b-it | author (individual): 3; peer reviewer: 5; worker (individual): 4 |
 | groq:openai/gpt-oss-120b | asked for this task: 8; author (individual): 1; checker: 4; peer reviewer: 3; worker (individual): 1 |
 | openrouter:nvidia/nemotron-3-ultra-550b-a55b:free | peer reviewer: 5 |
 
@@ -33,3 +33,5 @@ Records active this day: **8** (started this day: 7)
 | 6 | work-83 | Work task | Self‑Hosted Free CI Runner Pool with Automated Load Balancing | awaiting_approval (final version by gemini-3.8-flash) | [work-0083-self-hosted-free-ci-runner-pool-with-automated-l.md](work-0083-self-hosted-free-ci-runner-pool-with-automated-l.md) |
 | 7 | work-84 | Work task | Continuity Risk Auto‑Remediation Script | awaiting_approval (final version by gemini-3.1-flash-lite-preview) | [work-0084-continuity-risk-auto-remediation-script.md](work-0084-continuity-risk-auto-remediation-script.md) |
 | 8 | work-85 | Work task | Daily Backup Verification Dashboard | in_review | [work-0085-daily-backup-verification-dashboard.md](work-0085-daily-backup-verification-dashboard.md) |
+| 9 | work-86 | Work task | Free-Model Task-Fit Routing Matrix | open | [work-0086-free-model-task-fit-routing-matrix.md](work-0086-free-model-task-fit-routing-matrix.md) |
+| 10 | work-87 | Work task | Lab Job Automated Collection & Archiving Protocol | open | [work-0087-lab-job-automated-collection-archiving-protocol.md](work-0087-lab-job-automated-collection-archiving-protocol.md) |

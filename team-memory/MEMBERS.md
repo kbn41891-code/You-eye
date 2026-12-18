@@ -276,6 +276,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| asked for this task | [work-86](2026-12-18/work-0086-free-model-task-fit-routing-matrix.md) | Free-Model Task-Fit Routing Matrix |
+| asked for this task | [work-87](2026-12-18/work-0087-lab-job-automated-collection-archiving-protocol.md) | Lab Job Automated Collection & Archiving Protocol |
 | open_floor | [work-84](2026-12-18/work-0084-continuity-risk-auto-remediation-script.md) | Continuity Risk Auto‑Remediation Script |
 | open_floor | [work-81](2026-12-18/work-0081-incremental-backup-hash-ledger-with-cryptographi.md) | Incremental Backup Hash Ledger with Cryptographic Verification |
 | asked for this task | [work-71](2026-12-16/work-0071-continuity-risk-root-cause-diagnosis-remediation.md) | Continuity Risk Root-Cause Diagnosis & Remediation Protocol |
@@ -577,6 +579,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 | Role | Record | Title |
 |---|---|---|
 | worker (individual) | [work-85](2026-12-18/work-0085-daily-backup-verification-dashboard.md) | Daily Backup Verification Dashboard |
+| peer reviewer | [work-85](2026-12-18/work-0085-daily-backup-verification-dashboard.md) | Daily Backup Verification Dashboard |
 | peer reviewer | [work-83](2026-12-18/work-0083-self-hosted-free-ci-runner-pool-with-automated-l.md) | Self‑Hosted Free CI Runner Pool with Automated Load Balancing |
 | worker (individual) | [work-84](2026-12-18/work-0084-continuity-risk-auto-remediation-script.md) | Continuity Risk Auto‑Remediation Script |
 | author (individual) | [work-84](2026-12-18/work-0084-continuity-risk-auto-remediation-script.md) | Continuity Risk Auto‑Remediation Script |
