@@ -431,8 +431,10 @@ def simulate(eid: int, solver: str, params: dict, *, by: str, store: Path = STOR
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 class _Phone:
     """A phone number: digit groups split by spaces, dashes, dots or brackets, 9 to 13 digits in all (or 10-12 in a
-    row), optionally with +country. Never a decimal measurement (1.25663706212) or a date (2026-12-18)."""
-    _rx = re.compile(r"(?<![\w.])\+?\(?\d{1,5}\)?(?:[\s.-]{1,2}\(?\d{2,7}\)?){1,4}(?![\w.])|(?<![\w.])\+?\d{10,12}(?![\w.])")
+    row), optionally with +country. Never a decimal measurement (1.25663706212), a date (2026-12-18), a number
+    written in thousands (1 000 000 000) or part of a longer code (ISBN 978-0-306-40615-7)."""
+    _rx = re.compile(r"(?<![\w.-])\+?\(?\d{1,5}\)?(?:[\s.-]{1,2}\(?\d{2,7}\)?){1,4}(?![\w.]|-\d)"
+                     r"|(?<![\w.-])\+?\d{10,12}(?![\w.]|-\d)")   # not part of a longer code (ISBN 978-0-306-40615-7)
 
     def search(self, text: str):
         for m in self._rx.finditer(text or ""):
@@ -442,6 +444,8 @@ class _Phone:
                 continue
             if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
                 continue   # a date
+            if re.fullmatch(r"\d{1,3}(?: \d{3})+", s):
+                continue   # a large number written in thousands (1 000 000 000)
             # a decimal measurement (252.77, 20.39): a dot-joined part whose groups are not all 2+ digits phone groups
             if any("." in c and not re.fullmatch(r"\d{2,5}(?:\.\d{3,4}){1,3}", c)
                    for c in re.split(r"[\s()+-]+", s) if c):

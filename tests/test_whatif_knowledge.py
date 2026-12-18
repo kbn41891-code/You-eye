@@ -338,8 +338,10 @@ def test_published_values_are_kept_word_for_word_with_their_source_and_unchecked
 
 def test_a_measurement_is_never_mistaken_for_a_phone_number():
     for ok in ("MP: -259.2 deg (13.96 K) at 54 mm (triple point); BP: -252.77 (20.39 K)",
-               "0.0899 g/L at 0 °C and 101.325 kPa", "temps 20.5 21.0 22.5 23.0"):
+               "0.0899 g/L at 0 °C and 101.325 kPa", "temps 20.5 21.0 22.5 23.0",
+               "about 1 000 000 000 atoms", "ISBN 978-0-306-40615-7", "CAS 7732-18-5", "on 2026-12-18"):
         P.leak_check({"text": ok})
-    for bad in ("555.123.4567", "+44 7700 900123", "07700 900123"):
+    for bad in ("555.123.4567", "+44 7700 900123", "07700 900123", "(555) 123-4567", "555 123 4567",
+                "call 5551234567 now"):
         with pytest.raises(P.Leak):
             P.leak_check({"text": bad})
