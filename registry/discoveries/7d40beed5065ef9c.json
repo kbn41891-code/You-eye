@@ -1,0 +1,47 @@
+{
+ "id": "7d40beed5065ef9c",
+ "tier": "interesting",
+ "status": "UNVERIFIED",
+ "found": "2026-12-18T05:32:17Z",
+ "kind": "literature",
+ "key": "PPR:PPR1393723",
+ "title": "Genomic signatures of immune escape identify shared antigenic profiles among Plasmodium antigens",
+ "evidence": "the authors' own claim in a new preprint (preprint server: bioRxiv (via Europe PMC); not peer reviewed); AI screening only",
+ "summary": "The authors identified specific immune-escape polymorphisms (IEPs) in Plasmodium antigens that allow for the categorization of global parasite diversity into a small number of dominant serotypes, enabling the design of more effective multi-component malaria vaccines.",
+ "why": "This approach offers a rational framework to overcome current vaccine efficacy limitations caused by antigenic diversity, potentially increasing coverage for existing and future malaria vaccines from ~40% to >90%.",
+ "screens": [
+  {
+   "model": "gemini:gemini-3-flash-preview",
+   "score": 7.0,
+   "claim": "The authors identified specific immune-escape polymorphisms (IEPs) in Plasmodium antigens that allow for the categorization of global parasite diversity into a small number of dominant serotypes, enabling the design of more effective multi-component malaria vaccines.",
+   "reason": "This approach offers a rational framework to overcome current vaccine efficacy limitations caused by antigenic diversity, potentially increasing coverage for existing and future malaria vaccines from ~40% to >90%.",
+   "red_flags": [
+    "Preprint not yet peer-reviewed.",
+    "Claims based on predictive modeling and genetic signatures rather than direct functional neutralization assays for the proposed optimized serotype combinations."
+   ]
+  }
+ ],
+ "screen_scores": [
+  7.0
+ ],
+ "screeners": [
+  "gemini:gemini-3-flash-preview"
+ ],
+ "skeptic": "The observed 'clustering' of polymorphisms is likely the result of neutral genetic hitchhiking or population structure rather than functional immune evasion. The reduction of diversity to 'dominant serotypes' may be an artifact of statistical grouping (clustering algorithms) applied to highly polymorphic loci that exhibit high linkage disequilibrium, creating the illusion of distinct serotypes where there is actually a continuum of variation. Prior work: The paper builds upon well-established observations of balancing selection in Plasmodium antigens (e.g., AMA1, CSP). The concept that antigenic diversity is lower than genetic diversity is a long-standing hypothesis in malaria epidemiology (e.g., studies on P. falciparum serotype frequency).",
+ "skeptic_disqualifies": false,
+ "retracted": false,
+ "topic": "malaria vaccine",
+ "sources": [
+  "https://doi.org/10.64898/2026.12.13.773716",
+  "https://openalex.org/W7252481238"
+ ],
+ "verify": [
+  "Read the full paper, especially methods and error bars.",
+  "Perform a neutral evolution simulation to determine if the observed clustering of IEPs deviates significantly from null models of genetic drift.",
+  "Conduct cross-reactivity assays (ELISA or growth inhibition assays) using clinical samples to confirm that these 'serotypes' actually elicit distinct antibody responses, rather than being bioinformatically defined clusters.",
+  "Assess whether the 'optimized three-serotype combination' actually provides broader protection in clinical trials or if the prediction is purely theoretical.",
+  "Search for an independent replication (SCHOLAR) in the coming months."
+ ],
+ "alerted": true,
+ "alerted_day": "2026-12-18"
+}

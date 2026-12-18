@@ -1,7 +1,7 @@
 {
  "version": 2,
  "note": "The scout's research agenda. To add a topic yourself, put a plain text line (a string) anywhere in \"topics\": the scout adopts it permanently (origin: creator). The scout adds topics on its own (origin: grown) and rests grown topics that yield nothing. Readable table: docs/lab/scout-topics.md",
- "last_growth": 0.0,
+ "last_growth": 1797571987.087543,
  "seed_version": 6,
  "topics": [
   {
@@ -465,12 +465,23 @@
    "why": "seed batch 2",
    "proposer": "",
    "stats": {
-    "visits": 0,
-    "screened": 0,
-    "scores": [],
-    "best": null,
+    "visits": 1,
+    "screened": 10,
+    "scores": [
+     5.0,
+     5.0,
+     3.0,
+     3.0,
+     3.0,
+     6.0,
+     5.0,
+     2.0,
+     3.0,
+     6.0
+    ],
+    "best": 6.0,
     "candidates": 0,
-    "last_visit": 0.0
+    "last_visit": 1797571928.71841
    }
   },
   {
@@ -481,12 +492,19 @@
    "why": "seed batch 2",
    "proposer": "",
    "stats": {
-    "visits": 0,
-    "screened": 0,
-    "scores": [],
-    "best": null,
-    "candidates": 0,
-    "last_visit": 0.0
+    "visits": 1,
+    "screened": 6,
+    "scores": [
+     5.0,
+     5.0,
+     7.0,
+     3.0,
+     3.0,
+     6.0
+    ],
+    "best": 7.0,
+    "candidates": 1,
+    "last_visit": 1797571940.0397954
    }
   },
   {
@@ -497,12 +515,23 @@
    "why": "seed batch 2",
    "proposer": "",
    "stats": {
-    "visits": 0,
-    "screened": 0,
-    "scores": [],
-    "best": null,
-    "candidates": 0,
-    "last_visit": 0.0
+    "visits": 1,
+    "screened": 10,
+    "scores": [
+     7.0,
+     5.0,
+     3.0,
+     5.0,
+     5.0,
+     5.0,
+     2.0,
+     5.0,
+     4.0,
+     6.0
+    ],
+    "best": 7.0,
+    "candidates": 1,
+    "last_visit": 1797571987.059759
    }
   },
   {
@@ -960,6 +989,54 @@
    "added": "2026-12-13T01:52:17Z",
    "why": "creator's QER-X Stage 2 directive: literature monitoring",
    "proposer": "",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "in vivo base editing",
+   "origin": "grown",
+   "status": "active",
+   "added": "2026-12-18T05:33:07Z",
+   "why": "As CRISPR-Cas therapies mature, base editing offers a safer, more precise path for correcting point mutations without double-strand DNA breaks.",
+   "proposer": "gemini:gemini-3-flash-preview",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "liquid metal battery",
+   "origin": "grown",
+   "status": "active",
+   "added": "2026-12-18T05:33:07Z",
+   "why": "This technology represents a scalable, low-cost solution for long-duration grid energy storage, addressing the limitations of lithium-ion systems.",
+   "proposer": "gemini:gemini-3-flash-preview",
+   "stats": {
+    "visits": 0,
+    "screened": 0,
+    "scores": [],
+    "best": null,
+    "candidates": 0,
+    "last_visit": 0.0
+   }
+  },
+  {
+   "name": "organ-on-a-chip drug toxicity",
+   "origin": "grown",
+   "status": "active",
+   "added": "2026-12-18T05:33:07Z",
+   "why": "Microphysiological systems are critical for reducing reliance on animal models and improving the safety and accuracy of drug development pipelines.",
+   "proposer": "gemini:gemini-3-flash-preview",
    "stats": {
     "visits": 0,
     "screened": 0,
