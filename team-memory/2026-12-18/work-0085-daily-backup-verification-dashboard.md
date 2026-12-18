@@ -6,7 +6,7 @@
 | Type | Work task |
 | Started | 2026-12-18T13:36:37Z |
 | Active on | 2026-12-18 |
-| Outcome | in_review |
+| Outcome | awaiting_approval (final version by gemini-3.5-flash) |
 | File | team-memory/2026-12-18/work-0085-daily-backup-verification-dashboard.md |
 
 ### Who took part
@@ -18,6 +18,10 @@
 | groq:openai/gpt-oss-120b | worker (individual) |
 | groq:openai/gpt-oss-120b | author (individual) |
 | gemma-4-31b-it | peer reviewer |
+| gemini-3.1-flash-lite | peer reviewer |
+| gemini-3.1-flash-lite-preview | checker |
+| gemini-3.5-flash | checker |
+| gemini-3.5-flash | wrote the final version |
 
 ### Contents
 
@@ -25,8 +29,12 @@
 2. Review chain (who checks whom)
 3. The work (by groq:openai/gpt-oss-120b, round 1)
 4. Review by gemma-4-31b-it (peer reviewer, round 1): error
-5. Attempts that failed
-6. Timeline
+5. Review by gemini-3.1-flash-lite (peer reviewer, round 1): approve
+6. Review by gemini-3.1-flash-lite-preview (checker, round 1): approve
+7. Review by gemini-3.5-flash (checker, round 1): approve
+8. Final version (by gemini-3.5-flash)
+9. Attempts that failed
+10. Timeline
 
 ## The task
 
@@ -555,6 +563,255 @@ Feel free to adapt the paths, add extra metadata (e.g., backup job ID), or swap 
 OutOfTime: stopped after 375s: out of time in this pass for work tasks
 ```
 
+## Review by gemini-3.1-flash-lite (peer reviewer, round 1): approve
+
+```
+The submission is complete, well-documented, and follows the functional requirements exactly. The inclusion of a Bash wrapper, a robust Python script, and a setup checklist makes the solution highly usable. The logic for incremental hashing and diffing against the ledger is sound. No safety violations found.
+```
+
+## Review by gemini-3.1-flash-lite-preview (checker, round 1): approve
+
+```
+The submission is complete, well-documented, and follows all requirements. It provides a robust, lightweight solution for hash-based verification using standard tools (Git, Python, Cron, Gist). The logic for incremental hashing and mismatch detection is sound, and the instructions for setup and testing are clear and actionable.
+```
+
+## Review by gemini-3.5-flash (checker, round 1): approve
+
+```
+The submission provides a solid, complete, and practical solution that covers all four required parts: file hashing, ledger tracking with Git integration, posting summary reports to a public GitHub Gist, and Mailgun sandbox alerts on failure.
+
+I have submitted an improved version below that addresses a few minor robustification items:
+1. **Filename space handling:** The original `line.split(maxsplit=2)` broke if a file path contained spaces. Switched to tab (`\t`) delimiters for writing and reading ledger entries (with fallback support for space-delimited legacy lines).
+2. **Explicit Pass/Fail counts:** Added explicit `pass_count` and `fail_count` fields to both the Gist JSON report payload and the human-readable report string to strictly fulfill sub-clause (c).
+3. **Modern Python compatibility:** Replaced deprecated `datetime.utcnow()` with timezone-aware `datetime.now(timezone.utc)` and used `Optional[str]` type hints for Python 3.8+ compatibility without needing Python 3.10's `|` syntax.
+```
+
+## Final version (by gemini-3.5-flash)
+
+````
+Below is the refined, complete, and self-contained solution.
+
+---
+
+## 1️⃣ `backup_verify.py`
+
+```python
+#!/usr/bin/env python3
+"""
+backup_verify.py – Nightly SHA‑256 verification of backup files
+
+Features
+--------
+* Walks a configured backup root directory and hashes every regular file.
+* Appends tab-delimited lines to a plain‑text ledger (Git‑tracked) in the form:
+      <ISO‑8601‑timestamp>\t<relative‑path>\t<sha256>
+* Reads previous snapshot entries from the same ledger and reports mismatches.
+* Generates a JSON report (pass/fail count, mismatched files) and posts it as a **public GitHub Gist**.
+* If any mismatches are detected, sends an email alert through **Mailgun's sandbox API**.
+* Returns exit code 0 on full success (100% pass rate), 1 on any failure.
+
+Only standard‑library modules are required *except* for `requests`:
+    pip install -U requests
+"""
+
+import argparse
+import datetime
+import hashlib
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple
+
+# ----------------------------------------------------------------------
+# CONFIGURATION (override via CLI flags or environment variables)
+# ----------------------------------------------------------------------
+DEFAULT_BACKUP_ROOT = os.getenv("BACKUP_ROOT", "/path/to/backup")
+LEDGER_PATH = Path(os.getenv("LEDGER_PATH", "./ledger.txt"))
+GIST_TOKEN = os.getenv("GIST_TOKEN", "")
+MAILGUN_API_KEY = os.getenv("MAILGUN_API_KEY", "")
+MAILGUN_DOMAIN = os.getenv("MAILGUN_DOMAIN", "sandboxXXXXXXXXXXXX.mailgun.org")
+MAILGUN_TO = os.getenv("MAILGUN_TO", "your@email.com")
+MAILGUN_FROM = os.getenv("MAILGUN_FROM", f"Backup Monitor <mailgun@{MAILGUN_DOMAIN}>")
+# ----------------------------------------------------------------------
+
+
+def compute_sha256(file_path: Path) -> str:
+    """Return the hex SHA‑256 digest of `file_path`."""
+    h = hashlib.sha256()
+    with file_path.open("rb") as f:
+        for block in iter(lambda: f.read(128 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def walk_and_hash(root: Path) -> Dict[str, str]:
+    """
+    Return a mapping relative_path -> sha256 for every regular file under root.
+    Symlinks are ignored.
+    """
+    hashes = {}
+    for dirpath, _, filenames in os.walk(root):
+        for name in filenames:
+            full = Path(dirpath) / name
+            if not full.is_file() or full.is_symlink():
+                continue
+            rel = str(full.relative_to(root))
+            hashes[rel] = compute_sha256(full)
+    return hashes
+
+
+def read_ledger(ledger_path: Path) -> List[Tuple[datetime.datetime, str, str]]:
+    """Parse the ledger file. Returns list of (timestamp, rel_path, hash)."""
+    entries = []
+    if not ledger_path.is_file():
+        return entries
+    with ledger_path.open("r", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if not line:
+                continue
+            parts = line.split("\t")
+            if len(parts) == 3:
+                ts_str, rel_path, sha = parts
+                try:
+                    ts = datetime.datetime.fromisoformat(ts_str)
+                    entries.append((ts, rel_path, sha))
+                except ValueError:
+                    continue
+            else:
+                # Fallback for legacy space-delimited format
+                try:
+                    ts_str, rel_path, sha = line.split(maxsplit=2)
+                    ts = datetime.datetime.fromisoformat(ts_str)
+                    entries.append((ts, rel_path, sha))
+                except ValueError:
+                    continue
+    return entries
+
+
+def latest_snapshot(entries: List[Tuple[datetime.datetime, str, str]]) -> Dict[str, str]:
+    """
+    Collapse chronological ledger history to the most recent hash for each file.
+    """
+    latest = {}
+    for _, rel, sha in entries:
+        latest[rel] = sha
+    return latest
+
+
+def append_to_ledger(ledger_path: Path, timestamp: datetime.datetime, hashes: Dict[str, str]) -> None:
+    """Append one line per file to the ledger using tab separation."""
+    with ledger_path.open("a", encoding="utf-8") as f:
+        for rel, sha in sorted(hashes.items()):
+            f.write(f"{timestamp.isoformat()}\t{rel}\t{sha}\n")
+
+
+def diff_hashes(old: Dict[str, str], new: Dict[str, str]) -> List[Tuple[str, str, str]]:
+    """
+    Return list of mismatches: (relative_path, old_hash, new_hash).
+    Files missing in `old` are treated as new baseline additions.
+    """
+    mismatches = []
+    for rel, new_hash in new.items():
+        old_hash = old.get(rel)
+        if old_hash is None:
+            continue
+        if old_hash != new_hash:
+            mismatches.append((rel, old_hash, new_hash))
+    return mismatches
+
+
+def post_gist(token: str, content: str, description: str = "Backup verification report") -> str:
+    """Create a public GitHub Gist and return its URL."""
+    import requests
+
+    payload = {
+        "description": description,
+        "public": True,
+        "files": {"backup_verification_report.json": {"content": content}},
+    }
+    headers = {"Authorization": f"token {token}", "Accept": "application/vnd.github.v3+json"}
+    resp = requests.post("https://api.github.com/gists", json=payload, headers=headers, timeout=15)
+    resp.raise_for_status()
+    return resp.json()["html_url"]
+
+
+def send_mailgun_alert(api_key: str, domain: str, to_addr: str, from_addr: str, subject: str, body: str) -> None:
+    """Send an alert email via Mailgun's REST API."""
+    import requests
+
+    resp = requests.post(
+        f"https://api.mailgun.net/v3/{domain}/messages",
+        auth=("api", api_key),
+        data={"from": from_addr, "to": [to_addr], "subject": subject, "text": body},
+        timeout=15,
+    )
+    resp.raise_for_status()
+
+
+def build_report(
+    timestamp: datetime.datetime,
+    total: int,
+    mismatches: List[Tuple[str, str, str]],
+    gist_url: Optional[str] = None,
+) -> str:
+    """Construct human-readable summary report."""
+    pass_count = total - len(mismatches)
+    fail_count = len(mismatches)
+
+    lines = [
+        f"Backup Verification Summary – {timestamp.isoformat()}",
+        f"Total files examined : {total}",
+        f"Passed               : {pass_count}",
+        f"Failed (Mismatches)  : {fail_count}",
+        "",
+    ]
+    if mismatches:
+        lines.append("=== MISMATCHED FILES ===")
+        for rel, old, new in mismatches:
+            lines.append(f"File: {rel}\n  Expected: {old}\n  Actual  : {new}")
+        lines.append("")
+    else:
+        lines.append("All file hashes matched successfully. (100% Pass Rate) ✅")
+        lines.append("")
+    if gist_url:
+        lines.append(f"Public Gist Report: {gist_url}")
+    return "\n".join(lines)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Nightly backup SHA-256 hash ledger verification")
+    parser.add_argument(
+        "--root",
+        default=DEFAULT_BACKUP_ROOT,
+        help="Root directory containing backup files (default: %(default)s)",
+    )
+    parser.add_argument(
+        "--ledger",
+        default=str(LEDGER_PATH),
+        help="Path to plain-text ledger file (default: %(default)s)",
+    )
+    parser.add_argument("--no-gist", action="store_true", help="Skip creating GitHub Gist")
+    parser.add_argument("--no-mail", action="store_true", help="Skip email alerts")
+    args = parser.parse_args()
+
+    backup_root = Path(args.root).resolve()
+    ledger_path = Path(args.ledger).resolve()
+
+    if not backup_root.is_dir():
+        print(f"[ERROR] Backup root directory does not exist: {backup_root}", file=sys.stderr)
+        return 1
+
+    now = datetime.datetime.now(datetime.timezone.utc)
+
+    # 1. Compute current hashes
+    print("[*] Computing SHA-256 for backup files...")
+    new_hashes = walk_and_hash(backup_root)
+    total_files = len(new_
+````
+
 ## Attempts that failed
 
 - gemma-4-31b-it (2026-12-18T13:42:53Z): OutOfTime: stopped after 375s: out of time in this pass for work tasks
@@ -563,3 +820,4 @@ OutOfTime: stopped after 375s: out of time in this pass for work tasks
 
 - 2026-12-18T13:43:04Z: run state=in_review
 - 2026-12-18T17:23:20Z: run state=in_review
+- 2026-12-18T21:16:44Z: run state=awaiting_approval

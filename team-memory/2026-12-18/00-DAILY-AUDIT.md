@@ -11,15 +11,15 @@ Records active this day: **10** (started this day: 9)
 | Member | Roles (number of records) |
 |---|---|
 | gemini-3-flash-preview | checker: 4; peer reviewer: 1 |
-| gemini-3.1-flash-lite | checker: 6; peer reviewer: 1; wrote the final version: 1 |
-| gemini-3.1-flash-lite-preview | checker: 3; open_floor: 3; wrote the final version: 2 |
-| gemini-3.5-flash | asked for this task: 2; open_floor: 2 |
+| gemini-3.1-flash-lite | checker: 6; peer reviewer: 2; wrote the final version: 1 |
+| gemini-3.1-flash-lite-preview | checker: 4; open_floor: 3; wrote the final version: 2 |
+| gemini-3.5-flash | asked for this task: 2; checker: 1; open_floor: 2; wrote the final version: 1 |
 | gemini-3.5-flash-lite | checker: 1 |
-| gemini-3.6-flash | author (individual): 4; worker (individual): 6; wrote the final version: 1 |
+| gemini-3.6-flash | author (individual): 4; worker (individual): 7; wrote the final version: 1 |
 | gemini-3.8-flash | checker: 4; open_floor: 1; wrote the final version: 3 |
-| gemma-4-31b-it | author (individual): 3; peer reviewer: 5; worker (individual): 4 |
-| groq:openai/gpt-oss-120b | asked for this task: 8; author (individual): 1; checker: 4; peer reviewer: 3; worker (individual): 1 |
-| openrouter:nvidia/nemotron-3-ultra-550b-a55b:free | peer reviewer: 5 |
+| gemma-4-31b-it | author (individual): 3; peer reviewer: 5; worker (individual): 5 |
+| groq:openai/gpt-oss-120b | asked for this task: 8; author (individual): 2; checker: 4; peer reviewer: 3; worker (individual): 2 |
+| openrouter:nvidia/nemotron-3-ultra-550b-a55b:free | peer reviewer: 5; worker (individual): 1 |
 
 ## Every record active this day
 
@@ -32,6 +32,6 @@ Records active this day: **10** (started this day: 9)
 | 5 | work-82 | Work task | Self‑Hosted Free CI Runner Pool with Auto‑Scaling | awaiting_approval (final version by gemini-3.1-flash-lite) | [work-0082-self-hosted-free-ci-runner-pool-with-auto-scalin.md](work-0082-self-hosted-free-ci-runner-pool-with-auto-scalin.md) |
 | 6 | work-83 | Work task | Self‑Hosted Free CI Runner Pool with Automated Load Balancing | awaiting_approval (final version by gemini-3.8-flash) | [work-0083-self-hosted-free-ci-runner-pool-with-automated-l.md](work-0083-self-hosted-free-ci-runner-pool-with-automated-l.md) |
 | 7 | work-84 | Work task | Continuity Risk Auto‑Remediation Script | awaiting_approval (final version by gemini-3.1-flash-lite-preview) | [work-0084-continuity-risk-auto-remediation-script.md](work-0084-continuity-risk-auto-remediation-script.md) |
-| 8 | work-85 | Work task | Daily Backup Verification Dashboard | in_review | [work-0085-daily-backup-verification-dashboard.md](work-0085-daily-backup-verification-dashboard.md) |
-| 9 | work-86 | Work task | Free-Model Task-Fit Routing Matrix | open | [work-0086-free-model-task-fit-routing-matrix.md](work-0086-free-model-task-fit-routing-matrix.md) |
+| 8 | work-85 | Work task | Daily Backup Verification Dashboard | awaiting_approval (final version by gemini-3.5-flash) | [work-0085-daily-backup-verification-dashboard.md](work-0085-daily-backup-verification-dashboard.md) |
+| 9 | work-86 | Work task | Free-Model Task-Fit Routing Matrix | in_review | [work-0086-free-model-task-fit-routing-matrix.md](work-0086-free-model-task-fit-routing-matrix.md) |
 | 10 | work-87 | Work task | Lab Job Automated Collection & Archiving Protocol | open | [work-0087-lab-job-automated-collection-archiving-protocol.md](work-0087-lab-job-automated-collection-archiving-protocol.md) |

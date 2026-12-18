@@ -7,7 +7,9 @@ Active: 59 · Resting: 0
 | Topic | Origin | Status | Visits | Papers | Best | Candidates | Added | Why |
 |---|---|---|---|---|---|---|---|---|
 | sodium-ion battery cathode | seed | active | 1 | 6 | 8.0 | 1 | 2026-12-12 | seed batch 3 |
+| sustainable aviation fuel | seed | active | 1 | 10 | 8.0 | 1 | 2026-12-12 | seed batch 3 |
 | type 1 diabetes cell therapy | seed | active | 1 | 8 | 8.0 | 1 | 2026-12-12 | seed batch 2 |
+| wide-bandgap power electronics | seed | active | 1 | 10 | 8.0 | 1 | 2026-12-12 | seed batch 3 |
 | CRISPR gene editing therapy | seed | active | 1 | 1 | 7.0 | 1 | 2026-12-12 | seed batch 2 |
 | electrochemical ammonia synthesis | seed | active | 1 | 10 | 7.0 | 1 | 2026-12-12 | seed batch 3 |
 | lithium extraction from brine | seed | active | 1 | 4 | 7.0 | 1 | 2026-12-12 | seed batch 3 |
@@ -24,6 +26,7 @@ Active: 59 · Resting: 0
 | antimicrobial resistance | seed | active | 1 | 1 | 5.0 | 0 | 2026-12-12 | seed batch 2 |
 | carbon capture sorbent | seed | active | 1 | 8 | 5.0 | 0 | 2026-12-12 |  |
 | high-entropy alloy | seed | active | 1 | 2 | 5.0 | 0 | 2026-12-12 |  |
+| low-carbon cement | seed | active | 1 | 10 | 5.0 | 0 | 2026-12-12 | seed batch 3 |
 | metamaterial | seed | active | 1 | 1 | 5.0 | 0 | 2026-12-12 |  |
 | neuromorphic computing hardware | seed | active | 1 | 1 | 5.0 | 0 | 2026-12-12 |  |
 | quantum error correction threshold | seed | active | 1 | 2 | 5.0 | 0 | 2026-12-12 |  |
@@ -48,7 +51,6 @@ Active: 59 · Resting: 0
 | in vivo base editing | grown | active | 0 | 0 | - | 0 | 2026-12-18 | As CRISPR-Cas therapies mature, base editing offers a safer, more precise path for correcting point mutations without double-strand DNA breaks. |
 | internal resonance vibration energy harvesting | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's research project: multi-resonant energy recovery |
 | liquid metal battery | grown | active | 0 | 0 | - | 0 | 2026-12-18 | This technology represents a scalable, low-cost solution for long-duration grid energy storage, addressing the limitations of lithium-ion systems. |
-| low-carbon cement | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 3 |
 | magnetically coupled resonators energy harvesting | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's QER-X Stage 2 directive: literature monitoring |
 | magnetoelectric energy harvesting | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's research project: multi-resonant energy recovery |
 | magnetostrictive energy harvester | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's research project: multi-resonant energy recovery |
@@ -59,9 +61,7 @@ Active: 59 · Resting: 0
 | parametric resonance energy harvesting | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's QER-X Stage 2 directive: literature monitoring |
 | quantum sensing | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 4 |
 | space weather forecasting | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 4 |
-| sustainable aviation fuel | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 3 |
 | synchronized switch harvesting on inductor | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's research project: multi-resonant energy recovery |
 | synchronous electric charge extraction | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's research project: multi-resonant energy recovery |
 | thermoelectric material figure of merit | seed | active | 1 | 0 | - | 0 | 2026-12-12 |  |
 | topological material | seed | active | 1 | 0 | - | 0 | 2026-12-12 |  |
-| wide-bandgap power electronics | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 3 |

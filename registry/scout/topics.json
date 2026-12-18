@@ -638,12 +638,23 @@
    "why": "seed batch 3",
    "proposer": "",
    "stats": {
-    "visits": 0,
-    "screened": 0,
-    "scores": [],
-    "best": null,
+    "visits": 1,
+    "screened": 10,
+    "scores": [
+     4.0,
+     3.0,
+     4.0,
+     4.0,
+     3.0,
+     5.0,
+     4.0,
+     4.0,
+     3.0,
+     3.0
+    ],
+    "best": 5.0,
     "candidates": 0,
-    "last_visit": 0.0
+    "last_visit": 1797628936.0673325
    }
   },
   {
@@ -654,12 +665,23 @@
    "why": "seed batch 3",
    "proposer": "",
    "stats": {
-    "visits": 0,
-    "screened": 0,
-    "scores": [],
-    "best": null,
-    "candidates": 0,
-    "last_visit": 0.0
+    "visits": 1,
+    "screened": 10,
+    "scores": [
+     4.0,
+     8.0,
+     3.0,
+     5.0,
+     3.0,
+     4.0,
+     4.0,
+     5.0,
+     5.0,
+     5.0
+    ],
+    "best": 8.0,
+    "candidates": 1,
+    "last_visit": 1797629040.9674761
    }
   },
   {
@@ -670,12 +692,23 @@
    "why": "seed batch 3",
    "proposer": "",
    "stats": {
-    "visits": 0,
-    "screened": 0,
-    "scores": [],
-    "best": null,
-    "candidates": 0,
-    "last_visit": 0.0
+    "visits": 1,
+    "screened": 10,
+    "scores": [
+     5.0,
+     5.0,
+     6.0,
+     8.0,
+     5.0,
+     6.0,
+     6.0,
+     1.0,
+     3.0,
+     6.0
+    ],
+    "best": 8.0,
+    "candidates": 1,
+    "last_visit": 1797629057.6484275
    }
   },
   {
