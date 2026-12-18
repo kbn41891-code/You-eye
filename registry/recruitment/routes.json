@@ -1,7 +1,7 @@
 {
  "gguf": {
-  "passes": 3,
-  "tries": 3
+  "passes": 4,
+  "tries": 5
  },
  "image-sequential": {
   "passes": 1,

@@ -381,5 +381,13 @@
   "summary": "Address: huggingface.co/spaces/Kory9366/what-if (public, free, separate from your private hive app, which is unchanged). What it means: an entity's facts now live in their own store and only get in four ways: a sourced handbook value, a calculation the hive's tested physics checks to within 1 percent (shown as a calculation, not a measurement), real results from at least two different people that two independent AI reviewers from different makers both confirm, or your approval. Anything else a model says stays an 'unproven claim' and never appears on the page. Proposed experiments appear only ",
   "by": "claude",
   "at": "2026-12-18T01:16:51Z"
+ },
+ {
+  "id": "N9b1de515",
+  "kind": "update",
+  "title": "Model try-outs: one passed, one failed",
+  "summary": "Agentic-LongLive-Planner-Qwen3-8B (planning model) passed 3/3 text tests at 16.9 tokens a second on the free Kaggle GPUs. Yi-1.5-34B-Chat failed to load (it could not set up its working memory on the GPUs). 13 models are still waiting. Free GPU hours fell from 25.2 to 10.2 during this 2-hour run; the lab trial running at the same time may account for some of that, not checked. Hours refresh on 19 December.",
+  "by": "claude",
+  "at": "2026-12-18T03:19:02Z"
  }
 ]
