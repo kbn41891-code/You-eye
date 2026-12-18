@@ -1,0 +1,16 @@
+{
+ "id": 81,
+ "title": "Incremental Backup Hash Ledger with Cryptographic Verification",
+ "brief": "Write a bash/python utility that, after each backup run, computes SHA‑256 hashes of all backed‑up files, appends them with timestamps to a ledger file stored in a free git repository, and sends a push‑based alert (e.g., via email or webhook) when a later hash differs from the previous entry. Validation: after a simulated file corruption, the tool must detect the mismatch and raise an alert within 5 minutes.\n\nWhy (from groq:openai/gpt-oss-120b): Current backups are tiny and lack integrity proof. A hash ledger gives measurable proof of backup fidelity, enabling rapid detection of silent corruption and improving overall reliability.",
+ "division": "writing",
+ "files": [],
+ "state": "open",
+ "added_by": "groq:openai/gpt-oss-120b",
+ "created": "2026-12-18T01:28:05Z",
+ "attempts": [],
+ "reviews": [],
+ "history": [],
+ "ledger_id": 1402,
+ "priority": 7,
+ "source": "proposed:incremental-backup-hash-ledger-with-cryptographic-verificati"
+}

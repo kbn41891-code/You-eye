@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T01:16:55Z",
+ "updated": "2026-12-18T01:35:56Z",
  "probe": {
   "container": "ok",
   "hf-datasets": "ok",
@@ -65,8 +65,8 @@
      "call": "on trial (1 of 5 sessions, 1 days so far)"
     }
    ],
-   "pending_job": null,
-   "pending_hours": null
+   "pending_job": "youeye-lab-004-s2",
+   "pending_hours": 0.3
   },
   "tryouts": {
    "queue": 30,
@@ -76,7 +76,7 @@
   "tests": {
    "runs": 8,
    "last": "2026-12-14T05:39:12Z",
-   "hours_since": 91.6,
+   "hours_since": 91.9,
    "overall": [
     77.7,
     71.1,
@@ -113,18 +113,18 @@
   "gpu_hours_left": 24.26,
   "gpu_refresh": "2026-12-12T00:00:00Z",
   "gpu_checked": "2026-12-11T04:18:16Z",
-  "storage_gb": 0.716,
+  "storage_gb": 0.736,
   "storage_safe_gb": 100,
-  "runner_minutes_month": 543.0,
-  "runner_runs_month": 41,
-  "runner_last": "2026-12-17T17:37:12Z",
+  "runner_minutes_month": 557.0,
+  "runner_runs_month": 42,
+  "runner_last": "2026-12-18T01:18:36Z",
   "runner_last_outcome": "ok"
  },
  "work": {
   "awaiting_approval": 40,
   "approved": 31,
   "in_review": 2,
-  "open": 7
+  "open": 8
  },
  "problems": [
   "Add KAGGLE_API_TOKEN to GitHub",
