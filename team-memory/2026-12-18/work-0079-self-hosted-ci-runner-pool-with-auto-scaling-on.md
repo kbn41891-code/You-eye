@@ -17,6 +17,7 @@
 | gemini-3.6-flash | worker (individual) |
 | gemini-3.6-flash | author (individual) |
 | gemma-4-31b-it | peer reviewer |
+| openrouter:nvidia/nemotron-3-ultra-550b-a55b:free | peer reviewer |
 
 ### Contents
 
@@ -24,7 +25,8 @@
 2. Review chain (who checks whom)
 3. The work (by gemini-3.6-flash, round 1)
 4. Review by gemma-4-31b-it (peer reviewer, round 1): error
-5. Timeline
+5. Review by openrouter:nvidia/nemotron-3-ultra-550b-a55b:free (peer reviewer, round 1): error
+6. Timeline
 
 ## The task
 
@@ -417,6 +419,13 @@ def auto_scale_loop():
 OutOfTime: stopped after 656s: out of time in this pass for work tasks
 ```
 
+## Review by openrouter:nvidia/nemotron-3-ultra-550b-a55b:free (peer reviewer, round 1): error
+
+```
+ProviderError: openrouter: HTTP 429: b'{"error":{"message":"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits?utm_source=api&
+```
+
 ## Timeline
 
 - 2026-12-18T01:16:55Z: run state=in_review
+- 2026-12-18T01:32:41Z: run state=in_review

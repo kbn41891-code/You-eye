@@ -44,18 +44,18 @@
   "groq:openai/gpt-oss-120b": {
    "spec": "groq:openai/gpt-oss-120b",
    "family": "gpt-oss",
-   "tested": "2026-12-12T03:02:44Z",
-   "seed": 424242,
+   "tested": "2026-12-18T01:35:56Z",
+   "seed": 1685851771,
    "objective_cases": 24,
-   "accuracy": 0.833,
+   "accuracy": 0.417,
    "false_approvals": 0,
-   "false_denials": 4,
-   "unanswered": 0,
+   "false_denials": 9,
+   "unanswered": 15,
    "consensus_cases": 3,
-   "consensus_agreement": 0.333,
+   "consensus_agreement": 0.0,
    "passed": false,
    "reasons": [
-    "accuracy 0.83 below 0.85"
+    "accuracy 0.42 below 0.85"
    ],
    "consensus_check": "pending: only 3 joint Claude-and-Manus verdicts exist (needs 5)",
    "valid_until": null,
