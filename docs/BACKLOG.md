@@ -144,6 +144,11 @@ W1. **What If becomes an open ecosystem of entity AIs (creator, 2026-12-13; full
    Independent check: Artificial Analysis Intelligence Index v5 (13 Dec) ranks Gemini 4 Hydrogen 30th of 187; none of
    the other free candidates is in its top 60. Not available free: Gemini 4 Neon/Carbon, Gemini Pro, Mistral; Cerebras
    needs the creator's free key.
+   **Status 2026-12-18: first round finished** (registry/seat-exam/latest.json): Muse Ember 100% (39/40, but no longer
+   free: 404), Gemini 4 Hydrogen 99%, gpt-oss-120b 93%, Qwen 3.8 27B 93%, Gemma 4 31B 89%; 13 models not ranked (could
+   not be reached enough). Final round (harder, seed 44421707, 20 questions each) started 08:50 UTC; Gemini 4 Hydrogen's
+   20-a-day limit means it finishes about 20 Dec. A reminder at 08:31 UTC each day continues it and then sends the card.
+   What If's reviewers now come from this ranking.
 
 0a. **Manus audits ALL of Claude's work twice a day (creator, 2026-12-13).** "A daily two audits from Manus checking
    all your work, fixing any work you didn't, and sending back to you an audit of your work and its addresses, and
