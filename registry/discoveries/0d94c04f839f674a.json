@@ -1,0 +1,47 @@
+{
+ "id": "0d94c04f839f674a",
+ "tier": "interesting",
+ "status": "UNVERIFIED",
+ "found": "2026-12-18T13:46:00Z",
+ "kind": "literature",
+ "key": "MED:43173253",
+ "title": "In vivo engineering of antigen-specific T cells for CAR T cell therapy in multiple myeloma and autoimmune T cell depletion in diabetes.",
+ "evidence": "the authors' own claim in a peer-reviewed article (journal: Nature biomedical engineering (via Europe PMC)); AI screening only",
+ "summary": "Antigen-presenting nanoparticles (APNs) can selectively deliver mRNA to antigen-specific T cells via TCR-mediated endocytosis to either reprogram T cells into CAR T cells or selectively deplete autoreactive T cells.",
+ "why": "This technology could eliminate the complex, costly, and time-consuming ex vivo manufacturing process required for current CAR T therapies and provide a highly targeted, non-depleting approach to treating autoimmune diseases.",
+ "screens": [
+  {
+   "model": "gemini:gemini-3-flash-preview",
+   "score": 8.0,
+   "claim": "Antigen-presenting nanoparticles (APNs) can selectively deliver mRNA to antigen-specific T cells via TCR-mediated endocytosis to either reprogram T cells into CAR T cells or selectively deplete autoreactive T cells.",
+   "reason": "This technology could eliminate the complex, costly, and time-consuming ex vivo manufacturing process required for current CAR T therapies and provide a highly targeted, non-depleting approach to treating autoimmune diseases.",
+   "red_flags": [
+    "Preclinical results in mouse models only; long-term durability and efficacy in human immune systems remain to be proven.",
+    "Potential for off-target delivery if the specific peptide-MHC interactions are not sufficiently exclusive in a broader biological context."
+   ]
+  }
+ ],
+ "screen_scores": [
+  8.0
+ ],
+ "screeners": [
+  "gemini:gemini-3-flash-preview"
+ ],
+ "skeptic": "The observed therapeutic effect may result from non-specific uptake or biodistribution patterns common to lipid nanoparticles (LNPs), rather than high-affinity TCR-mediated endocytosis. T cells are historically difficult to transfect with LNPs in vivo, and the reported 'antigen-specific' targeting may be an artifact of preferential sequestration in lymphoid organs where antigen-specific T cells reside, rather than a direct molecular targeting mechanism via the TCR. Prior work: Prior studies on LNP-mediated delivery to lymphocytes (e.g., Ryals et al., 2020) have established that LNP biodistribution is heavily influenced by the ApoE-binding pathway and local macrophage uptake. Furthermore, the concept of using pMHC-coated particles to target T cells has been explored in the context of tolerogenic vaccines (e.g., nanoparticle-based pMHC tetramers), which often struggle with low efficiency and specificity in vivo.",
+ "skeptic_disqualifies": false,
+ "retracted": false,
+ "topic": "type 1 diabetes cell therapy",
+ "sources": [
+  "https://doi.org/10.1038/s41551-026-01833-1",
+  "https://openalex.org/W7252394154"
+ ],
+ "verify": [
+  "Read the full paper, especially methods and error bars.",
+  "Verify the specificity of delivery using non-target T cells (e.g., TCR-null T cells or T cells with irrelevant TCRs) to rule out passive uptake.",
+  "Perform single-cell RNA sequencing or flow cytometry to quantify the precise ratio of mRNA-positive T cells vs. non-T cells (monocytes/macrophages) in the spleen and liver.",
+  "Conduct long-term biodistribution studies to ensure the particles are not cleared by phagocytes before reaching the target T cell population.",
+  "Replicate the experiment with control particles lacking the pMHC molecule to establish the baseline for 'non-specific' LNP uptake.",
+  "Search for an independent replication (SCHOLAR) in the coming months."
+ ],
+ "alerted": false
+}

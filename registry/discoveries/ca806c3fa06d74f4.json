@@ -1,0 +1,47 @@
+{
+ "id": "ca806c3fa06d74f4",
+ "tier": "interesting",
+ "status": "UNVERIFIED",
+ "found": "2026-12-18T13:46:26Z",
+ "kind": "literature",
+ "key": "2612.12839",
+ "title": "Ultra-high-capacity and Stable Cathodes for Sodium-ion Batteries Discovered by Lifecycle-aware Active Learning",
+ "evidence": "the authors' own claim in a new preprint (arXiv preprint; not peer reviewed); AI screening only",
+ "summary": "A lifecycle-aware active learning framework incorporating composition, processing, and cycling protocol (CPP) descriptors identified a P2-type cathode material achieving 203 mAh/g with exceptional cycling stability.",
+ "why": "If validated, this demonstrates a highly efficient, closed-loop machine learning paradigm that integrates dynamic cycling factors to overcome the fundamental capacity-stability trade-off in battery materials discovery.",
+ "screens": [
+  {
+   "model": "gemini:gemini-3-flash-preview",
+   "score": 8.0,
+   "claim": "A lifecycle-aware active learning framework incorporating composition, processing, and cycling protocol (CPP) descriptors identified a P2-type cathode material achieving 203 mAh/g with exceptional cycling stability.",
+   "reason": "If validated, this demonstrates a highly efficient, closed-loop machine learning paradigm that integrates dynamic cycling factors to overcome the fundamental capacity-stability trade-off in battery materials discovery.",
+   "red_flags": [
+    "Results from a pre-print; internal validation only.",
+    "Small sample size for experimental validation (12 total synthesized, 4 per round)."
+   ]
+  }
+ ],
+ "screen_scores": [
+  8.0
+ ],
+ "screeners": [
+  "gemini:gemini-3-flash-preview"
+ ],
+ "skeptic": "The reported performance likely stems from over-optimization of specific, highly controlled lab-scale synthesis conditions that do not translate to industrial battery manufacturing. The 'exceptional' metrics (203 mAh/g at 0.1 C and extreme cycle life at 20 C) suggest a possible conflation of high-potential material behavior with specific interfacial stabilization effects that may not be intrinsic to the bulk material's thermodynamics but rather a result of the specific, small-batch electrolyte chemistry or protective coatings used in the experimental setup. Prior work: The study builds on established P2-type layered oxide cathode research (e.g., NaₓTMO₂) and Bayesian optimization/active learning frameworks (e.g., the 'Closed-Loop' material discovery papers from groups like those of Ceder or Persson). The use of 'atomic-structure propensity indices' echoes existing descriptor-based screening methods used for high-entropy alloys and complex oxides.",
+ "skeptic_disqualifies": false,
+ "retracted": false,
+ "topic": "sodium-ion battery cathode",
+ "sources": [
+  "http://arxiv.org/abs/2612.12839v1",
+  "https://openalex.org/W7250054922"
+ ],
+ "verify": [
+  "Read the full paper, especially methods and error bars.",
+  "Verify the electrochemical window used for the 203 mAh/g measurement to ensure it does not involve irreversible structural degradation or excessive electrolyte oxidation.",
+  "Validate the 20 C cycling data; extreme high-rate performance often masks capacity degradation in shorter-duration tests.",
+  "Independent replication of the specific cathode composition to ensure the claimed performance is not due to unique, non-scalable synthesis artifacts or undisclosed additives.",
+  "Compare the 'Pareto front' construction to ensure the literature baseline is not artificially deflated by comparing against legacy materials rather than state-of-the-art competitive P2 compositions.",
+  "Search for an independent replication (SCHOLAR) in the coming months."
+ ],
+ "alerted": false
+}

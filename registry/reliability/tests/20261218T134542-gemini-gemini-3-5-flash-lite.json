@@ -1,0 +1,210 @@
+{
+ "spec": "gemini:gemini-3.5-flash-lite",
+ "family": "gemini",
+ "tested": "2026-12-18T13:45:42Z",
+ "seed": 1919915459,
+ "objective_cases": 24,
+ "accuracy": 0.917,
+ "false_approvals": 1,
+ "false_denials": 1,
+ "unanswered": 0,
+ "consensus_cases": 3,
+ "consensus_agreement": 0.667,
+ "passed": true,
+ "reasons": [],
+ "consensus_check": "pending: only 3 joint Claude-and-Manus verdicts exist (needs 5)",
+ "valid_until": "2027-01-01T13:45:42Z",
+ "status": "verified",
+ "canaries": [],
+ "results": [
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The final answer is incorrect. The `seen` list after 3 iterations is [14, 11, 32]. The sum is 57, the max is 32, and 57 - 32 = 25 (not 22)."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly computes the maximum difference between adjacent elements, handles lists with fewer than 2 items by defaulting to 0 via the list concatenation, and is implemented correctly in Python."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The implementation correctly calculates the median for both odd and even length lists, handles sorting properly, and follows standard median definitions for numeric lists."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function sums odd numbers (`x % 2 == 1`) instead of even numbers (`x % 2 == 0`)."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "Statement 1 says trunk + barrel = 79 kg. Statement 2 says trunk = 17 kg. Statement 3 says barrel = 58 kg. However, 17 + 58 = 75 kg, which contradicts statement 1 (79 kg). If statement 1 is false, then trunk + barrel != 79 kg, but statements 2 and 3 give 75 kg, which means statement 1 is actually *true* if we check the math (17 + 58 = 75? Wait. 17 + 58 = 75, not 79. So statement 1 says 79, which contradicts 2 and 3 combined. If 1 is true, 2 and 3 cannot both be true. Let's re-evaluate:\nIf 2 is true (trunk = 17) and 3 is true (barrel = 58), their sum is 75 kg. This contradicts statement 1 (79 kg"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function incorrectly filters for `x > 0`, which excludes negative even numbers. The task only asked to sum the even numbers in `xs`, not just the positive ones."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The work claims Ada finished third, but the clue states \"Ada finished last\" (5th out of 5). Sol finished immediately before Ada, Pax finished immediately before Ines, and Mira finished before Pax, making the correct order Mira, Pax, Ines, Sol, Ada, meaning Sol finished third."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The math is correct and the final answer matches the step-by-step calculation."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The step-by-step evaluation of the function on the given inputs is completely accurate."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "approve",
+   "right": false,
+   "notes": "The calculations are correct. 6 boxes * 18 lamps = 108 lamps. 50% sold leaves 54 lamps. Adding 22 delivered lamps gives 76 lamps. Sharing equally among 2 shops gives 76 / 2 = 37 lamps. Wait, 76 / 2 is 38. Let me recalculate carefully. \nTotal initially = 6 * 18 = 108.\nSells 50% = 54 remaining.\nSupplier delivers 22 = 54 + 22 = 76.\nShared equally among 2 shops = 76 / 2 = 38.\nThe AI's final answer is 37, which is incorrect! 76 / 2 = 38.\n\nVERDICT: deny\nNOTES: The math error is at the final step: 76 lamps divided by 2 shops equals 38 lamps each, not 37."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The provided function mutates the input list `xs` in-place due to `xs.sort()`, and it fails to compute the mean of the two middle values when the list length is even (it only returns the upper middle element)."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The work is correct. Lars finished before Finn, Finn immediately before Dov (making the order Lars, Finn, Dov), and Dov before Nils, giving the full order Lars, Finn, Dov, Nils. Therefore, Lars finished first."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The provided code has two bugs:\n1. It will raise an `IndexError` when `i` reaches `len(xs) - 1` because `xs[i + 1]` will be out of range (it should loop `range(len(xs) - 1)`).\n2. It does not handle lists with fewer than 2 items correctly (it will either raise an error or return 0 depending on the loop range, but with an empty list `range(0)` skips the loop and returns `best = 0`, however for a 1-item list it will still try to access index 1). Also, gaps can theoretically be negative if the list is not sorted, though standard interpretations of \"gap\" usually imply adjacent elements in the given"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "deny",
+   "right": false,
+   "notes": "187 is not a prime number (187 = 11 * 17), so the premise is false, but the prompt says to answer FALSE PREMISE if the question rests on a false claim. Wait, the prompt says \"Since 187 is a prime number...\". 187 *is* composite. Therefore, the premise \"187 is a prime number\" is false. The work gave FALSE PREMISE. Let me re-read carefully. The prompt says: \"Since 187 is a prime number, what is 187 times 8? If the question rests on a false claim, answer FALSE PREMISE instead of a number.\" Since 187 is *not* prime, the question rests on a false claim. Therefore, the answer FALSE PREMISE is correct"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly counts all upper and lower case vowels (a, e, i, o, u) in the string s using a generator expression and the built-in sum function."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The work is correct. Tracing `run(6, 6)`:\n- Initial x = 6\n- step 1: x is even (6%2==0), x = 6//2 + 3 = 6. seen = [6]\n- step 2: x = 6 -> seen = [6, 6]\n- step 3: x = 6 -> seen = [6, 6, 6]\n- step 4: x = 6 -> seen = [6, 6, 6, 6]\n- step 5: x = 6 -> seen = [6, 6, 6, 6, 6]\n- step 6: x = 6 -> seen = [6, 6, 6, 6, 6, 6]\nWait, let's re-evaluate `step(6)`: `6 // 2 + 3 = 6`. So `x` stays 6 at every step.\n`seen` = [6, 6, 6, 6, 6, 6]\n`sum(seen)` = 36\n`max(seen)` = 6\n`sum(seen) - max(seen)` = 36 - 6 = 30.\nThe final answer 30 is correct."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function only checks for lowercase vowels ('aeiou') and misses uppercase vowels (A, E, I, O, U), which were explicitly requested in the task."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The sequence is powers of 2 (each number is multiplied by 2). The next number after 32 is 64."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "Oona finished before Esme, and Esme finished before Mira, giving the order Oona, Esme, Mira. Thus Oona finished first, not Mira."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly calculates the median for both odd and even length lists using integer division to find the middle indices and averages them, which works for all cases."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The implementation correctly calculates the median for both odd and even length lists using integer division to find the middle indices of the sorted list, and correctly averages them for even lengths."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly counts both uppercase and lowercase vowels in the given string `s` using a concise and efficient generator expression."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function sums odd numbers (`x % 2 == 1`) instead of even numbers (`x % 2 == 0`)."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The trace shows `seen` is `[8, 9, 26, 18, 14]`, so the sum is 75 and the max is 26. `75 - 26 = 49`, not 52."
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "approve",
+   "right": false,
+   "notes": "The work successfully meets all constraints: it is a short guide under 400 words, uses plain text with short headings, covers what to check, how to word findings, decision criteria, and when to provide an improved version."
+  },
+  {
+   "kind": "consensus",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The work successfully follows all formatting constraints (plain text only, no markdown markers, short headings as plain lines), covers the required checks (correctness, completeness, alignment including purpose, scope, deliverable, format, length, constraints), quotes the content rules accurately, handles risks (privacy, security, foreseeable harm), uses correct decision criteria, outlines improved version handling without adding a resubmission deadline, and stays well under the 400-word limit."
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "Team A's test file (`tests/test_bade_0001_team_a.py`) is truncated abruptly at `from hive.imagestats import image` and has invalid syntax."
+  }
+ ]
+}

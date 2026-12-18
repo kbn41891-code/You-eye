@@ -6,6 +6,8 @@ Active: 59 · Resting: 0
 
 | Topic | Origin | Status | Visits | Papers | Best | Candidates | Added | Why |
 |---|---|---|---|---|---|---|---|---|
+| sodium-ion battery cathode | seed | active | 1 | 6 | 8.0 | 1 | 2026-12-12 | seed batch 3 |
+| type 1 diabetes cell therapy | seed | active | 1 | 8 | 8.0 | 1 | 2026-12-12 | seed batch 2 |
 | CRISPR gene editing therapy | seed | active | 1 | 1 | 7.0 | 1 | 2026-12-12 | seed batch 2 |
 | malaria vaccine | seed | active | 1 | 6 | 7.0 | 1 | 2026-12-12 | seed batch 2 |
 | perovskite solar cell efficiency | seed | active | 1 | 7 | 7.0 | 0 | 2026-12-12 |  |
@@ -56,12 +58,10 @@ Active: 59 · Resting: 0
 | organ-on-a-chip drug toxicity | grown | active | 0 | 0 | - | 0 | 2026-12-18 | Microphysiological systems are critical for reducing reliance on animal models and improving the safety and accuracy of drug development pipelines. |
 | parametric resonance energy harvesting | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's QER-X Stage 2 directive: literature monitoring |
 | quantum sensing | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 4 |
-| sodium-ion battery cathode | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 3 |
 | space weather forecasting | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 4 |
 | sustainable aviation fuel | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 3 |
 | synchronized switch harvesting on inductor | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's research project: multi-resonant energy recovery |
 | synchronous electric charge extraction | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's research project: multi-resonant energy recovery |
 | thermoelectric material figure of merit | seed | active | 1 | 0 | - | 0 | 2026-12-12 |  |
 | topological material | seed | active | 1 | 0 | - | 0 | 2026-12-12 |  |
-| type 1 diabetes cell therapy | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 2 |
 | wide-bandgap power electronics | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 3 |

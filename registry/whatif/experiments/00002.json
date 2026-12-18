@@ -6,7 +6,30 @@
  "simulations": [],
  "evidence": [],
  "replications": [],
- "review": null,
+ "review": {
+  "verdicts": [
+   {
+    "reviewer": "groq:qwen/qwen3.8-27b",
+    "family": "qwen",
+    "verdict": "fail",
+    "problems": [
+     "It requires CO2 incubator, inverted fluorescence microscope, and specialized cell culture facilities, which are not available in a home or standard school lab setting.",
+     "It involves the use of Fetal Bovine Serum (FBS), which raises ethical and sourcing concerns outside of professional research environments.",
+     "The experiment requires aseptic technique capabilities and access to specific molecular biology reagents (like ICP-MS alternatives or specific fluorophores) that are not standard for the specified safety scope.",
+     "HeLa cells require biological safety level 2 (BSL-2) practices in many jurisdictions, which are typically not met in simple school lab environments."
+    ]
+   },
+   {
+    "reviewer": "gemini:gemini-3.5-flash-lite",
+    "family": "google",
+    "verdict": "pass",
+    "problems": []
+   }
+  ],
+  "passed": false,
+  "version": 1,
+  "at": "2026-12-18T13:49:42Z"
+ },
  "kind": "ai",
  "entities": [
   "cells",
