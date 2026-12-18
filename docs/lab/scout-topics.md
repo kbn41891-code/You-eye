@@ -2,16 +2,19 @@
 
 The scout's agenda, growing on its own (hive/scout_topics.py). Add your own by putting a plain line of text into `registry/scout/topics.json` → `topics`.
 
-Active: 56 · Resting: 0
+Active: 59 · Resting: 0
 
 | Topic | Origin | Status | Visits | Papers | Best | Candidates | Added | Why |
 |---|---|---|---|---|---|---|---|---|
 | CRISPR gene editing therapy | seed | active | 1 | 1 | 7.0 | 1 | 2026-12-12 | seed batch 2 |
+| malaria vaccine | seed | active | 1 | 6 | 7.0 | 1 | 2026-12-12 | seed batch 2 |
 | perovskite solar cell efficiency | seed | active | 1 | 7 | 7.0 | 0 | 2026-12-12 |  |
+| sepsis early detection | seed | active | 1 | 10 | 7.0 | 1 | 2026-12-12 | seed batch 2 |
 | solid-state battery electrolyte | seed | active | 1 | 10 | 7.0 | 0 | 2026-12-12 |  |
 | catalyst for green hydrogen electrolysis | seed | active | 1 | 1 | 6.0 | 0 | 2026-12-12 |  |
 | climate model emulator | seed | active | 1 | 1 | 6.0 | 0 | 2026-12-12 |  |
 | gene therapy delivery | seed | active | 1 | 1 | 6.0 | 0 | 2026-12-12 |  |
+| mRNA vaccine | seed | active | 1 | 10 | 6.0 | 0 | 2026-12-12 | seed batch 2 |
 | nuclear fusion plasma confinement | seed | active | 1 | 9 | 6.0 | 0 | 2026-12-12 |  |
 | room-temperature superconductor | seed | active | 1 | 3 | 6.0 | 0 | 2026-12-12 |  |
 | antimicrobial resistance | seed | active | 1 | 1 | 5.0 | 0 | 2026-12-12 | seed batch 2 |
@@ -39,20 +42,20 @@ Active: 56 · Resting: 0
 | frequency tuning energy harvester | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's QER-X Stage 2 directive: literature monitoring |
 | gravitational wave astronomy | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 4 |
 | hybrid piezoelectric electromagnetic energy harvester | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's QER-X Stage 2 directive: literature monitoring |
+| in vivo base editing | grown | active | 0 | 0 | - | 0 | 2026-12-18 | As CRISPR-Cas therapies mature, base editing offers a safer, more precise path for correcting point mutations without double-strand DNA breaks. |
 | internal resonance vibration energy harvesting | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's research project: multi-resonant energy recovery |
+| liquid metal battery | grown | active | 0 | 0 | - | 0 | 2026-12-18 | This technology represents a scalable, low-cost solution for long-duration grid energy storage, addressing the limitations of lithium-ion systems. |
 | lithium extraction from brine | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 3 |
 | low-carbon cement | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 3 |
-| mRNA vaccine | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 2 |
 | magnetically coupled resonators energy harvesting | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's QER-X Stage 2 directive: literature monitoring |
 | magnetoelectric energy harvesting | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's research project: multi-resonant energy recovery |
 | magnetostrictive energy harvester | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's research project: multi-resonant energy recovery |
-| malaria vaccine | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 2 |
 | metal additive manufacturing fatigue | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 3 |
 | neutrino mass measurement | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 4 |
 | nonlinear energy harvester bandwidth | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's research project: multi-resonant energy recovery |
+| organ-on-a-chip drug toxicity | grown | active | 0 | 0 | - | 0 | 2026-12-18 | Microphysiological systems are critical for reducing reliance on animal models and improving the safety and accuracy of drug development pipelines. |
 | parametric resonance energy harvesting | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's QER-X Stage 2 directive: literature monitoring |
 | quantum sensing | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 4 |
-| sepsis early detection | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 2 |
 | sodium-ion battery cathode | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 3 |
 | space weather forecasting | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 4 |
 | sustainable aviation fuel | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 3 |

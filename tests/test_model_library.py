@@ -243,3 +243,56 @@ def test_lc_resonance_and_rlc_energy_balance():
     assert _model(low, "circuit_lc_ideal").valid   # envelope exp(-0.5 * 1e-3) = 99.95 %
     over = engine.run("circuit_rlc_series", raw | {"resistance": 100.0}, mc=False).models[0]
     assert not over.ran and "not oscillating" in over.error
+
+
+def test_speed_of_sound_laplace_matches_measurement_newton_does_not():
+    # measured: 331.29 m/s in dry air at 0 degC (Cramer, J. Acoust. Soc. Am. 93, 2510, 1993); Newton's isothermal
+    # formula is the historical ~15 % underestimate (280 m/s) that Laplace corrected with sqrt(gamma)
+    air = {k: {"material": "air", "property": k} for k in ("molar_mass", "heat_capacity_ratio", "thermal_diffusivity")}
+    r = engine.run("speed_of_sound", air | {"temperature": {"value": 0, "unit": "degC"},
+                                            "frequency": {"value": 1, "unit": "kHz"}}, mc=False)
+    nw, lp = _model(r, "sound_newton_isothermal"), _model(r, "sound_laplace_adiabatic")
+    assert lp.outputs["speed"]["value"] == pytest.approx(331.29, rel=1e-3) and lp.valid
+    assert nw.outputs["speed"]["value"] == pytest.approx(280.0, abs=0.5) and not nw.valid
+
+
+def test_wind_betz_limit_and_momentum_breakdown():
+    # Betz (1920); Burton et al., Wind Energy Handbook sec. 3.2: Cp_max = 16/27 at a = 1/3, Ct = 8/9 there
+    raw = {"wind_speed": 10.0, "area": 1.0, "fluid_density": 1.225}
+    r = engine.run("wind_turbine_power", raw | {"induction_factor": 1 / 3}, mc=False)
+    betz, disc = _model(r, "wind_betz_limit"), _model(r, "wind_actuator_disc")
+    assert betz.outputs["power_coefficient"]["value"] == pytest.approx(16 / 27)
+    assert betz.outputs["power"]["value"] == pytest.approx(16 / 27 * 0.5 * 1.225 * 1000)   # 363 W per m^2
+    assert betz.outputs["thrust"]["value"] == pytest.approx(8 / 9 * 0.5 * 1.225 * 100)
+    assert disc.outputs["power"]["value"] == pytest.approx(betz.outputs["power"]["value"]) and disc.valid
+    f = MODELS["wind_actuator_disc"].compute
+    best = max((f(raw | {"induction_factor": a / 1000})["power_coefficient"], a / 1000) for a in range(0, 1001))
+    assert best[1] == pytest.approx(1 / 3, abs=1e-3)
+    heavy = engine.run("wind_actuator_disc", raw | {"induction_factor": 0.5}, mc=False).models[0]
+    assert not heavy.valid
+
+
+def test_decay_chain_technetium_generator_and_radon_ingrowth():
+    # Mo-99 (65.98 h) -> Tc-99m (6.007 h), 87.6 % branching: Tc-99m activity peaks ~23 h after elution and
+    # settles near 0.96 of the Mo-99 activity (Cherry, Sorenson & Phelps, Physics in Nuclear Medicine, ch. 5)
+    gen = {"parent_half_life": {"value": 65.98, "unit": "h"}, "daughter_half_life": {"value": 6.007, "unit": "h"},
+           "branching_ratio": 0.876, "initial_activity": {"value": 10, "unit": "GBq"}}
+    f = MODELS["decay_bateman_chain"].compute
+    si = {"parent_half_life": 65.98 * 3600, "daughter_half_life": 6.007 * 3600, "branching_ratio": 0.876,
+          "initial_activity": 1e10}
+    peak = max((f(si | {"time": m * 60.0})["daughter_activity"], m / 60) for m in range(0, 48 * 60))
+    assert peak[1] == pytest.approx(23, abs=0.5)
+    late = engine.run("radioactive_decay", gen | {"time": {"value": 72, "unit": "h"}}, mc=False)
+    ch = _model(late, "decay_bateman_chain")
+    ratio = ch.outputs["daughter_activity"]["value"] / ch.outputs["parent_activity"]["value"]
+    assert ratio == pytest.approx(0.96, abs=0.01) and ch.valid
+    assert not _model(late, "decay_parent_only").valid
+    # Ra-226 (1600 y) -> Rn-222 (3.8235 d) in a sealed source: after 30 days radon is in secular equilibrium
+    ra = {"parent_half_life": {"value": 1600, "unit": "y"}, "daughter_half_life": {"value": 3.8235, "unit": "day"},
+          "branching_ratio": 1.0, "initial_activity": {"value": 1, "unit": "Ci"}, "time": {"value": 30, "unit": "day"}}
+    r = engine.run("radioactive_decay", ra, mc=False)
+    rn = _model(r, "decay_bateman_chain")
+    # secular-equilibrium ingrowth 1 - 2^(-t / T_Rn); exact Bateman differs by l_Ra / l_Rn ~ 7e-6
+    assert rn.outputs["daughter_activity"]["value"] / rn.outputs["parent_activity"]["value"] == pytest.approx(
+        1 - 2 ** (-30 / 3.8235), rel=2e-5)
+    assert all(c["ok"] for c in rn.checks if c["kind"] == "numerical")

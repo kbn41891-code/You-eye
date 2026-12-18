@@ -11,6 +11,9 @@ Grown by a daily scheduled session (rules: `CONTRIBUTING.md`). Competing pairs p
 - 2026-12-13 (run 2): heat-engine efficiency (Carnot vs Curzon-Ahlborn; their 1975 Table I power plants),
   reflectance (normal incidence vs full Fresnel; 4 % air-glass, Brewster, critical angle), LC vs series RLC
   (f0 = 5.033 kHz for 1 mH / 1 uF; energy balance by RK4).
+- 2026-12-18 (run 3): speed of sound (Newton vs Laplace; Cramer 1993: 331.29 m/s at 0 degC), wind turbine power
+  (Betz limit vs actuator disc; Cp 16/27, Ct 8/9, Glauert breakdown at a > 0.4), radioactive decay (parent only vs
+  Bateman chain; Mo-99/Tc-99m peak ~23 h and ratio ~0.96, Ra-226/Rn-222 ingrowth).
 
 - 2026-12-12 (research project "multi-resonant energy recovery"): piezoelectric extraction circuits (plain
   rectifier vs SECE vs parallel SSHI; Guyomar 2005, Lefeuvre 2006; cycle-by-cycle circuit simulation, weak-coupling
@@ -30,12 +33,11 @@ Grown by a daily scheduled session (rules: `CONTRIBUTING.md`). Competing pairs p
 - Bernoulli / orifice flow with discharge coefficient (ISO 5167-2 Reader-Harris/Gallagher; needs the standard's
   equation checked against its worked example before use)
 - Thermal expansion and constrained thermal stress
-- Sound: speed in ideal gas vs measured; acoustic Doppler
+- Acoustic Doppler
 - Optics: thin lens vs thick lens (lensmaker)
 - Otto / Diesel / Rankine cycle efficiency vs real estimates
 - Battery discharge: ideal capacity vs Peukert
-- Wind turbine power (Betz limit) and photovoltaic output
+- Photovoltaic output
 - Rocket equation: Tsiolkovsky vs with gravity loss
 - Incline friction (static vs kinetic), cyclist drag
-- Evaporative cooling (wet-bulb), Henderson-Hasselbalch, colligative properties, radioactive decay chains
-  (Bateman), coupled oscillators
+- Evaporative cooling (wet-bulb), Henderson-Hasselbalch, colligative properties, coupled oscillators

@@ -1,0 +1,48 @@
+{
+ "id": "03974bfb0517e3b6",
+ "tier": "interesting",
+ "status": "UNVERIFIED",
+ "found": "2026-12-18T05:32:24Z",
+ "kind": "literature",
+ "key": "2611.13661",
+ "title": "SepsisFlow: an event-stream foundation model for continuous risk warning and trajectory modelling in ICU sepsis",
+ "evidence": "the authors' own claim in a new preprint (arXiv preprint; not peer reviewed); AI screening only",
+ "summary": "SepsisFlow uses a foundation-model architecture (Mamba combined with tabular encoders) to provide continuous, context-aware risk stratification and trajectory forecasting for sepsis in the ICU.",
+ "why": "If validated, this approach moves clinical decision support beyond simple binary alerts to actionable, personalized clinical trajectories, potentially improving ICU resource allocation and patient outcomes.",
+ "screens": [
+  {
+   "model": "gemini:gemini-3-flash-preview",
+   "score": 7.0,
+   "claim": "SepsisFlow uses a foundation-model architecture (Mamba combined with tabular encoders) to provide continuous, context-aware risk stratification and trajectory forecasting for sepsis in the ICU.",
+   "reason": "If validated, this approach moves clinical decision support beyond simple binary alerts to actionable, personalized clinical trajectories, potentially improving ICU resource allocation and patient outcomes.",
+   "red_flags": [
+    "Performance evaluated only on retrospective public datasets (MIMIC-IV, eICU) without prospective clinical deployment.",
+    "Foundation model performance claims often suffer from data leakage or overfitting when evaluated on well-known benchmarks like MIMIC-IV.",
+    "Lack of external validation outside of the source databases."
+   ]
+  }
+ ],
+ "screen_scores": [
+  7.0
+ ],
+ "screeners": [
+  "gemini:gemini-3-flash-preview"
+ ],
+ "skeptic": "The performance gains are likely driven by data leakage, 'label bleeding' (the model using future information like clinical interventions that occur during the sepsis labeling process), and overfitting to the specific temporal granularity of the MIMIC-IV dataset rather than true predictive generalization. Prior work: Numerous studies (e.g., 'The AI Clinician', 'DeepSOFA', and subsequent evaluations by Futoma et al. or Sendak et al.) have repeatedly demonstrated that clinical prediction models in the ICU often capture treatment-related signals rather than predictive physiological signals, leading to high AUCs that collapse in external clinical deployment.",
+ "skeptic_disqualifies": false,
+ "retracted": false,
+ "topic": "sepsis early detection",
+ "sources": [
+  "http://arxiv.org/abs/2611.13661v1",
+  "https://openalex.org/W7225789922"
+ ],
+ "verify": [
+  "Read the full paper, especially methods and error bars.",
+  "Verify if the model input window strictly excludes any data recorded after the timestamp of the risk prediction (a common source of temporal leakage).",
+  "Assess whether 'hourly updating' includes future physiological measurements that clinicians would not have had access to at the moment of the predicted intervention.",
+  "Evaluate if the model was tested on a truly held-out temporal cohort rather than a random split, to account for changes in clinical practice over time.",
+  "Perform a sensitivity analysis to see if the model relies heavily on 'process features' (e.g., frequency of lab orders) which act as proxies for clinician concern rather than clinical state.",
+  "Search for an independent replication (SCHOLAR) in the coming months."
+ ],
+ "alerted": false
+}

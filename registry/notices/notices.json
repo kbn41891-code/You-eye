@@ -423,6 +423,22 @@
   "at": "2026-12-18T02:56:04Z"
  },
  {
+  "id": "N67f134fe",
+  "kind": "update",
+  "title": "Model try-outs: one passed, one failed",
+  "summary": "Agentic-LongLive-Planner-Qwen3-8B (planning model) passed 3/3 text tests at 16.9 tokens a second on the free Kaggle GPUs. Yi-1.5-34B-Chat failed to load (it could not set up its working memory on the GPUs). 13 models are still waiting. Free GPU hours fell from 25.2 to 10.2 during this 2-hour run; the lab trial running at the same time may account for some of that, not checked. Hours refresh on 19 December.",
+  "by": "claude",
+  "at": "2026-12-18T03:24:12Z"
+ },
+ {
+  "id": "N70161fb3",
+  "kind": "update",
+  "title": "Lab: 50 checked physics models",
+  "summary": "The lab's model library grew from 24 to 50 models since 12 Dec: column buckling, heat exchangers, current-heated wires, power-plant efficiency, light reflection, ringing circuits, speed of sound, wind turbines and radioactive decay. Each is tested against a published value and warns when it is used outside its range.",
+  "by": "claude",
+  "at": "2026-12-18T08:26:20Z"
+ },
+ {
   "id": "N22aed9e5",
   "kind": "update",
   "title": "Council seat exam: first round done, final round needs 2 more days",

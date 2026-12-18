@@ -223,6 +223,10 @@ W1. **What If becomes an open ecosystem of entity AIs (creator, 2026-12-13; full
 
 ## Recently done (keep short; prune older than ~2 weeks)
 
+- 2026-12-18 — **Model library grows daily: now 50 checked physics models (26 questions).** Added since
+  12 Dec: column buckling, heat exchangers, current-heated wires, power-plant efficiency, light reflection, ringing
+  circuits, speed of sound, wind turbines, radioactive decay chains. Each is tested against a published value and
+  warns when used outside its range. List of what is next: `lab/library/BACKLOG.md`.
 - 2026-12-18 — **Hive passes no longer waste their time.** Reloading memory from the Hugging Face backup took
   3-9 of each pass's 20 minutes (it downloaded all ~245 old backup indexes); now 6-12 seconds, so What If, the
   scout and Manus get their turn again. A free model that has used its daily allowance is now skipped at once

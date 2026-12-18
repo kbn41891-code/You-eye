@@ -53,6 +53,11 @@ UNITS: dict[str, tuple[str, float, float]] = {
     "mW": ("power", 1e-3, 0), "uW": ("power", 1e-6, 0),
     "H": ("inductance", 1, 0), "mH": ("inductance", 1e-3, 0), "uH": ("inductance", 1e-6, 0),
     "kW": ("power", 1e3, 0), "MW": ("power", 1e6, 0),
+    "y": ("time", 365.25 * 86400, 0),  # Julian year, as used for half-lives (NNDC)
+    "Bq": ("activity", 1, 0), "kBq": ("activity", 1e3, 0), "MBq": ("activity", 1e6, 0), "GBq": ("activity", 1e9, 0),
+    "Ci": ("activity", 3.7e10, 0), "mCi": ("activity", 3.7e7, 0),
+    "kg/mol": ("molar_mass", 1, 0), "g/mol": ("molar_mass", 1e-3, 0),
+    "m^2/s": ("diffusivity", 1, 0),
 }
 
 

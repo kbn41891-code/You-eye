@@ -105,18 +105,19 @@
   "gemini:gemini-3.1-flash-lite-preview": {
    "spec": "gemini:gemini-3.1-flash-lite-preview",
    "family": "gemini",
-   "tested": "2026-12-12T14:15:04Z",
-   "seed": 834522272,
+   "tested": "2026-12-18T05:31:09Z",
+   "seed": 1071813136,
    "objective_cases": 24,
-   "accuracy": 0.667,
-   "false_approvals": 0,
-   "false_denials": 5,
-   "unanswered": 10,
+   "accuracy": 0.833,
+   "false_approvals": 2,
+   "false_denials": 2,
+   "unanswered": 0,
    "consensus_cases": 3,
-   "consensus_agreement": 0.0,
+   "consensus_agreement": 0.667,
    "passed": false,
    "reasons": [
-    "accuracy 0.67 below 0.85"
+    "accuracy 0.83 below 0.85",
+    "approved 2 flawed cases (allowed 1)"
    ],
    "consensus_check": "pending: only 3 joint Claude-and-Manus verdicts exist (needs 5)",
    "valid_until": null,
