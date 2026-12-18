@@ -65,12 +65,12 @@
    "id": "Hdd7c4c83",
    "kind": "problem",
    "title": "Hive tests have not run on time",
-   "summary": "The last hive test was 83.9 hours ago; they should run three times a day (6 AM, 2 PM, 10 PM Central).",
+   "summary": "The last hive test was 91.6 hours ago; they should run three times a day (6 AM, 2 PM, 10 PM Central).",
    "by": "hive health check",
    "at": "2026-12-15T02:35:36Z",
    "key": "health:tests:stale",
    "ledger_id": 1185,
-   "updated": "2026-12-17T17:35:02Z"
+   "updated": "2026-12-18T01:16:55Z"
   }
  ],
  "state": {
@@ -220,6 +220,9 @@
   },
   "Ned2f0ecb": {
    "ledger_id": 1074
+  },
+  "Ne27618a5": {
+   "ledger_id": 1388
   }
  }
 }
