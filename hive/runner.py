@@ -347,6 +347,13 @@ def once(minutes: float = 15, *, holder: str = "github-actions", root: Path = RO
                                        for x in entities.research(1)]
             except Exception as e:   # noqa: BLE001 - one free model being busy must not stop the pass
                 rep["entities"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
+            try:   # What If's public page (hive/whatif_public.py): only proven facts and reviewed proposals
+                from hive import whatif_public
+                _say(t0, "What If public page")
+                with time_limit(left(120), "What If's public page"):
+                    rep["whatif_public"] = whatif_public.publish_if_changed()
+            except Exception as e:   # noqa: BLE001
+                rep["whatif_public"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
             try:   # the scout (hive/scout.py): new research screened every pass; 🔭 alerts for real finds
                 from hive import scout
                 from hive.relay import derive

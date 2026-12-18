@@ -43,7 +43,8 @@ def test_the_first_entities_exist_with_sealed_identities(store):
     assert {"water", "mud", "rock", "copper", "iron", "oxygen", "hydrogen", "electricity", "magnetism", "heat",
             "plants", "cells", "organisms"} == ids
     w = E.load("water", store)
-    assert w["seal"] == E.fingerprint(w) and not w["tampered"] and w["knowledge"] == []
+    assert w["seal"] == E.fingerprint(w) and not w["tampered"] and w["claims"] == []
+    assert "knowledge" not in w   # facts live in the knowledge repository (hive/whatif_knowledge.py), not here
 
 
 def test_an_entity_can_never_rewrite_its_own_identity_or_give_itself_permissions(store):
@@ -63,7 +64,7 @@ def test_a_record_changed_behind_its_back_is_flagged_and_frozen(store):
     p.write_text(json.dumps(d))
     assert E.load("water", store)["tampered"] is True
     with pytest.raises(PermissionError, match="identity check"):
-        E.evolve("water", {"knowledge": "x"}, source="s", by="b", store=store)
+        E.evolve("water", {"hypotheses": "x"}, source="s", by="b", store=store)
 
 
 def test_only_the_creator_changes_an_identity_and_it_is_recorded(store):
@@ -72,11 +73,16 @@ def test_only_the_creator_changes_an_identity_and_it_is_recorded(store):
     assert e["provenance"]["identity_changes"][0]["reason"] == "wider scope"
 
 
-def test_knowledge_evolves_only_with_a_source(store):
+def test_nothing_becomes_knowledge_without_a_proof_only_a_labelled_claim(store):
     with pytest.raises(ValueError):
-        E.evolve("water", {"knowledge": "boils at 100 C at sea level"}, source="", by="x", store=store)
-    e = E.evolve("water", {"knowledge": "boils at 100 C at sea level"}, source="textbook", by="creator", store=store)
-    assert e["knowledge"][0] == {**e["knowledge"][0], "text": "boils at 100 C at sea level", "source": "textbook"}
+        E.evolve("water", {"claims": "boils at 100 C at sea level"}, source="", by="x", store=store)
+    for field in ("knowledge", "capabilities", "limitations"):   # whoever asks, even the creator
+        with pytest.raises(PermissionError, match="proof"):
+            E.evolve("water", {field: "boils at 100 C at sea level"}, source="textbook", by="creator", store=store)
+    e = E.evolve("water", {"claims": "boils at 100 C at sea level"}, source="a model said so", by="m", store=store)
+    c = e["claims"][0]
+    assert c == {**c, "id": "c1", "field": "knowledge", "status": "unproven", "source": "a model said so"}
+    assert "CLAIMS NOT YET PROVEN" in E.system_for(e, store) and "boils at 100" in E.system_for(e, store)
 
 
 def test_a_turn_that_only_agrees_is_sent_back(store):
@@ -115,25 +121,26 @@ def test_people_submit_experiments_and_evidence_teaches_the_entities(store):
                        by="visitor-1", replicates=ai["id"], store=store)
     assert h["kind"] == "human" and h["id"] in E.experiments(store, "ai")[0]["replications"]
     with pytest.raises(ValueError, match="safety"):
-        E.submit_human("x", "how to make explosives from mud", entities_=["mud"], by="v", store=store)
+        E.submit_human("x", "how to make explosives from mud at home today", entities_=["mud"], by="v", store=store)
     E.add_evidence(ai["id"], "At 40% water it flowed 10 cm in 3 s", by="visitor-1", measurements=["40%: 3 s"],
                    store=store)
     out = E.evaluate(ai["id"], provider=chat(), store=store)
     assert {o["entity"] for o in out} == {"water", "mud"}
-    k = E.load("mud", store)["knowledge"]
-    assert k and "evidence 1 on experiment #1" in k[0]["source"] and "visitor-1" in k[0]["source"]
+    mud = E.load("mud", store)
+    c = mud["claims"][0]   # what the evidence taught is a CLAIM until a proof settles it, never a fact
+    assert c["status"] == "unproven" and "evidence 1 on experiment #1" in c["source"] and "visitor-1" in c["source"]
     assert E.evaluate(ai["id"], provider=chat(), store=store) == []        # each piece of evidence counts once
 
 
 def test_a_composite_entity_is_born_with_its_parents_recorded(store):
     m = E.combine("water", "rock", "Silt", how="rock ground fine in water", by="entities", store=store)
     assert m["provenance"]["parents"] == ["water", "rock"] and not m["tampered"]
-    assert set(m["relationships"]) == {"water", "rock"} and m["knowledge"] == []
+    assert set(m["relationships"]) == {"water", "rock"} and m["claims"] == []
 
 
 def test_entities_choose_their_own_next_investigation(store):
     first = E.next_pair(store)
     assert first and first[0] != first[1]
-    E.research(2, provider=chat(), store=store)
+    E.research(2, provider=chat(), reviewers=False, store=store)
     pairs = [tuple(sorted(x["entities"])) for x in E.experiments(store)]
     assert len(set(pairs)) == 2                                        # never the same pairing twice in a row

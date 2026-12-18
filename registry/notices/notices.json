@@ -373,5 +373,13 @@
   "summary": "Two faults found today. 1) What If's entities (Water, Mud, Copper...) forgot everything after every runner pass, because their folder was set not to be saved; each pass started over and re-proposed the same experiment. Now their world is saved with everything else and copied to Hugging Face in the hive's backup, so no progress is lost. 2) About half the runner's passes since 13 Dec ran past GitHub's 20-minute limit and were cut off, because a step waiting on a slow free AI model never gave up. Each step now has its own time limit and the last minutes are kept for saving. What stays the same: e",
   "by": "claude",
   "at": "2026-12-18T01:04:17Z"
+ },
+ {
+  "id": "N6b6dafc0",
+  "kind": "update",
+  "title": "What If has its own public page, and nothing gets on it without proof",
+  "summary": "Address: huggingface.co/spaces/Kory9366/what-if (public, free, separate from your private hive app, which is unchanged). What it means: an entity's facts now live in their own store and only get in four ways: a sourced handbook value, a calculation the hive's tested physics checks to within 1 percent (shown as a calculation, not a measurement), real results from at least two different people that two independent AI reviewers from different makers both confirm, or your approval. Anything else a model says stays an 'unproven claim' and never appears on the page. Proposed experiments appear only ",
+  "by": "claude",
+  "at": "2026-12-18T01:16:51Z"
  }
 ]

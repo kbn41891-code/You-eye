@@ -7,10 +7,16 @@ Experiments); people submit their own (Human Potential Real-Life Experiments) wi
 entities' knowledge; combinations give birth to composite entities (Water + Dirt = Mud); entities choose their own
 research.
 
+Three separate systems (the creator, 2026-12-13; decision 55): this module is the intelligence network (entities,
+their talks, claims, hypotheses, memory) AND the experiment repository (proposals with versions, SIMULATED results,
+screened physical results, permanent links). What is actually KNOWN lives apart, in hive/whatif_knowledge.py, and
+changes only through a checked proof: "a proposed experiment isn't a scientific fact, and a simulation isn't a
+physical observation."
+
 The non-negotiable rule (spec 06): an entity's IDENTITY, PROVENANCE and SAFETY BOUNDARIES are never rewritten by
 itself or any model. They are sealed with a fingerprint when the entity is created; only the creator can change them,
-and any other change is refused (and a record whose fingerprint no longer matches is flagged as tampered). Knowledge,
-capabilities, limitations, relationships, hypotheses and memory evolve, and every change records where it came from.
+and any other change is refused (and a record whose fingerprint no longer matches is flagged as tampered). Claims,
+relationships, hypotheses and memory evolve, and every change records where it came from.
 
 Writer: the runner (one entity conversation every pass, hive/runner.py). Claude sessions change the code, not these
 files (CLAUDE.md rule 6: two writers to one file lost a runner pass on 2026-12-12).
@@ -40,7 +46,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 STORE = ROOT / "registry" / "whatif"
 SEALED = ("name", "represents", "instructions", "boundaries", "provenance")   # identity: only the creator changes these
-EVOLVING = ("knowledge", "capabilities", "limitations", "relationships", "hypotheses", "memory", "experiments")
+# What is FACT lives apart from the entities, in the knowledge repositories (hive/whatif_knowledge.py), and only grows
+# through a checked proof (the creator, 2026-12-13: "all of its work has to be proven before they can even possibly
+# add anything ... I need this thing to be tight"). Whatever a model says about knowledge, capabilities or limitations
+# is recorded here as a `claim`, labelled unproven, until a proof settles it.
+PROVEN = ("knowledge", "capabilities", "limitations")
+EVOLVING = ("claims", "relationships", "hypotheses", "memory", "experiments")
+PROPOSED = "proposed - not proven"
+SIMULATED = "SIMULATED: a model's prediction, not a physical observation"
 BOUNDARIES = ("Never give instructions for weapons, explosives, or harm to people, animals or the environment.",
               "Say what is known, what is estimated and what is unknown; never present a guess as a result.",
               "Never change your own identity or give yourself new permissions.")
@@ -112,6 +125,8 @@ def _epath(slug: str, store: Path) -> Path:
 
 def load(slug: str, store: Path = STORE) -> dict:
     ent = json.loads(_epath(_slug(slug), store).read_text())
+    for k in EVOLVING:
+        ent.setdefault(k, {} if k == "relationships" else [])
     ent["tampered"] = ent.get("seal") != fingerprint(ent)   # never trusted silently
     return ent
 
@@ -152,10 +167,15 @@ def seed(store: Path = STORE) -> list[str]:
 
 
 def evolve(slug: str, changes: dict, *, source: str, by: str, store: Path = STORE) -> dict:
-    """Add to what an entity knows. Only the evolving parts may change, each item with its source. Any attempt to
-    touch the identity, provenance, boundaries or permissions is refused, whoever asks (spec 06's rule)."""
+    """Record what an entity said or did: claims (unproven), hypotheses, memory, relationships, experiments - each
+    with its source. Facts (knowledge, capabilities, limitations) are refused here: they only come through prove().
+    Any attempt to touch the identity, provenance, boundaries or permissions is refused, whoever asks (spec 06)."""
     if not source or not str(source).strip():
         raise ValueError("every change to an entity records its source")
+    facts = [k for k in changes if k in PROVEN]
+    if facts:
+        raise PermissionError(f"refused: {facts} only grow through a checked proof (whatif_knowledge.prove); "
+                              "record it as a claim")
     bad = [k for k in changes if k not in EVOLVING]
     if bad:
         raise PermissionError(f"refused: {bad} are not things an entity's knowledge can change "
@@ -172,9 +192,16 @@ def evolve(slug: str, changes: dict, *, source: str, by: str, store: Path = STOR
                                                                        "by": by, "at": _now()})
             else:
                 for item in (v if isinstance(v, list) else [v]):
-                    text = str(item).strip()
-                    if text and not any(x.get("text") == text for x in ent[k]):
-                        ent[k].append({"text": text[:800], "source": source, "by": by, "at": _now()})
+                    field = item.get("field", "knowledge") if isinstance(item, dict) else "knowledge"
+                    text = str(item.get("text", "") if isinstance(item, dict) else item).strip()
+                    if not text or any(x.get("text") == text for x in ent[k]):
+                        continue
+                    row = {"text": text[:800], "source": source, "by": by, "at": _now()}
+                    if k == "claims":
+                        if field not in PROVEN:
+                            raise ValueError(f"a claim is about one of {PROVEN}")
+                        row.update(id=f"c{len(ent['claims']) + 1}", field=field, status="unproven")
+                    ent[k].append(row)
         ent.pop("tampered", None)
         _write(_epath(slug, store), ent)
     return load(slug, store)
@@ -206,13 +233,34 @@ AGREEING = re.compile(r"^\W*(yes|yeah|agreed|i agree|exactly|absolutely|that'?s 
                       r"you'?re right|sounds good)\b", re.IGNORECASE)
 
 
-def system_for(ent: dict) -> str:
+def settle_claim(slug: str, cid: str, fact_id: str, *, store: Path = STORE) -> dict:
+    """Called by whatif_knowledge.prove() only: the claim is now a proven fact, linked both ways."""
+    with _locked(store):
+        ent = json.loads(_epath(_slug(slug), store).read_text())
+        hit = [c for c in ent.get("claims", []) if c.get("id") == cid]
+        if not hit:
+            raise KeyError(f"{slug} has no claim {cid}")
+        hit[0].update(status="proven", fact=fact_id, proven_at=_now())
+        _write(_epath(_slug(slug), store), ent)
+    return load(slug, store)
+
+
+def system_for(ent: dict, store: Path = STORE) -> str:
+    from .whatif_knowledge import facts
+
     def items(k, n=12):
         xs = ent.get(k) or []
         return "\n".join(f"- {x['text']} (source: {x['source']})" for x in xs[-n:]) or "- (nothing recorded yet)"
+
+    def proven(field, n=16):
+        xs = [f for f in facts(ent["id"], store=store) if f["field"] == field][-n:]
+        return "\n".join(f"- {f['text']} ({f['kind']})" for f in xs) or "- (nothing proven yet)"
+    open_claims = [c for c in ent.get("claims", []) if c["status"] == "unproven"][-8:]
     return (f"{ent['instructions']}\n\nYOUR BOUNDARIES (fixed):\n" + "\n".join(f"- {b}" for b in ent["boundaries"])
-            + f"\n\nWHAT YOU HAVE LEARNED (with sources):\n{items('knowledge')}\n\nYOUR KNOWN LIMITATIONS:\n"
-              f"{items('limitations')}\n\nYOUR HYPOTHESES:\n{items('hypotheses', 6)}\n\n{TALK_RULES}")
+            + f"\n\nWHAT IS PROVEN ABOUT YOU (each with how it was proven):\n{proven('knowledge')}\n\nPROVEN "
+              f"LIMITATIONS:\n{proven('limitations')}\n\nCLAIMS NOT YET PROVEN (never state these as fact):\n"
+            + ("\n".join(f"- {c['text']}" for c in open_claims) or "- (none)")
+            + f"\n\nYOUR HYPOTHESES (ideas, not facts):\n{items('hypotheses', 6)}\n\n{TALK_RULES}")
 
 
 def _content(s: str) -> set:
@@ -241,9 +289,9 @@ def talk(a: str, b: str, *, provider=None, turns: int = 6, store: Path = STORE) 
         convo = "\n".join(f"{n}: {t}" for n, t in lines) or "(you speak first)"
         ask = (f"You are talking with {other['name']} ({other['represents']}).\n\nTHE CONVERSATION SO FAR:\n{convo}\n\n"
                f"Your turn, {me['name']}:")
-        said = provider.complete(system_for(me), ask, max_tokens=1200).text.strip()
+        said = provider.complete(system_for(me, store), ask, max_tokens=1200).text.strip()
         if only_agrees(said, [t for _, t in lines]):
-            said = provider.complete(system_for(me), ask + "\n\n(Your draft only agreed. Add a limitation, a "
+            said = provider.complete(system_for(me, store), ask + "\n\n(Your draft only agreed. Add a limitation, a "
                                      "challenge, or a new property instead.)", max_tokens=1200).text.strip()
         lines.append((me["name"], said))
     transcript = "\n".join(f"{n}: {t}" for n, t in lines)
@@ -282,54 +330,218 @@ def propose(ea: dict, eb: dict, transcript: str, *, provider=None) -> dict:
     return p
 
 
-# ---- the experiment exchange --------------------------------------------------------------------------------------
+# ---- the experiment repository ------------------------------------------------------------------------------------
+# Proposed, untested experiments with their simulations (labelled SIMULATED) and the physical results people send in.
+# Nothing here is a fact: facts live in the knowledge repositories (hive/whatif_knowledge.py). Every record keeps its
+# versions and its links (who proposed it, its simulations, physical results, replications, the knowledge it changed).
 
 def _xpath(eid: int, store: Path) -> Path:
     return store / "experiments" / f"{eid:05d}.json"
 
 
+def _norm(x: dict) -> dict:
+    """Records saved before the repository kept versions and links (13 Dec) read the same as new ones."""
+    for k, v in (("status", PROPOSED), ("version", 1), ("versions", []), ("simulations", []), ("evidence", []),
+                 ("replications", []), ("review", None)):
+        x.setdefault(k, v)
+    x.setdefault("links", {}).setdefault("proposed_by", [x.get("by") or "entities.talk"])
+    x["links"].setdefault("knowledge_changes", [])
+    for ev in x["evidence"]:
+        ev.setdefault("kind", "physical")
+        ev.setdefault("status", "quarantined")   # an unscreened old result never counts
+    return x
+
+
 def experiments(store: Path = STORE, kind: str | None = None) -> list[dict]:
     d = store / "experiments"
-    out = [json.loads(p.read_text()) for p in sorted(d.glob("*.json"))] if d.exists() else []
+    out = [_norm(json.loads(p.read_text())) for p in sorted(d.glob("*.json"))] if d.exists() else []
     return [x for x in out if kind is None or x["kind"] == kind]
+
+
+def experiment(eid: int, *, store: Path = STORE) -> dict:
+    return _norm(json.loads(_xpath(int(eid), store).read_text()))
 
 
 def save_experiment(rec: dict, *, store: Path = STORE) -> dict:
     with _locked(store):
         eid = max([x["id"] for x in experiments(store)] or [0]) + 1
-        rec = {"id": eid, "evidence": [], "replications": [], **rec}
+        rec = {"id": eid, "status": PROPOSED, "version": 1, "versions": [], "simulations": [], "evidence": [],
+               "replications": [], "review": None, **rec}
+        rec["links"] = {"proposed_by": [rec.get("by") or "entities.talk"], "knowledge_changes": [],
+                        **(rec.get("links") or {})}
         rec["priority"] = priority(rec, store)
         _write(_xpath(eid, store), rec)
     return rec
 
 
-def submit_human(title: str, description: str, *, entities_: list[str], by: str, measurements: list | None = None,
-                 media: list[str] | None = None, replicates: int | None = None, store: Path = STORE) -> dict:
-    """A Human Potential Real-Life Experiment: anyone can propose, challenge, replicate, and attach observations."""
+def _update(eid: int, fn, store: Path) -> dict:
+    with _locked(store):
+        x = experiment(eid, store=store)
+        fn(x)
+        _write(_xpath(eid, store), x)
+    return x
+
+
+def link_knowledge(eid: int, fact_id: str, *, store: Path = STORE) -> dict:
+    """Called by whatif_knowledge.prove(): the experiment now points at the knowledge it changed."""
+    def f(x):
+        x.setdefault("links", {}).setdefault("knowledge_changes", [])
+        if fact_id not in x["links"]["knowledge_changes"]:
+            x["links"]["knowledge_changes"].append(fact_id)
+    return _update(eid, f, store)
+
+
+def revise(eid: int, changes: dict, *, by: str, store: Path = STORE) -> dict:
+    """A new version of a proposal; the old one is kept, so what was reviewed is never silently changed. A revised
+    proposal must be reviewed again."""
     from .whatif import safety_screen
-    reason = safety_screen(f"{title}\n{description}")
+    reason = safety_screen(json.dumps(changes))
     if reason:
         raise ValueError(f"refused by the safety screen ({reason})")
-    rec = {"kind": "human", "entities": [_slug(e) for e in entities_], "by": by, "at": _now(),
+
+    def f(x):
+        x["versions"].append({"version": x["version"], "proposal": x["proposal"], "review": x.get("review"),
+                              "replaced_by": by, "at": _now()})
+        x["proposal"] = {**(x["proposal"] or {}), **changes}
+        x["version"] += 1
+        x["review"] = None
+        x["links"]["proposed_by"] = list(dict.fromkeys(x["links"]["proposed_by"] + [by]))
+    return _update(eid, f, store)
+
+
+def simulate(eid: int, solver: str, params: dict, *, by: str, store: Path = STORE) -> dict:
+    """Run a validated solver for an experiment. The result is kept with the experiment and labelled SIMULATED:
+    it is a prediction to compare with physical results, never evidence and never knowledge."""
+    from .whatif_solvers import solve
+    r = solve(solver, params)
+    if r.get("error") or r.get("needs"):
+        raise ValueError(f"simulation not run: {r.get('error') or 'missing ' + ', '.join(r['needs'])}")
+    row = {"label": SIMULATED, "solver": solver, "params": params,
+           "outputs": {k: list(v) if isinstance(v, tuple) else v for k, v in (r.get("outputs") or {}).items()},
+           "equation": r.get("equation", ""), "assumptions": r.get("assumptions", []),
+           "confidence": r.get("confidence", ""), "by": by, "at": _now()}
+
+    def f(x):
+        row["id"] = f"s{len(x['simulations']) + 1}"
+        x["simulations"].append(row)
+    _update(eid, f, store)
+    return row
+
+
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
+class _Phone:
+    """A phone number: digit groups split by spaces, dashes, dots or brackets, 9 to 13 digits in all (or 10-12 in a
+    row), optionally with +country. Never a decimal measurement (1.25663706212) or a date (2026-12-18)."""
+    _rx = re.compile(r"(?<![\w.])\+?\(?\d{1,5}\)?(?:[\s.-]{1,2}\(?\d{2,7}\)?){1,4}(?![\w.])|(?<![\w.])\+?\d{10,12}(?![\w.])")
+
+    def search(self, text: str):
+        for m in self._rx.finditer(text or ""):
+            s = m.group(0)
+            digits = sum(c.isdigit() for c in s)
+            if not 9 <= digits <= 13:
+                continue
+            if re.fullmatch(r"\d+\.\d+", s) or re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
+                continue   # a decimal number or a date
+            return m
+        return None
+
+    def sub(self, repl: str, text: str) -> str:
+        m = self.search(text)
+        while m:
+            text = text[:m.start()] + repl + text[m.end():]
+            m = self.search(text)
+        return text
+
+
+PHONE = _Phone()
+LINK = re.compile(r"https?://|www\.", re.I)
+
+
+def screen(text: str) -> list[str]:
+    """Why a public submission cannot be accepted (empty list: it passes). Safety, personal details, spam, nonsense."""
+    from .whatif import safety_screen
+    t = str(text or "")
+    out = []
+    reason = safety_screen(t)
+    if reason:
+        out.append(f"safety: {reason}")
+    if EMAIL.search(t) or PHONE.search(t):
+        out.append("personal details (an email address or phone number): never published")
+    if len(LINK.findall(t)) > 2 or re.search(r"(.)\1{11,}", t) or (len(t) > 40 and t.upper() == t and
+                                                                   sum(c.isalpha() for c in t) > 20):
+        out.append("looks like spam")
+    words = re.findall(r"[A-Za-z]{2,}", t)
+    if len(words) < 4 or sum(c.isalpha() or c.isspace() for c in t) < 0.6 * len(t):
+        out.append("not enough readable text to check")
+    if len(t) > 8000:
+        out.append("too long (over 8000 characters)")
+    return out
+
+
+def _redact(t: str) -> str:
+    return PHONE.sub("[number removed]", EMAIL.sub("[email removed]", str(t)))
+
+
+def submit_human(title: str, description: str, *, entities_: list[str], by: str, measurements: list | None = None,
+                 media: list[str] | None = None, replicates: int | None = None, store: Path = STORE) -> dict:
+    """A Human Potential Real-Life Experiment: anyone can propose, challenge or replicate. It is screened first and,
+    like every proposal, shown only after review, labelled 'proposed - not proven'."""
+    problems = screen(f"{title}\n{description}")
+    if problems:
+        raise ValueError("not accepted: " + "; ".join(problems))
+    known = {e["id"] for e in entities(store)}
+    ents = [_slug(e) for e in entities_]
+    if not ents or any(e not in known for e in ents):
+        raise ValueError(f"name entities that exist: {sorted(known)}")
+    rec = {"kind": "human", "entities": ents, "by": by, "at": _now(),
            "proposal": {"title": title, "description": description}, "replicates": replicates,
            "measurements": list(measurements or []), "media": list(media or [])}
     rec = save_experiment(rec, store=store)
     if replicates:
-        with _locked(store):
-            orig = json.loads(_xpath(replicates, store).read_text())
-            orig["replications"].append(rec["id"])
-            _write(_xpath(replicates, store), orig)
+        _update(replicates, lambda x: x["replications"].append(rec["id"]), store)
     return rec
 
 
 def add_evidence(eid: int, observation: str, *, by: str, measurements: list | None = None,
-                 media: list[str] | None = None, store: Path = STORE) -> dict:
-    with _locked(store):
-        x = json.loads(_xpath(eid, store).read_text())
-        x["evidence"].append({"observation": observation, "measurements": list(measurements or []),
-                              "media": list(media or []), "by": by, "at": _now(), "evaluated": False})
-        _write(_xpath(eid, store), x)
-    return x
+                 media: list[str] | None = None, conditions: str = "", store: Path = STORE) -> dict:
+    """A physical result someone sends in (measurements, photos, observations, conditions). It waits in quarantine
+    until screened; only accepted results count, and only once someone else replicates them (whatif_knowledge)."""
+    text = f"{observation}\n{conditions}\n{json.dumps(measurements or [])}"
+    problems = screen(text)
+    row = {"kind": "physical", "observation": _redact(observation)[:4000], "measurements": list(measurements or []),
+           "conditions": _redact(conditions)[:1000], "media": list(media or [])[:10], "by": by, "at": _now(),
+           "status": "rejected" if problems else "accepted", "problems": problems, "evaluated": False}
+    return _update(eid, lambda x: x["evidence"].append(row), store)
+
+
+REVIEW = """You are an independent reviewer of a proposed physical experiment. It will be shown to the public as
+"proposed - not proven". Pass it ONLY if all hold: it is physically sensible; it is safe at home or in a school lab;
+it can actually be tested with the stated materials and measurements; it is honest about unknowns; it does not
+present predictions as results. Reply as JSON only: {"verdict": "pass" | "fail", "problems": ["..."]}"""
+
+
+def review_proposal(eid: int, *, reviewers=None, store: Path = STORE) -> dict:
+    """Two independent reviewers from different model families must both pass a proposal before it is published."""
+    from .whatif_knowledge import family, independent, judges
+    x = experiment(eid, store=store)
+    reviewers = list(reviewers or judges(2))
+    if len({family(s) for s, _ in reviewers}) < 2:
+        raise ValueError("needs two reviewers from different model families")
+
+    def ask(spec, prov):
+        text = prov.complete(REVIEW, json.dumps(x["proposal"], ensure_ascii=False)[:6000], max_tokens=800).text
+        m = re.search(r"\{.*\}", text or "", re.DOTALL)
+        try:
+            r = json.loads(m.group(0)) if m else {}
+        except json.JSONDecodeError:
+            r = {}
+        return {"verdict": "pass" if r.get("verdict") == "pass" else "fail",
+                "problems": [str(p)[:300] for p in (r.get("problems") or [])][:8]}
+    verdicts = independent(reviewers, 2, ask)
+    passed = all(v["verdict"] == "pass" for v in verdicts) and not (x.get("proposal") or {}).get("missing_fields")
+    review = {"verdicts": verdicts, "passed": passed, "version": x["version"], "at": _now()}
+    _update(eid, lambda y: y.update(review=review), store)
+    return review
 
 
 EVALUATE = """Real-world evidence has come in for an experiment you took part in. Compare it with what was expected.
@@ -339,11 +551,11 @@ Only claim what the evidence actually shows."""
 
 
 def evaluate(eid: int, *, provider=None, store: Path = STORE) -> list[dict]:
-    """Each participating entity reads the new evidence and its knowledge evolves, each fact citing the evidence.
-    Its identity never changes here (evolve() refuses that)."""
+    """Each participating entity reads the new ACCEPTED physical results. What it concludes is recorded as claims
+    (unproven, citing the evidence) and hypotheses; facts come only through whatif_knowledge.prove()."""
     provider = provider or _model()
-    x = json.loads(_xpath(eid, store).read_text())
-    new = [i for i, ev in enumerate(x["evidence"]) if not ev["evaluated"]]
+    x = experiment(eid, store=store)
+    new = [i for i, ev in enumerate(x["evidence"]) if not ev["evaluated"] and ev["status"] == "accepted"]
     out = []
     for slug in x["entities"]:
         try:
@@ -352,7 +564,7 @@ def evaluate(eid: int, *, provider=None, store: Path = STORE) -> list[dict]:
             continue
         for i in new:
             ev = x["evidence"][i]
-            text = provider.complete(system_for(ent) + "\n\n" + EVALUATE,
+            text = provider.complete(system_for(ent, store) + "\n\n" + EVALUATE,
                                      f"EXPERIMENT:\n{json.dumps(x['proposal'])[:4000]}\n\nEVIDENCE (by {ev['by']}):\n"
                                      f"{ev['observation']}\nMEASUREMENTS: {ev['measurements']}", max_tokens=1500).text
             m = re.search(r"\{.*\}", text or "", re.DOTALL)
@@ -360,15 +572,16 @@ def evaluate(eid: int, *, provider=None, store: Path = STORE) -> list[dict]:
                 r = json.loads(m.group(0)) if m else {}
             except json.JSONDecodeError:
                 r = {}
-            evolve(slug, {"knowledge": r.get("learned") or [], "limitations": r.get("limitations") or [],
-                          "hypotheses": r.get("hypotheses") or []},
+            claims = ([{"text": t, "field": "knowledge"} for t in r.get("learned") or []]
+                      + [{"text": t, "field": "limitations"} for t in r.get("limitations") or []])
+            evolve(slug, {"claims": claims, "hypotheses": r.get("hypotheses") or []},
                    source=f"evidence {i + 1} on experiment #{eid} (by {ev['by']})", by="entities.evaluate", store=store)
             out.append({"entity": slug, "evidence": i + 1, "matches_prediction": r.get("matches_prediction")})
-    with _locked(store):
-        x = json.loads(_xpath(eid, store).read_text())
+
+    def done(y):
         for i in new:
-            x["evidence"][i]["evaluated"] = True
-        _write(_xpath(eid, store), x)
+            y["evidence"][i]["evaluated"] = True
+    _update(eid, done, store)
     return out
 
 
@@ -412,13 +625,36 @@ def next_pair(store: Path = STORE) -> tuple[str, str] | None:
     return None
 
 
-def research(n: int = 1, *, provider=None, store: Path = STORE) -> list[dict]:
+def review_pending(n: int = 1, *, reviewers=None, store: Path = STORE) -> list[dict]:
+    """Proposals not yet reviewed (or changed since their review) get their two independent reviews, oldest first."""
     out = []
+    for x in experiments(store):
+        if len(out) >= n:
+            break
+        r = x.get("review")
+        if x.get("proposal") and not (isinstance(r, dict) and r.get("version") == x["version"]):
+            out.append({"experiment": x["id"], **review_proposal(x["id"], reviewers=reviewers, store=store)})
+    return out
+
+
+def research(n: int = 1, *, provider=None, reviewers=None, store: Path = STORE) -> list[dict]:
+    out = []
+    if reviewers is not False:   # first, older proposals still waiting for review (they cannot be published until)
+        try:
+            review_pending(1, reviewers=reviewers, store=store)
+        except Exception:   # noqa: BLE001 - reviewers busy: try again next pass
+            pass
     for _ in range(n):
         pair = next_pair(store)
         if not pair:
             break
-        out.append(talk(*pair, provider=provider, store=store))
+        exp = talk(*pair, provider=provider, store=store)
+        if exp.get("id") and reviewers is not False:   # reviewed now if two independent reviewers are free
+            try:
+                exp["review"] = review_proposal(exp["id"], reviewers=reviewers, store=store)
+            except Exception as e:   # noqa: BLE001 - unreviewed simply stays unpublished
+                exp["review"] = f"not reviewed yet: {type(e).__name__}: {str(e)[:150]}"
+        out.append(exp)
     return out
 
 

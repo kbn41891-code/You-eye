@@ -82,6 +82,14 @@ W3. **What If as three separate systems, every result traceable (creator, 2026-1
    isn't a scientific fact, and a simulation isn't a physical observation." Honest answer owed on "all known
    properties": today an entity holds only what is in its record (a handful of facts), not every known property; a
    person playing an element must have each claimed fact checked before it is added (W2's proof gate).
+   **Status 2026-12-18: the three systems are built** (`hive/whatif_knowledge.py`, `hive/entities.py`; decision 55,
+   37 tests). Knowledge lives apart from the entities and changes only through a checked proof; experiments keep
+   versions, SIMULATED results and screened physical results; every fact keeps its permanent links. Honest gap on
+   "all known properties": Water has 5 sourced handbook values, Copper 9, Oxygen 1, the other ten entities none yet.
+   NEXT: import more sourced properties (e.g. PubChem/NIST, each value with its source) so every entity starts with
+   what is already known; "be the element" sign-in where a person's claimed facts each go through the gate.
+   Fixed the same day: the entity world was never saved (its folder was excluded from saving, so every runner pass
+   started from nothing); it is now saved and copied to Hugging Face with the hive's backup.
 
 W2. **What If public page, and NOTHING added without proof (creator, 2026-12-13).** "Yes I would like you to set up
    the address for the public on its own Hugging Face thing but I would also like all of its work to have to be
@@ -92,6 +100,10 @@ W2. **What If public page, and NOTHING added without proof (creator, 2026-12-13)
    after independent review, labelled "proposed, not proven". Public submissions wait in quarantine (safety, personal
    details, spam, nonsense checks) and count as evidence only when replicated. The deploy refuses to publish anything
    unproven, any key, or any personal detail.
+   **Status 2026-12-18: gate and page built and tested; page published** (`hive/whatif_public.py`; Space `what-if`,
+   public, free account checked). Proposals reviewed by two exam-proven reviewers of different makers; the runner
+   reviews one waiting proposal and republishes the page whenever it changes. NEXT: public submissions (planned via
+   the Space's Community tab, pulled into quarantine by the runner); until then the page says submissions are not open.
 
 W1. **What If becomes an open ecosystem of entity AIs (creator, 2026-12-13; full text: `specs/06-whatif-entity-ecosystem.md`).**
    Queued after the council-seat work (rule 9). Independent, persistent entity AIs (Water, Mud, Rock, Copper, Iron,
