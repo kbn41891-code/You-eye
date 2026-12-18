@@ -365,5 +365,13 @@
   "summary": "Your vision says anyone can use What If without paying. My recommendation: a separate PUBLIC free Hugging Face page (your private hive app stays private and untouched). Visitors could browse the entities and experiments and send their own experiment ideas and measurements; nothing there can charge you, and no keys or personal details go on it. Reply 'yes public page' in the chat to go ahead, or name another free host.",
   "by": "claude",
   "at": "2026-12-13T16:17:16Z"
+ },
+ {
+  "id": "Ne27618a5",
+  "kind": "problem",
+  "title": "Hive runner was losing work - fixed",
+  "summary": "Two faults found today. 1) What If's entities (Water, Mud, Copper...) forgot everything after every runner pass, because their folder was set not to be saved; each pass started over and re-proposed the same experiment. Now their world is saved with everything else and copied to Hugging Face in the hive's backup, so no progress is lost. 2) About half the runner's passes since 13 Dec ran past GitHub's 20-minute limit and were cut off, because a step waiting on a slow free AI model never gave up. Each step now has its own time limit and the last minutes are kept for saving. What stays the same: e",
+  "by": "claude",
+  "at": "2026-12-18T01:04:17Z"
  }
 ]

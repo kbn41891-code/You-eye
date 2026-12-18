@@ -1,4 +1,8 @@
-# What-If run records are reproducible, per-query outputs — kept locally, not in git.
-*.json
-*.md
+# What-If run records (one per question, top level only) are reproducible outputs: kept locally, not in git.
+# The entity world below them (entities/, experiments/, knowledge/) IS saved: it is the hive's progress
+# (creator, 2026-12-13: "everything backed up ... so no progress is lost"). It reaches Hugging Face in the
+# runner's repository backup.
+/*.json
+/*.md
 !.gitignore
+*.tmp

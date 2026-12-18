@@ -91,8 +91,21 @@ def _http(method: str, url: str, data: bytes | None = None, headers: dict | None
     raise RuntimeError("unreachable")
 
 
+def header_value(v) -> str:
+    """HTTP headers carry only Latin-1; a title with an emoji (the scout's 🔭) crashed every scout step from 13 to 17
+    Dec 2026 and no discovery alert was sent. ntfy reads RFC 2047 encoded headers, so encode those few."""
+    v = str(v)
+    try:
+        v.encode("latin-1")
+        return v
+    except UnicodeEncodeError:
+        import base64
+        return "=?UTF-8?B?" + base64.b64encode(v.encode()).decode() + "?="
+
+
 def publish(topic: str, body: str, headers: dict | None = None):
-    _http("POST", f"{RELAY}/{topic}", body.encode(), {"Content-Type": "text/plain", **(headers or {})})
+    _http("POST", f"{RELAY}/{topic}", body.encode(),
+          {"Content-Type": "text/plain", **{k: header_value(v) for k, v in (headers or {}).items()}})
 
 
 def poll(topic: str, since: str = "15m") -> list[dict]:

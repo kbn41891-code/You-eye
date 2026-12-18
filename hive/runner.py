@@ -27,8 +27,11 @@ the hive's own work and leaves it `awaiting_approval`.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
+import signal
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -37,6 +40,37 @@ USAGE = ROOT / "registry" / "runner" / "usage.json"
 LOCK_KEY = "locks/writer.json"
 BUDGET_MINUTES = 1250          # of the 2,000 free minutes a month for private repositories (about 250 left for the backup guard)
 RUN_COST_MINUTES = 20          # the workflow's timeout: the most one run can use
+SAVE_RESERVE_S = 240           # kept free at the end of a pass for the parts that SAVE (memory, inbox, code copy, backup)
+
+
+class OutOfTime(Exception):
+    """A step ran into the time this pass can give it. Between 13 and 17 Dec 2026 half the passes were cut off by
+    GitHub's 20-minute limit while an optional step waited on a slow free model; the steps after it never ran."""
+
+
+@contextlib.contextmanager
+def time_limit(seconds: float, what: str = "this step"):
+    """Stop the step inside after `seconds` (raises OutOfTime, which the step's own `except` records), so a slow model
+    can never cost the rest of the pass. Main thread only (signals); elsewhere it only refuses a step with no time."""
+    if seconds <= 0:
+        raise OutOfTime(f"skipped: no time left in this pass for {what}")
+    if threading.current_thread() is not threading.main_thread() or not hasattr(signal, "SIGALRM"):
+        yield
+        return
+    def _stop(*_):
+        raise OutOfTime(f"stopped after {seconds:.0f}s: out of time in this pass for {what}")
+    old = signal.signal(signal.SIGALRM, _stop)
+    signal.setitimer(signal.ITIMER_REAL, seconds)
+    try:
+        yield
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, old)
+
+
+def _say(t0: float, what: str) -> None:
+    """One progress line per step in the workflow log, so a slow step is visible (the log was empty for 20 minutes)."""
+    print(f"[runner +{time.time() - t0:5.0f}s] {what}", file=sys.stderr, flush=True)
 
 
 class Busy(RuntimeError):
@@ -213,7 +247,12 @@ def once(minutes: float = 15, *, holder: str = "github-actions", root: Path = RO
         rep["outcome"] = f"skipped: {e}"
         record_minutes((time.time() - t0) / 60, rep["outcome"])
         return rep
+    def left(cap: float | None = None) -> float:   # seconds an optional step may use, keeping the save reserve
+        s = minutes * 60 - (time.time() - t0) - SAVE_RESERVE_S
+        return min(s, cap) if cap is not None else s
+
     try:
+        _say(t0, "restore")
         rep["restored"] = restore_all(root)
         from hive import resources, work
         from memory.ledger import default_ledger
@@ -244,7 +283,9 @@ def once(minutes: float = 15, *, holder: str = "github-actions", root: Path = RO
             except Exception as e:   # noqa: BLE001
                 rep["referrals"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
             try:   # one bad task must not stop the pass (13 Dec 2026: a lost ledger entry stopped every pass)
-                done = work.run(ledger=led, max_tasks=8, max_seconds=max(60, minutes * 60 - (time.time() - t0) - 300))
+                _say(t0, "work")
+                with time_limit(left() + 60, "work tasks"):   # its own deadline stops it first; this is the backstop
+                    done = work.run(ledger=led, max_tasks=8, max_seconds=max(60, minutes * 60 - (time.time() - t0) - 300))
                 rep["work"] = [{"id": t["id"], "state": t["state"]} for t in done]
             except Exception as e:   # noqa: BLE001
                 done, rep["work"] = [], f"failed: {type(e).__name__}: {str(e)[:200]}"
@@ -256,53 +297,66 @@ def once(minutes: float = 15, *, holder: str = "github-actions", root: Path = RO
             try:   # once a day the two teachers (hive/teachers.py) give every member lessons in its weakest areas
                 from hive import teachers
                 if teachers.lessons_due():
-                    rep["lessons"] = teachers.daily_lessons(
-                        deadline_s=max(60, min(360, minutes * 60 - (time.time() - t0) - 120)))
+                    _say(t0, "lessons")
+                    with time_limit(left(420), "lessons"):
+                        rep["lessons"] = teachers.daily_lessons(deadline_s=max(30, min(360, left() - 30)))
             except Exception as e:   # noqa: BLE001
                 rep["lessons"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
             try:   # the two compute coordinators: what computing is left, and once a day what to do better
                 from hive import dispatch
-                rep["compute"] = dispatch.daily_review()
-                retest = dispatch.retest_if_due(ledger=led)   # weekly: coordinators keep the job only by passing
+                _say(t0, "compute coordinators")
+                with time_limit(left(300), "the compute coordinators"):
+                    rep["compute"] = dispatch.daily_review()
+                    retest = dispatch.retest_if_due(ledger=led)   # weekly: coordinators keep the job only by passing
                 if retest:
                     rep["coordinators"] = retest["coordinators"]
             except Exception as e:   # noqa: BLE001
                 rep["compute"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
             try:   # the AI lab (hive/lab.py): collect a finished Kaggle trial job or start the next one; never waits
                 from hive import lab
-                rep["lab"] = lab.step()
+                _say(t0, "AI lab")
+                with time_limit(left(180), "the AI lab"):
+                    rep["lab"] = lab.step()
             except Exception as e:   # noqa: BLE001
                 rep["lab"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
             try:   # Manus on its own (hive/manus_duty.py): weekly independent audit, reviews with verified checkers
                 from hive import manus_duty
-                rep["manus_duty"] = manus_duty.step(   # its checker test gets only the time this pass has left
-                    ledger=led, qualify_seconds=min(manus_duty.QUALIFY_SECONDS, minutes * 60 - (time.time() - t0) - 180))
+                _say(t0, "Manus")
+                with time_limit(left(), "Manus"):
+                    rep["manus_duty"] = manus_duty.step(   # its checker test gets only the time this pass has left
+                        ledger=led, qualify_seconds=min(manus_duty.QUALIFY_SECONDS, left() - 30))
             except Exception as e:   # noqa: BLE001
                 rep["manus_duty"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
             rep["council_cases"] = {}   # the council's review of the creator's questions (hive/council_cases.py)
             for part in ("seat", "manus", "notified"):   # separately: one failure must not hold back the others
                 try:
                     from hive import council_cases
-                    rep["council_cases"][part] = {"seat": council_cases.seat_step, "manus": council_cases.manus_step,
-                                                  "notified": lambda l: council_cases.notify(l, owner="hive")}[part](led)
+                    _say(t0, f"council cases: {part}")
+                    with time_limit(left(240), f"council cases ({part})"):
+                        rep["council_cases"][part] = {"seat": council_cases.seat_step, "manus": council_cases.manus_step,
+                                                      "notified": lambda l: council_cases.notify(l, owner="hive")}[part](led)
                 except Exception as e:   # noqa: BLE001
                     rep["council_cases"][part] = f"failed: {type(e).__name__}: {str(e)[:200]}"
             try:   # What If's entity world (hive/entities.py, spec 06): entities pick their own next investigation
                 from hive import entities
-                entities.seed()
-                rep["entities"] = [{"experiment": x.get("id"), "entities": x["entities"],
-                                    "title": (x.get("proposal") or {}).get("title") or x.get("refused")}
-                                   for x in entities.research(1)]
+                _say(t0, "What If entities")
+                with time_limit(left(240), "What If's entities"):
+                    entities.seed()
+                    rep["entities"] = [{"experiment": x.get("id"), "entities": x["entities"],
+                                        "title": (x.get("proposal") or {}).get("title") or x.get("refused")}
+                                       for x in entities.research(1)]
             except Exception as e:   # noqa: BLE001 - one free model being busy must not stop the pass
                 rep["entities"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
             try:   # the scout (hive/scout.py): new research screened every pass; 🔭 alerts for real finds
                 from hive import scout
                 from hive.relay import derive
-                rep["scout"] = scout.step(
-                    deadline_s=max(30, min(240, minutes * 60 - (time.time() - t0) - 180)),
-                    notify_topic=derive(secret)["notify"] if secret else None)
+                _say(t0, "scout")
+                with time_limit(left(270), "the scout"):
+                    rep["scout"] = scout.step(deadline_s=max(30, min(240, left() - 30)),
+                                              notify_topic=derive(secret)["notify"] if secret else None)
             except Exception as e:   # noqa: BLE001
                 rep["scout"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
+            _say(t0, "health, notices, memory, inbox, code copy, backup (the saving part)")
             try:   # the hive audits itself (hive/health.py) and the phone hears about it (hive/notices.py)
                 from hive import health, notices
                 rep["health"] = health.run(led, rep.get("probe"), rep["lab"] if isinstance(rep.get("lab"), dict) else None)

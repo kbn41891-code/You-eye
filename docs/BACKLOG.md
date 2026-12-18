@@ -5,7 +5,7 @@ updates it at the end** (CLAUDE.md rule 7). When you finish something here, move
 the date and the commit/version. When the creator asks for something new, add it here in the same session —
 before you start, so it can't be dropped. Plain words; this is for the creator.
 
-_Last updated: 2026-12-13 by Claude._
+_Last updated: 2026-12-18 by Claude._
 
 ## THE HIVE DESIGN — the creator's spec, 2026-12-13 (build ALL of this; it outranks the list below)
 
@@ -66,6 +66,32 @@ checked it.
   problem notice. Harvest every work task, debate and verified outcome into the apprentice's training set on HF.
 
 ## Open — in rough priority order
+
+W3. **What If as three separate systems, every result traceable (creator, 2026-12-13, after W2).** Asked:
+   "The system is taking into consideration all known properties of said materials or organisms right"; "everything's
+   being backed up to hugging face ... so no progress is lost"; "one person can log in claiming to be that element ...
+   knowing every fact about it and every reaction it has in combination with any other organism or material and then
+   it posts up and is tested to be complete and factual"; and the pasted architecture: (1) an **intelligence
+   network** (entities, human and AI teams, collaboration; it does not hold all science), (2) an **experiment
+   repository** (proposed, untested experiments: hypotheses, simulation set-ups, predicted outcomes, versions,
+   reasoning), (3) **independent knowledge repositories** (the science itself, changed ONLY when experimental results
+   arrive). Flow: team proposes -> saved in the experiment repository -> AI simulation, labelled "simulated" -> a human
+   does it physically -> measurements, photos, observations, conditions submitted -> knowledge repositories evaluated
+   and updated -> the network gets the update. A permanent link joins proposal, simulation, physical results,
+   independent replications, the knowledge changes, and the people and AI teams responsible. "A proposed experiment
+   isn't a scientific fact, and a simulation isn't a physical observation." Honest answer owed on "all known
+   properties": today an entity holds only what is in its record (a handful of facts), not every known property; a
+   person playing an element must have each claimed fact checked before it is added (W2's proof gate).
+
+W2. **What If public page, and NOTHING added without proof (creator, 2026-12-13).** "Yes I would like you to set up
+   the address for the public on its own Hugging Face thing but I would also like all of its work to have to be
+   proven before they can even possibly add anything ... I need this thing to be tight." Its own public Hugging Face
+   page (the private hive app untouched). Every entity fact, every published proposal and every public submission
+   passes a proof gate first: an entity's knowledge only grows from computed results (validated solvers), independent
+   replication, or the creator's approval; everything else stays a labelled, unproven claim. Proposals are shown only
+   after independent review, labelled "proposed, not proven". Public submissions wait in quarantine (safety, personal
+   details, spam, nonsense checks) and count as evidence only when replicated. The deploy refuses to publish anything
+   unproven, any key, or any personal detail.
 
 W1. **What If becomes an open ecosystem of entity AIs (creator, 2026-12-13; full text: `specs/06-whatif-entity-ecosystem.md`).**
    Queued after the council-seat work (rule 9). Independent, persistent entity AIs (Water, Mud, Rock, Copper, Iron,
