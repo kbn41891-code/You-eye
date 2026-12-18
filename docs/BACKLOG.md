@@ -223,6 +223,11 @@ W1. **What If becomes an open ecosystem of entity AIs (creator, 2026-12-13; full
 
 ## Recently done (keep short; prune older than ~2 weeks)
 
+- 2026-12-18 — **Hive passes no longer waste their time.** Reloading memory from the Hugging Face backup took
+  3-9 of each pass's 20 minutes (it downloaded all ~245 old backup indexes); now 6-12 seconds, so What If, the
+  scout and Manus get their turn again. A free model that has used its daily allowance is now skipped at once
+  instead of waited on (What If's entity talks: stuck for 4 minutes, now 24 seconds). The What If privacy check
+  no longer mistakes big numbers or book ISBNs for phone numbers.
 - 2026-12-13 — **Readiness % honesty fix (Manus audit E).** The home number now measures only the members that
   actually answer the question (was a 23-agent roster average that read ~100% while 5 debated; now ~80% and it
   drops when a picked member is down). Formula shown on tap. `hive/liveness.combined`; new tests.
