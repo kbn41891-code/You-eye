@@ -18,6 +18,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-78](2026-12-17/work-0078-continuity-risk-automated-detection-auto-remedia.md) | Continuity Risk Automated Detection & Auto‑Remediation Dashboard |
 | checker | [work-77](2026-12-17/work-0077-daily-automated-backup-restoration-validation.md) | Daily Automated Backup Restoration Validation |
 | checker | [work-76](2026-12-17/work-0076-self-healing-continuity-risk-detector-remediator.md) | Self‑Healing Continuity Risk Detector & Remediator |
 | checker | [work-75](2026-12-17/work-0075-continuity-risk-remediation-implementation-verif.md) | Continuity Risk Remediation Implementation & Verification |
@@ -101,6 +102,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-78](2026-12-17/work-0078-continuity-risk-automated-detection-auto-remedia.md) | Continuity Risk Automated Detection & Auto‑Remediation Dashboard |
 | checker | [work-77](2026-12-17/work-0077-daily-automated-backup-restoration-validation.md) | Daily Automated Backup Restoration Validation |
 | wrote the final version | [work-77](2026-12-17/work-0077-daily-automated-backup-restoration-validation.md) | Daily Automated Backup Restoration Validation |
 | checker | [work-76](2026-12-17/work-0076-self-healing-continuity-risk-detector-remediator.md) | Self‑Healing Continuity Risk Detector & Remediator |
@@ -185,6 +187,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| open_floor | [work-78](2026-12-17/work-0078-continuity-risk-automated-detection-auto-remedia.md) | Continuity Risk Automated Detection & Auto‑Remediation Dashboard |
 | open_floor | [work-76](2026-12-17/work-0076-self-healing-continuity-risk-detector-remediator.md) | Self‑Healing Continuity Risk Detector & Remediator |
 | open_floor | [work-75](2026-12-17/work-0075-continuity-risk-remediation-implementation-verif.md) | Continuity Risk Remediation Implementation & Verification |
 | open_floor | [work-71](2026-12-16/work-0071-continuity-risk-root-cause-diagnosis-remediation.md) | Continuity Risk Root-Cause Diagnosis & Remediation Protocol |
@@ -343,6 +346,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-79](2026-12-18/work-0079-self-hosted-ci-runner-pool-with-auto-scaling-on.md) | Self‑Hosted CI Runner Pool with Auto‑Scaling on Free Compute |
+| author (individual) | [work-79](2026-12-18/work-0079-self-hosted-ci-runner-pool-with-auto-scaling-on.md) | Self‑Hosted CI Runner Pool with Auto‑Scaling on Free Compute |
 | worker (individual) | [work-78](2026-12-17/work-0078-continuity-risk-automated-detection-auto-remedia.md) | Continuity Risk Automated Detection & Auto‑Remediation Dashboard |
 | author (individual) | [work-78](2026-12-17/work-0078-continuity-risk-automated-detection-auto-remedia.md) | Continuity Risk Automated Detection & Auto‑Remediation Dashboard |
 | worker (individual) | [work-77](2026-12-17/work-0077-daily-automated-backup-restoration-validation.md) | Daily Automated Backup Restoration Validation |
@@ -437,6 +442,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-78](2026-12-17/work-0078-continuity-risk-automated-detection-auto-remedia.md) | Continuity Risk Automated Detection & Auto‑Remediation Dashboard |
+| wrote the final version | [work-78](2026-12-17/work-0078-continuity-risk-automated-detection-auto-remedia.md) | Continuity Risk Automated Detection & Auto‑Remediation Dashboard |
 | open_floor | [work-77](2026-12-17/work-0077-daily-automated-backup-restoration-validation.md) | Daily Automated Backup Restoration Validation |
 | checker | [work-76](2026-12-17/work-0076-self-healing-continuity-risk-detector-remediator.md) | Self‑Healing Continuity Risk Detector & Remediator |
 | wrote the final version | [work-76](2026-12-17/work-0076-self-healing-continuity-risk-detector-remediator.md) | Self‑Healing Continuity Risk Detector & Remediator |
@@ -535,6 +542,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-79](2026-12-18/work-0079-self-hosted-ci-runner-pool-with-auto-scaling-on.md) | Self‑Hosted CI Runner Pool with Auto‑Scaling on Free Compute |
 | peer reviewer | [work-78](2026-12-17/work-0078-continuity-risk-automated-detection-auto-remedia.md) | Continuity Risk Automated Detection & Auto‑Remediation Dashboard |
 | worker (individual) | [work-77](2026-12-17/work-0077-daily-automated-backup-restoration-validation.md) | Daily Automated Backup Restoration Validation |
 | author (individual) | [work-77](2026-12-17/work-0077-daily-automated-backup-restoration-validation.md) | Daily Automated Backup Restoration Validation |
@@ -637,7 +645,10 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| asked for this task | [work-79](2026-12-18/work-0079-self-hosted-ci-runner-pool-with-auto-scaling-on.md) | Self‑Hosted CI Runner Pool with Auto‑Scaling on Free Compute |
+| asked for this task | [work-80](2026-12-18/work-0080-nightly-backup-hash-ledger-automated-alert-syste.md) | Nightly Backup Hash Ledger & Automated Alert System |
 | asked for this task | [work-78](2026-12-17/work-0078-continuity-risk-automated-detection-auto-remedia.md) | Continuity Risk Automated Detection & Auto‑Remediation Dashboard |
+| checker | [work-78](2026-12-17/work-0078-continuity-risk-automated-detection-auto-remedia.md) | Continuity Risk Automated Detection & Auto‑Remediation Dashboard |
 | asked for this task | [work-77](2026-12-17/work-0077-daily-automated-backup-restoration-validation.md) | Daily Automated Backup Restoration Validation |
 | peer reviewer | [work-77](2026-12-17/work-0077-daily-automated-backup-restoration-validation.md) | Daily Automated Backup Restoration Validation |
 | asked for this task | [work-76](2026-12-17/work-0076-self-healing-continuity-risk-detector-remediator.md) | Self‑Healing Continuity Risk Detector & Remediator |

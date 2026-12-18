@@ -1,9 +1,10 @@
 # Team memory index
 
-Newest activity: 2026-12-17. 94 records over 8 days.
+Newest activity: 2026-12-18. 96 records over 9 days.
 
 | Day | Records active | Audit | Whole day |
 |---|---|---|---|
+| 2026-12-18 | 3 | [00-DAILY-AUDIT.md](2026-12-18/00-DAILY-AUDIT.md) | [ALL.md](2026-12-18/ALL.md) |
 | 2026-12-17 | 6 | [00-DAILY-AUDIT.md](2026-12-17/00-DAILY-AUDIT.md) | [ALL.md](2026-12-17/ALL.md) |
 | 2026-12-16 | 9 | [00-DAILY-AUDIT.md](2026-12-16/00-DAILY-AUDIT.md) | [ALL.md](2026-12-16/ALL.md) |
 | 2026-12-15 | 10 | [00-DAILY-AUDIT.md](2026-12-15/00-DAILY-AUDIT.md) | [ALL.md](2026-12-15/ALL.md) |
@@ -17,7 +18,9 @@ Newest activity: 2026-12-17. 94 records over 8 days.
 
 | Record | Type | Started | Title | Outcome |
 |---|---|---|---|---|
-| [work-78](2026-12-17/work-0078-continuity-risk-automated-detection-auto-remedia.md) | Work task | 2026-12-17 | Continuity Risk Automated Detection & Auto‑Remediation Dashboard | in_review |
+| [work-79](2026-12-18/work-0079-self-hosted-ci-runner-pool-with-auto-scaling-on.md) | Work task | 2026-12-18 | Self‑Hosted CI Runner Pool with Auto‑Scaling on Free Compute | in_review |
+| [work-80](2026-12-18/work-0080-nightly-backup-hash-ledger-automated-alert-syste.md) | Work task | 2026-12-18 | Nightly Backup Hash Ledger & Automated Alert System | open |
+| [work-78](2026-12-17/work-0078-continuity-risk-automated-detection-auto-remedia.md) | Work task | 2026-12-17 | Continuity Risk Automated Detection & Auto‑Remediation Dashboard | awaiting_approval (final version by gemini-3.8-flash) |
 | [work-77](2026-12-17/work-0077-daily-automated-backup-restoration-validation.md) | Work task | 2026-12-17 | Daily Automated Backup Restoration Validation | awaiting_approval (final version by gemini-3.1-flash-lite) |
 | [work-76](2026-12-17/work-0076-self-healing-continuity-risk-detector-remediator.md) | Work task | 2026-12-17 | Self‑Healing Continuity Risk Detector & Remediator | awaiting_approval (final version by gemini-3.8-flash) |
 | [work-75](2026-12-17/work-0075-continuity-risk-remediation-implementation-verif.md) | Work task | 2026-12-17 | Continuity Risk Remediation Implementation & Verification | awaiting_approval (final version by gemini-3.8-flash) |
