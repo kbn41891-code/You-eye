@@ -381,5 +381,21 @@
   "summary": "Address: huggingface.co/spaces/Kory9366/what-if (public, free, separate from your private hive app, which is unchanged). What it means: an entity's facts now live in their own store and only get in four ways: a sourced handbook value, a calculation the hive's tested physics checks to within 1 percent (shown as a calculation, not a measurement), real results from at least two different people that two independent AI reviewers from different makers both confirm, or your approval. Anything else a model says stays an 'unproven claim' and never appears on the page. Proposed experiments appear only ",
   "by": "claude",
   "at": "2026-12-18T01:16:51Z"
+ },
+ {
+  "id": "Ndc7e8c4c",
+  "kind": "problem",
+  "title": "GitHub's free minutes were about to run out - the hive is now rationed",
+  "summary": "What happened: this month the hive's scheduled jobs on GitHub had used 1,543 of the 2,000 free minutes a private project gets, at about 155 a day. They would have run out around 21 December and the hive would have stopped completely until 1 January. The runner's own counter showed only 571 because it never counted the passes that got cut off. What changed: every scheduled job now checks GitHub's real numbers first and only runs if it fits in today's fair share of what is left (about 28 minutes a day). The runner comes first: about one pass a day instead of six. The hive tests run once a day wh",
+  "by": "claude",
+  "at": "2026-12-18T01:45:53Z"
+ },
+ {
+  "id": "Nfc0efc4b",
+  "kind": "action",
+  "title": "Let the hive run all day again on a free host?",
+  "summary": "GitHub's free minutes only allow about one hive pass a day until 1 January. The lasting fix is to move the hive's heartbeat to a free always-on place. The obvious one is a free Hugging Face Space on the account you already use (no card, no plan). If you say yes, I will set it up, test it, and keep GitHub only as the backup. If you say no, the hive keeps running about once a day and goes back to normal in January.",
+  "by": "claude",
+  "at": "2026-12-18T01:45:53Z"
  }
 ]

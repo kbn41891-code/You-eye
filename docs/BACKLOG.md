@@ -163,7 +163,11 @@ W1. **What If becomes an open ecosystem of entity AIs (creator, 2026-12-13; full
    this is, what happens if you tap Agree, what happens if you don't, and one obvious button. Modern, calm design;
    same layout for every kind of card. Verify with screenshots on a phone-sized screen before shipping.
 
-1. **Always-awake foundation.** The app goes dark the moment a cloud session ends, because only a running
+1. **Always-awake foundation — NOW URGENT (18 Dec).** GitHub's free minutes for this private repository (2,000 a
+   month) were 1,543 used by 18 Dec; the hive is now rationed to about one runner pass a day until 1 Jan (decision 56,
+   `hive/actions_budget.py`). A free always-on host for the hive's heartbeat (a free Hugging Face Space is the obvious
+   one: the creator already has the account) brings back passes all day. Notice asks the creator for the go-ahead.
+   Previous text: **Always-awake foundation.** The app goes dark the moment a cloud session ends, because only a running
    session serves the relay. Creator chose "a small paid floor" but then asked what it does; Claude explained
    and offered to set up the **free ($0) always-awake path first** (Oracle Always-Free VM, or similar) and
    only pay if that's not enough. _Awaiting creator's go-ahead on which host._ This is the #1 structural gap.

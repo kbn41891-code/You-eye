@@ -13,7 +13,9 @@ name: hive-runner
 
 on:
   schedule:
-    - cron: "47 */4 * * *"      # six times a day, clear of the 6:00/14:00/22:00 Central tests (hive-evals.yml) (about 5 min each: well inside the free minutes)
+    # Twice a day (was six until 18 Dec 2026: the month's 2,000 free minutes would have run out on about the 21st).
+    # Each start first asks hive/actions_budget.py whether today's even share of the minutes left allows a pass.
+    - cron: "47 5,17 * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -36,16 +38,31 @@ jobs:
           ref: ${{ env.WORK_BRANCH }}
           fetch-depth: 50
 
+      - name: Free minutes for a pass today?
+        id: budget
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB: ${{ github.event_name == 'schedule' && 'runner' || 'urgent' }}
+        run: |
+          if python3 -m hive.actions_budget check --job "$JOB" --cost 17; then
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-python@v5
+        if: steps.budget.outputs.go == 'true'
         with:
           python-version: "3.13"
           cache: pip
           cache-dependency-path: requirements-runner.txt
 
       - name: Install
+        if: steps.budget.outputs.go == 'true'
         run: pip install -r requirements-runner.txt
 
       - name: Run the hive once
+        if: steps.budget.outputs.go == 'true'
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -58,7 +75,7 @@ jobs:
         run: python -m hive.runner once --minutes 15
 
       - name: Save registry changes to the working branch
-        if: always()
+        if: always() && steps.budget.outputs.go == 'true'
         run: |
           git config user.name "hive-runner"
           git config user.email "hive-runner@users.noreply.github.com"

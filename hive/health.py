@@ -30,7 +30,7 @@ KEYS = {"HF_TOKEN": "backups and the writer lock", "GEMINI_API_KEY": "Gemini mem
         "MANUS_API_KEY": "Manus reviews and weekly audit (paid; optional)"}
 OPTIONAL = {"MANUS_API_KEY"}
 TRAIN_STALE_DAYS = 7
-TESTS_STALE_HOURS = 20
+TESTS_STALE_HOURS = 30   # tests run once a day (10 PM Central) while free minutes are short (18 Dec 2026)
 SCOUT_STALE_HOURS = 24
 
 
@@ -209,8 +209,8 @@ def findings(s: dict, lab_step: dict | None = None, now: float | None = None) ->
     tests = tr.get("tests") or {}
     if tests.get("hours_since") is not None and tests["hours_since"] > TESTS_STALE_HOURS:
         out.append({"key": "health:tests:stale", "kind": "problem", "title": "Hive tests have not run on time",
-                    "summary": f"The last hive test was {tests['hours_since']} hours ago; they should run three times a "
-                               "day (6 AM, 2 PM, 10 PM Central)."})
+                    "summary": f"The last hive test was {tests['hours_since']} hours ago; they should run once a day "
+                               "(10 PM Central) when the month's free GitHub minutes allow it."})
     rs = s.get("research") or {}
     if rs.get("screened_total") and rs.get("screened_24h") == 0:
         out.append({"key": "health:scout:idle", "kind": "problem", "title": "The research scout screened nothing today",
