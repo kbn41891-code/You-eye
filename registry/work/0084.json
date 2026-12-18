@@ -1,0 +1,16 @@
+{
+ "id": 84,
+ "title": "Continuity Risk Auto‑Remediation Script",
+ "brief": "Develop a Python script that parses the continuity‑risk report, identifies at‑risk files, and automatically attempts to re‑backup them from the primary source. The script should log each remediation attempt, retry up to three times, and flag any persistent failures for human review. Validate the script by manually corrupting one backup file, running the script, and confirming that the file is restored and the risk entry disappears.\n\nWhy (from groq:openai/gpt-oss-120b): The hive logs \"Continuity check: 1 at risk\" repeatedly, indicating missed or failed backups. Automatic remediation reduces manual intervention, speeds recovery, and keeps the backup set consistently healthy.",
+ "division": "reasoning",
+ "files": [],
+ "state": "open",
+ "added_by": "groq:openai/gpt-oss-120b",
+ "created": "2026-12-18T09:28:35Z",
+ "attempts": [],
+ "reviews": [],
+ "history": [],
+ "ledger_id": 1471,
+ "priority": 7,
+ "source": "proposed:continuity-risk-auto-remediation-script"
+}

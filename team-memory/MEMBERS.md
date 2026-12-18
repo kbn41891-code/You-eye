@@ -18,6 +18,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-83](2026-12-18/work-0083-self-hosted-free-ci-runner-pool-with-automated-l.md) | Self‑Hosted Free CI Runner Pool with Automated Load Balancing |
 | peer reviewer | [work-81](2026-12-18/work-0081-incremental-backup-hash-ledger-with-cryptographi.md) | Incremental Backup Hash Ledger with Cryptographic Verification |
 | checker | [work-79](2026-12-18/work-0079-self-hosted-ci-runner-pool-with-auto-scaling-on.md) | Self‑Hosted CI Runner Pool with Auto‑Scaling on Free Compute |
 | checker | [work-78](2026-12-17/work-0078-continuity-risk-automated-detection-auto-remedia.md) | Continuity Risk Automated Detection & Auto‑Remediation Dashboard |
@@ -104,6 +105,9 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-83](2026-12-18/work-0083-self-hosted-free-ci-runner-pool-with-automated-l.md) | Self‑Hosted Free CI Runner Pool with Automated Load Balancing |
+| peer reviewer | [work-82](2026-12-18/work-0082-self-hosted-free-ci-runner-pool-with-auto-scalin.md) | Self‑Hosted Free CI Runner Pool with Auto‑Scaling |
+| wrote the final version | [work-82](2026-12-18/work-0082-self-hosted-free-ci-runner-pool-with-auto-scalin.md) | Self‑Hosted Free CI Runner Pool with Auto‑Scaling |
 | checker | [work-81](2026-12-18/work-0081-incremental-backup-hash-ledger-with-cryptographi.md) | Incremental Backup Hash Ledger with Cryptographic Verification |
 | checker | [work-79](2026-12-18/work-0079-self-hosted-ci-runner-pool-with-auto-scaling-on.md) | Self‑Hosted CI Runner Pool with Auto‑Scaling on Free Compute |
 | checker | [work-80](2026-12-18/work-0080-nightly-backup-hash-ledger-automated-alert-syste.md) | Nightly Backup Hash Ledger & Automated Alert System |
@@ -192,6 +196,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-82](2026-12-18/work-0082-self-hosted-free-ci-runner-pool-with-auto-scalin.md) | Self‑Hosted Free CI Runner Pool with Auto‑Scaling |
 | checker | [work-81](2026-12-18/work-0081-incremental-backup-hash-ledger-with-cryptographi.md) | Incremental Backup Hash Ledger with Cryptographic Verification |
 | wrote the final version | [work-81](2026-12-18/work-0081-incremental-backup-hash-ledger-with-cryptographi.md) | Incremental Backup Hash Ledger with Cryptographic Verification |
 | open_floor | [work-79](2026-12-18/work-0079-self-hosted-ci-runner-pool-with-auto-scaling-on.md) | Self‑Hosted CI Runner Pool with Auto‑Scaling on Free Compute |
@@ -326,6 +331,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-82](2026-12-18/work-0082-self-hosted-free-ci-runner-pool-with-auto-scalin.md) | Self‑Hosted Free CI Runner Pool with Auto‑Scaling |
 | checker | [work-70](2026-12-16/work-0070-automated-task-prioritization-engine.md) | Automated Task Prioritization Engine |
 | checker | [work-54](2026-12-14/work-0054-ermha-team-4-resonance-and-frequency-analysis-in.md) | ERMHA Team 4 (Resonance and frequency analysis): independent hypotheses |
 | checker | [work-44](2026-12-13/work-0044-how-strongly-coupled-are-real-magnetoelectric-an.md) | How strongly coupled are real magnetoelectric and magnetostrictive harvesters? |
@@ -355,6 +361,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| worker (individual) | [work-83](2026-12-18/work-0083-self-hosted-free-ci-runner-pool-with-automated-l.md) | Self‑Hosted Free CI Runner Pool with Automated Load Balancing |
+| author (individual) | [work-83](2026-12-18/work-0083-self-hosted-free-ci-runner-pool-with-automated-l.md) | Self‑Hosted Free CI Runner Pool with Automated Load Balancing |
 | worker (individual) | [work-81](2026-12-18/work-0081-incremental-backup-hash-ledger-with-cryptographi.md) | Incremental Backup Hash Ledger with Cryptographic Verification |
 | worker (individual) | [work-79](2026-12-18/work-0079-self-hosted-ci-runner-pool-with-auto-scaling-on.md) | Self‑Hosted CI Runner Pool with Auto‑Scaling on Free Compute |
 | author (individual) | [work-79](2026-12-18/work-0079-self-hosted-ci-runner-pool-with-auto-scaling-on.md) | Self‑Hosted CI Runner Pool with Auto‑Scaling on Free Compute |
@@ -558,6 +566,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-83](2026-12-18/work-0083-self-hosted-free-ci-runner-pool-with-automated-l.md) | Self‑Hosted Free CI Runner Pool with Automated Load Balancing |
 | worker (individual) | [work-82](2026-12-18/work-0082-self-hosted-free-ci-runner-pool-with-auto-scalin.md) | Self‑Hosted Free CI Runner Pool with Auto‑Scaling |
 | author (individual) | [work-82](2026-12-18/work-0082-self-hosted-free-ci-runner-pool-with-auto-scalin.md) | Self‑Hosted Free CI Runner Pool with Auto‑Scaling |
 | worker (individual) | [work-81](2026-12-18/work-0081-incremental-backup-hash-ledger-with-cryptographi.md) | Incremental Backup Hash Ledger with Cryptographic Verification |
@@ -666,7 +675,11 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| asked for this task | [work-83](2026-12-18/work-0083-self-hosted-free-ci-runner-pool-with-automated-l.md) | Self‑Hosted Free CI Runner Pool with Automated Load Balancing |
+| checker | [work-83](2026-12-18/work-0083-self-hosted-free-ci-runner-pool-with-automated-l.md) | Self‑Hosted Free CI Runner Pool with Automated Load Balancing |
+| asked for this task | [work-84](2026-12-18/work-0084-continuity-risk-auto-remediation-script.md) | Continuity Risk Auto‑Remediation Script |
 | asked for this task | [work-82](2026-12-18/work-0082-self-hosted-free-ci-runner-pool-with-auto-scalin.md) | Self‑Hosted Free CI Runner Pool with Auto‑Scaling |
+| peer reviewer | [work-82](2026-12-18/work-0082-self-hosted-free-ci-runner-pool-with-auto-scalin.md) | Self‑Hosted Free CI Runner Pool with Auto‑Scaling |
 | asked for this task | [work-81](2026-12-18/work-0081-incremental-backup-hash-ledger-with-cryptographi.md) | Incremental Backup Hash Ledger with Cryptographic Verification |
 | peer reviewer | [work-81](2026-12-18/work-0081-incremental-backup-hash-ledger-with-cryptographi.md) | Incremental Backup Hash Ledger with Cryptographic Verification |
 | asked for this task | [work-79](2026-12-18/work-0079-self-hosted-ci-runner-pool-with-auto-scaling-on.md) | Self‑Hosted CI Runner Pool with Auto‑Scaling on Free Compute |
@@ -860,6 +873,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| peer reviewer | [work-83](2026-12-18/work-0083-self-hosted-free-ci-runner-pool-with-automated-l.md) | Self‑Hosted Free CI Runner Pool with Automated Load Balancing |
 | peer reviewer | [work-79](2026-12-18/work-0079-self-hosted-ci-runner-pool-with-auto-scaling-on.md) | Self‑Hosted CI Runner Pool with Auto‑Scaling on Free Compute |
 | peer reviewer | [work-80](2026-12-18/work-0080-nightly-backup-hash-ledger-automated-alert-syste.md) | Nightly Backup Hash Ledger & Automated Alert System |
 | peer reviewer | [work-78](2026-12-17/work-0078-continuity-risk-automated-detection-auto-remedia.md) | Continuity Risk Automated Detection & Auto‑Remediation Dashboard |

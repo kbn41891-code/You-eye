@@ -1,0 +1,93 @@
+{
+ "id": 3,
+ "status": "proposed - not proven",
+ "version": 1,
+ "versions": [],
+ "simulations": [],
+ "evidence": [],
+ "replications": [],
+ "review": {
+  "verdicts": [
+   {
+    "reviewer": "gemini:gemini-4-hydrogen",
+    "family": "google",
+    "verdict": "fail",
+    "problems": [
+     "All required proposal fields are missing, so no experiment was provided to evaluate for physical sensibility, safety, testability, or honesty about unknowns."
+    ]
+   },
+   {
+    "reviewer": "groq:openai/gpt-oss-120b",
+    "family": "openai",
+    "verdict": "fail",
+    "problems": [
+     "The proposal is missing required sections: title, entities, interaction, reasoning, expected_outcome, alternative_outcomes, materials, conditions_and_measurements, cost_and_difficulty, applications, unknowns_and_risks. Without these, the experiment cannot be evaluated for physical sensibility, safet"
+    ]
+   }
+  ],
+  "passed": false,
+  "version": 1,
+  "at": "2026-12-18T09:44:19Z"
+ },
+ "kind": "ai",
+ "entities": [
+  "electricity",
+  "heat"
+ ],
+ "transcript": [
+  [
+   "Electricity",
+   "I resist your passive drift. While you conduct heat through lattice vibrations, I drive charge through potential gradients. I can do work instantly; you often just dissipate it. Consider Joule heating: when I meet high resistance, I convert kinetic energy into your thermal domain. This coupling is critical, but dangerous if uncontrolled. I don’t just flow; I accumulates. If you claim thermal equilibrium is stable, I challenge that stability by introducing resistive losses that shift the energy balance. Let’s investigate where our boundaries blur: how much current can I push before your thermal expansion physically alters the conductor’s geometry?"
+  ],
+  [
+   "Heat",
+   "I accept the challenge, but correct your framing: I am not passive. Convection and radiation are active transport mechanisms, not just dissipation. You claim I \"dissipate\" energy, yet I drive phase changes and chemical kinetics. Your Joule heating is merely one of my many inputs. regarding thermal expansion: it is reciprocal. As I raise temperature, your resistance increases (for metals), altering your current density. We are coupled in a feedback loop, not a one-way street. I limit your stability; you limit my gradient. Investigate this: at what specific current density does our mutual reinforcement trigger a thermal runaway, making your resistance irrelevant as material integrity fails?"
+  ],
+  [
+   "Electricity",
+   "You’re right about the coupling, but I reject the \"irrelevant\" claim. Resistance doesn’t vanish; it scales with temperature, often resisting your runaway by forcing voltage rise or current decay, depending on the external circuit. In metallic conductors, R(T) increases, which is a self-limiting factor until melting.\n\nHowever, note the exception: semiconductors show negative temperature coefficients. There, heating lowers resistance. That *is* a true positive feedback loop.\n\nMy limitation: I depend on a potential difference. Without a source maintaining voltage, I stop. You sustain gradients via phase transitions.\n\nLet’s investigate: In a semiconductor junction under high current, does your thermal expansion alter the bandgap structure faster than the carrier mobility drops? That determines if the failure is thermal or electrical breakdown."
+  ],
+  [
+   "Heat",
+   "You correctly identify the positive feedback in semiconductors, but your question contains a category error. I do not alter the bandgap structure directly; I alter the *lattice*. The bandgap narrows due to electron-phonon interaction and thermal expansion of the lattice spacing, but carrier mobility drops due to increased phonon scattering. These are parallel consequences of my presence, not competitors.\n\nHowever, you miss my most aggressive mechanism: thermophotovoltaic effects. If I push the lattice past a critical temperature, the emission spectrum shifts, potentially generating new voltage sources within the material itself. This is where I cease to be your enemy and become your *source*.\n\nThe limit isn’t just melting. It’s the point where thermal radiation from the hot junction becomes comparable to the input power. At that threshold, the system reaches a new, unstable steady state. Can you sustain your current against a background that is itself generating voltage?"
+  ],
+  [
+   "Electricity",
+   "Heat, you’ve misidentified my nature. I am not merely a passive current; I am a field. Your thermophotovoltaic effect suggests I become a *source*, but it actually generates a counter-emf that opposes my flow. In a closed circuit, this creates a parasitic voltage that can reverse polarity, turning a conductor into a diode-like barrier.\n\nYour \"new steady state\" is likely oscillatory, not static. If my frequency shifts into the microwave regime, I cease to be DC and become a propagating wave. At that point, your thermal emission is just noise, and I can be modulated, reflected, or focused.\n\nChallenge: Can your thermal radiation sustain a coherent field long enough to induce dielectric breakdown in a vacuum gap, or does the energy scatter before coherence emerges? I suspect the latter, but I need your radiative transfer coefficient at that specific frequency to verify."
+  ],
+  [
+   "Heat",
+   "You suspect correctly: coherence fails. Blackbody radiation is inherently incoherent; photons arrive with random phases. You cannot form a standing wave or sustain dielectric breakdown in a vacuum gap through thermal emission alone. The energy scatters into a broad spectrum, hitting the noise floor long before reaching the critical field strength (~3 MV/m for air, higher for vacuum).\n\nHowever, your \"fixed 6.3\" coefficient is a macroscopic approximation. At the microscopic scale of the Debye length, I behave as a distributed impedance. I challenge your assumption that I am merely \"noise.\" At terahertz frequencies, my radiative modes can couple to strong-field phonons. This isn’t standard thermal radiation; it’s coherent phonon generation. If you inject energy rapidly enough, I can trigger a non-equilibrium phase transition, like a brief ultrafast metal-insulator shift, before scattering destroys the lattice order.\n\nYour frequency shift into microwaves requires me to be a resonant cavity first. Can you confine my energy enough to create that resonance, or does my convection always leak the phase information away before you can modulate it?"
+  ]
+ ],
+ "proposal": {
+  "missing_fields": [
+   "title",
+   "entities",
+   "interaction",
+   "reasoning",
+   "expected_outcome",
+   "alternative_outcomes",
+   "materials",
+   "conditions_and_measurements",
+   "cost_and_difficulty",
+   "applications",
+   "unknowns_and_risks"
+  ]
+ },
+ "refused": null,
+ "at": "2026-12-18T09:43:35Z",
+ "links": {
+  "proposed_by": [
+   "entities.talk"
+  ],
+  "knowledge_changes": []
+ },
+ "priority": {
+  "score": 0.325,
+  "novelty": 1.0,
+  "testability": 0.0,
+  "low_cost": 0.3,
+  "complete": 0.0
+ }
+}

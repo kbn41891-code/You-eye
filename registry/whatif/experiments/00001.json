@@ -85,5 +85,34 @@
   "testability": 1.0,
   "low_cost": 1.0,
   "complete": 1.0
+ },
+ "status": "proposed - not proven",
+ "version": 1,
+ "versions": [],
+ "simulations": [],
+ "review": {
+  "verdicts": [
+   {
+    "reviewer": "groq:qwen/qwen3.8-27b",
+    "family": "qwen",
+    "verdict": "pass",
+    "problems": []
+   },
+   {
+    "reviewer": "gemini:gemma-4-31b-it",
+    "family": "google",
+    "verdict": "pass",
+    "problems": []
+   }
+  ],
+  "passed": true,
+  "version": 1,
+  "at": "2026-12-18T09:40:54Z"
+ },
+ "links": {
+  "proposed_by": [
+   "entities.talk"
+  ],
+  "knowledge_changes": []
  }
 }

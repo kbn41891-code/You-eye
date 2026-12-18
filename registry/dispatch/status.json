@@ -1,16 +1,13 @@
 {
- "at": "2026-12-18T05:29:45Z",
+ "at": "2026-12-18T09:33:51Z",
  "resting": {
-  "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": "2026-12-18T17:24:29Z",
-  "gemini-3.8-flash": "2026-12-18T06:24:51Z",
-  "gemini-3.6-flash": "2026-12-18T06:24:56Z",
-  "gemini-3-flash-preview": "2026-12-18T06:26:20Z",
-  "gemini-3.5-flash": "2026-12-18T06:26:51Z"
+  "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": "2026-12-18T21:33:19Z",
+  "groq:openai/gpt-oss-120b": "2026-12-18T21:33:19Z"
  },
- "github_minutes_left_runner": 651.0,
+ "github_minutes_left_runner": 637.0,
  "github_minutes_used_tests": null,
  "work_waiting_for_quota": [],
- "work_open": 6,
+ "work_open": 7,
  "recent_plans": {
   "total": 50,
   "agreed": 0,

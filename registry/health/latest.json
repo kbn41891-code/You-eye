@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T05:33:36Z",
+ "updated": "2026-12-18T09:44:19Z",
  "probe": {
   "container": "ok",
   "hf-datasets": "ok",
@@ -66,7 +66,7 @@
     }
    ],
    "pending_job": "youeye-lab-004-s2",
-   "pending_hours": 4.2
+   "pending_hours": 8.4
   },
   "tryouts": {
    "queue": 30,
@@ -76,7 +76,7 @@
   "tests": {
    "runs": 8,
    "last": "2026-12-14T05:39:12Z",
-   "hours_since": 95.9,
+   "hours_since": 100.1,
    "overall": [
     77.7,
     71.1,
@@ -96,7 +96,7 @@
  },
  "research": {
   "screened_total": 94,
-  "screened_24h": 3,
+  "screened_24h": 29,
   "best_24h": 7.0,
   "best_ever": 8.0,
   "last": "2026-12-18T05:33:07Z",
@@ -105,29 +105,30 @@
   "discoveries": 4
  },
  "experimental": {
-  "models": 44,
-  "questions": 23,
+  "models": 50,
+  "questions": 26,
   "measurements": 3
  },
  "resources": {
   "gpu_hours_left": 24.26,
   "gpu_refresh": "2026-12-12T00:00:00Z",
   "gpu_checked": "2026-12-11T04:18:16Z",
-  "storage_gb": 0.798,
+  "storage_gb": 0.82,
   "storage_safe_gb": 100,
-  "runner_minutes_month": 599.0,
-  "runner_runs_month": 45,
-  "runner_last": "2026-12-18T02:35:14Z",
+  "runner_minutes_month": 613.0,
+  "runner_runs_month": 46,
+  "runner_last": "2026-12-18T05:37:14Z",
   "runner_last_outcome": "ok"
  },
  "work": {
-  "awaiting_approval": 43,
+  "awaiting_approval": 44,
   "approved": 31,
-  "in_review": 2,
-  "open": 6
+  "open": 7,
+  "in_review": 2
  },
  "problems": [
   "Add KAGGLE_API_TOKEN to GitHub",
+  "AI lab job finished but not collected",
   "No teachers: daily lessons are skipped",
   "Hive tests have not run on time"
  ]

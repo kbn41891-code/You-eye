@@ -18,8 +18,32 @@
  "capabilities": [],
  "limitations": [],
  "hypotheses": [],
- "memory": [],
- "experiments": [],
- "relationships": {},
- "seal": "bddf2559cf251e91029d577753ba8e4ce83ce01f60db05f025744380c5899694"
+ "memory": [
+  {
+   "text": "talked with Heat: experiment #3 proposed",
+   "source": "conversation, experiment #3",
+   "by": "entities.talk",
+   "at": "2026-12-18T09:43:35Z"
+  }
+ ],
+ "experiments": [
+  {
+   "text": "#3:",
+   "source": "conversation, experiment #3",
+   "by": "entities.talk",
+   "at": "2026-12-18T09:43:35Z"
+  }
+ ],
+ "relationships": {
+  "heat": [
+   {
+    "note": "",
+    "source": "conversation, experiment #3",
+    "by": "entities.talk",
+    "at": "2026-12-18T09:43:35Z"
+   }
+  ]
+ },
+ "seal": "bddf2559cf251e91029d577753ba8e4ce83ce01f60db05f025744380c5899694",
+ "claims": []
 }
