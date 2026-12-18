@@ -1,5 +1,5 @@
 {
- "discovered": 1797471758.650994,
+ "discovered": 1797558176.7698612,
  "programs": [
   {
    "bonus": "free credits for both (invite link); amounts not published by Manus",
@@ -89,7 +89,7 @@
   },
   {
    "bonus": "$15 credit for each after the invited user becomes a paid subscriber",
-   "checked": 1797555958.4522986,
+   "checked": 1797560491.217183,
    "found": 1797000003.6033335,
    "found_by": "hive search: referral program you and your friend both get free credits",
    "name": "Figma",
@@ -272,7 +272,55 @@
    "status": "confirmed",
    "terms_url": "https://www.studiopro.cc/blog/studio-pro-referral-program-free-credits",
    "why": "sentence found on the official terms page"
+  },
+  {
+   "bonus": "Friend gets 50% off first month; referrer gets one free month per signup",
+   "checked": 1797558176.7698612,
+   "found": 1797558176.7698612,
+   "found_by": "hive search: refer a friend you both get a free month official terms",
+   "name": "CoPilot Interview",
+   "quote": "Refer a friend. You both win.",
+   "site": "copilotinterview.com",
+   "status": "rejected",
+   "terms_url": "https://copilotinterview.com/refer",
+   "why": "the quoted sentence does not say both people get a bonus"
+  },
+  {
+   "bonus": "Friend receives a discount; referrer receives cash back",
+   "checked": 1797558176.7698612,
+   "found": 1797558176.7698612,
+   "found_by": "hive search: refer a friend you both get a free month official terms",
+   "name": "NiceJob",
+   "quote": "Give your friend a big NiceJob discount, and get cash back.",
+   "site": "nicejob.co",
+   "status": "rejected",
+   "terms_url": "https://get.nicejob.co/refer-a-friend",
+   "why": "the quoted sentence does not say both people get a bonus"
+  },
+  {
+   "bonus": "Both referrer and referred get one free month on their plan",
+   "checked": 1797558176.7698612,
+   "found": 1797558176.7698612,
+   "found_by": "hive search: refer a friend you both get a free month official terms",
+   "name": "Archistar",
+   "quote": "As a bonus, anyone you refer will also get 1 month free.",
+   "site": "archistar.ai",
+   "status": "rejected",
+   "terms_url": "https://www.archistar.ai/refer-a-friend",
+   "why": "the quoted sentence does not say both people get a bonus"
+  },
+  {
+   "bonus": "Both parties receive a free month of backup service",
+   "checked": 1797558176.7698612,
+   "found": 1797558176.7698612,
+   "found_by": "hive search: refer a friend you both get a free month official terms",
+   "name": "Backblaze",
+   "quote": "Give a free month of Backblaze to a friend, get a free month for yourself.",
+   "site": "backblaze.com",
+   "status": "rejected",
+   "terms_url": "https://www.backblaze.com/refer.html",
+   "why": "the quoted sentence does not say both people get a bonus"
   }
  ],
- "round": 9
+ "round": 10
 }

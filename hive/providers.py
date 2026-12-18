@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import threading
 import time
 import urllib.error
@@ -115,6 +116,16 @@ class ScriptedProvider(Provider):
         return Reply(text, len(system + user) // 4, len(text) // 4, self.model)
 
 
+def daily_cap(detail: bytes | str, retry_after: str | None = None) -> bool:
+    """True when a 429 means the day's allowance is gone (not a burst limit worth a short wait)."""
+    text = detail.decode(errors="replace") if isinstance(detail, bytes) else str(detail or "")
+    try:
+        long_wait = float(retry_after or 0) > 600
+    except ValueError:
+        long_wait = False
+    return long_wait or bool(re.search(r"per day|\(RPD\)|\(TPD\)|daily", text, re.I))
+
+
 class OpenAICompatibleProvider(Provider):
     """Any OpenAI-format chat endpoint: free tiers (Gemini, Groq, OpenRouter, Cerebras...) and
     local servers (Ollama, llama.cpp, vLLM).
@@ -148,6 +159,10 @@ class OpenAICompatibleProvider(Provider):
                     return json.load(r)
             except urllib.error.HTTPError as e:
                 detail = e.read()[:300]
+                if e.code == 429 and daily_cap(detail, e.headers.get("Retry-After")):
+                    # a DAILY allowance used up (Groq: "requests per day (RPD)"): waiting minutes cannot help, and
+                    # retrying stalled What If's whole turn on 18 Dec 2026; the caller moves on to another model
+                    raise ProviderError(f"{self.name}: daily limit reached: {detail[:160]!r}") from e
                 if e.code in (429, 500, 502, 503, 504) and attempt < self.retries:
                     wait = float(e.headers.get("Retry-After") or delay)
                     time.sleep(min(wait, 120))

@@ -1,0 +1,318 @@
+{
+ "subject": "water",
+ "database": "PubChem (US National Library of Medicine)",
+ "cid": 962,
+ "title": "Water",
+ "fetched": "2026-12-18T01:36:21Z",
+ "page": "https://pubchem.ncbi.nlm.nih.gov/compound/962",
+ "values": [
+  {
+   "heading": "Experimental Properties / Physical Description",
+   "value": "Water appears as a clear, nontoxic liquid composed of hydrogen and oxygen, essential for life and the most widely used solvent. Include water in a mixture to learn how it could react with other chemicals in the mixture.",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/30024",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Physical-Description"
+  },
+  {
+   "heading": "Experimental Properties / Physical Description",
+   "value": "Liquid",
+   "source": "EPA Chemical Data Reporting (CDR)",
+   "source_record": "https://www.epa.gov/chemical-data-reporting",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Physical-Description"
+  },
+  {
+   "heading": "Experimental Properties / Physical Description",
+   "value": "Clear colorless odorless liquid; [NTP]",
+   "source": "Haz-Map, Information on Hazardous Chemicals and Occupational Diseases",
+   "source_record": "",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Physical-Description"
+  },
+  {
+   "heading": "Experimental Properties / Physical Description",
+   "value": "Liquid",
+   "source": "Human Metabolome Database (HMDB)",
+   "source_record": "http://www.hmdb.ca/metabolites/HMDB0002111",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Physical-Description"
+  },
+  {
+   "heading": "Experimental Properties / Color/Form",
+   "value": "Colorless liquid",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/8183",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Color/Form"
+  },
+  {
+   "heading": "Experimental Properties / Color/Form",
+   "value": "Liquid",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/8183",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Color/Form"
+  },
+  {
+   "heading": "Experimental Properties / Odor",
+   "value": "Odorless",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/8183",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Odor"
+  },
+  {
+   "heading": "Experimental Properties / Taste",
+   "value": "Tasteless",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/8183",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Taste"
+  },
+  {
+   "heading": "Experimental Properties / Boiling Point",
+   "value": "212 °F at 760 mmHg",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/30024",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Boiling-Point"
+  },
+  {
+   "heading": "Experimental Properties / Boiling Point",
+   "value": "100",
+   "source": "DrugBank",
+   "source_record": "https://go.drugbank.com/drugs/DB09145",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Boiling-Point"
+  },
+  {
+   "heading": "Experimental Properties / Boiling Point",
+   "value": "99.974 °C",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/8183",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Boiling-Point"
+  },
+  {
+   "heading": "Experimental Properties / Melting Point",
+   "value": "32 °F",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/30024",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Melting-Point"
+  },
+  {
+   "heading": "Experimental Properties / Melting Point",
+   "value": "0",
+   "source": "DrugBank",
+   "source_record": "https://go.drugbank.com/drugs/DB09145",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Melting-Point"
+  },
+  {
+   "heading": "Experimental Properties / Melting Point",
+   "value": "0 °C",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/8183",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Melting-Point"
+  },
+  {
+   "heading": "Experimental Properties / Melting Point",
+   "value": "0 °C",
+   "source": "Human Metabolome Database (HMDB)",
+   "source_record": "http://www.hmdb.ca/metabolites/HMDB0002111",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Melting-Point"
+  },
+  {
+   "heading": "Experimental Properties / Solubility",
+   "value": "Completely miscible",
+   "source": "DrugBank",
+   "source_record": "https://go.drugbank.com/drugs/DB09145",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Solubility"
+  },
+  {
+   "heading": "Experimental Properties / Solubility",
+   "value": "Water dissolves some amount of virtually every solid or gas with wich it comes in contact.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/8183",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Solubility"
+  },
+  {
+   "heading": "Experimental Properties / Solubility",
+   "value": "Very soluble in ethanol, methanol, acetone",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/8183",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Solubility"
+  },
+  {
+   "heading": "Experimental Properties / Solubility",
+   "value": "55.5 mol/L",
+   "source": "Human Metabolome Database (HMDB)",
+   "source_record": "http://www.hmdb.ca/metabolites/HMDB0002111",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Solubility"
+  },
+  {
+   "heading": "Experimental Properties / Density",
+   "value": "1",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/30024",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Density"
+  },
+  {
+   "heading": "Experimental Properties / Density",
+   "value": "0.9950 g/cu cm at 25 °C",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/8183",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Density"
+  },
+  {
+   "heading": "Experimental Properties / Density",
+   "value": "Chemical and physical properties[Table#8152]",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/8183",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Density"
+  },
+  {
+   "heading": "Experimental Properties / Density",
+   "value": "Expands on freezing. Temp of max density 3.98 °C. density: 1.000000g/mL at 3.98 °C; 0.917 g/cc at 0 °C (ice); 0.999868 at 0 °C/4 °C (liquid)",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/8183",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Density"
+  },
+  {
+   "heading": "Experimental Properties / Density",
+   "value": "Weight of sea water: approximately 63.93 lb/cu ft at 15 °C; density of sea water: approximately 1.025 g/cu cm at 25 °C",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/8183",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Density"
+  },
+  {
+   "heading": "Experimental Properties / Density",
+   "value": "Ice Properties[Table#8154]",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/8183",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Density"
+  },
+  {
+   "heading": "Experimental Properties / Vapor Pressure",
+   "value": "23.75 [mmHg]",
+   "source": "Haz-Map, Information on Hazardous Chemicals and Occupational Diseases",
+   "source_record": "",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Vapor-Pressure"
+  },
+  {
+   "heading": "Experimental Properties / Vapor Pressure",
+   "value": "VP: 760 mm Hg at 100 °C",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/8183",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Vapor-Pressure"
+  },
+  {
+   "heading": "Experimental Properties / Vapor Pressure",
+   "value": "VP: 611.657 Pa at 273.16 K",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/8183",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Vapor-Pressure"
+  },
+  {
+   "heading": "Experimental Properties / Viscosity",
+   "value": "Dynamic viscosity: 0.8949 cP at 25 °C; Kinematic viscosity: 0.8976 cP at 25 °C",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/8183",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Viscosity"
+  },
+  {
+   "heading": "Experimental Properties / Corrosivity",
+   "value": "The solvent powers of water exerted in man-made conduit/pipe systems ... lead to ... corrosion and scaling",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/8183",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Corrosivity"
+  },
+  {
+   "heading": "Experimental Properties / Heat of Vaporization",
+   "value": "9.717 kcal/mole",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/8183",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Heat-of-Vaporization"
+  },
+  {
+   "heading": "Experimental Properties / Surface Tension",
+   "value": "71.97 dyne/cm at 25 °C",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/8183",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Surface-Tension"
+  },
+  {
+   "heading": "Experimental Properties / Refractive Index",
+   "value": "Index of refraction: 1.333",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/8183",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Refractive-Index"
+  },
+  {
+   "heading": "Experimental Properties / Other Experimental Properties",
+   "value": "The polarity of water is an important factor in determining its solvent properties.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/8183",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Other-Experimental-Properties"
+  },
+  {
+   "heading": "Experimental Properties / Other Experimental Properties",
+   "value": "... since hydrogen and oxygen each have 3 isotopes, there exist 18 possible molecular weights for water",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/8183",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Other-Experimental-Properties"
+  },
+  {
+   "heading": "Experimental Properties / Other Experimental Properties",
+   "value": "Apparent dipole moment: 6.24X10-30 C.m",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/8183",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Other-Experimental-Properties"
+  },
+  {
+   "heading": "Experimental Properties / Other Experimental Properties",
+   "value": "Allotropic forms are ice (solid) and steam (vapor)",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/8183",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Other-Experimental-Properties"
+  },
+  {
+   "heading": "Experimental Properties / Other Experimental Properties",
+   "value": "For more Other Experimental Properties (Complete) data for Water (12 total), please visit the HSDB record page.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/8183",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Other-Experimental-Properties"
+  },
+  {
+   "heading": "Stability and Reactivity / Air and Water Reactions",
+   "value": "No rapid reaction with air. No rapid reaction with water.",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/30024",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Air-and-Water-Reactions"
+  },
+  {
+   "heading": "Stability and Reactivity / Reactive Group",
+   "value": "Water and Aqueous Solutions",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/30024",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Reactive-Group"
+  },
+  {
+   "heading": "Stability and Reactivity / Reactions with other substances",
+   "value": "WATER + Ammonium cerium(IV) nitrate + MALONIC ACID + POTASSIUM BROMATE: Chemical & Engineering News (15 Jun 1998) Vol. 76, No. 24, pp. 4.  We wish to point out a safety hazard with a widely performed standard chemical demonstration that caused significant damage recently in a teaching laboratory in the chemistry department at the University of Tennessee, Knoxville.  The Belousov-Zhabotinsky oscillator reaction described in Bassam Shakhashiri's\" Chemical Demonstrations: A Handbook for Teachers of Chemistry,\" Vol. 2, involves the cerium ammonium nitrate-catalyzed redox reaction of potassium bromate with malonic acid. This reaction was carried out in an honors general chemistry laboratory without incident during the afternoon, but a fire was discovered in the lab two hours after everyone had left. It destroyed the wooden drawers beneath a stone benchtop before being extinguished by the fire department.  Investigation revealed that the three chemicals used are stable when mixed dry, and react as expected when in dilute solution. However, when 0.5 g of each are mixed together, and between one drop and 3 mL of water added, a very exothermic reaction occurs with considerable fuming. All three chemicals are needed for this to initiate. When carried out on a piece of filter paper, ignition of the paper occurred.  We suspect that in the teaching laboratory, dry chemicals were spilled during weighing, and, rather than being disposed of in the aqueous heavy-metal waste container, were placed in a trash can. This was stored under a sink with a leaky drainpipe, and the critical amount of moisture set off the reaction after everyone had left the room.  There is a safety warning in the experimental procedure regarding bromates being strong oxidizing agents and indicating that mixtures with finely divided organic materials are easily ignited. The catalytic nature of the cerium salt on this is not indicated, however. We alert people to the hazardous nature of this particular mixture, under conditions that are not unusual. (hazard: Flammable,Oxidizer)",
+   "source": "Pistoia Alliance Chemical Safety Library, reported by ACS Safety Letters",
+   "source_record": "https://safescience.cas.org/detail/CSL00132",
+   "check": "https://safescience.cas.org/detail/CSL00132"
+  },
+  {
+   "heading": "Stability and Reactivity / Reactions with other substances",
+   "value": "Sulfuric acid + Hydrogen peroxide + Peroxymonosulfuric acid + Water + Piranha solution: Abstract: Piranha solution is a dangerous and useful substance used throughout academia and industry. However, there is little peer-reviewed work on its safe use, and institutional protocols are limited in their applicability beyond their institute of origin. Here, we review institutional safety protocols for Piranha use to develop a consensus on the best safe practices and try to fill any gaps and resolve any ambiguities with reference to the related safety literature. (hazard: Explosive,Oxidizer) [https://pubs.acs.org/doi/10.1021/acs.chas.1c00094]",
+   "source": "Pistoia Alliance Chemical Safety Library, reported by Literature Reference",
+   "source_record": "https://safescience.cas.org/detail/CSL00189",
+   "check": "https://safescience.cas.org/detail/CSL00189"
+  },
+  {
+   "heading": "Stability and Reactivity / Reactions with other substances",
+   "value": "1,3,5-Benzenetriol, 2,4,6-trinitro-, potassium salt + Water + Acetic Acid + Potassium nitrite + Potassium hydroxide + Ethanol: \"The potassium salt of 2,4,6-trinitroso-1,3,5-benzenetriol, prepared in our laboratory precisely according to the literature procedure of R. Benedikt (Chem. Ber. 1878, 11, 1374), unexpectedly exploded. 1,3,5-Benzenetriol (1 g, 7.9 mmol) dissolved in 30 mL of H2O and 3 mL of glacial acetic acid was cooled at 6-9 °C and 3 equivalents of potassium nitrite (2 g, 23.7 mmol) in 2 mL water was added. The reaction mixture immediately became brownish and was stirred an additional 30 minutes. Potassium hydroxide (1.4 g, 23.7 mmol) was added, followed by 10 mL of ethanol. The precipitate of dark green crystals was filtered off to give the potassium salt (48%), which was stored in a covered flask on the bench. An hour and a half later, it exploded spontaneously, damaging some glass containers. According to the original report, 2,4,6-trinitroso-1,3,5-benzenetriol decomposes on heating at 130 °C.\" (reprint of full text) (hazard: Explosive) [10.1021/cen-v086n040.p004]",
+   "source": "Pistoia Alliance Chemical Safety Library, reported by Literature Reference",
+   "source_record": "https://safescience.cas.org/detail/CSL00202",
+   "check": "https://safescience.cas.org/detail/CSL00202"
+  },
+  {
+   "heading": "Stability and Reactivity / Reactivity Profile",
+   "value": "Water reacts with many substances, including but not limited to alkali metals, hydrides, strong halogenating agents, and chlorosilanes. These reactions can be hazardous and may result in flammable or toxic gas production, or generation of excessive heat that may cause pressurization to occur. Another reactive hazard is heat of mixing. Mixing substances such as sulfuric acid or sodium hydroxide with water may generate significant heat. Additionally, water is a good solvent for polar molecules, so it can form aqueous solutions if it comes into contact with such molecules.",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/30024",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/962#section=Reactivity-Profile"
+  }
+ ]
+}

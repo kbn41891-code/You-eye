@@ -18,7 +18,7 @@ def test_findings_cover_keys_training_lab_scout_and_gpu():
          "training": {"apprentice": {"trained": 1, "score": 42.9, "foundation_score": 63.1, "examples": 7, "pairs": 6},
                       "teachers": {"tryouts": 2, "assigned": []},
                       "lab": {"pending_job": "youeye-lab-002-s1", "pending_hours": 18.5},
-                      "tests": {"hours_since": 30}},
+                      "tests": {"hours_since": 40}},
          "research": {"screened_total": 10, "screened_24h": 0, "last": "2026-12-11T10:00:00Z"},
          "resources": {"gpu_hours_left": 27.9, "gpu_refresh": "2026-12-14T00:00:00Z"}}
     f = {x["key"]: x for x in health.findings(s, {"error": "Kaggle 401"}, now=NOW)}

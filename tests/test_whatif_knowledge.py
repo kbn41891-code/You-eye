@@ -290,3 +290,58 @@ def test_the_runner_publishes_only_when_the_page_changes(store, tmp_path):
     assert api.files == {}
     K.prove("water", "boils at 100 C at sea level", kind="creator", by="creator", store=store)
     assert P.publish_if_changed(state=st, api=api, store=store)["published"] is True
+
+
+# ---- published reference data (PubChem), word for word with its source ------------------------------------------
+
+RECORD = {"RecordTitle": "Water", "Reference": [
+    {"ReferenceNumber": 1, "SourceName": "Hazardous Substances Data Bank (HSDB)", "URL": "https://example.org/hsdb"},
+    {"ReferenceNumber": 2, "SourceName": "Pistoia Alliance Chemical Safety Library"}],
+    "Section": [{"TOCHeading": "Chemical and Physical Properties", "Section": [
+        {"TOCHeading": "Experimental Properties", "Section": [
+            {"TOCHeading": "Boiling Point", "Information": [
+                {"ReferenceNumber": 1, "Value": {"StringWithMarkup": [{"String": "99.974 °C"}]}},
+                {"ReferenceNumber": 1, "Value": {"Number": [100], "Unit": "°C"}}]},
+            {"TOCHeading": "Kovats Retention Index", "Information": [
+                {"ReferenceNumber": 1, "Value": {"Number": [575]}}]}]}]},
+        {"TOCHeading": "Safety and Hazards", "Section": [{"TOCHeading": "Stability and Reactivity", "Section": [
+            {"TOCHeading": "CSL Reaction Information", "Information": [
+                {"ReferenceNumber": 2, "Name": "CSL No", "URL": "https://csl/1", "Value": {"StringWithMarkup": [{"String": "CSL1"}]}},
+                {"ReferenceNumber": 2, "Name": "Reactants/Reagents", "Value": {"StringWithMarkup": [{"String": "SODIUM + WATER"}]}},
+                {"ReferenceNumber": 2, "Name": "Warning Message", "Value": {"StringWithMarkup": [{"String": "Violent, hydrogen released"}]}},
+                {"ReferenceNumber": 2, "Name": "Reference Source", "Value": {"StringWithMarkup": [{"String": "Bretherick's"}]}},
+                {"ReferenceNumber": 2, "Name": "CSL No", "URL": "https://csl/2", "Value": {"StringWithMarkup": [{"String": "CSL2"}]}},
+                {"ReferenceNumber": 2, "Name": "Reactants/Reagents", "Value": {"StringWithMarkup": [{"String": "MAGIC + WATER"}]}},
+                {"ReferenceNumber": 2, "Name": "Warning Message", "Value": {"StringWithMarkup": [{"String": "Unchecked story"}]}},
+                {"ReferenceNumber": 2, "Name": "Reference Source", "Value": {"StringWithMarkup": [{"String": "User Reported"}]}}]}]}]}]}
+
+
+def test_published_values_are_kept_word_for_word_with_their_source_and_unchecked_reports_are_left_out(tmp_path):
+    from hive import whatif_reference as R
+    calls = []
+
+    def get(url):
+        calls.append(url)
+        return {"IdentifierList": {"CID": [962]}} if "/cids/" in url else {"Record": RECORD}
+    assert R.import_one("water", get=get, out_dir=tmp_path) == {"subject": "water", "cid": 962, "values": 3}
+    vals = R.load("water", dir_=tmp_path)["values"]
+    assert [v["value"] for v in vals[:2]] == ["99.974 °C", "100 °C"]                  # both sources kept, not picked
+    assert vals[0]["source"] == "Hazardous Substances Data Bank (HSDB)"
+    assert "Kovats" not in json.dumps(vals)
+    r = vals[2]
+    assert r["value"].startswith("SODIUM + WATER: Violent") and "Bretherick" in r["source"] and r["check"] == "https://csl/1"
+    assert "MAGIC" not in json.dumps(vals)                                              # 'User Reported' is unchecked
+    fs = R.facts("water", dir_=tmp_path)
+    assert all(f["kind"] == "reference" and "via PubChem compound 962" in f["proof"]["source"] for f in fs)
+    assert R.facts("rock", dir_=tmp_path) == []
+
+
+def test_a_measurement_is_never_mistaken_for_a_phone_number():
+    for ok in ("MP: -259.2 deg (13.96 K) at 54 mm (triple point); BP: -252.77 (20.39 K)",
+               "0.0899 g/L at 0 °C and 101.325 kPa", "temps 20.5 21.0 22.5 23.0",
+               "about 1 000 000 000 atoms", "ISBN 978-0-306-40615-7", "CAS 7732-18-5", "on 2026-12-18"):
+        P.leak_check({"text": ok})
+    for bad in ("555.123.4567", "+44 7700 900123", "07700 900123", "(555) 123-4567", "555 123 4567",
+                "call 5551234567 now"):
+        with pytest.raises(P.Leak):
+            P.leak_check({"text": bad})

@@ -83,11 +83,14 @@ W3. **What If as three separate systems, every result traceable (creator, 2026-1
    properties": today an entity holds only what is in its record (a handful of facts), not every known property; a
    person playing an element must have each claimed fact checked before it is added (W2's proof gate).
    **Status 2026-12-18: the three systems are built** (`hive/whatif_knowledge.py`, `hive/entities.py`; decision 55,
-   37 tests). Knowledge lives apart from the entities and changes only through a checked proof; experiments keep
-   versions, SIMULATED results and screened physical results; every fact keeps its permanent links. Honest gap on
-   "all known properties": Water has 5 sourced handbook values, Copper 9, Oxygen 1, the other ten entities none yet.
-   NEXT: import more sourced properties (e.g. PubChem/NIST, each value with its source) so every entity starts with
-   what is already known; "be the element" sign-in where a person's claimed facts each go through the gate.
+   tests). Knowledge lives apart from the entities and changes only through a checked proof; experiments keep
+   versions, SIMULATED results and screened physical results; every fact keeps its permanent links.
+   "All known properties": every property and checked reaction report PubChem (US National Library of Medicine)
+   publishes is now imported word for word with its source and a check link (`hive/whatif_reference.py`): Water
+   44 + 5 handbook values, Copper 50 + 9, Iron 40, Oxygen 65 + 1, Hydrogen 68. Unchecked ("User Reported") reaction
+   reports are left out. Mud, Rock, Heat, Electricity, Magnetism, Cells, Plants and Organisms have no compound record:
+   still none. NEXT: sources for mixtures, minerals and living things; "be the element" sign-in where a person's
+   claimed facts each go through the gate; reactions between two entities computed from both records.
    Fixed the same day: the entity world was never saved (its folder was excluded from saving, so every runner pass
    started from nothing); it is now saved and copied to Hugging Face with the hive's backup.
 
@@ -160,7 +163,11 @@ W1. **What If becomes an open ecosystem of entity AIs (creator, 2026-12-13; full
    this is, what happens if you tap Agree, what happens if you don't, and one obvious button. Modern, calm design;
    same layout for every kind of card. Verify with screenshots on a phone-sized screen before shipping.
 
-1. **Always-awake foundation.** The app goes dark the moment a cloud session ends, because only a running
+1. **Always-awake foundation — NOW URGENT (18 Dec).** GitHub's free minutes for this private repository (2,000 a
+   month) were 1,543 used by 18 Dec; the hive is now rationed to about one runner pass a day until 1 Jan (decision 56,
+   `hive/actions_budget.py`). A free always-on host for the hive's heartbeat (a free Hugging Face Space is the obvious
+   one: the creator already has the account) brings back passes all day. Notice asks the creator for the go-ahead.
+   Previous text: **Always-awake foundation.** The app goes dark the moment a cloud session ends, because only a running
    session serves the relay. Creator chose "a small paid floor" but then asked what it does; Claude explained
    and offered to set up the **free ($0) always-awake path first** (Oracle Always-Free VM, or similar) and
    only pay if that's not enough. _Awaiting creator's go-ahead on which host._ This is the #1 structural gap.
@@ -216,6 +223,11 @@ W1. **What If becomes an open ecosystem of entity AIs (creator, 2026-12-13; full
 
 ## Recently done (keep short; prune older than ~2 weeks)
 
+- 2026-12-18 — **Hive passes no longer waste their time.** Reloading memory from the Hugging Face backup took
+  3-9 of each pass's 20 minutes (it downloaded all ~245 old backup indexes); now 6-12 seconds, so What If, the
+  scout and Manus get their turn again. A free model that has used its daily allowance is now skipped at once
+  instead of waited on (What If's entity talks: stuck for 4 minutes, now 24 seconds). The What If privacy check
+  no longer mistakes big numbers or book ISBNs for phone numbers.
 - 2026-12-13 — **Readiness % honesty fix (Manus audit E).** The home number now measures only the members that
   actually answer the question (was a 23-agent roster average that read ~100% while 5 debated; now ~80% and it
   drops when a picked member is down). Formula shown on tap. `hive/liveness.combined`; new tests.

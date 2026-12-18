@@ -370,18 +370,21 @@ class ObjectStore:
     @classmethod
     def recover(cls, manifest_path: str | Path, backends: list[StorageBackend], replicas: int = 2) -> "ObjectStore":
         """Rebuild a lost local manifest from the newest backup found on any back end."""
-        best_key, best_data = None, None
-        for b in backends:
+        # Newest first, and stop at the first copy that downloads: fetching every index ever saved, oldest
+        # first, took the runner over nine of its twenty minutes on 18 Dec 2026 (about 245 indexes).
+        candidates = []
+        for i, b in enumerate(backends):
             try:
-                keys = [k for k in b.keys() if k.startswith(MANIFEST_PREFIX)]
+                candidates += [(k, i, b) for k in b.keys() if k.startswith(MANIFEST_PREFIX)]
             except BackendError:
                 continue
-            for k in keys:
-                if best_key is None or k > best_key:
-                    try:
-                        best_data, best_key = b.get(k), k
-                    except BackendError:
-                        continue
+        best_key, best_data = None, None
+        for k, _, b in sorted(candidates, key=lambda c: (c[0], -c[1]), reverse=True):
+            try:
+                best_data, best_key = b.get(k), k
+                break
+            except BackendError:
+                continue
         if best_data is None:
             raise StoreError("no manifest backup found on any back end")
         Path(manifest_path).write_bytes(best_data)

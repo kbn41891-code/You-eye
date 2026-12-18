@@ -1,0 +1,290 @@
+{
+ "subject": "iron",
+ "database": "PubChem (US National Library of Medicine)",
+ "cid": 23925,
+ "title": "Iron",
+ "fetched": "2026-12-18T01:36:24Z",
+ "page": "https://pubchem.ncbi.nlm.nih.gov/compound/23925",
+ "values": [
+  {
+   "heading": "Experimental Properties / Physical Description",
+   "value": "Iron, [powdered] appears as a gray lustrous powder. Used in powder metallurgy and as a catalyst in chemical manufacture.",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/11656",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Physical-Description"
+  },
+  {
+   "heading": "Experimental Properties / Physical Description",
+   "value": "Dry Powder; Other Solid; Dry Powder; Large Crystals; Large Crystals; Dry Powder; Wet Solid; Other Solid; CBI; Large Crystals; Other Solid; Dry Powder; Other Solid; Wet Solid",
+   "source": "EPA Chemical Data Reporting (CDR)",
+   "source_record": "https://www.epa.gov/chemical-data-reporting",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Physical-Description"
+  },
+  {
+   "heading": "Experimental Properties / Physical Description",
+   "value": "Gray metallic, pyrophoric powder; [CAMEO]",
+   "source": "Haz-Map, Information on Hazardous Chemicals and Occupational Diseases",
+   "source_record": "",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Physical-Description"
+  },
+  {
+   "heading": "Experimental Properties / Physical Description",
+   "value": "Appearance and odor vary depending upon the specific soluble iron salt.",
+   "source": "Occupational Safety and Health Administration (OSHA)",
+   "source_record": "https://www.osha.gov/chemicaldata/499",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Physical-Description"
+  },
+  {
+   "heading": "Experimental Properties / Color/Form",
+   "value": "Silvery-white or gray, soft, ductile, malleable metal ... In powder form it is black to gray",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/604",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Color/Form"
+  },
+  {
+   "heading": "Experimental Properties / Color/Form",
+   "value": "Cubic crystal system. Body-centered cubic structure",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/604",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Color/Form"
+  },
+  {
+   "heading": "Experimental Properties / Color/Form",
+   "value": "Silver-white or gray metal",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/604",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Color/Form"
+  },
+  {
+   "heading": "Experimental Properties / Color/Form",
+   "value": "TENACIOUS, LUSTROUS METAL",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/604",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Color/Form"
+  },
+  {
+   "heading": "Experimental Properties / Color/Form",
+   "value": "Pure iron is a silvery white, relatively soft metal",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/604",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Color/Form"
+  },
+  {
+   "heading": "Experimental Properties / Boiling Point",
+   "value": "2,861 °C",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/604",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Boiling-Point"
+  },
+  {
+   "heading": "Experimental Properties / Boiling Point",
+   "value": "288 °F",
+   "source": "Occupational Safety and Health Administration (OSHA)",
+   "source_record": "https://www.osha.gov/chemicaldata/499",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Boiling-Point"
+  },
+  {
+   "heading": "Experimental Properties / Boiling Point",
+   "value": "2861 °C @760 [mm Hg]",
+   "source": "PAC Chemical Database, U.S. Department of Energy",
+   "source_record": "https://emhub1.energy.gov/pacteel/search#7439-89-6",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Boiling-Point"
+  },
+  {
+   "heading": "Experimental Properties / Melting Point",
+   "value": "1538 °C",
+   "source": "DrugBank",
+   "source_record": "https://go.drugbank.com/drugs/DB01592",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Melting-Point"
+  },
+  {
+   "heading": "Experimental Properties / Melting Point",
+   "value": "1,538 °C",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/604",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Melting-Point"
+  },
+  {
+   "heading": "Experimental Properties / Melting Point",
+   "value": "Melting point: ...cast 1000-1300 °C; wrought 1500 °C; steel 1300 °C",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/604",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Melting-Point"
+  },
+  {
+   "heading": "Experimental Properties / Melting Point",
+   "value": "1538 °C",
+   "source": "PAC Chemical Database, U.S. Department of Energy",
+   "source_record": "https://emhub1.energy.gov/pacteel/search#7439-89-6",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Melting-Point"
+  },
+  {
+   "heading": "Experimental Properties / Solubility",
+   "value": "INSOL IN HOT & COLD WATER, ALKALI, ALC, ETHER; SOL IN ACIDS",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/604",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Solubility"
+  },
+  {
+   "heading": "Experimental Properties / Solubility",
+   "value": "Soluble in dilute acid.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/604",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Solubility"
+  },
+  {
+   "heading": "Experimental Properties / Density",
+   "value": "7.87 g/cu cm",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/604",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Density"
+  },
+  {
+   "heading": "Experimental Properties / Density",
+   "value": "Density: ...cast 7.76; wrought 7.25-7.78; steel 7.6-7.78.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/604",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Density"
+  },
+  {
+   "heading": "Experimental Properties / Density",
+   "value": "7.87 @25 °C",
+   "source": "PAC Chemical Database, U.S. Department of Energy",
+   "source_record": "https://emhub1.energy.gov/pacteel/search#7439-89-6",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Density"
+  },
+  {
+   "heading": "Experimental Properties / Vapor Pressure",
+   "value": "1Pa at 1455 °C (solid); 10 Pa at 1617 °C; 100 Pa at 1818 °C; 1 kPa at 2073 °C; 10 kPa at 2406 °C; 100 kPa at 2859 °C",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/604",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Vapor-Pressure"
+  },
+  {
+   "heading": "Experimental Properties / Vapor Pressure",
+   "value": "depends upon the specific compound",
+   "source": "Occupational Safety and Health Administration (OSHA)",
+   "source_record": "https://www.osha.gov/chemicaldata/499",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Vapor-Pressure"
+  },
+  {
+   "heading": "Experimental Properties / Stability/Shelf Life",
+   "value": "Stable in dry air but readily oxidizes in moist air forming \"rust\" (chiefly oxide, hydrated).",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/604",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Stability/Shelf-Life"
+  },
+  {
+   "heading": "Experimental Properties / Other Experimental Properties",
+   "value": "Readily attacked by diluted mineral acids and attacked or dissolved by organic acids.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/604",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Other-Experimental-Properties"
+  },
+  {
+   "heading": "Experimental Properties / Other Experimental Properties",
+   "value": "Not appreciably attacked by cold concentrated /sulfuric acid/ or /nitric acid/, but is attacked by the hot acids.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/604",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Other-Experimental-Properties"
+  },
+  {
+   "heading": "Experimental Properties / Other Experimental Properties",
+   "value": "Four naturally occurring isotopes (54)Fe (5.82%), (56)Fe (91.66%), (57)Fe (2.19%), (58)Fe (0.33%).",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/604",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Other-Experimental-Properties"
+  },
+  {
+   "heading": "Experimental Properties / Other Experimental Properties",
+   "value": "Valences 2, 3; seldom 1, 4, 6",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/604",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Other-Experimental-Properties"
+  },
+  {
+   "heading": "Experimental Properties / Other Experimental Properties",
+   "value": "For more Other Experimental Properties (Complete) data for IRON, ELEMENTAL (10 total), please visit the HSDB record page.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/604",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Other-Experimental-Properties"
+  },
+  {
+   "heading": "Stability and Reactivity / Air and Water Reactions",
+   "value": "Highly flammable. May react with water to give off hydrogen, a flammable gas. The heat from this reaction may ignite the hydrogen. The substance is said to be pyrophoric.",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/11656",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Air-and-Water-Reactions"
+  },
+  {
+   "heading": "Stability and Reactivity / Reactive Group",
+   "value": "Metals, Elemental and Powder, Active",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/11656",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Reactive-Group"
+  },
+  {
+   "heading": "Stability and Reactivity / Reactivity Alerts",
+   "value": "Strong Reducing Agent Known Catalytic Activity Water-Reactive Pyrophoric",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/11656",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Reactivity-Alerts"
+  },
+  {
+   "heading": "Stability and Reactivity / Reactions with other substances",
+   "value": "THIONYL CHLORIDE + ETHYL ACETATE + IRON: Galvanised drums burst when used for storing thionyl chloride in ethyl acetate (hazard: Gas Under Pressure)",
+   "source": "Pistoia Alliance Chemical Safety Library, reported by Bretherick's",
+   "source_record": "https://safescience.cas.org/detail/CSL00036",
+   "check": "https://safescience.cas.org/detail/CSL00036"
+  },
+  {
+   "heading": "Stability and Reactivity / Reactions with other substances",
+   "value": "Dried Pyridine “Perchromate’’ + stainless steel: It lias been brought to our attention by Professor H. J. Emeleus that pyridine “perchromate” has been known to explode violently. The preparation of pyridine “perchromate” is described in our recently published book (Adams, D. M., and Raynor, J. S., “Advanced Practical Inorganic Chemistry,” John Wiley & Sons Ltd., London, 1965, p. 50). Dr. E. A. V. Ebsworth of Cambridge University suffered the loss of several fingers as a result of an explosion involving little more than 5 grams of the solid; this had been standing around for some time and exploded when touched with a stainless steel spatula at room temperature. In our classes we have never had an explosion with this compound, probably because most of a prepara- tion is used straight away for further tests, and the material has not been allowed to dry out completely. We want to draw the attention of teachers of chemistry to this hazard, which was not known to us at the time the book was published. If prepared, the compound should be used on the same day, and surplus material should be destroyed by treatment with dilute alkali before leaving the laboratory. [https://pubs.acs.org/doi/pdf/10.1021/ed043p94]",
+   "source": "Pistoia Alliance Chemical Safety Library, reported by Literature Reference",
+   "source_record": "https://safescience.cas.org/detail/CSL00184",
+   "check": "https://safescience.cas.org/detail/CSL00184"
+  },
+  {
+   "heading": "Stability and Reactivity / Reactivity Profile",
+   "value": "IRON, [POWDERED] is pyrophoric [Bretherick, 1979 p. 170-1]. A strong reducing agent and therefore incompatible with oxidizing agents. Burns in chlorine gas [Mellor 2, Supp. 1:380 1956]. Reacts with fluorine with incandescence [Mellor 13:314, 315, 1946-1947].",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/11656",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Reactivity-Profile"
+  },
+  {
+   "heading": "Stability and Reactivity / Hazardous Reactivities and Incompatibilities",
+   "value": "Iron and hydrogen peroxide ignite immediately if a trace of manganese dioxide is present.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/604",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Hazardous-Reactivities-and-Incompatibilities"
+  },
+  {
+   "heading": "Stability and Reactivity / Hazardous Reactivities and Incompatibilities",
+   "value": "Powdered iron reacts with fluorine below redness with incandescence.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/604",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Hazardous-Reactivities-and-Incompatibilities"
+  },
+  {
+   "heading": "Stability and Reactivity / Hazardous Reactivities and Incompatibilities",
+   "value": "Chlorine trifluoride reacts with iron with incandescence.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/604",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Hazardous-Reactivities-and-Incompatibilities"
+  },
+  {
+   "heading": "Stability and Reactivity / Hazardous Reactivities and Incompatibilities",
+   "value": "In a study of the spontaneous exothermic reaction of iron powder or turnings with water in absence of chlorides, rust was found to catalyse the reaction.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/604",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Hazardous-Reactivities-and-Incompatibilities"
+  },
+  {
+   "heading": "Stability and Reactivity / Hazardous Reactivities and Incompatibilities",
+   "value": "For more Hazardous Reactivities and Incompatibilities (Complete) data for IRON, ELEMENTAL (9 total), please visit the HSDB record page.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/604",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23925#section=Hazardous-Reactivities-and-Incompatibilities"
+  }
+ ]
+}

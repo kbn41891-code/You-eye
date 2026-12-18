@@ -383,11 +383,51 @@
   "at": "2026-12-18T01:16:51Z"
  },
  {
-  "id": "N9b1de515",
+  "id": "Ndc7e8c4c",
+  "kind": "problem",
+  "title": "GitHub's free minutes were about to run out - the hive is now rationed",
+  "summary": "What happened: this month the hive's scheduled jobs on GitHub had used 1,543 of the 2,000 free minutes a private project gets, at about 155 a day. They would have run out around 21 December and the hive would have stopped completely until 1 January. The runner's own counter showed only 571 because it never counted the passes that got cut off. What changed: every scheduled job now checks GitHub's real numbers first and only runs if it fits in today's fair share of what is left (about 28 minutes a day). The runner comes first: about one pass a day instead of six. The hive tests run once a day wh",
+  "by": "claude",
+  "at": "2026-12-18T01:45:53Z"
+ },
+ {
+  "id": "Nfc0efc4b",
+  "kind": "action",
+  "title": "Let the hive run all day again on a free host?",
+  "summary": "GitHub's free minutes only allow about one hive pass a day until 1 January. The lasting fix is to move the hive's heartbeat to a free always-on place. The obvious one is a free Hugging Face Space on the account you already use (no card, no plan). If you say yes, I will set it up, test it, and keep GitHub only as the backup. If you say no, the hive keeps running about once a day and goes back to normal in January.",
+  "by": "claude",
+  "at": "2026-12-18T01:45:53Z"
+ },
+ {
+  "id": "N491e0a0c",
+  "kind": "update",
+  "title": "Manus's audit paused: its free credits ran out",
+  "summary": "Manus started auditing today's 18 changes but stopped after 188 credits with 'not enough credits'. Nothing was charged: the hive only uses Manus's free daily credits. The audit is sent again once the credits refresh; every point it raises will be answered and shown here.",
+  "by": "claude",
+  "at": "2026-12-18T02:10:47Z"
+ },
+ {
+  "id": "N70b14aca",
+  "kind": "update",
+  "title": "Hive passes were wasting half their time - fixed",
+  "summary": "Each pass started by reloading its memory from the Hugging Face backup, and that took 3 to 9 of its 20 minutes because it downloaded every backup index ever saved (about 245) just to use the newest. So What If, the scout and Manus kept getting skipped. It now fetches only the newest (6 seconds in a test). Nothing in the backups changed: all of them are still kept.",
+  "by": "claude",
+  "at": "2026-12-18T02:20:53Z"
+ },
+ {
+  "id": "N5b2438b0",
+  "kind": "update",
+  "title": "What If's entities were stuck waiting - fixed",
+  "summary": "The entities' conversations ran on one free model that had used its 100 requests for the day, and the hive kept waiting for it until What If's 4 minutes were gone. Now a model that is out for the day is skipped at once and the next free model answers. A test conversation took 24 seconds. Short slowdowns are still waited out as before. New experiments still stay 'proposed - not proven' until two exam-proven reviewers pass them, and the reviewer list comes from the seat exam that is finishing now.",
+  "by": "claude",
+  "at": "2026-12-18T02:56:04Z"
+ },
+ {
+  "id": "N67f134fe",
   "kind": "update",
   "title": "Model try-outs: one passed, one failed",
   "summary": "Agentic-LongLive-Planner-Qwen3-8B (planning model) passed 3/3 text tests at 16.9 tokens a second on the free Kaggle GPUs. Yi-1.5-34B-Chat failed to load (it could not set up its working memory on the GPUs). 13 models are still waiting. Free GPU hours fell from 25.2 to 10.2 during this 2-hour run; the lab trial running at the same time may account for some of that, not checked. Hours refresh on 19 December.",
   "by": "claude",
-  "at": "2026-12-18T03:19:02Z"
+  "at": "2026-12-18T03:24:12Z"
  }
 ]

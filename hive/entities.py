@@ -431,8 +431,10 @@ def simulate(eid: int, solver: str, params: dict, *, by: str, store: Path = STOR
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 class _Phone:
     """A phone number: digit groups split by spaces, dashes, dots or brackets, 9 to 13 digits in all (or 10-12 in a
-    row), optionally with +country. Never a decimal measurement (1.25663706212) or a date (2026-12-18)."""
-    _rx = re.compile(r"(?<![\w.])\+?\(?\d{1,5}\)?(?:[\s.-]{1,2}\(?\d{2,7}\)?){1,4}(?![\w.])|(?<![\w.])\+?\d{10,12}(?![\w.])")
+    row), optionally with +country. Never a decimal measurement (1.25663706212), a date (2026-12-18), a number
+    written in thousands (1 000 000 000) or part of a longer code (ISBN 978-0-306-40615-7)."""
+    _rx = re.compile(r"(?<![\w.-])\+?\(?\d{1,5}\)?(?:[\s.-]{1,2}\(?\d{2,7}\)?){1,4}(?![\w.]|-\d)"
+                     r"|(?<![\w.-])\+?\d{10,12}(?![\w.]|-\d)")   # not part of a longer code (ISBN 978-0-306-40615-7)
 
     def search(self, text: str):
         for m in self._rx.finditer(text or ""):
@@ -440,8 +442,14 @@ class _Phone:
             digits = sum(c.isdigit() for c in s)
             if not 9 <= digits <= 13:
                 continue
-            if re.fullmatch(r"\d+\.\d+", s) or re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
-                continue   # a decimal number or a date
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
+                continue   # a date
+            if re.fullmatch(r"\d{1,3}(?: \d{3})+", s):
+                continue   # a large number written in thousands (1 000 000 000)
+            # a decimal measurement (252.77, 20.39): a dot-joined part whose groups are not all 2+ digits phone groups
+            if any("." in c and not re.fullmatch(r"\d{2,5}(?:\.\d{3,4}){1,3}", c)
+                   for c in re.split(r"[\s()+-]+", s) if c):
+                continue
             return m
         return None
 
@@ -658,12 +666,34 @@ def research(n: int = 1, *, provider=None, reviewers=None, store: Path = STORE) 
     return out
 
 
+class _Fallback:
+    """The verified free models in order; when one fails (its daily allowance used up, down), the next answers.
+    One call never waits on a model that has run out for the day."""
+
+    def __init__(self, specs, make=None):
+        from .providers import make_provider
+        self.specs, self.make, self.i, self.cur = list(specs), make or make_provider, 0, None
+
+    def complete(self, system, user, **kw):
+        errors = []
+        while self.i < len(self.specs):
+            spec = self.specs[self.i]
+            try:
+                if self.cur is None:
+                    self.cur = self.make(spec)
+                return self.cur.complete(system, user, **kw)
+            except Exception as e:   # noqa: BLE001 - this model is out for now: the next one answers
+                errors.append(f"{spec}: {type(e).__name__}: {str(e)[:80]}")
+                self.i, self.cur = self.i + 1, None
+        raise RuntimeError("no free model answered: " + "; ".join(errors[-3:]))
+
+
 def _model():
-    from .whatif import _free_model
-    p = _free_model()
-    if p is None:
+    from .whatif import free_models
+    specs = free_models()
+    if not specs:
         raise RuntimeError("no verified free model is available right now")
-    return p
+    return _Fallback(specs)
 
 
 def main(argv=None) -> int:

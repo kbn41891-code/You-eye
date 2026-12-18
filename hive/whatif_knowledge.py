@@ -59,7 +59,9 @@ def _read(subject: str, store: Path) -> dict:
 
 
 def reference_facts(subject: str) -> list[dict]:
-    """Handbook and CODATA values the repository already holds with their sources (lab/constants.py)."""
+    """Handbook and CODATA values the repository already holds with their sources (lab/constants.py), then every
+    property and reaction PubChem publishes for the substance, word for word with its source (hive/whatif_reference.py).
+    """
     from lab import constants as C
     out = []
     mat = REFERENCE_MATERIALS.get(subject)
@@ -75,7 +77,8 @@ def reference_facts(subject: str) -> list[dict]:
                     "text": f"van der Waals constants for {gas}: a = {a:g} Pa m^6/mol^2, b = {b:g} m^3/mol",
                     "proof": {"source": "CRC Handbook, converted to SI (lab/constants.py)", "a": a, "b": b},
                     "links": {"by": ["lab/constants.py"]}, "status": "current"})
-    return out
+    from .whatif_reference import facts as published
+    return out + published(subject)
 
 
 def facts(subject: str, *, store: Path = STORE, include_retired: bool = False) -> list[dict]:

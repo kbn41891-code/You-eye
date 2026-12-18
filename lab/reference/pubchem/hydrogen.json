@@ -1,0 +1,486 @@
+{
+ "subject": "hydrogen",
+ "database": "PubChem (US National Library of Medicine)",
+ "cid": 783,
+ "title": "Hydrogen",
+ "fetched": "2026-12-18T01:36:27Z",
+ "page": "https://pubchem.ncbi.nlm.nih.gov/compound/783",
+ "values": [
+  {
+   "heading": "Experimental Properties / Physical Description",
+   "value": "Hydrogen is a colorless, odorless gas. It is easily ignited. Once ignited it burns with a pale blue, almost invisible flame. The vapors are lighter than air. It is flammable over a wide range of vapor/air concentrations. Hydrogen is not toxic but is a simple asphyxiate by the displacement of oxygen in the air. Under prolonged exposure to fire or intense heat the containers may rupture violently and rocket. Hydrogen is used to make other chemicals and in oxyhydrogen welding and cutting.",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/8729",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Physical-Description"
+  },
+  {
+   "heading": "Experimental Properties / Physical Description",
+   "value": "Hydrogen, refrigerated liquid (cryogenic liquid) appears as a colorless very cold liquid shipped in special heavily insulated containers. Boils at -442 °F. Contact causes severe frostbite. Hydrogen gas at normal temperatures is lighter than air but until vapors boiling off from the liquid warm up they are heavier than air. Very easily ignited. Burns with a pale blue, almost invisible flame. A leak could be either a vapor or a liquid leak. The container is designed to vent the vapor as it is boils off. Under prolonged exposure to intense heat the containers may rupture violently and rocket.",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/3606",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Physical-Description"
+  },
+  {
+   "heading": "Experimental Properties / Physical Description",
+   "value": "Gas Vapor; Dry Powder; Wet Solid; Other Solid; CBI; Liquid; Gas Vapor; Liquid",
+   "source": "EPA Chemical Data Reporting (CDR)",
+   "source_record": "https://www.epa.gov/chemical-data-reporting",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Physical-Description"
+  },
+  {
+   "heading": "Experimental Properties / Physical Description",
+   "value": "Colourless, odourless, highly flammable gas",
+   "source": "EU Food Improvement Agents",
+   "source_record": "https://eur-lex.europa.eu/eli/reg/2012/231/oj",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Physical-Description"
+  },
+  {
+   "heading": "Experimental Properties / Physical Description",
+   "value": "Colorless gas; [HSDB] Vapor density = 0.069 (lighter than air); [HSDB]",
+   "source": "Haz-Map, Information on Hazardous Chemicals and Occupational Diseases",
+   "source_record": "",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Physical-Description"
+  },
+  {
+   "heading": "Experimental Properties / Physical Description",
+   "value": "Liquid",
+   "source": "Human Metabolome Database (HMDB)",
+   "source_record": "http://www.hmdb.ca/metabolites/HMDB0001362",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Physical-Description"
+  },
+  {
+   "heading": "Experimental Properties / Physical Description",
+   "value": "ODOURLESS COLOURLESS COMPRESSED GAS.",
+   "source": "ILO-WHO International Chemical Safety Cards (ICSCs)",
+   "source_record": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0001",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Physical-Description"
+  },
+  {
+   "heading": "Experimental Properties / Color/Form",
+   "value": "Colorless gas",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5026",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Color/Form"
+  },
+  {
+   "heading": "Experimental Properties / Color/Form",
+   "value": "... hydrogen under ordinary conditions consists of two kinds of molecules, known as ortho- and para-hydrogen, which differ from one another by the spins of their electrons and nuclei. Normal hydrogen at room temperature contains 25% of the para form and 75% of the ortho form. The ortho form cannot be prepared in the pure state",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5026",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Color/Form"
+  },
+  {
+   "heading": "Experimental Properties / Odor",
+   "value": "Odorless",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5026",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Odor"
+  },
+  {
+   "heading": "Experimental Properties / Taste",
+   "value": "Tasteless",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5026",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Taste"
+  },
+  {
+   "heading": "Experimental Properties / Boiling Point",
+   "value": "-423 °F at 760 mmHg (USCG, 1999)",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/8729",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Boiling-Point"
+  },
+  {
+   "heading": "Experimental Properties / Boiling Point",
+   "value": "-423 °F at 760 mmHg (USCG, 1999)",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/3606",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Boiling-Point"
+  },
+  {
+   "heading": "Experimental Properties / Boiling Point",
+   "value": "-259.16 °C",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5026",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Boiling-Point"
+  },
+  {
+   "heading": "Experimental Properties / Boiling Point",
+   "value": "-253 °C",
+   "source": "ILO-WHO International Chemical Safety Cards (ICSCs)",
+   "source_record": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0001",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Boiling-Point"
+  },
+  {
+   "heading": "Experimental Properties / Boiling Point",
+   "value": "-252.8 °C @760 [mm Hg]",
+   "source": "PAC Chemical Database, U.S. Department of Energy",
+   "source_record": "https://emhub1.energy.gov/pacteel/search#1333-74-0",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Boiling-Point"
+  },
+  {
+   "heading": "Experimental Properties / Melting Point",
+   "value": "-434 °F (USCG, 1999)",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/8729",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Melting-Point"
+  },
+  {
+   "heading": "Experimental Properties / Melting Point",
+   "value": "-434 °F (USCG, 1999)",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/3606",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Melting-Point"
+  },
+  {
+   "heading": "Experimental Properties / Melting Point",
+   "value": "-252.762 °C",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5026",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Melting-Point"
+  },
+  {
+   "heading": "Experimental Properties / Melting Point",
+   "value": "-259.2 °C",
+   "source": "Human Metabolome Database (HMDB)",
+   "source_record": "http://www.hmdb.ca/metabolites/HMDB0001362",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Melting-Point"
+  },
+  {
+   "heading": "Experimental Properties / Melting Point",
+   "value": "-259 °C",
+   "source": "ILO-WHO International Chemical Safety Cards (ICSCs)",
+   "source_record": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0001",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Melting-Point"
+  },
+  {
+   "heading": "Experimental Properties / Melting Point",
+   "value": "-259.18 °C",
+   "source": "PAC Chemical Database, U.S. Department of Energy",
+   "source_record": "https://emhub1.energy.gov/pacteel/search#1333-74-0",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Melting-Point"
+  },
+  {
+   "heading": "Experimental Properties / Flash Point",
+   "value": "Flammable gas",
+   "source": "ILO-WHO International Chemical Safety Cards (ICSCs)",
+   "source_record": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0001",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Flash-Point"
+  },
+  {
+   "heading": "Experimental Properties / Solubility",
+   "value": "In water, 1.62 mg/L at 21 °C",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5026",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Solubility"
+  },
+  {
+   "heading": "Experimental Properties / Solubility",
+   "value": "Soluble in about 50 volumes of water at 0 degC",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5026",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Solubility"
+  },
+  {
+   "heading": "Experimental Properties / Solubility",
+   "value": "Very low solubility in most liquids",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5026",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Solubility"
+  },
+  {
+   "heading": "Experimental Properties / Solubility",
+   "value": "0.00162 mg/mL at 21 °C",
+   "source": "Human Metabolome Database (HMDB)",
+   "source_record": "http://www.hmdb.ca/metabolites/HMDB0001362",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Solubility"
+  },
+  {
+   "heading": "Experimental Properties / Solubility",
+   "value": "Solubility in water, mg/l at 21 °C: 1.62 (very poor)",
+   "source": "ILO-WHO International Chemical Safety Cards (ICSCs)",
+   "source_record": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0001",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Solubility"
+  },
+  {
+   "heading": "Experimental Properties / Density",
+   "value": "0.071 at -423.4 °F (USCG, 1999) - Less dense than water; will float",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/8729",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Density"
+  },
+  {
+   "heading": "Experimental Properties / Density",
+   "value": "0.071 at -423.4 °F (USCG, 1999) - Less dense than water; will float",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/3606",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Density"
+  },
+  {
+   "heading": "Experimental Properties / Density",
+   "value": "0.082 g/L",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5026",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Density"
+  },
+  {
+   "heading": "Experimental Properties / Density",
+   "value": "Density: 0.069 (gas) (Air= 1); 0.0700 at BP (liq); 0.0763 at 13 K (solid). One liter of gas at 0 °C weighs 0.08987 g",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5026",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Density"
+  },
+  {
+   "heading": "Experimental Properties / Density",
+   "value": "Physical and Thermodynmic Properties Gaseous Hydrogen[Table#5046]",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5026",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Density"
+  },
+  {
+   "heading": "Experimental Properties / Density",
+   "value": "Physical and Thermodynamic Properties of Solid Hydrogen[Table#5048]",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5026",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Density"
+  },
+  {
+   "heading": "Experimental Properties / Density",
+   "value": "0.070 @ -253°C",
+   "source": "PAC Chemical Database, U.S. Department of Energy",
+   "source_record": "https://emhub1.energy.gov/pacteel/search#1333-74-0",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Density"
+  },
+  {
+   "heading": "Experimental Properties / Vapor Density",
+   "value": "Relative vapor density  (air = 1): 0.07",
+   "source": "ILO-WHO International Chemical Safety Cards (ICSCs)",
+   "source_record": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0001",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Vapor-Density"
+  },
+  {
+   "heading": "Experimental Properties / Vapor Pressure",
+   "value": "1.24X10+6 mm Hg at 25 °C",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5026",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Vapor-Pressure"
+  },
+  {
+   "heading": "Experimental Properties / Vapor Pressure",
+   "value": "Vapor pressure, kPa at 25 °C: 165320",
+   "source": "ILO-WHO International Chemical Safety Cards (ICSCs)",
+   "source_record": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0001",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Vapor-Pressure"
+  },
+  {
+   "heading": "Experimental Properties / Vapor Pressure",
+   "value": "1240000 [mm Hg] @25 °C",
+   "source": "PAC Chemical Database, U.S. Department of Energy",
+   "source_record": "https://emhub1.energy.gov/pacteel/search#1333-74-0",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Vapor-Pressure"
+  },
+  {
+   "heading": "Experimental Properties / Stability/Shelf Life",
+   "value": "Stable under recommended storage conditions.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5026",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Stability/Shelf-Life"
+  },
+  {
+   "heading": "Experimental Properties / Autoignition Temperature",
+   "value": "1065 °F (USCG, 1999)",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/8729",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Autoignition-Temperature"
+  },
+  {
+   "heading": "Experimental Properties / Autoignition Temperature",
+   "value": "1065 °F (USCG, 1999)",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/3606",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Autoignition-Temperature"
+  },
+  {
+   "heading": "Experimental Properties / Autoignition Temperature",
+   "value": "932 °F (500 °C)",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5026",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Autoignition-Temperature"
+  },
+  {
+   "heading": "Experimental Properties / Autoignition Temperature",
+   "value": "560 °C",
+   "source": "ILO-WHO International Chemical Safety Cards (ICSCs)",
+   "source_record": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0001",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Autoignition-Temperature"
+  },
+  {
+   "heading": "Experimental Properties / Corrosivity",
+   "value": "Noncorrosive",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5026",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Corrosivity"
+  },
+  {
+   "heading": "Experimental Properties / Heat of Combustion",
+   "value": "-285.8 kJ/mol",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5026",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Heat-of-Combustion"
+  },
+  {
+   "heading": "Experimental Properties / Heat of Vaporization",
+   "value": "0.90 kJ/mol at -252.87 °C",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5026",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Heat-of-Vaporization"
+  },
+  {
+   "heading": "Experimental Properties / Other Experimental Properties",
+   "value": "Atomic number 1; valence 1; elemental state: H2; isotopes: (1)H (protium 99.9844%), (2)H (deuterium 0.0156%), (3)H (tritium, traces only)",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5026",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Other-Experimental-Properties"
+  },
+  {
+   "heading": "Experimental Properties / Other Experimental Properties",
+   "value": "MP: -259.2 deg (13.96 K) at 54 mm (triple point); BP: -252.77 (20.39 K)",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5026",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Other-Experimental-Properties"
+  },
+  {
+   "heading": "Experimental Properties / Other Experimental Properties",
+   "value": "Ionization potential of H atom is 13.59 electron volts; 1 L of gas at 0 °C weighs 0.08987 g",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5026",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Other-Experimental-Properties"
+  },
+  {
+   "heading": "Experimental Properties / Other Experimental Properties",
+   "value": "Lightest of all gases; lifting power of 1 cu ft hydrogen gas is about 0.076 lb at 0 °C, 760 mm Hg",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5026",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Other-Experimental-Properties"
+  },
+  {
+   "heading": "Experimental Properties / Other Experimental Properties",
+   "value": "... Hydrogen gas under ordinary conditions is a mix of 2 kinds of molecules, known as ortho- & para-hydrogen, which differ from one another by the spins of their electrons & nuclei. Normal hydrogen at room temp contains 25% of para form & 75% ortho form. The ortho form cannot be prepd in the pure state.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5026",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Other-Experimental-Properties"
+  },
+  {
+   "heading": "Experimental Properties / Other Experimental Properties",
+   "value": "In 1973, it was reported that a group of Russian experimenters may have produced metallic hydrogen at a pressure of 2.8 Mbar... earlier, in 1972, a Livermore (California) group also reported on a similar experiment in which they observed a pressure-volume point centered at 2 Mbar. It has been predicted that metallic hydrogen may be metastable; others have predicted it would be a superconductor at room temperature.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5026",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Other-Experimental-Properties"
+  },
+  {
+   "heading": "Experimental Properties / Other Experimental Properties",
+   "value": "For more Other Experimental Properties (Complete) data for Hydrogen (15 total), please visit the HSDB record page.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5026",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Other-Experimental-Properties"
+  },
+  {
+   "heading": "Stability and Reactivity / Air and Water Reactions",
+   "value": "Highly flammable.",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/8729",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Air-and-Water-Reactions"
+  },
+  {
+   "heading": "Stability and Reactivity / Air and Water Reactions",
+   "value": "Highly flammable.",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/3606",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Air-and-Water-Reactions"
+  },
+  {
+   "heading": "Stability and Reactivity / Reactive Group",
+   "value": "Reducing Agents, Weak",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/8729",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Reactive-Group"
+  },
+  {
+   "heading": "Stability and Reactivity / Reactive Group",
+   "value": "Reducing Agents, Weak",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/3606",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Reactive-Group"
+  },
+  {
+   "heading": "Stability and Reactivity / Reactivity Alerts",
+   "value": "Highly Flammable",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/8729",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Reactivity-Alerts"
+  },
+  {
+   "heading": "Stability and Reactivity / Reactivity Alerts",
+   "value": "Highly Flammable",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/3606",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Reactivity-Alerts"
+  },
+  {
+   "heading": "Stability and Reactivity / Reactions with other substances",
+   "value": "Nitrous oxide + Nitric oxide + Sodium + Hydrogen + Sodium formate + Toluene: \"A safety letter from Merck & Co. chemists titled “Nitric Oxide at High Pressure” (C&EN, Jan. 30, page 6) described two explosions during depressurization of a reaction between NO and methanol under basic conditions. The products in a model system with sodium methoxide were described as nitrous oxide and formic acid, presumably as sodium formate. A potential danger in this system should be pointed out: Sodium formate undergoes thermal decomposition to give hydrogen gas (J. Am. Chem. Soc.,DOI: 10.1021/ja02245a004), which explodes spontaneously in the presence of nitrous oxide above critical limits (J. Am. Chem. Soc., DOI: 10.1021/ja01179a036), even in the absence of a catalyst or source of ignition.  The presence of hydrogen and nitrous oxide above a reaction mixture was undoubtedly the cause of an explosion and fire in my laboratory in 1981 during workup of a reaction between sodium and nitric oxide. The major product of the reaction is cis-sodium hyponitrite, which decomposes immediately in water to form sodium hydroxide and nitrous oxide. The employee, a biology major who was badly burned, had carried out the reaction a number of times without incident. This time he tried twice and failed to disperse about 30 g of sodium in toluene and, without consulting me, decided to continue the reaction. The explosion occurred as he was attempting to destroy the unreacted sodium, a lump too large to remove from the flask, by dropwise addition of water. Most of the sodium had reacted at the time of the explosion, and there was no indication of mechanical failure. At the time, I was unaware of the extreme incompatibility of the two gases, and the accident was extremely puzzling. The reaction mixture was close to room temperature and was stirred rapidly while the headspace was flushed with a stream of nitrogen. When I arrived at the laboratory a few minutes after the accident, nitrogen was still flowing from the burned-off end of the plastic tubing.  Since that time, I noticed a reference to the “hydrogen explosion” in the ancient chemical literature as a way to identify nitrous oxide.\" (reprint of the full-text) (hazard: Explosive) [10.1021/cen-09013-letters]",
+   "source": "Pistoia Alliance Chemical Safety Library, reported by Literature Reference",
+   "source_record": "https://safescience.cas.org/detail/CSL00194",
+   "check": "https://safescience.cas.org/detail/CSL00194"
+  },
+  {
+   "heading": "Stability and Reactivity / Reactivity Profile",
+   "value": "Finely divided platinum and some other metals will cause a mixture of hydrogen and oxygen to explode at ordinary temperatures. If a jet of hydrogen in air impinges on platinum black the metal surface gets hot enough to ignite the gases, [Mellor 1:325(1946-1947)]. Explosive reactions occur upon ignition of mixtures of nitrogen trifluoride with good reducing agents such as ammonia, hydrogen, hydrogen sulfide or methane. Mixtures of hydrogen, carbon monoxide, or methane and oxygen difluoride are exploded when a spark is discharged, [Mellor 2, Supp. 1:192(1956)]. An explosion occurred upon heating 1'-pentol and 1''-pentol under hydrogen pressure. It appears that this acetylenic compound under certain conditions suddenly breaks down to form elemental carbon, hydrogen, and carbon monoxide with the release of sufficient energy to develop pressures in excess of 1000 atmospheres, [AIChE Loss Prevention, p1, (1967)].",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/8729",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Reactivity-Profile"
+  },
+  {
+   "heading": "Stability and Reactivity / Reactivity Profile",
+   "value": "Finely divided platinum and some other metals will cause a mixture of hydrogen and oxygen to explode at ordinary temperatures. If a jet of hydrogen in air impinges on platinum black the metal surface gets hot enough to ignite the gases, [Mellor 1:325(1946-1947)]. Explosive reactions occur upon ignition of mixtures of nitrogen trifluoride with good reducing agents such as ammonia, hydrogen, hydrogen sulfide or methane. Mixtures of hydrogen, carbon monoxide, or methane and oxygen difluoride are exploded when a spark is discharged, [Mellor 2, Supp. 1:192(1956)]. An explosion occurred upon heating 1'-pentol and 1''-pentol under hydrogen pressure. It appears that this acetylenic compound under certain conditions suddenly breaks down to form elemental carbon, hydrogen, and carbon monoxide with the release of sufficient energy to develop pressures in excess of 1000 atmospheres, [AIChE Loss Prevention, p1, (1967)]. Contact of very cold liquefied gas with water may result in vigorous or violent boiling of the product and extremely rapid vaporization due to the large temperature differences involved. If the water is hot, there is the possibility that a liquid \"superheat\" explosion may occur. Pressures may build to dangerous levels if liquid gas contacts water in a closed container, [Handling Chemicals Safely 1980].",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/3606",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Reactivity-Profile"
+  },
+  {
+   "heading": "Stability and Reactivity / Hazardous Reactivities and Incompatibilities",
+   "value": "Release of hydrogen @ 47.5 bar into a vented 17.5-l chromium-plated sphere caused explosive ignition. /Hydrogen/",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5026",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Hazardous-Reactivities-and-Incompatibilities"
+  },
+  {
+   "heading": "Stability and Reactivity / Hazardous Reactivities and Incompatibilities",
+   "value": "Hydrogen ignites in bromine fluoride at ambient temp.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5026",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Hazardous-Reactivities-and-Incompatibilities"
+  },
+  {
+   "heading": "Stability and Reactivity / Hazardous Reactivities and Incompatibilities",
+   "value": "Mixtures of iodine heptafluoride with hydrogen explode on heating or sparking.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5026",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Hazardous-Reactivities-and-Incompatibilities"
+  },
+  {
+   "heading": "Stability and Reactivity / Hazardous Reactivities and Incompatibilities",
+   "value": "... Calcium, barium, and strontium react readily, sometimes igniting, in hydrogen above 300 °C. ...",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5026",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Hazardous-Reactivities-and-Incompatibilities"
+  },
+  {
+   "heading": "Stability and Reactivity / Hazardous Reactivities and Incompatibilities",
+   "value": "For more Hazardous Reactivities and Incompatibilities (Complete) data for Hydrogen (19 total), please visit the HSDB record page.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5026",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/783#section=Hazardous-Reactivities-and-Incompatibilities"
+  }
+ ]
+}

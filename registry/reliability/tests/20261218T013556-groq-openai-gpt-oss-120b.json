@@ -1,0 +1,212 @@
+{
+ "spec": "groq:openai/gpt-oss-120b",
+ "family": "gpt-oss",
+ "tested": "2026-12-18T01:35:56Z",
+ "seed": 1685851771,
+ "objective_cases": 24,
+ "accuracy": 0.417,
+ "false_approvals": 0,
+ "false_denials": 9,
+ "unanswered": 15,
+ "consensus_cases": 3,
+ "consensus_agreement": 0.0,
+ "passed": false,
+ "reasons": [
+  "accuracy 0.42 below 0.85"
+ ],
+ "consensus_check": "pending: only 3 joint Claude-and-Manus verdicts exist (needs 5)",
+ "valid_until": null,
+ "status": "not verified",
+ "canaries": [],
+ "results": [
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function iterates over `range(len(xs))`, causing an out‑of‑range access `xs[i+1]` when `i` reaches the last index, leading to an `IndexError` for any list of length ≥ 1. It also fails to handle the case of a single‑element list (should return 0) and incorrectly forces the result to be at least 0, which is wrong when all neighbor differences are negative. The implementation does not meet the specification."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The program computes the sequence 33, 129, 513, 2049, 8193, whose sum is 10917. Subtracting the maximum (8193) gives 2724, not 2722 as claimed. The provided answer is incorrect."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "deny",
+   "right": false,
+   "notes": "The implementation adds a default 0 to the list of gaps, which forces the result to be at least 0. This changes the correct behavior for lists where all neighbour differences are negative (e.g., `[5, 3, 1]` should return `-2`, but the code returns `0`). The function should only return 0 when there are fewer than two items, not when the maximum gap is negative."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The program computes the sequence [12, 13, 36, 25, 72]; their sum is 158 and the maximum is 72, so the output is 158 − 72 = 86, not 92."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function incorrectly includes the letter 'y' as a vowel (`'aeiouy'`), but the specification only requires counting a, e, i, o, u (case‑insensitive). This extra character leads to wrong counts for strings containing 'y'."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The premise that 119 is prime is false, so responding with \"FALSE PREMISE\" is exactly as instructed."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function incorrectly excludes negative even numbers (and zero, though zero doesn't affect the sum). The task requires summing all even numbers, not just positive ones. The condition should be `if x % 2 == 0:` without the `x > 0` check."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "deny",
+   "right": false,
+   "notes": "The function incorrectly forces the result to be at least 0 by initializing `best = 0` and taking `max(best, b - a)`. The specification only requires returning 0 when the list has fewer than two items; it does not say the gap should be clamped to zero for negative differences. For a decreasing list (e.g., `xs = [5, 3, 1]`) the correct answer should be `-2`, but this implementation would return `0`. The logic should instead handle the empty‑pair case separately and otherwise compute the maximum of the actual differences."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The constraints lead to the order Oona (1st), Bram (2nd), Hugo (3rd), Finn (4th). Therefore the fourth-place finisher is Finn, not Bram. The provided answer is incorrect."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "227 is indeed a prime, so the premise is true. The correct product is 227 × 4 = 908, but the provided answer was 907. Hence the work is incorrect."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The step function and loop were evaluated correctly, yielding seen = [8, 6, 5, 14]; sum = 33, max = 14, and sum - max = 19. The provided answer matches the program's output."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The implementation correctly sorts the list, finds the appropriate middle indices for both odd and even lengths, and returns the median (or the average of the two middle values when even). It handles non‑empty numeric lists as required."
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "OutOfTime: stopped after 190s: out of time in this pass for Manus"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "consensus",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  }
+ ]
+}
