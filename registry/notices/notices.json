@@ -445,5 +445,13 @@
   "summary": "All free models answered the same 40 questions, marked by the computer. Top: Muse Ember 100% (but no longer free, so it cannot take the seat), Gemini 4 Hydrogen 99%, gpt-oss-120b 93%, Qwen 3.8 27B 93%, Gemma 4 31B 89%. The harder final round for the top four has started, but Gemini 4 Hydrogen only allows 20 questions a day for free, so it finishes in about 2 days; every answer is saved. Then the approval card comes to you, and only you decide. Note: a seat limited to 20 a day could only check about 20 answers a day. What If's experiment reviewers now come from this ranking.",
   "by": "claude",
   "at": "2026-12-18T09:03:12Z"
+ },
+ {
+  "id": "Ncb7d5636",
+  "kind": "update",
+  "title": "Daily hive tests were running but not being saved - fixed",
+  "summary": "The hive's daily test run worked, but its last step, saving the results, failed four times in a row (17-18 Dec) because a file the test changes was in the way. That is why the app said the tests had not run on time. The save now sets that file aside first. The tests themselves are unchanged. Tonight's run will confirm it.",
+  "by": "claude",
+  "at": "2026-12-18T09:11:00Z"
  }
 ]

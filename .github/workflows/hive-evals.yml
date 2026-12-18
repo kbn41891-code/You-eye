@@ -133,6 +133,9 @@ jobs:
           git add registry/evals docs/evals
           if git diff --cached --quiet; then echo "nothing to save"; exit 0; fi
           git commit -m "Hive tests: results and report"
+          # Other files the test touches (e.g. learned model limits) are not saved here; set them aside so the
+          # pull can run (four saves in a row failed on 17-18 Dec 2026 with "You have unstaged changes").
+          git stash push -q || true
           for i in 1 2 3 4; do
             git pull --rebase origin "$WORK_BRANCH" && git push origin "HEAD:$WORK_BRANCH" && exit 0
             sleep $((i * 10))
