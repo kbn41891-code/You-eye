@@ -51,6 +51,11 @@ MATERIALS: dict[str, dict[str, Value]] = {
         "viscosity": Value(1.81e-5, 0.03e-5, "Pa*s", HANDBOOK),
         "specific_heat": Value(1005, 5, "J/kgK", HANDBOOK),
         "conductivity": Value(0.0257, 0.0005, "W/mK", HANDBOOK),
+        "molar_mass": Value(28.9645e-3, 0.0005e-3, "kg/mol", "dry air, U.S. Standard Atmosphere 1976 / ISO 2533 "
+                            "(28.9644-28.9647 g/mol); humid air is lighter"),
+        "heat_capacity_ratio": Value(1.400, 0.002, "1", HANDBOOK + "; dry air 0-100 degC (1.4005 at 0 degC); "
+                                     "falls slowly with temperature, 1.39 near 200 degC"),
+        "thermal_diffusivity": Value(2.12e-5, 0.05e-5, "m^2/s", HANDBOOK + "; k / (rho cp) from the values above"),
     },
     "glycerol": {
         "density": Value(1261, 3, "kg/m^3", HANDBOOK),
