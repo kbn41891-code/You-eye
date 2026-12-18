@@ -41,6 +41,7 @@ LOCK_KEY = "locks/writer.json"
 BUDGET_MINUTES = 1250          # of the 2,000 free minutes a month for private repositories (about 250 left for the backup guard)
 RUN_COST_MINUTES = 20          # the workflow's timeout: the most one run can use
 SAVE_RESERVE_S = 240           # kept free at the end of a pass for the parts that SAVE (memory, inbox, code copy, backup)
+WORK_SHARE = 0.35              # the most of a pass the work queue may use, so the steps after it get their turn
 
 
 class OutOfTime(Exception):
@@ -284,8 +285,12 @@ def once(minutes: float = 15, *, holder: str = "github-actions", root: Path = RO
                 rep["referrals"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
             try:   # one bad task must not stop the pass (13 Dec 2026: a lost ledger entry stopped every pass)
                 _say(t0, "work")
-                with time_limit(left() + 60, "work tasks"):   # its own deadline stops it first; this is the backstop
-                    done = work.run(ledger=led, max_tasks=8, max_seconds=max(60, minutes * 60 - (time.time() - t0) - 300))
+                # Work may use at most WORK_SHARE of the pass: on 18 Dec it used all of it and every later step
+                # (council cases, What If, the scout) was skipped. Its own deadline stops it between steps; the
+                # time limit is the backstop for one slow model call.
+                work_s = max(60, min(minutes * 60 * WORK_SHARE, left() - 240))
+                with time_limit(work_s + 60, "work tasks"):
+                    done = work.run(ledger=led, max_tasks=8, max_seconds=work_s)
                 rep["work"] = [{"id": t["id"], "state": t["state"]} for t in done]
             except Exception as e:   # noqa: BLE001
                 done, rep["work"] = [], f"failed: {type(e).__name__}: {str(e)[:200]}"
@@ -337,32 +342,40 @@ def once(minutes: float = 15, *, holder: str = "github-actions", root: Path = RO
                                                       "notified": lambda l: council_cases.notify(l, owner="hive")}[part](led)
                 except Exception as e:   # noqa: BLE001
                     rep["council_cases"][part] = f"failed: {type(e).__name__}: {str(e)[:200]}"
-            try:   # What If's entity world (hive/entities.py, spec 06): entities pick their own next investigation
-                from hive import entities
-                _say(t0, "What If entities")
-                with time_limit(left(240), "What If's entities"):
-                    entities.seed()
-                    rep["entities"] = [{"experiment": x.get("id"), "entities": x["entities"],
-                                        "title": (x.get("proposal") or {}).get("title") or x.get("refused")}
-                                       for x in entities.research(1)]
-            except Exception as e:   # noqa: BLE001 - one free model being busy must not stop the pass
-                rep["entities"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
-            try:   # What If's public page (hive/whatif_public.py): only proven facts and reviewed proposals
-                from hive import whatif_public
-                _say(t0, "What If public page")
-                with time_limit(left(120), "What If's public page"):
-                    rep["whatif_public"] = whatif_public.publish_if_changed()
-            except Exception as e:   # noqa: BLE001
-                rep["whatif_public"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
-            try:   # the scout (hive/scout.py): new research screened every pass; 🔭 alerts for real finds
-                from hive import scout
-                from hive.relay import derive
-                _say(t0, "scout")
-                with time_limit(left(270), "the scout"):
-                    rep["scout"] = scout.step(deadline_s=max(30, min(240, left() - 30)),
-                                              notify_topic=derive(secret)["notify"] if secret else None)
-            except Exception as e:   # noqa: BLE001
-                rep["scout"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
+            # What If and the scout each need a few minutes; when a pass cannot fit both, they take turns going
+            # first (alternate passes), so neither is starved.
+            def _whatif():
+                try:   # What If's entity world (hive/entities.py, spec 06): entities pick their own next investigation
+                    from hive import entities
+                    _say(t0, "What If entities")
+                    with time_limit(left(240), "What If's entities"):
+                        entities.seed()
+                        rep["entities"] = [{"experiment": x.get("id"), "entities": x["entities"],
+                                            "title": (x.get("proposal") or {}).get("title") or x.get("refused")}
+                                           for x in entities.research(1)]
+                except Exception as e:   # noqa: BLE001 - one free model being busy must not stop the pass
+                    rep["entities"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
+                try:   # What If's public page (hive/whatif_public.py): only proven facts and reviewed proposals
+                    from hive import whatif_public
+                    _say(t0, "What If public page")
+                    with time_limit(left(120), "What If's public page"):
+                        rep["whatif_public"] = whatif_public.publish_if_changed()
+                except Exception as e:   # noqa: BLE001
+                    rep["whatif_public"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
+
+            def _scout():
+                try:   # the scout (hive/scout.py): new research screened every pass; 🔭 alerts for real finds
+                    from hive import scout
+                    from hive.relay import derive
+                    _say(t0, "scout")
+                    with time_limit(left(270), "the scout"):
+                        rep["scout"] = scout.step(deadline_s=max(30, min(240, left() - 30)),
+                                                  notify_topic=derive(secret)["notify"] if secret else None)
+                except Exception as e:   # noqa: BLE001
+                    rep["scout"] = f"failed: {type(e).__name__}: {str(e)[:200]}"
+
+            for _step in ((_whatif, _scout) if int(t0 // (4 * 3600)) % 2 == 0 else (_scout, _whatif)):
+                _step()
             _say(t0, "health, notices, memory, inbox, code copy, backup (the saving part)")
             try:   # the hive audits itself (hive/health.py) and the phone hears about it (hive/notices.py)
                 from hive import health, notices
