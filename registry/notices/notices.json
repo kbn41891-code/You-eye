@@ -421,5 +421,13 @@
   "summary": "The entities' conversations ran on one free model that had used its 100 requests for the day, and the hive kept waiting for it until What If's 4 minutes were gone. Now a model that is out for the day is skipped at once and the next free model answers. A test conversation took 24 seconds. Short slowdowns are still waited out as before. New experiments still stay 'proposed - not proven' until two exam-proven reviewers pass them, and the reviewer list comes from the seat exam that is finishing now.",
   "by": "claude",
   "at": "2026-12-18T02:56:04Z"
+ },
+ {
+  "id": "N22aed9e5",
+  "kind": "update",
+  "title": "Council seat exam: first round done, final round needs 2 more days",
+  "summary": "All free models answered the same 40 questions, marked by the computer. Top: Muse Ember 100% (but no longer free, so it cannot take the seat), Gemini 4 Hydrogen 99%, gpt-oss-120b 93%, Qwen 3.8 27B 93%, Gemma 4 31B 89%. The harder final round for the top four has started, but Gemini 4 Hydrogen only allows 20 questions a day for free, so it finishes in about 2 days; every answer is saved. Then the approval card comes to you, and only you decide. Note: a seat limited to 20 a day could only check about 20 answers a day. What If's experiment reviewers now come from this ranking.",
+  "by": "claude",
+  "at": "2026-12-18T09:03:12Z"
  }
 ]
