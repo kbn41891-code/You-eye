@@ -666,12 +666,34 @@ def research(n: int = 1, *, provider=None, reviewers=None, store: Path = STORE) 
     return out
 
 
+class _Fallback:
+    """The verified free models in order; when one fails (its daily allowance used up, down), the next answers.
+    One call never waits on a model that has run out for the day."""
+
+    def __init__(self, specs, make=None):
+        from .providers import make_provider
+        self.specs, self.make, self.i, self.cur = list(specs), make or make_provider, 0, None
+
+    def complete(self, system, user, **kw):
+        errors = []
+        while self.i < len(self.specs):
+            spec = self.specs[self.i]
+            try:
+                if self.cur is None:
+                    self.cur = self.make(spec)
+                return self.cur.complete(system, user, **kw)
+            except Exception as e:   # noqa: BLE001 - this model is out for now: the next one answers
+                errors.append(f"{spec}: {type(e).__name__}: {str(e)[:80]}")
+                self.i, self.cur = self.i + 1, None
+        raise RuntimeError("no free model answered: " + "; ".join(errors[-3:]))
+
+
 def _model():
-    from .whatif import _free_model
-    p = _free_model()
-    if p is None:
+    from .whatif import free_models
+    specs = free_models()
+    if not specs:
         raise RuntimeError("no verified free model is available right now")
-    return p
+    return _Fallback(specs)
 
 
 def main(argv=None) -> int:

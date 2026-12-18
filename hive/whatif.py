@@ -82,6 +82,20 @@ PARSE_SYSTEM = (
 )
 
 
+def free_models() -> list[str]:
+    """Verified free text models, best for quick structured work first: Groq, then OpenRouter, Gemini last."""
+    try:
+        from .pool import verified
+    except Exception:
+        return []
+    ids = verified("text")
+
+    def rank(spec: str) -> int:
+        return {"groq": 0, "openrouter": 1}.get(spec.split(":", 1)[0], 2 if not spec.startswith("gemini") else 3)
+    prefer = [s for s in ("groq:openai/gpt-oss-120b", "groq:qwen/qwen3.8-27b", "groq:openai/gpt-oss-20b") if s in ids]
+    return prefer + [s for s in sorted(ids, key=rank) if s not in prefer]
+
+
 def _free_model():
     """One fast verified free model as a provider, or None if the pool has none verified.
 
@@ -89,22 +103,10 @@ def _free_model():
     Gemini chain (which the audit found often unavailable and which can block without a timeout).
     """
     try:
-        from .pool import verified
         from .providers import make_provider
     except Exception:
         return None
-    ids = verified("text")
-    # Prefer Groq (fast, reliable), then OpenRouter, then anything else; Gemini last.
-    def rank(spec: str) -> int:
-        return {"groq": 0, "openrouter": 1}.get(spec.split(":", 1)[0], 2 if not spec.startswith("gemini") else 3)
-    prefer = ["groq:openai/gpt-oss-120b", "groq:qwen/qwen3.8-27b", "groq:openai/gpt-oss-20b"]
-    for spec in prefer:
-        if spec in ids:
-            try:
-                return make_provider(spec)
-            except Exception:
-                pass
-    for spec in sorted(ids, key=rank):
+    for spec in free_models():
         try:
             return make_provider(spec)
         except Exception:

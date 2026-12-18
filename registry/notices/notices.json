@@ -413,5 +413,13 @@
   "summary": "Each pass started by reloading its memory from the Hugging Face backup, and that took 3 to 9 of its 20 minutes because it downloaded every backup index ever saved (about 245) just to use the newest. So What If, the scout and Manus kept getting skipped. It now fetches only the newest (6 seconds in a test). Nothing in the backups changed: all of them are still kept.",
   "by": "claude",
   "at": "2026-12-18T02:20:53Z"
+ },
+ {
+  "id": "N5b2438b0",
+  "kind": "update",
+  "title": "What If's entities were stuck waiting - fixed",
+  "summary": "The entities' conversations ran on one free model that had used its 100 requests for the day, and the hive kept waiting for it until What If's 4 minutes were gone. Now a model that is out for the day is skipped at once and the next free model answers. A test conversation took 24 seconds. Short slowdowns are still waited out as before. New experiments still stay 'proposed - not proven' until two exam-proven reviewers pass them, and the reviewer list comes from the seat exam that is finishing now.",
+  "by": "claude",
+  "at": "2026-12-18T02:56:04Z"
  }
 ]
