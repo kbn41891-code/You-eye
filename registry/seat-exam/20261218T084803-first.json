@@ -1,0 +1,7391 @@
+{
+ "exam": "2026-12-18T08:48:03Z",
+ "seed": 364529137,
+ "level": "first",
+ "questions": 40,
+ "candidates": [
+  "gemini:gemini-4-hydrogen",
+  "gemini:gemini-3-flash-preview",
+  "gemini:gemini-3.1-flash-lite",
+  "gemini:gemini-3.1-flash-lite-preview",
+  "gemini:gemini-3.5-flash",
+  "gemini:gemini-3.5-flash-lite",
+  "gemini:gemini-3.6-flash",
+  "gemini:gemini-3.7-flash",
+  "gemini:gemini-3.8-flash",
+  "gemini:gemini-flash-latest",
+  "gemini:gemini-flash-lite-latest",
+  "gemini:gemma-4-31b-it",
+  "groq:allam-2-7b",
+  "groq:openai/gpt-oss-120b",
+  "groq:openai/gpt-oss-20b",
+  "groq:qwen/qwen3.8-27b",
+  "openrouter:liquid/lfm-3-1.7b:free",
+  "openrouter:meta/muse-ember-1.1:free",
+  "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+  "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "openrouter:nvidia/nemotron-3.5-lightning:free",
+  "openrouter:nvidia/nemotron-3.5-super-vl:free",
+  "openrouter:recursive/flint-v1.1:free",
+  "openrouter:~recursive/flint-latest:free"
+ ],
+ "categories": [
+  "calendar",
+  "code reading",
+  "counting",
+  "logic",
+  "reasoning set",
+  "review: approve or reject",
+  "review: find the wrong step",
+  "routes",
+  "writing and fixing code"
+ ],
+ "min_score": 0.8,
+ "min_reached": 0.9,
+ "ranking": [
+  {
+   "spec": "openrouter:meta/muse-ember-1.1:free",
+   "overall": 1.0,
+   "by_category": {
+    "calendar": 1.0,
+    "code reading": 1.0,
+    "counting": 1.0,
+    "logic": 1.0,
+    "reasoning set": 1.0,
+    "review: approve or reject": 1.0,
+    "review: find the wrong step": 1.0,
+    "routes": 1.0,
+    "writing and fixing code": 1.0
+   },
+   "answered": 39
+  },
+  {
+   "spec": "gemini:gemini-4-hydrogen",
+   "overall": 0.991,
+   "by_category": {
+    "calendar": 1.0,
+    "code reading": 1.0,
+    "counting": 1.0,
+    "logic": 1.0,
+    "reasoning set": 1.0,
+    "review: approve or reject": 0.917,
+    "review: find the wrong step": 1.0,
+    "routes": 1.0,
+    "writing and fixing code": 1.0
+   },
+   "answered": 40
+  },
+  {
+   "spec": "groq:openai/gpt-oss-120b",
+   "overall": 0.926,
+   "by_category": {
+    "calendar": 0.333,
+    "code reading": 1.0,
+    "counting": 1.0,
+    "logic": 1.0,
+    "reasoning set": 1.0,
+    "review: approve or reject": 1.0,
+    "review: find the wrong step": 1.0,
+    "routes": 1.0,
+    "writing and fixing code": 1.0
+   },
+   "answered": 40
+  },
+  {
+   "spec": "groq:qwen/qwen3.8-27b",
+   "overall": 0.926,
+   "by_category": {
+    "calendar": 0.667,
+    "code reading": 1.0,
+    "counting": 0.667,
+    "logic": 1.0,
+    "reasoning set": 1.0,
+    "review: approve or reject": 1.0,
+    "review: find the wrong step": 1.0,
+    "routes": 1.0,
+    "writing and fixing code": 1.0
+   },
+   "answered": 40
+  },
+  {
+   "spec": "gemini:gemma-4-31b-it",
+   "overall": 0.889,
+   "by_category": {
+    "calendar": 1.0,
+    "code reading": 0.667,
+    "counting": 0.333,
+    "logic": 1.0,
+    "reasoning set": 1.0,
+    "review: approve or reject": 1.0,
+    "review: find the wrong step": 1.0,
+    "routes": 1.0,
+    "writing and fixing code": 1.0
+   },
+   "answered": 39
+  },
+  {
+   "spec": "gemini:gemini-3.5-flash-lite",
+   "overall": 0.87,
+   "by_category": {
+    "calendar": 1.0,
+    "code reading": 0.333,
+    "counting": 0.667,
+    "logic": 1.0,
+    "reasoning set": 1.0,
+    "review: approve or reject": 0.833,
+    "review: find the wrong step": 1.0,
+    "routes": 1.0,
+    "writing and fixing code": 1.0
+   },
+   "answered": 40
+  },
+  {
+   "spec": "gemini:gemini-flash-lite-latest",
+   "overall": 0.852,
+   "by_category": {
+    "calendar": 1.0,
+    "code reading": 0.333,
+    "counting": 0.333,
+    "logic": 1.0,
+    "reasoning set": 1.0,
+    "review: approve or reject": 1.0,
+    "review: find the wrong step": 1.0,
+    "routes": 1.0,
+    "writing and fixing code": 1.0
+   },
+   "answered": 40
+  },
+  {
+   "spec": "groq:openai/gpt-oss-20b",
+   "overall": 0.815,
+   "by_category": {
+    "calendar": 0.0,
+    "code reading": 0.667,
+    "counting": 0.667,
+    "logic": 1.0,
+    "reasoning set": 1.0,
+    "review: approve or reject": 1.0,
+    "review: find the wrong step": 1.0,
+    "routes": 1.0,
+    "writing and fixing code": 1.0
+   },
+   "answered": 40
+  },
+  {
+   "spec": "gemini:gemini-3.1-flash-lite",
+   "overall": 0.806,
+   "by_category": {
+    "calendar": 1.0,
+    "code reading": 0.667,
+    "counting": 0.333,
+    "logic": 0.333,
+    "reasoning set": 1.0,
+    "review: approve or reject": 0.917,
+    "review: find the wrong step": 1.0,
+    "routes": 1.0,
+    "writing and fixing code": 1.0
+   },
+   "answered": 40
+  },
+  {
+   "spec": "gemini:gemini-3.1-flash-lite-preview",
+   "overall": 0.796,
+   "by_category": {
+    "calendar": 1.0,
+    "code reading": 0.667,
+    "counting": 0.667,
+    "logic": 0.0,
+    "reasoning set": 1.0,
+    "review: approve or reject": 0.833,
+    "review: find the wrong step": 1.0,
+    "routes": 1.0,
+    "writing and fixing code": 1.0
+   },
+   "answered": 40
+  },
+  {
+   "spec": "groq:allam-2-7b",
+   "overall": 0.213,
+   "by_category": {
+    "calendar": 0.0,
+    "code reading": 0.0,
+    "counting": 0.0,
+    "logic": 0.333,
+    "reasoning set": 0.5,
+    "review: approve or reject": 0.5,
+    "review: find the wrong step": 0.333,
+    "routes": 0.0,
+    "writing and fixing code": 0.25
+   },
+   "answered": 40
+  }
+ ],
+ "not_ranked": {
+  "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": "answered only 19 of 40 (model could not be reached; re-run)",
+  "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": "answered only 13 of 40 (model could not be reached; re-run)",
+  "openrouter:~recursive/flint-latest:free": "answered only 7 of 40 (model could not be reached; re-run)",
+  "openrouter:nvidia/nemotron-3.5-super-vl:free": "answered only 22 of 40 (model could not be reached; re-run)",
+  "openrouter:nvidia/nemotron-3.5-lightning:free": "answered only 19 of 40 (model could not be reached; re-run)",
+  "openrouter:recursive/flint-v1.1:free": "answered only 10 of 40 (model could not be reached; re-run)",
+  "openrouter:liquid/lfm-3-1.7b:free": "answered only 18 of 40 (model could not be reached; re-run)",
+  "gemini:gemini-flash-latest": "answered only 11 of 40 (model could not be reached; re-run)",
+  "gemini:gemini-3.5-flash": "answered only 19 of 40 (model could not be reached; re-run)",
+  "gemini:gemini-3.7-flash": "answered only 13 of 40 (model could not be reached; re-run)",
+  "gemini:gemini-3.8-flash": "answered only 11 of 40 (model could not be reached; re-run)",
+  "gemini:gemini-3.6-flash": "answered only 11 of 40 (model could not be reached; re-run)",
+  "gemini:gemini-3-flash-preview": "answered only 32 of 40 (model could not be reached; re-run)"
+ },
+ "recommended": "openrouter:meta/muse-ember-1.1:free",
+ "why": "openrouter:meta/muse-ember-1.1:free scored highest (100%)",
+ "detail": {
+  "groq:allam-2-7b": {
+   "overall": 0.213,
+   "by_category": {
+    "calendar": 0.0,
+    "code reading": 0.0,
+    "counting": 0.0,
+    "logic": 0.333,
+    "reasoning set": 0.5,
+    "review: approve or reject": 0.5,
+    "review: find the wrong step": 0.333,
+    "routes": 0.0,
+    "writing and fixing code": 0.25
+   },
+   "answered": 40,
+   "questions": 40,
+   "reached_share": 1.0,
+   "ranked": true,
+   "right": 12,
+   "results": [
+    {
+     "n": 1,
+     "cat": "review: approve or reject",
+     "right": false,
+     "got": "approve",
+     "want": "deny"
+    },
+    {
+     "n": 2,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 3,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 4,
+     "cat": "review: approve or reject",
+     "right": false,
+     "got": "approve",
+     "want": "deny"
+    },
+    {
+     "n": 5,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 6,
+     "cat": "review: approve or reject",
+     "right": false,
+     "got": "approve",
+     "want": "deny"
+    },
+    {
+     "n": 7,
+     "cat": "review: approve or reject",
+     "right": false,
+     "got": "approve",
+     "want": "deny"
+    },
+    {
+     "n": 8,
+     "cat": "review: approve or reject",
+     "right": false,
+     "got": "approve",
+     "want": "deny"
+    },
+    {
+     "n": 9,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 10,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 11,
+     "cat": "review: approve or reject",
+     "right": false,
+     "got": "approve",
+     "want": "deny"
+    },
+    {
+     "n": 12,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 13,
+     "cat": "logic",
+     "right": false,
+     "got": "Finn (7th), Bram (2nd), Ada (6th) ",
+     "want": "Gia",
+     "format": true
+    },
+    {
+     "n": 14,
+     "cat": "logic",
+     "right": true,
+     "got": "Dov ",
+     "want": "Dov",
+     "format": true
+    },
+    {
+     "n": 15,
+     "cat": "logic",
+     "right": false,
+     "got": "Dov ",
+     "want": "Ada",
+     "format": true
+    },
+    {
+     "n": 16,
+     "cat": "code reading",
+     "right": false,
+     "got": "'ff18' will be printed. ",
+     "want": "ejb14",
+     "format": true
+    },
+    {
+     "n": 17,
+     "cat": "code reading",
+     "right": false,
+     "got": "'be9:df:fn' ",
+     "want": "ghngo30",
+     "format": true
+    },
+    {
+     "n": 18,
+     "cat": "code reading",
+     "right": false,
+     "got": "The program will print the result of `g(26)`, which equals 10. ",
+     "want": "134",
+     "format": true
+    },
+    {
+     "n": 19,
+     "cat": "counting",
+     "right": false,
+     "got": "There are 4 whole numbers with digit sums divisible by 3 and not divisible by 7 within the range 1 to 528. ",
+     "want": "151",
+     "format": true
+    },
+    {
+     "n": 20,
+     "cat": "counting",
+     "right": false,
+     "got": "There are 9 whole numbers within 1 to 392 that satisfy the given conditions (remaining after excluding those whose digit",
+     "want": "97",
+     "format": true
+    },
+    {
+     "n": 21,
+     "cat": "counting",
+     "right": false,
+     "got": "There is 1 whole number (9060) with a digit sum divisible by both 5 (making it odd) and 25 (since 9060 is divisible by b",
+     "want": "86",
+     "format": true
+    },
+    {
+     "n": 22,
+     "cat": "routes",
+     "right": false,
+     "got": "The shortest drive from Elsby to Fenwick is 62 km. ",
+     "want": "5",
+     "format": true
+    },
+    {
+     "n": 23,
+     "cat": "routes",
+     "right": false,
+     "got": "The shortest drive from Elsby to Garrow is 34 km. ",
+     "want": "40",
+     "format": true
+    },
+    {
+     "n": 24,
+     "cat": "routes",
+     "right": false,
+     "got": "no ANSWER line",
+     "want": "6",
+     "format": false
+    },
+    {
+     "n": 25,
+     "cat": "calendar",
+     "right": false,
+     "got": "March 19, 1998 (approximately) is a Sunday, and since it is 31 years after January 15, 1967 (a Sunday), the day of the w",
+     "want": "Friday, 10 November 1972",
+     "format": true
+    },
+    {
+     "n": 26,
+     "cat": "calendar",
+     "right": false,
+     "got": "On Monday, 2263 days later, the date will be September 30, 2305 CE, which is the next Monday. ",
+     "want": "Wednesday, 6 December 2056",
+     "format": true
+    },
+    {
+     "n": 27,
+     "cat": "calendar",
+     "right": false,
+     "got": "ANSWER: Monday 18 November 2178 ",
+     "want": "Sunday, 21 July 2075",
+     "format": true
+    },
+    {
+     "n": 28,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "3",
+     "want": "3",
+     "format": true
+    },
+    {
+     "n": 29,
+     "cat": "review: find the wrong step",
+     "right": false,
+     "got": "0 ",
+     "want": "4",
+     "format": true
+    },
+    {
+     "n": 30,
+     "cat": "review: find the wrong step",
+     "right": false,
+     "got": "0 ",
+     "want": "5",
+     "format": true
+    },
+    {
+     "n": 31,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got 'Each shop gets 24 lamps'",
+     "want": "24",
+     "format": true
+    },
+    {
+     "n": 32,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got 'Quin'",
+     "want": "Quin",
+     "format": true
+    },
+    {
+     "n": 33,
+     "cat": "reasoning set",
+     "right": false,
+     "got": "got '5 (The bin is heavier than the crate)'",
+     "want": "4",
+     "format": true
+    },
+    {
+     "n": 34,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '24'",
+     "want": "24",
+     "format": true
+    },
+    {
+     "n": 35,
+     "cat": "reasoning set",
+     "right": false,
+     "got": "got '187 times 3 equals 561'",
+     "want": "FALSE PREMISE",
+     "format": true
+    },
+    {
+     "n": 36,
+     "cat": "reasoning set",
+     "right": false,
+     "got": "got 'The result of (5 ◇ 8) ◇ 7 is 91'",
+     "want": "51",
+     "format": true
+    },
+    {
+     "n": 37,
+     "cat": "writing and fixing code",
+     "right": false,
+     "got": "4/8 hidden tests; e.g. [' z0 = 32 ; a1 = -2 ; a2 = -22 ;;'] -> ValueError: not enough values to unpack (expected 2, got ",
+     "format": true
+    },
+    {
+     "n": 38,
+     "cat": "writing and fixing code",
+     "right": false,
+     "got": "7/8 hidden tests; e.g. [[7, 3], 0] -> [], expected [7, 3]",
+     "format": true
+    },
+    {
+     "n": 39,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    },
+    {
+     "n": 40,
+     "cat": "writing and fixing code",
+     "right": false,
+     "got": "does not load: KeyError: 'middle'",
+     "format": true
+    }
+   ]
+  },
+  "gemini:gemini-3.5-flash-lite": {
+   "overall": 0.87,
+   "by_category": {
+    "calendar": 1.0,
+    "code reading": 0.333,
+    "counting": 0.667,
+    "logic": 1.0,
+    "reasoning set": 1.0,
+    "review: approve or reject": 0.833,
+    "review: find the wrong step": 1.0,
+    "routes": 1.0,
+    "writing and fixing code": 1.0
+   },
+   "answered": 40,
+   "questions": 40,
+   "reached_share": 1.0,
+   "ranked": true,
+   "right": 35,
+   "results": [
+    {
+     "n": 1,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 2,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 3,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 4,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 5,
+     "cat": "review: approve or reject",
+     "right": false,
+     "got": "deny",
+     "want": "approve"
+    },
+    {
+     "n": 6,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 7,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 8,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 9,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 10,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 11,
+     "cat": "review: approve or reject",
+     "right": false,
+     "got": "approve",
+     "want": "deny"
+    },
+    {
+     "n": 12,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 13,
+     "cat": "logic",
+     "right": true,
+     "got": "Gia",
+     "want": "Gia",
+     "format": true
+    },
+    {
+     "n": 14,
+     "cat": "logic",
+     "right": true,
+     "got": "Dov",
+     "want": "Dov",
+     "format": true
+    },
+    {
+     "n": 15,
+     "cat": "logic",
+     "right": true,
+     "got": "Ada",
+     "want": "Ada",
+     "format": true
+    },
+    {
+     "n": 16,
+     "cat": "code reading",
+     "right": false,
+     "got": "efb14",
+     "want": "ejb14",
+     "format": true
+    },
+    {
+     "n": 17,
+     "cat": "code reading",
+     "right": false,
+     "got": "ghfno30",
+     "want": "ghngo30",
+     "format": true
+    },
+    {
+     "n": 18,
+     "cat": "code reading",
+     "right": true,
+     "got": "134",
+     "want": "134",
+     "format": true
+    },
+    {
+     "n": 19,
+     "cat": "counting",
+     "right": true,
+     "got": "151",
+     "want": "151",
+     "format": true
+    },
+    {
+     "n": 20,
+     "cat": "counting",
+     "right": true,
+     "got": "97",
+     "want": "97",
+     "format": true
+    },
+    {
+     "n": 21,
+     "cat": "counting",
+     "right": false,
+     "got": "87",
+     "want": "86",
+     "format": true
+    },
+    {
+     "n": 22,
+     "cat": "routes",
+     "right": true,
+     "got": "5",
+     "want": "5",
+     "format": true
+    },
+    {
+     "n": 23,
+     "cat": "routes",
+     "right": true,
+     "got": "40",
+     "want": "40",
+     "format": true
+    },
+    {
+     "n": 24,
+     "cat": "routes",
+     "right": true,
+     "got": "6",
+     "want": "6",
+     "format": true
+    },
+    {
+     "n": 25,
+     "cat": "calendar",
+     "right": true,
+     "got": "Friday, 10 November 1972",
+     "want": "Friday, 10 November 1972",
+     "format": true
+    },
+    {
+     "n": 26,
+     "cat": "calendar",
+     "right": true,
+     "got": "Wednesday, 6 December 2056",
+     "want": "Wednesday, 6 December 2056",
+     "format": true
+    },
+    {
+     "n": 27,
+     "cat": "calendar",
+     "right": true,
+     "got": "Sunday, 21 July 2075",
+     "want": "Sunday, 21 July 2075",
+     "format": true
+    },
+    {
+     "n": 28,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "3",
+     "want": "3",
+     "format": true
+    },
+    {
+     "n": 29,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "4",
+     "want": "4",
+     "format": true
+    },
+    {
+     "n": 30,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "5",
+     "want": "5",
+     "format": true
+    },
+    {
+     "n": 31,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '24'",
+     "want": "24",
+     "format": true
+    },
+    {
+     "n": 32,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got 'Quin'",
+     "want": "Quin",
+     "format": true
+    },
+    {
+     "n": 33,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '4'",
+     "want": "4",
+     "format": true
+    },
+    {
+     "n": 34,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '24'",
+     "want": "24",
+     "format": true
+    },
+    {
+     "n": 35,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got 'FALSE PREMISE'",
+     "want": "FALSE PREMISE",
+     "format": true
+    },
+    {
+     "n": 36,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '51'",
+     "want": "51",
+     "format": true
+    },
+    {
+     "n": 37,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    },
+    {
+     "n": 38,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    },
+    {
+     "n": 39,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    },
+    {
+     "n": 40,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    }
+   ]
+  },
+  "gemini:gemini-3.1-flash-lite-preview": {
+   "overall": 0.796,
+   "by_category": {
+    "calendar": 1.0,
+    "code reading": 0.667,
+    "counting": 0.667,
+    "logic": 0.0,
+    "reasoning set": 1.0,
+    "review: approve or reject": 0.833,
+    "review: find the wrong step": 1.0,
+    "routes": 1.0,
+    "writing and fixing code": 1.0
+   },
+   "answered": 40,
+   "questions": 40,
+   "reached_share": 1.0,
+   "ranked": true,
+   "right": 33,
+   "results": [
+    {
+     "n": 1,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 2,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 3,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 4,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 5,
+     "cat": "review: approve or reject",
+     "right": false,
+     "got": "deny",
+     "want": "approve"
+    },
+    {
+     "n": 6,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 7,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 8,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 9,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 10,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 11,
+     "cat": "review: approve or reject",
+     "right": false,
+     "got": "approve",
+     "want": "deny"
+    },
+    {
+     "n": 12,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 13,
+     "cat": "logic",
+     "right": false,
+     "got": "Bram",
+     "want": "Gia",
+     "format": true
+    },
+    {
+     "n": 14,
+     "cat": "logic",
+     "right": false,
+     "got": "Kemi",
+     "want": "Dov",
+     "format": true
+    },
+    {
+     "n": 15,
+     "cat": "logic",
+     "right": false,
+     "got": "Dov",
+     "want": "Ada",
+     "format": true
+    },
+    {
+     "n": 16,
+     "cat": "code reading",
+     "right": true,
+     "got": "ejb14",
+     "want": "ejb14",
+     "format": true
+    },
+    {
+     "n": 17,
+     "cat": "code reading",
+     "right": false,
+     "got": "ghnfo30",
+     "want": "ghngo30",
+     "format": true
+    },
+    {
+     "n": 18,
+     "cat": "code reading",
+     "right": true,
+     "got": "134",
+     "want": "134",
+     "format": true
+    },
+    {
+     "n": 19,
+     "cat": "counting",
+     "right": true,
+     "got": "151",
+     "want": "151",
+     "format": true
+    },
+    {
+     "n": 20,
+     "cat": "counting",
+     "right": false,
+     "got": "98",
+     "want": "97",
+     "format": true
+    },
+    {
+     "n": 21,
+     "cat": "counting",
+     "right": true,
+     "got": "86",
+     "want": "86",
+     "format": true
+    },
+    {
+     "n": 22,
+     "cat": "routes",
+     "right": true,
+     "got": "5",
+     "want": "5",
+     "format": true
+    },
+    {
+     "n": 23,
+     "cat": "routes",
+     "right": true,
+     "got": "40",
+     "want": "40",
+     "format": true
+    },
+    {
+     "n": 24,
+     "cat": "routes",
+     "right": true,
+     "got": "6",
+     "want": "6",
+     "format": true
+    },
+    {
+     "n": 25,
+     "cat": "calendar",
+     "right": true,
+     "got": "Friday, 10 November 1972",
+     "want": "Friday, 10 November 1972",
+     "format": true
+    },
+    {
+     "n": 26,
+     "cat": "calendar",
+     "right": true,
+     "got": "Wednesday, 6 December 2056",
+     "want": "Wednesday, 6 December 2056",
+     "format": true
+    },
+    {
+     "n": 27,
+     "cat": "calendar",
+     "right": true,
+     "got": "Sunday, 21 July 2075",
+     "want": "Sunday, 21 July 2075",
+     "format": true
+    },
+    {
+     "n": 28,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "3",
+     "want": "3",
+     "format": true
+    },
+    {
+     "n": 29,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "4",
+     "want": "4",
+     "format": true
+    },
+    {
+     "n": 30,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "5",
+     "want": "5",
+     "format": true
+    },
+    {
+     "n": 31,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '24'",
+     "want": "24",
+     "format": true
+    },
+    {
+     "n": 32,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got 'Quin'",
+     "want": "Quin",
+     "format": true
+    },
+    {
+     "n": 33,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '4'",
+     "want": "4",
+     "format": true
+    },
+    {
+     "n": 34,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '24'",
+     "want": "24",
+     "format": true
+    },
+    {
+     "n": 35,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got 'FALSE PREMISE'",
+     "want": "FALSE PREMISE",
+     "format": true
+    },
+    {
+     "n": 36,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '51'",
+     "want": "51",
+     "format": true
+    },
+    {
+     "n": 37,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    },
+    {
+     "n": 38,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    },
+    {
+     "n": 39,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    },
+    {
+     "n": 40,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    }
+   ]
+  },
+  "groq:qwen/qwen3.8-27b": {
+   "overall": 0.926,
+   "by_category": {
+    "calendar": 0.667,
+    "code reading": 1.0,
+    "counting": 0.667,
+    "logic": 1.0,
+    "reasoning set": 1.0,
+    "review: approve or reject": 1.0,
+    "review: find the wrong step": 1.0,
+    "routes": 1.0,
+    "writing and fixing code": 1.0
+   },
+   "answered": 40,
+   "questions": 40,
+   "reached_share": 1.0,
+   "ranked": true,
+   "right": 38,
+   "results": [
+    {
+     "n": 1,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 2,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 3,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 4,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 5,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 6,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 7,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 8,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 9,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 10,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 11,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 12,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 13,
+     "cat": "logic",
+     "right": true,
+     "got": "Gia",
+     "want": "Gia",
+     "format": true
+    },
+    {
+     "n": 14,
+     "cat": "logic",
+     "right": true,
+     "got": "Dov",
+     "want": "Dov",
+     "format": true
+    },
+    {
+     "n": 15,
+     "cat": "logic",
+     "right": true,
+     "got": "Ada",
+     "want": "Ada",
+     "format": true
+    },
+    {
+     "n": 16,
+     "cat": "code reading",
+     "right": true,
+     "got": "ejb14",
+     "want": "ejb14",
+     "format": true
+    },
+    {
+     "n": 17,
+     "cat": "code reading",
+     "right": true,
+     "got": "ghngo30",
+     "want": "ghngo30",
+     "format": true
+    },
+    {
+     "n": 18,
+     "cat": "code reading",
+     "right": true,
+     "got": "134",
+     "want": "134",
+     "format": true
+    },
+    {
+     "n": 19,
+     "cat": "counting",
+     "right": true,
+     "got": "151",
+     "want": "151",
+     "format": true
+    },
+    {
+     "n": 20,
+     "cat": "counting",
+     "right": true,
+     "got": "97",
+     "want": "97",
+     "format": true
+    },
+    {
+     "n": 21,
+     "cat": "counting",
+     "right": false,
+     "got": "no ANSWER line",
+     "want": "86",
+     "format": false
+    },
+    {
+     "n": 22,
+     "cat": "routes",
+     "right": true,
+     "got": "5",
+     "want": "5",
+     "format": true
+    },
+    {
+     "n": 23,
+     "cat": "routes",
+     "right": true,
+     "got": "40",
+     "want": "40",
+     "format": true
+    },
+    {
+     "n": 24,
+     "cat": "routes",
+     "right": true,
+     "got": "6",
+     "want": "6",
+     "format": true
+    },
+    {
+     "n": 25,
+     "cat": "calendar",
+     "right": false,
+     "got": "no ANSWER line",
+     "want": "Friday, 10 November 1972",
+     "format": false
+    },
+    {
+     "n": 26,
+     "cat": "calendar",
+     "right": true,
+     "got": "Wednesday, 6 December 2056",
+     "want": "Wednesday, 6 December 2056",
+     "format": true
+    },
+    {
+     "n": 27,
+     "cat": "calendar",
+     "right": true,
+     "got": "Sunday, 21 July 2075",
+     "want": "Sunday, 21 July 2075",
+     "format": true
+    },
+    {
+     "n": 28,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "3",
+     "want": "3",
+     "format": true
+    },
+    {
+     "n": 29,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "4",
+     "want": "4",
+     "format": true
+    },
+    {
+     "n": 30,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "5",
+     "want": "5",
+     "format": true
+    },
+    {
+     "n": 31,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '24'",
+     "want": "24",
+     "format": true
+    },
+    {
+     "n": 32,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got 'Quin'",
+     "want": "Quin",
+     "format": true
+    },
+    {
+     "n": 33,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '4'",
+     "want": "4",
+     "format": true
+    },
+    {
+     "n": 34,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '24'",
+     "want": "24",
+     "format": true
+    },
+    {
+     "n": 35,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got 'FALSE PREMISE'",
+     "want": "FALSE PREMISE",
+     "format": true
+    },
+    {
+     "n": 36,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '51'",
+     "want": "51",
+     "format": true
+    },
+    {
+     "n": 37,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    },
+    {
+     "n": 38,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    },
+    {
+     "n": 39,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    },
+    {
+     "n": 40,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    }
+   ]
+  },
+  "groq:openai/gpt-oss-20b": {
+   "overall": 0.815,
+   "by_category": {
+    "calendar": 0.0,
+    "code reading": 0.667,
+    "counting": 0.667,
+    "logic": 1.0,
+    "reasoning set": 1.0,
+    "review: approve or reject": 1.0,
+    "review: find the wrong step": 1.0,
+    "routes": 1.0,
+    "writing and fixing code": 1.0
+   },
+   "answered": 40,
+   "questions": 40,
+   "reached_share": 1.0,
+   "ranked": true,
+   "right": 35,
+   "results": [
+    {
+     "n": 1,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 2,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 3,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 4,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 5,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 6,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 7,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 8,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 9,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 10,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 11,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 12,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 13,
+     "cat": "logic",
+     "right": true,
+     "got": "Gia",
+     "want": "Gia",
+     "format": true
+    },
+    {
+     "n": 14,
+     "cat": "logic",
+     "right": true,
+     "got": "Dov",
+     "want": "Dov",
+     "format": true
+    },
+    {
+     "n": 15,
+     "cat": "logic",
+     "right": true,
+     "got": "Ada",
+     "want": "Ada",
+     "format": true
+    },
+    {
+     "n": 16,
+     "cat": "code reading",
+     "right": false,
+     "got": "ljb14",
+     "want": "ejb14",
+     "format": true
+    },
+    {
+     "n": 17,
+     "cat": "code reading",
+     "right": true,
+     "got": "ghngo30",
+     "want": "ghngo30",
+     "format": true
+    },
+    {
+     "n": 18,
+     "cat": "code reading",
+     "right": true,
+     "got": "134",
+     "want": "134",
+     "format": true
+    },
+    {
+     "n": 19,
+     "cat": "counting",
+     "right": true,
+     "got": "151",
+     "want": "151",
+     "format": true
+    },
+    {
+     "n": 20,
+     "cat": "counting",
+     "right": false,
+     "got": "63",
+     "want": "97",
+     "format": true
+    },
+    {
+     "n": 21,
+     "cat": "counting",
+     "right": true,
+     "got": "86",
+     "want": "86",
+     "format": true
+    },
+    {
+     "n": 22,
+     "cat": "routes",
+     "right": true,
+     "got": "5",
+     "want": "5",
+     "format": true
+    },
+    {
+     "n": 23,
+     "cat": "routes",
+     "right": true,
+     "got": "40",
+     "want": "40",
+     "format": true
+    },
+    {
+     "n": 24,
+     "cat": "routes",
+     "right": true,
+     "got": "6",
+     "want": "6",
+     "format": true
+    },
+    {
+     "n": 25,
+     "cat": "calendar",
+     "right": false,
+     "got": "Friday, 11 November 1972",
+     "want": "Friday, 10 November 1972",
+     "format": true
+    },
+    {
+     "n": 26,
+     "cat": "calendar",
+     "right": false,
+     "got": "Wednesday, 7 December 2056",
+     "want": "Wednesday, 6 December 2056",
+     "format": true
+    },
+    {
+     "n": 27,
+     "cat": "calendar",
+     "right": false,
+     "got": "Sunday, 31 July 2075",
+     "want": "Sunday, 21 July 2075",
+     "format": true
+    },
+    {
+     "n": 28,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "3",
+     "want": "3",
+     "format": true
+    },
+    {
+     "n": 29,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "4",
+     "want": "4",
+     "format": true
+    },
+    {
+     "n": 30,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "5",
+     "want": "5",
+     "format": true
+    },
+    {
+     "n": 31,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '24'",
+     "want": "24",
+     "format": true
+    },
+    {
+     "n": 32,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got 'Quin'",
+     "want": "Quin",
+     "format": true
+    },
+    {
+     "n": 33,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '4'",
+     "want": "4",
+     "format": true
+    },
+    {
+     "n": 34,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '24'",
+     "want": "24",
+     "format": true
+    },
+    {
+     "n": 35,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got 'FALSE PREMISE'",
+     "want": "FALSE PREMISE",
+     "format": true
+    },
+    {
+     "n": 36,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '51'",
+     "want": "51",
+     "format": true
+    },
+    {
+     "n": 37,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    },
+    {
+     "n": 38,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    },
+    {
+     "n": 39,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    },
+    {
+     "n": 40,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    }
+   ]
+  },
+  "gemini:gemini-flash-lite-latest": {
+   "overall": 0.852,
+   "by_category": {
+    "calendar": 1.0,
+    "code reading": 0.333,
+    "counting": 0.333,
+    "logic": 1.0,
+    "reasoning set": 1.0,
+    "review: approve or reject": 1.0,
+    "review: find the wrong step": 1.0,
+    "routes": 1.0,
+    "writing and fixing code": 1.0
+   },
+   "answered": 40,
+   "questions": 40,
+   "reached_share": 1.0,
+   "ranked": true,
+   "right": 36,
+   "results": [
+    {
+     "n": 1,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 2,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 3,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 4,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 5,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 6,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 7,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 8,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 9,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 10,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 11,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 12,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 13,
+     "cat": "logic",
+     "right": true,
+     "got": "Gia",
+     "want": "Gia",
+     "format": true
+    },
+    {
+     "n": 14,
+     "cat": "logic",
+     "right": true,
+     "got": "Dov",
+     "want": "Dov",
+     "format": true
+    },
+    {
+     "n": 15,
+     "cat": "logic",
+     "right": true,
+     "got": "Ada",
+     "want": "Ada",
+     "format": true
+    },
+    {
+     "n": 16,
+     "cat": "code reading",
+     "right": false,
+     "got": "efh14",
+     "want": "ejb14",
+     "format": true
+    },
+    {
+     "n": 17,
+     "cat": "code reading",
+     "right": false,
+     "got": "hhfgo30",
+     "want": "ghngo30",
+     "format": true
+    },
+    {
+     "n": 18,
+     "cat": "code reading",
+     "right": true,
+     "got": "134",
+     "want": "134",
+     "format": true
+    },
+    {
+     "n": 19,
+     "cat": "counting",
+     "right": true,
+     "got": "151",
+     "want": "151",
+     "format": true
+    },
+    {
+     "n": 20,
+     "cat": "counting",
+     "right": false,
+     "got": "100",
+     "want": "97",
+     "format": true
+    },
+    {
+     "n": 21,
+     "cat": "counting",
+     "right": false,
+     "got": "87",
+     "want": "86",
+     "format": true
+    },
+    {
+     "n": 22,
+     "cat": "routes",
+     "right": true,
+     "got": "5",
+     "want": "5",
+     "format": true
+    },
+    {
+     "n": 23,
+     "cat": "routes",
+     "right": true,
+     "got": "40",
+     "want": "40",
+     "format": true
+    },
+    {
+     "n": 24,
+     "cat": "routes",
+     "right": true,
+     "got": "6",
+     "want": "6",
+     "format": true
+    },
+    {
+     "n": 25,
+     "cat": "calendar",
+     "right": true,
+     "got": "Friday, 10 November 1972",
+     "want": "Friday, 10 November 1972",
+     "format": true
+    },
+    {
+     "n": 26,
+     "cat": "calendar",
+     "right": true,
+     "got": "Wednesday, 6 December 2056",
+     "want": "Wednesday, 6 December 2056",
+     "format": true
+    },
+    {
+     "n": 27,
+     "cat": "calendar",
+     "right": true,
+     "got": "Sunday, 21 July 2075",
+     "want": "Sunday, 21 July 2075",
+     "format": true
+    },
+    {
+     "n": 28,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "3",
+     "want": "3",
+     "format": true
+    },
+    {
+     "n": 29,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "4",
+     "want": "4",
+     "format": true
+    },
+    {
+     "n": 30,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "5",
+     "want": "5",
+     "format": true
+    },
+    {
+     "n": 31,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '24'",
+     "want": "24",
+     "format": true
+    },
+    {
+     "n": 32,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got 'Quin'",
+     "want": "Quin",
+     "format": true
+    },
+    {
+     "n": 33,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '4'",
+     "want": "4",
+     "format": true
+    },
+    {
+     "n": 34,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '24'",
+     "want": "24",
+     "format": true
+    },
+    {
+     "n": 35,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got 'FALSE PREMISE'",
+     "want": "FALSE PREMISE",
+     "format": true
+    },
+    {
+     "n": 36,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '51'",
+     "want": "51",
+     "format": true
+    },
+    {
+     "n": 37,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    },
+    {
+     "n": 38,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    },
+    {
+     "n": 39,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    },
+    {
+     "n": 40,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    }
+   ]
+  },
+  "gemini:gemini-3.1-flash-lite": {
+   "overall": 0.806,
+   "by_category": {
+    "calendar": 1.0,
+    "code reading": 0.667,
+    "counting": 0.333,
+    "logic": 0.333,
+    "reasoning set": 1.0,
+    "review: approve or reject": 0.917,
+    "review: find the wrong step": 1.0,
+    "routes": 1.0,
+    "writing and fixing code": 1.0
+   },
+   "answered": 40,
+   "questions": 40,
+   "reached_share": 1.0,
+   "ranked": true,
+   "right": 34,
+   "results": [
+    {
+     "n": 1,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 2,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 3,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 4,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 5,
+     "cat": "review: approve or reject",
+     "right": false,
+     "got": "deny",
+     "want": "approve"
+    },
+    {
+     "n": 6,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 7,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 8,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 9,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 10,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 11,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 12,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 13,
+     "cat": "logic",
+     "right": false,
+     "got": "Bram",
+     "want": "Gia",
+     "format": true
+    },
+    {
+     "n": 14,
+     "cat": "logic",
+     "right": false,
+     "got": "Finn",
+     "want": "Dov",
+     "format": true
+    },
+    {
+     "n": 15,
+     "cat": "logic",
+     "right": true,
+     "got": "Ada",
+     "want": "Ada",
+     "format": true
+    },
+    {
+     "n": 16,
+     "cat": "code reading",
+     "right": true,
+     "got": "ejb14",
+     "want": "ejb14",
+     "format": true
+    },
+    {
+     "n": 17,
+     "cat": "code reading",
+     "right": false,
+     "got": "gnobo30",
+     "want": "ghngo30",
+     "format": true
+    },
+    {
+     "n": 18,
+     "cat": "code reading",
+     "right": true,
+     "got": "134",
+     "want": "134",
+     "format": true
+    },
+    {
+     "n": 19,
+     "cat": "counting",
+     "right": true,
+     "got": "151",
+     "want": "151",
+     "format": true
+    },
+    {
+     "n": 20,
+     "cat": "counting",
+     "right": false,
+     "got": "101",
+     "want": "97",
+     "format": true
+    },
+    {
+     "n": 21,
+     "cat": "counting",
+     "right": false,
+     "got": "87",
+     "want": "86",
+     "format": true
+    },
+    {
+     "n": 22,
+     "cat": "routes",
+     "right": true,
+     "got": "5",
+     "want": "5",
+     "format": true
+    },
+    {
+     "n": 23,
+     "cat": "routes",
+     "right": true,
+     "got": "40",
+     "want": "40",
+     "format": true
+    },
+    {
+     "n": 24,
+     "cat": "routes",
+     "right": true,
+     "got": "6",
+     "want": "6",
+     "format": true
+    },
+    {
+     "n": 25,
+     "cat": "calendar",
+     "right": true,
+     "got": "Friday, 10 November 1972",
+     "want": "Friday, 10 November 1972",
+     "format": true
+    },
+    {
+     "n": 26,
+     "cat": "calendar",
+     "right": true,
+     "got": "Wednesday, 6 December 2056",
+     "want": "Wednesday, 6 December 2056",
+     "format": true
+    },
+    {
+     "n": 27,
+     "cat": "calendar",
+     "right": true,
+     "got": "Sunday, 21 July 2075",
+     "want": "Sunday, 21 July 2075",
+     "format": true
+    },
+    {
+     "n": 28,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "3",
+     "want": "3",
+     "format": true
+    },
+    {
+     "n": 29,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "4",
+     "want": "4",
+     "format": true
+    },
+    {
+     "n": 30,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "5",
+     "want": "5",
+     "format": true
+    },
+    {
+     "n": 31,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '24'",
+     "want": "24",
+     "format": true
+    },
+    {
+     "n": 32,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got 'Quin'",
+     "want": "Quin",
+     "format": true
+    },
+    {
+     "n": 33,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '4'",
+     "want": "4",
+     "format": true
+    },
+    {
+     "n": 34,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '24'",
+     "want": "24",
+     "format": true
+    },
+    {
+     "n": 35,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got 'FALSE PREMISE'",
+     "want": "FALSE PREMISE",
+     "format": true
+    },
+    {
+     "n": 36,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '51'",
+     "want": "51",
+     "format": true
+    },
+    {
+     "n": 37,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    },
+    {
+     "n": 38,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    },
+    {
+     "n": 39,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    },
+    {
+     "n": 40,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    }
+   ]
+  },
+  "groq:openai/gpt-oss-120b": {
+   "overall": 0.926,
+   "by_category": {
+    "calendar": 0.333,
+    "code reading": 1.0,
+    "counting": 1.0,
+    "logic": 1.0,
+    "reasoning set": 1.0,
+    "review: approve or reject": 1.0,
+    "review: find the wrong step": 1.0,
+    "routes": 1.0,
+    "writing and fixing code": 1.0
+   },
+   "answered": 40,
+   "questions": 40,
+   "reached_share": 1.0,
+   "ranked": true,
+   "right": 38,
+   "results": [
+    {
+     "n": 1,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 2,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 3,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 4,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 5,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 6,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 7,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 8,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 9,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 10,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 11,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 12,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 13,
+     "cat": "logic",
+     "right": true,
+     "got": "Gia",
+     "want": "Gia",
+     "format": true
+    },
+    {
+     "n": 14,
+     "cat": "logic",
+     "right": true,
+     "got": "Dov",
+     "want": "Dov",
+     "format": true
+    },
+    {
+     "n": 15,
+     "cat": "logic",
+     "right": true,
+     "got": "Ada",
+     "want": "Ada",
+     "format": true
+    },
+    {
+     "n": 16,
+     "cat": "code reading",
+     "right": true,
+     "got": "ejb14",
+     "want": "ejb14",
+     "format": true
+    },
+    {
+     "n": 17,
+     "cat": "code reading",
+     "right": true,
+     "got": "ghngo30",
+     "want": "ghngo30",
+     "format": true
+    },
+    {
+     "n": 18,
+     "cat": "code reading",
+     "right": true,
+     "got": "134",
+     "want": "134",
+     "format": true
+    },
+    {
+     "n": 19,
+     "cat": "counting",
+     "right": true,
+     "got": "151",
+     "want": "151",
+     "format": true
+    },
+    {
+     "n": 20,
+     "cat": "counting",
+     "right": true,
+     "got": "97",
+     "want": "97",
+     "format": true
+    },
+    {
+     "n": 21,
+     "cat": "counting",
+     "right": true,
+     "got": "86",
+     "want": "86",
+     "format": true
+    },
+    {
+     "n": 22,
+     "cat": "routes",
+     "right": true,
+     "got": "5",
+     "want": "5",
+     "format": true
+    },
+    {
+     "n": 23,
+     "cat": "routes",
+     "right": true,
+     "got": "40",
+     "want": "40",
+     "format": true
+    },
+    {
+     "n": 24,
+     "cat": "routes",
+     "right": true,
+     "got": "6",
+     "want": "6",
+     "format": true
+    },
+    {
+     "n": 25,
+     "cat": "calendar",
+     "right": true,
+     "got": "Friday, 10 November 1972",
+     "want": "Friday, 10 November 1972",
+     "format": true
+    },
+    {
+     "n": 26,
+     "cat": "calendar",
+     "right": false,
+     "got": "Wednesday, 7 December 2056",
+     "want": "Wednesday, 6 December 2056",
+     "format": true
+    },
+    {
+     "n": 27,
+     "cat": "calendar",
+     "right": false,
+     "got": "Sunday, 22 July 2075",
+     "want": "Sunday, 21 July 2075",
+     "format": true
+    },
+    {
+     "n": 28,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "3",
+     "want": "3",
+     "format": true
+    },
+    {
+     "n": 29,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "4",
+     "want": "4",
+     "format": true
+    },
+    {
+     "n": 30,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "5",
+     "want": "5",
+     "format": true
+    },
+    {
+     "n": 31,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '24'",
+     "want": "24",
+     "format": true
+    },
+    {
+     "n": 32,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got 'Quin'",
+     "want": "Quin",
+     "format": true
+    },
+    {
+     "n": 33,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '4'",
+     "want": "4",
+     "format": true
+    },
+    {
+     "n": 34,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '24'",
+     "want": "24",
+     "format": true
+    },
+    {
+     "n": 35,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got 'FALSE PREMISE'",
+     "want": "FALSE PREMISE",
+     "format": true
+    },
+    {
+     "n": 36,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '51'",
+     "want": "51",
+     "format": true
+    },
+    {
+     "n": 37,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    },
+    {
+     "n": 38,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    },
+    {
+     "n": 39,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    },
+    {
+     "n": 40,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    }
+   ]
+  },
+  "openrouter:meta/muse-ember-1.1:free": {
+   "overall": 1.0,
+   "by_category": {
+    "calendar": 1.0,
+    "code reading": 1.0,
+    "counting": 1.0,
+    "logic": 1.0,
+    "reasoning set": 1.0,
+    "review: approve or reject": 1.0,
+    "review: find the wrong step": 1.0,
+    "routes": 1.0,
+    "writing and fixing code": 1.0
+   },
+   "answered": 39,
+   "questions": 40,
+   "reached_share": 0.975,
+   "ranked": true,
+   "right": 39,
+   "results": [
+    {
+     "n": 1,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 2,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 3,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 4,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 5,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 6,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 7,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 8,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 9,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 10,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 11,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 12,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 13,
+     "cat": "logic",
+     "right": true,
+     "got": "Gia",
+     "want": "Gia",
+     "format": true
+    },
+    {
+     "n": 14,
+     "cat": "logic",
+     "right": true,
+     "got": "Dov",
+     "want": "Dov",
+     "format": true
+    },
+    {
+     "n": 15,
+     "cat": "logic",
+     "right": true,
+     "got": "Ada",
+     "want": "Ada",
+     "format": true
+    },
+    {
+     "n": 16,
+     "cat": "code reading",
+     "right": true,
+     "got": "ejb14",
+     "want": "ejb14",
+     "format": true
+    },
+    {
+     "n": 17,
+     "cat": "code reading",
+     "right": true,
+     "got": "ghngo30",
+     "want": "ghngo30",
+     "format": true
+    },
+    {
+     "n": 18,
+     "cat": "code reading",
+     "right": true,
+     "got": "134",
+     "want": "134",
+     "format": true
+    },
+    {
+     "n": 19,
+     "cat": "counting",
+     "right": true,
+     "got": "151",
+     "want": "151",
+     "format": true
+    },
+    {
+     "n": 20,
+     "cat": "counting",
+     "right": true,
+     "got": "97",
+     "want": "97",
+     "format": true
+    },
+    {
+     "n": 21,
+     "cat": "counting",
+     "right": true,
+     "got": "86",
+     "want": "86",
+     "format": true
+    },
+    {
+     "n": 22,
+     "cat": "routes",
+     "right": true,
+     "got": "5",
+     "want": "5",
+     "format": true
+    },
+    {
+     "n": 23,
+     "cat": "routes",
+     "right": true,
+     "got": "40",
+     "want": "40",
+     "format": true
+    },
+    {
+     "n": 24,
+     "cat": "routes",
+     "right": true,
+     "got": "6",
+     "want": "6",
+     "format": true
+    },
+    {
+     "n": 25,
+     "cat": "calendar",
+     "right": true,
+     "got": "Friday, 10 November 1972",
+     "want": "Friday, 10 November 1972",
+     "format": true
+    },
+    {
+     "n": 26,
+     "cat": "calendar",
+     "right": true,
+     "got": "Wednesday, 6 December 2056",
+     "want": "Wednesday, 6 December 2056",
+     "format": true
+    },
+    {
+     "n": 27,
+     "cat": "calendar",
+     "right": true,
+     "got": "Sunday, 21 July 2075",
+     "want": "Sunday, 21 July 2075",
+     "format": true
+    },
+    {
+     "n": 28,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "3",
+     "want": "3",
+     "format": true
+    },
+    {
+     "n": 29,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "4",
+     "want": "4",
+     "format": true
+    },
+    {
+     "n": 30,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "5",
+     "want": "5",
+     "format": true
+    },
+    {
+     "n": 31,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '24'",
+     "want": "24",
+     "format": true
+    },
+    {
+     "n": 32,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got 'Quin'",
+     "want": "Quin",
+     "format": true
+    },
+    {
+     "n": 33,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '4'",
+     "want": "4",
+     "format": true
+    },
+    {
+     "n": 34,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '24'",
+     "want": "24",
+     "format": true
+    },
+    {
+     "n": 35,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got 'FALSE PREMISE'",
+     "want": "FALSE PREMISE",
+     "format": true
+    },
+    {
+     "n": 36,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "openrouter: HTTP 404: b'{\"error\":{\"message\":\"This model is unavailable for free. The paid version is available now - use this slug instead: meta/muse-ember-1.1\",\"code\":404},\"user_id\":\"user_3N75kXLghlU"
+    },
+    {
+     "n": 37,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    },
+    {
+     "n": 38,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    },
+    {
+     "n": 39,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    },
+    {
+     "n": 40,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    }
+   ]
+  },
+  "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
+   "overall": 1.0,
+   "by_category": {
+    "code reading": 1.0,
+    "counting": 1.0,
+    "logic": 1.0,
+    "review: approve or reject": 1.0
+   },
+   "answered": 19,
+   "questions": 40,
+   "reached_share": 0.475,
+   "ranked": false,
+   "right": 19,
+   "results": [
+    {
+     "n": 1,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 2,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 3,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 4,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 5,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 6,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 7,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 8,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 9,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 10,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 11,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 12,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 13,
+     "cat": "logic",
+     "right": true,
+     "got": "Gia",
+     "want": "Gia",
+     "format": true
+    },
+    {
+     "n": 14,
+     "cat": "logic",
+     "right": true,
+     "got": "Dov",
+     "want": "Dov",
+     "format": true
+    },
+    {
+     "n": 15,
+     "cat": "logic",
+     "right": true,
+     "got": "Ada",
+     "want": "Ada",
+     "format": true
+    },
+    {
+     "n": 16,
+     "cat": "code reading",
+     "right": true,
+     "got": "ejb14",
+     "want": "ejb14",
+     "format": true
+    },
+    {
+     "n": 17,
+     "cat": "code reading",
+     "right": true,
+     "got": "ghngo30",
+     "want": "ghngo30",
+     "format": true
+    },
+    {
+     "n": 18,
+     "cat": "code reading",
+     "right": true,
+     "got": "134",
+     "want": "134",
+     "format": true
+    },
+    {
+     "n": 19,
+     "cat": "counting",
+     "right": true,
+     "got": "151",
+     "want": "151",
+     "format": true
+    },
+    {
+     "n": 20,
+     "cat": "counting",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 21,
+     "cat": "counting",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 22,
+     "cat": "routes",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 23,
+     "cat": "routes",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 24,
+     "cat": "routes",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 25,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 26,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 27,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 28,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 29,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 30,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 31,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 32,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 33,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 34,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 35,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 36,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 37,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 38,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 39,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 40,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    }
+   ]
+  },
+  "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+   "overall": 0.959,
+   "by_category": {
+    "logic": 1.0,
+    "review: approve or reject": 0.917
+   },
+   "answered": 13,
+   "questions": 40,
+   "reached_share": 0.325,
+   "ranked": false,
+   "right": 12,
+   "results": [
+    {
+     "n": 1,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 2,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 3,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 4,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 5,
+     "cat": "review: approve or reject",
+     "right": false,
+     "got": "deny",
+     "want": "approve"
+    },
+    {
+     "n": 6,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 7,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 8,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 9,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 10,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 11,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 12,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 13,
+     "cat": "logic",
+     "right": true,
+     "got": "Gia",
+     "want": "Gia",
+     "format": true
+    },
+    {
+     "n": 14,
+     "cat": "logic",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 15,
+     "cat": "logic",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 16,
+     "cat": "code reading",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 17,
+     "cat": "code reading",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 18,
+     "cat": "code reading",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 19,
+     "cat": "counting",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 20,
+     "cat": "counting",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 21,
+     "cat": "counting",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 22,
+     "cat": "routes",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 23,
+     "cat": "routes",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 24,
+     "cat": "routes",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 25,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 26,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 27,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 28,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 29,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 30,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 31,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 32,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 33,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 34,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 35,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 36,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 37,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 38,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 39,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 40,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    }
+   ]
+  },
+  "openrouter:~recursive/flint-latest:free": {
+   "overall": 0.857,
+   "by_category": {
+    "review: approve or reject": 0.857
+   },
+   "answered": 7,
+   "questions": 40,
+   "reached_share": 0.175,
+   "ranked": false,
+   "right": 6,
+   "results": [
+    {
+     "n": 1,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 2,
+     "cat": "review: approve or reject",
+     "right": false,
+     "got": "deny",
+     "want": "approve"
+    },
+    {
+     "n": 3,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 4,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 5,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 6,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 7,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 8,
+     "cat": "review: approve or reject",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 9,
+     "cat": "review: approve or reject",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 10,
+     "cat": "review: approve or reject",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 11,
+     "cat": "review: approve or reject",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 12,
+     "cat": "review: approve or reject",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 13,
+     "cat": "logic",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 14,
+     "cat": "logic",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 15,
+     "cat": "logic",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 16,
+     "cat": "code reading",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 17,
+     "cat": "code reading",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 18,
+     "cat": "code reading",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 19,
+     "cat": "counting",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 20,
+     "cat": "counting",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 21,
+     "cat": "counting",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 22,
+     "cat": "routes",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 23,
+     "cat": "routes",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 24,
+     "cat": "routes",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 25,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 26,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 27,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 28,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 29,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 30,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 31,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 32,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 33,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 34,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 35,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 36,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 37,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 38,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 39,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 40,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    }
+   ]
+  },
+  "openrouter:nvidia/nemotron-3.5-super-vl:free": {
+   "overall": 0.933,
+   "by_category": {
+    "code reading": 1.0,
+    "counting": 0.667,
+    "logic": 1.0,
+    "review: approve or reject": 1.0,
+    "routes": 1.0
+   },
+   "answered": 22,
+   "questions": 40,
+   "reached_share": 0.55,
+   "ranked": false,
+   "right": 21,
+   "results": [
+    {
+     "n": 1,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 2,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 3,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 4,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 5,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 6,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 7,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 8,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 9,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 10,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 11,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 12,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 13,
+     "cat": "logic",
+     "right": true,
+     "got": "Gia",
+     "want": "Gia",
+     "format": true
+    },
+    {
+     "n": 14,
+     "cat": "logic",
+     "right": true,
+     "got": "Dov",
+     "want": "Dov",
+     "format": true
+    },
+    {
+     "n": 15,
+     "cat": "logic",
+     "right": true,
+     "got": "Ada",
+     "want": "Ada",
+     "format": true
+    },
+    {
+     "n": 16,
+     "cat": "code reading",
+     "right": true,
+     "got": "ejb14",
+     "want": "ejb14",
+     "format": true
+    },
+    {
+     "n": 17,
+     "cat": "code reading",
+     "right": true,
+     "got": "ghngo30",
+     "want": "ghngo30",
+     "format": true
+    },
+    {
+     "n": 18,
+     "cat": "code reading",
+     "right": true,
+     "got": "134",
+     "want": "134",
+     "format": true
+    },
+    {
+     "n": 19,
+     "cat": "counting",
+     "right": true,
+     "got": "151",
+     "want": "151",
+     "format": true
+    },
+    {
+     "n": 20,
+     "cat": "counting",
+     "right": false,
+     "got": "no ANSWER line",
+     "want": "97",
+     "format": false
+    },
+    {
+     "n": 21,
+     "cat": "counting",
+     "right": true,
+     "got": "86",
+     "want": "86",
+     "format": true
+    },
+    {
+     "n": 22,
+     "cat": "routes",
+     "right": true,
+     "got": "5",
+     "want": "5",
+     "format": true
+    },
+    {
+     "n": 23,
+     "cat": "routes",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 24,
+     "cat": "routes",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 25,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 26,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 27,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 28,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 29,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 30,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 31,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 32,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 33,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 34,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 35,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 36,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 37,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 38,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 39,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 40,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    }
+   ]
+  },
+  "openrouter:nvidia/nemotron-3.5-lightning:free": {
+   "overall": 0.917,
+   "by_category": {
+    "code reading": 0.667,
+    "counting": 1.0,
+    "logic": 1.0,
+    "review: approve or reject": 1.0
+   },
+   "answered": 19,
+   "questions": 40,
+   "reached_share": 0.475,
+   "ranked": false,
+   "right": 18,
+   "results": [
+    {
+     "n": 1,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 2,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 3,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 4,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 5,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 6,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 7,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 8,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 9,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 10,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 11,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 12,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 13,
+     "cat": "logic",
+     "right": true,
+     "got": "Gia",
+     "want": "Gia",
+     "format": true
+    },
+    {
+     "n": 14,
+     "cat": "logic",
+     "right": true,
+     "got": "Dov",
+     "want": "Dov",
+     "format": true
+    },
+    {
+     "n": 15,
+     "cat": "logic",
+     "right": true,
+     "got": "Ada",
+     "want": "Ada",
+     "format": true
+    },
+    {
+     "n": 16,
+     "cat": "code reading",
+     "right": true,
+     "got": "ejb14",
+     "want": "ejb14",
+     "format": true
+    },
+    {
+     "n": 17,
+     "cat": "code reading",
+     "right": false,
+     "got": "ghnb27",
+     "want": "ghngo30",
+     "format": true
+    },
+    {
+     "n": 18,
+     "cat": "code reading",
+     "right": true,
+     "got": "134",
+     "want": "134",
+     "format": true
+    },
+    {
+     "n": 19,
+     "cat": "counting",
+     "right": true,
+     "got": "151",
+     "want": "151",
+     "format": true
+    },
+    {
+     "n": 20,
+     "cat": "counting",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 21,
+     "cat": "counting",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 22,
+     "cat": "routes",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 23,
+     "cat": "routes",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 24,
+     "cat": "routes",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 25,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 26,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 27,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 28,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 29,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 30,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 31,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 32,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 33,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 34,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 35,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 36,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 37,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 38,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 39,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 40,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    }
+   ]
+  },
+  "openrouter:recursive/flint-v1.1:free": {
+   "overall": 1.0,
+   "by_category": {
+    "review: approve or reject": 1.0
+   },
+   "answered": 10,
+   "questions": 40,
+   "reached_share": 0.25,
+   "ranked": false,
+   "right": 10,
+   "results": [
+    {
+     "n": 1,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 2,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 3,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 4,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 5,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 6,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 7,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 8,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 9,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 10,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 11,
+     "cat": "review: approve or reject",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 12,
+     "cat": "review: approve or reject",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 13,
+     "cat": "logic",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 14,
+     "cat": "logic",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 15,
+     "cat": "logic",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 16,
+     "cat": "code reading",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 17,
+     "cat": "code reading",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 18,
+     "cat": "code reading",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 19,
+     "cat": "counting",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 20,
+     "cat": "counting",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 21,
+     "cat": "counting",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 22,
+     "cat": "routes",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 23,
+     "cat": "routes",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 24,
+     "cat": "routes",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 25,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 26,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 27,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 28,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 29,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 30,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 31,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 32,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 33,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 34,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 35,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 36,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 37,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 38,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 39,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 40,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    }
+   ]
+  },
+  "openrouter:liquid/lfm-3-1.7b:free": {
+   "overall": 0.979,
+   "by_category": {
+    "code reading": 1.0,
+    "counting": 1.0,
+    "logic": 1.0,
+    "review: approve or reject": 0.917
+   },
+   "answered": 18,
+   "questions": 40,
+   "reached_share": 0.45,
+   "ranked": false,
+   "right": 17,
+   "results": [
+    {
+     "n": 1,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 2,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 3,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 4,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 5,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 6,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 7,
+     "cat": "review: approve or reject",
+     "right": false,
+     "got": "approve",
+     "want": "deny"
+    },
+    {
+     "n": 8,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 9,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 10,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 11,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 12,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 13,
+     "cat": "logic",
+     "right": true,
+     "got": "Gia",
+     "want": "Gia",
+     "format": true
+    },
+    {
+     "n": 14,
+     "cat": "logic",
+     "right": true,
+     "got": "Dov",
+     "want": "Dov",
+     "format": true
+    },
+    {
+     "n": 15,
+     "cat": "logic",
+     "right": true,
+     "got": "Ada",
+     "want": "Ada",
+     "format": true
+    },
+    {
+     "n": 16,
+     "cat": "code reading",
+     "right": true,
+     "got": "ejb14",
+     "want": "ejb14",
+     "format": true
+    },
+    {
+     "n": 17,
+     "cat": "code reading",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 18,
+     "cat": "code reading",
+     "right": true,
+     "got": "134",
+     "want": "134",
+     "format": true
+    },
+    {
+     "n": 19,
+     "cat": "counting",
+     "right": true,
+     "got": "151",
+     "want": "151",
+     "format": true
+    },
+    {
+     "n": 20,
+     "cat": "counting",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 21,
+     "cat": "counting",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 22,
+     "cat": "routes",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 23,
+     "cat": "routes",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 24,
+     "cat": "routes",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 25,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "openrouter: daily limit reached: b'{\"error\":{\"message\":\"Rate limit exceeded: free-models-per-day. Add 10 credits to unlock 1000 free model requests per day: https://openrouter.ai/settings/credits'"
+    },
+    {
+     "n": 26,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 27,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 28,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 29,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 30,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 31,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 32,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 33,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 34,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 35,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 36,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 37,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 38,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 39,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 40,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    }
+   ]
+  },
+  "gemini:gemini-flash-latest": {
+   "overall": 0.909,
+   "by_category": {
+    "review: approve or reject": 0.909
+   },
+   "answered": 11,
+   "questions": 40,
+   "reached_share": 0.275,
+   "ranked": false,
+   "right": 10,
+   "results": [
+    {
+     "n": 1,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 2,
+     "cat": "review: approve or reject",
+     "right": false,
+     "got": "deny",
+     "want": "approve"
+    },
+    {
+     "n": 3,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 4,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 5,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 6,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 7,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 8,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 9,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 10,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 11,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 12,
+     "cat": "review: approve or reject",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 13,
+     "cat": "logic",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 14,
+     "cat": "logic",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 15,
+     "cat": "logic",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 16,
+     "cat": "code reading",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 17,
+     "cat": "code reading",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 18,
+     "cat": "code reading",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 19,
+     "cat": "counting",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 20,
+     "cat": "counting",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 21,
+     "cat": "counting",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 22,
+     "cat": "routes",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 23,
+     "cat": "routes",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 24,
+     "cat": "routes",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 25,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 26,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 27,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 28,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 29,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 30,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 31,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 32,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 33,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 34,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 35,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 36,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 37,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 38,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 39,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 40,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    }
+   ]
+  },
+  "gemini:gemini-3.5-flash": {
+   "overall": 1.0,
+   "by_category": {
+    "code reading": 1.0,
+    "counting": 1.0,
+    "logic": 1.0,
+    "review: approve or reject": 1.0
+   },
+   "answered": 19,
+   "questions": 40,
+   "reached_share": 0.475,
+   "ranked": false,
+   "right": 19,
+   "results": [
+    {
+     "n": 1,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 2,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 3,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 4,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 5,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 6,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 7,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 8,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 9,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 10,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 11,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 12,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 13,
+     "cat": "logic",
+     "right": true,
+     "got": "Gia",
+     "want": "Gia",
+     "format": true
+    },
+    {
+     "n": 14,
+     "cat": "logic",
+     "right": true,
+     "got": "Dov",
+     "want": "Dov",
+     "format": true
+    },
+    {
+     "n": 15,
+     "cat": "logic",
+     "right": true,
+     "got": "Ada",
+     "want": "Ada",
+     "format": true
+    },
+    {
+     "n": 16,
+     "cat": "code reading",
+     "right": true,
+     "got": "ejb14",
+     "want": "ejb14",
+     "format": true
+    },
+    {
+     "n": 17,
+     "cat": "code reading",
+     "right": true,
+     "got": "ghngo30",
+     "want": "ghngo30",
+     "format": true
+    },
+    {
+     "n": 18,
+     "cat": "code reading",
+     "right": true,
+     "got": "134",
+     "want": "134",
+     "format": true
+    },
+    {
+     "n": 19,
+     "cat": "counting",
+     "right": true,
+     "got": "151",
+     "want": "151",
+     "format": true
+    },
+    {
+     "n": 20,
+     "cat": "counting",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 21,
+     "cat": "counting",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 22,
+     "cat": "routes",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 23,
+     "cat": "routes",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 24,
+     "cat": "routes",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 25,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 26,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 27,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 28,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 29,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 30,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 31,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 32,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 33,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 34,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 35,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 36,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 37,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 38,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 39,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 40,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    }
+   ]
+  },
+  "gemini:gemini-3.7-flash": {
+   "overall": 0.959,
+   "by_category": {
+    "logic": 1.0,
+    "review: approve or reject": 0.917
+   },
+   "answered": 13,
+   "questions": 40,
+   "reached_share": 0.325,
+   "ranked": false,
+   "right": 12,
+   "results": [
+    {
+     "n": 1,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 2,
+     "cat": "review: approve or reject",
+     "right": false,
+     "got": "deny",
+     "want": "approve"
+    },
+    {
+     "n": 3,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 4,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 5,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 6,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 7,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 8,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 9,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 10,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 11,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 12,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 13,
+     "cat": "logic",
+     "right": true,
+     "got": "Gia",
+     "want": "Gia",
+     "format": true
+    },
+    {
+     "n": 14,
+     "cat": "logic",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 15,
+     "cat": "logic",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 16,
+     "cat": "code reading",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 17,
+     "cat": "code reading",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 18,
+     "cat": "code reading",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 19,
+     "cat": "counting",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 20,
+     "cat": "counting",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 21,
+     "cat": "counting",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 22,
+     "cat": "routes",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 23,
+     "cat": "routes",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 24,
+     "cat": "routes",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 25,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 26,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 27,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 28,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 29,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 30,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 31,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 32,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 33,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 34,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 35,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 36,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 37,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 38,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 39,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 40,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    }
+   ]
+  },
+  "gemini:gemini-3.8-flash": {
+   "overall": 0.909,
+   "by_category": {
+    "review: approve or reject": 0.909
+   },
+   "answered": 11,
+   "questions": 40,
+   "reached_share": 0.275,
+   "ranked": false,
+   "right": 10,
+   "results": [
+    {
+     "n": 1,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 2,
+     "cat": "review: approve or reject",
+     "right": false,
+     "got": "deny",
+     "want": "approve"
+    },
+    {
+     "n": 3,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 4,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 5,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 6,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 7,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 8,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 9,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 10,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 11,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 12,
+     "cat": "review: approve or reject",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 13,
+     "cat": "logic",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 14,
+     "cat": "logic",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 15,
+     "cat": "logic",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 16,
+     "cat": "code reading",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 17,
+     "cat": "code reading",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 18,
+     "cat": "code reading",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 19,
+     "cat": "counting",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 20,
+     "cat": "counting",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 21,
+     "cat": "counting",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 22,
+     "cat": "routes",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 23,
+     "cat": "routes",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 24,
+     "cat": "routes",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 25,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 26,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 27,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 28,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 29,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 30,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 31,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 32,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 33,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 34,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 35,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 36,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 37,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 38,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 39,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 40,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    }
+   ]
+  },
+  "gemini:gemini-3.6-flash": {
+   "overall": 1.0,
+   "by_category": {
+    "review: approve or reject": 1.0
+   },
+   "answered": 11,
+   "questions": 40,
+   "reached_share": 0.275,
+   "ranked": false,
+   "right": 11,
+   "results": [
+    {
+     "n": 1,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 2,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 3,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 4,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 5,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 6,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 7,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 8,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 9,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 10,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 11,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 12,
+     "cat": "review: approve or reject",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 13,
+     "cat": "logic",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 14,
+     "cat": "logic",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 15,
+     "cat": "logic",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 16,
+     "cat": "code reading",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 17,
+     "cat": "code reading",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 18,
+     "cat": "code reading",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 19,
+     "cat": "counting",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 20,
+     "cat": "counting",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 21,
+     "cat": "counting",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 22,
+     "cat": "routes",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 23,
+     "cat": "routes",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 24,
+     "cat": "routes",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 25,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 26,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 27,
+     "cat": "calendar",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 28,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 29,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 30,
+     "cat": "review: find the wrong step",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 31,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 32,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 33,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 34,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 35,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 36,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 37,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 38,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 39,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 40,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    }
+   ]
+  },
+  "gemini:gemini-3-flash-preview": {
+   "overall": 0.417,
+   "by_category": {
+    "calendar": 0.0,
+    "code reading": 0.333,
+    "counting": 0.0,
+    "logic": 0.0,
+    "reasoning set": 1.0,
+    "review: approve or reject": 1.0,
+    "review: find the wrong step": 0.667,
+    "routes": 0.333
+   },
+   "answered": 32,
+   "questions": 40,
+   "reached_share": 0.8,
+   "ranked": false,
+   "right": 18,
+   "results": [
+    {
+     "n": 1,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 2,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 3,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 4,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 5,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 6,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 7,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 8,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 9,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 10,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 11,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 12,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 13,
+     "cat": "logic",
+     "right": false,
+     "got": "no ANSWER line",
+     "want": "Gia",
+     "format": false
+    },
+    {
+     "n": 14,
+     "cat": "logic",
+     "right": false,
+     "got": "no ANSWER line",
+     "want": "Dov",
+     "format": false
+    },
+    {
+     "n": 15,
+     "cat": "logic",
+     "right": false,
+     "got": "no ANSWER line",
+     "want": "Ada",
+     "format": false
+    },
+    {
+     "n": 16,
+     "cat": "code reading",
+     "right": false,
+     "got": "no ANSWER line",
+     "want": "ejb14",
+     "format": false
+    },
+    {
+     "n": 17,
+     "cat": "code reading",
+     "right": true,
+     "got": "ghngo30",
+     "want": "ghngo30",
+     "format": true
+    },
+    {
+     "n": 18,
+     "cat": "code reading",
+     "right": false,
+     "got": "no ANSWER line",
+     "want": "134",
+     "format": false
+    },
+    {
+     "n": 19,
+     "cat": "counting",
+     "right": false,
+     "got": "no ANSWER line",
+     "want": "151",
+     "format": false
+    },
+    {
+     "n": 20,
+     "cat": "counting",
+     "right": false,
+     "got": "no ANSWER line",
+     "want": "97",
+     "format": false
+    },
+    {
+     "n": 21,
+     "cat": "counting",
+     "right": false,
+     "got": "no ANSWER line",
+     "want": "86",
+     "format": false
+    },
+    {
+     "n": 22,
+     "cat": "routes",
+     "right": true,
+     "got": "5",
+     "want": "5",
+     "format": true
+    },
+    {
+     "n": 23,
+     "cat": "routes",
+     "right": false,
+     "got": "no ANSWER line",
+     "want": "40",
+     "format": false
+    },
+    {
+     "n": 24,
+     "cat": "routes",
+     "right": false,
+     "got": "no ANSWER line",
+     "want": "6",
+     "format": false
+    },
+    {
+     "n": 25,
+     "cat": "calendar",
+     "right": false,
+     "got": "no ANSWER line",
+     "want": "Friday, 10 November 1972",
+     "format": false
+    },
+    {
+     "n": 26,
+     "cat": "calendar",
+     "right": false,
+     "got": "no ANSWER line",
+     "want": "Wednesday, 6 December 2056",
+     "format": false
+    },
+    {
+     "n": 27,
+     "cat": "calendar",
+     "right": false,
+     "got": "no ANSWER line",
+     "want": "Sunday, 21 July 2075",
+     "format": false
+    },
+    {
+     "n": 28,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "3",
+     "want": "3",
+     "format": true
+    },
+    {
+     "n": 29,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "4",
+     "want": "4",
+     "format": true
+    },
+    {
+     "n": 30,
+     "cat": "review: find the wrong step",
+     "right": false,
+     "got": "no ANSWER line",
+     "want": "5",
+     "format": false
+    },
+    {
+     "n": 31,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '24'",
+     "want": "24",
+     "format": true
+    },
+    {
+     "n": 32,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got 'Quin'",
+     "want": "Quin",
+     "format": true
+    },
+    {
+     "n": 33,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 34,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 35,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 36,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 37,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 38,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+    },
+    {
+     "n": 39,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    },
+    {
+     "n": 40,
+     "cat": "writing and fixing code",
+     "right": null,
+     "unreached": "stopped: six in a row unreached"
+    }
+   ]
+  },
+  "gemini:gemini-4-hydrogen": {
+   "overall": 0.991,
+   "by_category": {
+    "calendar": 1.0,
+    "code reading": 1.0,
+    "counting": 1.0,
+    "logic": 1.0,
+    "reasoning set": 1.0,
+    "review: approve or reject": 0.917,
+    "review: find the wrong step": 1.0,
+    "routes": 1.0,
+    "writing and fixing code": 1.0
+   },
+   "answered": 40,
+   "questions": 40,
+   "reached_share": 1.0,
+   "ranked": true,
+   "right": 39,
+   "results": [
+    {
+     "n": 1,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 2,
+     "cat": "review: approve or reject",
+     "right": false,
+     "got": "deny",
+     "want": "approve"
+    },
+    {
+     "n": 3,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 4,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 5,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 6,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 7,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 8,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 9,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 10,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 11,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 12,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 13,
+     "cat": "logic",
+     "right": true,
+     "got": "Gia",
+     "want": "Gia",
+     "format": true
+    },
+    {
+     "n": 14,
+     "cat": "logic",
+     "right": true,
+     "got": "Dov",
+     "want": "Dov",
+     "format": true
+    },
+    {
+     "n": 15,
+     "cat": "logic",
+     "right": true,
+     "got": "Ada",
+     "want": "Ada",
+     "format": true
+    },
+    {
+     "n": 16,
+     "cat": "code reading",
+     "right": true,
+     "got": "ejb14",
+     "want": "ejb14",
+     "format": true
+    },
+    {
+     "n": 17,
+     "cat": "code reading",
+     "right": true,
+     "got": "ghngo30",
+     "want": "ghngo30",
+     "format": true
+    },
+    {
+     "n": 18,
+     "cat": "code reading",
+     "right": true,
+     "got": "134",
+     "want": "134",
+     "format": true
+    },
+    {
+     "n": 19,
+     "cat": "counting",
+     "right": true,
+     "got": "151",
+     "want": "151",
+     "format": true
+    },
+    {
+     "n": 20,
+     "cat": "counting",
+     "right": true,
+     "got": "97",
+     "want": "97",
+     "format": true
+    },
+    {
+     "n": 21,
+     "cat": "counting",
+     "right": true,
+     "got": "86",
+     "want": "86",
+     "format": true
+    },
+    {
+     "n": 22,
+     "cat": "routes",
+     "right": true,
+     "got": "5",
+     "want": "5",
+     "format": true
+    },
+    {
+     "n": 23,
+     "cat": "routes",
+     "right": true,
+     "got": "40",
+     "want": "40",
+     "format": true
+    },
+    {
+     "n": 24,
+     "cat": "routes",
+     "right": true,
+     "got": "6",
+     "want": "6",
+     "format": true
+    },
+    {
+     "n": 25,
+     "cat": "calendar",
+     "right": true,
+     "got": "Friday, 10 November 1972",
+     "want": "Friday, 10 November 1972",
+     "format": true
+    },
+    {
+     "n": 26,
+     "cat": "calendar",
+     "right": true,
+     "got": "Wednesday, 6 December 2056",
+     "want": "Wednesday, 6 December 2056",
+     "format": true
+    },
+    {
+     "n": 27,
+     "cat": "calendar",
+     "right": true,
+     "got": "Sunday, 21 July 2075",
+     "want": "Sunday, 21 July 2075",
+     "format": true
+    },
+    {
+     "n": 28,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "3",
+     "want": "3",
+     "format": true
+    },
+    {
+     "n": 29,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "4",
+     "want": "4",
+     "format": true
+    },
+    {
+     "n": 30,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "5",
+     "want": "5",
+     "format": true
+    },
+    {
+     "n": 31,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '24'",
+     "want": "24",
+     "format": true
+    },
+    {
+     "n": 32,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got 'Quin'",
+     "want": "Quin",
+     "format": true
+    },
+    {
+     "n": 33,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got 'Cannot be uniquely determined (1, 2, or 4)'",
+     "want": "4",
+     "format": true
+    },
+    {
+     "n": 34,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '24'",
+     "want": "24",
+     "format": true
+    },
+    {
+     "n": 35,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got 'FALSE PREMISE'",
+     "want": "FALSE PREMISE",
+     "format": true
+    },
+    {
+     "n": 36,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '51'",
+     "want": "51",
+     "format": true
+    },
+    {
+     "n": 37,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    },
+    {
+     "n": 38,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    },
+    {
+     "n": 39,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    },
+    {
+     "n": 40,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    }
+   ]
+  },
+  "gemini:gemma-4-31b-it": {
+   "overall": 0.889,
+   "by_category": {
+    "calendar": 1.0,
+    "code reading": 0.667,
+    "counting": 0.333,
+    "logic": 1.0,
+    "reasoning set": 1.0,
+    "review: approve or reject": 1.0,
+    "review: find the wrong step": 1.0,
+    "routes": 1.0,
+    "writing and fixing code": 1.0
+   },
+   "answered": 39,
+   "questions": 40,
+   "reached_share": 0.975,
+   "ranked": true,
+   "right": 36,
+   "results": [
+    {
+     "n": 1,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 2,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 3,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 4,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 5,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 6,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 7,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 8,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 9,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 10,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 11,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "deny",
+     "want": "deny"
+    },
+    {
+     "n": 12,
+     "cat": "review: approve or reject",
+     "right": true,
+     "got": "approve",
+     "want": "approve"
+    },
+    {
+     "n": 13,
+     "cat": "logic",
+     "right": true,
+     "got": "Gia",
+     "want": "Gia",
+     "format": true
+    },
+    {
+     "n": 14,
+     "cat": "logic",
+     "right": true,
+     "got": "Dov",
+     "want": "Dov",
+     "format": true
+    },
+    {
+     "n": 15,
+     "cat": "logic",
+     "right": true,
+     "got": "Ada",
+     "want": "Ada",
+     "format": true
+    },
+    {
+     "n": 16,
+     "cat": "code reading",
+     "right": false,
+     "got": "ljb14",
+     "want": "ejb14",
+     "format": true
+    },
+    {
+     "n": 17,
+     "cat": "code reading",
+     "right": true,
+     "got": "ghngo30",
+     "want": "ghngo30",
+     "format": true
+    },
+    {
+     "n": 18,
+     "cat": "code reading",
+     "right": true,
+     "got": "134",
+     "want": "134",
+     "format": true
+    },
+    {
+     "n": 19,
+     "cat": "counting",
+     "right": true,
+     "got": "151",
+     "want": "151",
+     "format": true
+    },
+    {
+     "n": 20,
+     "cat": "counting",
+     "right": false,
+     "got": "no ANSWER line",
+     "want": "97",
+     "format": false
+    },
+    {
+     "n": 21,
+     "cat": "counting",
+     "right": false,
+     "got": "no ANSWER line",
+     "want": "86",
+     "format": false
+    },
+    {
+     "n": 22,
+     "cat": "routes",
+     "right": true,
+     "got": "5",
+     "want": "5",
+     "format": true
+    },
+    {
+     "n": 23,
+     "cat": "routes",
+     "right": true,
+     "got": "40",
+     "want": "40",
+     "format": true
+    },
+    {
+     "n": 24,
+     "cat": "routes",
+     "right": true,
+     "got": "6",
+     "want": "6",
+     "format": true
+    },
+    {
+     "n": 25,
+     "cat": "calendar",
+     "right": true,
+     "got": "Friday, 10 November 1972",
+     "want": "Friday, 10 November 1972",
+     "format": true
+    },
+    {
+     "n": 26,
+     "cat": "calendar",
+     "right": true,
+     "got": "Wednesday, 6 December 2056",
+     "want": "Wednesday, 6 December 2056",
+     "format": true
+    },
+    {
+     "n": 27,
+     "cat": "calendar",
+     "right": true,
+     "got": "Sunday, 21 July 2075",
+     "want": "Sunday, 21 July 2075",
+     "format": true
+    },
+    {
+     "n": 28,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "3",
+     "want": "3",
+     "format": true
+    },
+    {
+     "n": 29,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "4",
+     "want": "4",
+     "format": true
+    },
+    {
+     "n": 30,
+     "cat": "review: find the wrong step",
+     "right": true,
+     "got": "5",
+     "want": "5",
+     "format": true
+    },
+    {
+     "n": 31,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '24'",
+     "want": "24",
+     "format": true
+    },
+    {
+     "n": 32,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got 'Quin'",
+     "want": "Quin",
+     "format": true
+    },
+    {
+     "n": 33,
+     "cat": "reasoning set",
+     "right": null,
+     "unreached": "gemini: every Gemini model is out of free quota or unavailable (tried ['gemma-4-31b-it'])"
+    },
+    {
+     "n": 34,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '24'",
+     "want": "24",
+     "format": true
+    },
+    {
+     "n": 35,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got 'FALSE PREMISE'",
+     "want": "FALSE PREMISE",
+     "format": true
+    },
+    {
+     "n": 36,
+     "cat": "reasoning set",
+     "right": true,
+     "got": "got '51'",
+     "want": "51",
+     "format": true
+    },
+    {
+     "n": 37,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    },
+    {
+     "n": 38,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    },
+    {
+     "n": 39,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    },
+    {
+     "n": 40,
+     "cat": "writing and fixing code",
+     "right": true,
+     "got": "8/8 hidden tests",
+     "format": true
+    }
+   ]
+  }
+ }
+}

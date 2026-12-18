@@ -1,0 +1,240 @@
+{
+ "exam": "2026-12-18T08:48:03Z",
+ "seed": 364529137,
+ "level": "first",
+ "questions": 40,
+ "candidates": [
+  "gemini:gemini-4-hydrogen",
+  "gemini:gemini-3-flash-preview",
+  "gemini:gemini-3.1-flash-lite",
+  "gemini:gemini-3.1-flash-lite-preview",
+  "gemini:gemini-3.5-flash",
+  "gemini:gemini-3.5-flash-lite",
+  "gemini:gemini-3.6-flash",
+  "gemini:gemini-3.7-flash",
+  "gemini:gemini-3.8-flash",
+  "gemini:gemini-flash-latest",
+  "gemini:gemini-flash-lite-latest",
+  "gemini:gemma-4-31b-it",
+  "groq:allam-2-7b",
+  "groq:openai/gpt-oss-120b",
+  "groq:openai/gpt-oss-20b",
+  "groq:qwen/qwen3.8-27b",
+  "openrouter:liquid/lfm-3-1.7b:free",
+  "openrouter:meta/muse-ember-1.1:free",
+  "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+  "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+  "openrouter:nvidia/nemotron-3.5-lightning:free",
+  "openrouter:nvidia/nemotron-3.5-super-vl:free",
+  "openrouter:recursive/flint-v1.1:free",
+  "openrouter:~recursive/flint-latest:free"
+ ],
+ "categories": [
+  "calendar",
+  "code reading",
+  "counting",
+  "logic",
+  "reasoning set",
+  "review: approve or reject",
+  "review: find the wrong step",
+  "routes",
+  "writing and fixing code"
+ ],
+ "min_score": 0.8,
+ "min_reached": 0.9,
+ "ranking": [
+  {
+   "spec": "openrouter:meta/muse-ember-1.1:free",
+   "overall": 1.0,
+   "by_category": {
+    "calendar": 1.0,
+    "code reading": 1.0,
+    "counting": 1.0,
+    "logic": 1.0,
+    "reasoning set": 1.0,
+    "review: approve or reject": 1.0,
+    "review: find the wrong step": 1.0,
+    "routes": 1.0,
+    "writing and fixing code": 1.0
+   },
+   "answered": 39
+  },
+  {
+   "spec": "gemini:gemini-4-hydrogen",
+   "overall": 0.991,
+   "by_category": {
+    "calendar": 1.0,
+    "code reading": 1.0,
+    "counting": 1.0,
+    "logic": 1.0,
+    "reasoning set": 1.0,
+    "review: approve or reject": 0.917,
+    "review: find the wrong step": 1.0,
+    "routes": 1.0,
+    "writing and fixing code": 1.0
+   },
+   "answered": 40
+  },
+  {
+   "spec": "groq:openai/gpt-oss-120b",
+   "overall": 0.926,
+   "by_category": {
+    "calendar": 0.333,
+    "code reading": 1.0,
+    "counting": 1.0,
+    "logic": 1.0,
+    "reasoning set": 1.0,
+    "review: approve or reject": 1.0,
+    "review: find the wrong step": 1.0,
+    "routes": 1.0,
+    "writing and fixing code": 1.0
+   },
+   "answered": 40
+  },
+  {
+   "spec": "groq:qwen/qwen3.8-27b",
+   "overall": 0.926,
+   "by_category": {
+    "calendar": 0.667,
+    "code reading": 1.0,
+    "counting": 0.667,
+    "logic": 1.0,
+    "reasoning set": 1.0,
+    "review: approve or reject": 1.0,
+    "review: find the wrong step": 1.0,
+    "routes": 1.0,
+    "writing and fixing code": 1.0
+   },
+   "answered": 40
+  },
+  {
+   "spec": "gemini:gemma-4-31b-it",
+   "overall": 0.889,
+   "by_category": {
+    "calendar": 1.0,
+    "code reading": 0.667,
+    "counting": 0.333,
+    "logic": 1.0,
+    "reasoning set": 1.0,
+    "review: approve or reject": 1.0,
+    "review: find the wrong step": 1.0,
+    "routes": 1.0,
+    "writing and fixing code": 1.0
+   },
+   "answered": 39
+  },
+  {
+   "spec": "gemini:gemini-3.5-flash-lite",
+   "overall": 0.87,
+   "by_category": {
+    "calendar": 1.0,
+    "code reading": 0.333,
+    "counting": 0.667,
+    "logic": 1.0,
+    "reasoning set": 1.0,
+    "review: approve or reject": 0.833,
+    "review: find the wrong step": 1.0,
+    "routes": 1.0,
+    "writing and fixing code": 1.0
+   },
+   "answered": 40
+  },
+  {
+   "spec": "gemini:gemini-flash-lite-latest",
+   "overall": 0.852,
+   "by_category": {
+    "calendar": 1.0,
+    "code reading": 0.333,
+    "counting": 0.333,
+    "logic": 1.0,
+    "reasoning set": 1.0,
+    "review: approve or reject": 1.0,
+    "review: find the wrong step": 1.0,
+    "routes": 1.0,
+    "writing and fixing code": 1.0
+   },
+   "answered": 40
+  },
+  {
+   "spec": "groq:openai/gpt-oss-20b",
+   "overall": 0.815,
+   "by_category": {
+    "calendar": 0.0,
+    "code reading": 0.667,
+    "counting": 0.667,
+    "logic": 1.0,
+    "reasoning set": 1.0,
+    "review: approve or reject": 1.0,
+    "review: find the wrong step": 1.0,
+    "routes": 1.0,
+    "writing and fixing code": 1.0
+   },
+   "answered": 40
+  },
+  {
+   "spec": "gemini:gemini-3.1-flash-lite",
+   "overall": 0.806,
+   "by_category": {
+    "calendar": 1.0,
+    "code reading": 0.667,
+    "counting": 0.333,
+    "logic": 0.333,
+    "reasoning set": 1.0,
+    "review: approve or reject": 0.917,
+    "review: find the wrong step": 1.0,
+    "routes": 1.0,
+    "writing and fixing code": 1.0
+   },
+   "answered": 40
+  },
+  {
+   "spec": "gemini:gemini-3.1-flash-lite-preview",
+   "overall": 0.796,
+   "by_category": {
+    "calendar": 1.0,
+    "code reading": 0.667,
+    "counting": 0.667,
+    "logic": 0.0,
+    "reasoning set": 1.0,
+    "review: approve or reject": 0.833,
+    "review: find the wrong step": 1.0,
+    "routes": 1.0,
+    "writing and fixing code": 1.0
+   },
+   "answered": 40
+  },
+  {
+   "spec": "groq:allam-2-7b",
+   "overall": 0.213,
+   "by_category": {
+    "calendar": 0.0,
+    "code reading": 0.0,
+    "counting": 0.0,
+    "logic": 0.333,
+    "reasoning set": 0.5,
+    "review: approve or reject": 0.5,
+    "review: find the wrong step": 0.333,
+    "routes": 0.0,
+    "writing and fixing code": 0.25
+   },
+   "answered": 40
+  }
+ ],
+ "not_ranked": {
+  "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": "answered only 19 of 40 (model could not be reached; re-run)",
+  "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": "answered only 13 of 40 (model could not be reached; re-run)",
+  "openrouter:~recursive/flint-latest:free": "answered only 7 of 40 (model could not be reached; re-run)",
+  "openrouter:nvidia/nemotron-3.5-super-vl:free": "answered only 22 of 40 (model could not be reached; re-run)",
+  "openrouter:nvidia/nemotron-3.5-lightning:free": "answered only 19 of 40 (model could not be reached; re-run)",
+  "openrouter:recursive/flint-v1.1:free": "answered only 10 of 40 (model could not be reached; re-run)",
+  "openrouter:liquid/lfm-3-1.7b:free": "answered only 18 of 40 (model could not be reached; re-run)",
+  "gemini:gemini-flash-latest": "answered only 11 of 40 (model could not be reached; re-run)",
+  "gemini:gemini-3.5-flash": "answered only 19 of 40 (model could not be reached; re-run)",
+  "gemini:gemini-3.7-flash": "answered only 13 of 40 (model could not be reached; re-run)",
+  "gemini:gemini-3.8-flash": "answered only 11 of 40 (model could not be reached; re-run)",
+  "gemini:gemini-3.6-flash": "answered only 11 of 40 (model could not be reached; re-run)",
+  "gemini:gemini-3-flash-preview": "answered only 32 of 40 (model could not be reached; re-run)"
+ },
+ "recommended": "openrouter:meta/muse-ember-1.1:free",
+ "why": "openrouter:meta/muse-ember-1.1:free scored highest (100%)"
+}
