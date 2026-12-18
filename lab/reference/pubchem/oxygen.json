@@ -1,0 +1,465 @@
+{
+ "subject": "oxygen",
+ "database": "PubChem (US National Library of Medicine)",
+ "cid": 977,
+ "title": "Oxygen",
+ "fetched": "2026-12-18T01:36:26Z",
+ "page": "https://pubchem.ncbi.nlm.nih.gov/compound/977",
+ "values": [
+  {
+   "heading": "Experimental Properties / Physical Description",
+   "value": "Oxygen is a colorless, odorless and tasteless gas. It will support life. It is noncombustible, but will actively support the burning of combustible materials. Some materials that will not burn in air will burn in oxygen. Materials that burn in air will burn more vigorously in oxygen. As a non-liquid gas it is shipped at pressures of 2000 psig or above. Pure oxygen is nonflammable. Under prolonged exposure to fire or intense heat the containers may rupture violently and rocket. Oxygen is used in the production of synthesis gas from coal, for resuscitation and as an inhalant.",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/8967",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Physical-Description"
+  },
+  {
+   "heading": "Experimental Properties / Physical Description",
+   "value": "Oxygen is a colorless, odorless and tasteless gas. It will support life. It is noncombustible, but will actively support the burning of combustible materials. Some materials that will not burn in air will burn in oxygen. Materials that burn in air will burn more vigorously in oxygen. As a non-liquid gas it is shipped at pressures of 2000 psig or above. Pure oxygen is nonflammable. Under prolonged exposure to fire or intense heat the containers may rupture violently and rocket. Oxygen is used in the production of synthesis gas from coal, for resuscitation and as an inhalant.",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/4145",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Physical-Description"
+  },
+  {
+   "heading": "Experimental Properties / Physical Description",
+   "value": "Dry Powder; Wet Solid; Other Solid; Gas Vapor; Liquid",
+   "source": "EPA Chemical Data Reporting (CDR)",
+   "source_record": "https://www.epa.gov/chemical-data-reporting",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Physical-Description"
+  },
+  {
+   "heading": "Experimental Properties / Physical Description",
+   "value": "Colourless, odourless, non-flammable gas",
+   "source": "EU Food Improvement Agents",
+   "source_record": "https://eur-lex.europa.eu/eli/reg/2012/231/oj",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Physical-Description"
+  },
+  {
+   "heading": "Experimental Properties / Physical Description",
+   "value": "Light blue, odorless gas; [CHRIS] Transported as a compressed gas (cryogenic liquid); [CHEMINFO]",
+   "source": "Haz-Map, Information on Hazardous Chemicals and Occupational Diseases",
+   "source_record": "",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Physical-Description"
+  },
+  {
+   "heading": "Experimental Properties / Physical Description",
+   "value": "Liquid",
+   "source": "Human Metabolome Database (HMDB)",
+   "source_record": "http://www.hmdb.ca/metabolites/HMDB0001377",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Physical-Description"
+  },
+  {
+   "heading": "Experimental Properties / Physical Description",
+   "value": "ODOURLESS COMPRESSED GAS.",
+   "source": "ILO-WHO International Chemical Safety Cards (ICSCs)",
+   "source_record": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0138",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Physical-Description"
+  },
+  {
+   "heading": "Experimental Properties / Physical Description",
+   "value": "LIQUEFIED GAS. COLOURLESS-TO-BLUE EXTREMELY COLD LIQUID.",
+   "source": "ILO-WHO International Chemical Safety Cards (ICSCs)",
+   "source_record": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0880",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Physical-Description"
+  },
+  {
+   "heading": "Experimental Properties / Physical Description",
+   "value": "Colorless, odorless and tasteless gas.",
+   "source": "Occupational Safety and Health Administration (OSHA)",
+   "source_record": "https://www.osha.gov/chemicaldata/920",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Physical-Description"
+  },
+  {
+   "heading": "Experimental Properties / Color/Form",
+   "value": "Colorless gas",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5054",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Color/Form"
+  },
+  {
+   "heading": "Experimental Properties / Color/Form",
+   "value": "Slightly bluish liquid at -183 °C",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5054",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Color/Form"
+  },
+  {
+   "heading": "Experimental Properties / Odor",
+   "value": "Odorless",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5054",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Odor"
+  },
+  {
+   "heading": "Experimental Properties / Taste",
+   "value": "Tasteless",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5054",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Taste"
+  },
+  {
+   "heading": "Experimental Properties / Boiling Point",
+   "value": "-297.3 °F at 760 mmHg (USCG, 1999)",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/8967",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Boiling-Point"
+  },
+  {
+   "heading": "Experimental Properties / Boiling Point",
+   "value": "-183",
+   "source": "DrugBank",
+   "source_record": "https://go.drugbank.com/drugs/DB09140",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Boiling-Point"
+  },
+  {
+   "heading": "Experimental Properties / Boiling Point",
+   "value": "-182.96 °C",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5054",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Boiling-Point"
+  },
+  {
+   "heading": "Experimental Properties / Boiling Point",
+   "value": "-183 °C",
+   "source": "ILO-WHO International Chemical Safety Cards (ICSCs)",
+   "source_record": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0138",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Boiling-Point"
+  },
+  {
+   "heading": "Experimental Properties / Boiling Point",
+   "value": "-183 °C",
+   "source": "ILO-WHO International Chemical Safety Cards (ICSCs)",
+   "source_record": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0880",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Boiling-Point"
+  },
+  {
+   "heading": "Experimental Properties / Boiling Point",
+   "value": "-297.3 °F",
+   "source": "Occupational Safety and Health Administration (OSHA)",
+   "source_record": "https://www.osha.gov/chemicaldata/920",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Boiling-Point"
+  },
+  {
+   "heading": "Experimental Properties / Melting Point",
+   "value": "-361 °F (USCG, 1999)",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/8967",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Melting-Point"
+  },
+  {
+   "heading": "Experimental Properties / Melting Point",
+   "value": "-218.4",
+   "source": "DrugBank",
+   "source_record": "https://go.drugbank.com/drugs/DB09140",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Melting-Point"
+  },
+  {
+   "heading": "Experimental Properties / Melting Point",
+   "value": "-218.4 °C",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5054",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Melting-Point"
+  },
+  {
+   "heading": "Experimental Properties / Melting Point",
+   "value": "TRIPLE POINT TEMP: 54.4 DEG K; TRIPLE POINT PRESSURE: 0.0015 ATM; HEAT OF FUSION: 3.3 CAL/G",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5054",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Melting-Point"
+  },
+  {
+   "heading": "Experimental Properties / Melting Point",
+   "value": "-218.4 °C",
+   "source": "Human Metabolome Database (HMDB)",
+   "source_record": "http://www.hmdb.ca/metabolites/HMDB0001377",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Melting-Point"
+  },
+  {
+   "heading": "Experimental Properties / Melting Point",
+   "value": "-218.4 °C",
+   "source": "ILO-WHO International Chemical Safety Cards (ICSCs)",
+   "source_record": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0138",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Melting-Point"
+  },
+  {
+   "heading": "Experimental Properties / Melting Point",
+   "value": "-218.4 °C",
+   "source": "ILO-WHO International Chemical Safety Cards (ICSCs)",
+   "source_record": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0880",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Melting-Point"
+  },
+  {
+   "heading": "Experimental Properties / Melting Point",
+   "value": "-361 °F",
+   "source": "Occupational Safety and Health Administration (OSHA)",
+   "source_record": "https://www.osha.gov/chemicaldata/920",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Melting-Point"
+  },
+  {
+   "heading": "Experimental Properties / Solubility",
+   "value": "39mg/L",
+   "source": "DrugBank",
+   "source_record": "https://go.drugbank.com/drugs/DB09140",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Solubility"
+  },
+  {
+   "heading": "Experimental Properties / Solubility",
+   "value": "1 vol gas dissolves in 32 vol water at 20 °C, in 7 vol alcohol at 20 °C; sol in other organic liquids and usually to a greater extent than in water",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5054",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Solubility"
+  },
+  {
+   "heading": "Experimental Properties / Solubility",
+   "value": "4.89 CU M SOL IN 100 CC WATER @ 0 °C; 2.46 CU M SOL IN 100 CC WATER @ 50 °C; 2.30 CU M SOL IN 100 CC WATER @ 100 °C; 2.78 G SOL IN 100 CC ALC @ 25 °C",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5054",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Solubility"
+  },
+  {
+   "heading": "Experimental Properties / Solubility",
+   "value": "37.5 mg/mL at 21 °C",
+   "source": "Human Metabolome Database (HMDB)",
+   "source_record": "http://www.hmdb.ca/metabolites/HMDB0001377",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Solubility"
+  },
+  {
+   "heading": "Experimental Properties / Solubility",
+   "value": "Solubility in water, ml/100ml at 20 °C: 3.1",
+   "source": "ILO-WHO International Chemical Safety Cards (ICSCs)",
+   "source_record": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0138",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Solubility"
+  },
+  {
+   "heading": "Experimental Properties / Solubility",
+   "value": "Solubility in water, ml/100ml at 20 °C: 3.1",
+   "source": "ILO-WHO International Chemical Safety Cards (ICSCs)",
+   "source_record": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0880",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Solubility"
+  },
+  {
+   "heading": "Experimental Properties / Density",
+   "value": "1.14 at -297.4 °F (USCG, 1999) - Denser than water; will sink",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/8967",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Density"
+  },
+  {
+   "heading": "Experimental Properties / Density",
+   "value": "Gas: 1.429 g/L at 0 °C; liq: 1.14 g/ml at -183 °C",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5054",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Density"
+  },
+  {
+   "heading": "Experimental Properties / Density",
+   "value": "1.14 at -297.4 °F",
+   "source": "Occupational Safety and Health Administration (OSHA)",
+   "source_record": "https://www.osha.gov/chemicaldata/920",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Density"
+  },
+  {
+   "heading": "Experimental Properties / Vapor Density",
+   "value": "1.43 (AIR= 1)",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5054",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Vapor-Density"
+  },
+  {
+   "heading": "Experimental Properties / Vapor Density",
+   "value": "Relative vapor density  (air = 1): 1.1",
+   "source": "ILO-WHO International Chemical Safety Cards (ICSCs)",
+   "source_record": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0138",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Vapor-Density"
+  },
+  {
+   "heading": "Experimental Properties / Vapor Density",
+   "value": "Relative vapor density  (air = 1): 1.1",
+   "source": "ILO-WHO International Chemical Safety Cards (ICSCs)",
+   "source_record": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0880",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Vapor-Density"
+  },
+  {
+   "heading": "Experimental Properties / Vapor Pressure",
+   "value": "1 kPa at -211.9 °C; 10 kPa at -200.5 °C; 100 kPa at -183.1 °C",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5054",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Vapor-Pressure"
+  },
+  {
+   "heading": "Experimental Properties / Vapor Pressure",
+   "value": "Vapor pressure, kPa at -118 °C: 5080",
+   "source": "ILO-WHO International Chemical Safety Cards (ICSCs)",
+   "source_record": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0880",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Vapor-Pressure"
+  },
+  {
+   "heading": "Experimental Properties / Viscosity",
+   "value": "Gas: 101.325 kPa at 25 °C (0.020 75 cP); Liquid: 99.70 K (0.156 cP)",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5054",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Viscosity"
+  },
+  {
+   "heading": "Experimental Properties / Heat of Vaporization",
+   "value": "50.9 cal/g at -183 °C",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5054",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Heat-of-Vaporization"
+  },
+  {
+   "heading": "Experimental Properties / Surface Tension",
+   "value": "Liq: liquid-surface tension: 13.47 dynes/cm= 0.01347 N/m @ -183 °C",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5054",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Surface-Tension"
+  },
+  {
+   "heading": "Experimental Properties / Refractive Index",
+   "value": "Index of refraction: liq: 1.2243 at -181 °C/D",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5054",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Refractive-Index"
+  },
+  {
+   "heading": "Experimental Properties / Other Experimental Properties",
+   "value": "Atomic number: 8; valence: 2; occurs normally as diatomic gas O2; also occurs as ozone O3; three naturally occurring isotopes: 16 (99.759%); 17 (0.037%); 18 (0.204%); artificial radioactive isotopes: 13-15; 19; 20; neutral gas",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5054",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Other-Experimental-Properties"
+  },
+  {
+   "heading": "Experimental Properties / Other Experimental Properties",
+   "value": "Liq & solid: strongly paramagnetic",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5054",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Other-Experimental-Properties"
+  },
+  {
+   "heading": "Experimental Properties / Other Experimental Properties",
+   "value": "ATOMIC RADIUS: 0.66 A; IONIC (CRYSTAL) RADII: 1.26 A (-2 OXIDATION STATE); ELECTRONEGATIVITY (PAULING SCALE): 3.44; ORBITAL ELECTRONS: [HE]2S2-2P4",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5054",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Other-Experimental-Properties"
+  },
+  {
+   "heading": "Experimental Properties / Other Experimental Properties",
+   "value": "T/2: (14)O= 74 SEC; (15)O= 2.1 MIN; (19)O= 29.4 SEC; WHEN EXPOSED TO UV RADIATION, DIATOMIC OXYGEN MOLECULE IS BROKEN DOWN & OZONE IS FORMED",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5054",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Other-Experimental-Properties"
+  },
+  {
+   "heading": "Experimental Properties / Other Experimental Properties",
+   "value": "Gas: Ratio of specific heats of vapor: 1.3962",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5054",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Other-Experimental-Properties"
+  },
+  {
+   "heading": "Stability and Reactivity / Air and Water Reactions",
+   "value": "No rapid reaction with air. No rapid reaction with water.",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/8967",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Air-and-Water-Reactions"
+  },
+  {
+   "heading": "Stability and Reactivity / Air and Water Reactions",
+   "value": "No rapid reaction with air. No rapid reaction with water.",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/4145",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Air-and-Water-Reactions"
+  },
+  {
+   "heading": "Stability and Reactivity / Reactive Group",
+   "value": "Oxidizing Agents, Strong",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/8967",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Reactive-Group"
+  },
+  {
+   "heading": "Stability and Reactivity / Reactive Group",
+   "value": "Oxidizing Agents, Strong",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/4145",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Reactive-Group"
+  },
+  {
+   "heading": "Stability and Reactivity / Reactivity Alerts",
+   "value": "Strong Oxidizing Agent",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/8967",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Reactivity-Alerts"
+  },
+  {
+   "heading": "Stability and Reactivity / Reactivity Alerts",
+   "value": "Strong Oxidizing Agent",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/4145",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Reactivity-Alerts"
+  },
+  {
+   "heading": "Stability and Reactivity / Reactions with other substances",
+   "value": "OXYGEN + COPPER(II) CHLORIDE DIHYDRATE + 2,6-DIBROMOPYRIDINE + N-BUTYLLITHIUM + DIETHYL ETHER: O2 reacted with the organocopper (or remaining organolithium) reagent to form some peroxides which exploded (hazard: Explosive)",
+   "source": "Pistoia Alliance Chemical Safety Library, reported by ACS Safety Letters",
+   "source_record": "https://safescience.cas.org/detail/CSL00134",
+   "check": "https://safescience.cas.org/detail/CSL00134"
+  },
+  {
+   "heading": "Stability and Reactivity / Reactions with other substances",
+   "value": "(Trimethylsilyl)acetylene + Acetone + Oxygen: \"We would like to report an explosion that occurred in our laboratory last year while performing an oxidative coupling of trimethylsilylacetylene (TMSA) in a Glaser-Hay reaction. The explosion ruptured the 2-L reaction flask and seriously injured a researcher.  This reaction has been routinely used in our and many other laboratories to prepare 1,4-bis(trimethylsilyl)butadiyne-1,3 on a large scale (>100 g), and no dangerous or unusual behavior was previously noted.  The procedure involves purging oxygen through a solution of TMSA in acetone in the presence of a copper(I) chloride:tetramethylethylenediamine complex catalyst at room temperature as described by Andrew B. Holmes et al. (Org. Syntheses 1993, Coll. Vol. 8, 63). The authors of the procedure recommend a safety shield as a general precaution while working with flammable materials in the atmosphere of oxygen, although no hazard was ever encountered. In this incident, the explosion occurred as soon as we started adding the solution of catalyst in acetone to the reaction. We have consulted with the pioneer of this reaction (Allan S. Hay) and the submitting author of the procedure (Holmes) and considered various scenarios to explain the explosion. Ignition of acetone/TMSA vapor by the external sources was hardly possible as the flask was well sealed and the outgoing gases were passed through a dry-ice condenser (lowering the vapor pressure below the explosive concentration) and brought to the back side of the fume hood through a 1-meter hose.  The reaction temperature (5 ºC) was noted by the researcher a few seconds before the explosion, thus ruling out unexpected reaction exothermy. The autoignition of the vapor on a hot stirring adapter (possibly heated by rotation-induced friction) was refuted, because joint lubrication was checked before setting up the experiment, and it would have required achieving an unrealistic temperature of greater than 300 ºC. Also, the explosion occurred upon adding the first few drops of copper catalyst, which makes crystallization of the explosive intermediate—copper bis(trimethylsilylacetylide)—highly improbable.  We speculate that a discharge of static electricity between the syringe needle and the digital thermometer inside the flask is the most likely cause of this explosion. A digital thermometer connected to a stirring hot plate (IKA) was used in the reaction, and a plastic syringe with a long metal needle was introduced through the same neck. An induced static voltage on the syringe through friction from handling (often observed in Montreal winter indoors while walking or even simply sitting) could then cause a sufficient differential potential on the needle for a discharge spark to occur close to the metallic body of the digital thermometer. The oxygen-rich atmosphere lowers the ignition energy and makes even a weak spark sufficient to cause a fire.  The incident emphasizes once more the potential danger of mixing oxygen gas with flammable solvents or reagents. More important, introducing two conductors into a flask brings a risk of static electricity discharge between the conductors, which is dangerous whenever a flammable solvent is used without inert gas. As wired metal-gauge digital thermometers are used more often in synthetic practice, precautions must be taken to avoid their contact with other metallic (conducting) parts inside the reaction flasks.\" (reprint of the full-text) (hazard: Explosive) [10.1021/cen-v088n003.p002]",
+   "source": "Pistoia Alliance Chemical Safety Library, reported by Literature Reference",
+   "source_record": "https://safescience.cas.org/detail/CSL00196",
+   "check": "https://safescience.cas.org/detail/CSL00196"
+  },
+  {
+   "heading": "Stability and Reactivity / Reactivity Profile",
+   "value": "Propellant; ignites upon contact with alcohols, alkali metals, amines, ammonia, beryllium alkyls, boranes, dicyanogen, hydrazines, hydrocarbons, hydrogen, nitroalkanes, powdered metals, silanes, or thiols [Bretherick 1979. p.174]. Heat of water will vigorously vaporize liquid oxygen, pressures may build to dangerous levels if this occurs in a closed container. Liquid oxygen gives a detonable mixture when combined with powdered aluminum [NFPA 491M. 1991].",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/8967",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Reactivity-Profile"
+  },
+  {
+   "heading": "Stability and Reactivity / Reactivity Profile",
+   "value": "Propellant; ignites upon contact with alcohols, alkali metals, amines, ammonia, beryllium alkyls, boranes, dicyanogen, hydrazines, hydrocarbons, hydrogen, nitroalkanes, powdered metals, silanes, or thiols [Bretherick 1979. p.174]. Heat of water will vigorously vaporize liquid oxygen, pressures may build to dangerous levels if this occurs in a closed container. Liquid oxygen gives a detonable mixture when combined with powdered aluminum [NFPA 491M. 1991]. Contact of very cold liquefied gas with water may result in vigorous or violent boiling of the product and extremely rapid vaporization due to the large temperature differences involved. If the water is hot, there is the possibility that a liquid \"superheat\" explosion may occur. Pressures may build to dangerous levels if liquid gas contacts water in a closed container [Handling Chemicals Safely 1980].",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/4145",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Reactivity-Profile"
+  },
+  {
+   "heading": "Stability and Reactivity / Hazardous Reactivities and Incompatibilities",
+   "value": "Liq: Heat of water will vigorously vaporize liquid oxygen.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5054",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Hazardous-Reactivities-and-Incompatibilities"
+  },
+  {
+   "heading": "Stability and Reactivity / Hazardous Reactivities and Incompatibilities",
+   "value": "Oxygen leaked into the free space in an acetaldehyde storage tank normally purged with nitrogen. Accelerating exothermic oxidation led to detonation. The self-ignition temperature of acetaldehyde-oxygen mixtures depends on dimensions of the reactor and the partial pressure of peracetic acid accumulated on the walls. Spontaneous ignition temperatures of 71 to 73 °C were observed.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5054",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Hazardous-Reactivities-and-Incompatibilities"
+  },
+  {
+   "heading": "Stability and Reactivity / Hazardous Reactivities and Incompatibilities",
+   "value": "Oxygen reacts explosively with phosphine, hydrazine, hydrogen sulfide ...",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5054",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Hazardous-Reactivities-and-Incompatibilities"
+  },
+  {
+   "heading": "Stability and Reactivity / Hazardous Reactivities and Incompatibilities",
+   "value": "Synthesis gas (CO + H2) at 40 bar containing a low level of hydrogen sulfide was to be freed of the latter impurity by adding the theoretical quantity of oxygen and passing the mixture over a catalyst. Introducing of oxygen (from a supply at 60 bar) via a simple T-piece (instead of through the recommended small bore coaxial injection nozzle to ensure thorough mixing with the gas stream) caused development of an intense inverse flame in the locally very high oxygen concn which burned through the reactor side wall opposite the oxygen inlet and ejected a meter-long flame-jet.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5054",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Hazardous-Reactivities-and-Incompatibilities"
+  },
+  {
+   "heading": "Stability and Reactivity / Hazardous Reactivities and Incompatibilities",
+   "value": "For more Hazardous Reactivities and Incompatibilities (Complete) data for OXYGEN (98 total), please visit the HSDB record page.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/5054",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/977#section=Hazardous-Reactivities-and-Incompatibilities"
+  }
+ ]
+}

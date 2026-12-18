@@ -440,8 +440,12 @@ class _Phone:
             digits = sum(c.isdigit() for c in s)
             if not 9 <= digits <= 13:
                 continue
-            if re.fullmatch(r"\d+\.\d+", s) or re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
-                continue   # a decimal number or a date
+            if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
+                continue   # a date
+            # a decimal measurement (252.77, 20.39): a dot-joined part whose groups are not all 2+ digits phone groups
+            if any("." in c and not re.fullmatch(r"\d{2,5}(?:\.\d{3,4}){1,3}", c)
+                   for c in re.split(r"[\s()+-]+", s) if c):
+                continue
             return m
         return None
 

@@ -83,11 +83,14 @@ W3. **What If as three separate systems, every result traceable (creator, 2026-1
    properties": today an entity holds only what is in its record (a handful of facts), not every known property; a
    person playing an element must have each claimed fact checked before it is added (W2's proof gate).
    **Status 2026-12-18: the three systems are built** (`hive/whatif_knowledge.py`, `hive/entities.py`; decision 55,
-   37 tests). Knowledge lives apart from the entities and changes only through a checked proof; experiments keep
-   versions, SIMULATED results and screened physical results; every fact keeps its permanent links. Honest gap on
-   "all known properties": Water has 5 sourced handbook values, Copper 9, Oxygen 1, the other ten entities none yet.
-   NEXT: import more sourced properties (e.g. PubChem/NIST, each value with its source) so every entity starts with
-   what is already known; "be the element" sign-in where a person's claimed facts each go through the gate.
+   tests). Knowledge lives apart from the entities and changes only through a checked proof; experiments keep
+   versions, SIMULATED results and screened physical results; every fact keeps its permanent links.
+   "All known properties": every property and checked reaction report PubChem (US National Library of Medicine)
+   publishes is now imported word for word with its source and a check link (`hive/whatif_reference.py`): Water
+   44 + 5 handbook values, Copper 50 + 9, Iron 40, Oxygen 65 + 1, Hydrogen 68. Unchecked ("User Reported") reaction
+   reports are left out. Mud, Rock, Heat, Electricity, Magnetism, Cells, Plants and Organisms have no compound record:
+   still none. NEXT: sources for mixtures, minerals and living things; "be the element" sign-in where a person's
+   claimed facts each go through the gate; reactions between two entities computed from both records.
    Fixed the same day: the entity world was never saved (its folder was excluded from saving, so every runner pass
    started from nothing); it is now saved and copied to Hugging Face with the hive's backup.
 

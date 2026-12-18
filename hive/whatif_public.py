@@ -66,15 +66,24 @@ def build(store: Path | None = None) -> dict:
     from . import entities as E
     from . import whatif_knowledge as K
     store = store or E.STORE
-    ents, discoveries = [], []
+    ents, discoveries, withheld = [], [], 0
     for e in E.entities(store):
         if e["tampered"]:
             continue   # a record that failed its identity check is never shown
-        fs = [f for f in K.facts(e["id"], store=store) if f["kind"] in K.KINDS and f["status"] == "current"]
+        fs = []
+        for f in K.facts(e["id"], store=store):
+            if f["kind"] not in K.KINDS or f["status"] != "current":
+                continue
+            try:
+                leak_check(f)
+            except Leak:
+                withheld += 1   # one value that trips the check is left out; the rest of the page still goes
+                continue
+            fs.append(f)
         ents.append({"id": e["id"], "name": e["name"], "represents": e["represents"],
                      "parents": e["provenance"].get("parents") or [],
                      "facts": [{"id": f["id"], "field": f["field"], "text": f["text"], "kind": f["kind"],
-                                "proof": _public_proof(f)} for f in fs]})
+                                "group": _group(f), "proof": _public_proof(f)} for f in fs]})
         for f in fs:
             if (f.get("links") or {}).get("experiment"):
                 discoveries.append({"fact": f["id"], "entity": e["name"], "text": f["text"], "kind": f["kind"],
@@ -99,7 +108,7 @@ def build(store: Path | None = None) -> dict:
                      "proposed_by": [contributor(b) for b in x["links"]["proposed_by"]],
                      "priority": x.get("priority")})
     out = {"built": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "entities": ents, "experiments": exps,
-           "discoveries": discoveries,
+           "discoveries": discoveries, "withheld": withheld,
            "rules": ["A proposed experiment is not a scientific fact, and a simulation is not a physical observation.",
                      "An entity's facts come only from sourced reference values, validated calculations, physical "
                      "results reproduced by at least two different people and checked by two independent reviewers, "
@@ -111,10 +120,21 @@ def build(store: Path | None = None) -> dict:
     return out
 
 
+def _group(f: dict) -> str:
+    h = f.get("heading") or ""
+    if f["kind"] != "reference":
+        return "Proven by the hive"
+    if h.startswith("Experimental Properties"):
+        return "Published properties"
+    if h.startswith("Stability and Reactivity"):
+        return "Published reactivity and reactions"
+    return "Handbook values"
+
+
 def _public_proof(f: dict) -> dict:
     p = f.get("proof") or {}
     if f["kind"] == "reference":
-        return {"source": p.get("source")}
+        return {"source": p.get("source"), "check": p.get("check", "")}
     if f["kind"] == "computed":
         return {k: p.get(k) for k in ("label", "solver", "params", "output", "computed", "unit", "equation")}
     if f["kind"] == "replicated":
@@ -135,7 +155,7 @@ nav button[aria-selected=true]{border-color:var(--acc);color:var(--acc)}
 main{max-width:880px;margin:auto;padding:12px 20px 40px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
 .tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--mute);margin-right:6px}
 .proposed{color:var(--warn);border-color:var(--warn)}.sim{color:var(--acc);border-color:var(--acc)}.proven{color:var(--ok);border-color:var(--ok)}
-ul{padding-left:20px}small,.mute{color:var(--mute)}.rules{font-size:14px;color:var(--mute)}h2{font-size:19px;margin:0 0 6px}h3{font-size:15px;margin:12px 0 4px}
+ul{padding-left:20px}small,.mute{color:var(--mute)}.rules{font-size:14px;color:var(--mute)}details{margin:8px 0}summary{cursor:pointer;padding:6px 0}a{color:var(--acc)}h2{font-size:19px;margin:0 0 6px}h3{font-size:15px;margin:12px 0 4px}
 </style></head><body><header><h1>What If</h1><p>Entities that represent matter and life, the experiments they propose, and only what has been proven.</p></header>
 <nav role="tablist"><button data-t="world" aria-selected="true">Entity World</button><button data-t="exchange">Experiment Exchange</button><button data-t="network">Discovery Network</button></nav>
 <main id="m"></main><footer style="max-width:880px;margin:auto;padding:0 20px 30px" class="rules" id="r"></footer>
@@ -143,8 +163,8 @@ ul{padding-left:20px}small,.mute{color:var(--mute)}.rules{font-size:14px;color:v
 const D=JSON.parse(document.getElementById('data').textContent),m=document.getElementById('m');
 const e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const li=a=>(a&&a.length)?'<ul>'+a.map(x=>'<li>'+e(typeof x==='object'?JSON.stringify(x):x)+'</li>').join('')+'</ul>':'<p class="mute">none</p>';
-const kind={reference:'sourced reference value',computed:'calculation (a model, not a measurement)',replicated:'reproduced by two people',creator:"approved by the creator"};
-function world(){return D.entities.map(x=>`<div class="card"><h2>${e(x.name)}</h2><p class="mute">${e(x.represents)}</p>${x.parents.length?'<p><small>formed from '+e(x.parents.join(' + '))+'</small></p>':''}<h3>Proven</h3>${x.facts.length?'<ul>'+x.facts.map(f=>`<li>${e(f.text)} <span class="tag proven">${e(kind[f.kind])}</span>${f.proof&&f.proof.source?'<br><small>'+e(f.proof.source)+'</small>':''}</li>`).join('')+'</ul>':'<p class="mute">Nothing proven yet. Claims stay off this page until they are proven.</p>'}</div>`).join('')}
+const kind={reference:'published source',computed:'calculation (a model, not a measurement)',replicated:'reproduced by two people',creator:"approved by the creator"};
+function world(){return D.entities.map(x=>{const g={};x.facts.forEach(f=>{(g[f.group]=g[f.group]||[]).push(f)});const ks=Object.keys(g);return `<div class="card"><h2>${e(x.name)}</h2><p class="mute">${e(x.represents)}</p>${x.parents.length?'<p><small>formed from '+e(x.parents.join(' + '))+'</small></p>':''}${ks.length?ks.map(k=>`<details><summary><b>${e(k)}</b> <span class="mute">(${g[k].length})</span></summary><ul>${g[k].map(f=>`<li>${e(f.text)} <span class="tag proven">${e(kind[f.kind])}</span><br><small>${e(f.proof.source||'')}${f.proof.check?' · <a href="'+e(f.proof.check)+'" target="_blank" rel="noopener">check it</a>':''}</small></li>`).join('')}</ul></details>`).join(''):'<p class="mute">Nothing proven yet, and no published reference data for this one. Claims stay off this page until they are proven.</p>'}</div>`}).join('')}
 function exchange(){if(!D.experiments.length)return '<div class="card"><p>No proposal has passed independent review yet.</p></div>';return D.experiments.map(x=>{const p=x.proposal;return `<div class="card"><span class="tag proposed">proposed - not proven</span><span class="tag">#${x.id} · ${e(x.kind==='ai'?'AI proposal':'human proposal')} · v${x.version}</span><h2>${e(p.title)}</h2><p class="mute">${e((x.entities||[]).join(' + '))}</p>${p.reasoning?'<h3>Reasoning</h3><p>'+e(p.reasoning)+'</p>':''}${p.description?'<p>'+e(p.description)+'</p>':''}${p.expected_outcome?'<h3>Expected (a prediction)</h3><p>'+e(p.expected_outcome)+'</p>':''}${p.alternative_outcomes?'<h3>Alternative outcomes</h3>'+li(p.alternative_outcomes):''}${p.materials?'<h3>Materials</h3>'+li(p.materials):''}${p.conditions_and_measurements?'<h3>What to measure</h3>'+li(p.conditions_and_measurements):''}${p.unknowns_and_risks?'<h3>Unknowns and risks</h3>'+li(p.unknowns_and_risks):''}${x.simulations.length?'<h3><span class="tag sim">simulated</span>Model predictions</h3>'+li(x.simulations.map(s=>s.solver+': '+JSON.stringify(s.outputs))):''}<h3>Physical results</h3>${li(x.physical_results.map(r=>r.by+': '+r.observation))}<p><small>Reviewed by ${e(x.reviewed_by.join(', '))}. Replications: ${x.replications.length}.</small></p></div>`}).join('')}
 function network(){if(!D.discoveries.length)return '<div class="card"><p>No knowledge has changed from an experiment yet. When it does, the full chain appears here: proposal, simulations, physical results, replications, and who was responsible.</p></div>';return D.discoveries.map(d=>`<div class="card"><span class="tag proven">${e(kind[d.kind])}</span><h2>${e(d.entity)}: ${e(d.text)}</h2><p><small>From experiment #${d.experiment}. Chain: ${e(JSON.stringify(d.chain))}. By: ${e(d.by.join(', '))}</small></p></div>`).join('')}
 const T={world,exchange,network};function show(t){m.innerHTML=T[t]();document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t))}

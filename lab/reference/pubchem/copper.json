@@ -1,0 +1,360 @@
+{
+ "subject": "copper",
+ "database": "PubChem (US National Library of Medicine)",
+ "cid": 23978,
+ "title": "Copper",
+ "fetched": "2026-12-18T01:36:23Z",
+ "page": "https://pubchem.ncbi.nlm.nih.gov/compound/23978",
+ "values": [
+  {
+   "heading": "Experimental Properties / Physical Description",
+   "value": "Reddish lustrous malleable odorless metallic solid.",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/16146",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Physical-Description"
+  },
+  {
+   "heading": "Experimental Properties / Physical Description",
+   "value": "Wet Solid; Other Solid; Liquid; Dry Powder; Other Solid; Dry Powder; Large Crystals; Liquid; Wet Solid; Liquid; Other Solid; Dry Powder; Wet Solid; Other Solid; Large Crystals; CBI; Dry Powder; Wet Solid",
+   "source": "EPA Chemical Data Reporting (CDR)",
+   "source_record": "https://www.epa.gov/chemical-data-reporting",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Physical-Description"
+  },
+  {
+   "heading": "Experimental Properties / Physical Description",
+   "value": "Reddish, lustrous, malleable, odorless solid;  [NIOSH]",
+   "source": "Haz-Map, Information on Hazardous Chemicals and Occupational Diseases",
+   "source_record": "",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Physical-Description"
+  },
+  {
+   "heading": "Experimental Properties / Physical Description",
+   "value": "SOLID IN VARIOUS FORMS. TURNS GREEN ON EXPOSURE TO MOIST AIR.",
+   "source": "ILO-WHO International Chemical Safety Cards (ICSCs)",
+   "source_record": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0240",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Physical-Description"
+  },
+  {
+   "heading": "Experimental Properties / Physical Description",
+   "value": "Reddish, lustrous, malleable, odorless solid.",
+   "source": "The National Institute for Occupational Safety and Health (NIOSH)",
+   "source_record": "https://www.cdc.gov/niosh/npg/npgd0150.html",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Physical-Description"
+  },
+  {
+   "heading": "Experimental Properties / Color/Form",
+   "value": "Reddish, lustrous, ductile, malleable metal",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1622",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Color/Form"
+  },
+  {
+   "heading": "Experimental Properties / Color/Form",
+   "value": "Red metal; cubic",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1622",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Color/Form"
+  },
+  {
+   "heading": "Experimental Properties / Odor",
+   "value": "Odorless /Copper dusts and mists/",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1622",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Odor"
+  },
+  {
+   "heading": "Experimental Properties / Boiling Point",
+   "value": "4703 °F at 760 mmHg (NIOSH, 2024)",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/16146",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Boiling-Point"
+  },
+  {
+   "heading": "Experimental Properties / Boiling Point",
+   "value": "2597",
+   "source": "DrugBank",
+   "source_record": "https://go.drugbank.com/drugs/DB09130",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Boiling-Point"
+  },
+  {
+   "heading": "Experimental Properties / Boiling Point",
+   "value": "2595 °C",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1622",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Boiling-Point"
+  },
+  {
+   "heading": "Experimental Properties / Boiling Point",
+   "value": "2595 °C",
+   "source": "ILO-WHO International Chemical Safety Cards (ICSCs)",
+   "source_record": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0240",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Boiling-Point"
+  },
+  {
+   "heading": "Experimental Properties / Boiling Point",
+   "value": "2562 °C @760 [mm Hg]",
+   "source": "PAC Chemical Database, U.S. Department of Energy",
+   "source_record": "https://emhub1.energy.gov/pacteel/search#7440-50-8",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Boiling-Point"
+  },
+  {
+   "heading": "Experimental Properties / Boiling Point",
+   "value": "4703 °F",
+   "source": "The National Institute for Occupational Safety and Health (NIOSH)",
+   "source_record": "https://www.cdc.gov/niosh/npg/npgd0150.html",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Boiling-Point"
+  },
+  {
+   "heading": "Experimental Properties / Melting Point",
+   "value": "1981 °F (NIOSH, 2024)",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/16146",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Melting-Point"
+  },
+  {
+   "heading": "Experimental Properties / Melting Point",
+   "value": "1083",
+   "source": "DrugBank",
+   "source_record": "https://go.drugbank.com/drugs/DB09130",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Melting-Point"
+  },
+  {
+   "heading": "Experimental Properties / Melting Point",
+   "value": "1083 °C",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1622",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Melting-Point"
+  },
+  {
+   "heading": "Experimental Properties / Melting Point",
+   "value": "1083 °C",
+   "source": "ILO-WHO International Chemical Safety Cards (ICSCs)",
+   "source_record": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0240",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Melting-Point"
+  },
+  {
+   "heading": "Experimental Properties / Melting Point",
+   "value": "1084.62 °C",
+   "source": "PAC Chemical Database, U.S. Department of Energy",
+   "source_record": "https://emhub1.energy.gov/pacteel/search#7440-50-8",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Melting-Point"
+  },
+  {
+   "heading": "Experimental Properties / Melting Point",
+   "value": "1981 °F",
+   "source": "The National Institute for Occupational Safety and Health (NIOSH)",
+   "source_record": "https://www.cdc.gov/niosh/npg/npgd0150.html",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Melting-Point"
+  },
+  {
+   "heading": "Experimental Properties / Solubility",
+   "value": "Insoluble (NIOSH, 2024)",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/16146",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Solubility"
+  },
+  {
+   "heading": "Experimental Properties / Solubility",
+   "value": "8.96g/mL",
+   "source": "DrugBank",
+   "source_record": "https://go.drugbank.com/drugs/DB09130",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Solubility"
+  },
+  {
+   "heading": "Experimental Properties / Solubility",
+   "value": "Slightly sol in dilute acid",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1622",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Solubility"
+  },
+  {
+   "heading": "Experimental Properties / Solubility",
+   "value": "Slowly soluble in ammonia water",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1622",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Solubility"
+  },
+  {
+   "heading": "Experimental Properties / Solubility",
+   "value": "Solubility in water: none",
+   "source": "ILO-WHO International Chemical Safety Cards (ICSCs)",
+   "source_record": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0240",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Solubility"
+  },
+  {
+   "heading": "Experimental Properties / Solubility",
+   "value": "Insoluble",
+   "source": "The National Institute for Occupational Safety and Health (NIOSH)",
+   "source_record": "https://www.cdc.gov/niosh/npg/npgd0150.html",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Solubility"
+  },
+  {
+   "heading": "Experimental Properties / Density",
+   "value": "8.94 (NIOSH, 2024) - Denser than water; will sink",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/16146",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Density"
+  },
+  {
+   "heading": "Experimental Properties / Density",
+   "value": "8.94",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1622",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Density"
+  },
+  {
+   "heading": "Experimental Properties / Density",
+   "value": "Relative density (water = 1): 8.9",
+   "source": "ILO-WHO International Chemical Safety Cards (ICSCs)",
+   "source_record": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=0240",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Density"
+  },
+  {
+   "heading": "Experimental Properties / Density",
+   "value": "8.96 @25 °C",
+   "source": "PAC Chemical Database, U.S. Department of Energy",
+   "source_record": "https://emhub1.energy.gov/pacteel/search#7440-50-8",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Density"
+  },
+  {
+   "heading": "Experimental Properties / Density",
+   "value": "8.94",
+   "source": "The National Institute for Occupational Safety and Health (NIOSH)",
+   "source_record": "https://www.cdc.gov/niosh/npg/npgd0150.html",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Density"
+  },
+  {
+   "heading": "Experimental Properties / Vapor Pressure",
+   "value": "0 mmHg (approx) (NIOSH, 2024)",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/16146",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Vapor-Pressure"
+  },
+  {
+   "heading": "Experimental Properties / Vapor Pressure",
+   "value": "1 mm Hg @ 1628 °C",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1622",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Vapor-Pressure"
+  },
+  {
+   "heading": "Experimental Properties / Vapor Pressure",
+   "value": "0 mmHg (approx)",
+   "source": "The National Institute for Occupational Safety and Health (NIOSH)",
+   "source_record": "https://www.cdc.gov/niosh/npg/npgd0150.html",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Vapor-Pressure"
+  },
+  {
+   "heading": "Experimental Properties / Stability/Shelf Life",
+   "value": "BECOMES DULL WHEN EXPOSED TO AIR. IN MOIST AIR GRADUALLY BECOMES COATED WITH GREEN BASIC CARBONATE.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1622",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Stability/Shelf-Life"
+  },
+  {
+   "heading": "Experimental Properties / Heat of Vaporization",
+   "value": "1150 cal/g",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1622",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Heat-of-Vaporization"
+  },
+  {
+   "heading": "Experimental Properties / Other Experimental Properties",
+   "value": "Lustrous, ductile, malleable metal; Mohs' hardness: 3.0; specific resistance: 1.673 microohm/cm; heat of fusion: 48.9 cal/g; heat capacity (solid): 0.092 cal/g/deg C at 20 °C, (liq): 0.112 cal/g/deg C; becomes dull when exposed to air; two naturally occurring isotopes: 63 (69.09%), 65 (30.91%); 9 artificial isotopes",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1622",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Other-Experimental-Properties"
+  },
+  {
+   "heading": "Experimental Properties / Other Experimental Properties",
+   "value": "Very slowly attacked by cold hydrochloric acid or dil sulfuric acid; readily by dil nitric acid, and by both not conch sulfuric acid and hydrobromic acid. It is also attacked by acetic acid and other organic acids.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1622",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Other-Experimental-Properties"
+  },
+  {
+   "heading": "Experimental Properties / Other Experimental Properties",
+   "value": "COPPER FORMS TWO SERIES OF SALTS, CU(1+) AND CU(2+) BOTH VALENCE TYPES FORM COMPLEX IONS THAT ARE STABLE.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1622",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Other-Experimental-Properties"
+  },
+  {
+   "heading": "Experimental Properties / Other Experimental Properties",
+   "value": "Ductile, excellent conductor of electricity. Complexing agent, coordination numbers 2 and 4. More resistant to atmospheric corrosion than iron, forming green layer of hydrated basic carbonate. Readily attacked by alkalies. Noncombustible, except as powder.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1622",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Other-Experimental-Properties"
+  },
+  {
+   "heading": "Experimental Properties / Other Experimental Properties",
+   "value": "For more Other Experimental Properties (Complete) data for COPPER, ELEMENTAL (6 total), please visit the HSDB record page.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1622",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Other-Experimental-Properties"
+  },
+  {
+   "heading": "Stability and Reactivity / Air and Water Reactions",
+   "value": "Solid pieces are very slowly oxidized by air to give a green basic carbonate. Solid pieces become covered by a black oxide when heated in air. Insoluble in water.",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/16146",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Air-and-Water-Reactions"
+  },
+  {
+   "heading": "Stability and Reactivity / Reactive Group",
+   "value": "Metals, Less Reactive",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/16146",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Reactive-Group"
+  },
+  {
+   "heading": "Stability and Reactivity / Reactivity Profile",
+   "value": "COPPER combines violently with chlorine trifluoride in the presence of carbon [Mellor 2, Supp. 1, 1956]. Is oxidized by sodium peroxide with incandescence [Mellor 2:490-93, 1946-1947]. Forms an unstable acetylide when acetylene is passed over samples that have been heated enough to form an oxide coating. Reacts more rapidly in powdered or granular form. Subject to explosive reaction then mixed in finely divided form with finely divided bromates chlorates and iodates of barium, calcium, magnesium, potassium, sodium, or zinc; these reactions are initiated by heat, percussion, and occasionally light friction [Mellor 2:310, 1946-1947]. A solution of sodium azide in copper pipe with lead joints formed copper azide and lead azide, both of these compounds can detonate [Klotz, 1973].",
+   "source": "CAMEO Chemicals",
+   "source_record": "https://cameochemicals.noaa.gov/chemical/16146",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Reactivity-Profile"
+  },
+  {
+   "heading": "Stability and Reactivity / Hazardous Reactivities and Incompatibilities",
+   "value": "Reacts violently with ... ammonium nitrate, bromates, chlorates, iodates, chloride, ... ethylene oxide, ... hydrazine mononitrate, hydrazoic acid, ... and potassium oxide ... .",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1622",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Hazardous-Reactivities-and-Incompatibilities"
+  },
+  {
+   "heading": "Stability and Reactivity / Hazardous Reactivities and Incompatibilities",
+   "value": "A combination of finely divided copper with finely divided bromates (also chlorates or iodates) of barium, calcium, magnesium, potassium, sodium, or zinc will explode with heat, percussion and sometimes light friction.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1622",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Hazardous-Reactivities-and-Incompatibilities"
+  },
+  {
+   "heading": "Stability and Reactivity / Hazardous Reactivities and Incompatibilities",
+   "value": "Unstable acetylides form when acetylene is passed over copper that has been heated enough to form a tarnish of oxide coating.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1622",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Hazardous-Reactivities-and-Incompatibilities"
+  },
+  {
+   "heading": "Stability and Reactivity / Hazardous Reactivities and Incompatibilities",
+   "value": "SODIUM AZIDE ... REACTS VIOLENTLY WITH ... COPPER ... .",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1622",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Hazardous-Reactivities-and-Incompatibilities"
+  },
+  {
+   "heading": "Stability and Reactivity / Hazardous Reactivities and Incompatibilities",
+   "value": "For more Hazardous Reactivities and Incompatibilities (Complete) data for COPPER, ELEMENTAL (6 total), please visit the HSDB record page.",
+   "source": "Hazardous Substances Data Bank (HSDB)",
+   "source_record": "https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1622",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Hazardous-Reactivities-and-Incompatibilities"
+  },
+  {
+   "heading": "Stability and Reactivity / Hazardous Reactivities and Incompatibilities",
+   "value": "Oxidizers, alkalis, sodium azide, acetylene",
+   "source": "The National Institute for Occupational Safety and Health (NIOSH)",
+   "source_record": "https://www.cdc.gov/niosh/npg/npgd0150.html",
+   "check": "https://pubchem.ncbi.nlm.nih.gov/compound/23978#section=Hazardous-Reactivities-and-Incompatibilities"
+  }
+ ]
+}
