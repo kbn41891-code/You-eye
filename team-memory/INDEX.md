@@ -20,8 +20,8 @@ Newest activity: 2026-12-19. 107 records over 10 days.
 | Record | Type | Started | Title | Outcome |
 |---|---|---|---|---|
 | [work-91](2026-12-19/work-0091-continuity-risk-self-healing-service.md) | Work task | 2026-12-19 | Continuity Risk Self‑Healing Service | open |
-| [work-89](2026-12-19/work-0089-continuity-risk-trend-analyzer.md) | Work task | 2026-12-19 | Continuity Risk Trend Analyzer | in_review |
-| [work-90](2026-12-19/work-0090-free-model-selection-fallback-policy-documentati.md) | Work task | 2026-12-19 | Free‑Model Selection & Fallback Policy Documentation | open |
+| [work-89](2026-12-19/work-0089-continuity-risk-trend-analyzer.md) | Work task | 2026-12-19 | Continuity Risk Trend Analyzer | awaiting_approval (final version by gemini-3.1-flash-lite-preview) |
+| [work-90](2026-12-19/work-0090-free-model-selection-fallback-policy-documentati.md) | Work task | 2026-12-19 | Free‑Model Selection & Fallback Policy Documentation | in_review |
 | [work-88](2026-12-19/work-0088-persistent-test-result-storage-system.md) | Work task | 2026-12-19 | Persistent Test Result Storage System | awaiting_approval (final version by gemma-4-31b-it) |
 | [work-86](2026-12-18/work-0086-free-model-task-fit-routing-matrix.md) | Work task | 2026-12-18 | Free-Model Task-Fit Routing Matrix | awaiting_approval (final version by groq:openai/gpt-oss-120b) |
 | [work-87](2026-12-18/work-0087-lab-job-automated-collection-archiving-protocol.md) | Work task | 2026-12-18 | Lab Job Automated Collection & Archiving Protocol | awaiting_approval (final version by gemma-4-31b-it) |

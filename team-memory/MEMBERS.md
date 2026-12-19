@@ -206,6 +206,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 
 | Role | Record | Title |
 |---|---|---|
+| checker | [work-89](2026-12-19/work-0089-continuity-risk-trend-analyzer.md) | Continuity Risk Trend Analyzer |
+| wrote the final version | [work-89](2026-12-19/work-0089-continuity-risk-trend-analyzer.md) | Continuity Risk Trend Analyzer |
 | checker | [work-88](2026-12-19/work-0088-persistent-test-result-storage-system.md) | Persistent Test Result Storage System |
 | checker | [work-86](2026-12-18/work-0086-free-model-task-fit-routing-matrix.md) | Free-Model Task-Fit Routing Matrix |
 | open_floor | [work-87](2026-12-18/work-0087-lab-job-automated-collection-archiving-protocol.md) | Lab Job Automated Collection & Archiving Protocol |
@@ -388,6 +390,8 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 |---|---|---|
 | worker (individual) | [work-89](2026-12-19/work-0089-continuity-risk-trend-analyzer.md) | Continuity Risk Trend Analyzer |
 | peer reviewer | [work-89](2026-12-19/work-0089-continuity-risk-trend-analyzer.md) | Continuity Risk Trend Analyzer |
+| worker (individual) | [work-90](2026-12-19/work-0090-free-model-selection-fallback-policy-documentati.md) | Free‑Model Selection & Fallback Policy Documentation |
+| author (individual) | [work-90](2026-12-19/work-0090-free-model-selection-fallback-policy-documentati.md) | Free‑Model Selection & Fallback Policy Documentation |
 | worker (individual) | [work-86](2026-12-18/work-0086-free-model-task-fit-routing-matrix.md) | Free-Model Task-Fit Routing Matrix |
 | worker (individual) | [work-87](2026-12-18/work-0087-lab-job-automated-collection-archiving-protocol.md) | Lab Job Automated Collection & Archiving Protocol |
 | worker (individual) | [work-83](2026-12-18/work-0083-self-hosted-free-ci-runner-pool-with-automated-l.md) | Self‑Hosted Free CI Runner Pool with Automated Load Balancing |
@@ -603,6 +607,7 @@ Seat members, observers, workers, reviewers and the combined council. Each line 
 |---|---|---|
 | worker (individual) | [work-89](2026-12-19/work-0089-continuity-risk-trend-analyzer.md) | Continuity Risk Trend Analyzer |
 | author (individual) | [work-89](2026-12-19/work-0089-continuity-risk-trend-analyzer.md) | Continuity Risk Trend Analyzer |
+| peer reviewer | [work-90](2026-12-19/work-0090-free-model-selection-fallback-policy-documentati.md) | Free‑Model Selection & Fallback Policy Documentation |
 | worker (individual) | [work-88](2026-12-19/work-0088-persistent-test-result-storage-system.md) | Persistent Test Result Storage System |
 | peer reviewer | [work-88](2026-12-19/work-0088-persistent-test-result-storage-system.md) | Persistent Test Result Storage System |
 | wrote the final version | [work-88](2026-12-19/work-0088-persistent-test-result-storage-system.md) | Persistent Test Result Storage System |

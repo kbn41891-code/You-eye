@@ -6,7 +6,7 @@
 | Type | Work task |
 | Started | 2026-12-19T05:15:06Z |
 | Active on | 2026-12-19 |
-| Outcome | in_review |
+| Outcome | awaiting_approval (final version by gemini-3.1-flash-lite-preview) |
 | File | team-memory/2026-12-19/work-0089-continuity-risk-trend-analyzer.md |
 
 ### Who took part
@@ -22,6 +22,8 @@
 | gemini-3-flash-preview | checker |
 | gemini-3.1-flash-lite | checker |
 | gemini-3.8-flash | checker |
+| gemini-3.1-flash-lite-preview | checker |
+| gemini-3.1-flash-lite-preview | wrote the final version |
 
 ### Contents
 
@@ -33,8 +35,10 @@
 6. Review by gemini-3-flash-preview (checker, round 1): approve
 7. Review by gemini-3.1-flash-lite (checker, round 1): approve
 8. Review by gemini-3.8-flash (checker, round 1): approve
-9. Attempts that failed
-10. Timeline
+9. Review by gemini-3.1-flash-lite-preview (checker, round 1): changes
+10. Final version (by gemini-3.1-flash-lite-preview)
+11. Attempts that failed
+12. Timeline
 
 ## The task
 
@@ -276,6 +280,105 @@ The script is well-structured, implements all required statistical calculations 
 4. **Modernization & Type Hygiene**: Replaced deprecated `datetime.utcnow()` with `datetime.now(timezone.utc)` and updated `parse_date` return type annotation to `date | None`.
 ```
 
+## Review by gemini-3.1-flash-lite-preview (checker, round 1): changes
+
+```
+The script is structurally sound and logically complete in its analysis, but it stops abruptly mid-sentence in the final calculation block (`if baseline_unattended > 0`). Additionally, it lacks the logic to actually generate the markdown/JSON files described in the docstring, despite defining the paths. 
+
+To meet the task requirements, the script needs to:
+1. Complete the logic for the 14-day reduction calculation.
+2. Implement the file-writing functions (`write_reports`) to output the `dashboard/` files.
+3. Include a simple main execution block to tie the ingestion and reporting together.
+```
+
+## Final version (by gemini-3.1-flash-lite-preview)
+
+````
+```python
+#!/usr/bin/env python3
+"""
+Continuity Risk Trend Analyzer
+Ingests daily continuity-risk JSON logs, calculates statistical trends,
+and generates a dashboard markdown + JSON report with threshold-based alerts.
+"""
+
+import json
+import sys
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from statistics import mean
+from typing import Any
+
+# CONFIGURATION
+DEFAULT_LOG_DIR = Path("./continuity_logs")
+DEFAULT_REPORT_PATH = Path("./dashboard/continuity_trend_report.md")
+DEFAULT_JSON_REPORT_PATH = Path("./dashboard/continuity_trend_report.json")
+DEFAULT_MA_WINDOW = 7
+TARGET_REDUCTION_WINDOW = 14
+TARGET_REDUCTION_PCT = 0.30
+CHRONIC_THRESHOLD_DAYS = 3
+
+def load_logs(log_dir: Path) -> list[dict[str, Any]]:
+    if not log_dir.exists(): return []
+    logs = []
+    for file_path in log_dir.glob("*.json"):
+        with open(file_path, "r") as f:
+            data = json.load(f)
+            data["_parsed_date"] = datetime.strptime(data["date"], "%Y-%m-%d").date()
+            logs.append(data)
+    return sorted(logs, key=lambda x: x["_parsed_date"])
+
+def compute_chronic_history(logs: list[dict[str, Any]]) -> tuple[dict[str, int], list[int]]:
+    streaks, unattended_counts = {}, []
+    for i, log in enumerate(logs):
+        today = set(log["at_risk_assets"])
+        if i > 0 and (log["_parsed_date"] - logs[i-1]["_parsed_date"]).days == 1:
+            prev = set(logs[i-1]["at_risk_assets"])
+            streaks = {a: (streaks.get(a, 0) + 1 if a in prev else 1) for a in today}
+        else:
+            streaks = {a: 1 for a in today}
+        unattended_counts.append(sum(1 for s in streaks.values() if s >= CHRONIC_THRESHOLD_DAYS))
+    return streaks, unattended_counts
+
+def write_reports(report_data: dict):
+    DEFAULT_REPORT_PATH.parent.mkdir(exist_ok=True)
+    with open(DEFAULT_JSON_REPORT_PATH, "w") as f:
+        json.dump(report_data, f, indent=4)
+    with open(DEFAULT_REPORT_PATH, "w") as f:
+        f.write(f"# Continuity Risk Report - {date.today()}\n")
+        f.write(f"- Current Risk Count: {report_data['current_count']}\n")
+        f.write(f"- Chronic Assets: {report_data['chronic_count']}\n")
+        f.write(f"- 14-Day Reduction: {report_data.get('reduction_pct', 0):.1%}\n")
+
+def main():
+    logs = load_logs(DEFAULT_LOG_DIR)
+    if not logs: return
+    
+    streaks, unattended_counts = compute_chronic_history(logs)
+    n = len(logs)
+    
+    # Calculate Reduction
+    current_unattended = unattended_counts[-1]
+    baseline_idx = max(0, n - TARGET_REDUCTION_WINDOW)
+    baseline_unattended = unattended_counts[baseline_idx]
+    reduction = (baseline_unattended - current_unattended) / baseline_unattended if baseline_unattended > 0 else 0
+    
+    report = {
+        "date": str(date.today()),
+        "current_count": len(logs[-1]["at_risk_assets"]),
+        "chronic_count": len([s for s in streaks.values() if s >= CHRONIC_THRESHOLD_DAYS]),
+        "reduction_pct": reduction,
+        "alert": "CRITICAL" if reduction < TARGET_REDUCTION_PCT else "STABLE"
+    }
+    
+    write_reports(report)
+    print(f"Report generated: {report['alert']} - Reduction: {reduction:.2%}")
+
+if __name__ == "__main__":
+    main()
+```
+````
+
 ## Attempts that failed
 
 - gemini-3.6-flash (2026-12-19T05:21:47Z): OutOfTime: stopped after 375s: out of time in this pass for work tasks
@@ -284,3 +387,4 @@ The script is well-structured, implements all required statistical calculations 
 
 - 2026-12-19T05:23:54Z: run state=in_review
 - 2026-12-19T09:21:52Z: run state=in_review
+- 2026-12-19T13:23:40Z: run state=awaiting_approval
