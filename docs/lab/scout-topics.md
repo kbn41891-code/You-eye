@@ -27,6 +27,7 @@ Active: 59 · Resting: 0
 | carbon capture sorbent | seed | active | 1 | 8 | 5.0 | 0 | 2026-12-12 |  |
 | high-entropy alloy | seed | active | 1 | 2 | 5.0 | 0 | 2026-12-12 |  |
 | low-carbon cement | seed | active | 1 | 10 | 5.0 | 0 | 2026-12-12 | seed batch 3 |
+| metal additive manufacturing fatigue | seed | active | 1 | 3 | 5.0 | 0 | 2026-12-12 | seed batch 3 |
 | metamaterial | seed | active | 1 | 1 | 5.0 | 0 | 2026-12-12 |  |
 | neuromorphic computing hardware | seed | active | 1 | 1 | 5.0 | 0 | 2026-12-12 |  |
 | quantum error correction threshold | seed | active | 1 | 2 | 5.0 | 0 | 2026-12-12 |  |
@@ -54,7 +55,6 @@ Active: 59 · Resting: 0
 | magnetically coupled resonators energy harvesting | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's QER-X Stage 2 directive: literature monitoring |
 | magnetoelectric energy harvesting | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's research project: multi-resonant energy recovery |
 | magnetostrictive energy harvester | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's research project: multi-resonant energy recovery |
-| metal additive manufacturing fatigue | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 3 |
 | neutrino mass measurement | seed | active | 0 | 0 | - | 0 | 2026-12-12 | seed batch 4 |
 | nonlinear energy harvester bandwidth | creator | active | 0 | 0 | - | 0 | 2026-12-13 | creator's research project: multi-resonant energy recovery |
 | organ-on-a-chip drug toxicity | grown | active | 0 | 0 | - | 0 | 2026-12-18 | Microphysiological systems are critical for reducing reliance on animal models and improving the safety and accuracy of drug development pipelines. |

@@ -1,5 +1,5 @@
 {
- "discovered": 1797558176.7698612,
+ "discovered": 1797657306.7096884,
  "programs": [
   {
    "bonus": "free credits for both (invite link); amounts not published by Manus",
@@ -89,7 +89,7 @@
   },
   {
    "bonus": "$15 credit for each after the invited user becomes a paid subscriber",
-   "checked": 1797644366.939599,
+   "checked": 1797657306.7096884,
    "found": 1797000003.6033335,
    "found_by": "hive search: referral program you and your friend both get free credits",
    "name": "Figma",
@@ -320,7 +320,31 @@
    "status": "rejected",
    "terms_url": "https://www.backblaze.com/refer.html",
    "why": "the quoted sentence does not say both people get a bonus"
+  },
+  {
+   "bonus": "Extra storage for a limited time for both",
+   "checked": 1797657306.7096884,
+   "found": 1797657306.7096884,
+   "found_by": "hive search: invite friends and you both get free storage",
+   "name": "Drime",
+   "quote": "When a friend signs up and verifies their email, you both get extra storage for a limited time.",
+   "site": "drime.cloud",
+   "status": "rejected",
+   "terms_url": "https://drime.cloud/support/plans-and-billing/earn-free-storage",
+   "why": "the quoted sentence does not say both people get a bonus"
+  },
+  {
+   "bonus": "Extra storage for both",
+   "checked": 1797657306.7096884,
+   "found": 1797657306.7096884,
+   "found_by": "hive search: invite friends and you both get free storage",
+   "name": "Aster",
+   "quote": "You and your friend both get extra storage once they have used their account for a couple of days.",
+   "site": "astermail.org",
+   "status": "rejected",
+   "terms_url": "https://help.astermail.org/articles/settings/invite-friends",
+   "why": "the quoted sentence does not say both people get a bonus"
   }
  ],
- "round": 10
+ "round": 11
 }

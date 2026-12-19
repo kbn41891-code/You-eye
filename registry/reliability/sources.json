@@ -209,8 +209,8 @@
   "gemini:gemini-3.8-flash": {
    "spec": "gemini:gemini-3.8-flash",
    "family": "gemini",
-   "tested": "2026-12-13T06:00:05Z",
-   "seed": 644807810,
+   "tested": "2026-12-19T05:23:55Z",
+   "seed": 1442564263,
    "objective_cases": 24,
    "accuracy": 0.0,
    "false_approvals": 0,

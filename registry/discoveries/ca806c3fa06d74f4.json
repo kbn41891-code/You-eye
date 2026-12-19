@@ -43,5 +43,6 @@
   "Compare the 'Pareto front' construction to ensure the literature baseline is not artificially deflated by comparing against legacy materials rather than state-of-the-art competitive P2 compositions.",
   "Search for an independent replication (SCHOLAR) in the coming months."
  ],
- "alerted": false
+ "alerted": true,
+ "alerted_day": "2026-12-19"
 }

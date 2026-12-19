@@ -65,12 +65,12 @@
    "id": "Hdd7c4c83",
    "kind": "problem",
    "title": "Hive tests have not run on time",
-   "summary": "The last hive test was 116.2 hours ago; they should run once a day (10 PM Central) when the month's free GitHub minutes allow it.",
+   "summary": "The last hive test was 119.9 hours ago; they should run once a day (10 PM Central) when the month's free GitHub minutes allow it.",
    "by": "hive health check",
    "at": "2026-12-15T02:35:36Z",
    "key": "health:tests:stale",
    "ledger_id": 1185,
-   "updated": "2026-12-19T01:53:03Z"
+   "updated": "2026-12-19T05:30:43Z"
   },
   {
    "id": "H4f538aee",
@@ -87,6 +87,16 @@
     "how": "checked by the runner: fixed",
     "ledger_id": 1544
    }
+  },
+  {
+   "id": "H90245e46",
+   "kind": "problem",
+   "title": "AI lab job finished but not collected",
+   "summary": "youeye-lab-004-s2 was sent to Kaggle 28.2 hours ago and the runner cannot collect it (RuntimeError: Kaggle /kernels/status?userName=korynewman&kernelSlug=youeye-lab-004-s2: HTTP 401 b'{\"code\":401,\"message\":). Claude's daily Kaggle session collects it meanwhile.",
+   "by": "hive health check",
+   "at": "2026-12-19T05:30:43Z",
+   "key": "health:lab:stranded",
+   "ledger_id": 1563
   }
  ],
  "state": {

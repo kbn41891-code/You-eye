@@ -24,7 +24,7 @@
   "replacement": "next session's container (re-clone; restore .memory from backups; re-download public weights)",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-19T01:39:22Z",
+  "measured_at": "2026-12-19T05:15:01Z",
   "sources": [
    "measured by probe"
   ],
@@ -55,7 +55,7 @@
   "sources": [
    "Kaggle API /kernels/quota (measured by probe)"
   ],
-  "notes": "probe failed 2026-12-19T01:39:23Z: RuntimeError: Kaggle /kernels/quota: HTTP 401 b'{\"code\":401,\"message\":\"Unauthenticated\"}'"
+  "notes": "probe failed 2026-12-19T05:15:02Z: RuntimeError: Kaggle /kernels/quota: HTTP 401 b'{\"code\":401,\"message\":\"Unauthenticated\"}'"
  },
  {
   "id": "hf-datasets",
@@ -65,7 +65,7 @@
   "temporary": false,
   "capacity": {
    "safe_gb": 100,
-   "used_gb": 0.903,
+   "used_gb": 0.925,
    "source": "official docs, 2026-12-09: 100 GB private storage on a free account"
   },
   "performance": "unknown",
@@ -80,7 +80,7 @@
   "replacement": "GitHub repository for small files; other providers need the creator's accounts",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-19T01:39:22Z",
+  "measured_at": "2026-12-19T05:15:01Z",
   "sources": [
    "storage/hf_backend.py docstring",
    "backup restore checks in the ledger"
@@ -110,7 +110,7 @@
   "replacement": "hf-datasets",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-19T01:39:23Z",
+  "measured_at": "2026-12-19T05:15:02Z",
   "sources": [
    "used every session"
   ],
@@ -135,7 +135,7 @@
   "replacement": "groq-free, openrouter-free, local GGUF models",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-19T01:39:23Z",
+  "measured_at": "2026-12-19T05:15:02Z",
   "sources": [
    "live use; quota errors recorded in work_cooldown.json"
   ],
@@ -162,7 +162,7 @@
   "replacement": "gemini-free, openrouter-free",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-19T01:39:23Z",
+  "measured_at": "2026-12-19T05:15:02Z",
   "sources": [
    "onboarding connection check"
   ],
@@ -189,15 +189,15 @@
   "replacement": "gemini-free, groq-free",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-19T01:39:24Z",
+  "measured_at": "2026-12-19T05:15:03Z",
   "sources": [
    "onboarding connection check"
   ],
   "notes": "unknown",
   "key_check": "ok (HTTP 200)",
   "key_source": "environment",
-  "free_model_call": "failed: HTTP 400 {\"error\":{\"message\":\"The toolcall model requires a non-empty 'tools' array; it can only respond with a tool choice\",\"code\":400,\"metadata\":{\"provider_name\":\"Scal",
-  "free_model": "google/gemma-4-31b-it:free"
+  "free_model_call": "ok",
+  "free_model": "prime-intellect/intellect-4:free"
  },
  {
   "id": "manus-credits",
@@ -227,7 +227,7 @@
   "sources": [
    "Manus API usage.availableCredits (measured by probe)"
   ],
-  "notes": "probe failed 2026-12-19T01:39:23Z: RuntimeError: Manus /v2/usage.availableCredits: {'code': '401', 'message': '{\"error\":{\"code\":\"unauthenticated\",\"message\":\"invalid api key\"},\"ok\":false,\"request_id\":\"6664f829-"
+  "notes": "probe failed 2026-12-19T05:15:02Z: RuntimeError: Manus /v2/usage.availableCredits: {'code': '401', 'message': '{\"error\":{\"code\":\"unauthenticated\",\"message\":\"invalid api key\"},\"ok\":false,\"request_id\":\"fa356342-"
  },
  {
   "id": "local-models",
@@ -252,7 +252,7 @@
   "replacement": "re-download from the source repositories recorded in the registry",
   "status": "integrated",
   "measured_benefit": "unknown",
-  "measured_at": "2026-12-19T01:39:23Z",
+  "measured_at": "2026-12-19T05:15:02Z",
   "sources": [
    "measured by probe"
   ],

@@ -43,5 +43,6 @@
   "Replicate the experiment with control particles lacking the pMHC molecule to establish the baseline for 'non-specific' LNP uptake.",
   "Search for an independent replication (SCHOLAR) in the coming months."
  ],
- "alerted": false
+ "alerted": true,
+ "alerted_day": "2026-12-19"
 }

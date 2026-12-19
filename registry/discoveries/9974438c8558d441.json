@@ -43,5 +43,6 @@
   "Examine if the 'cation-rattling' law is a consequence of the potential's functional form favoring low-frequency modes in specific crystal symmetries rather than a true physical discovery.",
   "Search for an independent replication (SCHOLAR) in the coming months."
  ],
- "alerted": false
+ "alerted": true,
+ "alerted_day": "2026-12-19"
 }
