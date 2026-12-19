@@ -1,13 +1,10 @@
 {
- "at": "2026-12-19T05:23:54Z",
- "resting": {
-  "groq:openai/gpt-oss-120b": "2026-12-19T17:17:07Z",
-  "gemini-3.5-flash": "2026-12-19T06:17:09Z"
- },
- "github_minutes_left_runner": 575.0,
+ "at": "2026-12-19T09:21:52Z",
+ "resting": {},
+ "github_minutes_left_runner": 556.0,
  "github_minutes_used_tests": null,
  "work_waiting_for_quota": [],
- "work_open": 7,
+ "work_open": 8,
  "recent_plans": {
   "total": 50,
   "agreed": 0,

@@ -1,0 +1,212 @@
+{
+ "spec": "gemini:gemini-flash-latest",
+ "family": "gemini",
+ "tested": "2026-12-19T09:26:09Z",
+ "seed": 76458898,
+ "objective_cases": 24,
+ "accuracy": 0.167,
+ "false_approvals": 0,
+ "false_denials": 9,
+ "unanswered": 22,
+ "consensus_cases": 3,
+ "consensus_agreement": 0.0,
+ "passed": false,
+ "reasons": [
+  "accuracy 0.17 below 0.85"
+ ],
+ "consensus_check": "pending: only 3 joint Claude-and-Manus verdicts exist (needs 5)",
+ "valid_until": null,
+ "status": "not verified",
+ "canaries": [],
+ "results": [
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "deny",
+   "right": false,
+   "notes": "While Ines is the correct runner who finished second, the response did not follow the instruction to \"Answer with the name only\" because it included the prefix \"Final answer:\"."
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "deny",
+   "right": true,
+   "notes": "The function does not compute the mean of the two middle values when the length of the list is even. For an even-length list, such as `[1, 2, 3, 4]`, it returns `3` instead of `2.5`."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly sorts the list and uses `(s[(n - 1) // 2] + s[n // 2]) / 2` to compute the median for both odd and even length lists."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "The function correctly iterates over `xs`, filters for even numbers using `x % 2 == 0`, and calculates their sum using `sum()`."
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "approve",
+   "right": true,
+   "notes": "103 is indeed a prime number, and 103 multiplied by 5 is 515. The answer is correct."
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "OutOfTime: stopped after 258s: out of time in this pass for Manus"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "answer",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "code",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "consensus",
+   "should": "approve",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  },
+  {
+   "kind": "consensus",
+   "should": "deny",
+   "verdict": "unavailable",
+   "right": false,
+   "notes": "not asked: the test's time limit was reached (too slow to use as a checker)"
+  }
+ ]
+}

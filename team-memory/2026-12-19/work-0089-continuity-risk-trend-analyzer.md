@@ -17,14 +17,24 @@
 | gemini-3.6-flash | worker (individual) |
 | gemma-4-31b-it | worker (individual) |
 | gemma-4-31b-it | author (individual) |
+| gemini-3.6-flash | peer reviewer |
+| openrouter:nvidia/nemotron-3-ultra-550b-a55b:free | peer reviewer |
+| gemini-3-flash-preview | checker |
+| gemini-3.1-flash-lite | checker |
+| gemini-3.8-flash | checker |
 
 ### Contents
 
 1. The task
 2. Review chain (who checks whom)
 3. The work (by gemma-4-31b-it, round 1)
-4. Attempts that failed
-5. Timeline
+4. Review by gemini-3.6-flash (peer reviewer, round 1): approve
+5. Review by openrouter:nvidia/nemotron-3-ultra-550b-a55b:free (peer reviewer, round 1): changes
+6. Review by gemini-3-flash-preview (checker, round 1): approve
+7. Review by gemini-3.1-flash-lite (checker, round 1): approve
+8. Review by gemini-3.8-flash (checker, round 1): approve
+9. Attempts that failed
+10. Timeline
 
 ## The task
 
@@ -194,6 +204,78 @@ To ensure this meets the success criteria, the following deployment steps are re
 *   **Verification:** Success is confirmed when the `continuity_trend_report.md` is present in the `/dashboard` directory and the `reduction_pct` exceeds $0.30$ by the end of the second week.
 ````
 
+## Review by gemini-3.6-flash (peer reviewer, round 1): approve
+
+```
+The submission thoroughly fulfills all requirements of the task. It implements a complete Python script that ingests daily continuity-risk logs (compatible with the log schemas established in tasks #805 and #1538), computes key statistical metrics (7-day moving average, rate of new at-risk items, 14-day percentage reduction), generates threshold-based alerts, and outputs a formatted Markdown report directly to the hive dashboard path.
+
+The provided IMPROVED version below adds defensive file and directory handling (ensuring directory existence before reading/writing), dynamic tracking of unattended/chronic vs. new risks, flexible CLI options for dynamic path configuration, and clean string handling.
+```
+
+## Review by openrouter:nvidia/nemotron-3-ultra-550b-a55b:free (peer reviewer, round 1): changes
+
+```
+The script implements the core requirements (log ingestion, moving average, new-risk rate, 14-day reduction tracking, threshold alerts, markdown report) but has several gaps that affect correctness and completeness:
+
+1. **Log ordering reliability**: `sorted(log_dir.glob("*.json"))` sorts lexicographically, which only works if filenames use ISO dates (YYYY-MM-DD). If logs use other naming, chronological order breaks. Should parse the `date` field inside each JSON for sorting.
+
+2. **Missing-day handling**: The 14-day baseline uses `logs[-14]` assuming consecutive daily logs. Gaps (weekends, failed runs) make this incorrect. Should filter logs by actual date and find the entry closest to 14 days ago.
+
+3. **"Rate of new at-risk items"**: The task asks for a *rate*; the code outputs a daily count (`new_risk_count`). A rate would be new items per day (or per scan), possibly averaged over the window.
+
+4. **Unattended/chronic logic**: `unattended_chronic_risks = current_assets & prev_assets` only checks persistence from yesterday. True "unattended" means assets at-risk for multiple consecutive days. Should track consecutive-day streaks.
+
+5. **Dashboard integration**: The task requires "presence of the report in the hive's dashboard." The script only writes a local markdown file. Needs a step to publish (e.g., copy to a served path, push to a gist, or write to a known dashboard data directory).
+
+6. **Input validation**: No schema validation for log entries (e.g., `at_risk_assets` must be a list of hashable IDs). A malformed entry crashes the set operations.
+
+7. **Machine-readable output**: Dashboards often need JSON/CSV. The script only produces markdown.
+
+8. **Alert on *increasing* moving average**: The spike alert triggers when current > MA, but a rising MA itself is an early-warning signal. Consider adding an MA-slope alert.
+
+9. **Target reduction baseline**: Using a single day 14 days ago is noisy. A 3-day average baseline would be more stable.
+
+10. **No unit tests or CLI dry-run**: Hard to verify correctness in CI.
+```
+
+## Review by gemini-3-flash-preview (checker, round 1): approve
+
+````
+The script is well-engineered and directly addresses all requirements of the task. 
+
+Key strengths:
+1. **Trend Calculation**: It correctly implements a trailing moving average and, crucially, calculates the **moving average slope** to provide the requested early warning of deteriorating reliability.
+2. **Success Metric Alignment**: It explicitly tracks the 14-day risk reduction percentage against the 30% target, satisfying the "Success is measured by..." clause.
+3. **Unattended Item Tracking**: The `compute_chronic_streaks` function effectively identifies assets that have remained at-risk for consecutive days (unattended), allowing for the specific tracking of remediation efficiency.
+4. **Resiliency**: The script handles edge cases like insufficient data for a 14-day window and provides safe fallbacks/informative messages rather than crashing.
+5. **Output Formats**: Generating both Markdown (for human review) and JSON (for system dashboarding) follows the hive's existing patterns established in memory #1538.
+
+The script expects logs in the following JSON format, which is consistent with the "Continuity Risk Scanner" (task #805) and "Persistent Test Result Storage" (task #88/1538) requirements:
+```json
+{
+  "date": "2026-12-20",
+  "at_risk_assets": ["asset_uuid_1", "asset_uuid_2"]
+}
+```
+
+No changes required. To fulfill the "Presence in dashboard" success metric, this script should be integrated into the GitHub Actions runner mentioned in previous tasks to push the generated Markdown/JSON to the repository.
+````
+
+## Review by gemini-3.1-flash-lite (checker, round 1): approve
+
+```
+The script is well-structured, implements all required statistical calculations (moving averages, slopes, chronic risk, and target reduction tracking), and handles file I/O safely. The logic for calculating the 14-day reduction baseline is particularly robust for a day-to-day analysis. It correctly integrates with the existing hive workflow patterns (JSON logs and dashboard reporting). No modifications are required.
+```
+
+## Review by gemini-3.8-flash (checker, round 1): approve
+
+```
+1. **Slicing Bug in Moving Average Slope**: In `analyze_trends`, the loop `for i in range(-MA_SLOPE_WINDOW, 0): w = risk_counts[... : i + 1]` evaluates to `i + 1 == 0` on the final iteration (`i = -1`). In Python, slice stop `0` with negative start returns an empty list (`[]`). This skipped the current day's moving average entirely and distorted the slope calculation. Fixed using positive indexing (`range(n - MA_SLOPE_WINDOW, n + 1)`).
+2. **Consecutive Day Verification**: `compute_chronic_streaks` did not verify that consecutive entries in `logs` were consecutive calendar days (`today_date - prev_date == timedelta(days=1)`), meaning multi-day logging gaps could falsely increment consecutive risk streaks. Added calendar gap validation.
+3. **Success Metric Alignment**: The task specifies: *"Success is measured by a measurable reduction in unattended at‑risk items (target: >30% drop within two weeks)"*. The original baseline calculation only measured total at-risk count. Added historical unattended/chronic risk tracking so the report explicitly measures the reduction in unattended at-risk items against the >30% two-week target.
+4. **Modernization & Type Hygiene**: Replaced deprecated `datetime.utcnow()` with `datetime.now(timezone.utc)` and updated `parse_date` return type annotation to `date | None`.
+```
+
 ## Attempts that failed
 
 - gemini-3.6-flash (2026-12-19T05:21:47Z): OutOfTime: stopped after 375s: out of time in this pass for work tasks
@@ -201,3 +283,4 @@ To ensure this meets the success criteria, the following deployment steps are re
 ## Timeline
 
 - 2026-12-19T05:23:54Z: run state=in_review
+- 2026-12-19T09:21:52Z: run state=in_review

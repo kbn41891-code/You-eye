@@ -230,18 +230,18 @@
   "gemini:gemini-flash-latest": {
    "spec": "gemini:gemini-flash-latest",
    "family": "gemini",
-   "tested": "2026-12-13T17:53:01Z",
-   "seed": 509772671,
+   "tested": "2026-12-19T09:26:09Z",
+   "seed": 76458898,
    "objective_cases": 24,
-   "accuracy": 0.125,
+   "accuracy": 0.167,
    "false_approvals": 0,
-   "false_denials": 10,
-   "unanswered": 24,
+   "false_denials": 9,
+   "unanswered": 22,
    "consensus_cases": 3,
    "consensus_agreement": 0.0,
    "passed": false,
    "reasons": [
-    "accuracy 0.12 below 0.85"
+    "accuracy 0.17 below 0.85"
    ],
    "consensus_check": "pending: only 3 joint Claude-and-Manus verdicts exist (needs 5)",
    "valid_until": null,
