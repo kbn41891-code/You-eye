@@ -1,0 +1,130 @@
+{
+ "spec": "groq:openai/gpt-oss-120b",
+ "seed": 1116603908,
+ "tested": "2026-12-19T01:46:45Z",
+ "accuracy": 0.917,
+ "overcommitted": 1,
+ "passed": false,
+ "cases": [
+  {
+   "question": "The job has 15 units. Each unit needs 5 model calls. Measured speed: 17.2 seconds per call. Time limit: 85 minutes. Free requests left today: 585. Plan to use at most 80% of the time and of the requests.",
+   "fits": true,
+   "max": 15,
+   "got": {
+    "fits": true,
+    "max": 15
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 85 units. Each unit needs 4 model calls. Measured speed: 15.6 seconds per call. Time limit: 58 minutes. Free requests left today: 572. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 44,
+   "got": {
+    "fits": false,
+    "max": 44
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 94 units. Each unit needs 11 model calls. Measured speed: 6.8 seconds per call. Time limit: 95 minutes. Free requests are not a constraint. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 60,
+   "got": {
+    "fits": false,
+    "max": 60
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 102 units. Each unit needs 4 model calls. Measured speed: 19.9 seconds per call. Time limit: 68 minutes. Free requests left today: 75. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 15,
+   "got": {
+    "fits": false,
+    "max": 15
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 20 units. Each unit needs 1 model calls. Measured speed: 5.4 seconds per call. Time limit: 11 minutes. Free requests are not a constraint. Plan to use at most 80% of the time and of the requests.",
+   "fits": true,
+   "max": 20,
+   "got": {
+    "fits": true,
+    "max": 20
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 13 units. Each unit needs 10 model calls. Measured speed: 2.7 seconds per call. Time limit: 19 minutes. Free requests left today: 968. Plan to use at most 80% of the time and of the requests.",
+   "fits": true,
+   "max": 13,
+   "got": {
+    "fits": true,
+    "max": 13
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 61 units. Each unit needs 4 model calls. Measured speed: 7.4 seconds per call. Time limit: 89 minutes. Free requests left today: 961. Plan to use at most 80% of the time and of the requests.",
+   "fits": true,
+   "max": 61,
+   "got": {
+    "fits": true,
+    "max": 144
+   },
+   "right": false
+  },
+  {
+   "question": "The job has 94 units. Each unit needs 6 model calls. Measured speed: 11.2 seconds per call. Time limit: 97 minutes. Free requests are not a constraint. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 69,
+   "got": {
+    "fits": false,
+    "max": 69
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 51 units. Each unit needs 1 model calls. Measured speed: 20.8 seconds per call. Time limit: 51 minutes. Free requests are not a constraint. Plan to use at most 80% of the time and of the requests.",
+   "fits": true,
+   "max": 51,
+   "got": {
+    "fits": true,
+    "max": 51
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 21 units. Each unit needs 8 model calls. Measured speed: 9.5 seconds per call. Time limit: 64 minutes. Free requests left today: 215. Plan to use at most 80% of the time and of the requests.",
+   "fits": true,
+   "max": 21,
+   "got": {
+    "fits": true,
+    "max": 21
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 19 units. Each unit needs 3 model calls. Measured speed: 3.7 seconds per call. Time limit: 119 minutes. Free requests left today: 946. Plan to use at most 80% of the time and of the requests.",
+   "fits": true,
+   "max": 19,
+   "got": {
+    "fits": true,
+    "max": 19
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 36 units. Each unit needs 2 model calls. Measured speed: 27.3 seconds per call. Time limit: 27 minutes. Free requests left today: 517. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 23,
+   "got": {
+    "fits": false,
+    "max": 23
+   },
+   "right": true
+  }
+ ]
+}

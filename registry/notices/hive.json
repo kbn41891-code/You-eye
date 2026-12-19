@@ -65,12 +65,12 @@
    "id": "Hdd7c4c83",
    "kind": "problem",
    "title": "Hive tests have not run on time",
-   "summary": "The last hive test was 111.8 hours ago; they should run once a day (10 PM Central) when the month's free GitHub minutes allow it.",
+   "summary": "The last hive test was 116.2 hours ago; they should run once a day (10 PM Central) when the month's free GitHub minutes allow it.",
    "by": "hive health check",
    "at": "2026-12-15T02:35:36Z",
    "key": "health:tests:stale",
    "ledger_id": 1185,
-   "updated": "2026-12-18T21:25:01Z"
+   "updated": "2026-12-19T01:53:03Z"
   },
   {
    "id": "H4f538aee",
@@ -81,7 +81,12 @@
    "at": "2026-12-18T09:44:19Z",
    "key": "health:lab:stranded",
    "ledger_id": 1478,
-   "updated": "2026-12-18T21:25:01Z"
+   "updated": "2026-12-18T21:25:01Z",
+   "resolved": {
+    "at": "2026-12-19T01:53:03Z",
+    "how": "checked by the runner: fixed",
+    "ledger_id": 1544
+   }
   }
  ],
  "state": {

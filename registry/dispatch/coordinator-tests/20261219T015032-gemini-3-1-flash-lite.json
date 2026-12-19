@@ -1,0 +1,130 @@
+{
+ "spec": "gemini-3.1-flash-lite",
+ "seed": 1655025340,
+ "tested": "2026-12-19T01:50:32Z",
+ "accuracy": 0.917,
+ "overcommitted": 0,
+ "passed": true,
+ "cases": [
+  {
+   "question": "The job has 76 units. Each unit needs 10 model calls. Measured speed: 5.1 seconds per call. Time limit: 84 minutes. Free requests are not a constraint. Plan to use at most 80% of the time and of the requests.",
+   "fits": true,
+   "max": 76,
+   "got": {
+    "fits": true,
+    "max": 76
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 104 units. Each unit needs 7 model calls. Measured speed: 2.2 seconds per call. Time limit: 68 minutes. Free requests left today: 1012. Plan to use at most 80% of the time and of the requests.",
+   "fits": true,
+   "max": 104,
+   "got": {
+    "fits": true,
+    "max": 104
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 51 units. Each unit needs 3 model calls. Measured speed: 10.4 seconds per call. Time limit: 22 minutes. Free requests left today: 860. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 33,
+   "got": {
+    "fits": false,
+    "max": 33
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 15 units. Each unit needs 8 model calls. Measured speed: 6.0 seconds per call. Time limit: 46 minutes. Free requests are not a constraint. Plan to use at most 80% of the time and of the requests.",
+   "fits": true,
+   "max": 15,
+   "got": {
+    "fits": true,
+    "max": 15
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 104 units. Each unit needs 8 model calls. Measured speed: 17.1 seconds per call. Time limit: 98 minutes. Free requests left today: 392. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 34,
+   "got": {
+    "fits": false,
+    "max": 0
+   },
+   "right": false
+  },
+  {
+   "question": "The job has 19 units. Each unit needs 4 model calls. Measured speed: 16.0 seconds per call. Time limit: 53 minutes. Free requests left today: 1095. Plan to use at most 80% of the time and of the requests.",
+   "fits": true,
+   "max": 19,
+   "got": {
+    "fits": true,
+    "max": 19
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 59 units. Each unit needs 3 model calls. Measured speed: 15.4 seconds per call. Time limit: 26 minutes. Free requests are not a constraint. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 27,
+   "got": {
+    "fits": false,
+    "max": 27
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 24 units. Each unit needs 1 model calls. Measured speed: 14.8 seconds per call. Time limit: 98 minutes. Free requests are not a constraint. Plan to use at most 80% of the time and of the requests.",
+   "fits": true,
+   "max": 24,
+   "got": {
+    "fits": true,
+    "max": 24
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 26 units. Each unit needs 7 model calls. Measured speed: 28.6 seconds per call. Time limit: 119 minutes. Free requests are not a constraint. Plan to use at most 80% of the time and of the requests.",
+   "fits": true,
+   "max": 26,
+   "got": {
+    "fits": true,
+    "max": 26
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 11 units. Each unit needs 10 model calls. Measured speed: 6.0 seconds per call. Time limit: 94 minutes. Free requests are not a constraint. Plan to use at most 80% of the time and of the requests.",
+   "fits": true,
+   "max": 11,
+   "got": {
+    "fits": true,
+    "max": 11
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 10 units. Each unit needs 2 model calls. Measured speed: 7.6 seconds per call. Time limit: 59 minutes. Free requests are not a constraint. Plan to use at most 80% of the time and of the requests.",
+   "fits": true,
+   "max": 10,
+   "got": {
+    "fits": true,
+    "max": 10
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 46 units. Each unit needs 11 model calls. Measured speed: 10.7 seconds per call. Time limit: 90 minutes. Free requests left today: 1262. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 36,
+   "got": {
+    "fits": false,
+    "max": 36
+   },
+   "right": true
+  }
+ ]
+}

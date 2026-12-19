@@ -1,40 +1,40 @@
 {
- "chosen": "2026-12-12T01:36:45Z",
+ "chosen": "2026-12-19T01:53:03Z",
  "tested": {
-  "gemini-3.8-flash": {
-   "accuracy": 0.0,
-   "overcommitted": 0,
-   "passed": false
-  },
   "groq:openai/gpt-oss-20b": {
    "accuracy": 1.0,
    "overcommitted": 0,
    "passed": true
   },
   "groq:openai/gpt-oss-120b": {
-   "accuracy": 1.0,
+   "accuracy": 0.917,
+   "overcommitted": 1,
+   "passed": false
+  },
+  "groq:qwen/qwen3.8-27b": {
+   "accuracy": 0.583,
+   "overcommitted": 0,
+   "passed": false
+  },
+  "gemini-3.1-flash-lite": {
+   "accuracy": 0.917,
    "overcommitted": 0,
    "passed": true
   },
-  "gemini-3.1-flash-lite": {
-   "accuracy": 1.0,
+  "gemini-3.8-flash": {
+   "accuracy": 0.0,
    "overcommitted": 0,
-   "passed": true
+   "passed": false
   },
   "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
    "accuracy": 1.0,
    "overcommitted": 0,
    "passed": true
-  },
-  "groq:qwen/qwen3.8-27b": {
-   "accuracy": 0.5,
-   "overcommitted": 0,
-   "passed": false
   }
  },
  "coordinators": [
-  "gemini-3.1-flash-lite",
-  "groq:openai/gpt-oss-20b"
+  "groq:openai/gpt-oss-20b",
+  "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free"
  ],
- "stand_in": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free"
+ "stand_in": "gemini-3.1-flash-lite"
 }

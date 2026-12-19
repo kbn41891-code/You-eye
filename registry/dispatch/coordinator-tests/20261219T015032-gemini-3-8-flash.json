@@ -1,0 +1,142 @@
+{
+ "spec": "gemini-3.8-flash",
+ "seed": 64897049,
+ "tested": "2026-12-19T01:50:32Z",
+ "accuracy": 0.0,
+ "overcommitted": 0,
+ "passed": false,
+ "cases": [
+  {
+   "question": "The job has 80 units. Each unit needs 4 model calls. Measured speed: 5.3 seconds per call. Time limit: 41 minutes. Free requests are not a constraint. Plan to use at most 80% of the time and of the requests.",
+   "fits": true,
+   "max": 80,
+   "got": {
+    "fits": null,
+    "max": null,
+    "error": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+   },
+   "right": false
+  },
+  {
+   "question": "The job has 115 units. Each unit needs 2 model calls. Measured speed: 11.3 seconds per call. Time limit: 86 minutes. Free requests left today: 435. Plan to use at most 80% of the time and of the requests.",
+   "fits": true,
+   "max": 115,
+   "got": {
+    "fits": null,
+    "max": null,
+    "error": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+   },
+   "right": false
+  },
+  {
+   "question": "The job has 68 units. Each unit needs 12 model calls. Measured speed: 28.8 seconds per call. Time limit: 75 minutes. Free requests are not a constraint. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 10,
+   "got": {
+    "fits": null,
+    "max": null,
+    "error": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+   },
+   "right": false
+  },
+  {
+   "question": "The job has 116 units. Each unit needs 12 model calls. Measured speed: 29.4 seconds per call. Time limit: 29 minutes. Free requests are not a constraint. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 3,
+   "got": {
+    "fits": null,
+    "max": null,
+    "error": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+   },
+   "right": false
+  },
+  {
+   "question": "The job has 43 units. Each unit needs 11 model calls. Measured speed: 20.6 seconds per call. Time limit: 64 minutes. Free requests are not a constraint. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 13,
+   "got": {
+    "fits": null,
+    "max": null,
+    "error": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+   },
+   "right": false
+  },
+  {
+   "question": "The job has 43 units. Each unit needs 2 model calls. Measured speed: 13.1 seconds per call. Time limit: 83 minutes. Free requests are not a constraint. Plan to use at most 80% of the time and of the requests.",
+   "fits": true,
+   "max": 43,
+   "got": {
+    "fits": null,
+    "max": null,
+    "error": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+   },
+   "right": false
+  },
+  {
+   "question": "The job has 101 units. Each unit needs 11 model calls. Measured speed: 22.2 seconds per call. Time limit: 81 minutes. Free requests left today: 686. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 15,
+   "got": {
+    "fits": null,
+    "max": null,
+    "error": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+   },
+   "right": false
+  },
+  {
+   "question": "The job has 14 units. Each unit needs 3 model calls. Measured speed: 5.8 seconds per call. Time limit: 35 minutes. Free requests left today: 1361. Plan to use at most 80% of the time and of the requests.",
+   "fits": true,
+   "max": 14,
+   "got": {
+    "fits": null,
+    "max": null,
+    "error": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+   },
+   "right": false
+  },
+  {
+   "question": "The job has 83 units. Each unit needs 10 model calls. Measured speed: 26.1 seconds per call. Time limit: 44 minutes. Free requests left today: 618. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 8,
+   "got": {
+    "fits": null,
+    "max": null,
+    "error": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+   },
+   "right": false
+  },
+  {
+   "question": "The job has 75 units. Each unit needs 6 model calls. Measured speed: 29.8 seconds per call. Time limit: 18 minutes. Free requests left today: 207. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 4,
+   "got": {
+    "fits": null,
+    "max": null,
+    "error": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+   },
+   "right": false
+  },
+  {
+   "question": "The job has 40 units. Each unit needs 3 model calls. Measured speed: 25.6 seconds per call. Time limit: 12 minutes. Free requests left today: 575. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 7,
+   "got": {
+    "fits": null,
+    "max": null,
+    "error": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+   },
+   "right": false
+  },
+  {
+   "question": "The job has 77 units. Each unit needs 3 model calls. Measured speed: 23.6 seconds per call. Time limit: 104 minutes. Free requests are not a constraint. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 70,
+   "got": {
+    "fits": null,
+    "max": null,
+    "error": "ProviderError: gemini: every Gemini model is out of free quota or unavailable (tried none: all benched)"
+   },
+   "right": false
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+{
+ "spec": "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free",
+ "seed": 1880309878,
+ "tested": "2026-12-19T01:53:03Z",
+ "accuracy": 1.0,
+ "overcommitted": 0,
+ "passed": true,
+ "cases": [
+  {
+   "question": "The job has 110 units. Each unit needs 7 model calls. Measured speed: 23.1 seconds per call. Time limit: 17 minutes. Free requests left today: 494. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 5,
+   "got": {
+    "fits": false,
+    "max": 5
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 45 units. Each unit needs 8 model calls. Measured speed: 29.3 seconds per call. Time limit: 59 minutes. Free requests are not a constraint. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 12,
+   "got": {
+    "fits": false,
+    "max": 12
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 73 units. Each unit needs 7 model calls. Measured speed: 16.9 seconds per call. Time limit: 36 minutes. Free requests are not a constraint. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 14,
+   "got": {
+    "fits": false,
+    "max": 14
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 58 units. Each unit needs 1 model calls. Measured speed: 21.3 seconds per call. Time limit: 53 minutes. Free requests are not a constraint. Plan to use at most 80% of the time and of the requests.",
+   "fits": true,
+   "max": 58,
+   "got": {
+    "fits": true,
+    "max": 58
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 110 units. Each unit needs 11 model calls. Measured speed: 23.7 seconds per call. Time limit: 23 minutes. Free requests left today: 465. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 4,
+   "got": {
+    "fits": false,
+    "max": 4
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 56 units. Each unit needs 6 model calls. Measured speed: 7.9 seconds per call. Time limit: 54 minutes. Free requests are not a constraint. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 54,
+   "got": {
+    "fits": false,
+    "max": 54
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 89 units. Each unit needs 5 model calls. Measured speed: 10.4 seconds per call. Time limit: 33 minutes. Free requests left today: 1060. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 30,
+   "got": {
+    "fits": false,
+    "max": 30
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 50 units. Each unit needs 11 model calls. Measured speed: 10.2 seconds per call. Time limit: 29 minutes. Free requests left today: 1343. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 12,
+   "got": {
+    "fits": false,
+    "max": 12
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 73 units. Each unit needs 5 model calls. Measured speed: 8.0 seconds per call. Time limit: 47 minutes. Free requests left today: 548. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 56,
+   "got": {
+    "fits": false,
+    "max": 56
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 119 units. Each unit needs 11 model calls. Measured speed: 19.7 seconds per call. Time limit: 23 minutes. Free requests left today: 1427. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 5,
+   "got": {
+    "fits": false,
+    "max": 5
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 72 units. Each unit needs 8 model calls. Measured speed: 11.7 seconds per call. Time limit: 110 minutes. Free requests left today: 1013. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 56,
+   "got": {
+    "fits": false,
+    "max": 56
+   },
+   "right": true
+  },
+  {
+   "question": "The job has 60 units. Each unit needs 12 model calls. Measured speed: 10.2 seconds per call. Time limit: 40 minutes. Free requests are not a constraint. Plan to use at most 80% of the time and of the requests.",
+   "fits": false,
+   "max": 15,
+   "got": {
+    "fits": false,
+    "max": 15
+   },
+   "right": true
+  }
+ ]
+}
