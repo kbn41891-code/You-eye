@@ -37,3 +37,21 @@ will be added then and can reopen any decision below. Nemotron-3-Ultra: provider
 
 Every neighbour-check rule carries a citation for the physics it encodes and the range where it
 applies. A rule without one cannot be added.
+
+## GPT-OSS-120B's proposal (added 2026-12-20, after the foundation was built)
+
+GPT-OSS-120B's independent proposal (`gpt-oss-120b-proposal.md`) arrived late. Its Groq allowance
+had been used up by the paused You-eye workflows. It is compared here against what was built.
+
+| Its proposal | Decision |
+|---|---|
+| IDs: UUID v5 derived from a canonical name | **Agrees in effect** with stable IDs: both are fixed by the name and never change. Name-based IDs are kept because people can read them. |
+| Independence: sources with the same content hash count once | **Rejected.** Copies rarely match byte for byte (rounding, other editions), so hashes would count a copy as a new source. The build traces each value to its roots (experiment, compiler, copy-of), which catches copies with different digits, such as Wikidata's older CODATA values. |
+| Status: 0 sources = Hypothesis | **Superseded.** Since the 2026-12-20 review, "no counting source" is **Unknown** (spec X). Hypothesis is only for proposals. |
+| Compositions as hyper-edges with a **role** for each part and **constraints** | **Adopted for Layer 1:** each `made_of` link will carry the part's role (for example "valence quark") in its conditions. The constraints are the neighbour-check rules. |
+| Checks triggered by any change near an entity | **Agrees with Qwen's change events (already adopted).** At today's size the whole check suite re-runs on every build, which is the strict version of this. Event-driven re-checking comes with distributed expansion. |
+| A Disputed part makes the composite only Partly verified | **Rejected.** The two statuses measure different things: a composite's own facts keep their own source count. Instead, the composite's check reports that it depends on a disputed fact. Nothing is silently downgraded or upgraded. |
+| Composite jobs generated automatically from their parts' jobs | **Adopted in part:** additive quantum numbers (charge, baryon number, lepton numbers) get one general "sum of parts" rule once their sources are in. A rule is never generated without a cited physics source (the rule added after decision 4). |
+| Example rules: nuclear mass = sum of nucleon masses − binding energy; water bond angle about 104.5° | **Accepted as Layer 2 and 3 checks**, with citations (AME atomic mass evaluation; NIST CCCBDB). Unlike Qwen's proton rule, the mass rule correctly applies to nuclei. |
+| Kafka event log, Merkle DAG, Cassandra, Kubernetes | **Deferred.** Spec XXI says to build a small, working section first. SQLite with an append-only, hash-chained history meets the same requirements (append-only, versioned, auditable) at this size. To be revisited at distributed expansion (step 60). |
+| Unknowns as their own records, never merged into facts, with conversion only when an independent source appears | **Agrees** with what was built (unknowns table; hypotheses stay hypotheses). |
