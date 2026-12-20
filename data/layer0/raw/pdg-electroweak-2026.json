@@ -1,0 +1,41 @@
+{
+ "source": "Particle Data Group, Review of Particle Physics 2026, review 10 'Electroweak Model and Constraints on New Physics' (revised May 2026, J. de Blas, S. Dittmaier, R. Kogler), section 10.1",
+ "url": "https://pdg.lbl.gov/2026/reviews/rpp2026-rev-standard-model.pdf",
+ "license": "CC BY 4.0",
+ "retrieved": "2026-12-20",
+ "pdf_sha256_prefix": "a102f6252b7190dc",
+ "how": "Values taken from the quoted sentence; u_i = u, c, t; d_i = d, s, b; e_i = e, mu, tau; nu_i = the three neutrinos (the review's fermion families). Antiparticles are not stated in this passage and are not filled in.",
+ "quotes": [
+  "where Ti3 = sigma3/2 is the third component of the weak isospin of fermion i (+1/2 for left-handed ui and nui; -1/2 for left-handed di and ei; zero for right-handed fields), and Qi is the charge of psi_i in units of e.",
+  "The weak hypercharge Yi is related to weak isospin and electric charge according to the Gellman-Nishijima relation, Qi = Ti3 + Yi/2.",
+  "In the SM, for the case of the neutrinos, the absence of the corresponding right-handed fields prevents the existence of such terms."
+ ],
+ "weak_isospin_t3": {
+  "left-handed": {
+   "u": "1/2",
+   "c": "1/2",
+   "t": "1/2",
+   "nu_e": "1/2",
+   "nu_mu": "1/2",
+   "nu_tau": "1/2",
+   "d": "-1/2",
+   "s": "-1/2",
+   "b": "-1/2",
+   "e-": "-1/2",
+   "mu-": "-1/2",
+   "tau-": "-1/2"
+  },
+  "right-handed": {
+   "u": "0",
+   "c": "0",
+   "t": "0",
+   "d": "0",
+   "s": "0",
+   "b": "0",
+   "e-": "0",
+   "mu-": "0",
+   "tau-": "0"
+  }
+ },
+ "note": "No right-handed neutrino field exists in the Standard Model (quoted), so neutrinos have no right-handed entry."
+}

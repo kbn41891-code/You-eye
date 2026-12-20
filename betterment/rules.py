@@ -113,6 +113,31 @@ def gell_mann_nishijima(store):
     return out
 
 
+@rule("weak-doublet-partners",
+      "The two members of a left-handed weak-isospin doublet differ by one unit of charge and have T3 = +1/2 "
+      "and -1/2: Q(upper) - Q(lower) = T3(upper) - T3(lower) = 1, since Q = T3 + Y/2 with Y shared by the doublet.",
+      "Particle Data Group, Review of Particle Physics 2026, 'Electroweak Model and Constraints on New Physics', "
+      "section 10.1 (doublets of each fermion family; Q = T3 + Y/2).",
+      "the doublets (u,d), (c,s), (t,b), (nu_e,e), (nu_mu,mu), (nu_tau,tau)")
+def weak_doublet_partners(store):
+    out = []
+    pairs = [("up-quark", "down-quark"), ("charm-quark", "strange-quark"), ("top-quark", "bottom-quark"),
+             ("electron-neutrino", "electron"), ("muon-neutrino", "muon"), ("tau-neutrino", "tau")]
+    for up, down in pairs:
+        a, b = f"bt:particle/{up}", f"bt:particle/{down}"
+        ta = value(store, a, "weak_isospin_t3", "left-handed")
+        tb = value(store, b, "weak_isospin_t3", "left-handed")
+        qa, qb = value(store, a, "electric_charge"), value(store, b, "electric_charge")
+        if not (ta and tb and qa and qb):
+            out.append(Result("weak-doublet-partners", [a, b], None, "T3 or charge missing"))
+            continue
+        dt = _frac(ta) - _frac(tb)
+        dq = _frac(qa) - _frac(qb)
+        out.append(Result("weak-doublet-partners", [a, b], dt == 1 and dq == 1,
+                          f"T3 difference {dt}, charge difference {dq}"))
+    return out
+
+
 @rule("job-complete",
       "Every entity has each property its category's job requires (a value, or a recorded bound plus an unknown).",
       "Creator directive D4 (specs/00-creator-directives.md); spec III-3, XVII-12.",

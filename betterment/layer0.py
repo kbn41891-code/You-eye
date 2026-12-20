@@ -332,6 +332,17 @@ def build(store, raw: Path) -> dict:
                                   locator="Quark Model review, Table 15.1" if prop != "baryon_number"
                                   else "Quark Model review, section 15.2")
                     report["observations"] += 1
+    # Weak isospin of the fermions from PDG's Electroweak Model review (team review, 2026-12-20).
+    ew_path = raw / "pdg-electroweak-2026.json"
+    if ew_path.exists():
+        ew = json.loads(ew_path.read_text())
+        store.add_source("pdg-2026-electroweak", ew["source"], "review", "PDG", citation=ew["source"],
+                         url=ew["url"], license=ew["license"], notes=ew["how"])
+        for chirality, table in ew["weak_isospin_t3"].items():
+            for name, val in table.items():
+                store.observe(eid(name), "weak_isospin_t3", val, "pdg-2026-electroweak", ACTOR, unit="",
+                              conditions=chirality, locator="Electroweak Model review, section 10.1")
+                report["observations"] += 1
     # every excluded result that disagrees becomes an explicit open question (spec VIII-8, XVII-21)
     from .status import fact_status
     from .cards import _round

@@ -46,6 +46,8 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 | strangeness | — | 0 | **Single source** (Observed) | PDG |  |
 | t W Z Production Cross Section in p p Collisions at sqrt(s) = 13 TeV | — | 354 ± 110 fb | **Single source** (Observed) | experiment:CMS | EXCLUDED BY COMPILER, UNDER INVESTIGATION: 1140.0 (experiment:CMS); PDG's note: HAYRAPETYAN 2025S based on 138 fb**-1 of data. Events with 3 or more leptons are used. It is about 2sigma larger than the NLO SM prediction. |
 | topness | — | 1 | **Single source** (Observed) | PDG |  |
+| weak_isospin_t3 | left-handed | 1/2 | **Single source** (Observed) | PDG |  |
+| weak_isospin_t3 | right-handed | 0 | **Single source** (Observed) | PDG |  |
 | width | t-quark DECAY WIDTH | 1424 ± 190 MeV | **Verified** (Established) | experiment:ATLAS, experiment:CMS, experiment:D0 |  |
 | |f(LV)V(tb)| | — | 0.999 ± 0.017 | **Partly verified** (Observed) | experiment:ATLAS, experiment:CMS |  |
 
@@ -122,6 +124,8 @@ Not counted (mass, unspecified mass definition (Wikidata)): 172570 from wikidata
 - t W Z Production Cross Section in p p Collisions at sqrt(s) = 13 TeV: 1140.0 fb — Particle Data Group, 2026, Q007A08/2026 measurement CMS HAYRAPETYAN 2025S doi:10.1007/JHEP02(2025)177 (not in PDG's average) — PDG note: HAYRAPETYAN 2025S based on 138 fb**-1 of data. Events with 3 or more leptons are used. It is about 2sigma larger than the NLO SM prediction.; roots: experiment:CMS
 - t W Z Production Cross Section in p p Collisions at sqrt(s) = 13 TeV: 354.0 fb — Particle Data Group, 2026, Q007A08/2026 OUR AVERAGE 350+-110 (entry shared by particle and antiparticle); roots: experiment:CMS
 - topness: 1  — Particle Data Group, Review of Particle Physics 2026, review 15 'Quark Model' (revised 1 June 2026), section 15.2 and Table 15.1, Quark Model review, Table 15.1; roots: PDG
+- weak_isospin_t3: 1/2  — Particle Data Group, Review of Particle Physics 2026, review 10 'Electroweak Model and Constraints on New Physics' (revised May 2026, J. de Blas, S. Dittmaier, R. Kogler), section 10.1, Electroweak Model review, section 10.1; roots: PDG
+- weak_isospin_t3: 0  — Particle Data Group, Review of Particle Physics 2026, review 10 'Electroweak Model and Constraints on New Physics' (revised May 2026, J. de Blas, S. Dittmaier, R. Kogler), section 10.1, Electroweak Model review, section 10.1; roots: PDG
 - width: 1760 MeV — Particle Data Group, 2026, Q007W/2026 measurement ATLS AABOUD 2018AZ doi:10.1140/epjc/s10052-018-5595-5; roots: experiment:ATLAS
 - width: 1360 MeV — Particle Data Group, 2026, Q007W/2026 measurement CMS KHACHATRYAN 2014E doi:10.1016/j.physletb.2014.06.076; roots: experiment:CMS
 - width: 2000 MeV — Particle Data Group, 2026, Q007W/2026 measurement D0 ABAZOV 2012T doi:10.1103/PhysRevD.85.091104; roots: experiment:D0
@@ -141,6 +145,8 @@ Not counted (mass, unspecified mass definition (Wikidata)): 172570 from wikidata
 
 - **PASS** `gell-mann-nishijima` — A quark's charge equals its isospin component plus half the sum of its baryon number and flavours: Q = Iz + (B + S + C + B' + T)/2. → Iz + (B+S+C+B'+T)/2 = 2/3, charge 2/3
   - physics: Particle Data Group, Review of Particle Physics 2026, 'Quark Model' review, equation (15.1) (generalised Gell-Mann-Nishijima formula; M. Gell-Mann, Nuovo Cim. 4 (1956) 848; T. Nakano and K. Nishijima, Prog. Theor. Phys. 10 (1953) 581).
+- **PASS** `weak-doublet-partners` — The two members of a left-handed weak-isospin doublet differ by one unit of charge and have T3 = +1/2 and -1/2: Q(upper) - Q(lower) = T3(upper) - T3(lower) = 1, since Q = T3 + Y/2 with Y shared by the doublet. → T3 difference 1, charge difference 1
+  - physics: Particle Data Group, Review of Particle Physics 2026, 'Electroweak Model and Constraints on New Physics', section 10.1 (doublets of each fermion family; Q = T3 + Y/2).
 - **PASS** `job-complete` — Every entity has each property its category's job requires (a value, or a recorded bound plus an unknown). → all required properties on record
   - physics: Creator directive D4 (specs/00-creator-directives.md); spec III-3, XVII-12.
 - **PASS** `cpt-conjugates` — A particle and its antiparticle have opposite electric charge, equal spin and equal mass. → opposite charge, equal spin, equal mass
@@ -183,7 +189,7 @@ Not counted (mass, unspecified mass definition (Wikidata)): 172570 from wikidata
 
 ## How you were built
 
-206 recorded steps. First: 2026-12-20T15:35:34Z by layer0-builder.
+208 recorded steps. First: 2026-12-20T15:36:23Z by layer0-builder.
 
-- layer0-builder: 205 steps
+- layer0-builder: 207 steps
 - watch: 1 steps

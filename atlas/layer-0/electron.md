@@ -38,6 +38,8 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 | sigma(e+ e- --> e+- tau-+) / sigma(e+ e- --> mu+ mu-) | — | < 8.9E-06 | **Bound only** (Unknown) | — | upper limit: 8.9E-06  (pdg-2026) |
 | sigma(e+ e- --> mu+- tau-+) / sigma(e+ e- --> mu+ mu-) | — | < 4.0E-06 | **Bound only** (Unknown) | — | upper limit: 4.0E-06  (pdg-2026) |
 | spin | — | 1/2 hbar | **Single source** (Observed) | PDG |  |
+| weak_isospin_t3 | left-handed | -1/2 | **Single source** (Observed) | PDG |  |
+| weak_isospin_t3 | right-handed | 0 | **Single source** (Observed) | PDG |  |
 | |q(e+) + q(e-)|/e | — | < 4E-08 | **Bound only** (Unknown) | — | upper limit: 4E-08  (pdg-2026) |
 
 ## Sources behind each value
@@ -65,6 +67,8 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - mu_e/mu_B - 1 = (g-2)/2: 0.0011596521812799999  — Particle Data Group, 2026, S003MM/2026 measurement RVUE TIESINGA 2021  doi:10.1103/RevModPhys.93.025010 (not in PDG's average) — superseded by a later result from the same root (kept, not counted); roots: CODATA (shown, does not count)
 - mu_e/mu_B - 1 = (g-2)/2: 0.001159652180620676  — Particle Data Group, 2026, S003MM/2026 OUR AVERAGE 1159.65218062+-0.00000012 (entry shared by particle and antiparticle); roots: experiment:MRS
 - spin: 1/2 hbar — Particle Data Group, 2026, S003/2026 J; roots: PDG
+- weak_isospin_t3: -1/2  — Particle Data Group, Review of Particle Physics 2026, review 10 'Electroweak Model and Constraints on New Physics' (revised May 2026, J. de Blas, S. Dittmaier, R. Kogler), section 10.1, Electroweak Model review, section 10.1; roots: PDG
+- weak_isospin_t3: 0  — Particle Data Group, Review of Particle Physics 2026, review 10 'Electroweak Model and Constraints on New Physics' (revised May 2026, J. de Blas, S. Dittmaier, R. Kogler), section 10.1, Electroweak Model review, section 10.1; roots: PDG
 - (+33 superseded or non-counting values that agree, kept in the store)
 
 ## Relationships
@@ -73,6 +77,8 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## Checks you must satisfy (re-run from scratch)
 
+- **PASS** `weak-doublet-partners` — The two members of a left-handed weak-isospin doublet differ by one unit of charge and have T3 = +1/2 and -1/2: Q(upper) - Q(lower) = T3(upper) - T3(lower) = 1, since Q = T3 + Y/2 with Y shared by the doublet. → T3 difference 1, charge difference 1
+  - physics: Particle Data Group, Review of Particle Physics 2026, 'Electroweak Model and Constraints on New Physics', section 10.1 (doublets of each fermion family; Q = T3 + Y/2).
 - **PASS** `job-complete` — Every entity has each property its category's job requires (a value, or a recorded bound plus an unknown). → all required properties on record
   - physics: Creator directive D4 (specs/00-creator-directives.md); spec III-3, XVII-12.
 - **PASS** `cpt-conjugates` — A particle and its antiparticle have opposite electric charge, equal spin and equal mass. → opposite charge, equal spin, equal mass
@@ -119,7 +125,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-67 recorded steps. First: 2026-12-20T15:35:34Z by layer0-builder.
+69 recorded steps. First: 2026-12-20T15:36:23Z by layer0-builder.
 
-- layer0-builder: 66 steps
+- layer0-builder: 68 steps
 - watch: 1 steps

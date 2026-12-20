@@ -29,11 +29,13 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 | electric_charge | — | 0 e | **Single source** (Observed) | PDG |  |
 | mass | — | — | **Unknown** (Unknown) | — | not counted, differs: 0.00000028 (wikidata; no reference: origin unknown) |
 | spin | — | 1/2 hbar | **Single source** (Observed) | PDG |  |
+| weak_isospin_t3 | left-handed | 1/2 | **Single source** (Observed) | PDG |  |
 
 ## Sources behind each value
 
 - electric_charge: 0 e — Particle Data Group, 2026, S036/2026 charge; roots: PDG
 - spin: 1/2 hbar — Particle Data Group, 2026, S036/2026 J; roots: PDG
+- weak_isospin_t3: 1/2  — Particle Data Group, Review of Particle Physics 2026, review 10 'Electroweak Model and Constraints on New Physics' (revised May 2026, J. de Blas, S. Dittmaier, R. Kogler), section 10.1, Electroweak Model review, section 10.1; roots: PDG
 - (+2 superseded or non-counting values that agree, kept in the store)
 
 ## Relationships
@@ -42,6 +44,8 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## Checks you must satisfy (re-run from scratch)
 
+- **PASS** `weak-doublet-partners` — The two members of a left-handed weak-isospin doublet differ by one unit of charge and have T3 = +1/2 and -1/2: Q(upper) - Q(lower) = T3(upper) - T3(lower) = 1, since Q = T3 + Y/2 with Y shared by the doublet. → T3 difference 1, charge difference 1
+  - physics: Particle Data Group, Review of Particle Physics 2026, 'Electroweak Model and Constraints on New Physics', section 10.1 (doublets of each fermion family; Q = T3 + Y/2).
 - **PASS** `job-complete` — Every entity has each property its category's job requires (a value, or a recorded bound plus an unknown). → missing ['mass'], each recorded as an explicit unknown
   - physics: Creator directive D4 (specs/00-creator-directives.md); spec III-3, XVII-12.
 - **NOT EVALUATED** `cpt-conjugates` — A particle and its antiparticle have opposite electric charge, equal spin and equal mass. → opposite charge, equal spin confirmed; mass not comparable (missing or only bounds)
@@ -65,7 +69,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-8 recorded steps. First: 2026-12-20T15:35:34Z by layer0-builder.
+9 recorded steps. First: 2026-12-20T15:36:23Z by layer0-builder.
 
-- layer0-builder: 7 steps
+- layer0-builder: 8 steps
 - watch: 1 steps

@@ -52,6 +52,8 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 | rho(mu) PARAMETER | — | 0.763 ± 0.02 | **Verified** (Established) | experiment:ALEPH, experiment:ARG, experiment:CLEO, experiment:DELPHI, experiment:MAC, experiment:OPAL, experiment:SLD |  |
 | spin | — | 1/2 hbar | **Single source** (Observed) | PDG |  |
 | tau+- --> pi+- K0S nu_tau (RATE DIFFERENCE) / (RATE SUM) | — | -0.0036 ± 0.0025 | **Single source** (Observed) | experiment:BaBar |  |
+| weak_isospin_t3 | left-handed | -1/2 | **Single source** (Observed) | PDG |  |
+| weak_isospin_t3 | right-handed | 0 | **Single source** (Observed) | PDG |  |
 | xi'(mu) PARAMETER | — | 0.2 ± 1 | **Single source** (Observed) | experiment:Belle |  |
 | xi(a_1) PARAMETER | — | 1.001 ± 0.027 | **Verified** (Established) | experiment:ALEPH, experiment:ARG, experiment:CLEO, experiment:OPAL |  |
 | xi(all hadronic modes) PARAMETER | — | 0.995 ± 0.007 | **Verified** (Established) | experiment:ALEPH, experiment:ARG, experiment:CLEO, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:SLD |  |
@@ -568,6 +570,8 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - spin: 1/2 hbar — Particle Data Group, 2026, S035/2026 J; roots: PDG
 - tau+- --> pi+- K0S nu_tau (RATE DIFFERENCE) / (RATE SUM): -0.0036  — Particle Data Group, 2026, S035DR1/2026 measurement BABR LEES 2012M doi:10.1103/PhysRevD.85.031102; roots: experiment:BaBar
 - tau+- --> pi+- K0S nu_tau (RATE DIFFERENCE) / (RATE SUM): -0.0036  — Particle Data Group, 2026, S035DR1/2026 OUR AVERAGE -0.36+-0.25; roots: experiment:BaBar
+- weak_isospin_t3: -1/2  — Particle Data Group, Review of Particle Physics 2026, review 10 'Electroweak Model and Constraints on New Physics' (revised May 2026, J. de Blas, S. Dittmaier, R. Kogler), section 10.1, Electroweak Model review, section 10.1; roots: PDG
+- weak_isospin_t3: 0  — Particle Data Group, Review of Particle Physics 2026, review 10 'Electroweak Model and Constraints on New Physics' (revised May 2026, J. de Blas, S. Dittmaier, R. Kogler), section 10.1, Electroweak Model review, section 10.1; roots: PDG
 - xi'(mu) PARAMETER: 0.22  — Particle Data Group, 2026, S035A00/2026 measurement BELL BODROV 2023  doi:10.1103/PhysRevLett.131.021801; roots: experiment:Belle
 - xi'(mu) PARAMETER: 0.22  — Particle Data Group, 2026, S035A00/2026 OUR AVERAGE 0.2+-1.0; roots: experiment:Belle
 - xi(a_1) PARAMETER: 1.0  — Particle Data Group, 2026, S035XA1/2026 measurement ALEP HEISTER 2001E doi:10.1007/s100520100813; roots: experiment:ALEPH
@@ -622,6 +626,8 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## Checks you must satisfy (re-run from scratch)
 
+- **PASS** `weak-doublet-partners` — The two members of a left-handed weak-isospin doublet differ by one unit of charge and have T3 = +1/2 and -1/2: Q(upper) - Q(lower) = T3(upper) - T3(lower) = 1, since Q = T3 + Y/2 with Y shared by the doublet. → T3 difference 1, charge difference 1
+  - physics: Particle Data Group, Review of Particle Physics 2026, 'Electroweak Model and Constraints on New Physics', section 10.1 (doublets of each fermion family; Q = T3 + Y/2).
 - **PASS** `job-complete` — Every entity has each property its category's job requires (a value, or a recorded bound plus an unknown). → all required properties on record
   - physics: Creator directive D4 (specs/00-creator-directives.md); spec III-3, XVII-12.
 - **PASS** `cpt-conjugates` — A particle and its antiparticle have opposite electric charge, equal spin and equal mass. → opposite charge, equal spin, equal mass
@@ -653,7 +659,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-466 recorded steps. First: 2026-12-20T15:35:34Z by layer0-builder.
+468 recorded steps. First: 2026-12-20T15:36:23Z by layer0-builder.
 
-- layer0-builder: 465 steps
+- layer0-builder: 467 steps
 - watch: 1 steps

@@ -224,3 +224,10 @@ def test_quark_quantum_numbers_satisfy_gell_mann_nishijima(layer0_store):
     assert len(res) == 12 and all(r.passed is True for r in res)
     b = [f for f in fact_status(s.observations("bt:particle/bottom-antiquark", "bottomness"))][0]
     assert b.value == "1"   # antiquarks carry the opposite sign
+
+
+def test_weak_doublets(layer0_store):
+    """PDG Electroweak review 10.1: left-handed doublet partners differ by one in T3 and in charge."""
+    s, _ = layer0_store
+    res = [r for r in run_all(s) if r.rule == "weak-doublet-partners"]
+    assert len(res) == 6 and all(r.passed is True for r in res)
