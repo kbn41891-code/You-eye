@@ -23,7 +23,7 @@ and on up, filling every known building block before attempting the unknown.
   `python3 -m betterment read`.
 - **Team review of Layer 0** under way; next: Layer 1 (composite particles).
 - How closely the build follows the specification: [`specs/02-spec-coverage.md`](specs/02-spec-coverage.md).
-- How far the free resources go: [`docs/resource-forecast.md`](docs/resource-forecast.md).
+- How far the free resources go: [`docs/resource-forecast.md`](docs/resource-forecast.md); timeline for everything: [`docs/timeline.md`](docs/timeline.md).
 
 ## Layout
 
