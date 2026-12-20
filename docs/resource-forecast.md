@@ -40,7 +40,7 @@ are now Betterment's alone.
    (persistent memory, history and sources: III, IX). Built on demand, molecules stay small: about
    10 KB each, so 100,000 molecules is about 1 GB. Only pre-building all 100+ million PubChem
    compounds would need a large drive (roughly 1 TB). Added 2026-12-20 after the creator pointed
-   this out; the creator decides which way Layer 3 goes.
+   this out; the creator chose on demand (directive D7).
 3. **Claude usage, from Layer 3 onward.** Each layer so far takes one or two long build
    sessions. Whether the plan's limit is reached depends on how fast we push.
 4. **Above molecules, everything is on demand.** Entities are created when something needs

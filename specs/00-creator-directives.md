@@ -109,3 +109,38 @@ Mistral's and Hugging Face's own APIs are locked (they need a subscription or ne
 Other projects that use the same AI services are on hold so their free allowances are
 available for Betterment. On 2026-12-19 the You-eye workflows `hive-runner`, `hive-evals`
 and `hive-teachers` were disabled (not deleted); the You-eye scheduled tasks were already off.
+
+## D7. Molecules and everything above them are built when needed (2026-12-20)
+
+The creator's words: "yes build molecules when needed".
+
+- The foundation layers are filled completely, as D2 says: fundamental particles, composite
+  particles, elements and isotopes.
+- From molecules up, each *kind* of entity is built the first time something needs it: a
+  decomposition asks for it, an entity's reading turns it up, or the system proposes it (D8).
+  Once built, it is checked like everything else, kept permanently and reused. It is never
+  built a second time.
+- This follows the specification, XVII-22: "on-demand decomposition", "selective composition
+  creation", "knowledge caching".
+- A type (water) is built once. Every water molecule anywhere points to it. Individual
+  molecules are recorded only when one needs to be told apart (spec III).
+
+## D8. The system proposes on its own (2026-12-20)
+
+The creator's words: "after that and everything is built it will propose its own right not
+wait on people to propose them".
+
+- Once the foundation is built, Betterment proposes by itself, without waiting for a person:
+  new entities and compositions to build, overlooked relationships, gaps, competing
+  hypotheses, calculations and experiments (spec X, XI items 26–36; addendum 1.2 §2,
+  "Propose explanations, experiments, simulations, and knowledge updates").
+- Proposals start straight away and are worked on: researched, calculated, checked against
+  sources. No one has to start them.
+- What does not change: a proposal is a Hypothesis until evidence supports it (D3), and it is
+  never promoted silently. A new, disputed or field-changing claim still needs the review that
+  the creator's own 1.2 addendum requires (§3–§5) before it is recorded as established. Repeat
+  checks against established reference data need no human gate (addendum §5).
+- The order still holds: the master checklist first (D5), then the layers, then
+  self-proposal at the discovery step (spec XXI, step 59). Small proposals that only fill
+  known gaps are allowed as soon as an entity exists. Today these are the literature watch's
+  leads.

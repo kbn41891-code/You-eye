@@ -67,6 +67,8 @@ step 58 and extends it.
 | D2 Bottom-up, fill every known block first | Followed |
 | D3 Every fact from 3 independent sources, never AI memory | Rule built and enforced. **Not yet met for most of Layer 0:** charge and spin have one source for 29 of 30 particles. Cards say so openly, and finding more sources is the next research task |
 | D4 Each entity knows its job and checks its neighbours | Built for Layer 0 |
+| D7 Molecules and up built when needed | Decided 2026-12-20. Applies from Layer 3 |
+| D8 The system proposes on its own | Decided 2026-12-20. The literature watch already turns up leads unprompted. Full self-proposal comes at step 59 |
 | D5 Team: every member proves they know the whole plan; the creator approves the master checklist **before** building | **Not followed in order.** Members wrote independent checklists, but the master checklist was not merged or approved before Layer 0 was built. It is being finished now, using this map. Layer 1 does not start until the creator approves it |
 
 ## Team check of this map
