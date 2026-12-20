@@ -21,17 +21,20 @@ Nothing missing.
 
 Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known.
 
+### Core and measured properties
+
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
 | electric_charge | — | 0 e | **Single source** | PDG |  |
-| mass | — | — | **Bound only** | — | upper limit: 1E-24 MeV (pdg-2026) |
+| gamma CHARGE | — | < 1E-46 e | **Bound only** | — | upper limit: 1E-46 e (pdg-2026) |
+| mass | — | < 1E-24 MeV | **Bound only** | — | upper limit: 1E-24 MeV (pdg-2026) |
 | spin | — | 1 hbar | **Single source** | PDG |  |
 
 ## Sources behind each value
 
 - electric_charge: 0 e — Particle Data Group, 2026, S000/2026 charge; roots: PDG
 - spin: 1 hbar — Particle Data Group, 2026, S000/2026 J; roots: PDG
-- (+1 superseded or non-counting values that agree, kept in the store)
+- (+5 superseded or non-counting values that agree, kept in the store)
 
 ## Checks you must satisfy (re-run from scratch)
 
@@ -47,6 +50,6 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-7 recorded steps. First: 2026-12-20T00:10:01Z by layer0-builder.
+12 recorded steps. First: 2026-12-20T00:19:51Z by layer0-builder.
 
-- layer0-builder: 7 steps
+- layer0-builder: 12 steps

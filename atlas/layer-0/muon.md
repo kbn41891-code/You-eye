@@ -21,18 +21,106 @@ Nothing missing.
 
 Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known.
 
+### Core and measured properties
+
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
+| (electron g-factor(mu+)-electron g-factor(mu-))/electron g-factor(average) | — | -0.0000000011 ± 1.2e-09 | **Partly verified** | experiment:MUG2, paper:BAILEY 1979  |  |
+| (meanlife(mu+)-meanlife(mu-))/meanlife(average) | — | 0.000024 ± 7.8e-05 | **Single source** | PDG |  |
+| MUON-ELECTRON CHARGE RATIO ANOMALY q(mu+)/q(e-) + 1 | — | 0.0000000011 ± 2.1e-09 | **Single source** | paper:MEYER 2000  |  |
+| R(g) = G(C) / G(F) | — | < 3.0E-03 | **Bound only** | — | upper limit: 3.0E-03  (pdg-2026) |
+| TRANSVERSE e+ POLARIZATION IN PLANE OF mu SPIN, e+ MOMENTUM | — | 0.0074 ± 0.0079 | **Partly verified** | paper:BURKARD 1985B, paper:DANNEBERG 2005  |  |
+| TRANSVERSE e+ POLARIZATION NORMAL TO PLANE OF mu SPIN, e+ MOMENTUM | — | -0.0024 ± 0.0079 | **Partly verified** | paper:BURKARD 1985B, paper:DANNEBERG 2005  |  |
+| alpha'/A | — | -0.010 ± 0.02 | **Verified** | experiment:FIT, paper:BURKARD 1985B, paper:DANNEBERG 2005  |  |
+| alpha/A | — | 0.0004 ± 0.0043 | **Partly verified** | experiment:FIT, paper:BURKARD 1985B |  |
+| beta'/A | — | 0.0024 ± 0.0073 | **Verified** | experiment:FIT, paper:BURKARD 1985B, paper:DANNEBERG 2005  |  |
+| beta/A | — | 0.0039 ± 0.0062 | **Partly verified** | experiment:FIT, paper:BURKARD 1985B |  |
+| delta PARAMETER | — | 0.75047 ± 0.00034 | **Verified** | experiment:ASPK, experiment:HBC, experiment:SPEC, experiment:TWST, paper:KRUGER 1961  |  |
 | electric_charge | — | -1 e | **Single source** | PDG |  |
-| mass | — | 105.6583755 ± 2.3e-06 MeV | **Single source** | CODATA |  |
-| mass | mu MASS | 105.6583755 ± 2.3e-06 MeV | **Verified** | CODATA, paper:CRANE 1971 , paper:CROWE 1972 , paper:MARIAM 1982  | non-counting source differs: 105.6583568 (pdg-2026) |
-| mass | mu MASS (atomic mass units u) · unit u | 0.1134289257 ± 2.5e-09 u | **Single source** | CODATA |  |
+| eta PARAMETER | — | 0.057 ± 0.034 | **Verified** | experiment:ASPK, experiment:FIT, experiment:HBC, paper:BURKARD 1985B, paper:DANNEBERG 2005  |  |
+| etabar PARAMETER | — | 0.016 ± 0.076 | **Partly verified** | experiment:ELEC, paper:BOGART 1967  |  |
+| mass | — | 105.6583755 ± 2.3e-06 MeV | **Verified** | CODATA, paper:CRANE 1971 , paper:CROWE 1972 , paper:MARIAM 1982  | non-counting source differs: 105.6583568 (pdg-2026) |
+| mass | unit u | 0.1134289257 ± 2.5e-09 u | **Single source** | CODATA |  |
 | mean_lifetime | — | 0.0000021969811 ± 2.2e-12 s | **Verified** | paper:BALANDIN 1974 , paper:BARCZYK 2008 , paper:BARDIN 1984 , paper:CHITWOOD 2007 , paper:DUCLOS 1973 , paper:GIOVANETTI 1984 , paper:TISHCHENKO 2013 , paper:WEBBER 2011  |  |
+| meanlife(mu+)/meanlife(mu-) MEAN LIFE RATIO | — | 1.000024 ± 7.8e-05 | **Verified** | paper:BAILEY 1979 , paper:BARDIN 1984 , paper:MEYER 1963  |  |
+| mu ELECTRIC DIPOLE MOMENT (d) | — | < 1.8E-19 e cm | **Bound only** | — | upper limit: 1.8E-19 e cm (pdg-2026) |
+| mu/p MAGNETIC MOMENT RATIO | — | 3.183345142 ± 7.1e-08 | **Verified** | CODATA, paper:CAMANI 1978 , paper:CASPERSON 1977 , paper:CROWE 1972 , paper:KLEMPT 1982 , paper:LIU 1999 , paper:MARIAM 1982  |  |
+| mu_mu/(ehbar/2m_mu)-1 = (g_mu-2)/2 | — | 0.00116592071 ± 1.4e-10 | **Verified** | PDG, experiment:MUG2, paper:BAILEY 1979  | EXCLUDED BY COMPILER, UNDER INVESTIGATION: 0.001162 (paper:CHARPAK 1962 ) |
+| rho PARAMETER | — | 0.74979 ± 0.00026 | **Verified** | experiment:ASPK, experiment:ICAR, experiment:TWST, paper:DERENZO 1969  |  |
+| sigma(mu- 127I --> e+ 127Sb*) / sigma(mu- 127I --> anything) | — | < 3E-10 | **Bound only** | — | upper limit: 3E-10  (pdg-2026) |
+| sigma(mu- 32S --> e+ 32Si*) / sigma(mu- 32S --> nu_mu 32P*) | — | < 9E-10 | **Bound only** | — | upper limit: 9E-10  (pdg-2026) |
+| sigma(mu- 32S --> e- 32S) / sigma(mu- 32S --> nu_mu 32P*) | — | < 7E-11 | **Bound only** | — | upper limit: 7E-11  (pdg-2026) |
+| sigma(mu- Au --> e- Au) / sigma(mu- Au --> capture) | — | < 7E-13 | **Bound only** | — | upper limit: 7E-13  (pdg-2026) |
+| sigma(mu- Pb --> e- Pb) / sigma(mu- Pb --> capture) | — | < 4.6E-11 | **Bound only** | — | upper limit: 4.6E-11  (pdg-2026) |
+| sigma(mu- Ti --> e+ Ca) / sigma(mu- Ti --> capture) | — | < 3.6E-11 | **Bound only** | — | upper limit: 3.6E-11  (pdg-2026) |
+| sigma(mu- Ti --> e- Ti) / sigma(mu- Ti --> capture) | — | < 4.3E-12 | **Bound only** | — | upper limit: 4.3E-12  (pdg-2026) |
 | spin | — | 1/2 hbar | **Single source** | PDG |  |
+| xi * (mu LONGITUDINAL POLARIZATION) * delta / rho | — | 1.0018 ± 0.0016 | **Single source** | experiment:TWST |  |
+| xi' = LONGITUDINAL POLARIZATION OF e+ | — | 0.998 ± 0.042 | **Verified** | experiment:OSPK, paper:BLOOM 1964 , paper:BUHLER 1963 , paper:BURKARD 1985 , paper:DUCLOS 1964  |  |
+| xi'' PARAMETER | — | 0.976 ± 0.045 | **Partly verified** | paper:BURKARD 1985 , paper:PRIEELS 2014  |  |
+| |(xi PARAMETER)*(mu LONGITUDINAL POLARIZATION)| | — | 1.0009 ± 0.0016 | **Verified** | experiment:EMUL, experiment:HBC, experiment:SPEC, experiment:TWST, paper:BARDON 1959 , paper:BELTRAMI 1987  | non-counting source differs: 0.903 (pdg-2026) |
+
+### Decay modes (6; products are linked once their layer is built)
+
+| Property | Conditions | Value | Status | Independent roots that agree | Notes |
+|---|---|---|---|---|---|
+| decay: mu- --> e- 2gamma | — | < 7.2E-11 | **Bound only** | — | upper limit: 7.2E-11  (pdg-2026) |
+| decay: mu- --> e- e+ e- | — | < 1.0E-12 | **Bound only** | — | upper limit: 1.0E-12  (pdg-2026) |
+| decay: mu- --> e- gamma | — | < 1.5E-13 | **Bound only** | — | upper limit: 1.5E-13  (pdg-2026) |
+| decay: mu- --> e- nu_e nubar_mu | — | < 1.2E-02 | **Bound only** | — | upper limit: 1.2E-02  (pdg-2026) |
+| decay: mu- --> e- nubar_e nu_mu e+ e- | — | 3.4e-05 ± 3.6e-06 | **Single source** | PDG |  |
+| decay: mu- --> e- nubar_e nu_mu gamma | — | 6.03e-08 ± 5.5e-09 | **Single source** | PDG |  |
 
 ## Sources behind each value
 
+- (electron g-factor(mu+)-electron g-factor(mu-))/electron g-factor(average): -1.1000000000000001e-09  — Particle Data Group, 2026, S004MMR/2026 measurement MUG2 BENNETT 2004  doi:10.1103/PhysRevLett.92.161802; roots: experiment:MUG2
+- (electron g-factor(mu+)-electron g-factor(mu-))/electron g-factor(average): -2.6e-08  — Particle Data Group, 2026, S004MMR/2026 measurement CNTR BAILEY 1979  doi:10.1016/0550-3213(79)90292-X (not in PDG's average); roots: paper:BAILEY 1979 
+- (electron g-factor(mu+)-electron g-factor(mu-))/electron g-factor(average): -1.1e-09  — Particle Data Group, 2026, S004MMR/2026 OUR AVERAGE -0.11+-0.12; roots: experiment:MUG2
+- (meanlife(mu+)-meanlife(mu-))/meanlife(average): 2.399971200347996e-05  — Particle Data Group, 2026, S004DTT/2026 OUR EVALUATION (2+-8)E-5; roots: PDG
+- MUON-ELECTRON CHARGE RATIO ANOMALY q(mu+)/q(e-) + 1: 1.1000000000000001e-09  — Particle Data Group, 2026, S004MEC/2026 measurement CNTR MEYER 2000  doi:10.1103/PhysRevLett.84.1136; roots: paper:MEYER 2000 
+- MUON-ELECTRON CHARGE RATIO ANOMALY q(mu+)/q(e-) + 1: 1.1e-09  — Particle Data Group, 2026, S004MEC/2026 OUR AVERAGE (1.1+-2.1)E-9; roots: paper:MEYER 2000 
+- TRANSVERSE e+ POLARIZATION IN PLANE OF mu SPIN, e+ MOMENTUM: 0.0063  — Particle Data Group, 2026, S004PT1/2026 measurement CNTR DANNEBERG 2005  doi:10.1103/PhysRevLett.94.021802; roots: paper:DANNEBERG 2005 
+- TRANSVERSE e+ POLARIZATION IN PLANE OF mu SPIN, e+ MOMENTUM: 0.016  — Particle Data Group, 2026, S004PT1/2026 measurement CNTR BURKARD 1985B doi:10.1016/0370-2693(85)91340-1; roots: paper:BURKARD 1985B
+- TRANSVERSE e+ POLARIZATION IN PLANE OF mu SPIN, e+ MOMENTUM: 0.0074232246465637  — Particle Data Group, 2026, S004PT1/2026 OUR AVERAGE 7+-8; roots: paper:BURKARD 1985B, paper:DANNEBERG 2005 
+- TRANSVERSE e+ POLARIZATION NORMAL TO PLANE OF mu SPIN, e+ MOMENTUM: -0.0037  — Particle Data Group, 2026, S004PT2/2026 measurement CNTR DANNEBERG 2005  doi:10.1103/PhysRevLett.94.021802; roots: paper:DANNEBERG 2005 
+- TRANSVERSE e+ POLARIZATION NORMAL TO PLANE OF mu SPIN, e+ MOMENTUM: 0.007  — Particle Data Group, 2026, S004PT2/2026 measurement CNTR BURKARD 1985B doi:10.1016/0370-2693(85)91340-1; roots: paper:BURKARD 1985B
+- TRANSVERSE e+ POLARIZATION NORMAL TO PLANE OF mu SPIN, e+ MOMENTUM: -0.002444564047362755  — Particle Data Group, 2026, S004PT2/2026 OUR AVERAGE -2+-8; roots: paper:BURKARD 1985B, paper:DANNEBERG 2005 
+- alpha'/A: -0.0034  — Particle Data Group, 2026, S004ALP/2026 measurement CNTR DANNEBERG 2005  doi:10.1103/PhysRevLett.94.021802; roots: paper:DANNEBERG 2005 
+- alpha'/A: -0.047  — Particle Data Group, 2026, S004ALP/2026 measurement CNTR BURKARD 1985B doi:10.1016/0370-2693(85)91340-1; roots: paper:BURKARD 1985B
+- alpha'/A: -0.0002  — Particle Data Group, 2026, S004ALP/2026 measurement FIT BURKARD 1985B doi:10.1016/0370-2693(85)91340-1 (not in PDG's average); roots: experiment:FIT
+- alpha'/A: -0.009962598859375492  — Particle Data Group, 2026, S004ALP/2026 OUR AVERAGE -10+-20; roots: paper:BURKARD 1985B, paper:DANNEBERG 2005 
+- alpha/A: 0.0004  — Particle Data Group, 2026, S004AL/2026 measurement FIT BURKARD 1985B doi:10.1016/0370-2693(85)91340-1; roots: experiment:FIT
+- alpha/A: 0.015  — Particle Data Group, 2026, S004AL/2026 measurement CNTR BURKARD 1985B doi:10.1016/0370-2693(85)91340-1 (not in PDG's average); roots: paper:BURKARD 1985B
+- alpha/A: 0.0004  — Particle Data Group, 2026, S004AL/2026 OUR AVERAGE 0+-4; roots: experiment:FIT
+- beta'/A: -0.0005  — Particle Data Group, 2026, S004BTP/2026 measurement CNTR DANNEBERG 2005  doi:10.1103/PhysRevLett.94.021802; roots: paper:DANNEBERG 2005 
+- beta'/A: 0.017  — Particle Data Group, 2026, S004BTP/2026 measurement CNTR BURKARD 1985B doi:10.1016/0370-2693(85)91340-1; roots: paper:BURKARD 1985B
+- beta'/A: -0.0013000000000000002  — Particle Data Group, 2026, S004BTP/2026 measurement CNTR DANNEBERG 2005  doi:10.1103/PhysRevLett.94.021802 (not in PDG's average); roots: paper:DANNEBERG 2005 
+- beta'/A: 0.0015  — Particle Data Group, 2026, S004BTP/2026 measurement FIT BURKARD 1985B doi:10.1016/0370-2693(85)91340-1 (not in PDG's average); roots: experiment:FIT
+- beta'/A: 0.002382183612624653  — Particle Data Group, 2026, S004BTP/2026 OUR AVERAGE 2+-7; roots: paper:BURKARD 1985B, paper:DANNEBERG 2005 
+- beta/A: 0.0039  — Particle Data Group, 2026, S004BT/2026 measurement FIT BURKARD 1985B doi:10.1016/0370-2693(85)91340-1; roots: experiment:FIT
+- beta/A: 0.002  — Particle Data Group, 2026, S004BT/2026 measurement CNTR BURKARD 1985B doi:10.1016/0370-2693(85)91340-1 (not in PDG's average); roots: paper:BURKARD 1985B
+- beta/A: 0.0039  — Particle Data Group, 2026, S004BT/2026 OUR AVERAGE 4+-6; roots: experiment:FIT
+- decay: mu- --> e- nubar_e nu_mu e+ e-: 3.4e-05  — Particle Data Group, 2026, S004.7/2026 OUR AVERAGE (3.4+-0.4)E-5; roots: PDG
+- decay: mu- --> e- nubar_e nu_mu gamma: 6.03e-08  — Particle Data Group, 2026, S004.2/2026 OUR AVERAGE (6.0+-0.5)E-8; roots: PDG
+- delta PARAMETER: 0.75049  — Particle Data Group, 2026, S004DEL/2026 measurement TWST BAYES 2011  doi:10.1103/PhysRevLett.106.041804; roots: experiment:TWST
+- delta PARAMETER: 0.7486  — Particle Data Group, 2026, S004DEL/2026 measurement SPEC BALKE 1988  doi:10.1103/PhysRevD.37.587; roots: experiment:SPEC
+- delta PARAMETER: 0.752  — Particle Data Group, 2026, S004DEL/2026 measurement ASPK FRYBERGER 1968  doi:10.1103/PhysRev.166.1379 (not in PDG's average); roots: experiment:ASPK
+- delta PARAMETER: 0.782  — Particle Data Group, 2026, S004DEL/2026 measurement  KRUGER 1961  doi: (not in PDG's average); roots: paper:KRUGER 1961 
+- delta PARAMETER: 0.78  — Particle Data Group, 2026, S004DEL/2026 measurement HBC PLANO 1960  doi:10.1103/PhysRev.119.1400 (not in PDG's average); roots: experiment:HBC
+- delta PARAMETER: 0.7504749745192635  — Particle Data Group, 2026, S004DEL/2026 OUR AVERAGE 0.75047+-0.00034; roots: experiment:SPEC, experiment:TWST
 - electric_charge: -1 e — Particle Data Group, 2026, S004/2026 charge; roots: PDG
+- eta PARAMETER: 0.071  — Particle Data Group, 2026, S004ETA/2026 measurement CNTR DANNEBERG 2005  doi:10.1103/PhysRevLett.94.021802; roots: paper:DANNEBERG 2005 
+- eta PARAMETER: 0.011  — Particle Data Group, 2026, S004ETA/2026 measurement CNTR BURKARD 1985B doi:10.1016/0370-2693(85)91340-1; roots: paper:BURKARD 1985B
+- eta PARAMETER: -0.12  — Particle Data Group, 2026, S004ETA/2026 measurement HBC DERENZO 1969  doi:10.1103/PhysRev.181.1854; roots: experiment:HBC
+- eta PARAMETER: -0.0021  — Particle Data Group, 2026, S004ETA/2026 measurement CNTR DANNEBERG 2005  doi:10.1103/PhysRevLett.94.021802 (not in PDG's average); roots: paper:DANNEBERG 2005 
+- eta PARAMETER: -0.012  — Particle Data Group, 2026, S004ETA/2026 measurement CNTR BURKARD 1985B doi:10.1016/0370-2693(85)91340-1 (not in PDG's average); roots: paper:BURKARD 1985B
+- eta PARAMETER: -0.007  — Particle Data Group, 2026, S004ETA/2026 measurement FIT BURKARD 1985B doi:10.1016/0370-2693(85)91340-1 (not in PDG's average); roots: experiment:FIT
+- eta PARAMETER: -0.7  — Particle Data Group, 2026, S004ETA/2026 measurement ASPK FRYBERGER 1968  doi:10.1103/PhysRev.166.1379 (not in PDG's average); roots: experiment:ASPK
+- eta PARAMETER: 0.05662789417316096  — Particle Data Group, 2026, S004ETA/2026 OUR AVERAGE 0.057+-0.034; roots: experiment:HBC, paper:BURKARD 1985B, paper:DANNEBERG 2005 
+- etabar PARAMETER: -0.014  — Particle Data Group, 2026, S004ETB/2026 measurement ELEC EICHENBERGER 1984  doi:10.1016/0375-9474(84)90534-7; roots: experiment:ELEC
+- etabar PARAMETER: 0.09  — Particle Data Group, 2026, S004ETB/2026 measurement CNTR BOGART 1967  doi:10.1103/PhysRev.156.1405; roots: paper:BOGART 1967 
+- etabar PARAMETER: -0.035  — Particle Data Group, 2026, S004ETB/2026 measurement ELEC EICHENBERGER 1984  doi:10.1016/0375-9474(84)90534-7 (not in PDG's average); roots: experiment:ELEC
+- etabar PARAMETER: 0.01641155234657039  — Particle Data Group, 2026, S004ETB/2026 OUR AVERAGE 0.02+-0.08; roots: experiment:ELEC, paper:BOGART 1967 
 - mass: 0.1134289257 u — Particle Data Group, 2026, S004AMU/2026 measurement RVUE MOHR 2025  doi:10.1103/RevModPhys.97.025002 — 2022 CODATA value; roots: CODATA
 - mass: 0.1134289257 u — Particle Data Group, 2026, S004AMU/2026 OUR AVERAGE 0.1134289257+-0.0000000025; roots: CODATA
 - mass: 105.6583755 MeV — Particle Data Group, 2026, S004M/2026 measurement RVUE MOHR 2025  doi:10.1103/RevModPhys.97.025002 — 2022 CODATA value; roots: CODATA
@@ -52,8 +140,50 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - mean_lifetime: 0.0000021972999999999997 s — Particle Data Group, 2026, S004T/2026 measurement CNTR DUCLOS 1973  doi:10.1016/0370-2693(73)90023-3; roots: paper:DUCLOS 1973 
 - mean_lifetime: 0.0000021969802999999996 s — Particle Data Group, 2026, S004T/2026 measurement CNTR WEBBER 2011  doi:10.1103/PhysRevLett.106.041803 (not in PDG's average); roots: paper:WEBBER 2011 
 - mean_lifetime: 0.000002196981148893498 s — Particle Data Group, 2026, S004T/2026 OUR AVERAGE 2.1969811+-0.0000022; roots: paper:BALANDIN 1974 , paper:BARCZYK 2008 , paper:BARDIN 1984 , paper:CHITWOOD 2007 , paper:DUCLOS 1973 , paper:GIOVANETTI 1984 , paper:TISHCHENKO 2013 
+- meanlife(mu+)/meanlife(mu-) MEAN LIFE RATIO: 1.000024  — Particle Data Group, 2026, S004DT/2026 measurement CNTR BARDIN 1984  doi:10.1016/0370-2693(84)91121-3; roots: paper:BARDIN 1984 
+- meanlife(mu+)/meanlife(mu-) MEAN LIFE RATIO: 1.0008  — Particle Data Group, 2026, S004DT/2026 measurement CNTR BAILEY 1979  doi:10.1016/0550-3213(79)90292-X (not in PDG's average); roots: paper:BAILEY 1979 
+- meanlife(mu+)/meanlife(mu-) MEAN LIFE RATIO: 1.0  — Particle Data Group, 2026, S004DT/2026 measurement CNTR MEYER 1963  doi:10.1103/PhysRev.132.2693 (not in PDG's average); roots: paper:MEYER 1963 
+- meanlife(mu+)/meanlife(mu-) MEAN LIFE RATIO: 1.000024  — Particle Data Group, 2026, S004DT/2026 OUR AVERAGE 1.00002+-0.00008; roots: paper:BARDIN 1984 
+- mu/p MAGNETIC MOMENT RATIO: 3.183345142  — Particle Data Group, 2026, S004MPR/2026 measurement RVUE TIESINGA 2021  doi:10.1103/RevModPhys.93.025010 — 2018 CODATA value; roots: CODATA
+- mu/p MAGNETIC MOMENT RATIO: 3.18334513  — Particle Data Group, 2026, S004MPR/2026 measurement CNTR LIU 1999  doi:10.1103/PhysRevLett.82.711 (not in PDG's average); roots: paper:LIU 1999 
+- mu/p MAGNETIC MOMENT RATIO: 3.1833441  — Particle Data Group, 2026, S004MPR/2026 measurement CNTR KLEMPT 1982  doi:10.1103/PhysRevD.25.652 (not in PDG's average); roots: paper:KLEMPT 1982 
+- mu/p MAGNETIC MOMENT RATIO: 3.1833461  — Particle Data Group, 2026, S004MPR/2026 measurement CNTR MARIAM 1982  doi:10.1103/PhysRevLett.49.993 (not in PDG's average); roots: paper:MARIAM 1982 
+- mu/p MAGNETIC MOMENT RATIO: 3.1833448  — Particle Data Group, 2026, S004MPR/2026 measurement CNTR CAMANI 1978  doi:10.1016/0370-2693(78)90717-7 (not in PDG's average); roots: paper:CAMANI 1978 
+- mu/p MAGNETIC MOMENT RATIO: 3.1833403  — Particle Data Group, 2026, S004MPR/2026 measurement CNTR CASPERSON 1977  doi:10.1103/PhysRevLett.38.956 (not in PDG's average); roots: paper:CASPERSON 1977 
+- mu/p MAGNETIC MOMENT RATIO: 3.1833467  — Particle Data Group, 2026, S004MPR/2026 measurement CNTR CROWE 1972  doi:10.1103/PhysRevD.5.2145 (not in PDG's average); roots: paper:CROWE 1972 
+- mu/p MAGNETIC MOMENT RATIO: 3.183345142  — Particle Data Group, 2026, S004MPR/2026 OUR AVERAGE 3.18334514+-0.00000007; roots: CODATA
+- mu_mu/(ehbar/2m_mu)-1 = (g_mu-2)/2: 0.0011659207050000002  — Particle Data Group, 2026, S004MM/2026 measurement MUG2 AGUILLARD 2025  doi:10.1103/7clf-sm2v (not in PDG's average); roots: experiment:MUG2
+- mu_mu/(ehbar/2m_mu)-1 = (g_mu-2)/2: 0.00116591  — Particle Data Group, 2026, S004MM/2026 measurement CNTR BAILEY 1979  doi:10.1016/0550-3213(79)90292-X (not in PDG's average); roots: paper:BAILEY 1979 
+- mu_mu/(ehbar/2m_mu)-1 = (g_mu-2)/2: 0.001165936  — Particle Data Group, 2026, S004MM/2026 measurement CNTR BAILEY 1979  doi:10.1016/0550-3213(79)90292-X (not in PDG's average); roots: paper:BAILEY 1979 
+- mu_mu/(ehbar/2m_mu)-1 = (g_mu-2)/2: 0.0011659230000000001  — Particle Data Group, 2026, S004MM/2026 measurement CNTR BAILEY 1979  doi:10.1016/0550-3213(79)90292-X (not in PDG's average); roots: paper:BAILEY 1979 
+- mu_mu/(ehbar/2m_mu)-1 = (g_mu-2)/2: 0.001162  — Particle Data Group, 2026, S004MM/2026 measurement CNTR CHARPAK 1962  doi:10.1016/0031-9163(62)90263-9 (not in PDG's average); roots: paper:CHARPAK 1962 
+- mu_mu/(ehbar/2m_mu)-1 = (g_mu-2)/2: 0.001165920715  — Particle Data Group, 2026, S004MM/2026 OUR AVERAGE (11.6592072+-0.0000015)E6; roots: PDG
+- rho PARAMETER: 0.74977  — Particle Data Group, 2026, S004RHO/2026 measurement TWST BAYES 2011  doi:10.1103/PhysRevLett.106.041804; roots: experiment:TWST
+- rho PARAMETER: 0.7518  — Particle Data Group, 2026, S004RHO/2026 measurement RVUE DERENZO 1969  doi:10.1103/PhysRev.181.1854; roots: paper:DERENZO 1969 
+- rho PARAMETER: 0.72  — Particle Data Group, 2026, S004RHO/2026 measurement ICAR AMORUSO 2004  doi:10.1140/epjc/s2004-01597-7 (not in PDG's average); roots: experiment:ICAR
+- rho PARAMETER: 0.762  — Particle Data Group, 2026, S004RHO/2026 measurement ASPK FRYBERGER 1968  doi:10.1103/PhysRev.166.1379 (not in PDG's average); roots: experiment:ASPK
+- rho PARAMETER: 0.7497900106923675  — Particle Data Group, 2026, S004RHO/2026 OUR AVERAGE 0.74979+-0.00026; roots: experiment:TWST, paper:DERENZO 1969 
 - spin: 1/2 hbar — Particle Data Group, 2026, S004/2026 J; roots: PDG
-- (+13 superseded or non-counting values that agree, kept in the store)
+- xi * (mu LONGITUDINAL POLARIZATION) * delta / rho: 1.00179  — Particle Data Group, 2026, S004XID/2026 measurement TWST BAYES 2011  doi:10.1103/PhysRevLett.106.041804; roots: experiment:TWST
+- xi * (mu LONGITUDINAL POLARIZATION) * delta / rho: 1.00179  — Particle Data Group, 2026, S004XID/2026 OUR AVERAGE 1.0018+0.0016-0.0007; roots: experiment:TWST
+- xi' = LONGITUDINAL POLARIZATION OF e+: 0.998  — Particle Data Group, 2026, S004PL/2026 measurement CNTR BURKARD 1985  doi:10.1016/0370-2693(85)90178-9; roots: paper:BURKARD 1985 
+- xi' = LONGITUDINAL POLARIZATION OF e+: 0.89  — Particle Data Group, 2026, S004PL/2026 measurement OSPK SCHWARTZ 1967  doi:10.1103/PhysRev.162.1306; roots: experiment:OSPK
+- xi' = LONGITUDINAL POLARIZATION OF e+: 0.94  — Particle Data Group, 2026, S004PL/2026 measurement CNTR BLOOM 1964  doi:10.1016/0031-9163(64)90810-8; roots: paper:BLOOM 1964 
+- xi' = LONGITUDINAL POLARIZATION OF e+: 1.04  — Particle Data Group, 2026, S004PL/2026 measurement CNTR DUCLOS 1964  doi:10.1016/0031-9163(64)90215-X; roots: paper:DUCLOS 1964 
+- xi' = LONGITUDINAL POLARIZATION OF e+: 1.05  — Particle Data Group, 2026, S004PL/2026 measurement CNTR BUHLER 1963  doi:10.1016/0031-9163(63)90074-X; roots: paper:BUHLER 1963 
+- xi' = LONGITUDINAL POLARIZATION OF e+: 0.9981707721776482  — Particle Data Group, 2026, S004PL/2026 OUR AVERAGE 1.00+-0.04; roots: experiment:OSPK, paper:BLOOM 1964 , paper:BUHLER 1963 , paper:BURKARD 1985 , paper:DUCLOS 1964 
+- xi'' PARAMETER: 0.981  — Particle Data Group, 2026, S004XPP/2026 measurement CNTR PRIEELS 2014  doi:10.1103/PhysRevD.90.112003; roots: paper:PRIEELS 2014 
+- xi'' PARAMETER: 0.65  — Particle Data Group, 2026, S004XPP/2026 measurement CNTR BURKARD 1985  doi:10.1016/0370-2693(85)90178-9; roots: paper:BURKARD 1985 
+- xi'' PARAMETER: 0.9758854095446465  — Particle Data Group, 2026, S004XPP/2026 OUR AVERAGE 0.98+-0.04; roots: paper:BURKARD 1985 , paper:PRIEELS 2014 
+- |(xi PARAMETER)*(mu LONGITUDINAL POLARIZATION)|: 1.00084  — Particle Data Group, 2026, S004XI/2026 measurement TWST BUENO 2011  doi:10.1103/PhysRevD.84.032005; roots: experiment:TWST
+- |(xi PARAMETER)*(mu LONGITUDINAL POLARIZATION)|: 1.0027  — Particle Data Group, 2026, S004XI/2026 measurement CNTR BELTRAMI 1987  doi:10.1016/0370-2693(87)90552-1; roots: paper:BELTRAMI 1987 
+- |(xi PARAMETER)*(mu LONGITUDINAL POLARIZATION)|: 1.0013  — Particle Data Group, 2026, S004XI/2026 measurement SPEC IMAZATO 1992  doi:10.1103/PhysRevLett.69.877 (not in PDG's average); roots: experiment:SPEC
+- |(xi PARAMETER)*(mu LONGITUDINAL POLARIZATION)|: 0.975  — Particle Data Group, 2026, S004XI/2026 measurement EMUL AKHMANOV 1968  doi: (not in PDG's average); roots: experiment:EMUL
+- |(xi PARAMETER)*(mu LONGITUDINAL POLARIZATION)|: 0.903  — Particle Data Group, 2026, S004XI/2026 measurement EMUL ALI-ZADE 1961  doi: (not in PDG's average) — superseded by a later result from the same root (kept, not counted); roots: experiment:EMUL (shown, does not count)
+- |(xi PARAMETER)*(mu LONGITUDINAL POLARIZATION)|: 0.93  — Particle Data Group, 2026, S004XI/2026 measurement HBC PLANO 1960  doi:10.1103/PhysRev.119.1400 (not in PDG's average); roots: experiment:HBC
+- |(xi PARAMETER)*(mu LONGITUDINAL POLARIZATION)|: 0.97  — Particle Data Group, 2026, S004XI/2026 measurement CNTR BARDON 1959  doi:10.1103/PhysRevLett.2.56 (not in PDG's average); roots: paper:BARDON 1959 
+- |(xi PARAMETER)*(mu LONGITUDINAL POLARIZATION)|: 1.000865244374813  — Particle Data Group, 2026, S004XI/2026 OUR AVERAGE 1.0009+0.0016-0.0007; roots: experiment:TWST, paper:BELTRAMI 1987 
+- (+52 superseded or non-counting values that agree, kept in the store)
 
 ## Relationships
 
@@ -71,9 +201,10 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 ## What is not known
 
 - internal structure: is there any deeper structure inside this particle? (None has been observed; it is treated as fundamental.) — would be resolved by: evidence of compositeness, such as form factors or excited states
+- mu_mu/(ehbar/2m_mu)-1 = (g_mu-2)/2: S004MM/2026 measurement CNTR CHARPAK 1962  reported 0.001162 , which disagrees with 0.00116592071 ; PDG leaves it out of its average. Why, and who is right? — would be resolved by: the compiler's stated reason, a re-analysis, or new independent measurements
 
 ## How you were built
 
-36 recorded steps. First: 2026-12-20T00:10:01Z by layer0-builder.
+178 recorded steps. First: 2026-12-20T00:19:51Z by layer0-builder.
 
-- layer0-builder: 36 steps
+- layer0-builder: 178 steps

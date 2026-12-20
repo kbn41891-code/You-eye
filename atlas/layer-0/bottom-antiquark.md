@@ -21,10 +21,14 @@ Nothing missing.
 
 Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known.
 
+### Core and measured properties
+
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
 | electric_charge | — | 1/3 e | **Single source** | PDG |  |
 | mass | b-QUARK MASS | 4186 ± 6 MeV | **Verified** | experiment:BaBar, experiment:Belle, experiment:CLEO, experiment:DELPHI, experiment:ZEUS, paper:BAZAVOV 2018 , paper:BERNARDONI 2014 , paper:COLQUHOUN 2015  (+10 more) |  |
+| mass | unspecified mass definition (Wikidata) | — | **Hypothesis** | — |  |
+| mass(b)/mass(s) MASS RATIO | — | 53.88 ± 0.12 | **Partly verified** | paper:BAZAVOV 2018 , paper:CHAKRABORTY 2015  |  |
 | spin | — | 1/2 hbar | **Single source** | PDG |  |
 
 ## Sources behind each value
@@ -49,8 +53,11 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - mass: 4330 MeV — Particle Data Group, 2026, Q005M/2026 measurement LATT DEDIVITIIS 2003  doi:10.1016/j.nuclphysb.2003.10.001 (not in PDG's average); roots: paper:DEDIVITIIS 2003 
 - mass: 4330 MeV — Particle Data Group, 2026, Q005M/2026 measurement CLEO MAHMOOD 2003  doi:10.1103/PhysRevD.67.072001 (not in PDG's average); roots: experiment:CLEO
 - mass: 4186 MeV — Particle Data Group, 2026, Q005M/2026 OUR EVALUATION 4.186+-0.006 (entry shared by particle and antiparticle); roots: experiment:BaBar, experiment:Belle, paper:BAZAVOV 2018 , paper:BERNARDONI 2014 , paper:COLQUHOUN 2015 , paper:COLQUHOUN 2026 , paper:DIMOPOULOS 2012 , paper:HATTON 2021 , paper:LEE 2013O
+- mass(b)/mass(s) MASS RATIO: 53.94  — Particle Data Group, 2026, Q005A00/2026 measurement LATT BAZAVOV 2018  doi:10.1103/PhysRevD.98.054517; roots: paper:BAZAVOV 2018 
+- mass(b)/mass(s) MASS RATIO: 52.55  — Particle Data Group, 2026, Q005A00/2026 measurement LATT CHAKRABORTY 2015  doi:10.1103/PhysRevD.91.054508; roots: paper:CHAKRABORTY 2015 
+- mass(b)/mass(s) MASS RATIO: 53.87683811928053  — Particle Data Group, 2026, Q005A00/2026 OUR AVERAGE 53.88+-0.12 (entry shared by particle and antiparticle); roots: paper:BAZAVOV 2018 , paper:CHAKRABORTY 2015 
 - spin: 1/2 hbar — Particle Data Group, 2026, Q005/2026 J; roots: PDG
-- (+38 superseded or non-counting values that agree, kept in the store)
+- (+41 superseded or non-counting values that agree, kept in the store)
 
 ## Relationships
 
@@ -73,6 +80,6 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-62 recorded steps. First: 2026-12-20T00:10:01Z by layer0-builder.
+68 recorded steps. First: 2026-12-20T00:19:51Z by layer0-builder.
 
-- layer0-builder: 62 steps
+- layer0-builder: 68 steps

@@ -71,7 +71,17 @@ def convert(prop: str, value, unc_minus, unc_plus, unit: str | None):
         return format(v, "f") if abs(v.adjusted()) < 12 else str(v), um, up, canon, ""
     um = unc_minus if unc_minus not in (None, 0, 0.0) else None
     up = unc_plus if unc_plus not in (None, 0, 0.0) else None
-    return repr(value), um, up, unit, (f"unit {unit}" if unit else "")
+    extra = f"unit {unit}" if (unit and canon) else ""  # only a canonical quantity in a foreign unit needs it
+    return repr(value), um, up, unit, extra
+
+
+def limit_text(value: float, display: str | None) -> str:
+    """A limit in PDG's significant digits, from the numeric value (the display text may omit
+    the power of ten, which PDG prints separately)."""
+    import re
+    mant = re.sub(r"[Ee].*$", "", (display or "").lstrip("<> ").replace(" ", ""))
+    digits = len(re.sub(r"^[0.]+", "", mant.replace(".", ""))) or 2
+    return f"{value:.{max(digits, 1) - 1}E}".replace("E+", "E")
 
 
 def exact_text(x: float, denominators=(1, 2, 3)) -> str | None:
@@ -134,6 +144,7 @@ def build(store, raw: Path) -> dict:
 
     # ---- PDG observations ----------------------------------------------------
     pdg_roots: dict[tuple[str, str], list[str]] = {}
+    pdg_limits: set[tuple[str, str]] = set()
     for n, p in parts.items():
         e = eid(n)
         q = exact_text(p["charge"])
@@ -143,9 +154,16 @@ def build(store, raw: Path) -> dict:
             store.observe(e, "spin", str(Fraction(p["quantum_J"])), "pdg-2026", ACTOR, unit="hbar",
                           locator=f"{p['pdgid']} J")
         report["observations"] += 2
-        for kind, prop in (("masses", "mass"), ("widths", "width"), ("lifetimes", "mean_lifetime")):
-            for x in p[kind]:
-                cond_base = "" if len(p[kind]) == 1 and not p["is_quark"] else x["description"]
+        for kind in ("masses", "widths", "lifetimes", "other_properties", "branching_fractions"):
+            fixed = {"masses": "mass", "widths": "width", "lifetimes": "mean_lifetime"}.get(kind)
+            canon_units = [CANON.get(fixed, (x["units"], {}))[0] if x["units"] in CANON.get(fixed, (None, {}))[1]
+                           else x["units"] for x in p.get(kind, [])]
+            for x in p.get(kind, []):
+                prop = fixed or (("decay: " if kind == "branching_fractions" else "") + x["description"].strip())
+                # A definition label is needed only where one quantity has several definitions in the
+                # same unit (quark mass schemes; the top quark's direct, cross-section and pole masses).
+                my_unit = canon_units[p[kind].index(x)]
+                cond_base = x["description"] if fixed and (p["is_quark"] or canon_units.count(my_unit) > 1) else ""
                 shared = " (entry shared by particle and antiparticle)" if p.get("antiparticle") != n else ""
                 # Each experiment's most recent result counts; its earlier results are kept but do not
                 # count (they are superseded by the same root). Combinations and theory never count.
@@ -182,12 +200,20 @@ def build(store, raw: Path) -> dict:
                     if individual and v.get("used_in_average"):
                         roots.extend(r)
                 for sv in x["summary_values"][:1]:
+                    if sv["value"] is None:
+                        continue
                     vk = "upper_limit" if sv["is_upper_limit"] else "lower_limit" if sv["is_lower_limit"] else "value"
                     vt, um, up, unit, xc = convert(prop, sv["value"], sv["error_negative"], sv["error_positive"],
                                                    sv["units"])
+                    if vk != "value" and not xc and unit == (sv["units"] or ""):
+                        vt = limit_text(sv["value"], sv["display_value_text"])
                     cond = " · ".join(c for c in (cond_base, xc) if c)
                     summary_roots = sorted(set(roots)) or ["PDG"]
                     pdg_roots[(n, prop)] = summary_roots
+                    if vk != "value":
+                        pdg_limits.add((n, prop))
+                        if xc:  # unit kept as given
+                            vt = limit_text(sv["value"], sv["display_value_text"])
                     store.observe(e, prop, vt, "pdg-2026", ACTOR, unit=unit, unc_minus=um, unc_plus=up,
                                   value_kind=vk, conditions=cond, roots=summary_roots,
                                   locator=f"{x['pdgid']} {sv['value_type']} {sv['display_value_text']}{shared}")
@@ -212,7 +238,7 @@ def build(store, raw: Path) -> dict:
 
     # ---- Wikidata ------------------------------------------------------------
     if wd:
-        report["observations"] += _wikidata(store, wd, parts, pdg_roots, report)
+        report["observations"] += _wikidata(store, wd, parts, pdg_roots, pdg_limits, report)
 
     # ---- relationships -------------------------------------------------------
     for n, p in parts.items():
@@ -234,7 +260,7 @@ def build(store, raw: Path) -> dict:
                               ACTOR, would_resolve="a measured value from independent experiments", source_id="pdg-2026")
             report["unknowns"] += 1
         for kind, prop in (("masses", "mass"), ("lifetimes", "mean lifetime")):
-            for x in p[kind]:
+            for x in p.get(kind, []):
                 sv = x["summary_values"][0] if x["summary_values"] else None
                 if sv and (sv["is_upper_limit"] or sv["is_lower_limit"]):
                     side = "an upper" if sv["is_upper_limit"] else "a lower"
@@ -264,7 +290,7 @@ def build(store, raw: Path) -> dict:
     return report
 
 
-def _wikidata(store, wd, parts, pdg_roots, report) -> int:
+def _wikidata(store, wd, parts, pdg_roots, pdg_limits, report) -> int:
     """Map Wikidata statements onto Layer 0 entities with the roots of what they cite."""
     count = 0
     label_items = {lbl: [e["item"] for e in es] for lbl, es in wd["items_by_label"].items()}
@@ -304,19 +330,48 @@ def _wikidata(store, wd, parts, pdg_roots, report) -> int:
                 continue
             cited = [r.get("stated_in_label") or r.get("url") or "" for r in s["references"]]
             roots, counts = None, False
+            why = ""
             for c in cited:
-                if "CODATA" in c:
-                    roots, counts = ["CODATA"], True
+                if "CODATA" in c or "physics.nist.gov/cgi-bin/cuu" in c:
+                    roots, counts = ["CODATA"], False
+                    why = "copy of CODATA, which is read directly (the copied edition may be older)"
                 elif "Particle Data Group" in c or "Review of Particle Physics" in c or "pdg.lbl.gov" in c:
-                    roots, counts = pdg_roots.get((n, prop), ["PDG"]), True
+                    roots, counts = pdg_roots.get((n, prop), ["PDG"]), False
+                    why = "copy of PDG, which is read directly (the copied edition may be older)"
+                else:
+                    exps = detectors_named(c)
+                    if len(exps) > 1:
+                        roots, counts = [f"combination:{'+'.join(exps)}"], False
+                    elif exps:
+                        roots, counts = [f"experiment:{exps[0]}"], True
             if roots is None:
                 roots = ["Wikidata (unreferenced)" if not any(cited) else f"cited: {cited[0]}"]
                 counts = bool(any(cited))
+                why = "" if counts else "no reference: origin unknown"
+            if counts and (n, prop) in pdg_limits:
+                counts, why = False, "PDG gives only a limit for this quantity; a point value is not counted"
             store.observe(eid(n), prop, vt, "wikidata", ACTOR, unit=u, unc_minus=um, unc_plus=up, conditions=xc,
                           roots=roots, counts=counts,
-                          locator=f"{s['item']} {s['statement_id']}" + (f" citing {', '.join(c for c in cited if c)}" if any(cited) else " (no reference)"))
+                          locator=f"{s['item']} {s['statement_id']}" + (f" citing {', '.join(c for c in cited if c)}" if any(cited) else " (no reference)")
+                          + (f" — {why}" if why else ""))
             count += 1
     return count
+
+
+DETECTOR_WORDS = ["ATLAS", "CMS", "LHCb", "CDF", "D0", "DØ", "ALEPH", "DELPHI", "L3", "OPAL", "Belle II",
+                  "Belle", "BaBar", "BESIII", "KEDR", "KATRIN", "Borexino"]
+
+
+def detectors_named(text: str) -> list[str]:
+    """Experiments a cited title names (so a paper by an experiment shares that experiment's root)."""
+    import re
+    found = []
+    for w in DETECTOR_WORDS:
+        if re.search(rf"(?<![A-Za-z0-9]){re.escape(w)}(?![A-Za-z0-9])", text):
+            name = "D0" if w == "DØ" else w
+            if not (name == "Belle" and "Belle II" in found) and name not in found:
+                found.append(name)
+    return found
 
 
 def p_is_quark(p) -> bool:

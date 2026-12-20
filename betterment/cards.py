@@ -79,10 +79,14 @@ def card(store, entity_id: str, results=None) -> str:
     missing = [p for p in need if p not in have]
     L += [f"Missing: {', '.join(missing)}" if missing else "Nothing missing.", ""]
 
-    L += ["## Properties", "", STATUS_MEANING, "",
-          "| Property | Conditions | Value | Status | Independent roots that agree | Notes |",
-          "|---|---|---|---|---|---|"]
-    for f in facts:
+    def table(title, rows):
+        L.extend([title, "", "| Property | Conditions | Value | Status | Independent roots that agree | Notes |",
+                  "|---|---|---|---|---|---|"])
+        for f in rows:
+            row(f)
+        L.append("")
+
+    def row(f):
         notes = []
         for d in f.disagreeing:
             notes.append(f"DISAGREES: {d['value']} ({', '.join(d['roots'])}; {d['locator'] or d['source']})")
@@ -92,10 +96,17 @@ def card(store, entity_id: str, results=None) -> str:
             notes.append(f"EXCLUDED BY COMPILER, UNDER INVESTIGATION: {d['value']} ({', '.join(d['roots'])})")
         for n in f.noncounting_conflicts:
             notes.append(f"non-counting source differs: {n['value']} ({n['source']})")
-        val = _fmt(f.value, f.unit, f.sigma) if f.value else "—"
+        val = _fmt(f.value, f.unit, f.sigma) if f.value else (
+            "; ".join(("< " if lim["kind"] == "upper_limit" else "> ") + f"{lim['value']} {lim['unit'] or ''}".strip()
+                      for lim in f.limits[:1]) or "—")
         roots = ", ".join(f.agreeing_roots[:8]) + (f" (+{len(f.agreeing_roots) - 8} more)" if len(f.agreeing_roots) > 8 else "")
         L.append(f"| {f.property} | {f.conditions or '—'} | {val} | **{f.status}** | {roots or '—'} | {'; '.join(notes) or ''} |")
-    L.append("")
+
+    L += ["## Properties", "", STATUS_MEANING, ""]
+    table("### Core and measured properties", [f for f in facts if not f.property.startswith("decay: ")])
+    decays = [f for f in facts if f.property.startswith("decay: ")]
+    if decays:
+        table(f"### Decay modes ({len(decays)}; products are linked once their layer is built)", decays)
 
     L += ["## Sources behind each value", ""]
     from .status import agree as _agree

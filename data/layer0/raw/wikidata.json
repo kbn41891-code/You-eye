@@ -1,0 +1,2107 @@
+{
+ "item_labels": {
+  "Q1029485": "W boson",
+  "Q11776844": "Tau",
+  "Q11905753": "charm antiquark",
+  "Q11905754": "top antiquark",
+  "Q11905755": "strange antiquark",
+  "Q11905758": "bottom antiquark",
+  "Q124066224": "Gluon",
+  "Q135340359": "Positron",
+  "Q135454080": "Positron",
+  "Q136031350": "muon",
+  "Q18481576": "down antiquark",
+  "Q18481607": "up antiquark",
+  "Q18615477": "Higgs Boson",
+  "Q2147400": "muon antineutrino",
+  "Q21614124": "Electron",
+  "Q2172777": "antitau",
+  "Q2174695": "antimuon",
+  "Q2225": "electron",
+  "Q2259051": "tau antineutrino",
+  "Q279735": "muon neutrino",
+  "Q306600": "tau neutrino",
+  "Q3151": "muon",
+  "Q3198": "photon",
+  "Q3229": "positron",
+  "Q3299": "gluon",
+  "Q37052380": "Tau",
+  "Q402": "Higgs boson",
+  "Q488719": "Z boson",
+  "Q619699": "electron neutrino",
+  "Q6732": "up quark",
+  "Q6745": "down quark",
+  "Q6754": "charm quark",
+  "Q6763": "strange quark",
+  "Q6778": "top quark",
+  "Q6786": "bottom quark",
+  "Q7233322": "Positron",
+  "Q728487": "Electron",
+  "Q8200962": "electron antineutrino",
+  "Q87347142": "Higgs Boson"
+ },
+ "items_by_label": {
+  "Higgs boson": [
+   {
+    "description": "elementary particle transmitting the Higgs field giving particles mass",
+    "item": "Q402"
+   },
+   {
+    "description": "1437th strip of the webcomic xkcd",
+    "item": "Q18615477"
+   },
+   {
+    "description": "episode of In Our Time",
+    "item": "Q87347142"
+   }
+  ],
+  "W boson": [
+   {
+    "description": "charged elementary particle that mediate the weak interaction W boson",
+    "item": "Q1029485"
+   }
+  ],
+  "Z boson": [
+   {
+    "description": "electrically neutral elementary particle that mediate the weak interaction Z boson",
+    "item": "Q488719"
+   }
+  ],
+  "antimuon": [
+   {
+    "description": "antiparticle of the muon",
+    "item": "Q2174695"
+   }
+  ],
+  "antitau": [
+   {
+    "description": "antiparticle of the tau lepton",
+    "item": "Q2172777"
+   }
+  ],
+  "bottom antiquark": [
+   {
+    "description": "antiquark of type bottom",
+    "item": "Q11905758"
+   }
+  ],
+  "bottom quark": [
+   {
+    "description": "bottom type of quark",
+    "item": "Q6786"
+   }
+  ],
+  "charm antiquark": [
+   {
+    "description": "charm type of quark",
+    "item": "Q11905753"
+   }
+  ],
+  "charm quark": [
+   {
+    "description": "type of quark",
+    "item": "Q6754"
+   }
+  ],
+  "down antiquark": [
+   {
+    "description": "antiparticle of the down quark",
+    "item": "Q18481576"
+   }
+  ],
+  "down quark": [
+   {
+    "description": "down type of quark",
+    "item": "Q6745"
+   }
+  ],
+  "electron": [
+   {
+    "description": "framework that enables cross-platform desktop applications",
+    "item": "Q21614124"
+   },
+   {
+    "description": "genus of motmots",
+    "item": "Q728487"
+   },
+   {
+    "description": "subatomic particle with negative charge",
+    "item": "Q2225"
+   }
+  ],
+  "electron antineutrino": [
+   {
+    "description": null,
+    "item": "Q8200962"
+   }
+  ],
+  "electron neutrino": [
+   {
+    "description": "neutral subatomic elementary particle of first generation of leptons",
+    "item": "Q619699"
+   }
+  ],
+  "gluon": [
+   {
+    "description": "elementary particle that mediates the strong force",
+    "item": "Q3299"
+   },
+   {
+    "description": "2017 video game",
+    "item": "Q124066224"
+   }
+  ],
+  "muon": [
+   {
+    "description": "elementary subatomic particle with negative electric charge",
+    "item": "Q3151"
+   },
+   {
+    "description": "Meson-compatible build automation system",
+    "item": "Q136031350"
+   }
+  ],
+  "muon antineutrino": [
+   {
+    "description": null,
+    "item": "Q2147400"
+   }
+  ],
+  "muon neutrino": [
+   {
+    "description": "neutral subatomic elementary particle",
+    "item": "Q279735"
+   }
+  ],
+  "photon": [
+   {
+    "description": "elementary particle, the carrier and quantum of electromagnetism",
+    "item": "Q3198"
+   }
+  ],
+  "positron": [
+   {
+    "description": "1983 video game",
+    "item": "Q7233322"
+   },
+   {
+    "description": "subatomic particle with positive charge",
+    "item": "Q3229"
+   },
+   {
+    "description": "2024 video game developed by Retroburn",
+    "item": "Q135454080"
+   },
+   {
+    "description": "IDE for data science",
+    "item": "Q135340359"
+   }
+  ],
+  "strange antiquark": [
+   {
+    "description": "strange type of antiquark",
+    "item": "Q11905755"
+   }
+  ],
+  "strange quark": [
+   {
+    "description": "strange type of quark",
+    "item": "Q6763"
+   }
+  ],
+  "tau": [
+   {
+    "description": "Polish musician and record producer",
+    "item": "Q11776844"
+   },
+   {
+    "description": "family name",
+    "item": "Q37052380"
+   }
+  ],
+  "tau antineutrino": [
+   {
+    "description": "antiparticle of the tau neutrino",
+    "item": "Q2259051"
+   }
+  ],
+  "tau lepton": [],
+  "tau neutrino": [
+   {
+    "description": "neutral subatomic elementary particle",
+    "item": "Q306600"
+   }
+  ],
+  "top antiquark": [
+   {
+    "description": "antiquark of type top",
+    "item": "Q11905754"
+   }
+  ],
+  "top quark": [
+   {
+    "description": "the heaviest of the six known flavors of quarks",
+    "item": "Q6778"
+   }
+  ],
+  "up antiquark": [
+   {
+    "description": "antiparticle of the up quark",
+    "item": "Q18481607"
+   }
+  ],
+  "up quark": [
+   {
+    "description": "up type of quark",
+    "item": "Q6732"
+   }
+  ]
+ },
+ "labels": {
+  "H0": [
+   "Higgs boson"
+  ],
+  "W+": [
+   "W boson"
+  ],
+  "W-": [
+   "W boson"
+  ],
+  "Z0": [
+   "Z boson"
+  ],
+  "b": [
+   "bottom quark"
+  ],
+  "bbar": [
+   "bottom antiquark"
+  ],
+  "c": [
+   "charm quark"
+  ],
+  "cbar": [
+   "charm antiquark"
+  ],
+  "d": [
+   "down quark"
+  ],
+  "dbar": [
+   "down antiquark"
+  ],
+  "e+": [
+   "positron"
+  ],
+  "e-": [
+   "electron"
+  ],
+  "g": [
+   "gluon"
+  ],
+  "gamma": [
+   "photon"
+  ],
+  "mu+": [
+   "antimuon"
+  ],
+  "mu-": [
+   "muon"
+  ],
+  "nu_e": [
+   "electron neutrino"
+  ],
+  "nu_mu": [
+   "muon neutrino"
+  ],
+  "nu_tau": [
+   "tau neutrino"
+  ],
+  "nubar_e": [
+   "electron antineutrino"
+  ],
+  "nubar_mu": [
+   "muon antineutrino"
+  ],
+  "nubar_tau": [
+   "tau antineutrino"
+  ],
+  "s": [
+   "strange quark"
+  ],
+  "sbar": [
+   "strange antiquark"
+  ],
+  "t": [
+   "top quark"
+  ],
+  "tau+": [
+   "antitau"
+  ],
+  "tau-": [
+   "tau",
+   "tau lepton"
+  ],
+  "tbar": [
+   "top antiquark"
+  ],
+  "u": [
+   "up quark"
+  ],
+  "ubar": [
+   "up antiquark"
+  ]
+ },
+ "license": "CC0",
+ "source": "Wikidata",
+ "statements": [
+  {
+   "amount": "+80370000000",
+   "item": "Q1029485",
+   "lower": "+80351000000",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": "Q48653337",
+     "stated_in_label": "Measurement of the W-boson mass in pp collisions at \u221as = 7\u202fTeV with the ATLAS detector",
+     "url": null
+    }
+   ],
+   "statement_id": "Q1029485$6451714e-4b7f-92f1-5883-33e562c9e91e",
+   "unit": "Q108888186",
+   "unit_label": "electronvolt per speed of light squared",
+   "upper": "+80389000000"
+  },
+  {
+   "amount": "+80.379",
+   "item": "Q1029485",
+   "lower": "+80.367",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "https://pdg.lbl.gov/2021/tables/rpp2021-sum-gauge-higgs-bosons.pdf"
+    }
+   ],
+   "statement_id": "Q1029485$44dccda1-4ca5-c642-e8b0-8e2884fee0a8",
+   "unit": "Q108888224",
+   "unit_label": "gigaelectronvolt per speed of light squared",
+   "upper": "+80.391"
+  },
+  {
+   "amount": "+1",
+   "item": "Q1029485",
+   "lower": null,
+   "property": "electric_charge",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q1029485$b9c7601e-4344-9537-8348-89c0ab4a84b0",
+   "unit": "Q2101",
+   "unit_label": "elementary charge",
+   "upper": null
+  },
+  {
+   "amount": "+1",
+   "item": "Q1029485",
+   "lower": null,
+   "property": "spin",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q1029485$F277E6FA-AA65-415D-B750-EF1CB9027118",
+   "unit": "1",
+   "unit_label": "dimensionless",
+   "upper": null
+  },
+  {
+   "amount": "+1.27",
+   "item": "Q11905753",
+   "lower": "+1.25",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "https://pdg.lbl.gov/2019/reviews/rpp2018-rev-quark-masses.pdf"
+    }
+   ],
+   "statement_id": "Q11905753$ac318bc9-4cbc-727d-ac59-007d7d54fed0",
+   "unit": "Q108888224",
+   "unit_label": "gigaelectronvolt per speed of light squared",
+   "upper": "+1.29"
+  },
+  {
+   "amount": "-0.666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666",
+   "item": "Q11905753",
+   "lower": null,
+   "property": "electric_charge",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q11905753$d072543d-4ab6-96c3-2499-759742bc5a0d",
+   "unit": "Q2101",
+   "unit_label": "elementary charge",
+   "upper": null
+  },
+  {
+   "amount": "+0.5",
+   "item": "Q11905753",
+   "lower": null,
+   "property": "spin",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q11905753$f51d4590-4b55-94a7-4f51-7fcb98aac7a4",
+   "unit": "1",
+   "unit_label": "dimensionless",
+   "upper": null
+  },
+  {
+   "amount": "+172.76",
+   "item": "Q11905754",
+   "lower": "+172.46",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "https://pdg.lbl.gov/2019/reviews/rpp2018-rev-quark-masses.pdf"
+    }
+   ],
+   "statement_id": "Q11905754$b5bcdbca-41f1-56f3-b0b6-242bf122bf3f",
+   "unit": "Q108888224",
+   "unit_label": "gigaelectronvolt per speed of light squared",
+   "upper": "+173.06"
+  },
+  {
+   "amount": "-0.666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666",
+   "item": "Q11905754",
+   "lower": null,
+   "property": "electric_charge",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q11905754$bb85ba96-49aa-5890-ec49-b8ca0958cebf",
+   "unit": "Q2101",
+   "unit_label": "elementary charge",
+   "upper": null
+  },
+  {
+   "amount": "+0.5",
+   "item": "Q11905754",
+   "lower": null,
+   "property": "spin",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q11905754$08450263-404a-39b0-4443-11d195d57698",
+   "unit": "1",
+   "unit_label": "dimensionless",
+   "upper": null
+  },
+  {
+   "amount": "+93",
+   "item": "Q11905755",
+   "lower": "+82",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "https://pdg.lbl.gov/2019/reviews/rpp2018-rev-quark-masses.pdf"
+    }
+   ],
+   "statement_id": "Q11905755$df27395a-4740-7241-31b6-22c6ab1b31e5",
+   "unit": "Q108888206",
+   "unit_label": "megaelectronvolt per speed of light squared",
+   "upper": "+104"
+  },
+  {
+   "amount": "+0.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+   "item": "Q11905755",
+   "lower": null,
+   "property": "electric_charge",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q11905755$681b7e43-4cc2-52f8-2459-9ec0c2308f8d",
+   "unit": "Q2101",
+   "unit_label": "elementary charge",
+   "upper": null
+  },
+  {
+   "amount": "+0.5",
+   "item": "Q11905755",
+   "lower": null,
+   "property": "spin",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q11905755$e9ebdf56-42a9-b863-2108-82bae602b873",
+   "unit": "1",
+   "unit_label": "dimensionless",
+   "upper": null
+  },
+  {
+   "amount": "+4.18",
+   "item": "Q11905758",
+   "lower": "+4.15",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "https://pdg.lbl.gov/2019/reviews/rpp2018-rev-quark-masses.pdf"
+    }
+   ],
+   "statement_id": "Q11905758$cba5e114-4f1d-9f84-49af-faf7a92d82a5",
+   "unit": "Q108888224",
+   "unit_label": "gigaelectronvolt per speed of light squared",
+   "upper": "+4.21"
+  },
+  {
+   "amount": "+0.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+   "item": "Q11905758",
+   "lower": null,
+   "property": "electric_charge",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q11905758$f3847b58-418a-4882-967e-0ff77b022dd6",
+   "unit": "Q2101",
+   "unit_label": "elementary charge",
+   "upper": null
+  },
+  {
+   "amount": "+0.5",
+   "item": "Q11905758",
+   "lower": null,
+   "property": "spin",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q11905758$541e4812-4941-db6e-af19-0bf1dbf02fa6",
+   "unit": "1",
+   "unit_label": "dimensionless",
+   "upper": null
+  },
+  {
+   "amount": "+4.67",
+   "item": "Q18481576",
+   "lower": "+4.19",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "https://pdg.lbl.gov/2019/reviews/rpp2018-rev-quark-masses.pdf"
+    }
+   ],
+   "statement_id": "Q18481576$50140b34-4762-878d-c76b-0b71156f0988",
+   "unit": "Q108888206",
+   "unit_label": "megaelectronvolt per speed of light squared",
+   "upper": "+5.15"
+  },
+  {
+   "amount": "+0.33333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+   "item": "Q18481576",
+   "lower": null,
+   "property": "electric_charge",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q18481576$13b8a421-4730-bdee-465a-b04c39a5f387",
+   "unit": "Q2101",
+   "unit_label": "elementary charge",
+   "upper": null
+  },
+  {
+   "amount": "+0.5",
+   "item": "Q18481576",
+   "lower": null,
+   "property": "spin",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q18481576$9e41170d-4794-558f-85c7-a32830d3ce2c",
+   "unit": "1",
+   "unit_label": "dimensionless",
+   "upper": null
+  },
+  {
+   "amount": "+2.16",
+   "item": "Q18481607",
+   "lower": "+1.67",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "https://pdg.lbl.gov/2019/reviews/rpp2018-rev-quark-masses.pdf"
+    }
+   ],
+   "statement_id": "Q18481607$5610c96b-442c-58ab-b8fd-abe9f98daf1c",
+   "unit": "Q108888206",
+   "unit_label": "megaelectronvolt per speed of light squared",
+   "upper": "+2.65"
+  },
+  {
+   "amount": "-0.666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666",
+   "item": "Q18481607",
+   "lower": null,
+   "property": "electric_charge",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q18481607$81664214-4f04-9545-a9ec-260c738b0851",
+   "unit": "Q2101",
+   "unit_label": "elementary charge",
+   "upper": null
+  },
+  {
+   "amount": "+0.5",
+   "item": "Q18481607",
+   "lower": null,
+   "property": "spin",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q18481607$3b21863b-4609-6e38-8468-d062464a71fa",
+   "unit": "1",
+   "unit_label": "dimensionless",
+   "upper": null
+  },
+  {
+   "amount": "+0.5",
+   "item": "Q2147400",
+   "lower": null,
+   "property": "spin",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q2147400$80e81c2a-45da-c477-ab2d-6cb356fb80ab",
+   "unit": "1",
+   "unit_label": "dimensionless",
+   "upper": null
+  },
+  {
+   "amount": "+1776.86",
+   "item": "Q2172777",
+   "lower": "+1776.74",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "https://pdg.lbl.gov/2021/tables/contents_tables.html"
+    }
+   ],
+   "statement_id": "Q2172777$f549281a-49dd-888d-eea9-a62f595208cb",
+   "unit": "Q108888206",
+   "unit_label": "megaelectronvolt per speed of light squared",
+   "upper": "+1776.98"
+  },
+  {
+   "amount": "+1",
+   "item": "Q2172777",
+   "lower": null,
+   "property": "electric_charge",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q2172777$1d5b5e96-46bd-dd7c-31de-4ff5bd48ab5f",
+   "unit": "Q2101",
+   "unit_label": "elementary charge",
+   "upper": null
+  },
+  {
+   "amount": "+0.5",
+   "item": "Q2172777",
+   "lower": null,
+   "property": "spin",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q2172777$d771672b-44fb-4d3a-6a53-27a4b80c5a92",
+   "unit": "1",
+   "unit_label": "dimensionless",
+   "upper": null
+  },
+  {
+   "amount": "+105.6583745",
+   "item": "Q2174695",
+   "lower": "+105.6583721",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "https://pdg.lbl.gov/2021/tables/contents_tables.html"
+    }
+   ],
+   "statement_id": "Q2174695$31c96b35-4e2d-d9ef-cdb2-f7f05d18aa9b",
+   "unit": "Q108888206",
+   "unit_label": "megaelectronvolt per speed of light squared",
+   "upper": "+105.6583769"
+  },
+  {
+   "amount": "+1",
+   "item": "Q2174695",
+   "lower": null,
+   "property": "electric_charge",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q2174695$b718620a-4a94-520d-1262-899282d7c8fb",
+   "unit": "Q2101",
+   "unit_label": "elementary charge",
+   "upper": null
+  },
+  {
+   "amount": "+0.5",
+   "item": "Q2174695",
+   "lower": null,
+   "property": "spin",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q2174695$e9592dbc-49f9-2343-f2b2-efb9311c2b3b",
+   "unit": "1",
+   "unit_label": "dimensionless",
+   "upper": null
+  },
+  {
+   "amount": "+0.00000000000000000000000000000091093837015",
+   "item": "Q2225",
+   "lower": "+0.00000000000000000000000000000091093836987",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "http://physics.nist.gov/cgi-bin/cuu/Value?me"
+    }
+   ],
+   "statement_id": "Q2225$45e73d74-44f3-b546-1faa-b1a59d75e7f7",
+   "unit": "Q11570",
+   "unit_label": "kilogram",
+   "upper": "+0.00000000000000000000000000000091093837043"
+  },
+  {
+   "amount": "+0.000548579909065",
+   "item": "Q2225",
+   "lower": "+0.000548579909049",
+   "property": "mass",
+   "rank": "preferred",
+   "references": [
+    {
+     "stated_in": "Q56810046",
+     "stated_in_label": "Review of Particle Physics",
+     "url": null
+    },
+    {
+     "stated_in": "Q27220826",
+     "stated_in_label": "CODATA recommended values of the fundamental physical constants: 2014",
+     "url": null
+    },
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "https://pdglive.lbl.gov/DataBlock.action?node=S003AMU"
+    }
+   ],
+   "statement_id": "Q2225$9c8e60ab-41a1-0033-d896-0ea37303427b",
+   "unit": "Q483261",
+   "unit_label": "dalton",
+   "upper": "+0.000548579909081"
+  },
+  {
+   "amount": "+0.51099895",
+   "item": "Q2225",
+   "lower": "+0.51099894985",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": "Q56810046",
+     "stated_in_label": "Review of Particle Physics",
+     "url": null
+    },
+    {
+     "stated_in": "Q27220826",
+     "stated_in_label": "CODATA recommended values of the fundamental physical constants: 2014",
+     "url": null
+    },
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "https://pdglive.lbl.gov/DataBlock.action?node=S003M"
+    }
+   ],
+   "statement_id": "Q2225$b123229b-4159-390f-1e16-264eb829cce9",
+   "unit": "Q108888206",
+   "unit_label": "megaelectronvolt per speed of light squared",
+   "upper": "+0.51099895015"
+  },
+  {
+   "amount": "+0.000000000000000000000000000000910938356",
+   "item": "Q2225",
+   "lower": "+0.000000000000000000000000000000910938345",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": "Q27220826",
+     "stated_in_label": "CODATA recommended values of the fundamental physical constants: 2014",
+     "url": null
+    }
+   ],
+   "statement_id": "Q2225$d627092a-40bf-67a4-a7da-3cf0a99247eb",
+   "unit": "Q11570",
+   "unit_label": "kilogram",
+   "upper": "+0.000000000000000000000000000000910938367"
+  },
+  {
+   "amount": "-1",
+   "item": "Q2225",
+   "lower": "-1",
+   "property": "electric_charge",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "https://www.nist.gov/si-redefinition/ampere-introduction"
+    }
+   ],
+   "statement_id": "Q2225$f6f6e26b-4f3e-fb2b-e1d1-64734af0e45c",
+   "unit": "Q2101",
+   "unit_label": "elementary charge",
+   "upper": "-1"
+  },
+  {
+   "amount": "+0.5",
+   "item": "Q2225",
+   "lower": null,
+   "property": "spin",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q2225$9760e517-4f85-d808-50e7-85698fe554bf",
+   "unit": "1",
+   "unit_label": "dimensionless",
+   "upper": null
+  },
+  {
+   "amount": "+0.5",
+   "item": "Q2259051",
+   "lower": null,
+   "property": "spin",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q2259051$124f7fed-45a4-b0af-fc06-e6cc27e71e94",
+   "unit": "1",
+   "unit_label": "dimensionless",
+   "upper": null
+  },
+  {
+   "amount": "+0.28",
+   "item": "Q279735",
+   "lower": null,
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": null
+    }
+   ],
+   "statement_id": "Q279735$4F517C18-A849-4AA5-B5DB-70296B09368E",
+   "unit": "Q108888186",
+   "unit_label": "electronvolt per speed of light squared",
+   "upper": null
+  },
+  {
+   "amount": "+0.5",
+   "item": "Q279735",
+   "lower": null,
+   "property": "spin",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q279735$917d1410-495d-ee9c-f0c9-b07050c7d95d",
+   "unit": "1",
+   "unit_label": "dimensionless",
+   "upper": null
+  },
+  {
+   "amount": "+0.28",
+   "item": "Q306600",
+   "lower": null,
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": null
+    }
+   ],
+   "statement_id": "Q306600$B402A704-E143-43B6-B4DF-0B2B9AE95E85",
+   "unit": "Q108888186",
+   "unit_label": "electronvolt per speed of light squared",
+   "upper": null
+  },
+  {
+   "amount": "+0.5",
+   "item": "Q306600",
+   "lower": null,
+   "property": "spin",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q306600$2a656f63-40d3-7877-f2cd-bc776fc24877",
+   "unit": "1",
+   "unit_label": "dimensionless",
+   "upper": null
+  },
+  {
+   "amount": "+105658371.5",
+   "item": "Q3151",
+   "lower": "+105658368.0",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "http://pdg.lbl.gov/2014/listings/rpp2014-list-muon.pdf"
+    }
+   ],
+   "statement_id": "Q3151$ff6ba8ea-4c8c-2d66-08ec-b2eb1edb7e38",
+   "unit": "Q108888186",
+   "unit_label": "electronvolt per speed of light squared",
+   "upper": "+105658375.0"
+  },
+  {
+   "amount": "+0.1134289267",
+   "item": "Q3151",
+   "lower": "+0.1134289238",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "http://pdg.lbl.gov/2014/listings/rpp2014-list-muon.pdf"
+    }
+   ],
+   "statement_id": "Q3151$9fffd133-4931-53d7-93a3-fe0828a0d4f9",
+   "unit": "Q483261",
+   "unit_label": "dalton",
+   "upper": "+0.1134289296"
+  },
+  {
+   "amount": "+105.6583745",
+   "item": "Q3151",
+   "lower": "+105.6583721",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": "Q56810046",
+     "stated_in_label": "Review of Particle Physics",
+     "url": null
+    }
+   ],
+   "statement_id": "Q3151$1dc22a91-446a-5cb0-e4a2-1aeec278176d",
+   "unit": "Q108888206",
+   "unit_label": "megaelectronvolt per speed of light squared",
+   "upper": "+105.6583769"
+  },
+  {
+   "amount": "+0.1134289257",
+   "item": "Q3151",
+   "lower": "+0.1134289232",
+   "property": "mass",
+   "rank": "preferred",
+   "references": [
+    {
+     "stated_in": "Q56810046",
+     "stated_in_label": "Review of Particle Physics",
+     "url": null
+    }
+   ],
+   "statement_id": "Q3151$588ce612-4a0d-f0a8-47c4-8da8a0144f31",
+   "unit": "Q483261",
+   "unit_label": "dalton",
+   "upper": "+0.1134289282"
+  },
+  {
+   "amount": "-1",
+   "item": "Q3151",
+   "lower": null,
+   "property": "electric_charge",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": null
+    }
+   ],
+   "statement_id": "Q3151$822138AB-57FD-4D78-98EC-7E6D15D856CD",
+   "unit": "Q2101",
+   "unit_label": "elementary charge",
+   "upper": null
+  },
+  {
+   "amount": "+0.5",
+   "item": "Q3151",
+   "lower": null,
+   "property": "spin",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q3151$58d5a1b1-436e-1440-ff41-d6c87abab8fa",
+   "unit": "1",
+   "unit_label": "dimensionless",
+   "upper": null
+  },
+  {
+   "amount": "+0.0000021969811",
+   "item": "Q3151",
+   "lower": "+0.0000021969789",
+   "property": "mean_lifetime",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": "Q56810046",
+     "stated_in_label": "Review of Particle Physics",
+     "url": null
+    }
+   ],
+   "statement_id": "Q3151$93fb1815-4c03-1808-291f-38845ff1e31a",
+   "unit": "Q11574",
+   "unit_label": "second",
+   "upper": "+0.0000021969833"
+  },
+  {
+   "amount": "+0",
+   "item": "Q3198",
+   "lower": null,
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "https://pdg.lbl.gov/2021/tables/rpp2021-sum-gauge-higgs-bosons.pdf"
+    }
+   ],
+   "statement_id": "Q3198$6456b4b5-4120-8cfa-b700-6f8de762f1dc",
+   "unit": "Q108888186",
+   "unit_label": "electronvolt per speed of light squared",
+   "upper": null
+  },
+  {
+   "amount": "+0.000000000000000000001",
+   "item": "Q3198",
+   "lower": null,
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "http://www.lenta.ru/news/2012/10/01/mass/"
+    },
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "http://link.aps.org/doi/10.1103/PhysRevLett.109.131102"
+    }
+   ],
+   "statement_id": "Q3198$2509c3bf-4bca-0a1b-f0c9-fde19844ed05",
+   "unit": "Q108888186",
+   "unit_label": "electronvolt per speed of light squared",
+   "upper": null
+  },
+  {
+   "amount": "+0",
+   "item": "Q3198",
+   "lower": null,
+   "property": "electric_charge",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": null
+    }
+   ],
+   "statement_id": "Q3198$C64A114D-BF9A-4898-94CE-9506EF3F354E",
+   "unit": "Q2101",
+   "unit_label": "elementary charge",
+   "upper": null
+  },
+  {
+   "amount": "+1",
+   "item": "Q3198",
+   "lower": null,
+   "property": "spin",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": null
+    }
+   ],
+   "statement_id": "Q3198$367eef4c-4e13-46d8-5e10-0a98daf60e17",
+   "unit": "1",
+   "unit_label": "dimensionless",
+   "upper": null
+  },
+  {
+   "amount": "+1",
+   "item": "Q3198",
+   "lower": null,
+   "property": "mean_lifetime",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": null
+    }
+   ],
+   "statement_id": "Q3198$2d505e1c-4f1d-49fc-2ba4-43a22505ffd8",
+   "unit": "Q205",
+   "unit_label": "infinity",
+   "upper": null
+  },
+  {
+   "amount": "+0.5109989461",
+   "item": "Q3229",
+   "lower": "+0.5109989430",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "https://pdg.lbl.gov/2021/tables/contents_tables.html"
+    }
+   ],
+   "statement_id": "Q3229$b1be1276-4ef6-9fc4-f790-06a6b30ad7fc",
+   "unit": "Q108888206",
+   "unit_label": "megaelectronvolt per speed of light squared",
+   "upper": "+0.5109989492"
+  },
+  {
+   "amount": "+1",
+   "item": "Q3229",
+   "lower": null,
+   "property": "electric_charge",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": null
+    }
+   ],
+   "statement_id": "Q3229$50E201DC-1534-4D8F-85C8-1C01C404464B",
+   "unit": "Q2101",
+   "unit_label": "elementary charge",
+   "upper": null
+  },
+  {
+   "amount": "+0.5",
+   "item": "Q3229",
+   "lower": null,
+   "property": "spin",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q3229$7eafba1e-4523-cf19-37d9-a192c6433779",
+   "unit": "1",
+   "unit_label": "dimensionless",
+   "upper": null
+  },
+  {
+   "amount": "+0",
+   "item": "Q3299",
+   "lower": null,
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": "Q56810046",
+     "stated_in_label": "Review of Particle Physics",
+     "url": null
+    }
+   ],
+   "statement_id": "Q3299$66d5c371-4ae2-11ea-a68c-4273cbc0aa6a",
+   "unit": "Q108888186",
+   "unit_label": "electronvolt per speed of light squared",
+   "upper": null
+  },
+  {
+   "amount": "+0",
+   "item": "Q3299",
+   "lower": null,
+   "property": "electric_charge",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": null
+    }
+   ],
+   "statement_id": "Q3299$68B41B1F-6202-4450-A3FA-A0009F128A67",
+   "unit": "Q2101",
+   "unit_label": "elementary charge",
+   "upper": null
+  },
+  {
+   "amount": "+1",
+   "item": "Q3299",
+   "lower": null,
+   "property": "spin",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q3299$a05e8829-418f-10ad-1fb9-3e7fd1c9c23e",
+   "unit": "1",
+   "unit_label": "dimensionless",
+   "upper": null
+  },
+  {
+   "amount": "+125.26",
+   "item": "Q402",
+   "lower": "+125.05",
+   "property": "mass",
+   "rank": "preferred",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "http://old.elementy.ru/LHC/novosti_BAK/433070/ATLAS_i_CMS_vnov_vzvesili_bozon_Khiggsa"
+    }
+   ],
+   "statement_id": "Q402$8e4fabb3-4a91-58cc-04c0-96c1f1ee0b8c",
+   "unit": "Q108888224",
+   "unit_label": "gigaelectronvolt per speed of light squared",
+   "upper": "+125.47"
+  },
+  {
+   "amount": "+125.26",
+   "item": "Q402",
+   "lower": "+124.98",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "http://old.elementy.ru/LHC/novosti_BAK/432973/Khiggsovskiy_bozon_vyglyadit_standartnym_v_dannykh_2016_goda/t5271853/Khiggsovskiy_bozon"
+    }
+   ],
+   "statement_id": "Q402$8408eb64-4c2f-1244-39d7-ba6bdfad5965",
+   "unit": "Q108888224",
+   "unit_label": "gigaelectronvolt per speed of light squared",
+   "upper": "+125.54"
+  },
+  {
+   "amount": "+124.98",
+   "item": "Q402",
+   "lower": "+124.70",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "http://old.elementy.ru/LHC/novosti_BAK/433070/ATLAS_i_CMS_vnov_vzvesili_bozon_Khiggsa"
+    }
+   ],
+   "statement_id": "Q402$42bef249-4d08-5d49-bba9-8234e74804c5",
+   "unit": "Q108888224",
+   "unit_label": "gigaelectronvolt per speed of light squared",
+   "upper": "+125.26"
+  },
+  {
+   "amount": "+125.09",
+   "item": "Q402",
+   "lower": "+124.85",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "http://www.popmech.ru/physics/56480-evropeyskie-fiziki-utochnili-massu-bozona-khiggsa/"
+    },
+    {
+     "stated_in": "Q21558717",
+     "stated_in_label": "Combined Measurement of the Higgs Boson Mass in p p Collisions at \u221as=7 and 8\u00a0TeV with the ATLAS and CMS Experiments",
+     "url": null
+    }
+   ],
+   "statement_id": "Q402$64c1ce9c-436c-2683-d83a-54e7f79d383f",
+   "unit": "Q108888224",
+   "unit_label": "gigaelectronvolt per speed of light squared",
+   "upper": "+125.33"
+  },
+  {
+   "amount": "+125.5",
+   "item": "Q402",
+   "lower": "+125.0",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": null
+    }
+   ],
+   "statement_id": "Q402$3ad12478-4594-c32b-44a3-b5b38c604fda",
+   "unit": "Q108888224",
+   "unit_label": "gigaelectronvolt per speed of light squared",
+   "upper": "+126.0"
+  },
+  {
+   "amount": "+120",
+   "item": "Q402",
+   "lower": "+110",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": null
+    }
+   ],
+   "statement_id": "Q402$fcbe8032-4903-9430-785c-3f6993dade4a",
+   "unit": "Q108888224",
+   "unit_label": "gigaelectronvolt per speed of light squared",
+   "upper": "+130"
+  },
+  {
+   "amount": "+127",
+   "item": "Q402",
+   "lower": "+120",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": null
+    }
+   ],
+   "statement_id": "Q402$eeb88a30-425d-ae4c-1589-953e084ed719",
+   "unit": "Q108888224",
+   "unit_label": "gigaelectronvolt per speed of light squared",
+   "upper": "+134"
+  },
+  {
+   "amount": "+121",
+   "item": "Q402",
+   "lower": "+115",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": null
+    }
+   ],
+   "statement_id": "Q402$742e4b5b-4cc7-f7c2-e12f-bc3687dfa497",
+   "unit": "Q108888224",
+   "unit_label": "gigaelectronvolt per speed of light squared",
+   "upper": "+127"
+  },
+  {
+   "amount": "+127.5",
+   "item": "Q402",
+   "lower": "+114.0",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": null
+    }
+   ],
+   "statement_id": "Q402$47ff17f5-44f0-4540-60df-f01fe1ca4d6d",
+   "unit": "Q108888224",
+   "unit_label": "gigaelectronvolt per speed of light squared",
+   "upper": "+141.0"
+  },
+  {
+   "amount": "+140",
+   "item": "Q402",
+   "lower": "+130",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": null
+    }
+   ],
+   "statement_id": "Q402$e1a246f5-4bb1-8947-75a5-aec57fbfee49",
+   "unit": "Q108888224",
+   "unit_label": "gigaelectronvolt per speed of light squared",
+   "upper": "+150"
+  },
+  {
+   "amount": "+118",
+   "item": "Q402",
+   "lower": "+116",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": null
+    }
+   ],
+   "statement_id": "Q402$0e9d6256-4dcf-8d88-85d6-3ca8962fb7cd",
+   "unit": "Q108888224",
+   "unit_label": "gigaelectronvolt per speed of light squared",
+   "upper": "+120"
+  },
+  {
+   "amount": "+251",
+   "item": "Q402",
+   "lower": null,
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": null
+    }
+   ],
+   "statement_id": "Q402$f9976ff2-4353-f8da-028f-f1e3b8383f38",
+   "unit": "Q108888224",
+   "unit_label": "gigaelectronvolt per speed of light squared",
+   "upper": null
+  },
+  {
+   "amount": "+52",
+   "item": "Q402",
+   "lower": null,
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": null
+    }
+   ],
+   "statement_id": "Q402$5120507e-45c0-5c4c-cfff-95447f51de7e",
+   "unit": "Q108888224",
+   "unit_label": "gigaelectronvolt per speed of light squared",
+   "upper": null
+  },
+  {
+   "amount": "+124.97",
+   "item": "Q402",
+   "lower": "+124.73",
+   "property": "mass",
+   "rank": "preferred",
+   "references": [
+    {
+     "stated_in": "Q56906538",
+     "stated_in_label": "Measurement of the Higgs boson mass in the H \u2192 ZZ* \u2192 4\u2113 and H \u2192 \u03b3\u03b3 channels with \u221as = 13 TeV pp collisions using the ATLAS detector",
+     "url": null
+    }
+   ],
+   "statement_id": "Q402$9bf866c1-450d-772d-b3e7-4dacc2036750",
+   "unit": "Q108888224",
+   "unit_label": "gigaelectronvolt per speed of light squared",
+   "upper": "+125.21"
+  },
+  {
+   "amount": "+125.10",
+   "item": "Q402",
+   "lower": "+124.96",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "https://pdg.lbl.gov/2021/tables/rpp2021-sum-gauge-higgs-bosons.pdf"
+    }
+   ],
+   "statement_id": "Q402$db8452e1-4b22-1277-bc6b-fffd816fdef1",
+   "unit": "Q108888224",
+   "unit_label": "gigaelectronvolt per speed of light squared",
+   "upper": "+125.24"
+  },
+  {
+   "amount": "+125.36",
+   "item": "Q402",
+   "lower": "+124.95",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": "Q27349821",
+     "stated_in_label": "Measurement of the Higgs boson mass from the H \u2192 \u03b3 \u03b3 and H \u2192 Z Z * \u2192 4 \u2113 channels in p p collisions at center-of-mass energies of 7 and 8 TeV with the ATLAS detector",
+     "url": "https://journals.aps.org/prd/abstract/10.1103/PhysRevD.90.052004"
+    }
+   ],
+   "statement_id": "Q402$a6ef2958-402a-247d-3196-46b8388a40ce",
+   "unit": "Q108888224",
+   "unit_label": "gigaelectronvolt per speed of light squared",
+   "upper": "+125.77"
+  },
+  {
+   "amount": "+125.5",
+   "item": "Q402",
+   "lower": "+124.9",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": "Q56829705",
+     "stated_in_label": "Measurements of Higgs boson production and couplings in diboson final states with the ATLAS detector at the LHC",
+     "url": "https://www.sciencedirect.com/science/article/pii/S0370269313006369"
+    }
+   ],
+   "statement_id": "Q402$b7faf29d-4729-fb61-5161-79525d419d2b",
+   "unit": "Q108888224",
+   "unit_label": "gigaelectronvolt per speed of light squared",
+   "upper": "+126.1"
+  },
+  {
+   "amount": "+126.8",
+   "item": "Q402",
+   "lower": "+126.1",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": "Q56829705",
+     "stated_in_label": "Measurements of Higgs boson production and couplings in diboson final states with the ATLAS detector at the LHC",
+     "url": "https://www.sciencedirect.com/science/article/pii/S0370269313006369"
+    }
+   ],
+   "statement_id": "Q402$6c88839c-479b-d177-1721-4831b54e682d",
+   "unit": "Q108888224",
+   "unit_label": "gigaelectronvolt per speed of light squared",
+   "upper": "+127.5"
+  },
+  {
+   "amount": "+124.3",
+   "item": "Q402",
+   "lower": "+123.5",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": "Q56829705",
+     "stated_in_label": "Measurements of Higgs boson production and couplings in diboson final states with the ATLAS detector at the LHC",
+     "url": "https://www.sciencedirect.com/science/article/pii/S0370269313006369"
+    }
+   ],
+   "statement_id": "Q402$de7bb4e2-4397-06d7-5a78-bef35cc96008",
+   "unit": "Q108888224",
+   "unit_label": "gigaelectronvolt per speed of light squared",
+   "upper": "+125.1"
+  },
+  {
+   "amount": "+125.11",
+   "item": "Q402",
+   "lower": "+125.00",
+   "property": "mass",
+   "rank": "preferred",
+   "references": [
+    {
+     "stated_in": "Q124252479",
+     "stated_in_label": "Combined Measurement of the Higgs Boson Mass from the H \u2192 \u03b3 \u03b3 and H \u2192 Z Z * \u2192 4 \u2113 Decay Channels with the ATLAS Detector Using s = 7 , 8, and 13 TeV p p Collision Data",
+     "url": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.131.251802"
+    }
+   ],
+   "statement_id": "Q402$f389cd96-4875-0116-1a54-b2a1867147b5",
+   "unit": "Q108888224",
+   "unit_label": "gigaelectronvolt per speed of light squared",
+   "upper": "+125.22"
+  },
+  {
+   "amount": "+124.99",
+   "item": "Q402",
+   "lower": "+124.81",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "https://www.sciencedirect.com/science/article/pii/S0370269323002149"
+    }
+   ],
+   "statement_id": "Q402$ca12319a-4937-d560-b13d-c477b8bcf0b5",
+   "unit": "Q108888224",
+   "unit_label": "gigaelectronvolt per speed of light squared",
+   "upper": "+125.17"
+  },
+  {
+   "amount": "+124.94",
+   "item": "Q402",
+   "lower": "+124.77",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "https://www.sciencedirect.com/science/article/pii/S0370269323002149"
+    }
+   ],
+   "statement_id": "Q402$122ff0e9-4bed-a382-326b-472e54f701f8",
+   "unit": "Q108888224",
+   "unit_label": "gigaelectronvolt per speed of light squared",
+   "upper": "+125.11"
+  },
+  {
+   "amount": "+0",
+   "item": "Q402",
+   "lower": null,
+   "property": "electric_charge",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": null
+    }
+   ],
+   "statement_id": "Q402$218BC5B2-4F74-4C8E-AC9C-CCAE7B97DF6F",
+   "unit": "Q2101",
+   "unit_label": "elementary charge",
+   "upper": null
+  },
+  {
+   "amount": "+0",
+   "item": "Q402",
+   "lower": null,
+   "property": "spin",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "http://home.web.cern.ch/about/updates/2013/03/new-results-indicate-new-particle-higgs-boson"
+    },
+    {
+     "stated_in": "Q56750724",
+     "stated_in_label": "Evidence for the spin-0 nature of the Higgs boson using ATLAS data",
+     "url": null
+    },
+    {
+     "stated_in": "Q27336098",
+     "stated_in_label": "Study of the Mass and Spin-Parity of the Higgs Boson Candidate via Its Decays to Z Boson Pairs",
+     "url": null
+    },
+    {
+     "stated_in": "Q56669014",
+     "stated_in_label": "Measurement of the properties of a Higgs boson in the four-lepton final state",
+     "url": null
+    }
+   ],
+   "statement_id": "Q402$4bbdeed9-4102-e4a6-8ec6-b895ac51e855",
+   "unit": "1",
+   "unit_label": "dimensionless",
+   "upper": null
+  },
+  {
+   "amount": "+0.000156",
+   "item": "Q402",
+   "lower": null,
+   "property": "mean_lifetime",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": null
+    }
+   ],
+   "statement_id": "Q402$26cf3193-4d43-dfa7-7ec8-38c5610466f8",
+   "unit": "Q2483628",
+   "unit_label": "attosecond",
+   "upper": null
+  },
+  {
+   "amount": "+0.000010",
+   "item": "Q402",
+   "lower": null,
+   "property": "mean_lifetime",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": null
+    }
+   ],
+   "statement_id": "Q402$c130f830-4414-3667-8dcb-f57d764e6e57",
+   "unit": "Q2483628",
+   "unit_label": "attosecond",
+   "upper": null
+  },
+  {
+   "amount": "+91.1876",
+   "item": "Q488719",
+   "lower": "+91.1855",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "https://pdg.lbl.gov/2021/tables/rpp2021-sum-gauge-higgs-bosons.pdf"
+    }
+   ],
+   "statement_id": "Q488719$e7bc2947-4770-fb66-31d7-3a733bf00fb2",
+   "unit": "Q108888224",
+   "unit_label": "gigaelectronvolt per speed of light squared",
+   "upper": "+91.1897"
+  },
+  {
+   "amount": "+0",
+   "item": "Q488719",
+   "lower": null,
+   "property": "electric_charge",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": null
+    }
+   ],
+   "statement_id": "Q488719$E6631FCF-5C7A-462D-9DA4-76C000909AA6",
+   "unit": "Q2101",
+   "unit_label": "elementary charge",
+   "upper": null
+  },
+  {
+   "amount": "+1",
+   "item": "Q488719",
+   "lower": null,
+   "property": "spin",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q488719$673d75eb-4fd0-a7fe-bd59-3a9358beece8",
+   "unit": "1",
+   "unit_label": "dimensionless",
+   "upper": null
+  },
+  {
+   "amount": "+0.28",
+   "item": "Q619699",
+   "lower": null,
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": null
+    }
+   ],
+   "statement_id": "Q619699$59a906e8-439c-98c6-2a7a-b08d8db44180",
+   "unit": "Q108888186",
+   "unit_label": "electronvolt per speed of light squared",
+   "upper": null
+  },
+  {
+   "amount": "+0.5",
+   "item": "Q619699",
+   "lower": null,
+   "property": "spin",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q619699$f99371e3-4619-89ba-e0b0-1916d9fc837a",
+   "unit": "1",
+   "unit_label": "dimensionless",
+   "upper": null
+  },
+  {
+   "amount": "+2.16",
+   "item": "Q6732",
+   "lower": "+2.09",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "https://pdglive.lbl.gov/DataBlock.action?node=Q123UM"
+    }
+   ],
+   "statement_id": "Q6732$2e93233c-497e-18a8-8f7a-cecfdf65d4a1",
+   "unit": "Q108888206",
+   "unit_label": "megaelectronvolt per speed of light squared",
+   "upper": "+2.23"
+  },
+  {
+   "amount": "+0.6666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666",
+   "item": "Q6732",
+   "lower": null,
+   "property": "electric_charge",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q6732$929813a7-45c2-56ff-8f40-e6537d137d5e",
+   "unit": "Q2101",
+   "unit_label": "elementary charge",
+   "upper": null
+  },
+  {
+   "amount": "+0.5",
+   "item": "Q6732",
+   "lower": null,
+   "property": "spin",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q6732$8f04e993-4eff-6fb4-ea21-b86249bbe942",
+   "unit": "1",
+   "unit_label": "dimensionless",
+   "upper": null
+  },
+  {
+   "amount": "+4.70",
+   "item": "Q6745",
+   "lower": "+4.63",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "https://pdglive.lbl.gov/DataBlock.action?node=Q123DM"
+    }
+   ],
+   "statement_id": "Q6745$0cc7bfe6-462b-ca0a-2e75-199131d139d2",
+   "unit": "Q108888206",
+   "unit_label": "megaelectronvolt per speed of light squared",
+   "upper": "+4.77"
+  },
+  {
+   "amount": "-0.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+   "item": "Q6745",
+   "lower": null,
+   "property": "electric_charge",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q6745$4be3ae19-46fe-7deb-937e-c1ac76efb725",
+   "unit": "Q2101",
+   "unit_label": "elementary charge",
+   "upper": null
+  },
+  {
+   "amount": "+0.5",
+   "item": "Q6745",
+   "lower": null,
+   "property": "spin",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q6745$af3e1306-48da-6926-57df-04feac0808b1",
+   "unit": "1",
+   "unit_label": "dimensionless",
+   "upper": null
+  },
+  {
+   "amount": "+1.2730",
+   "item": "Q6754",
+   "lower": "+1.2684",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "https://pdglive.lbl.gov/DataBlock.action?node=Q004M"
+    }
+   ],
+   "statement_id": "Q6754$38f66115-4ff4-fa7c-bbb3-abe7f310662c",
+   "unit": "Q108888224",
+   "unit_label": "gigaelectronvolt per speed of light squared",
+   "upper": "+1.2776"
+  },
+  {
+   "amount": "+0.5",
+   "item": "Q6754",
+   "lower": null,
+   "property": "spin",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q6754$a9be9d9c-41ee-a45a-f23a-b9f222d1d59b",
+   "unit": "1",
+   "unit_label": "dimensionless",
+   "upper": null
+  },
+  {
+   "amount": "+93.5",
+   "item": "Q6763",
+   "lower": "+92.7",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "https://pdglive.lbl.gov/DataBlock.action?node=Q123SM"
+    }
+   ],
+   "statement_id": "Q6763$25863766-496b-ac84-bb6f-ef8a02f66aa4",
+   "unit": "Q108888206",
+   "unit_label": "megaelectronvolt per speed of light squared",
+   "upper": "+94.3"
+  },
+  {
+   "amount": "-0.333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+   "item": "Q6763",
+   "lower": null,
+   "property": "electric_charge",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q6763$ae5bb680-4a23-d77c-b86c-3284d6590fff",
+   "unit": "Q2101",
+   "unit_label": "elementary charge",
+   "upper": null
+  },
+  {
+   "amount": "+0.5",
+   "item": "Q6763",
+   "lower": null,
+   "property": "spin",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q6763$66717e0d-4866-976b-0c52-343e52620d92",
+   "unit": "1",
+   "unit_label": "dimensionless",
+   "upper": null
+  },
+  {
+   "amount": "+172.57",
+   "item": "Q6778",
+   "lower": "+172.28",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "https://pdglive.lbl.gov/DataBlock.action?node=Q007TP"
+    }
+   ],
+   "statement_id": "Q6778$c10cb2c0-488a-9eec-cb5e-83f8c7f8729f",
+   "unit": "Q108888224",
+   "unit_label": "gigaelectronvolt per speed of light squared",
+   "upper": "+172.86"
+  },
+  {
+   "amount": "+0.66666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666",
+   "item": "Q6778",
+   "lower": null,
+   "property": "electric_charge",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q6778$1d4b2a29-444c-9b37-2550-e8bab449e57b",
+   "unit": "Q2101",
+   "unit_label": "elementary charge",
+   "upper": null
+  },
+  {
+   "amount": "+0.5",
+   "item": "Q6778",
+   "lower": null,
+   "property": "spin",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q6778$ef4dba9a-49c1-5413-4d62-ab21f3c5c083",
+   "unit": "1",
+   "unit_label": "dimensionless",
+   "upper": null
+  },
+  {
+   "amount": "+4.183",
+   "item": "Q6786",
+   "lower": "+4.176",
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": "https://pdglive.lbl.gov/DataBlock.action?node=Q005M"
+    }
+   ],
+   "statement_id": "Q6786$c9ebb521-4c77-df55-9d79-85ae7ec5d419",
+   "unit": "Q108888224",
+   "unit_label": "gigaelectronvolt per speed of light squared",
+   "upper": "+4.190"
+  },
+  {
+   "amount": "-0.333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+   "item": "Q6786",
+   "lower": null,
+   "property": "electric_charge",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q6786$f34668be-4862-b736-c3ea-f4d87948d534",
+   "unit": "Q2101",
+   "unit_label": "elementary charge",
+   "upper": null
+  },
+  {
+   "amount": "+0.5",
+   "item": "Q6786",
+   "lower": null,
+   "property": "spin",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q6786$af2fb8a3-4e0b-287a-6314-0d09c126cf63",
+   "unit": "1",
+   "unit_label": "dimensionless",
+   "upper": null
+  },
+  {
+   "amount": "+0.28",
+   "item": "Q8200962",
+   "lower": null,
+   "property": "mass",
+   "rank": "normal",
+   "references": [
+    {
+     "stated_in": null,
+     "stated_in_label": null,
+     "url": null
+    }
+   ],
+   "statement_id": "Q8200962$B2575D58-6035-4E91-96B6-D9BCF04022B6",
+   "unit": "Q108888186",
+   "unit_label": "electronvolt per speed of light squared",
+   "upper": null
+  },
+  {
+   "amount": "+0.5",
+   "item": "Q8200962",
+   "lower": null,
+   "property": "spin",
+   "rank": "normal",
+   "references": [],
+   "statement_id": "Q8200962$DDD2DB4C-1DC6-4EBD-8394-94AAC64A0B88",
+   "unit": "1",
+   "unit_label": "dimensionless",
+   "upper": null
+  }
+ ],
+ "url": "https://www.wikidata.org/w/api.php"
+}

@@ -21,16 +21,128 @@ Nothing missing.
 
 Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known.
 
+### Core and measured properties
+
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
+| Combined final state | — | 1.035 ± 0.039 | **Verified** | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
+| Fermion coupling (kappa_F) | — | 0.939 ± 0.047 | **Partly verified** | experiment:ATLAS, experiment:CMS |  |
+| Gauge boson coupling (kappa_V) | — | 1.023 ± 0.026 | **Partly verified** | experiment:ATLAS, experiment:CMS |  |
+| H H H production | — | < 7.60E02 | **Bound only** | — | upper limit: 7.60E02  (pdg-2026) |
+| H H production | — | < 2.4E00 | **Bound only** | — | upper limit: 2.4E00  (pdg-2026) |
+| H production cross section in p p collisions at sqrt(s) = 13 TeV | — | 56.8 ± 3.5 pb | **Partly verified** | experiment:ATLAS, experiment:CMS |  |
+| H production cross section in p p collisions at sqrt(s) = 13.6 TeV | — | 58.2 ± 8.7 pb | **Single source** | experiment:ATLAS |  |
+| Higgs trilinear self coupling modifier kappa_lambda | — | 3.8 ± 3.6 | **Single source** | experiment:ATLAS |  |
+| Higgs-gauge boson quartic coupling modifier kappa_2V | — | 1.02 ± 0.23 | **Single source** | experiment:ATLAS |  |
+| W W* final state | — | 0.997 ± 0.08 | **Verified** | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
+| Z Z* final state | — | 1.024 ± 0.077 | **Partly verified** | experiment:ATLAS, experiment:CMS |  |
+| Z gamma final state | — | 2.2 ± 0.7 | **Partly verified** | PDG, experiment:CMS |  |
+| b bbar H production | — | < 3.7E00 | **Bound only** | — | upper limit: 3.7E00  (pdg-2026) |
+| b bbar final state | — | 0.94 ± 0.11 | **Verified** | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
+| c cbar final state | — | -0.5 ± 3.5 | **Partly verified** | experiment:ATLAS, experiment:CMS |  |
 | electric_charge | — | 0 e | **Single source** | PDG |  |
-| mass | — | 125100 ± 110 MeV | **Partly verified** | experiment:ATLAS, experiment:CMS |  |
-| spin | — | 0 hbar | **Single source** | PDG |  |
+| gamma gamma final state | — | 1.097 ± 0.063 | **Verified** | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
+| gamma* gamma final state | — | 1.5 ± 0.54 | **Single source** | experiment:ATLAS |  |
+| mass | — | 125110 ± 110 MeV | **Verified** | cited: http://old.elementy.ru/LHC/novosti_BAK/432973/Khiggsovskiy_bozon_vyglyadit_standartnym_v_dannykh_2016_goda/t5271853/Khiggsovskiy_bozon, cited: https://www.sciencedirect.com/science/article/pii/S0370269323002149, experiment:ATLAS, experiment:CMS | non-counting source differs: 118000 (wikidata); non-counting source differs: 251000 (wikidata); non-counting source differs: 52000 (wikidata) |
+| mu+ mu- final state | — | 1.31 ± 0.3 | **Partly verified** | experiment:ATLAS, experiment:CMS |  |
+| spin | — | 0 hbar | **Partly verified** | PDG, experiment:ATLAS |  |
+| t H production | — | 7.1 ± 2.5 | **Partly verified** | experiment:ATLAS, experiment:CMS |  |
+| t tbar H production | — | 0.91 ± 0.2 | **Verified** | experiment:ATLAS, experiment:CDF, experiment:CMS |  |
+| tau+ tau- final state | — | 0.912 ± 0.089 | **Verified** | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
 | width | — | 3.0 ± 1.5 MeV | **Partly verified** | experiment:ATLAS, experiment:CMS |  |
+
+### Decay modes (32; products are linked once their layer is built)
+
+| Property | Conditions | Value | Status | Independent roots that agree | Notes |
+|---|---|---|---|---|---|
+| decay: H --> D^* gamma | — | < 1.0E-03 | **Bound only** | — | upper limit: 1.0E-03  (pdg-2026) |
+| decay: H --> J/psi J/psi | — | < 3.8E-04 | **Bound only** | — | upper limit: 3.8E-04  (pdg-2026) |
+| decay: H --> J/psi gamma | — | < 2.0E-04 | **Bound only** | — | upper limit: 2.0E-04  (pdg-2026) |
+| decay: H --> K^*(892) gamma | — | < 2.2E-04 | **Bound only** | — | upper limit: 2.2E-04  (pdg-2026) |
+| decay: H --> Upsilon(1S) Upsilon(1S) | — | < 1.7E-03 | **Bound only** | — | upper limit: 1.7E-03  (pdg-2026) |
+| decay: H --> Upsilon(1S) gamma | — | < 2.5E-04 | **Bound only** | — | upper limit: 2.5E-04  (pdg-2026) |
+| decay: H --> Upsilon(2S) gamma | — | < 4.2E-04 | **Bound only** | — | upper limit: 4.2E-04  (pdg-2026) |
+| decay: H --> Upsilon(3S) gamma | — | < 3.4E-04 | **Bound only** | — | upper limit: 3.4E-04  (pdg-2026) |
+| decay: H --> Upsilon(nS) Upsilon(mS) | — | < 3.5E-04 | **Bound only** | — | upper limit: 3.5E-04  (pdg-2026) |
+| decay: H --> W W^* | — | 0.257 ± 0.026 | **Single source** | PDG |  |
+| decay: H --> Z J/psi | — | < 1.9E-03 | **Bound only** | — | upper limit: 1.9E-03  (pdg-2026) |
+| decay: H --> Z Z^* | — | 0.028 ± 0.003 | **Single source** | PDG |  |
+| decay: H --> Z gamma | — | 0.0034 ± 0.0011 | **Single source** | PDG |  |
+| decay: H --> Z phi(1020) | — | < 3.6E-03 | **Bound only** | — | upper limit: 3.6E-03  (pdg-2026) |
+| decay: H --> Z psi(2S) | — | < 6.6E-03 | **Bound only** | — | upper limit: 6.6E-03  (pdg-2026) |
+| decay: H --> Z rho(770) | — | < 1.21E-02 | **Bound only** | — | upper limit: 1.21E-02  (pdg-2026) |
+| decay: H --> b bbar | — | 0.53 ± 0.08 | **Single source** | PDG |  |
+| decay: H --> e mu | — | < 4.4E-05 | **Bound only** | — | upper limit: 4.4E-05  (pdg-2026) |
+| decay: H --> e tau | — | < 2.0E-03 | **Bound only** | — | upper limit: 2.0E-03  (pdg-2026) |
+| decay: H --> e+ e- | — | < 3.0E-04 | **Bound only** | — | upper limit: 3.0E-04  (pdg-2026) |
+| decay: H --> gamma gamma | — | 0.0025 ± 0.0002 | **Single source** | PDG |  |
+| decay: H --> gamma invisible | — | < 1.3E-02 | **Bound only** | — | upper limit: 1.3E-02  (pdg-2026) |
+| decay: H --> invisible | — | < 1.07E-01 | **Bound only** | — | upper limit: 1.07E-01  (pdg-2026) |
+| decay: H --> mu tau | — | < 1.5E-03 | **Bound only** | — | upper limit: 1.5E-03  (pdg-2026) |
+| decay: H --> mu+ mu- | — | 0.0003 ± 9e-05 | **Single source** | PDG |  |
+| decay: H --> omega(782) gamma | — | < 5.5E-04 | **Bound only** | — | upper limit: 5.5E-04  (pdg-2026) |
+| decay: H --> phi(1020) gamma | — | < 3.0E-04 | **Bound only** | — | upper limit: 3.0E-04  (pdg-2026) |
+| decay: H --> psi(2S) J/psi | — | < 2.1E-03 | **Bound only** | — | upper limit: 2.1E-03  (pdg-2026) |
+| decay: H --> psi(2S) gamma | — | < 9.9E-04 | **Bound only** | — | upper limit: 9.9E-04  (pdg-2026) |
+| decay: H --> psi(2S) psi(2S) | — | < 3.0E-03 | **Bound only** | — | upper limit: 3.0E-03  (pdg-2026) |
+| decay: H --> rho(770) gamma | — | < 3.7E-04 | **Bound only** | — | upper limit: 3.7E-04  (pdg-2026) |
+| decay: H --> tau+ tau- | — | 0.06 ± 0.008 | **Single source** | PDG |  |
 
 ## Sources behind each value
 
+- Combined final state: 1.05  — Particle Data Group, 2026, S126SA/2026 measurement ATLS ATLAS 2022  doi:10.1038/s41586-022-04893-w; roots: experiment:ATLAS
+- Combined final state: 1.002  — Particle Data Group, 2026, S126SA/2026 measurement CMS CMS 2022  doi:10.1038/s41586-022-04892-x; roots: experiment:CMS
+- Combined final state: 1.54  — Particle Data Group, 2026, S126SA/2026 measurement CDF AALTONEN 2013L doi:10.1103/PhysRevD.88.052013 (not in PDG's average); roots: experiment:CDF
+- Combined final state: 1.4  — Particle Data Group, 2026, S126SA/2026 measurement D0 ABAZOV 2013L doi:10.1103/PhysRevD.88.052011 (not in PDG's average); roots: experiment:D0
+- Combined final state: 1.034949606395092  — Particle Data Group, 2026, S126SA/2026 OUR AVERAGE 1.03+-0.04 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CMS
+- Fermion coupling (kappa_F): 0.86  — Particle Data Group, 2026, S126KFC/2026 measurement CMS TUMASYAN 2023W doi:10.1140/epjc/s10052-023-11632-6; roots: experiment:CMS
+- Fermion coupling (kappa_F): 1.0  — Particle Data Group, 2026, S126KFC/2026 measurement ATLS AAD 2023Y doi:10.1007/JHEP07(2023)088 (not in PDG's average); roots: experiment:ATLAS
+- Fermion coupling (kappa_F): 0.9388042423982985  — Particle Data Group, 2026, S126KFC/2026 OUR AVERAGE 0.94+-0.05 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CMS
+- Gauge boson coupling (kappa_V): 0.99  — Particle Data Group, 2026, S126KVC/2026 measurement CMS TUMASYAN 2023W doi:10.1140/epjc/s10052-023-11632-6; roots: experiment:CMS
+- Gauge boson coupling (kappa_V): 1.02  — Particle Data Group, 2026, S126KVC/2026 measurement ATLS AAD 2023Y doi:10.1007/JHEP07(2023)088 (not in PDG's average); roots: experiment:ATLAS
+- Gauge boson coupling (kappa_V): 1.022505056342098  — Particle Data Group, 2026, S126KVC/2026 OUR AVERAGE 1.023+-0.026 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CMS
+- H production cross section in p p collisions at sqrt(s) = 13 TeV: 55.5 pb — Particle Data Group, 2026, S126A02/2026 measurement ATLS AAD 2023C doi:10.1007/JHEP05(2023)028; roots: experiment:ATLAS
+- H production cross section in p p collisions at sqrt(s) = 13 TeV: 61.1 pb — Particle Data Group, 2026, S126A02/2026 measurement CMS SIRUNYAN 2019BA doi:10.1016/j.physletb.2019.03.059; roots: experiment:CMS
+- H production cross section in p p collisions at sqrt(s) = 13 TeV: 56.8284249354872 pb — Particle Data Group, 2026, S126A02/2026 OUR AVERAGE 56.8+-3.4 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CMS
+- H production cross section in p p collisions at sqrt(s) = 13.6 TeV: 58.2 pb — Particle Data Group, 2026, S126A03/2026 measurement ATLS AAD 2024AQ doi:10.1140/epjc/s10052-023-12130-5; roots: experiment:ATLAS
+- H production cross section in p p collisions at sqrt(s) = 13.6 TeV: 58.2 pb — Particle Data Group, 2026, S126A03/2026 OUR AVERAGE 58+-9 (entry shared by particle and antiparticle); roots: experiment:ATLAS
+- Higgs trilinear self coupling modifier kappa_lambda: 3.8  — Particle Data Group, 2026, S126KLA/2026 measurement ATLS AAD 2024BL doi:10.1103/PhysRevLett.133.101801; roots: experiment:ATLAS
+- Higgs trilinear self coupling modifier kappa_lambda: 3.8  — Particle Data Group, 2026, S126KLA/2026 OUR AVERAGE 3.8+2.1-4.0 (entry shared by particle and antiparticle); roots: experiment:ATLAS
+- Higgs-gauge boson quartic coupling modifier kappa_2V: 1.02  — Particle Data Group, 2026, S126K2V/2026 measurement ATLS AAD 2024BL doi:10.1103/PhysRevLett.133.101801; roots: experiment:ATLAS
+- Higgs-gauge boson quartic coupling modifier kappa_2V: 1.02  — Particle Data Group, 2026, S126K2V/2026 OUR AVERAGE 1.02+-0.23 (entry shared by particle and antiparticle); roots: experiment:ATLAS
+- W W* final state: 1.2  — Particle Data Group, 2026, S126SWW/2026 measurement CMS HAYRAPETYAN 2025AC doi:10.1103/6z3d-zjw4 (not in PDG's average); roots: experiment:CMS
+- W W* final state: 0.5  — Particle Data Group, 2026, S126SWW/2026 measurement ATLS AAD 2022V doi:10.1140/epjc/s10052-022-10366-1 (not in PDG's average); roots: experiment:ATLAS
+- W W* final state: 0.0  — Particle Data Group, 2026, S126SWW/2026 measurement CDF AALTONEN 2013L doi:10.1103/PhysRevD.88.052013 (not in PDG's average); roots: experiment:CDF
+- W W* final state: 1.9  — Particle Data Group, 2026, S126SWW/2026 measurement D0 ABAZOV 2013L doi:10.1103/PhysRevD.88.052011 (not in PDG's average); roots: experiment:D0
+- W W* final state: 0.9972806677122521  — Particle Data Group, 2026, S126SWW/2026 OUR AVERAGE 1.00+-0.08 (entry shared by particle and antiparticle); roots: experiment:CMS
+- Z Z* final state: 0.97  — Particle Data Group, 2026, S126SZZ/2026 measurement CMS CMS 2022  doi:10.1038/s41586-022-04892-x; roots: experiment:CMS
+- Z Z* final state: 1.06  — Particle Data Group, 2026, S126SZZ/2026 measurement ATLS AAD 2025AQ doi: (not in PDG's average); roots: experiment:ATLAS
+- Z Z* final state: 1.023621894078147  — Particle Data Group, 2026, S126SZZ/2026 OUR AVERAGE 1.02+-0.08 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CMS
+- Z gamma final state: 2.4  — Particle Data Group, 2026, S126SZG/2026 measurement CMS TUMASYAN 2023F doi:10.1007/JHEP05(2023)233 (not in PDG's average); roots: experiment:CMS
+- Z gamma final state: 2.2  — Particle Data Group, 2026, S126SZG/2026 OUR AVERAGE 2.2+-0.7 (entry shared by particle and antiparticle); roots: PDG
+- b bbar final state: 0.92  — Particle Data Group, 2026, S126SBB/2026 measurement ATLS AAD 2025Y doi:10.1007/JHEP04(2025)075; roots: experiment:ATLAS
+- b bbar final state: 0.91  — Particle Data Group, 2026, S126SBB/2026 measurement CMS HAYRAPETYAN 2026  doi:10.1103/9nwb-splk (not in PDG's average); roots: experiment:CMS
+- b bbar final state: 1.72  — Particle Data Group, 2026, S126SBB/2026 measurement CDF AALTONEN 2013L doi:10.1103/PhysRevD.88.052013 (not in PDG's average); roots: experiment:CDF
+- b bbar final state: 1.23  — Particle Data Group, 2026, S126SBB/2026 measurement D0 ABAZOV 2013L doi:10.1103/PhysRevD.88.052011 (not in PDG's average); roots: experiment:D0
+- b bbar final state: 0.9406621074326851  — Particle Data Group, 2026, S126SBB/2026 OUR AVERAGE 0.94+-0.11 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CMS
+- c cbar final state: -1.6  — Particle Data Group, 2026, S126SCC/2026 measurement CMS HAYRAPETYAN 2026  doi:10.1103/9nwb-splk; roots: experiment:CMS
+- c cbar final state: 1.0  — Particle Data Group, 2026, S126SCC/2026 measurement ATLS AAD 2025Y doi:10.1007/JHEP04(2025)075; roots: experiment:ATLAS
+- c cbar final state: -0.5035554778119474  — Particle Data Group, 2026, S126SCC/2026 OUR AVERAGE -0.5+-3.4 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CMS
+- decay: H --> W W^*: 0.257  — Particle Data Group, 2026, S126.1/2026 OUR AVERAGE 25.7+-2.5 (entry shared by particle and antiparticle); roots: PDG
+- decay: H --> Z Z^*: 0.028  — Particle Data Group, 2026, S126.2/2026 OUR AVERAGE 2.80+-0.30 (entry shared by particle and antiparticle); roots: PDG
+- decay: H --> Z gamma: 0.0034  — Particle Data Group, 2026, S126.6/2026 OUR AVERAGE (3.4+-1.1)E-3 (entry shared by particle and antiparticle); roots: PDG
+- decay: H --> b bbar: 0.53  — Particle Data Group, 2026, S126.4/2026 OUR AVERAGE 53+-8 (entry shared by particle and antiparticle); roots: PDG
+- decay: H --> gamma gamma: 0.0025  — Particle Data Group, 2026, S126.3/2026 OUR AVERAGE (2.50+-0.20)E-3 (entry shared by particle and antiparticle); roots: PDG
+- decay: H --> mu+ mu-: 0.0003  — Particle Data Group, 2026, S126.8/2026 OUR AVERAGE (3.0+-0.9)E-4 (entry shared by particle and antiparticle); roots: PDG
+- decay: H --> tau+ tau-: 0.06  — Particle Data Group, 2026, S126.5/2026 OUR AVERAGE 6.0+0.8-0.7 (entry shared by particle and antiparticle); roots: PDG
 - electric_charge: 0 e — Particle Data Group, 2026, S126/2026 charge; roots: PDG
+- gamma gamma final state: 1.04  — Particle Data Group, 2026, S126SGG/2026 measurement ATLS AAD 2023Y doi:10.1007/JHEP07(2023)088; roots: experiment:ATLAS
+- gamma gamma final state: 1.13  — Particle Data Group, 2026, S126SGG/2026 measurement CMS CMS 2022  doi:10.1038/s41586-022-04892-x; roots: experiment:CMS
+- gamma gamma final state: 7.81  — Particle Data Group, 2026, S126SGG/2026 measurement CDF AALTONEN 2013L doi:10.1103/PhysRevD.88.052013 (not in PDG's average); roots: experiment:CDF
+- gamma gamma final state: 4.2  — Particle Data Group, 2026, S126SGG/2026 measurement D0 ABAZOV 2013L doi:10.1103/PhysRevD.88.052011 (not in PDG's average); roots: experiment:D0
+- gamma gamma final state: 1.096529995249977  — Particle Data Group, 2026, S126SGG/2026 OUR AVERAGE 1.10+-0.06 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CMS
+- gamma* gamma final state: 1.5  — Particle Data Group, 2026, S126A01/2026 measurement ATLS AAD 2021I doi:10.1016/j.physletb.2021.136412; roots: experiment:ATLAS
+- gamma* gamma final state: 1.5  — Particle Data Group, 2026, S126A01/2026 OUR AVERAGE 1.5+-0.5 (entry shared by particle and antiparticle); roots: experiment:ATLAS
 - mass: 125040 MeV — Particle Data Group, 2026, S126M/2026 measurement CMS HAYRAPETYAN 2025L doi:10.1103/PhysRevD.111.092014; roots: experiment:CMS
 - mass: 125100 MeV — Particle Data Group, 2026, S126M/2026 measurement ATLS AAD 2023BP doi:10.1103/PhysRevLett.131.251802; roots: experiment:ATLAS
 - mass: 124990 MeV — Particle Data Group, 2026, S126M/2026 measurement ATLS AAD 2023AU doi:10.1016/j.physletb.2023.137880 (not in PDG's average); roots: experiment:ATLAS
@@ -39,13 +151,43 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - mass: 125170 MeV — Particle Data Group, 2026, S126M/2026 measurement ATLS AAD 2023BU doi:10.1016/j.physletb.2023.138315 (not in PDG's average); roots: experiment:ATLAS
 - mass: 125220 MeV — Particle Data Group, 2026, S126M/2026 measurement ATLS AAD 2023BU doi:10.1016/j.physletb.2023.138315 (not in PDG's average); roots: experiment:ATLAS
 - mass: 125130.9438281615 MeV — Particle Data Group, 2026, S126M/2026 OUR AVERAGE 125.13+-0.11 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CMS
+- mass: 125260 MeV — Wikidata, Q402 Q402$8408eb64-4c2f-1244-39d7-ba6bdfad5965 citing http://old.elementy.ru/LHC/novosti_BAK/432973/Khiggsovskiy_bozon_vyglyadit_standartnym_v_dannykh_2016_goda/t5271853/Khiggsovskiy_bozon; roots: cited: http://old.elementy.ru/LHC/novosti_BAK/432973/Khiggsovskiy_bozon_vyglyadit_standartnym_v_dannykh_2016_goda/t5271853/Khiggsovskiy_bozon
+- mass: 118000 MeV — Wikidata, Q402 Q402$0e9d6256-4dcf-8d88-85d6-3ca8962fb7cd (no reference) — no reference: origin unknown; roots: Wikidata (unreferenced) (shown, does not count)
+- mass: 251000 MeV — Wikidata, Q402 Q402$f9976ff2-4353-f8da-028f-f1e3b8383f38 (no reference) — no reference: origin unknown; roots: Wikidata (unreferenced) (shown, does not count)
+- mass: 52000 MeV — Wikidata, Q402 Q402$5120507e-45c0-5c4c-cfff-95447f51de7e (no reference) — no reference: origin unknown; roots: Wikidata (unreferenced) (shown, does not count)
+- mass: 124970 MeV — Wikidata, Q402 Q402$9bf866c1-450d-772d-b3e7-4dacc2036750 citing Measurement of the Higgs boson mass in the H → ZZ* → 4ℓ and H → γγ channels with √s = 13 TeV pp collisions using the ATLAS detector; roots: experiment:ATLAS
+- mass: 125360 MeV — Wikidata, Q402 Q402$a6ef2958-402a-247d-3196-46b8388a40ce citing Measurement of the Higgs boson mass from the H → γ γ and H → Z Z * → 4 ℓ channels in p p collisions at center-of-mass energies of 7 and 8 TeV with the ATLAS detector; roots: experiment:ATLAS
+- mass: 125500 MeV — Wikidata, Q402 Q402$b7faf29d-4729-fb61-5161-79525d419d2b citing Measurements of Higgs boson production and couplings in diboson final states with the ATLAS detector at the LHC; roots: experiment:ATLAS
+- mass: 126800 MeV — Wikidata, Q402 Q402$6c88839c-479b-d177-1721-4831b54e682d citing Measurements of Higgs boson production and couplings in diboson final states with the ATLAS detector at the LHC; roots: experiment:ATLAS
+- mass: 124300 MeV — Wikidata, Q402 Q402$de7bb4e2-4397-06d7-5a78-bef35cc96008 citing Measurements of Higgs boson production and couplings in diboson final states with the ATLAS detector at the LHC; roots: experiment:ATLAS
+- mass: 125110 MeV — Wikidata, Q402 Q402$f389cd96-4875-0116-1a54-b2a1867147b5 citing Combined Measurement of the Higgs Boson Mass from the H → γ γ and H → Z Z * → 4 ℓ Decay Channels with the ATLAS Detector Using s = 7 , 8, and 13 TeV p p Collision Data; roots: experiment:ATLAS
+- mass: 124990 MeV — Wikidata, Q402 Q402$ca12319a-4937-d560-b13d-c477b8bcf0b5 citing https://www.sciencedirect.com/science/article/pii/S0370269323002149; roots: cited: https://www.sciencedirect.com/science/article/pii/S0370269323002149
+- mass: 124940 MeV — Wikidata, Q402 Q402$122ff0e9-4bed-a382-326b-472e54f701f8 citing https://www.sciencedirect.com/science/article/pii/S0370269323002149; roots: cited: https://www.sciencedirect.com/science/article/pii/S0370269323002149
+- mu+ mu- final state: 1.4  — Particle Data Group, 2026, S126SMU/2026 measurement ATLS AAD 2025AR doi:10.1103/gzdh-p159; roots: experiment:ATLAS
+- mu+ mu- final state: 1.21  — Particle Data Group, 2026, S126SMU/2026 measurement CMS CMS 2022  doi:10.1038/s41586-022-04892-x; roots: experiment:CMS
+- mu+ mu- final state: 1.6  — Particle Data Group, 2026, S126SMU/2026 measurement ATLS AAD 2025AR doi:10.1103/gzdh-p159 (not in PDG's average); roots: experiment:ATLAS
+- mu+ mu- final state: 1.313604286742046  — Particle Data Group, 2026, S126SMU/2026 OUR AVERAGE 1.31+-0.29 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CMS
 - spin: 0 hbar — Particle Data Group, 2026, S126/2026 J; roots: PDG
+- spin: 0 hbar — Wikidata, Q402 Q402$4bbdeed9-4102-e4a6-8ec6-b895ac51e855 citing http://home.web.cern.ch/about/updates/2013/03/new-results-indicate-new-particle-higgs-boson, Evidence for the spin-0 nature of the Higgs boson using ATLAS data, Study of the Mass and Spin-Parity of the Higgs Boson Candidate via Its Decays to Z Boson Pairs, Measurement of the properties of a Higgs boson in the four-lepton final state; roots: experiment:ATLAS
+- t H production: 8.1  — Particle Data Group, 2026, S126PTH/2026 measurement ATLS AAD 2025BD doi:10.1007/JHEP10(2025)093; roots: experiment:ATLAS
+- t H production: 5.7  — Particle Data Group, 2026, S126PTH/2026 measurement CMS SIRUNYAN 2021R doi:10.1140/epjc/s10052-021-09014-x; roots: experiment:CMS
+- t H production: 7.145323475046211  — Particle Data Group, 2026, S126PTH/2026 OUR AVERAGE 7.1+-2.5 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CMS
+- t tbar H production: 0.81  — Particle Data Group, 2026, S126STH/2026 measurement ATLS AAD 2025AJ doi:10.1140/epjc/s10052-025-13740-x; roots: experiment:ATLAS
+- t tbar H production: -1.6  — Particle Data Group, 2026, S126STH/2026 measurement CMS HAYRAPETYAN 2026  doi:10.1103/9nwb-splk (not in PDG's average); roots: experiment:CMS
+- t tbar H production: 0.91  — Particle Data Group, 2026, S126STH/2026 measurement CMS HAYRAPETYAN 2026  doi:10.1103/9nwb-splk (not in PDG's average); roots: experiment:CMS
+- t tbar H production: 9.49  — Particle Data Group, 2026, S126STH/2026 measurement CDF AALTONEN 2013L doi:10.1103/PhysRevD.88.052013 (not in PDG's average); roots: experiment:CDF
+- t tbar H production: 0.9109602441763123  — Particle Data Group, 2026, S126STH/2026 OUR AVERAGE 0.91+0.20-0.18 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CMS
+- tau+ tau- final state: 1.28  — Particle Data Group, 2026, S126STT/2026 measurement ATLS AAD 2024BE doi:10.1016/j.physletb.2024.138817 (not in PDG's average); roots: experiment:ATLAS
+- tau+ tau- final state: 1.64  — Particle Data Group, 2026, S126STT/2026 measurement CMS HAYRAPETYAN 2024AT doi:10.1016/j.physletb.2024.138964 (not in PDG's average); roots: experiment:CMS
+- tau+ tau- final state: 0.0  — Particle Data Group, 2026, S126STT/2026 measurement CDF AALTONEN 2013L doi:10.1103/PhysRevD.88.052013 (not in PDG's average); roots: experiment:CDF
+- tau+ tau- final state: 3.96  — Particle Data Group, 2026, S126STT/2026 measurement D0 ABAZOV 2013L doi:10.1103/PhysRevD.88.052011 (not in PDG's average); roots: experiment:D0
+- tau+ tau- final state: 0.9116177117144233  — Particle Data Group, 2026, S126STT/2026 OUR AVERAGE 0.91+-0.09 (entry shared by particle and antiparticle); roots: experiment:CMS
 - width: 4.3 MeV — Particle Data Group, 2026, S126W/2026 measurement ATLS AAD 2025AQ doi:; roots: experiment:ATLAS
 - width: 0.9 MeV — Particle Data Group, 2026, S126W/2026 measurement ATLS AAD 2025AV doi:10.1016/j.physletb.2025.139898; roots: experiment:ATLAS
 - width: 3 MeV — Particle Data Group, 2026, S126W/2026 measurement CMS HAYRAPETYAN 2025L doi:10.1103/PhysRevD.111.092014; roots: experiment:CMS
 - width: 2.9 MeV — Particle Data Group, 2026, S126W/2026 measurement CMS HAYRAPETYAN 2025L doi:10.1103/PhysRevD.111.092014 (not in PDG's average); roots: experiment:CMS
 - width: 3.035493483037885 MeV — Particle Data Group, 2026, S126W/2026 OUR AVERAGE 3.0+1.5-0.7 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CMS
-- (+31 superseded or non-counting values that agree, kept in the store)
+- (+211 superseded or non-counting values that agree, kept in the store)
 
 ## Checks you must satisfy (re-run from scratch)
 
@@ -60,6 +202,6 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-48 recorded steps. First: 2026-12-20T00:10:01Z by layer0-builder.
+338 recorded steps. First: 2026-12-20T00:19:51Z by layer0-builder.
 
-- layer0-builder: 48 steps
+- layer0-builder: 338 steps

@@ -81,10 +81,16 @@ def fetch(names=LAYER0_PDG_NAMES) -> dict:
                "quantum_J": p.quantum_J, "quantum_P": p.quantum_P, "quantum_C": p.quantum_C,
                "is_quark": p.is_quark, "is_lepton": p.is_lepton, "is_boson": p.is_boson,
                "antiparticle": anti.name if anti is not None else None,
-               "masses": [], "widths": [], "lifetimes": []}
-        for kind, getter in (("masses", p.masses), ("widths", p.widths), ("lifetimes", p.lifetimes)):
+               "masses": [], "widths": [], "lifetimes": [], "other_properties": [], "branching_fractions": []}
+        seen = set()
+        for kind, getter in (("masses", p.masses), ("widths", p.widths), ("lifetimes", p.lifetimes),
+                             ("other_properties", p.properties), ("branching_fractions", p.branching_fractions)):
             try:
-                rec[kind] = [_prop(x) for x in getter()]
+                for x in getter():
+                    if x.pdgid in seen:
+                        continue  # properties() repeats the masses, widths and lifetimes
+                    seen.add(x.pdgid)
+                    rec[kind].append(_prop(x))
             except Exception as e:  # recorded, not hidden
                 rec[kind + "_error"] = repr(e)
         out["particles"][name] = rec

@@ -21,17 +21,65 @@ Nothing missing.
 
 Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known.
 
+### Core and measured properties
+
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
+| F_+ | — | -0.0049 ± 0.007 | **Verified** | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
+| F_- | — | 0.3148 ± 0.0099 | **Partly verified** | experiment:ATLAS, experiment:CMS |  |
+| F_0 | — | 0.693 ± 0.013 | **Verified** | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
+| F_{V+A} | — | < 2.9E-01 | **Bound only** | — | upper limit: 2.9E-01  (pdg-2026) |
+| Mixing Angle of CP-even and CP-odd t-Quark Yukawa Couplings | — | 11 ± 73 degrees | **Single source** | experiment:ATLAS |  |
 | electric_charge | — | -2/3 e | **Single source** | PDG |  |
 | mass | t-Quark Mass (Direct Measurements) | 172604 ± 270 MeV | **Verified** | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0, paper:BHAT 1998B |  |
 | mass | t-Quark Mass from Cross-Section Measurements | 162500 ± 2100 MeV | **Single source** | experiment:D0 |  |
 | mass | t-Quark Pole Mass from Cross-Section Measurements | 172054 ± 610 MeV | **Verified** | experiment:ATLAS, experiment:CMS, experiment:D0 |  |
+| mass | unspecified mass definition (Wikidata) | — | **Hypothesis** | — |  |
+| mass(t) - mass(tbar) | — | -0.15 ± 0.2 GeV | **Verified** | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
 | spin | — | 1/2 hbar | **Single source** | PDG |  |
+| t W Z Production Cross Section in p p Collisions at sqrt(s) = 13 TeV | — | 354 ± 110 fb | **Single source** | experiment:CMS | EXCLUDED BY COMPILER, UNDER INVESTIGATION: 1140.0 (experiment:CMS) |
+| t-Quark Electric Charge | — | 0.64 ± 0.082 | **Single source** | experiment:ATLAS |  |
 | width | t-quark DECAY WIDTH | 1360 ± 140 MeV | **Verified** | experiment:ATLAS, experiment:CMS, experiment:D0 |  |
+| |f(LV)V(tb)| | — | 0.999 ± 0.017 | **Partly verified** | experiment:ATLAS, experiment:CMS |  |
+
+### Decay modes (12; products are linked once their layer is built)
+
+| Property | Conditions | Value | Status | Independent roots that agree | Notes |
+|---|---|---|---|---|---|
+| decay: t --> H c | — | < 3.4E-04 | **Bound only** | — | upper limit: 3.4E-04  (pdg-2026) |
+| decay: t --> H u | — | < 1.9E-04 | **Bound only** | — | upper limit: 1.9E-04  (pdg-2026) |
+| decay: t --> Z q (q=u,c) | — | < 1.2E-04 | **Bound only** | — | upper limit: 1.2E-04  (pdg-2026) |
+| decay: t --> a q (q=u , c) | — | < 1E-03 | **Bound only** | — | upper limit: 1E-03  (pdg-2026) |
+| decay: t --> e nu_e b | — | 0.111 ± 0.003 | **Single source** | PDG |  |
+| decay: t --> e+- mu-+ c | — | < 2.16E-07 | **Bound only** | — | upper limit: 2.16E-07  (pdg-2026) |
+| decay: t --> e+- mu-+ u | — | < 1.2E-08 | **Bound only** | — | upper limit: 1.2E-08  (pdg-2026) |
+| decay: t --> gamma q (q=u,c) | — | < 9.5E-06 | **Bound only** | — | upper limit: 9.5E-06  (pdg-2026) |
+| decay: t --> lepton+ qbar qbar^' (q=d,s,b; q^'=u,c) | — | < 1.6E-03 | **Bound only** | — | upper limit: 1.6E-03  (pdg-2026) |
+| decay: t --> mu nu_mu b | — | 0.114 ± 0.002 | **Single source** | PDG |  |
+| decay: t --> q qbar b | — | 0.665 ± 0.014 | **Single source** | PDG |  |
+| decay: t --> tau nu_tau b | — | 0.1073 ± 0.0055 | **Single source** | PDG |  |
 
 ## Sources behind each value
 
+- F_+: -0.045  — Particle Data Group, 2026, Q007TVP/2026 measurement CDF AALTONEN 2013D doi:10.1103/PhysRevD.87.031104; roots: experiment:CDF
+- F_+: 0.01  — Particle Data Group, 2026, Q007TVP/2026 measurement ATLS AAD 2012BG doi:10.1007/JHEP06(2012)088; roots: experiment:ATLAS
+- F_+: 0.023  — Particle Data Group, 2026, Q007TVP/2026 measurement D0 ABAZOV 2011C doi:10.1103/PhysRevD.83.032009; roots: experiment:D0
+- F_+: -0.004  — Particle Data Group, 2026, Q007TVP/2026 measurement CMS KHACHATRYAN 2016BU doi:10.1016/j.physletb.2016.10.007 (not in PDG's average); roots: experiment:CMS
+- F_+: -0.004877536407781464  — Particle Data Group, 2026, Q007TVP/2026 OUR AVERAGE -0.005+-0.007 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0
+- F_-: 0.32  — Particle Data Group, 2026, Q007TVN/2026 measurement ATLS AAD 2012BG doi:10.1007/JHEP06(2012)088; roots: experiment:ATLAS
+- F_-: 0.323  — Particle Data Group, 2026, Q007TVN/2026 measurement CMS KHACHATRYAN 2016BU doi:10.1016/j.physletb.2016.10.007 (not in PDG's average); roots: experiment:CMS
+- F_-: 0.3148000709474513  — Particle Data Group, 2026, Q007TVN/2026 OUR AVERAGE 0.315+-0.010 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CMS
+- F_0: 0.726  — Particle Data Group, 2026, Q007TV0/2026 measurement CDF AALTONEN 2013D doi:10.1103/PhysRevD.87.031104; roots: experiment:CDF
+- F_0: 0.669  — Particle Data Group, 2026, Q007TV0/2026 measurement D0 ABAZOV 2011C doi:10.1103/PhysRevD.83.032009; roots: experiment:D0
+- F_0: 0.7  — Particle Data Group, 2026, Q007TV0/2026 measurement ATLS AABOUD 2017BB doi:10.1007/JHEP12(2017)017 (not in PDG's average); roots: experiment:ATLAS
+- F_0: 0.681  — Particle Data Group, 2026, Q007TV0/2026 measurement CMS KHACHATRYAN 2016BU doi:10.1016/j.physletb.2016.10.007 (not in PDG's average); roots: experiment:CMS
+- F_0: 0.6925052486716334  — Particle Data Group, 2026, Q007TV0/2026 OUR AVERAGE 0.693+-0.013 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0
+- Mixing Angle of CP-even and CP-odd t-Quark Yukawa Couplings: 11.0 degrees — Particle Data Group, 2026, Q007MAH/2026 measurement ATLS AAD 2024J doi:10.1016/j.physletb.2024.138469; roots: experiment:ATLAS
+- Mixing Angle of CP-even and CP-odd t-Quark Yukawa Couplings: 11.0 degrees — Particle Data Group, 2026, Q007MAH/2026 OUR AVERAGE 10+50-70 (entry shared by particle and antiparticle); roots: experiment:ATLAS
+- decay: t --> e nu_e b: 0.111  — Particle Data Group, 2026, Q007.9/2026 OUR AVERAGE 11.10+-0.30 (entry shared by particle and antiparticle); roots: PDG
+- decay: t --> mu nu_mu b: 0.114  — Particle Data Group, 2026, Q007.10/2026 OUR AVERAGE 11.40+-0.20 (entry shared by particle and antiparticle); roots: PDG
+- decay: t --> q qbar b: 0.665  — Particle Data Group, 2026, Q007.11/2026 OUR AVERAGE 66.5+-1.4 (entry shared by particle and antiparticle); roots: PDG
+- decay: t --> tau nu_tau b: 0.1072609921407522  — Particle Data Group, 2026, Q007.4/2026 OUR AVERAGE 10.7+-0.5 (entry shared by particle and antiparticle); roots: PDG
 - electric_charge: -2/3 e — Particle Data Group, 2026, Q007/2026 charge; roots: PDG
 - mass: 172950 MeV — Particle Data Group, 2026, Q007TP/2026 measurement ATLS AAD 2025H doi:10.1016/j.physletb.2025.139608; roots: experiment:ATLAS
 - mass: 171770 MeV — Particle Data Group, 2026, Q007TP/2026 measurement CMS TUMASYAN 2023BB doi:10.1140/epjc/s10052-023-12050-4; roots: experiment:CMS
@@ -47,12 +95,26 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - mass: 173100 MeV — Particle Data Group, 2026, Q007TP4/2026 measurement ATLS AAD 2020Q doi:10.1140/epjc/s10052-020-7907-9; roots: experiment:ATLAS
 - mass: 172800 MeV — Particle Data Group, 2026, Q007TP4/2026 measurement D0 ABAZOV 2016F doi:10.1103/PhysRevD.94.092004; roots: experiment:D0
 - mass: 172054.218792374 MeV — Particle Data Group, 2026, Q007TP4/2026 OUR AVERAGE 172.1+-0.6 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CMS, experiment:D0
+- mass(t) - mass(tbar): 0.83 GeV — Particle Data Group, 2026, Q007CPT/2026 measurement CMS TUMASYAN 2021G doi:10.1007/JHEP12(2021)161; roots: experiment:CMS
+- mass(t) - mass(tbar): 0.67 GeV — Particle Data Group, 2026, Q007CPT/2026 measurement ATLS AAD 2014  doi:10.1016/j.physletb.2013.12.010; roots: experiment:ATLAS
+- mass(t) - mass(tbar): -1.95 GeV — Particle Data Group, 2026, Q007CPT/2026 measurement CDF AALTONEN 2013E doi:10.1103/PhysRevD.87.052013; roots: experiment:CDF
+- mass(t) - mass(tbar): 0.8 GeV — Particle Data Group, 2026, Q007CPT/2026 measurement D0 ABAZOV 2011T doi:10.1103/PhysRevD.84.052005; roots: experiment:D0
+- mass(t) - mass(tbar): -0.145581792598028 GeV — Particle Data Group, 2026, Q007CPT/2026 OUR AVERAGE -0.15+-0.20 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0
 - spin: 1/2 hbar — Particle Data Group, 2026, Q007/2026 J; roots: PDG
+- t W Z Production Cross Section in p p Collisions at sqrt(s) = 13 TeV: 1140.0 fb — Particle Data Group, 2026, Q007A08/2026 measurement CMS HAYRAPETYAN 2025S doi:10.1007/JHEP02(2025)177 (not in PDG's average); roots: experiment:CMS
+- t W Z Production Cross Section in p p Collisions at sqrt(s) = 13 TeV: 354.0 fb — Particle Data Group, 2026, Q007A08/2026 OUR AVERAGE 350+-110 (entry shared by particle and antiparticle); roots: experiment:CMS
+- t-Quark Electric Charge: 0.64  — Particle Data Group, 2026, Q007TQ/2026 measurement ATLS AAD 2013AY doi:10.1007/JHEP11(2013)031; roots: experiment:ATLAS
+- t-Quark Electric Charge: 0.64  — Particle Data Group, 2026, Q007TQ/2026 OUR AVERAGE 0.64+-0.08 (entry shared by particle and antiparticle); roots: experiment:ATLAS
 - width: 1760 MeV — Particle Data Group, 2026, Q007W/2026 measurement ATLS AABOUD 2018AZ doi:10.1140/epjc/s10052-018-5595-5; roots: experiment:ATLAS
 - width: 1360 MeV — Particle Data Group, 2026, Q007W/2026 measurement CMS KHACHATRYAN 2014E doi:10.1016/j.physletb.2014.06.076; roots: experiment:CMS
 - width: 2000 MeV — Particle Data Group, 2026, Q007W/2026 measurement D0 ABAZOV 2012T doi:10.1103/PhysRevD.85.091104; roots: experiment:D0
 - width: 1424.101758196898 MeV — Particle Data Group, 2026, Q007W/2026 OUR AVERAGE 1.42+0.19-0.15 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CMS, experiment:D0
-- (+99 superseded or non-counting values that agree, kept in the store)
+- |f(LV)V(tb)|: 1.015  — Particle Data Group, 2026, Q007A02/2026 measurement ATLS AAD 2024AL doi:10.1007/JHEP05(2024)305; roots: experiment:ATLAS
+- |f(LV)V(tb)|: 0.97  — Particle Data Group, 2026, Q007A02/2026 measurement ATLS AAD 2024BS doi:10.1103/PhysRevD.110.072010; roots: experiment:ATLAS
+- |f(LV)V(tb)|: 0.94  — Particle Data Group, 2026, Q007A02/2026 measurement ATLS AAD 2024M doi:10.1016/j.physletb.2024.138726; roots: experiment:ATLAS
+- |f(LV)V(tb)|: 0.988  — Particle Data Group, 2026, Q007A02/2026 measurement CMS SIRUNYAN 2020AZ doi:10.1016/j.physletb.2020.135609; roots: experiment:CMS
+- |f(LV)V(tb)|: 0.9990154445368036  — Particle Data Group, 2026, Q007A02/2026 OUR AVERAGE 0.999+-0.017 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CMS
+- (+132 superseded or non-counting values that agree, kept in the store)
 
 ## Relationships
 
@@ -72,9 +134,10 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 ## What is not known
 
 - internal structure: is there any deeper structure inside this particle? (None has been observed; it is treated as fundamental.) — would be resolved by: evidence of compositeness, such as form factors or excited states
+- t W Z Production Cross Section in p p Collisions at sqrt(s) = 13 TeV: Q007A08/2026 measurement CMS HAYRAPETYAN 2025S reported 1140.0 fb, which disagrees with 354 fb; PDG leaves it out of its average. Why, and who is right? — would be resolved by: the compiler's stated reason, a re-analysis, or new independent measurements
 
 ## How you were built
 
-122 recorded steps. First: 2026-12-20T00:10:01Z by layer0-builder.
+198 recorded steps. First: 2026-12-20T00:19:51Z by layer0-builder.
 
-- layer0-builder: 122 steps
+- layer0-builder: 198 steps

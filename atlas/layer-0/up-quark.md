@@ -21,17 +21,22 @@ Nothing missing.
 
 Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known.
 
+### Core and measured properties
+
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
 | electric_charge | — | 2/3 e | **Single source** | PDG |  |
 | mass | u-QUARK MASS | 2.16 ± 0.07 MeV | **Single source** | PDG |  |
+| mass | unspecified mass definition (Wikidata) | 2.16 ± 0.07 MeV | **Single source** | cited: https://pdglive.lbl.gov/DataBlock.action?node=Q123UM |  |
 | spin | — | 1/2 hbar | **Single source** | PDG |  |
 
 ## Sources behind each value
 
 - electric_charge: 2/3 e — Particle Data Group, 2026, Q002/2026 charge; roots: PDG
 - mass: 2.16 MeV — Particle Data Group, 2026, Q002M/2026 OUR EVALUATION 2.16+-0.07 (entry shared by particle and antiparticle); roots: PDG
+- mass: 2.16 MeV — Wikidata, Q6732 Q6732$2e93233c-497e-18a8-8f7a-cecfdf65d4a1 citing https://pdglive.lbl.gov/DataBlock.action?node=Q123UM; roots: cited: https://pdglive.lbl.gov/DataBlock.action?node=Q123UM
 - spin: 1/2 hbar — Particle Data Group, 2026, Q002/2026 J; roots: PDG
+- (+2 superseded or non-counting values that agree, kept in the store)
 
 ## Relationships
 
@@ -54,6 +59,6 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-5 recorded steps. First: 2026-12-20T00:10:01Z by layer0-builder.
+8 recorded steps. First: 2026-12-20T00:19:51Z by layer0-builder.
 
-- layer0-builder: 5 steps
+- layer0-builder: 8 steps

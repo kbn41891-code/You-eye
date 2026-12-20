@@ -21,16 +21,111 @@ Nothing missing.
 
 Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known.
 
+### Core and measured properties
+
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
+| <N(K+-)> | — | 2.2 ± 0.19 | **Single source** | experiment:DELPHI |  |
+| <N(charged)> | — | 19.389 ± 0.08 | **Partly verified** | experiment:DELPHI, experiment:OPAL |  |
+| <N(p)> | — | 0.92 ± 0.14 | **Single source** | experiment:DELPHI |  |
+| <N(pi+-)> | — | 15.7 ± 0.35 | **Single source** | experiment:DELPHI |  |
+| W ANOMALOUS MAGNETIC MOMENT | — | 2.22 ± 0.2 e/2mass(W) | **Single source** | experiment:DELPHI |  |
+| W/Z MASS RATIO | — | 0.88136 ± 0.00015 | **Verified** | experiment:D0, experiment:UA2, paper:PDG 2024  |  |
 | electric_charge | — | 1 e | **Single source** | PDG |  |
+| g(1)**Z | — | 0.984 ± 0.02 | **Verified** | experiment:ALEPH, experiment:D0, experiment:DELPHI, experiment:L3, experiment:OPAL |  |
+| g(4)**Z | — | -0.30 ± 0.17 | **Partly verified** | experiment:DELPHI, experiment:OPAL |  |
+| g(5)**Z | — | -0.069 ± 0.097 | **Partly verified** | experiment:L3, experiment:OPAL |  |
+| kappa(Z) | — | 0.924 ± 0.064 | **Single source** | experiment:L3 |  |
+| kappa(gamma) | — | 0.982 ± 0.042 | **Verified** | experiment:ALEPH, experiment:D0, experiment:DELPHI, experiment:L3, experiment:OPAL |  |
+| kappatilde(Z) | — | -0.117 ± 0.062 | **Partly verified** | experiment:DELPHI, experiment:OPAL |  |
+| lambda(Z) | — | -0.088 ± 0.064 | **Single source** | experiment:L3 |  |
+| lambda(gamma) | — | -0.022 ± 0.019 | **Verified** | experiment:ALEPH, experiment:D0, experiment:DELPHI, experiment:L3, experiment:OPAL |  |
+| lambdatilde(Z) | — | -0.090 ± 0.067 | **Partly verified** | experiment:DELPHI, experiment:OPAL |  |
 | mass | — | 80362.5 ± 7.7 MeV | **Verified** | experiment:ALEPH, experiment:ATLAS, experiment:CMS, experiment:D0, experiment:DELPHI, experiment:H1, experiment:L3, experiment:LHCb (+3 more) | EXCLUDED BY COMPILER, UNDER INVESTIGATION: 80433.5 (experiment:CDF) |
+| mass(W+)-mass(W-) | — | -0.029 ± 0.028 GeV | **Partly verified** | experiment:ATLAS, experiment:CDF |  |
+| mass(Z)-mass(W) | — | 10.818 ± 0.013 GeV | **Verified** | experiment:UA1, experiment:UA2, paper:PDG 2024  |  |
 | spin | — | 1 hbar | **Single source** | PDG |  |
 | width | — | 2202 ± 47 MeV | **Verified** | experiment:ALEPH, experiment:ATLAS, experiment:CDF, experiment:D0, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:UA1 (+1 more) |  |
 
+### Decay modes (13; products are linked once their layer is built)
+
+| Property | Conditions | Value | Status | Independent roots that agree | Notes |
+|---|---|---|---|---|---|
+| decay: W+ --> D_s()+ gamma | — | < 6E-04 | **Bound only** | — | upper limit: 6E-04  (pdg-2026) |
+| decay: W+ --> K+ gamma | — | < 1.7E-06 | **Bound only** | — | upper limit: 1.7E-06  (pdg-2026) |
+| decay: W+ --> c X | — | 0.330 ± 0.012 | **Single source** | PDG |  |
+| decay: W+ --> c sbar | — | 0.31 ± 0.13 | **Single source** | PDG |  |
+| decay: W+ --> e+ nu | — | 0.1071 ± 0.0016 | **Single source** | PDG |  |
+| decay: W+ --> hadrons | — | 0.6741 ± 0.0027 | **Single source** | PDG |  |
+| decay: W+ --> invisible | — | 0.014 ± 0.029 | **Single source** | PDG |  |
+| decay: W+ --> lepton+ nu | — | 0.1086 ± 0.0009 | **Single source** | PDG |  |
+| decay: W+ --> mu+ nu | — | 0.1063 ± 0.0015 | **Single source** | PDG |  |
+| decay: W+ --> pi+ gamma | — | < 1.9E-06 | **Bound only** | — | upper limit: 1.9E-06  (pdg-2026) |
+| decay: W+ --> pi+ pi+ pi- | — | < 1.01E-06 | **Bound only** | — | upper limit: 1.01E-06  (pdg-2026) |
+| decay: W+ --> rho+ gamma | — | < 5.2E-06 | **Bound only** | — | upper limit: 5.2E-06  (pdg-2026) |
+| decay: W+ --> tau+ nu | — | 0.1138 ± 0.0021 | **Single source** | PDG |  |
+
 ## Sources behind each value
 
+- <N(K+-)>: 2.2  — Particle Data Group, 2026, S043KC/2026 measurement DLPH ABREU,P 2000F doi:10.1007/s100520000528; roots: experiment:DELPHI
+- <N(K+-)>: 2.2  — Particle Data Group, 2026, S043KC/2026 OUR AVERAGE 2.20+-0.19 (entry shared by particle and antiparticle); roots: experiment:DELPHI
+- <N(charged)>: 19.38  — Particle Data Group, 2026, S043CHG/2026 measurement OPAL ABBIENDI 2006A doi:10.1140/epjc/s2005-02439-x; roots: experiment:OPAL
+- <N(charged)>: 19.44  — Particle Data Group, 2026, S043CHG/2026 measurement DLPH ABREU,P 2000F doi:10.1007/s100520000528; roots: experiment:DELPHI
+- <N(charged)>: 19.38879699516598  — Particle Data Group, 2026, S043CHG/2026 OUR AVERAGE 19.39+-0.08 (entry shared by particle and antiparticle); roots: experiment:DELPHI, experiment:OPAL
+- <N(p)>: 0.92  — Particle Data Group, 2026, S043PRO/2026 measurement DLPH ABREU,P 2000F doi:10.1007/s100520000528; roots: experiment:DELPHI
+- <N(p)>: 0.92  — Particle Data Group, 2026, S043PRO/2026 OUR AVERAGE 0.92+-0.14 (entry shared by particle and antiparticle); roots: experiment:DELPHI
+- <N(pi+-)>: 15.7  — Particle Data Group, 2026, S043PIC/2026 measurement DLPH ABREU,P 2000F doi:10.1007/s100520000528; roots: experiment:DELPHI
+- <N(pi+-)>: 15.7  — Particle Data Group, 2026, S043PIC/2026 OUR AVERAGE 15.70+-0.35 (entry shared by particle and antiparticle); roots: experiment:DELPHI
+- W ANOMALOUS MAGNETIC MOMENT: 2.22 e/2mass(W) — Particle Data Group, 2026, S043WMG/2026 measurement DLPH ABREU 2001I doi:10.1016/S0370-2693(01)00135-6; roots: experiment:DELPHI
+- W ANOMALOUS MAGNETIC MOMENT: 2.22 e/2mass(W) — Particle Data Group, 2026, S043WMG/2026 OUR AVERAGE 2.22+-0.20 (entry shared by particle and antiparticle); roots: experiment:DELPHI
+- W/Z MASS RATIO: 0.88136  — Particle Data Group, 2026, S043MR/2026 measurement  PDG 2024  doi:10.1103/PhysRevD.110.030001; roots: paper:PDG 2024 
+- W/Z MASS RATIO: 0.8821  — Particle Data Group, 2026, S043MR/2026 measurement D0 ABBOTT 1998N doi:10.1103/PhysRevD.58.092003 (not in PDG's average); roots: experiment:D0
+- W/Z MASS RATIO: 0.88114  — Particle Data Group, 2026, S043MR/2026 measurement D0 ABBOTT 1998P doi:10.1103/PhysRevD.58.012002 (not in PDG's average); roots: experiment:D0
+- W/Z MASS RATIO: 0.8813  — Particle Data Group, 2026, S043MR/2026 measurement UA2 ALITTI 1992B doi:10.1016/0370-2693(92)90332-X (not in PDG's average); roots: experiment:UA2
+- W/Z MASS RATIO: 0.88136  — Particle Data Group, 2026, S043MR/2026 OUR AVERAGE 0.88136+-0.00015 (entry shared by particle and antiparticle); roots: paper:PDG 2024 
+- decay: W+ --> c X: 0.3303419764505119  — Particle Data Group, 2026, S043.12/2026 OUR AVERAGE 33.0+-1.2 (entry shared by particle and antiparticle); roots: PDG
+- decay: W+ --> c sbar: 0.310086  — Particle Data Group, 2026, S043.10/2026 OUR AVERAGE 31+13-11 (entry shared by particle and antiparticle); roots: PDG
+- decay: W+ --> e+ nu: 0.1071  — Particle Data Group, 2026, S043.1/2026 OUR AVERAGE 10.71+-0.16 (entry shared by particle and antiparticle); roots: PDG
+- decay: W+ --> hadrons: 0.6741  — Particle Data Group, 2026, S043.8/2026 OUR AVERAGE 67.41+-0.27 (entry shared by particle and antiparticle); roots: PDG
+- decay: W+ --> invisible: 0.01403621604044225  — Particle Data Group, 2026, S043.11/2026 OUR AVERAGE 1.4+-2.8 (entry shared by particle and antiparticle); roots: PDG
+- decay: W+ --> lepton+ nu: 0.1086  — Particle Data Group, 2026, S043.7/2026 OUR AVERAGE 10.86+-0.09 (entry shared by particle and antiparticle); roots: PDG
+- decay: W+ --> mu+ nu: 0.1063  — Particle Data Group, 2026, S043.2/2026 OUR AVERAGE 10.63+-0.15 (entry shared by particle and antiparticle); roots: PDG
+- decay: W+ --> tau+ nu: 0.1138  — Particle Data Group, 2026, S043.5/2026 OUR AVERAGE 11.38+-0.21 (entry shared by particle and antiparticle); roots: PDG
 - electric_charge: 1 e — Particle Data Group, 2026, S043/2026 charge; roots: PDG
+- g(1)**Z: 0.975  — Particle Data Group, 2026, S043DG1/2026 measurement DLPH ABDALLAH 2010  doi:10.1140/epjc/s10052-010-1254-1; roots: experiment:DELPHI
+- g(1)**Z: 1.001  — Particle Data Group, 2026, S043DG1/2026 measurement ALEP SCHAEL 2005A doi:10.1016/j.physletb.2005.03.058; roots: experiment:ALEPH
+- g(1)**Z: 0.987  — Particle Data Group, 2026, S043DG1/2026 measurement OPAL ABBIENDI 2004D doi:10.1140/epjc/s2003-01524-6; roots: experiment:OPAL
+- g(1)**Z: 0.966  — Particle Data Group, 2026, S043DG1/2026 measurement L3 ACHARD 2004D doi:10.1016/j.physletb.2004.02.045; roots: experiment:L3
+- g(1)**Z: 1.04  — Particle Data Group, 2026, S043DG1/2026 measurement D0 ABAZOV 2009AD doi:10.1103/PhysRevD.80.053012 (not in PDG's average); roots: experiment:D0
+- g(1)**Z: 0.984  — Particle Data Group, 2026, S043DG1/2026 OUR FIT 0.984+0.018-0.020 (entry shared by particle and antiparticle); roots: experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:OPAL
+- g(4)**Z: -0.39  — Particle Data Group, 2026, S043GZ4/2026 measurement DLPH ABDALLAH 2008C doi:10.1140/epjc/s10052-008-0528-3; roots: experiment:DELPHI
+- g(4)**Z: -0.02  — Particle Data Group, 2026, S043GZ4/2026 measurement OPAL ABBIENDI 2001H doi:10.1007/s100520100602; roots: experiment:OPAL
+- g(4)**Z: -0.295739106691793  — Particle Data Group, 2026, S043GZ4/2026 OUR AVERAGE -0.30+-0.17 (entry shared by particle and antiparticle); roots: experiment:DELPHI, experiment:OPAL
+- g(5)**Z: -0.04  — Particle Data Group, 2026, S043DG5/2026 measurement OPAL ABBIENDI 2004D doi:10.1140/epjc/s2003-01524-6; roots: experiment:OPAL
+- g(5)**Z: 0.0  — Particle Data Group, 2026, S043DG5/2026 measurement L3 ACHARD 2004D doi:10.1016/j.physletb.2004.02.045; roots: experiment:L3
+- g(5)**Z: -0.0694425926823425  — Particle Data Group, 2026, S043DG5/2026 OUR AVERAGE -0.07+-0.09 (entry shared by particle and antiparticle); roots: experiment:L3, experiment:OPAL
+- kappa(Z): 0.924  — Particle Data Group, 2026, S043DKZ/2026 measurement L3 ACHARD 2004D doi:10.1016/j.physletb.2004.02.045; roots: experiment:L3
+- kappa(Z): 0.924  — Particle Data Group, 2026, S043DKZ/2026 OUR AVERAGE 0.92+-0.06 (entry shared by particle and antiparticle); roots: experiment:L3
+- kappa(gamma): 1.024  — Particle Data Group, 2026, S043DKG/2026 measurement DLPH ABDALLAH 2010  doi:10.1140/epjc/s10052-010-1254-1; roots: experiment:DELPHI
+- kappa(gamma): 0.971  — Particle Data Group, 2026, S043DKG/2026 measurement ALEP SCHAEL 2005A doi:10.1016/j.physletb.2005.03.058; roots: experiment:ALEPH
+- kappa(gamma): 0.88  — Particle Data Group, 2026, S043DKG/2026 measurement OPAL ABBIENDI 2004D doi:10.1140/epjc/s2003-01524-6; roots: experiment:OPAL
+- kappa(gamma): 1.013  — Particle Data Group, 2026, S043DKG/2026 measurement L3 ACHARD 2004D doi:10.1016/j.physletb.2004.02.045; roots: experiment:L3
+- kappa(gamma): 1.07  — Particle Data Group, 2026, S043DKG/2026 measurement D0 ABAZOV 2009AD doi:10.1103/PhysRevD.80.053012 (not in PDG's average); roots: experiment:D0
+- kappa(gamma): 0.982  — Particle Data Group, 2026, S043DKG/2026 OUR FIT 0.982+-0.042 (entry shared by particle and antiparticle); roots: experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:OPAL
+- kappatilde(Z): -0.09  — Particle Data Group, 2026, S043KAZ/2026 measurement DLPH ABDALLAH 2008C doi:10.1140/epjc/s10052-008-0528-3; roots: experiment:DELPHI
+- kappatilde(Z): -0.2  — Particle Data Group, 2026, S043KAZ/2026 measurement OPAL ABBIENDI 2001H doi:10.1007/s100520100602; roots: experiment:OPAL
+- kappatilde(Z): -0.1169777884139463  — Particle Data Group, 2026, S043KAZ/2026 OUR AVERAGE -0.12+0.06-0.04 (entry shared by particle and antiparticle); roots: experiment:DELPHI, experiment:OPAL
+- lambda(Z): -0.088  — Particle Data Group, 2026, S043LZ/2026 measurement L3 ACHARD 2004D doi:10.1016/j.physletb.2004.02.045; roots: experiment:L3
+- lambda(Z): -0.088  — Particle Data Group, 2026, S043LZ/2026 OUR AVERAGE -0.09+-0.06 (entry shared by particle and antiparticle); roots: experiment:L3
+- lambda(gamma): 0.002  — Particle Data Group, 2026, S043LG/2026 measurement DLPH ABDALLAH 2010  doi:10.1140/epjc/s10052-010-1254-1; roots: experiment:DELPHI
+- lambda(gamma): -0.012  — Particle Data Group, 2026, S043LG/2026 measurement ALEP SCHAEL 2005A doi:10.1016/j.physletb.2005.03.058; roots: experiment:ALEPH
+- lambda(gamma): -0.06  — Particle Data Group, 2026, S043LG/2026 measurement OPAL ABBIENDI 2004D doi:10.1140/epjc/s2003-01524-6; roots: experiment:OPAL
+- lambda(gamma): -0.021  — Particle Data Group, 2026, S043LG/2026 measurement L3 ACHARD 2004D doi:10.1016/j.physletb.2004.02.045; roots: experiment:L3
+- lambda(gamma): 0.0  — Particle Data Group, 2026, S043LG/2026 measurement D0 ABAZOV 2009AD doi:10.1103/PhysRevD.80.053012 (not in PDG's average); roots: experiment:D0
+- lambda(gamma): -0.022  — Particle Data Group, 2026, S043LG/2026 OUR FIT -0.022+-0.019 (entry shared by particle and antiparticle); roots: experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:OPAL
+- lambdatilde(Z): -0.08  — Particle Data Group, 2026, S043LAZ/2026 measurement DLPH ABDALLAH 2008C doi:10.1140/epjc/s10052-008-0528-3; roots: experiment:DELPHI
+- lambdatilde(Z): -0.18  — Particle Data Group, 2026, S043LAZ/2026 measurement OPAL ABBIENDI 2001H doi:10.1007/s100520100602; roots: experiment:OPAL
+- lambdatilde(Z): -0.09000051028312182  — Particle Data Group, 2026, S043LAZ/2026 OUR AVERAGE -0.09+-0.07 (entry shared by particle and antiparticle); roots: experiment:DELPHI, experiment:OPAL
 - mass: 80360.2 MeV — Particle Data Group, 2026, S043M/2026 measurement CMS CHEKHOVSKY 2026  doi:10.1038/s41586-026-10168-5; roots: experiment:CMS
 - mass: 80366.5 MeV — Particle Data Group, 2026, S043M/2026 measurement ATLS AAD 2024CJ doi:10.1140/epjc/s10052-024-13190-x; roots: experiment:ATLAS
 - mass: 80354 MeV — Particle Data Group, 2026, S043M/2026 measurement LHCB AAIJ 2022C doi:10.1007/JHEP01(2022)036; roots: experiment:LHCb
@@ -47,6 +142,14 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - mass: 81800 MeV — Particle Data Group, 2026, S043M/2026 measurement UA1 ALBAJAR 1989  doi:10.1007/BF01548582 (not in PDG's average); roots: experiment:UA1
 - mass: 89000 MeV — Particle Data Group, 2026, S043M/2026 measurement UA1 ALBAJAR 1989  doi:10.1007/BF01548582 (not in PDG's average); roots: experiment:UA1
 - mass: 80362.5 MeV — Particle Data Group, 2026, S043M/2026 OUR EVALUATION 80.3625+-0.0077 (entry shared by particle and antiparticle); roots: experiment:ALEPH, experiment:ATLAS, experiment:CMS, experiment:D0, experiment:DELPHI, experiment:L3, experiment:LHCb, experiment:OPAL
+- mass: 80370 MeV — Wikidata, Q1029485 Q1029485$6451714e-4b7f-92f1-5883-33e562c9e91e citing Measurement of the W-boson mass in pp collisions at √s = 7 TeV with the ATLAS detector; roots: experiment:ATLAS
+- mass(W+)-mass(W-): -0.029 GeV — Particle Data Group, 2026, S043MD/2026 measurement ATLS AABOUD 2018J doi:10.1140/epjc/s10052-017-5475-4; roots: experiment:ATLAS
+- mass(W+)-mass(W-): -0.19 GeV — Particle Data Group, 2026, S043MD/2026 measurement CDF ABE 1990G doi:10.1103/PhysRevLett.65.2243; roots: experiment:CDF
+- mass(W+)-mass(W-): -0.02937911113483633 GeV — Particle Data Group, 2026, S043MD/2026 OUR AVERAGE -0.029+-0.028 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CDF
+- mass(Z)-mass(W): 10.818 GeV — Particle Data Group, 2026, S043MDZ/2026 measurement  PDG 2024  doi:10.1103/PhysRevD.110.030001; roots: paper:PDG 2024 
+- mass(Z)-mass(W): 10.4 GeV — Particle Data Group, 2026, S043MDZ/2026 measurement UA1 ALBAJAR 1989  doi:10.1007/BF01548582 (not in PDG's average); roots: experiment:UA1
+- mass(Z)-mass(W): 11.3 GeV — Particle Data Group, 2026, S043MDZ/2026 measurement UA2 ANSARI 1987  doi:10.1016/0370-2693(87)90324-8 (not in PDG's average); roots: experiment:UA2
+- mass(Z)-mass(W): 10.818 GeV — Particle Data Group, 2026, S043MDZ/2026 OUR AVERAGE 10.818+-0.013 (entry shared by particle and antiparticle); roots: paper:PDG 2024 
 - spin: 1 hbar — Particle Data Group, 2026, S043/2026 J; roots: PDG
 - width: 2202 MeV — Particle Data Group, 2026, S043W/2026 measurement ATLS AAD 2024CJ doi:10.1140/epjc/s10052-024-13190-x; roots: experiment:ATLAS
 - width: 2028 MeV — Particle Data Group, 2026, S043W/2026 measurement D0 ABAZOV 2009AK doi:10.1103/PhysRevLett.103.231802 (not in PDG's average); roots: experiment:D0
@@ -58,7 +161,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - width: 2100 MeV — Particle Data Group, 2026, S043W/2026 measurement UA2 ALITTI 1992  doi:10.1016/0370-2693(92)90333-Y (not in PDG's average); roots: experiment:UA2
 - width: 2180 MeV — Particle Data Group, 2026, S043W/2026 measurement UA1 ALBAJAR 1991  doi:10.1016/0370-2693(91)91760-S (not in PDG's average); roots: experiment:UA1
 - width: 2137.328174029357 MeV — Particle Data Group, 2026, S043W/2026 OUR AVERAGE 2.14+-0.05 (entry shared by particle and antiparticle); roots: experiment:ATLAS
-- (+17 superseded or non-counting values that agree, kept in the store)
+- (+32 superseded or non-counting values that agree, kept in the store)
 
 ## Relationships
 
@@ -80,6 +183,6 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-48 recorded steps. First: 2026-12-20T00:10:01Z by layer0-builder.
+134 recorded steps. First: 2026-12-20T00:19:51Z by layer0-builder.
 
-- layer0-builder: 48 steps
+- layer0-builder: 134 steps

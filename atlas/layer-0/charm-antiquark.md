@@ -21,10 +21,16 @@ Nothing missing.
 
 Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known.
 
+### Core and measured properties
+
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
 | electric_charge | — | -2/3 e | **Single source** | PDG |  |
 | mass | c-QUARK MASS | 1272.9 ± 4.5 MeV | **Verified** | experiment:BaBar, experiment:NOMD, paper:ALEXANDROU 2021 , paper:ALLISON 2008 , paper:BAZAVOV 2018 , paper:BLOSSIER 2010 , paper:CARRASCO 2014 , paper:CHAKRABORTY 2015  (+6 more) |  |
+| mass | unspecified mass definition (Wikidata) | — | **Hypothesis** | — |  |
+| mass(b)-mass(c) QUARK MASS DIFFERENCE | — | 3.45 ± 0.05 GeV | **Verified** | PDG, experiment:BaBar, experiment:DELPHI |  |
+| mass(b)/mass(c) MASS RATIO | — | 4.578 ± 0.008 | **Verified** | paper:BAZAVOV 2018 , paper:CHAKRABORTY 2015 , paper:HATTON 2021  |  |
+| mass(c)/mass(s) MASS RATIO | — | 11.783 ± 0.025 | **Verified** | paper:ALEXANDROU 2021 , paper:BAZAVOV 2014A, paper:BAZAVOV 2018 , paper:BLOSSIER 2010 , paper:CARRASCO 2014 , paper:CHAKRABORTY 2015 , paper:DAVIES 2010 , paper:DURR 2012  |  |
 | spin | — | 1/2 hbar | **Single source** | PDG |  |
 
 ## Sources behind each value
@@ -45,8 +51,24 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - mass: 1268 MeV — Particle Data Group, 2026, Q004M/2026 measurement LATT ALLISON 2008  doi:10.1103/PhysRevD.78.054513 (not in PDG's average); roots: paper:ALLISON 2008 
 - mass: 1319 MeV — Particle Data Group, 2026, Q004M/2026 measurement LATT DEDIVITIIS 2003  doi:10.1016/j.nuclphysb.2003.10.001 (not in PDG's average); roots: paper:DEDIVITIIS 2003 
 - mass: 1272.9 MeV — Particle Data Group, 2026, Q004M/2026 OUR EVALUATION 1.2729+-0.0045 (entry shared by particle and antiparticle); roots: experiment:BaBar, experiment:NOMD, paper:ALEXANDROU 2021 , paper:BAZAVOV 2018 , paper:CARRASCO 2014 , paper:COLQUHOUN 2026 , paper:HATTON 2020 , paper:HEITGER 2021 , paper:LYTLE 2018 
+- mass(b)-mass(c) QUARK MASS DIFFERENCE: 3.472 GeV — Particle Data Group, 2026, Q004MDB/2026 measurement BABR AUBERT 2010A doi:10.1103/PhysRevD.81.032003 (not in PDG's average); roots: experiment:BaBar
+- mass(b)-mass(c) QUARK MASS DIFFERENCE: 3.42 GeV — Particle Data Group, 2026, Q004MDB/2026 measurement DLPH ABDALLAH 2006B doi:10.1140/epjc/s2005-02406-7 (not in PDG's average); roots: experiment:DELPHI
+- mass(b)-mass(c) QUARK MASS DIFFERENCE: 3.45 GeV — Particle Data Group, 2026, Q004MDB/2026 OUR EVALUATION 3.45+-0.05 (entry shared by particle and antiparticle); roots: PDG
+- mass(b)/mass(c) MASS RATIO: 4.586  — Particle Data Group, 2026, Q004MBR/2026 measurement LATT HATTON 2021  doi:10.1103/PhysRevD.103.114508; roots: paper:HATTON 2021 
+- mass(b)/mass(c) MASS RATIO: 4.578  — Particle Data Group, 2026, Q004MBR/2026 measurement LATT BAZAVOV 2018  doi:10.1103/PhysRevD.98.054517; roots: paper:BAZAVOV 2018 
+- mass(b)/mass(c) MASS RATIO: 4.528  — Particle Data Group, 2026, Q004MBR/2026 measurement LATT CHAKRABORTY 2015  doi:10.1103/PhysRevD.91.054508; roots: paper:CHAKRABORTY 2015 
+- mass(b)/mass(c) MASS RATIO: 4.58  — Particle Data Group, 2026, Q004MBR/2026 OUR EVALUATION 4.58+-0.01 (entry shared by particle and antiparticle); roots: paper:BAZAVOV 2018 , paper:CHAKRABORTY 2015 , paper:HATTON 2021 
+- mass(c)/mass(s) MASS RATIO: 11.48  — Particle Data Group, 2026, Q004MSR/2026 measurement LATT ALEXANDROU 2021  doi:; roots: paper:ALEXANDROU 2021 
+- mass(c)/mass(s) MASS RATIO: 11.783  — Particle Data Group, 2026, Q004MSR/2026 measurement LATT BAZAVOV 2018  doi:10.1103/PhysRevD.98.054517; roots: paper:BAZAVOV 2018 
+- mass(c)/mass(s) MASS RATIO: 11.652  — Particle Data Group, 2026, Q004MSR/2026 measurement LATT CHAKRABORTY 2015  doi:10.1103/PhysRevD.91.054508; roots: paper:CHAKRABORTY 2015 
+- mass(c)/mass(s) MASS RATIO: 11.62  — Particle Data Group, 2026, Q004MSR/2026 measurement LATT CARRASCO 2014  doi:10.1016/j.nuclphysb.2014.07.025; roots: paper:CARRASCO 2014 
+- mass(c)/mass(s) MASS RATIO: 11.27  — Particle Data Group, 2026, Q004MSR/2026 measurement LATT DURR 2012  doi:10.1103/PhysRevLett.108.122003; roots: paper:DURR 2012 
+- mass(c)/mass(s) MASS RATIO: 11.85  — Particle Data Group, 2026, Q004MSR/2026 measurement LATT DAVIES 2010  doi:10.1103/PhysRevLett.104.132003; roots: paper:DAVIES 2010 
+- mass(c)/mass(s) MASS RATIO: 11.747  — Particle Data Group, 2026, Q004MSR/2026 measurement LATT BAZAVOV 2014A doi:10.1103/PhysRevD.90.074509 (not in PDG's average); roots: paper:BAZAVOV 2014A
+- mass(c)/mass(s) MASS RATIO: 12.0  — Particle Data Group, 2026, Q004MSR/2026 measurement LATT BLOSSIER 2010  doi:10.1103/PhysRevD.82.114513 (not in PDG's average); roots: paper:BLOSSIER 2010 
+- mass(c)/mass(s) MASS RATIO: 11.761  — Particle Data Group, 2026, Q004MSR/2026 OUR EVALUATION 11.761+-0.047 (entry shared by particle and antiparticle); roots: paper:ALEXANDROU 2021 , paper:BAZAVOV 2018 , paper:CARRASCO 2014 , paper:CHAKRABORTY 2015 , paper:DAVIES 2010 , paper:DURR 2012 
 - spin: 1/2 hbar — Particle Data Group, 2026, Q004/2026 J; roots: PDG
-- (+32 superseded or non-counting values that agree, kept in the store)
+- (+37 superseded or non-counting values that agree, kept in the store)
 
 ## Relationships
 
@@ -69,6 +91,6 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-52 recorded steps. First: 2026-12-20T00:10:01Z by layer0-builder.
+73 recorded steps. First: 2026-12-20T00:19:51Z by layer0-builder.
 
-- layer0-builder: 52 steps
+- layer0-builder: 73 steps

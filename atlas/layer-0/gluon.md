@@ -15,25 +15,29 @@ You are the intelligence of **gluon**. You are responsible for knowing everythin
 ## Job
 
 Required on record for a gauge boson: electric_charge, spin, mass
-Missing: mass
+Nothing missing.
 
 ## Properties
 
 Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known.
 
+### Core and measured properties
+
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
 | electric_charge | — | 0 e | **Single source** | PDG |  |
+| mass | — | — | **Hypothesis** | — |  |
 | spin | — | 1 hbar | **Single source** | PDG |  |
 
 ## Sources behind each value
 
 - electric_charge: 0 e — Particle Data Group, 2026, G021/2026 charge; roots: PDG
 - spin: 1 hbar — Particle Data Group, 2026, G021/2026 J; roots: PDG
+- (+3 superseded or non-counting values that agree, kept in the store)
 
 ## Checks you must satisfy (re-run from scratch)
 
-- **PASS** `job-complete` — Every entity has each property its category's job requires (a value, or a recorded bound plus an unknown). → missing ['mass'], each recorded as an explicit unknown
+- **PASS** `job-complete` — Every entity has each property its category's job requires (a value, or a recorded bound plus an unknown). → all required properties on record
   - physics: Creator directive D4 (specs/00-creator-directives.md); spec III-3, XVII-12.
 - **PASS** `spin-statistics-category` — Quarks and leptons (and their antiparticles) are spin-1/2 fermions; gauge bosons have spin 1; the Higgs boson has spin 0. → spin 1, category gauge boson expects 1
   - physics: Particle Data Group, Review of Particle Physics, 'Standard Model and Related Topics' and the particle listings; spin-statistics theorem (W. Pauli, Phys. Rev. 58, 716 (1940)).
@@ -45,6 +49,6 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-5 recorded steps. First: 2026-12-20T00:10:01Z by layer0-builder.
+8 recorded steps. First: 2026-12-20T00:19:51Z by layer0-builder.
 
-- layer0-builder: 5 steps
+- layer0-builder: 8 steps

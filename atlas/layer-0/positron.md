@@ -21,17 +21,28 @@ Nothing missing.
 
 Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known.
 
+### Core and measured properties
+
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
+| (electron g-factor(e+)-electron g-factor(e-)) / g(average) | — | -5e-13 ± 2.1e-12 | **Single source** | experiment:MRS |  |
+| (mass(e+)-mass(e-))/mass(average) | — | < 8E-09 | **Bound only** | — | upper limit: 8E-09  (pdg-2026) |
+| Disappearance and nuclear-de-excitation experiments | — | > 3.2E25 yr | **Bound only** | — | lower limit: 3.2E25 yr (pdg-2026) |
+| e ELECTRIC DIPOLE MOMENT (d) | — | < 4.1E-30 e cm | **Bound only** | — | upper limit: 4.1E-30 e cm (pdg-2026) |
 | electric_charge | — | 1 e | **Single source** | PDG |  |
-| mass | — | 0.51099895069 ± 1.6e-10 MeV | **Single source** | CODATA |  |
-| mass | e MASS | 0.51099895069 ± 1.6e-10 MeV | **Verified** | CODATA, paper:BEIER 2002 , paper:FARNHAM 1995  | non-counting source differs: 0.51099895 (pdg-2026); non-counting source differs: 0.51099891 (pdg-2026); non-counting source differs: 0.5110034 (pdg-2026) |
-| mass | e MASS (atomic mass units u) · unit u | 0.0005485799090441 ± 9.7e-15 u | **Verified** | CODATA, paper:BEIER 2002 , paper:FARNHAM 1995  |  |
-| mean_lifetime | unit yr | — | **Bound only** | — | lower limit: 6.599999999999999e+28 yr (pdg-2026) |
+| mass | — | 0.51099895069 ± 1.6e-10 MeV | **Verified** | CODATA, paper:BEIER 2002 , paper:FARNHAM 1995  | non-counting source differs: 0.51099895 (pdg-2026); non-counting source differs: 0.51099891 (pdg-2026); non-counting source differs: 0.5110034 (pdg-2026) |
+| mass | unit u | 0.0005485799090441 ± 9.7e-15 u | **Verified** | CODATA, paper:BEIER 2002 , paper:FARNHAM 1995  |  |
+| mean_lifetime | unit yr | > 6.6E28 yr | **Bound only** | — | lower limit: 6.6E28 yr (pdg-2026) |
+| mu_e/mu_B - 1 = (g-2)/2 | — | 0.00115965218062 ± 1.2e-13 | **Partly verified** | CODATA, experiment:MRS | non-counting source differs: 0.0011596521812799999 (pdg-2026) |
+| sigma(e+ e- --> e+- tau-+) / sigma(e+ e- --> mu+ mu-) | — | < 8.9E-06 | **Bound only** | — | upper limit: 8.9E-06  (pdg-2026) |
+| sigma(e+ e- --> mu+- tau-+) / sigma(e+ e- --> mu+ mu-) | — | < 4.0E-06 | **Bound only** | — | upper limit: 4.0E-06  (pdg-2026) |
 | spin | — | 1/2 hbar | **Single source** | PDG |  |
+| |q(e+) + q(e-)|/e | — | < 4E-08 | **Bound only** | — | upper limit: 4E-08  (pdg-2026) |
 
 ## Sources behind each value
 
+- (electron g-factor(e+)-electron g-factor(e-)) / g(average): -5e-13  — Particle Data Group, 2026, S003MMR/2026 measurement MRS VANDYCK 1987  doi:10.1103/PhysRevLett.59.26; roots: experiment:MRS
+- (electron g-factor(e+)-electron g-factor(e-)) / g(average): -5e-13  — Particle Data Group, 2026, S003MMR/2026 OUR AVERAGE -0.5+-2.1 (entry shared by particle and antiparticle); roots: experiment:MRS
 - electric_charge: 1 e — Particle Data Group, 2026, S003/2026 charge; roots: PDG
 - mass: 0.0005485799090441 u — Particle Data Group, 2026, S003AMU/2026 measurement RVUE MOHR 2025  doi:10.1103/RevModPhys.97.025002 — 2022 CODATA value; roots: CODATA
 - mass: 0.0005485799092 u — Particle Data Group, 2026, S003AMU/2026 measurement CNTR BEIER 2002  doi:10.1103/PhysRevLett.88.011603 (not in PDG's average); roots: paper:BEIER 2002 
@@ -45,8 +56,12 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - mass: 0.5110034 MeV — Particle Data Group, 2026, S003M/2026 measurement RVUE COHEN 1973  doi:10.1063/1.3253130 (not in PDG's average) — superseded by a later result from the same root (kept, not counted); roots: CODATA (shown, does not count)
 - mass: 0.51099895069 MeV — Particle Data Group, 2026, S003M/2026 OUR AVERAGE 0.51099895069+-0.00000000016 (entry shared by particle and antiparticle); roots: CODATA
 - mass: 0.51099895069 MeV — NIST CODATA recommended values, electron mass energy equivalent in MeV; roots: CODATA
+- mu_e/mu_B - 1 = (g-2)/2: 0.00115965218059  — Particle Data Group, 2026, S003MM/2026 measurement MRS FAN 2023  doi:10.1103/PhysRevLett.130.071801; roots: experiment:MRS
+- mu_e/mu_B - 1 = (g-2)/2: 0.00115965218046  — Particle Data Group, 2026, S003MM/2026 measurement RVUE MOHR 2025  doi:10.1103/RevModPhys.97.025002 (not in PDG's average) — 2022 CODATA value; roots: CODATA
+- mu_e/mu_B - 1 = (g-2)/2: 0.0011596521812799999  — Particle Data Group, 2026, S003MM/2026 measurement RVUE TIESINGA 2021  doi:10.1103/RevModPhys.93.025010 (not in PDG's average) — superseded by a later result from the same root (kept, not counted); roots: CODATA (shown, does not count)
+- mu_e/mu_B - 1 = (g-2)/2: 0.001159652180620676  — Particle Data Group, 2026, S003MM/2026 OUR AVERAGE 1159.65218062+-0.00000012 (entry shared by particle and antiparticle); roots: experiment:MRS
 - spin: 1/2 hbar — Particle Data Group, 2026, S003/2026 J; roots: PDG
-- (+12 superseded or non-counting values that agree, kept in the store)
+- (+34 superseded or non-counting values that agree, kept in the store)
 
 ## Relationships
 
@@ -68,6 +83,6 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-31 recorded steps. First: 2026-12-20T00:10:01Z by layer0-builder.
+65 recorded steps. First: 2026-12-20T00:19:51Z by layer0-builder.
 
-- layer0-builder: 31 steps
+- layer0-builder: 65 steps
