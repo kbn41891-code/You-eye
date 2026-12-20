@@ -27,6 +27,8 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
 | electric_charge | — | 2/3 e | **Single source** (Observed) | PDG |  |
+| intrinsic_parity | — | 1 | **Single source** (Observed) | PDG |  |
+| isospin | — | 0 | **Single source** (Observed) | PDG |  |
 | mass | c-QUARK MASS | 1272.9 ± 4.5 MeV | **Verified** (Established) | experiment:BaBar, experiment:H1, experiment:NOMD, experiment:ZEUS, paper:ALEXANDROU 2021 , paper:ALLISON 2008 , paper:BAZAVOV 2018 , paper:BLOSSIER 2010  (+8 more) |  |
 | mass(b)-mass(c) QUARK MASS DIFFERENCE | — | 3.45 ± 0.05 GeV | **Verified** (Established) | PDG, experiment:BaBar, experiment:DELPHI |  |
 | mass(b)/mass(c) MASS RATIO | — | 4.58 ± 0.01 | **Verified** (Established) | paper:BAZAVOV 2018 , paper:CHAKRABORTY 2015 , paper:HATTON 2021  |  |
@@ -38,6 +40,8 @@ Not counted (mass, unspecified mass definition (Wikidata)): 1273 from wikidata. 
 ## Sources behind each value
 
 - electric_charge: 2/3 e — Particle Data Group, 2026, Q004/2026 charge; roots: PDG
+- intrinsic_parity: 1  — Particle Data Group, 2026, Q004/2026 quantum_P; roots: PDG
+- isospin: 0  — Particle Data Group, 2026, Q004/2026 quantum_I; roots: PDG
 - mass: 1271.6 MeV — Particle Data Group, 2026, Q004M/2026 measurement LATT COLQUHOUN 2026  doi:10.1103/hvsx-nk6m; roots: paper:COLQUHOUN 2026 
 - mass: 1316 MeV — Particle Data Group, 2026, Q004M/2026 measurement LATT ALEXANDROU 2021  doi:; roots: paper:ALEXANDROU 2021 
 - mass: 1296 MeV — Particle Data Group, 2026, Q004M/2026 measurement LATT HEITGER 2021  doi:10.1007/JHEP05(2021)288; roots: paper:HEITGER 2021 
@@ -110,7 +114,7 @@ Not counted (mass, unspecified mass definition (Wikidata)): 1273 from wikidata. 
 
 ## How you were built
 
-72 recorded steps. First: 2026-12-20T15:09:30Z by layer0-builder.
+74 recorded steps. First: 2026-12-20T15:14:52Z by layer0-builder.
 
-- layer0-builder: 71 steps
+- layer0-builder: 73 steps
 - watch: 1 steps

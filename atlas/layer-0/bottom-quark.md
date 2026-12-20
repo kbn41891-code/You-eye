@@ -27,6 +27,8 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
 | electric_charge | — | -1/3 e | **Single source** (Observed) | PDG |  |
+| intrinsic_parity | — | 1 | **Single source** (Observed) | PDG |  |
+| isospin | — | 0 | **Single source** (Observed) | PDG |  |
 | mass | b-QUARK MASS | 4186 ± 6 MeV | **Verified** (Established) | experiment:BaBar, experiment:Belle, experiment:CLEO, experiment:DELPHI, experiment:H1, experiment:ZEUS, paper:BAZAVOV 2018 , paper:BERNARDONI 2014  (+11 more) |  |
 | mass(b)/mass(s) MASS RATIO | — | 53.88 ± 0.12 | **Partly verified** (Observed) | paper:BAZAVOV 2018 , paper:CHAKRABORTY 2015  |  |
 | spin | — | 1/2 hbar | **Single source** (Observed) | PDG |  |
@@ -36,6 +38,8 @@ Not counted (mass, unspecified mass definition (Wikidata)): 4183 from wikidata. 
 ## Sources behind each value
 
 - electric_charge: -1/3 e — Particle Data Group, 2026, Q005/2026 charge; roots: PDG
+- intrinsic_parity: 1  — Particle Data Group, 2026, Q005/2026 quantum_P; roots: PDG
+- isospin: 0  — Particle Data Group, 2026, Q005/2026 quantum_I; roots: PDG
 - mass: 4192.3 MeV — Particle Data Group, 2026, Q005M/2026 measurement LATT COLQUHOUN 2026  doi:10.1103/hvsx-nk6m; roots: paper:COLQUHOUN 2026 
 - mass: 4202 MeV — Particle Data Group, 2026, Q005M/2026 measurement LATT HATTON 2021  doi:10.1103/PhysRevD.103.114508; roots: paper:HATTON 2021 
 - mass: 4195 MeV — Particle Data Group, 2026, Q005M/2026 measurement LATT BAZAVOV 2018  doi:10.1103/PhysRevD.98.054517; roots: paper:BAZAVOV 2018 
@@ -108,7 +112,7 @@ Not counted (mass, unspecified mass definition (Wikidata)): 4183 from wikidata. 
 
 ## How you were built
 
-68 recorded steps. First: 2026-12-20T15:09:30Z by layer0-builder.
+70 recorded steps. First: 2026-12-20T15:14:52Z by layer0-builder.
 
-- layer0-builder: 67 steps
+- layer0-builder: 69 steps
 - watch: 1 steps

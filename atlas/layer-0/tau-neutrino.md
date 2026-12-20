@@ -65,7 +65,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-8 recorded steps. First: 2026-12-20T15:09:30Z by layer0-builder.
+8 recorded steps. First: 2026-12-20T15:14:52Z by layer0-builder.
 
 - layer0-builder: 7 steps
 - watch: 1 steps

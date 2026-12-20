@@ -169,6 +169,22 @@ def build(store, raw: Path) -> dict:
             store.observe(e, "spin", str(Fraction(p["quantum_J"])), "pdg-2026", ACTOR, unit="hbar",
                           locator=f"{p['pdgid']} J")
         report["observations"] += 2
+        # Further quantum numbers PDG states for the particle (team review, 2026-12-20: missing on every card).
+        for key, prop in (("quantum_I", "isospin"), ("quantum_P", "intrinsic_parity"),
+                          ("quantum_C", "charge_conjugation_parity"), ("quantum_G", "g_parity")):
+            raw_q = p.get(key)
+            if raw_q in (None, ""):
+                continue
+            qv = {"+": "1", "-": "-1"}.get(raw_q, raw_q)
+            try:
+                Fraction(qv)
+            except ValueError:
+                note = f"PDG gives {n} {prop} as '{raw_q}' (not a single number); kept in the raw snapshot only"
+                if note not in report["findings"]:
+                    report["findings"].append(note)
+                continue
+            store.observe(e, prop, qv, "pdg-2026", ACTOR, unit="", locator=f"{p['pdgid']} {key}")
+            report["observations"] += 1
         for kind in ("masses", "widths", "lifetimes", "other_properties", "branching_fractions"):
             fixed = {"masses": "mass", "widths": "width", "lifetimes": "mean_lifetime"}.get(kind)
             canon_units = [CANON.get(fixed, (x["units"], {}))[0] if x["units"] in CANON.get(fixed, (None, {}))[1]

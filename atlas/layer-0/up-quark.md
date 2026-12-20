@@ -27,6 +27,8 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
 | electric_charge | — | 2/3 e | **Single source** (Observed) | PDG |  |
+| intrinsic_parity | — | 1 | **Single source** (Observed) | PDG |  |
+| isospin | — | 1/2 | **Single source** (Observed) | PDG |  |
 | mass | u-QUARK MASS | 2.16 ± 0.07 MeV | **Single source** (Observed) | PDG |  |
 | spin | — | 1/2 hbar | **Single source** (Observed) | PDG |  |
 
@@ -35,6 +37,8 @@ Not counted (mass, unspecified mass definition (Wikidata)): 2.16 from wikidata. 
 ## Sources behind each value
 
 - electric_charge: 2/3 e — Particle Data Group, 2026, Q002/2026 charge; roots: PDG
+- intrinsic_parity: 1  — Particle Data Group, 2026, Q002/2026 quantum_P; roots: PDG
+- isospin: 1/2  — Particle Data Group, 2026, Q002/2026 quantum_I; roots: PDG
 - mass: 2.16 MeV — Particle Data Group, 2026, Q002M/2026 OUR EVALUATION 2.16+-0.07 (entry shared by particle and antiparticle); roots: PDG
 - spin: 1/2 hbar — Particle Data Group, 2026, Q002/2026 J; roots: PDG
 - (+3 superseded or non-counting values that agree, kept in the store)
@@ -64,7 +68,7 @@ Not counted (mass, unspecified mass definition (Wikidata)): 2.16 from wikidata. 
 
 ## How you were built
 
-9 recorded steps. First: 2026-12-20T15:09:30Z by layer0-builder.
+11 recorded steps. First: 2026-12-20T15:14:52Z by layer0-builder.
 
-- layer0-builder: 8 steps
+- layer0-builder: 10 steps
 - watch: 1 steps

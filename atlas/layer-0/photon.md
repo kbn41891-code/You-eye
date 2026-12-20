@@ -26,14 +26,18 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
+| charge_conjugation_parity | — | -1 | **Single source** (Observed) | PDG |  |
 | electric_charge | — | 0 e | **Single source** (Observed) | PDG |  |
 | gamma CHARGE | — | < 1E-46 e | **Bound only** (Unknown) | — | upper limit: 1E-46 e (pdg-2026) |
+| intrinsic_parity | — | -1 | **Single source** (Observed) | PDG |  |
 | mass | — | < 1E-24 MeV | **Bound only** (Unknown) | — | upper limit: 1E-24 MeV (pdg-2026); not counted, differs: 1.6E-20 (pdg-2026); not counted, differs: 0 (wikidata; copy of PDG, which is read directly (the copied edition may be older)); not counted, differs: 1E-27 (wikidata; PDG gives only a limit for this quantity; a point value is not counted) |
 | spin | — | 1 hbar | **Single source** (Observed) | PDG |  |
 
 ## Sources behind each value
 
+- charge_conjugation_parity: -1  — Particle Data Group, 2026, S000/2026 quantum_C; roots: PDG
 - electric_charge: 0 e — Particle Data Group, 2026, S000/2026 charge; roots: PDG
+- intrinsic_parity: -1  — Particle Data Group, 2026, S000/2026 quantum_P; roots: PDG
 - spin: 1 hbar — Particle Data Group, 2026, S000/2026 J; roots: PDG
 - (+5 superseded or non-counting values that agree, kept in the store)
 
@@ -68,7 +72,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-13 recorded steps. First: 2026-12-20T15:09:30Z by layer0-builder.
+15 recorded steps. First: 2026-12-20T15:14:52Z by layer0-builder.
 
-- layer0-builder: 12 steps
+- layer0-builder: 14 steps
 - watch: 1 steps

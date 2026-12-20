@@ -32,6 +32,8 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 | F_{V+A} | — | < 2.9E-01 | **Bound only** (Unknown) | — | upper limit: 2.9E-01  (pdg-2026); not counted, differs: -0.06 (pdg-2026) |
 | Mixing Angle of CP-even and CP-odd t-Quark Yukawa Couplings | — | 11 ± 73 degrees | **Single source** (Observed) | experiment:ATLAS |  |
 | electric_charge | — | 2/3 e | **Partly verified** (Observed) | PDG, experiment:ATLAS |  |
+| intrinsic_parity | — | 1 | **Single source** (Observed) | PDG |  |
+| isospin | — | 0 | **Single source** (Observed) | PDG |  |
 | mass | t-Quark Mass (Direct Measurements) | 172604 ± 270 MeV | **Verified** (Established) | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0, paper:BHAT 1998B |  |
 | mass | t-Quark Mass from Cross-Section Measurements | 162500 ± 2100 MeV | **Single source** (Observed) | experiment:D0 |  |
 | mass | t-Quark Pole Mass from Cross-Section Measurements | 172054 ± 610 MeV | **Verified** (Established) | experiment:ATLAS, experiment:CMS, experiment:D0 |  |
@@ -84,6 +86,8 @@ Not counted (mass, unspecified mass definition (Wikidata)): 172570 from wikidata
 - electric_charge: 2/3 e — Particle Data Group, 2026, Q007/2026 charge; roots: PDG
 - electric_charge: 0.64 e — Particle Data Group, 2026, Q007TQ/2026 measurement ATLS AAD 2013AY doi:10.1007/JHEP11(2013)031; roots: experiment:ATLAS
 - electric_charge: 0.64 e — Particle Data Group, 2026, Q007TQ/2026 OUR AVERAGE 0.64+-0.08 (entry shared by particle and antiparticle); roots: experiment:ATLAS
+- intrinsic_parity: 1  — Particle Data Group, 2026, Q007/2026 quantum_P; roots: PDG
+- isospin: 0  — Particle Data Group, 2026, Q007/2026 quantum_I; roots: PDG
 - mass: 172950 MeV — Particle Data Group, 2026, Q007TP/2026 measurement ATLS AAD 2025H doi:10.1016/j.physletb.2025.139608; roots: experiment:ATLAS
 - mass: 171770 MeV — Particle Data Group, 2026, Q007TP/2026 measurement CMS TUMASYAN 2023BB doi:10.1140/epjc/s10052-023-12050-4; roots: experiment:CMS
 - mass: 173060 MeV — Particle Data Group, 2026, Q007TP/2026 measurement CMS TUMASYAN 2023Z doi:10.1140/epjc/s10052-023-11587-8; roots: experiment:CMS
@@ -165,7 +169,7 @@ Not counted (mass, unspecified mass definition (Wikidata)): 172570 from wikidata
 
 ## How you were built
 
-198 recorded steps. First: 2026-12-20T15:09:30Z by layer0-builder.
+200 recorded steps. First: 2026-12-20T15:14:52Z by layer0-builder.
 
-- layer0-builder: 197 steps
+- layer0-builder: 199 steps
 - watch: 1 steps

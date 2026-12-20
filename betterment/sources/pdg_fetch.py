@@ -79,6 +79,7 @@ def fetch(names=LAYER0_PDG_NAMES) -> dict:
         anti = getattr(p, "antiparticle", None)
         rec = {"name": p.name, "pdgid": p.pdgid, "mcid": p.mcid, "charge": p.charge,
                "quantum_J": p.quantum_J, "quantum_P": p.quantum_P, "quantum_C": p.quantum_C,
+               "quantum_I": p.quantum_I, "quantum_G": p.quantum_G,
                "is_quark": p.is_quark, "is_lepton": p.is_lepton, "is_boson": p.is_boson,
                "antiparticle": anti.name if anti is not None else None,
                "masses": [], "widths": [], "lifetimes": [], "other_properties": [], "branching_fractions": []}

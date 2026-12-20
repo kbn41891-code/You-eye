@@ -27,12 +27,16 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
 | electric_charge | — | 0 e | **Single source** (Observed) | PDG |  |
+| intrinsic_parity | — | -1 | **Single source** (Observed) | PDG |  |
+| isospin | — | 0 | **Single source** (Observed) | PDG |  |
 | mass | — | — | **Unknown** (Unknown) | — | not counted, differs: 0 (wikidata; copy of PDG, which is read directly (the copied edition may be older)) |
 | spin | — | 1 hbar | **Single source** (Observed) | PDG |  |
 
 ## Sources behind each value
 
 - electric_charge: 0 e — Particle Data Group, 2026, G021/2026 charge; roots: PDG
+- intrinsic_parity: -1  — Particle Data Group, 2026, G021/2026 quantum_P; roots: PDG
+- isospin: 0  — Particle Data Group, 2026, G021/2026 quantum_I; roots: PDG
 - spin: 1 hbar — Particle Data Group, 2026, G021/2026 J; roots: PDG
 - (+3 superseded or non-counting values that agree, kept in the store)
 
@@ -67,7 +71,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-9 recorded steps. First: 2026-12-20T15:09:30Z by layer0-builder.
+11 recorded steps. First: 2026-12-20T15:14:52Z by layer0-builder.
 
-- layer0-builder: 8 steps
+- layer0-builder: 10 steps
 - watch: 1 steps

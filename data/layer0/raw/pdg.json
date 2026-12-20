@@ -14425,6 +14425,8 @@
    ],
    "pdgid": "S126/2026",
    "quantum_C": null,
+   "quantum_G": null,
+   "quantum_I": null,
    "quantum_J": "0",
    "quantum_P": null,
    "widths": [
@@ -21524,6 +21526,8 @@
    ],
    "pdgid": "S043/2026",
    "quantum_C": null,
+   "quantum_G": null,
+   "quantum_I": null,
    "quantum_J": "1",
    "quantum_P": null,
    "widths": [
@@ -28406,6 +28410,8 @@
    ],
    "pdgid": "S043/2026",
    "quantum_C": null,
+   "quantum_G": null,
+   "quantum_I": null,
    "quantum_J": "1",
    "quantum_P": null,
    "widths": [
@@ -48277,6 +48283,8 @@
    ],
    "pdgid": "S044/2026",
    "quantum_C": null,
+   "quantum_G": null,
+   "quantum_I": null,
    "quantum_J": "1",
    "quantum_P": null,
    "widths": [
@@ -50637,6 +50645,8 @@
    ],
    "pdgid": "Q005/2026",
    "quantum_C": null,
+   "quantum_G": null,
+   "quantum_I": "0",
    "quantum_J": "1/2",
    "quantum_P": "+",
    "widths": []
@@ -52532,6 +52542,8 @@
    ],
    "pdgid": "Q005/2026",
    "quantum_C": null,
+   "quantum_G": null,
+   "quantum_I": "0",
    "quantum_J": "1/2",
    "quantum_P": "-",
    "widths": []
@@ -54610,6 +54622,8 @@
    ],
    "pdgid": "Q004/2026",
    "quantum_C": null,
+   "quantum_G": null,
+   "quantum_I": "0",
    "quantum_J": "1/2",
    "quantum_P": "+",
    "widths": []
@@ -56688,6 +56702,8 @@
    ],
    "pdgid": "Q004/2026",
    "quantum_C": null,
+   "quantum_G": null,
+   "quantum_I": "0",
    "quantum_J": "1/2",
    "quantum_P": "-",
    "widths": []
@@ -56738,6 +56754,8 @@
    "other_properties": [],
    "pdgid": "Q001/2026",
    "quantum_C": null,
+   "quantum_G": null,
+   "quantum_I": "1/2",
    "quantum_J": "1/2",
    "quantum_P": "+",
    "widths": []
@@ -56788,6 +56806,8 @@
    "other_properties": [],
    "pdgid": "Q001/2026",
    "quantum_C": null,
+   "quantum_G": null,
+   "quantum_I": "1/2",
    "quantum_J": "1/2",
    "quantum_P": "-",
    "widths": []
@@ -59572,6 +59592,8 @@
    ],
    "pdgid": "S003/2026",
    "quantum_C": null,
+   "quantum_G": null,
+   "quantum_I": null,
    "quantum_J": "1/2",
    "quantum_P": null,
    "widths": []
@@ -62356,6 +62378,8 @@
    ],
    "pdgid": "S003/2026",
    "quantum_C": null,
+   "quantum_G": null,
+   "quantum_I": null,
    "quantum_J": "1/2",
    "quantum_P": null,
    "widths": []
@@ -62374,6 +62398,8 @@
    "other_properties": [],
    "pdgid": "G021/2026",
    "quantum_C": null,
+   "quantum_G": null,
+   "quantum_I": "0",
    "quantum_J": "1",
    "quantum_P": "-",
    "widths": []
@@ -63820,6 +63846,8 @@
    ],
    "pdgid": "S000/2026",
    "quantum_C": "-",
+   "quantum_G": null,
+   "quantum_I": "0,1",
    "quantum_J": "1",
    "quantum_P": "-",
    "widths": []
@@ -69846,6 +69874,8 @@
    ],
    "pdgid": "S004/2026",
    "quantum_C": null,
+   "quantum_G": null,
+   "quantum_I": null,
    "quantum_J": "1/2",
    "quantum_P": null,
    "widths": []
@@ -75872,6 +75902,8 @@
    ],
    "pdgid": "S004/2026",
    "quantum_C": null,
+   "quantum_G": null,
+   "quantum_I": null,
    "quantum_J": "1/2",
    "quantum_P": null,
    "widths": []
@@ -75890,6 +75922,8 @@
    "other_properties": [],
    "pdgid": "S001/2026",
    "quantum_C": null,
+   "quantum_G": null,
+   "quantum_I": null,
    "quantum_J": "1/2",
    "quantum_P": null,
    "widths": []
@@ -75908,6 +75942,8 @@
    "other_properties": [],
    "pdgid": "S002/2026",
    "quantum_C": null,
+   "quantum_G": null,
+   "quantum_I": null,
    "quantum_J": "1/2",
    "quantum_P": null,
    "widths": []
@@ -75926,6 +75962,8 @@
    "other_properties": [],
    "pdgid": "S036/2026",
    "quantum_C": null,
+   "quantum_G": null,
+   "quantum_I": null,
    "quantum_J": "1/2",
    "quantum_P": null,
    "widths": []
@@ -75944,6 +75982,8 @@
    "other_properties": [],
    "pdgid": "S001/2026",
    "quantum_C": null,
+   "quantum_G": null,
+   "quantum_I": null,
    "quantum_J": "1/2",
    "quantum_P": null,
    "widths": []
@@ -75962,6 +76002,8 @@
    "other_properties": [],
    "pdgid": "S002/2026",
    "quantum_C": null,
+   "quantum_G": null,
+   "quantum_I": null,
    "quantum_J": "1/2",
    "quantum_P": null,
    "widths": []
@@ -75980,6 +76022,8 @@
    "other_properties": [],
    "pdgid": "S036/2026",
    "quantum_C": null,
+   "quantum_G": null,
+   "quantum_I": null,
    "quantum_J": "1/2",
    "quantum_P": null,
    "widths": []
@@ -76030,6 +76074,8 @@
    "other_properties": [],
    "pdgid": "Q003/2026",
    "quantum_C": null,
+   "quantum_G": null,
+   "quantum_I": "0",
    "quantum_J": "1/2",
    "quantum_P": "+",
    "widths": []
@@ -76080,6 +76126,8 @@
    "other_properties": [],
    "pdgid": "Q003/2026",
    "quantum_C": null,
+   "quantum_G": null,
+   "quantum_I": "0",
    "quantum_J": "1/2",
    "quantum_P": "-",
    "widths": []
@@ -82451,6 +82499,8 @@
    ],
    "pdgid": "Q007/2026",
    "quantum_C": null,
+   "quantum_G": null,
+   "quantum_I": "0",
    "quantum_J": "1/2",
    "quantum_P": "+",
    "widths": [
@@ -98387,6 +98437,8 @@
    ],
    "pdgid": "S035/2026",
    "quantum_C": null,
+   "quantum_G": null,
+   "quantum_I": null,
    "quantum_J": "1/2",
    "quantum_P": null,
    "widths": []
@@ -114042,6 +114094,8 @@
    ],
    "pdgid": "S035/2026",
    "quantum_C": null,
+   "quantum_G": null,
+   "quantum_I": null,
    "quantum_J": "1/2",
    "quantum_P": null,
    "widths": []
@@ -120413,6 +120467,8 @@
    ],
    "pdgid": "Q007/2026",
    "quantum_C": null,
+   "quantum_G": null,
+   "quantum_I": "0",
    "quantum_J": "1/2",
    "quantum_P": "-",
    "widths": [
@@ -120744,6 +120800,8 @@
    "other_properties": [],
    "pdgid": "Q002/2026",
    "quantum_C": null,
+   "quantum_G": null,
+   "quantum_I": "1/2",
    "quantum_J": "1/2",
    "quantum_P": "+",
    "widths": []
@@ -120794,6 +120852,8 @@
    "other_properties": [],
    "pdgid": "Q002/2026",
    "quantum_C": null,
+   "quantum_G": null,
+   "quantum_I": "1/2",
    "quantum_J": "1/2",
    "quantum_P": "-",
    "widths": []
