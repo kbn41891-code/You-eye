@@ -56,6 +56,14 @@ def summary_line(store, entity_id: str) -> str:
     return f"{e['name']} ({entity_id}, {e['category']}): " + "; ".join(parts)
 
 
+def _why_excluded(note: str) -> str:
+    """The sentences of a PDG footnote that say why a result is left out, else its start."""
+    import re
+    sents = re.split(r"(?<=\.)\s+", note)
+    why = [x for x in sents if re.search(r"not used|not included|exclud|ill-suited|supersed|not averaged|omitted", x, re.I)]
+    return (" ".join(why) or note)[:250]
+
+
 def card(store, entity_id: str, results=None, compact: bool = False) -> str:
     """compact=True drops the per-source list and the decay table (for reviewers with small
     input allowances); it never drops a status, a disagreement or an unknown."""
@@ -102,11 +110,13 @@ def card(store, entity_id: str, results=None, compact: bool = False) -> str:
         for lim in f.limits:
             notes.append(f"{lim['kind'].replace('_', ' ')}: {lim['value']} {lim['unit'] or ''} ({lim['source']})")
         for d in f.excluded_conflicts:
-            notes.append(f"EXCLUDED BY COMPILER, UNDER INVESTIGATION: {d['value']} ({', '.join(d['roots'])})")
+            pdg_note = (d.get("locator") or "").split(" — PDG note: ", 1)
+            notes.append(f"EXCLUDED BY COMPILER, UNDER INVESTIGATION: {d['value']} ({', '.join(d['roots'])})"
+                         + (f"; PDG's note: {_why_excluded(pdg_note[1])}" if len(pdg_note) > 1 else "; PDG gives no reason"))
         for n in f.noncounting_conflicts:
             why = (n.get("locator") or "").split(" — ", 1)
             notes.append(f"not counted, differs: {n['value']} ({n['source']}"
-                         + (f"; {why[1]}" if len(why) > 1 else "") + ")")
+                         + (f"; {why[1].split(' — PDG note: ')[0]}" if len(why) > 1 else "") + ")")
         val = _fmt(f.value, f.unit, f.sigma) if f.value else (
             "; ".join(("< " if lim["kind"] == "upper_limit" else "> ") + f"{lim['value']} {lim['unit'] or ''}".strip()
                       for lim in f.limits[:1]) or "—")

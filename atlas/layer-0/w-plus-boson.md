@@ -42,7 +42,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 | lambda(Z) | — | -0.088 ± 0.064 | **Single source** (Observed) | experiment:L3 |  |
 | lambda(gamma) | — | -0.022 ± 0.019 | **Verified** (Established) | experiment:ALEPH, experiment:D0, experiment:DELPHI, experiment:L3, experiment:OPAL |  |
 | lambdatilde(Z) | — | -0.090 ± 0.067 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
-| mass | — | 80362.5 ± 7.7 MeV | **Verified** (Established) | experiment:ALEPH, experiment:ATLAS, experiment:CMS, experiment:D0, experiment:DELPHI, experiment:H1, experiment:L3, experiment:LHCb (+3 more) | EXCLUDED BY COMPILER, UNDER INVESTIGATION: 80433.5 (experiment:CDF) |
+| mass | — | 80362.5 ± 7.7 MeV | **Verified** (Established) | experiment:ALEPH, experiment:ATLAS, experiment:CMS, experiment:D0, experiment:DELPHI, experiment:H1, experiment:L3, experiment:LHCb (+3 more) | EXCLUDED BY COMPILER, UNDER INVESTIGATION: 80433.5 (experiment:CDF); PDG's note: This measurement supersedes AALTONEN 2012E, but is not used in OUR EVALUATION. |
 | mass(W+)-mass(W-) | — | -0.029 ± 0.028 GeV | **Partly verified** (Observed) | experiment:ATLAS, experiment:CDF |  |
 | mass(Z)-mass(W) | — | 10.818 ± 0.013 GeV | **Verified** (Established) | experiment:UA1, experiment:UA2, paper:PDG 2024  |  |
 | spin | — | 1 hbar | **Single source** (Observed) | PDG |  |
@@ -80,9 +80,9 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - W ANOMALOUS MAGNETIC MOMENT: 2.22 e/2mass(W) — Particle Data Group, 2026, S043WMG/2026 measurement DLPH ABREU 2001I doi:10.1016/S0370-2693(01)00135-6; roots: experiment:DELPHI
 - W ANOMALOUS MAGNETIC MOMENT: 2.22 e/2mass(W) — Particle Data Group, 2026, S043WMG/2026 OUR AVERAGE 2.22+-0.20 (entry shared by particle and antiparticle); roots: experiment:DELPHI
 - W/Z MASS RATIO: 0.88136  — Particle Data Group, 2026, S043MR/2026 measurement  PDG 2024  doi:10.1103/PhysRevD.110.030001; roots: paper:PDG 2024 
-- W/Z MASS RATIO: 0.8821  — Particle Data Group, 2026, S043MR/2026 measurement D0 ABBOTT 1998N doi:10.1103/PhysRevD.58.092003 (not in PDG's average); roots: experiment:D0
-- W/Z MASS RATIO: 0.88114  — Particle Data Group, 2026, S043MR/2026 measurement D0 ABBOTT 1998P doi:10.1103/PhysRevD.58.012002 (not in PDG's average); roots: experiment:D0
-- W/Z MASS RATIO: 0.8813  — Particle Data Group, 2026, S043MR/2026 measurement UA2 ALITTI 1992B doi:10.1016/0370-2693(92)90332-X (not in PDG's average); roots: experiment:UA2
+- W/Z MASS RATIO: 0.8821  — Particle Data Group, 2026, S043MR/2026 measurement D0 ABBOTT 1998N doi:10.1103/PhysRevD.58.092003 (not in PDG's average) — PDG note: ABBOTT 1998N obtain this from a study of 28323 W --> e nu_e and 3294 Z --> e+ e- decays. Of this latter sample, 2179 events are used to calibrate the electron energy scale.; roots: experiment:D0
+- W/Z MASS RATIO: 0.88114  — Particle Data Group, 2026, S043MR/2026 measurement D0 ABBOTT 1998P doi:10.1103/PhysRevD.58.012002 (not in PDG's average) — PDG note: ABBOTT 1998P obtain this from a study of 5982 W --> e nu_e events. The systematic error includes an uncertainty of +-0.00175 due to the electron energy scale.; roots: experiment:D0
+- W/Z MASS RATIO: 0.8813  — Particle Data Group, 2026, S043MR/2026 measurement UA2 ALITTI 1992B doi:10.1016/0370-2693(92)90332-X (not in PDG's average) — PDG note: Scale error cancels in this ratio.; roots: experiment:UA2
 - W/Z MASS RATIO: 0.88136  — Particle Data Group, 2026, S043MR/2026 OUR AVERAGE 0.88136+-0.00015 (entry shared by particle and antiparticle); roots: paper:PDG 2024 
 - decay: W+ --> c X: 0.3303419764505119  — Particle Data Group, 2026, S043.12/2026 OUR AVERAGE 33.0+-1.2 (entry shared by particle and antiparticle); roots: PDG
 - decay: W+ --> c sbar: 0.310086  — Particle Data Group, 2026, S043.10/2026 OUR AVERAGE 31+13-11 (entry shared by particle and antiparticle); roots: PDG
@@ -97,7 +97,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - g(1)**Z: 1.001  — Particle Data Group, 2026, S043DG1/2026 measurement ALEP SCHAEL 2005A doi:10.1016/j.physletb.2005.03.058; roots: experiment:ALEPH
 - g(1)**Z: 0.987  — Particle Data Group, 2026, S043DG1/2026 measurement OPAL ABBIENDI 2004D doi:10.1140/epjc/s2003-01524-6; roots: experiment:OPAL
 - g(1)**Z: 0.966  — Particle Data Group, 2026, S043DG1/2026 measurement L3 ACHARD 2004D doi:10.1016/j.physletb.2004.02.045; roots: experiment:L3
-- g(1)**Z: 1.04  — Particle Data Group, 2026, S043DG1/2026 measurement D0 ABAZOV 2009AD doi:10.1103/PhysRevD.80.053012 (not in PDG's average); roots: experiment:D0
+- g(1)**Z: 1.04  — Particle Data Group, 2026, S043DG1/2026 measurement D0 ABAZOV 2009AD doi:10.1103/PhysRevD.80.053012 (not in PDG's average) — PDG note: ABAZOV 2009AD study the p pbar --> lepton nu 2jet process arising in W W and W Z production. They select 12,473 (14,392) events in the electron (muon) channel with an expected di-boson signal of 436 (527) events. The results on the anomalous couplings are derived from an analysis of the pT spectrum of the 2-jet system and quoted at 68% C.L. and for a form factor of 2 TeV. This measurement is not u; roots: experiment:D0
 - g(1)**Z: 0.984  — Particle Data Group, 2026, S043DG1/2026 OUR FIT 0.984+0.018-0.020 (entry shared by particle and antiparticle); roots: experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:OPAL
 - g(4)**Z: -0.39  — Particle Data Group, 2026, S043GZ4/2026 measurement DLPH ABDALLAH 2008C doi:10.1140/epjc/s10052-008-0528-3; roots: experiment:DELPHI
 - g(4)**Z: -0.02  — Particle Data Group, 2026, S043GZ4/2026 measurement OPAL ABBIENDI 2001H doi:10.1007/s100520100602; roots: experiment:OPAL
@@ -111,7 +111,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - kappa(gamma): 0.971  — Particle Data Group, 2026, S043DKG/2026 measurement ALEP SCHAEL 2005A doi:10.1016/j.physletb.2005.03.058; roots: experiment:ALEPH
 - kappa(gamma): 0.88  — Particle Data Group, 2026, S043DKG/2026 measurement OPAL ABBIENDI 2004D doi:10.1140/epjc/s2003-01524-6; roots: experiment:OPAL
 - kappa(gamma): 1.013  — Particle Data Group, 2026, S043DKG/2026 measurement L3 ACHARD 2004D doi:10.1016/j.physletb.2004.02.045; roots: experiment:L3
-- kappa(gamma): 1.07  — Particle Data Group, 2026, S043DKG/2026 measurement D0 ABAZOV 2009AD doi:10.1103/PhysRevD.80.053012 (not in PDG's average); roots: experiment:D0
+- kappa(gamma): 1.07  — Particle Data Group, 2026, S043DKG/2026 measurement D0 ABAZOV 2009AD doi:10.1103/PhysRevD.80.053012 (not in PDG's average) — PDG note: ABAZOV 2009AD study the p pbar --> lepton nu 2jet process arising in W W and W Z production. They select 12,473 (14,392) events in the electron (muon) channel with an expected di-boson signal of 436 (527) events. The results on the anomalous couplings are derived from an analysis of the pT spectrum of the 2-jet system and quoted at 68% C.L. and for a form factor of 2 TeV. This measurement is not u; roots: experiment:D0
 - kappa(gamma): 0.982  — Particle Data Group, 2026, S043DKG/2026 OUR FIT 0.982+-0.042 (entry shared by particle and antiparticle); roots: experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:OPAL
 - kappatilde(Z): -0.09  — Particle Data Group, 2026, S043KAZ/2026 measurement DLPH ABDALLAH 2008C doi:10.1140/epjc/s10052-008-0528-3; roots: experiment:DELPHI
 - kappatilde(Z): -0.2  — Particle Data Group, 2026, S043KAZ/2026 measurement OPAL ABBIENDI 2001H doi:10.1007/s100520100602; roots: experiment:OPAL
@@ -122,7 +122,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - lambda(gamma): -0.012  — Particle Data Group, 2026, S043LG/2026 measurement ALEP SCHAEL 2005A doi:10.1016/j.physletb.2005.03.058; roots: experiment:ALEPH
 - lambda(gamma): -0.06  — Particle Data Group, 2026, S043LG/2026 measurement OPAL ABBIENDI 2004D doi:10.1140/epjc/s2003-01524-6; roots: experiment:OPAL
 - lambda(gamma): -0.021  — Particle Data Group, 2026, S043LG/2026 measurement L3 ACHARD 2004D doi:10.1016/j.physletb.2004.02.045; roots: experiment:L3
-- lambda(gamma): 0.0  — Particle Data Group, 2026, S043LG/2026 measurement D0 ABAZOV 2009AD doi:10.1103/PhysRevD.80.053012 (not in PDG's average); roots: experiment:D0
+- lambda(gamma): 0.0  — Particle Data Group, 2026, S043LG/2026 measurement D0 ABAZOV 2009AD doi:10.1103/PhysRevD.80.053012 (not in PDG's average) — PDG note: ABAZOV 2009AD study the p pbar --> lepton nu 2jet process arising in W W and W Z production. They select 12,473 (14,392) events in the electron (muon) channel with an expected di-boson signal of 436 (527) events. The results on the anomalous couplings are derived from an analysis of the pT spectrum of the 2-jet system and quoted at 68% C.L. and for a form factor of 2 TeV. This measurement is not u; roots: experiment:D0
 - lambda(gamma): -0.022  — Particle Data Group, 2026, S043LG/2026 OUR FIT -0.022+-0.019 (entry shared by particle and antiparticle); roots: experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:OPAL
 - lambdatilde(Z): -0.08  — Particle Data Group, 2026, S043LAZ/2026 measurement DLPH ABDALLAH 2008C doi:10.1140/epjc/s10052-008-0528-3; roots: experiment:DELPHI
 - lambdatilde(Z): -0.18  — Particle Data Group, 2026, S043LAZ/2026 measurement OPAL ABBIENDI 2001H doi:10.1007/s100520100602; roots: experiment:OPAL
@@ -135,13 +135,13 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - mass: 80415 MeV — Particle Data Group, 2026, S043M/2026 measurement OPAL ABBIENDI 2006  doi:10.1140/epjc/s2005-02440-5; roots: experiment:OPAL
 - mass: 80270 MeV — Particle Data Group, 2026, S043M/2026 measurement L3 ACHARD 2006  doi:10.1140/epjc/s2005-02459-6; roots: experiment:L3
 - mass: 80440 MeV — Particle Data Group, 2026, S043M/2026 measurement ALEP SCHAEL 2006  doi:10.1140/epjc/s2006-02576-8; roots: experiment:ALEPH
-- mass: 80433.5 MeV — Particle Data Group, 2026, S043M/2026 measurement CDF AALTONEN 2022  doi:10.1126/science.abk1781 (not in PDG's average); roots: experiment:CDF
-- mass: 80520 MeV — Particle Data Group, 2026, S043M/2026 measurement H1 ANDREEV 2018A doi:10.1140/epjc/s10052-018-6236-8 (not in PDG's average); roots: experiment:H1
-- mass: 80367 MeV — Particle Data Group, 2026, S043M/2026 measurement D0 ABAZOV 2012F doi:10.1103/PhysRevLett.108.151804 (not in PDG's average); roots: experiment:D0
-- mass: 80840 MeV — Particle Data Group, 2026, S043M/2026 measurement UA2 ALITTI 1992B doi:10.1016/0370-2693(92)90332-X (not in PDG's average); roots: experiment:UA2
-- mass: 82700 MeV — Particle Data Group, 2026, S043M/2026 measurement UA1 ALBAJAR 1989  doi:10.1007/BF01548582 (not in PDG's average); roots: experiment:UA1
-- mass: 81800 MeV — Particle Data Group, 2026, S043M/2026 measurement UA1 ALBAJAR 1989  doi:10.1007/BF01548582 (not in PDG's average); roots: experiment:UA1
-- mass: 89000 MeV — Particle Data Group, 2026, S043M/2026 measurement UA1 ALBAJAR 1989  doi:10.1007/BF01548582 (not in PDG's average); roots: experiment:UA1
+- mass: 80433.5 MeV — Particle Data Group, 2026, S043M/2026 measurement CDF AALTONEN 2022  doi:10.1126/science.abk1781 (not in PDG's average) — PDG note: AALTONEN 2022 select a data sample of about 4 million W boson candidates in 8.8 fb**-1 of Run-II data. The mass is determined using the transverse mass, transverse lepton momentum and transverse missing momentum distributions of W decays into electrons or muons, accounting for correlations. This measurement supersedes AALTONEN 2012E, but is not used in OUR EVALUATION.; roots: experiment:CDF
+- mass: 80520 MeV — Particle Data Group, 2026, S043M/2026 measurement H1 ANDREEV 2018A doi:10.1140/epjc/s10052-018-6236-8 (not in PDG's average) — PDG note: ANDREEV 2018A obtain this result in a combined electroweak and QCD analysis using all deep-inelastic e+ p and e- p neutral current and charged current scattering cross sections published by the H1 Collaboration, including data with longitudinally polarized lepton beams.; roots: experiment:H1
+- mass: 80367 MeV — Particle Data Group, 2026, S043M/2026 measurement D0 ABAZOV 2012F doi:10.1103/PhysRevLett.108.151804 (not in PDG's average) — PDG note: ABAZOV 2012F select 1677k W --> e nu decays in 4.3 fb**-1 of Run-II data. The mass is determined using  the transverse mass and transverse lepton momentum distributions, accounting for correlations.; roots: experiment:D0
+- mass: 80840 MeV — Particle Data Group, 2026, S043M/2026 measurement UA2 ALITTI 1992B doi:10.1016/0370-2693(92)90332-X (not in PDG's average) — PDG note: ALITTI 1992B result has two contributions to the systematic error (+-0.83); one (+-0.81) cancels in mass(W)/mass(Z) and one (+-0.17) is noncancelling. These were added in quadrature. We choose the ALITTI 1992B value without using the LEP mass(Z) value, because we perform our own combined fit.; roots: experiment:UA2
+- mass: 82700 MeV — Particle Data Group, 2026, S043M/2026 measurement UA1 ALBAJAR 1989  doi:10.1007/BF01548582 (not in PDG's average) — PDG note: ALBAJAR 1989 result is from a total sample of 299 W --> e nu events.; roots: experiment:UA1
+- mass: 81800 MeV — Particle Data Group, 2026, S043M/2026 measurement UA1 ALBAJAR 1989  doi:10.1007/BF01548582 (not in PDG's average) — PDG note: ALBAJAR 1989 result is from a total sample of 67 W --> mu nu events.; roots: experiment:UA1
+- mass: 89000 MeV — Particle Data Group, 2026, S043M/2026 measurement UA1 ALBAJAR 1989  doi:10.1007/BF01548582 (not in PDG's average) — PDG note: ALBAJAR 1989 result is from W --> tau nu events.; roots: experiment:UA1
 - mass: 80362.5 MeV — Particle Data Group, 2026, S043M/2026 OUR EVALUATION 80.3625+-0.0077 (entry shared by particle and antiparticle); roots: experiment:ALEPH, experiment:ATLAS, experiment:CMS, experiment:D0, experiment:DELPHI, experiment:L3, experiment:LHCb, experiment:OPAL
 - mass: 80370 MeV — Wikidata, Q1029485 Q1029485$6451714e-4b7f-92f1-5883-33e562c9e91e citing Measurement of the W-boson mass in pp collisions at √s = 7 TeV with the ATLAS detector; roots: experiment:ATLAS
 - mass(W+)-mass(W-): -0.029 GeV — Particle Data Group, 2026, S043MD/2026 measurement ATLS AABOUD 2018J doi:10.1140/epjc/s10052-017-5475-4; roots: experiment:ATLAS
@@ -153,14 +153,14 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - mass(Z)-mass(W): 10.818 GeV — Particle Data Group, 2026, S043MDZ/2026 OUR AVERAGE 10.818+-0.013 (entry shared by particle and antiparticle); roots: paper:PDG 2024 
 - spin: 1 hbar — Particle Data Group, 2026, S043/2026 J; roots: PDG
 - width: 2202 MeV — Particle Data Group, 2026, S043W/2026 measurement ATLS AAD 2024CJ doi:10.1140/epjc/s10052-024-13190-x; roots: experiment:ATLAS
-- width: 2028 MeV — Particle Data Group, 2026, S043W/2026 measurement D0 ABAZOV 2009AK doi:10.1103/PhysRevLett.103.231802 (not in PDG's average); roots: experiment:D0
-- width: 2032 MeV — Particle Data Group, 2026, S043W/2026 measurement CDF AALTONEN 2008B doi:10.1103/PhysRevLett.100.071801 (not in PDG's average); roots: experiment:CDF
-- width: 2404 MeV — Particle Data Group, 2026, S043W/2026 measurement DLPH ABDALLAH 2008A doi:10.1140/epjc/s10052-008-0585-7 (not in PDG's average); roots: experiment:DELPHI
-- width: 1996 MeV — Particle Data Group, 2026, S043W/2026 measurement OPAL ABBIENDI 2006  doi:10.1140/epjc/s2005-02440-5 (not in PDG's average); roots: experiment:OPAL
-- width: 2180 MeV — Particle Data Group, 2026, S043W/2026 measurement L3 ACHARD 2006  doi:10.1140/epjc/s2005-02459-6 (not in PDG's average); roots: experiment:L3
-- width: 2140 MeV — Particle Data Group, 2026, S043W/2026 measurement ALEP SCHAEL 2006  doi:10.1140/epjc/s2006-02576-8 (not in PDG's average); roots: experiment:ALEPH
-- width: 2100 MeV — Particle Data Group, 2026, S043W/2026 measurement UA2 ALITTI 1992  doi:10.1016/0370-2693(92)90333-Y (not in PDG's average); roots: experiment:UA2
-- width: 2180 MeV — Particle Data Group, 2026, S043W/2026 measurement UA1 ALBAJAR 1991  doi:10.1016/0370-2693(91)91760-S (not in PDG's average); roots: experiment:UA1
+- width: 2028 MeV — Particle Data Group, 2026, S043W/2026 measurement D0 ABAZOV 2009AK doi:10.1103/PhysRevLett.103.231802 (not in PDG's average) — PDG note: ABAZOV 2009AK obtain this result fitting the high-end tail (100-200 GeV) of the transverse mass spectrum in W --> e nu decays.; roots: experiment:D0
+- width: 2032 MeV — Particle Data Group, 2026, S043W/2026 measurement CDF AALTONEN 2008B doi:10.1103/PhysRevLett.100.071801 (not in PDG's average) — PDG note: AALTONEN 2008B obtain this result fitting the high-end tail (90 -- 200 GeV) of the transverse mass spectrum in semileptonic W --> e nu_e and W --> mu nu_mu decays.; roots: experiment:CDF
+- width: 2404 MeV — Particle Data Group, 2026, S043W/2026 measurement DLPH ABDALLAH 2008A doi:10.1140/epjc/s10052-008-0585-7 (not in PDG's average) — PDG note: ABDALLAH 2008A use direct reconstruction of the kinematics of W+ W- --> q qbar lepton nu and W+ W- --> q qbar q qbar events. The systematic error includes +-0.065 GeV due to final state interactions.; roots: experiment:DELPHI
+- width: 1996 MeV — Particle Data Group, 2026, S043W/2026 measurement OPAL ABBIENDI 2006  doi:10.1140/epjc/s2005-02440-5 (not in PDG's average) — PDG note: ABBIENDI 2006 use direct reconstruction of the kinematics of W+ W- --> q qbar lepton nu_lepton and W+ W- --> q qbar q qbar events. The systematic error includes +-0.003 GeV due to the uncertainty on the LEP beam energy.; roots: experiment:OPAL
+- width: 2180 MeV — Particle Data Group, 2026, S043W/2026 measurement L3 ACHARD 2006  doi:10.1140/epjc/s2005-02459-6 (not in PDG's average) — PDG note: ACHARD 2006 use direct reconstruction of the kinematics of W+ W- --> q qbar lepton nu_lepton and W+ W- --> q qbar q qbar events in the C.M. energy range 189 -- 209 GeV. The result quoted here is obtained combining this value of the width with the result obtained from a direct W mass reconstruction at 172 and 183 GeV (ACCIARRI 1999).; roots: experiment:L3
+- width: 2140 MeV — Particle Data Group, 2026, S043W/2026 measurement ALEP SCHAEL 2006  doi:10.1140/epjc/s2006-02576-8 (not in PDG's average) — PDG note: SCHAEL 2006 use direct reconstruction of the kinematics of W+ W- --> q qbar lepton nu_lepton and W+ W- --> q qbar q qbar events. The systematic error includes +-0.05 GeV due to possible effects of final state interactions in the q qbar q qbar channel and +-0.01 GeV due to the uncertainty on the LEP beam energy.; roots: experiment:ALEPH
+- width: 2100 MeV — Particle Data Group, 2026, S043W/2026 measurement UA2 ALITTI 1992  doi:10.1016/0370-2693(92)90333-Y (not in PDG's average) — PDG note: ALITTI 1992 measured R = 10.4+0.7-0.6+-0.3. The values of CS(Z) and CS(W) come from O(alpha(s)**2) calculations using mass(W) = 80.14+-0.27 GeV, and mass(Z) = 91.175+-0.021 GeV along with the corresponding value of sin**2(theta(W)) = 0.2274. They use CS(W)/CS(Z) = 3.26+-0.07+-0.05 and Gamma(Z) = 2.487+-0.010 GeV.; roots: experiment:UA2
+- width: 2180 MeV — Particle Data Group, 2026, S043W/2026 measurement UA1 ALBAJAR 1991  doi:10.1016/0370-2693(91)91760-S (not in PDG's average) — PDG note: ALBAJAR 1991 measured R = 9.5+1.1-1.0 (stat. + syst.). CS(W)/CS(Z) is calculated in QCD at the parton level using mass(W) = 80.18+-0.28 GeV and mass(Z) = 91.172+-0.031 GeV along with sin**2(theta(W)) = 0.2322+-0.0014. They use CS(W)/CS(Z) = 3.23+-0.05 and Gamma(Z) = 2.498+-0.020 GeV. This measurement is obtained combining both the electron and muon channels.; roots: experiment:UA1
 - width: 2137.328174029357 MeV — Particle Data Group, 2026, S043W/2026 OUR AVERAGE 2.14+-0.05 (entry shared by particle and antiparticle); roots: experiment:ALEPH, experiment:ATLAS, experiment:CDF, experiment:D0, experiment:DELPHI, experiment:L3, experiment:OPAL
 - (+32 superseded or non-counting values that agree, kept in the store)
 
@@ -223,7 +223,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-135 recorded steps. First: 2026-12-20T15:14:52Z by layer0-builder.
+135 recorded steps. First: 2026-12-20T15:20:13Z by layer0-builder.
 
 - layer0-builder: 134 steps
 - watch: 1 steps

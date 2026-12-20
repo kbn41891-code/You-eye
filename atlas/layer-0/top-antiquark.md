@@ -29,7 +29,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 | F_+ | — | -0.0049 ± 0.007 | **Verified** (Established) | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
 | F_- | — | 0.3148 ± 0.0099 | **Partly verified** (Observed) | experiment:ATLAS, experiment:CMS |  |
 | F_0 | — | 0.693 ± 0.013 | **Verified** (Established) | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
-| F_{V+A} | — | < 2.9E-01 | **Bound only** (Unknown) | — | upper limit: 2.9E-01  (pdg-2026); not counted, differs: -0.06 (pdg-2026) |
+| F_{V+A} | — | < 2.9E-01 | **Bound only** (Unknown) | — | upper limit: 2.9E-01  (pdg-2026); not counted, differs: -0.06 (pdg-2026; PDG note: Based on 700 pb**-1 of data at sqrt(s) = 1.96 TeV.) |
 | Mixing Angle of CP-even and CP-odd t-Quark Yukawa Couplings | — | 11 ± 73 degrees | **Single source** (Observed) | experiment:ATLAS |  |
 | electric_charge | — | -2/3 e | **Partly verified** (Observed) | PDG, experiment:ATLAS |  |
 | intrinsic_parity | — | -1 | **Single source** (Observed) | PDG |  |
@@ -39,7 +39,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 | mass | t-Quark Pole Mass from Cross-Section Measurements | 172054 ± 610 MeV | **Verified** (Established) | experiment:ATLAS, experiment:CMS, experiment:D0 |  |
 | mass(t) - mass(tbar) | — | -0.15 ± 0.2 GeV | **Verified** (Established) | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
 | spin | — | 1/2 hbar | **Single source** (Observed) | PDG |  |
-| t W Z Production Cross Section in p p Collisions at sqrt(s) = 13 TeV | — | 354 ± 110 fb | **Single source** (Observed) | experiment:CMS | EXCLUDED BY COMPILER, UNDER INVESTIGATION: 1140.0 (experiment:CMS) |
+| t W Z Production Cross Section in p p Collisions at sqrt(s) = 13 TeV | — | 354 ± 110 fb | **Single source** (Observed) | experiment:CMS | EXCLUDED BY COMPILER, UNDER INVESTIGATION: 1140.0 (experiment:CMS); PDG's note: HAYRAPETYAN 2025S based on 138 fb**-1 of data. Events with 3 or more leptons are used. It is about 2sigma larger than the NLO SM prediction. |
 | width | t-quark DECAY WIDTH | 1424 ± 190 MeV | **Verified** (Established) | experiment:ATLAS, experiment:CMS, experiment:D0 |  |
 | |f(LV)V(tb)| | — | 0.999 ± 0.017 | **Partly verified** (Observed) | experiment:ATLAS, experiment:CMS |  |
 
@@ -67,15 +67,15 @@ Not counted (mass, unspecified mass definition (Wikidata)): 172760 from wikidata
 - F_+: -0.045  — Particle Data Group, 2026, Q007TVP/2026 measurement CDF AALTONEN 2013D doi:10.1103/PhysRevD.87.031104; roots: experiment:CDF
 - F_+: 0.01  — Particle Data Group, 2026, Q007TVP/2026 measurement ATLS AAD 2012BG doi:10.1007/JHEP06(2012)088; roots: experiment:ATLAS
 - F_+: 0.023  — Particle Data Group, 2026, Q007TVP/2026 measurement D0 ABAZOV 2011C doi:10.1103/PhysRevD.83.032009; roots: experiment:D0
-- F_+: -0.004  — Particle Data Group, 2026, Q007TVP/2026 measurement CMS KHACHATRYAN 2016BU doi:10.1016/j.physletb.2016.10.007 (not in PDG's average); roots: experiment:CMS
+- F_+: -0.004  — Particle Data Group, 2026, Q007TVP/2026 measurement CMS KHACHATRYAN 2016BU doi:10.1016/j.physletb.2016.10.007 (not in PDG's average) — PDG note: KHACHATRYAN 2016BU based on 19.8 fb**-1 of p p data at sqrt(s) = 8 TeV using t tbar events with lepton + notET + >=4 jets(>=2 b). The result is consistent with the NNLO SM prediction of 0.0017+-0.0001 for mass(t) = 172.8+-1.3 GeV.; roots: experiment:CMS
 - F_+: -0.004877536407781464  — Particle Data Group, 2026, Q007TVP/2026 OUR AVERAGE -0.005+-0.007 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0
 - F_-: 0.32  — Particle Data Group, 2026, Q007TVN/2026 measurement ATLS AAD 2012BG doi:10.1007/JHEP06(2012)088; roots: experiment:ATLAS
-- F_-: 0.323  — Particle Data Group, 2026, Q007TVN/2026 measurement CMS KHACHATRYAN 2016BU doi:10.1016/j.physletb.2016.10.007 (not in PDG's average); roots: experiment:CMS
+- F_-: 0.323  — Particle Data Group, 2026, Q007TVN/2026 measurement CMS KHACHATRYAN 2016BU doi:10.1016/j.physletb.2016.10.007 (not in PDG's average) — PDG note: KHACHATRYAN 2016BU based on 19.8 fb**-1 of p p data at sqrt(s) = 8 TeV using t tbar events with lepton + notET + >=4 jets(>=2 b). The errors of F_{{0}}() and F_{{-}}() are correlated with a correlation coefficient rho(F_{{0}}(), F_{{-}}()) = -0.87. The result is consistent with the NNLO SM prediction of 0.311+-0.005 for mass(t) = 172.8+-1.3 GeV.; roots: experiment:CMS
 - F_-: 0.3148000709474513  — Particle Data Group, 2026, Q007TVN/2026 OUR AVERAGE 0.315+-0.010 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CMS
 - F_0: 0.726  — Particle Data Group, 2026, Q007TV0/2026 measurement CDF AALTONEN 2013D doi:10.1103/PhysRevD.87.031104; roots: experiment:CDF
 - F_0: 0.669  — Particle Data Group, 2026, Q007TV0/2026 measurement D0 ABAZOV 2011C doi:10.1103/PhysRevD.83.032009; roots: experiment:D0
-- F_0: 0.7  — Particle Data Group, 2026, Q007TV0/2026 measurement ATLS AABOUD 2017BB doi:10.1007/JHEP12(2017)017 (not in PDG's average); roots: experiment:ATLAS
-- F_0: 0.681  — Particle Data Group, 2026, Q007TV0/2026 measurement CMS KHACHATRYAN 2016BU doi:10.1016/j.physletb.2016.10.007 (not in PDG's average); roots: experiment:CMS
+- F_0: 0.7  — Particle Data Group, 2026, Q007TV0/2026 measurement ATLS AABOUD 2017BB doi:10.1007/JHEP12(2017)017 (not in PDG's average) — PDG note: AABOUD 2017BB based on 20.2 fb**-1 of p p data at sqrt(s) = 8 TeV. Triple-differential decay rate of top quark in the t-channel single-top production is used to simultaneously determine five generalized W t b couplings as well as the top polarization. No assumption is made for the other couplings. See this paper for constraints on other couplings not included here. The paper reported f_{{1}}, and ; roots: experiment:ATLAS
+- F_0: 0.681  — Particle Data Group, 2026, Q007TV0/2026 measurement CMS KHACHATRYAN 2016BU doi:10.1016/j.physletb.2016.10.007 (not in PDG's average) — PDG note: KHACHATRYAN 2016BU based on 19.8 fb**-1 of p p data at sqrt(s) = 8 TeV using t tbar events with lepton + notET + >=4 jets(>=2 b). The errors of F_{{0}}() and F_{{-}}() are correlated with a correlation coefficient rho(F_{{0}}(), F_{{-}}()) = -0.87. The result is consistent with the NNLO SM prediction of 0.687+-0.005 for mass(t) = 172.8+-1.3 GeV.; roots: experiment:CMS
 - F_0: 0.6925052486716334  — Particle Data Group, 2026, Q007TV0/2026 OUR AVERAGE 0.693+-0.013 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0
 - Mixing Angle of CP-even and CP-odd t-Quark Yukawa Couplings: 11.0 degrees — Particle Data Group, 2026, Q007MAH/2026 measurement ATLS AAD 2024J doi:10.1016/j.physletb.2024.138469; roots: experiment:ATLAS
 - Mixing Angle of CP-even and CP-odd t-Quark Yukawa Couplings: 11.0 degrees — Particle Data Group, 2026, Q007MAH/2026 OUR AVERAGE 10+50-70 (entry shared by particle and antiparticle); roots: experiment:ATLAS
@@ -91,10 +91,10 @@ Not counted (mass, unspecified mass definition (Wikidata)): 172760 from wikidata
 - mass: 172950 MeV — Particle Data Group, 2026, Q007TP/2026 measurement ATLS AAD 2025H doi:10.1016/j.physletb.2025.139608; roots: experiment:ATLAS
 - mass: 171770 MeV — Particle Data Group, 2026, Q007TP/2026 measurement CMS TUMASYAN 2023BB doi:10.1140/epjc/s10052-023-12050-4; roots: experiment:CMS
 - mass: 173060 MeV — Particle Data Group, 2026, Q007TP/2026 measurement CMS TUMASYAN 2023Z doi:10.1140/epjc/s10052-023-11587-8; roots: experiment:CMS
-- mass: 174950 MeV — Particle Data Group, 2026, Q007TP/2026 measurement D0 ABAZOV 2017B doi:10.1103/PhysRevD.95.112004 (not in PDG's average); roots: experiment:D0
-- mass: 171500 MeV — Particle Data Group, 2026, Q007TP/2026 measurement CDF AALTONEN 2015D doi:10.1103/PhysRevD.92.032003 (not in PDG's average); roots: experiment:CDF
-- mass: 172100 MeV — Particle Data Group, 2026, Q007TP/2026 measurement RVUE BHAT 1998B doi:10.1142/S0217751X98002389 (not in PDG's average); roots: paper:BHAT 1998B
-- mass: 173800 MeV — Particle Data Group, 2026, Q007TP/2026 measurement RVUE BHAT 1998B doi:10.1142/S0217751X98002389 (not in PDG's average); roots: paper:BHAT 1998B
+- mass: 174950 MeV — Particle Data Group, 2026, Q007TP/2026 measurement D0 ABAZOV 2017B doi:10.1103/PhysRevD.95.112004 (not in PDG's average) — PDG note: ABAZOV 2017B is a combination of measurements of the top quark mass by D0 in the lepton+jets and dilepton channels, using all data collected in Run I (1992 -- 1996) at sqrt(s) = 1.8 TeV and Run II (2001 -- 2011) at sqrt(s) = 1.96 TeV of the Tevatron, corresponding to integrated luminosities of 0.1 fb^{-1} and 9.7 fb^{-1}, respectively.; roots: experiment:D0
+- mass: 171500 MeV — Particle Data Group, 2026, Q007TP/2026 measurement CDF AALTONEN 2015D doi:10.1103/PhysRevD.92.032003 (not in PDG's average) — PDG note: AALTONEN 2015D based on 9.1 fb**-1 of p pbar data at sqrt(s) = 1.96 TeV. Uses a template technique to fit a distribution of a variable defined by a linear combination of variables sensitive and insensitive to jet energy scale to optimize reduction of systematic errors. b-tagged and non-b-tagged events are separately analyzed and combined.; roots: experiment:CDF
+- mass: 172100 MeV — Particle Data Group, 2026, Q007TP/2026 measurement RVUE BHAT 1998B doi:10.1142/S0217751X98002389 (not in PDG's average) — PDG note: Obtained by combining the D0 results of mass(t)(GeV)=168.4+-12.3+-3.6 from 6 dilepton events and mass(t)(GeV)=173.3+-5.6+-5.5 from 77 lepton+jet events.; roots: paper:BHAT 1998B
+- mass: 173800 MeV — Particle Data Group, 2026, Q007TP/2026 measurement RVUE BHAT 1998B doi:10.1142/S0217751X98002389 (not in PDG's average) — PDG note: Obtained by combining the D0 results from dilepton and lepton+jet events, and the CDF results (ABE 1999B) from dilepton, lepton+jet events, and all-jet events.; roots: paper:BHAT 1998B
 - mass: 172603.5595874743 MeV — Particle Data Group, 2026, Q007TP/2026 OUR AVERAGE 172.60+-0.27 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0
 - mass: 160000 MeV — Particle Data Group, 2026, Q007TP2/2026 measurement D0 ABAZOV 2011S doi:10.1016/j.physletb.2011.08.015; roots: experiment:D0
 - mass: 162500.2846980492 MeV — Particle Data Group, 2026, Q007TP2/2026 OUR AVERAGE 162.5+2.1-1.5 (entry shared by particle and antiparticle); roots: experiment:D0
@@ -108,7 +108,7 @@ Not counted (mass, unspecified mass definition (Wikidata)): 172760 from wikidata
 - mass(t) - mass(tbar): 0.8 GeV — Particle Data Group, 2026, Q007CPT/2026 measurement D0 ABAZOV 2011T doi:10.1103/PhysRevD.84.052005; roots: experiment:D0
 - mass(t) - mass(tbar): -0.145581792598028 GeV — Particle Data Group, 2026, Q007CPT/2026 OUR AVERAGE -0.15+-0.20 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0
 - spin: 1/2 hbar — Particle Data Group, 2026, Q007/2026 J; roots: PDG
-- t W Z Production Cross Section in p p Collisions at sqrt(s) = 13 TeV: 1140.0 fb — Particle Data Group, 2026, Q007A08/2026 measurement CMS HAYRAPETYAN 2025S doi:10.1007/JHEP02(2025)177 (not in PDG's average); roots: experiment:CMS
+- t W Z Production Cross Section in p p Collisions at sqrt(s) = 13 TeV: 1140.0 fb — Particle Data Group, 2026, Q007A08/2026 measurement CMS HAYRAPETYAN 2025S doi:10.1007/JHEP02(2025)177 (not in PDG's average) — PDG note: HAYRAPETYAN 2025S based on 138 fb**-1 of data. Events with 3 or more leptons are used. It is about 2sigma larger than the NLO SM prediction.; roots: experiment:CMS
 - t W Z Production Cross Section in p p Collisions at sqrt(s) = 13 TeV: 354.0 fb — Particle Data Group, 2026, Q007A08/2026 OUR AVERAGE 350+-110 (entry shared by particle and antiparticle); roots: experiment:CMS
 - width: 1760 MeV — Particle Data Group, 2026, Q007W/2026 measurement ATLS AABOUD 2018AZ doi:10.1140/epjc/s10052-018-5595-5; roots: experiment:ATLAS
 - width: 1360 MeV — Particle Data Group, 2026, Q007W/2026 measurement CMS KHACHATRYAN 2014E doi:10.1016/j.physletb.2014.06.076; roots: experiment:CMS
@@ -169,7 +169,7 @@ Not counted (mass, unspecified mass definition (Wikidata)): 172760 from wikidata
 
 ## How you were built
 
-201 recorded steps. First: 2026-12-20T15:14:52Z by layer0-builder.
+201 recorded steps. First: 2026-12-20T15:20:13Z by layer0-builder.
 
 - layer0-builder: 200 steps
 - watch: 1 steps

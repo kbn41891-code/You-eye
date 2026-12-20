@@ -49,15 +49,15 @@ Not counted (mass, unspecified mass definition (Wikidata)): 4180 from wikidata. 
 - mass: 4290 MeV — Particle Data Group, 2026, Q005M/2026 measurement LATT DIMOPOULOS 2012  doi:10.1007/JHEP01(2012)046; roots: paper:DIMOPOULOS 2012 
 - mass: 4186 MeV — Particle Data Group, 2026, Q005M/2026 measurement BABR AUBERT 2010A doi:10.1103/PhysRevD.81.032003; roots: experiment:BaBar
 - mass: 4243 MeV — Particle Data Group, 2026, Q005M/2026 measurement BELL SCHWANDA 2008  doi:10.1103/PhysRevD.78.032016; roots: experiment:Belle
-- mass: 4070 MeV — Particle Data Group, 2026, Q005M/2026 measurement ZEUS ABRAMOWICZ 2014A doi:10.1007/JHEP09(2014)127 (not in PDG's average); roots: experiment:ZEUS
-- mass: 4164 MeV — Particle Data Group, 2026, Q005M/2026 measurement LATT MCNEILE 2010  doi:10.1103/PhysRevD.82.034512 (not in PDG's average); roots: paper:MCNEILE 2010 
-- mass: 5260 MeV — Particle Data Group, 2026, Q005M/2026 measurement DLPH ABDALLAH 2008D doi:10.1140/epjc/s10052-008-0631-5 (not in PDG's average); roots: experiment:DELPHI
-- mass: 4420 MeV — Particle Data Group, 2026, Q005M/2026 measurement LATT GUAZZINI 2008  doi:10.1088/1126-6708/2008/01/076 (not in PDG's average); roots: paper:GUAZZINI 2008 
-- mass: 4347 MeV — Particle Data Group, 2026, Q005M/2026 measurement LATT DELLA-MORTE 2007  doi:10.1088/1126-6708/2007/01/007 (not in PDG's average); roots: paper:DELLA-MORTE 2007 
-- mass: 4400 MeV — Particle Data Group, 2026, Q005M/2026 measurement LATT GRAY 2005  doi:10.1103/PhysRevD.72.094507 (not in PDG's average); roots: paper:GRAY 2005 
-- mass: 4250 MeV — Particle Data Group, 2026, Q005M/2026 measurement LATT MCNEILE 2004  doi:10.1016/j.physletb.2004.08.065 (not in PDG's average); roots: paper:MCNEILE 2004 
-- mass: 4330 MeV — Particle Data Group, 2026, Q005M/2026 measurement LATT DEDIVITIIS 2003  doi:10.1016/j.nuclphysb.2003.10.001 (not in PDG's average); roots: paper:DEDIVITIIS 2003 
-- mass: 4330 MeV — Particle Data Group, 2026, Q005M/2026 measurement CLEO MAHMOOD 2003  doi:10.1103/PhysRevD.67.072001 (not in PDG's average); roots: experiment:CLEO
+- mass: 4070 MeV — Particle Data Group, 2026, Q005M/2026 measurement ZEUS ABRAMOWICZ 2014A doi:10.1007/JHEP09(2014)127 (not in PDG's average) — PDG note: ABRAMOWICZ 2014A determine mbar_{{b}}(mbar_{{b}}) = 4.07+-0.14+0.01-0.07+0.05-0.00+0.08-0.05 from the production of b quarks in e p collisions at HERA. The errors due to fitting, modeling, PDF parameterization, and theoretical QCD uncertainties due to the values of alpha_{{s}}, m_{{c}}, and the renormalization scale mu have been combined in quadrature.; roots: experiment:ZEUS
+- mass: 4164 MeV — Particle Data Group, 2026, Q005M/2026 measurement LATT MCNEILE 2010  doi:10.1103/PhysRevD.82.034512 (not in PDG's average) — PDG note: MCNEILE 2010 determines mass(b) by comparing order alpha_{{s}}^3 (N3LO) perturbative results for the pseudo-scalar current to lattice simulations with n_{{f}} = 2+1 sea-quarks by the HPQCD collaboration.; roots: paper:MCNEILE 2010 
+- mass: 5260 MeV — Particle Data Group, 2026, Q005M/2026 measurement DLPH ABDALLAH 2008D doi:10.1140/epjc/s10052-008-0631-5 (not in PDG's average) — PDG note: ABDALLAH 2008D determine mbar_{{b}}(M_{{Z}}) = 3.76+-1.0 GeV from a leading order study of four-jet rates at LEP.; roots: experiment:DELPHI
+- mass: 4420 MeV — Particle Data Group, 2026, Q005M/2026 measurement LATT GUAZZINI 2008  doi:10.1088/1126-6708/2008/01/076 (not in PDG's average) — PDG note: GUAZZINI 2008 determine mbar_{{b}}(mbar_{{b}}) from a quenched lattice simulation of heavy meson masses. The +-0.08 is an estimate of the quenching error.; roots: paper:GUAZZINI 2008 
+- mass: 4347 MeV — Particle Data Group, 2026, Q005M/2026 measurement LATT DELLA-MORTE 2007  doi:10.1088/1126-6708/2007/01/007 (not in PDG's average) — PDG note: DELLA-MORTE 2007 determine mbar_{{b}}(mbar_{{b}}) from a computation of the spin-averaged B meson mass using quenched lattice HQET at order 1/m. The +-0.08 is an estimate of the quenching error.; roots: paper:DELLA-MORTE 2007 
+- mass: 4400 MeV — Particle Data Group, 2026, Q005M/2026 measurement LATT GRAY 2005  doi:10.1103/PhysRevD.72.094507 (not in PDG's average) — PDG note: GRAY 2005 determines mbar_{{b}}(mbar_{{b}}) from a lattice computation of the Upsilon spectrum. The simulations have 2+1 dynamical light flavors. The b quark is implemented using NRQCD.; roots: paper:GRAY 2005 
+- mass: 4250 MeV — Particle Data Group, 2026, Q005M/2026 measurement LATT MCNEILE 2004  doi:10.1016/j.physletb.2004.08.065 (not in PDG's average) — PDG note: MCNEILE 2004 use lattice QCD with dynamical light quarks and a static heavy quark to compute the masses of heavy-light mesons.; roots: paper:MCNEILE 2004 
+- mass: 4330 MeV — Particle Data Group, 2026, Q005M/2026 measurement LATT DEDIVITIIS 2003  doi:10.1016/j.nuclphysb.2003.10.001 (not in PDG's average) — PDG note: DEDIVITIIS 2003 use a quenched lattice computation of heavy-heavy and heavy-light meson masses.; roots: paper:DEDIVITIIS 2003 
+- mass: 4330 MeV — Particle Data Group, 2026, Q005M/2026 measurement CLEO MAHMOOD 2003  doi:10.1103/PhysRevD.67.072001 (not in PDG's average) — PDG note: MAHMOOD 2003 determines m(b)**1S by a fit to the lepton energy moments in B --> X_c lepton nu_lepton decay. The theoretical expressions used are of order 1/m**3 and alpha(s)**2beta(0). We have converted their result to the MSbar scheme.; roots: experiment:CLEO
 - mass: 4186 MeV — Particle Data Group, 2026, Q005M/2026 OUR EVALUATION 4.186+-0.006 (entry shared by particle and antiparticle); roots: experiment:BaBar, experiment:Belle, experiment:H1, experiment:ZEUS, paper:BAZAVOV 2018 , paper:BERNARDONI 2014 , paper:COLQUHOUN 2015 , paper:COLQUHOUN 2026 , paper:DIMOPOULOS 2012 , paper:HATTON 2021 , paper:LEE 2013O
 - mass(b)/mass(s) MASS RATIO: 53.94  — Particle Data Group, 2026, Q005A00/2026 measurement LATT BAZAVOV 2018  doi:10.1103/PhysRevD.98.054517; roots: paper:BAZAVOV 2018 
 - mass(b)/mass(s) MASS RATIO: 52.55  — Particle Data Group, 2026, Q005A00/2026 measurement LATT CHAKRABORTY 2015  doi:10.1103/PhysRevD.91.054508; roots: paper:CHAKRABORTY 2015 
@@ -112,7 +112,7 @@ Not counted (mass, unspecified mass definition (Wikidata)): 4180 from wikidata. 
 
 ## How you were built
 
-71 recorded steps. First: 2026-12-20T15:14:52Z by layer0-builder.
+71 recorded steps. First: 2026-12-20T15:20:13Z by layer0-builder.
 
 - layer0-builder: 70 steps
 - watch: 1 steps

@@ -47,14 +47,14 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - electric_charge: -1 e — Particle Data Group, 2026, S003/2026 charge; roots: PDG
 - electric_charge: -1 e — Wikidata, Q2225 Q2225$f6f6e26b-4f3e-fb2b-e1d1-64734af0e45c citing https://www.nist.gov/si-redefinition/ampere-introduction; roots: cited: https://www.nist.gov/si-redefinition/ampere-introduction
 - mass: 0.0005485799090441 u — Particle Data Group, 2026, S003AMU/2026 measurement RVUE MOHR 2025  doi:10.1103/RevModPhys.97.025002 — 2022 CODATA value; roots: CODATA
-- mass: 0.0005485799092 u — Particle Data Group, 2026, S003AMU/2026 measurement CNTR BEIER 2002  doi:10.1103/PhysRevLett.88.011603 (not in PDG's average); roots: paper:BEIER 2002 
-- mass: 0.0005485799111 u — Particle Data Group, 2026, S003AMU/2026 measurement CNTR FARNHAM 1995  doi:10.1103/PhysRevLett.75.3598 (not in PDG's average); roots: paper:FARNHAM 1995 
+- mass: 0.0005485799092 u — Particle Data Group, 2026, S003AMU/2026 measurement CNTR BEIER 2002  doi:10.1103/PhysRevLett.88.011603 (not in PDG's average) — PDG note: BEIER 2002 compares Larmor frequency of the electron bound in a C12**5+ ion with the cyclotron frequency of a single trapped C12**5+ ion.; roots: paper:BEIER 2002 
+- mass: 0.0005485799111 u — Particle Data Group, 2026, S003AMU/2026 measurement CNTR FARNHAM 1995  doi:10.1103/PhysRevLett.75.3598 (not in PDG's average) — PDG note: FARNHAM 1995 compares cyclotron frequency of trapped electrons with that of a single trapped C12**6+ ion.; roots: paper:FARNHAM 1995 
 - mass: 0.0005485799090441 u — Particle Data Group, 2026, S003AMU/2026 OUR AVERAGE 548.579909044+-0.000000010 (entry shared by particle and antiparticle); roots: CODATA
 - mass: 0.51099895069 MeV — Particle Data Group, 2026, S003M/2026 measurement RVUE MOHR 2025  doi:10.1103/RevModPhys.97.025002 — 2022 CODATA value; roots: CODATA
 - mass: 0.51099895 MeV — Particle Data Group, 2026, S003M/2026 measurement RVUE TIESINGA 2021  doi:10.1103/RevModPhys.93.025010 (not in PDG's average) — superseded by a later result from the same root (kept, not counted); roots: CODATA (shown, does not count)
 - mass: 0.51099891 MeV — Particle Data Group, 2026, S003M/2026 measurement RVUE MOHR 2008  doi:10.1103/RevModPhys.80.633 (not in PDG's average) — superseded by a later result from the same root (kept, not counted); roots: CODATA (shown, does not count)
-- mass: 0.510998901 MeV — Particle Data Group, 2026, S003M/2026 measurement CNTR BEIER 2002  doi:10.1103/PhysRevLett.88.011603 (not in PDG's average); roots: paper:BEIER 2002 
-- mass: 0.510998903 MeV — Particle Data Group, 2026, S003M/2026 measurement CNTR FARNHAM 1995  doi:10.1103/PhysRevLett.75.3598 (not in PDG's average); roots: paper:FARNHAM 1995 
+- mass: 0.510998901 MeV — Particle Data Group, 2026, S003M/2026 measurement CNTR BEIER 2002  doi:10.1103/PhysRevLett.88.011603 (not in PDG's average) — PDG note: Converted to MeV using the 1998 CODATA value of the conversion constant, 931.494013+-0.000037 MeV/u. BEIER 2002 compares Larmor frequency of the electron bound in a C12**5+ ion with the cyclotron frequency of a single trapped C12**5+ ion.; roots: paper:BEIER 2002 
+- mass: 0.510998903 MeV — Particle Data Group, 2026, S003M/2026 measurement CNTR FARNHAM 1995  doi:10.1103/PhysRevLett.75.3598 (not in PDG's average) — PDG note: Converted to MeV using the 1998 CODATA value of the conversion constant, 931.494013+-0.000037 MeV/u. FARNHAM 1995 compares cyclotron frequency of trapped electrons with that of a single trapped C12**6+ ion.; roots: paper:FARNHAM 1995 
 - mass: 0.5110034 MeV — Particle Data Group, 2026, S003M/2026 measurement RVUE COHEN 1973  doi:10.1063/1.3253130 (not in PDG's average) — superseded by a later result from the same root (kept, not counted); roots: CODATA (shown, does not count)
 - mass: 0.51099895069 MeV — Particle Data Group, 2026, S003M/2026 OUR AVERAGE 0.51099895069+-0.00000000016 (entry shared by particle and antiparticle); roots: CODATA
 - mass: 0.51099895069 MeV — NIST CODATA recommended values, electron mass energy equivalent in MeV; roots: CODATA
@@ -119,7 +119,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-67 recorded steps. First: 2026-12-20T15:14:52Z by layer0-builder.
+67 recorded steps. First: 2026-12-20T15:20:13Z by layer0-builder.
 
 - layer0-builder: 66 steps
 - watch: 1 steps

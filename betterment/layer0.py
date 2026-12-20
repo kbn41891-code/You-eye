@@ -233,7 +233,10 @@ def build(store, raw: Path) -> dict:
                                   locator=f"{x['pdgid']} measurement {m['technique']} {m['reference']['document_id']}"
                                           f" doi:{m['reference']['doi']}"
                                           + ("" if v.get("used_in_average") else " (not in PDG's average)")
-                                          + (f" — {note}" if note else ""))
+                                          + (f" — {note}" if note else "")
+                                          # PDG's own reason, for results it leaves out (team review, 2026-12-20)
+                                          + (f" — PDG note: {' '.join(m['footnotes'])[:400]}"
+                                             if not v.get("used_in_average") and m.get("footnotes") else ""))
                     report["observations"] += 1
                     if individual and v.get("used_in_average"):
                         roots.extend(r)

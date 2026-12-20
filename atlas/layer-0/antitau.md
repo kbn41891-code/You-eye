@@ -46,7 +46,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 | etabar(mu) PARAMETER | — | -1.3 ± 1.7 | **Single source** (Observed) | experiment:Belle |  |
 | mass | — | 1776.932 ± 0.088 MeV | **Verified** (Established) | experiment:ARG, experiment:BES, experiment:BESIII, experiment:BaBar, experiment:Belle, experiment:Belle II, experiment:CLEO, experiment:DLCO (+2 more) |  |
 | mean_lifetime | — | 0.00000000000029029 ± 5.3e-16 s | **Verified** (Established) | experiment:ALEPH, experiment:ARG, experiment:Belle, experiment:CLEO, experiment:DELPHI, experiment:HRS, experiment:JADE, experiment:L3 (+5 more) |  |
-| mu_tau/(ehbar/2m_tau)-1 = (g_tau-2)/2 | — | 0.0011 ± 0.0036 | **Verified** (Established) | PDG, experiment:CMS, experiment:DELPHI | EXCLUDED BY COMPILER, UNDER INVESTIGATION: -0.041 (experiment:ATLAS) |
+| mu_tau/(ehbar/2m_tau)-1 = (g_tau-2)/2 | — | 0.0011 ± 0.0036 | **Verified** (Established) | PDG, experiment:CMS, experiment:DELPHI | EXCLUDED BY COMPILER, UNDER INVESTIGATION: -0.041 (experiment:ATLAS); PDG's note: Measurement ill-suited for a standard average because its likelihood appears to be remarkably non-Gaussian and asymmetric according to the model-dependent extraction procedure and the reported 95% CL limits. |
 | rho(e or mu) PARAMETER | — | 0.745 ± 0.008 | **Verified** (Established) | experiment:ALEPH, experiment:ARG, experiment:CLEO, experiment:DELPHI, experiment:L3, experiment:MAC, experiment:OPAL, experiment:SLD |  |
 | rho(e) PARAMETER | — | 0.747 ± 0.01 | **Verified** (Established) | experiment:ALEPH, experiment:ARG, experiment:CBAL, experiment:CLEO, experiment:DELPHI, experiment:DLCO, experiment:MAC, experiment:OPAL (+1 more) |  |
 | rho(mu) PARAMETER | — | 0.763 ± 0.02 | **Verified** (Established) | experiment:ALEPH, experiment:ARG, experiment:CLEO, experiment:DELPHI, experiment:MAC, experiment:OPAL, experiment:SLD |  |
@@ -501,7 +501,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - eta(mu) PARAMETER: 0.72  — Particle Data Group, 2026, S035ETM/2026 measurement DLPH ABREU 2000L doi:10.1007/s100520050017; roots: experiment:DELPHI
 - eta(mu) PARAMETER: -0.59  — Particle Data Group, 2026, S035ETM/2026 measurement SLD ABE 1997O doi:10.1103/PhysRevLett.78.4691; roots: experiment:SLD
 - eta(mu) PARAMETER: 0.01  — Particle Data Group, 2026, S035ETM/2026 measurement CLEO AMMAR 1997B doi:10.1103/PhysRevLett.78.4686; roots: experiment:CLEO
-- eta(mu) PARAMETER: 0.01  — Particle Data Group, 2026, S035ETM/2026 measurement OPAL ACKERSTAFF 1999D doi:10.1007/s100529901080 (not in PDG's average); roots: experiment:OPAL
+- eta(mu) PARAMETER: 0.01  — Particle Data Group, 2026, S035ETM/2026 measurement OPAL ACKERSTAFF 1999D doi:10.1007/s100529901080 (not in PDG's average) — PDG note: ACKERSTAFF 1999D result is dominated by a constraint on eta from the OPAL measurements of the tau lifetime and B(tau- --> mu- nubar_mu nu_tau) assuming lepton universality for the total coupling strength.; roots: experiment:OPAL
 - eta(mu) PARAMETER: 0.094  — Particle Data Group, 2026, S035ETM/2026 OUR FIT 0.094+-0.073 (entry shared by particle and antiparticle); roots: experiment:ALEPH, experiment:CLEO, experiment:DELPHI, experiment:SLD
 - etabar(mu) PARAMETER: -1.3  — Particle Data Group, 2026, S035BEM/2026 measurement BELL SHIMIZU 2018A doi:; roots: experiment:Belle
 - etabar(mu) PARAMETER: -1.3  — Particle Data Group, 2026, S035BEM/2026 OUR AVERAGE -1.3+-1.7 (entry shared by particle and antiparticle); roots: experiment:Belle
@@ -531,9 +531,9 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - mean_lifetime: 2.95E-13 s — Particle Data Group, 2026, S035T/2026 measurement ARG ALBRECHT 1987P doi:10.1016/0370-2693(87)91631-5 (not in PDG's average); roots: experiment:ARG
 - mean_lifetime: 3.0900000000000005E-13 s — Particle Data Group, 2026, S035T/2026 measurement MAC BAND 1987B doi:10.1103/PhysRevLett.59.415 (not in PDG's average); roots: experiment:MAC
 - mean_lifetime: 2.902908481725749E-13 s — Particle Data Group, 2026, S035T/2026 OUR AVERAGE 290.3+-0.5 (entry shared by particle and antiparticle); roots: experiment:ALEPH, experiment:Belle, experiment:CLEO, experiment:DELPHI, experiment:L3, experiment:OPAL
-- mu_tau/(ehbar/2m_tau)-1 = (g_tau-2)/2: -0.041  — Particle Data Group, 2026, S035MM/2026 measurement ATLS AAD 2023BM doi:10.1103/PhysRevLett.131.151802 (not in PDG's average); roots: experiment:ATLAS
-- mu_tau/(ehbar/2m_tau)-1 = (g_tau-2)/2: 0.001  — Particle Data Group, 2026, S035MM/2026 measurement CMS TUMASYAN 2023AS doi:10.1103/PhysRevLett.131.151803 (not in PDG's average); roots: experiment:CMS
-- mu_tau/(ehbar/2m_tau)-1 = (g_tau-2)/2: -0.018  — Particle Data Group, 2026, S035MM/2026 measurement DLPH ABDALLAH 2004K doi:10.1140/epjc/s2004-01852-y (not in PDG's average); roots: experiment:DELPHI
+- mu_tau/(ehbar/2m_tau)-1 = (g_tau-2)/2: -0.041  — Particle Data Group, 2026, S035MM/2026 measurement ATLS AAD 2023BM doi:10.1103/PhysRevLett.131.151802 (not in PDG's average) — PDG note: Measurement ill-suited for a standard average because its likelihood appears to be remarkably non-Gaussian and asymmetric according to the model-dependent extraction procedure and the reported 95% CL limits. AAD 2023BM measurement is derived from gamma gamma --> tau+ tau- total cross-section TeV. Authors report both the measured value and the corresponding 95% CL limit. from 1.44 nb**-1 LHC Pb-Pb ; roots: experiment:ATLAS
+- mu_tau/(ehbar/2m_tau)-1 = (g_tau-2)/2: 0.001  — Particle Data Group, 2026, S035MM/2026 measurement CMS TUMASYAN 2023AS doi:10.1103/PhysRevLett.131.151803 (not in PDG's average) — PDG note: Measurement ill-suited for a standard average because its likelihood appears to be remarkably non-Gaussian and asymmetric according to the model-dependent extraction procedure and the reported 95% CL limits. TUMASYAN 2023AS measurement is derived from gamma gamma --> tau+ tau- total cross-section from 404 mub**-1 LHC Pb-Pb collisions at sqrt(S_{{NN}}) = 5.02 TeV.; roots: experiment:CMS
+- mu_tau/(ehbar/2m_tau)-1 = (g_tau-2)/2: -0.018  — Particle Data Group, 2026, S035MM/2026 measurement DLPH ABDALLAH 2004K doi:10.1140/epjc/s2004-01852-y (not in PDG's average) — PDG note: ABDALLAH 2004K measurement is derived from e+ e- --> e+ e- tau+ tau- total cross-section measurements at sqrt(s) between 183 and 208 GeV. In addition to the measurement, the authors also quote 95% CL limits of > -0.052 and < 0.013. Measurement ill-suited for a standard average because its likelihood appears to be remarkably non-Gaussian and asymmetric according to the model-dependent extraction pr; roots: experiment:DELPHI
 - mu_tau/(ehbar/2m_tau)-1 = (g_tau-2)/2: 0.00115  — Particle Data Group, 2026, S035MM/2026 BEST LIMIT -0.0024 to 0.0047 (entry shared by particle and antiparticle); roots: PDG
 - rho(e or mu) PARAMETER: 0.742  — Particle Data Group, 2026, S035RHO/2026 measurement ALEP HEISTER 2001E doi:10.1007/s100520100813; roots: experiment:ALEPH
 - rho(e or mu) PARAMETER: 0.775  — Particle Data Group, 2026, S035RHO/2026 measurement DLPH ABREU 2000L doi:10.1007/s100520050017; roots: experiment:DELPHI
@@ -653,7 +653,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-470 recorded steps. First: 2026-12-20T15:14:52Z by layer0-builder.
+470 recorded steps. First: 2026-12-20T15:20:13Z by layer0-builder.
 
 - layer0-builder: 469 steps
 - watch: 1 steps
