@@ -26,7 +26,7 @@ USER = "korynewman"  # the creator's Kaggle account
 
 # Models already proven to load and run on Kaggle's 2x T4 in 4-bit (activation tests, December 2026).
 KAGGLE_MEMBERS = {
-    "phi-4-reasoning": {"repo": "microsoft/Phi-4-reasoning", "max_new_tokens": 4096, "hours": 3.0},
+    "phi-4-reasoning": {"repo": "microsoft/Phi-4-reasoning", "max_new_tokens": 9000, "hours": 4.0},  # it reasons at length: 4,096 cut off 10 of 17
     "mistral-small-3.1-24b": {"repo": "mistralai/Mistral-Small-3.1-24B-Instruct-2503", "max_new_tokens": 1200,
                               "hours": 3.0},
 }

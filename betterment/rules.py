@@ -74,6 +74,13 @@ def _frac(fs) -> Fraction:
 
 
 # ---- rules -------------------------------------------------------------------
+def known_properties(store, entity_id):
+    """Properties with a counted value or a recorded bound. A value seen only in an uncounted copy is not
+    known (team review, 2026-12-20: neutrino mass looked "on record" from an unreferenced Wikidata value)."""
+    from .status import fact_status, UNKNOWN
+    return {f.property for f in fact_status(store.observations(entity_id)) if f.status != UNKNOWN}
+
+
 @rule("job-complete",
       "Every entity has each property its category's job requires (a value, or a recorded bound plus an unknown).",
       "Creator directive D4 (specs/00-creator-directives.md); spec III-3, XVII-12.",
@@ -84,7 +91,7 @@ def job_complete(store):
         need = JOBS.get(e["category"])
         if not need:
             continue
-        have = set(store.properties(e["id"]))
+        have = known_properties(store, e["id"])
         missing = [p for p in need if p not in have]
         unknown_qs = " ".join(u["question"] for u in store.unknowns(e["id"]))
         uncovered = [p for p in missing if p.replace("_", " ") not in unknown_qs]
@@ -135,8 +142,11 @@ def cpt_conjugates(store):
                 disputed.append(f.property)
         if bad:
             out.append(Result("cpt-conjugates", [a, b], False, "; ".join(bad), disputed))
-        elif notes and not (qa and qb and sa and sb):
-            out.append(Result("cpt-conjugates", [a, b], None, "; ".join(notes), disputed))
+        elif notes:
+            # Something could not be compared, so the check is not a pass (team review, 2026-12-20).
+            done = [w for w, ok in (("opposite charge", qa and qb), ("equal spin", sa and sb)) if ok]
+            out.append(Result("cpt-conjugates", [a, b], None,
+                              (", ".join(done) + " confirmed; " if done else "") + "; ".join(notes), disputed))
         else:
             out.append(Result("cpt-conjugates", [a, b], True,
                               "opposite charge, equal spin" + ("" if "mass" in " ".join(notes) else ", equal mass")

@@ -16,7 +16,8 @@ from .rules import JOBS, RULES, run_all
 from .status import fact_status
 
 STATUS_MEANING = ("Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; "
-                  "Disputed = sources disagree (all values kept); Hypothesis = no source; "
+                  "Disputed = sources disagree (all values kept); Unknown = no counting source has a value; "
+                  "Hypothesis = a proposal, never a fact; "
                   "Bound only = only an upper or lower limit is known. In brackets, the specification's "
                   "classification (section X): Established = strong converging evidence (Verified); "
                   "Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; "
@@ -81,10 +82,11 @@ def card(store, entity_id: str, results=None, compact: bool = False) -> str:
           "to verify, never a fact, until it is checked against its paper and counted like any other source.", ""]
 
     need = JOBS.get(e["category"], [])
-    have = {f.property for f in facts}
+    have = {f.property for f in facts if f.status != "Unknown"}
     L += ["## Job", "", f"Required on record for a {e['category']}: " + (", ".join(need) or "nothing defined yet")]
     missing = [p for p in need if p not in have]
-    L += [f"Missing: {', '.join(missing)}" if missing else "Nothing missing.", ""]
+    L += [f"Missing (no counted value or limit yet; each is listed under What is not known): {', '.join(missing)}"
+          if missing else "Nothing missing.", ""]
 
     def table(title, rows):
         L.extend([title, "", "| Property | Conditions | Value | Status | Independent roots that agree | Notes |",
@@ -102,7 +104,9 @@ def card(store, entity_id: str, results=None, compact: bool = False) -> str:
         for d in f.excluded_conflicts:
             notes.append(f"EXCLUDED BY COMPILER, UNDER INVESTIGATION: {d['value']} ({', '.join(d['roots'])})")
         for n in f.noncounting_conflicts:
-            notes.append(f"non-counting source differs: {n['value']} ({n['source']})")
+            why = (n.get("locator") or "").split(" — ", 1)
+            notes.append(f"not counted, differs: {n['value']} ({n['source']}"
+                         + (f"; {why[1]}" if len(why) > 1 else "") + ")")
         val = _fmt(f.value, f.unit, f.sigma) if f.value else (
             "; ".join(("< " if lim["kind"] == "upper_limit" else "> ") + f"{lim['value']} {lim['unit'] or ''}".strip()
                       for lim in f.limits[:1]) or "—")
@@ -111,6 +115,11 @@ def card(store, entity_id: str, results=None, compact: bool = False) -> str:
 
     L += ["## Properties", "", STATUS_MEANING, ""]
     core = [f for f in facts if not f.property.startswith("decay: ")]
+    # A row with only uncounted copies is noise when the same property has a counted row (team review,
+    # 2026-12-20: quark masses appeared "twice"). The copies are listed below the table instead.
+    copies = [f for f in core if f.status == "Unknown"
+              and any(g.property == f.property and g.status != "Unknown" for g in core)]
+    core = [f for f in core if f not in copies]
     if compact and len(core) > 30:
         keep = [f for f in core if f.property in need or f.disagreeing or f.excluded_conflicts]
         rest = [f for f in core if f not in keep]
@@ -118,6 +127,12 @@ def card(store, entity_id: str, results=None, compact: bool = False) -> str:
         L.append(f"(+{len(rest) - 25} more measured properties not shown in this compact card)\n")
     else:
         table("### Core and measured properties", core)
+    for f in copies:
+        L.append(f"Not counted ({f.property}, {f.conditions or 'no condition'}): "
+                 + "; ".join(f"{n['value']} from {n['source']}" for n in f.noncounting_conflicts)
+                 + ". Copies of a source that is read directly.")
+    if copies:
+        L.append("")
     decays = [f for f in facts if f.property.startswith("decay: ")]
     if decays and compact:
         st = Counter(f.status for f in decays)

@@ -20,7 +20,7 @@ Nothing missing.
 
 ## Properties
 
-Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
+Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Unknown = no counting source has a value; Hypothesis = a proposal, never a fact; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
 
 ### Core and measured properties
 
@@ -44,7 +44,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 | electric_charge | — | 0 e | **Single source** (Observed) | PDG |  |
 | gamma gamma final state | — | 1.097 ± 0.063 | **Verified** (Established) | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
 | gamma* gamma final state | — | 1.5 ± 0.54 | **Single source** (Observed) | experiment:ATLAS |  |
-| mass | — | 125110 ± 110 MeV | **Verified** (Established) | cited: http://old.elementy.ru/LHC/novosti_BAK/432973/Khiggsovskiy_bozon_vyglyadit_standartnym_v_dannykh_2016_goda/t5271853/Khiggsovskiy_bozon, cited: https://www.sciencedirect.com/science/article/pii/S0370269323002149, experiment:ATLAS, experiment:CMS | non-counting source differs: 118000 (wikidata); non-counting source differs: 251000 (wikidata); non-counting source differs: 52000 (wikidata) |
+| mass | — | 125131 ± 110 MeV | **Verified** (Established) | cited: http://old.elementy.ru/LHC/novosti_BAK/432973/Khiggsovskiy_bozon_vyglyadit_standartnym_v_dannykh_2016_goda/t5271853/Khiggsovskiy_bozon, cited: https://www.sciencedirect.com/science/article/pii/S0370269323002149, experiment:ATLAS, experiment:CMS | not counted, differs: 118000 (wikidata; no reference: origin unknown); not counted, differs: 251000 (wikidata; no reference: origin unknown); not counted, differs: 52000 (wikidata; no reference: origin unknown) |
 | mu+ mu- final state | — | 1.31 ± 0.3 | **Partly verified** (Observed) | experiment:ATLAS, experiment:CMS |  |
 | spin | — | 0 hbar | **Partly verified** (Observed) | PDG, experiment:ATLAS |  |
 | t H production | — | 7.1 ± 2.5 | **Partly verified** (Observed) | experiment:ATLAS, experiment:CMS |  |
@@ -95,7 +95,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - Combined final state: 1.002  — Particle Data Group, 2026, S126SA/2026 measurement CMS CMS 2022  doi:10.1038/s41586-022-04892-x; roots: experiment:CMS
 - Combined final state: 1.54  — Particle Data Group, 2026, S126SA/2026 measurement CDF AALTONEN 2013L doi:10.1103/PhysRevD.88.052013 (not in PDG's average); roots: experiment:CDF
 - Combined final state: 1.4  — Particle Data Group, 2026, S126SA/2026 measurement D0 ABAZOV 2013L doi:10.1103/PhysRevD.88.052011 (not in PDG's average); roots: experiment:D0
-- Combined final state: 1.034949606395092  — Particle Data Group, 2026, S126SA/2026 OUR AVERAGE 1.03+-0.04 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CMS
+- Combined final state: 1.034949606395092  — Particle Data Group, 2026, S126SA/2026 OUR AVERAGE 1.03+-0.04 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0
 - Fermion coupling (kappa_F): 0.86  — Particle Data Group, 2026, S126KFC/2026 measurement CMS TUMASYAN 2023W doi:10.1140/epjc/s10052-023-11632-6; roots: experiment:CMS
 - Fermion coupling (kappa_F): 1.0  — Particle Data Group, 2026, S126KFC/2026 measurement ATLS AAD 2023Y doi:10.1007/JHEP07(2023)088 (not in PDG's average); roots: experiment:ATLAS
 - Fermion coupling (kappa_F): 0.9388042423982985  — Particle Data Group, 2026, S126KFC/2026 OUR AVERAGE 0.94+-0.05 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CMS
@@ -115,7 +115,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - W W* final state: 0.5  — Particle Data Group, 2026, S126SWW/2026 measurement ATLS AAD 2022V doi:10.1140/epjc/s10052-022-10366-1 (not in PDG's average); roots: experiment:ATLAS
 - W W* final state: 0.0  — Particle Data Group, 2026, S126SWW/2026 measurement CDF AALTONEN 2013L doi:10.1103/PhysRevD.88.052013 (not in PDG's average); roots: experiment:CDF
 - W W* final state: 1.9  — Particle Data Group, 2026, S126SWW/2026 measurement D0 ABAZOV 2013L doi:10.1103/PhysRevD.88.052011 (not in PDG's average); roots: experiment:D0
-- W W* final state: 0.9972806677122521  — Particle Data Group, 2026, S126SWW/2026 OUR AVERAGE 1.00+-0.08 (entry shared by particle and antiparticle); roots: experiment:CMS
+- W W* final state: 0.9972806677122521  — Particle Data Group, 2026, S126SWW/2026 OUR AVERAGE 1.00+-0.08 (entry shared by particle and antiparticle); roots: experiment:CDF, experiment:CMS, experiment:D0
 - Z Z* final state: 0.97  — Particle Data Group, 2026, S126SZZ/2026 measurement CMS CMS 2022  doi:10.1038/s41586-022-04892-x; roots: experiment:CMS
 - Z Z* final state: 1.06  — Particle Data Group, 2026, S126SZZ/2026 measurement ATLS AAD 2025AQ doi: (not in PDG's average); roots: experiment:ATLAS
 - Z Z* final state: 1.023621894078147  — Particle Data Group, 2026, S126SZZ/2026 OUR AVERAGE 1.02+-0.08 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CMS
@@ -125,7 +125,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - b bbar final state: 0.91  — Particle Data Group, 2026, S126SBB/2026 measurement CMS HAYRAPETYAN 2026  doi:10.1103/9nwb-splk (not in PDG's average); roots: experiment:CMS
 - b bbar final state: 1.72  — Particle Data Group, 2026, S126SBB/2026 measurement CDF AALTONEN 2013L doi:10.1103/PhysRevD.88.052013 (not in PDG's average); roots: experiment:CDF
 - b bbar final state: 1.23  — Particle Data Group, 2026, S126SBB/2026 measurement D0 ABAZOV 2013L doi:10.1103/PhysRevD.88.052011 (not in PDG's average); roots: experiment:D0
-- b bbar final state: 0.9406621074326851  — Particle Data Group, 2026, S126SBB/2026 OUR AVERAGE 0.94+-0.11 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CMS
+- b bbar final state: 0.9406621074326851  — Particle Data Group, 2026, S126SBB/2026 OUR AVERAGE 0.94+-0.11 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0
 - c cbar final state: -1.6  — Particle Data Group, 2026, S126SCC/2026 measurement CMS HAYRAPETYAN 2026  doi:10.1103/9nwb-splk; roots: experiment:CMS
 - c cbar final state: 1.0  — Particle Data Group, 2026, S126SCC/2026 measurement ATLS AAD 2025Y doi:10.1007/JHEP04(2025)075; roots: experiment:ATLAS
 - c cbar final state: -0.5035554778119474  — Particle Data Group, 2026, S126SCC/2026 OUR AVERAGE -0.5+-3.4 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CMS
@@ -141,7 +141,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - gamma gamma final state: 1.13  — Particle Data Group, 2026, S126SGG/2026 measurement CMS CMS 2022  doi:10.1038/s41586-022-04892-x; roots: experiment:CMS
 - gamma gamma final state: 7.81  — Particle Data Group, 2026, S126SGG/2026 measurement CDF AALTONEN 2013L doi:10.1103/PhysRevD.88.052013 (not in PDG's average); roots: experiment:CDF
 - gamma gamma final state: 4.2  — Particle Data Group, 2026, S126SGG/2026 measurement D0 ABAZOV 2013L doi:10.1103/PhysRevD.88.052011 (not in PDG's average); roots: experiment:D0
-- gamma gamma final state: 1.096529995249977  — Particle Data Group, 2026, S126SGG/2026 OUR AVERAGE 1.10+-0.06 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CMS
+- gamma gamma final state: 1.096529995249977  — Particle Data Group, 2026, S126SGG/2026 OUR AVERAGE 1.10+-0.06 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0
 - gamma* gamma final state: 1.5  — Particle Data Group, 2026, S126A01/2026 measurement ATLS AAD 2021I doi:10.1016/j.physletb.2021.136412; roots: experiment:ATLAS
 - gamma* gamma final state: 1.5  — Particle Data Group, 2026, S126A01/2026 OUR AVERAGE 1.5+-0.5 (entry shared by particle and antiparticle); roots: experiment:ATLAS
 - mass: 125040 MeV — Particle Data Group, 2026, S126M/2026 measurement CMS HAYRAPETYAN 2025L doi:10.1103/PhysRevD.111.092014; roots: experiment:CMS
@@ -182,7 +182,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - tau+ tau- final state: 1.64  — Particle Data Group, 2026, S126STT/2026 measurement CMS HAYRAPETYAN 2024AT doi:10.1016/j.physletb.2024.138964 (not in PDG's average); roots: experiment:CMS
 - tau+ tau- final state: 0.0  — Particle Data Group, 2026, S126STT/2026 measurement CDF AALTONEN 2013L doi:10.1103/PhysRevD.88.052013 (not in PDG's average); roots: experiment:CDF
 - tau+ tau- final state: 3.96  — Particle Data Group, 2026, S126STT/2026 measurement D0 ABAZOV 2013L doi:10.1103/PhysRevD.88.052011 (not in PDG's average); roots: experiment:D0
-- tau+ tau- final state: 0.9116177117144233  — Particle Data Group, 2026, S126STT/2026 OUR AVERAGE 0.91+-0.09 (entry shared by particle and antiparticle); roots: experiment:CMS
+- tau+ tau- final state: 0.9116177117144233  — Particle Data Group, 2026, S126STT/2026 OUR AVERAGE 0.91+-0.09 (entry shared by particle and antiparticle); roots: experiment:CDF, experiment:CMS, experiment:D0
 - width: 4.3 MeV — Particle Data Group, 2026, S126W/2026 measurement ATLS AAD 2025AQ doi:; roots: experiment:ATLAS
 - width: 0.9 MeV — Particle Data Group, 2026, S126W/2026 measurement ATLS AAD 2025AV doi:10.1016/j.physletb.2025.139898; roots: experiment:ATLAS
 - width: 3 MeV — Particle Data Group, 2026, S126W/2026 measurement CMS HAYRAPETYAN 2025L doi:10.1103/PhysRevD.111.092014; roots: experiment:CMS
@@ -220,7 +220,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-339 recorded steps. First: 2026-12-20T04:40:32Z by layer0-builder.
+339 recorded steps. First: 2026-12-20T15:09:30Z by layer0-builder.
 
 - layer0-builder: 338 steps
 - watch: 1 steps

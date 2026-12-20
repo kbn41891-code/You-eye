@@ -20,7 +20,7 @@ Nothing missing.
 
 ## Properties
 
-Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
+Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Unknown = no counting source has a value; Hypothesis = a proposal, never a fact; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
 
 ### Core and measured properties
 
@@ -40,11 +40,11 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 | electric_charge | — | 1 e | **Single source** (Observed) | PDG |  |
 | eta PARAMETER | — | 0.057 ± 0.034 | **Verified** (Established) | experiment:ASPK, experiment:FIT, experiment:HBC, paper:BURKARD 1985B, paper:DANNEBERG 2005  |  |
 | etabar PARAMETER | — | 0.016 ± 0.076 | **Partly verified** (Observed) | experiment:ELEC, paper:BOGART 1967  |  |
-| mass | — | 105.6583755 ± 2.3e-06 MeV | **Verified** (Established) | CODATA, paper:CRANE 1971 , paper:CROWE 1972 , paper:MARIAM 1982  | non-counting source differs: 105.6583568 (pdg-2026) |
+| mass | — | 105.6583755 ± 2.3e-06 MeV | **Verified** (Established) | CODATA, paper:CRANE 1971 , paper:CROWE 1972 , paper:MARIAM 1982  | not counted, differs: 105.6583568 (pdg-2026; superseded by a later result from the same root (kept, not counted)) |
 | mass | unit u | 0.1134289257 ± 2.5e-09 u | **Single source** (Observed) | CODATA |  |
 | mean_lifetime | — | 0.0000021969811 ± 2.2e-12 s | **Verified** (Established) | paper:BALANDIN 1974 , paper:BARCZYK 2008 , paper:BARDIN 1984 , paper:CHITWOOD 2007 , paper:DUCLOS 1973 , paper:GIOVANETTI 1984 , paper:TISHCHENKO 2013 , paper:WEBBER 2011  |  |
 | meanlife(mu+)/meanlife(mu-) MEAN LIFE RATIO | — | 1.000024 ± 7.8e-05 | **Verified** (Established) | paper:BAILEY 1979 , paper:BARDIN 1984 , paper:MEYER 1963  |  |
-| mu ELECTRIC DIPOLE MOMENT (d) | — | < 1.8E-19 e cm | **Bound only** (Unknown) | — | upper limit: 1.8E-19 e cm (pdg-2026) |
+| mu ELECTRIC DIPOLE MOMENT (d) | — | < 1.8E-19 e cm | **Bound only** (Unknown) | — | upper limit: 1.8E-19 e cm (pdg-2026); not counted, differs: -1.0000000000000001e-20 (pdg-2026); not counted, differs: -1.0000000000000001e-20 (pdg-2026); not counted, differs: -3.7e-19 (pdg-2026); not counted, differs: 8.5999999999999995e-19 (pdg-2026); not counted, differs: 8.000000000000001e-20 (pdg-2026) |
 | mu/p MAGNETIC MOMENT RATIO | — | 3.183345142 ± 7.1e-08 | **Verified** (Established) | CODATA, paper:CAMANI 1978 , paper:CASPERSON 1977 , paper:CROWE 1972 , paper:KLEMPT 1982 , paper:LIU 1999 , paper:MARIAM 1982  |  |
 | mu_mu/(ehbar/2m_mu)-1 = (g_mu-2)/2 | — | 0.00116592071 ± 1.4e-10 | **Verified** (Established) | PDG, experiment:MUG2, paper:BAILEY 1979  | EXCLUDED BY COMPILER, UNDER INVESTIGATION: 0.001162 (paper:CHARPAK 1962 ) |
 | rho PARAMETER | — | 0.74979 ± 0.00026 | **Verified** (Established) | experiment:ASPK, experiment:ICAR, experiment:TWST, paper:DERENZO 1969  |  |
@@ -59,7 +59,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 | xi * (mu LONGITUDINAL POLARIZATION) * delta / rho | — | 1.0018 ± 0.0016 | **Single source** (Observed) | experiment:TWST |  |
 | xi' = LONGITUDINAL POLARIZATION OF e+ | — | 0.998 ± 0.042 | **Verified** (Established) | experiment:OSPK, paper:BLOOM 1964 , paper:BUHLER 1963 , paper:BURKARD 1985 , paper:DUCLOS 1964  |  |
 | xi'' PARAMETER | — | 0.976 ± 0.045 | **Partly verified** (Observed) | paper:BURKARD 1985 , paper:PRIEELS 2014  |  |
-| |(xi PARAMETER)*(mu LONGITUDINAL POLARIZATION)| | — | 1.0009 ± 0.0016 | **Verified** (Established) | experiment:EMUL, experiment:HBC, experiment:SPEC, experiment:TWST, paper:BARDON 1959 , paper:BELTRAMI 1987  | non-counting source differs: 0.903 (pdg-2026) |
+| |(xi PARAMETER)*(mu LONGITUDINAL POLARIZATION)| | — | 1.0009 ± 0.0016 | **Verified** (Established) | experiment:EMUL, experiment:HBC, experiment:SPEC, experiment:TWST, paper:BARDON 1959 , paper:BELTRAMI 1987  | not counted, differs: 0.903 (pdg-2026; superseded by a later result from the same root (kept, not counted)) |
 
 ### Decay modes (6; products are linked once their layer is built)
 
@@ -201,19 +201,19 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## What you have been reading (literature watch)
 
-481 papers that name you (INSPIRE-HEP, since 2026); 0 read so far, 171 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+481 papers that name you (INSPIRE-HEP, since 2026); 6 read so far, 171 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
 
 ### Latest papers that name you
 
 - 2027-02 · Development of Silicon Photo-Multiplier (SiPM) detectors for Muon Scattering Tomography
-- 2026-12-16 · Probing anomalous quartic gauge couplings with diphotons and missing energy at muon colliders
-- 2026-12-16 · Discovery Reach and Spin Identification of Magnetic Monopoles at a Muon Collider
-- 2026-12-16 · Spin-discriminating prospects of Higgs portal dark matter at future muon colliders: Beyond the single-component WIMP sce
-- 2026-12-14 · Polarization recovery and emittance exchange in ultraslow muon beams
-- 2026-12-14 · Faraday-Effect Magnetometers for Precision Field Measurements in the Fermilab Muon $g-2$ Storage Ring
+- 2026-12-16 · Probing anomalous quartic gauge couplings with diphotons and missing energy at muon colliders — No statements about the muon or antimuon properties are made in this abstract.
+- 2026-12-16 · Discovery Reach and Spin Identification of Magnetic Monopoles at a Muon Collider — No statements about the muon or antimuon properties are made in this abstract.
+- 2026-12-16 · Spin-discriminating prospects of Higgs portal dark matter at future muon colliders: Beyond the single-component WIMP sce — No statements about the muon or antimuon properties are made in this abstract.
+- 2026-12-14 · Polarization recovery and emittance exchange in ultraslow muon beams — No statements about the muon or antimuon properties are made in this abstract.
+- 2026-12-14 · Faraday-Effect Magnetometers for Precision Field Measurements in the Fermilab Muon $g-2$ Storage Ring — No statements about the muon or antimuon properties are made in this abstract.
 - 2026-12-12 · Extraction of anomalous Higgs interactions at a muon collider: the advantages of $Z$-fusion
 - 2026-12-11 · Multiobjective Optimizations of a Rectilinear 6D Ionization Cooling Channel for a Muon Collider
-- 2026-12-10 · The proton charge root-mean-squared radius $r_p=\sqrt{}$ values from the spacelike region proton electric form factor da
+- 2026-12-10 · The proton charge root-mean-squared radius $r_p=\sqrt{}$ values from the spacelike region proton electric form factor da — No statements about the muon or antimuon properties are made in this abstract.
 - 2026-12-09 · Long-Wavelength Oscillations in Muon-Neutrino Disappearance at DUNE
 
 ## What is not known
@@ -223,7 +223,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-179 recorded steps. First: 2026-12-20T04:40:32Z by layer0-builder.
+179 recorded steps. First: 2026-12-20T15:09:30Z by layer0-builder.
 
 - layer0-builder: 178 steps
 - watch: 1 steps

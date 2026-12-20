@@ -16,18 +16,18 @@ You are the intelligence of **electron antineutrino**. You are responsible for k
 ## Job
 
 Required on record for a antilepton: electric_charge, spin, mass
-Nothing missing.
+Missing (no counted value or limit yet; each is listed under What is not known): mass
 
 ## Properties
 
-Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
+Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Unknown = no counting source has a value; Hypothesis = a proposal, never a fact; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
 
 ### Core and measured properties
 
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
 | electric_charge | — | 0 e | **Single source** (Observed) | PDG |  |
-| mass | — | — | **Hypothesis** (Hypothesis) | — |  |
+| mass | — | — | **Unknown** (Unknown) | — | not counted, differs: 0.00000028 (wikidata; no reference: origin unknown) |
 | spin | — | 1/2 hbar | **Single source** (Observed) | PDG |  |
 
 ## Sources behind each value
@@ -42,9 +42,9 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## Checks you must satisfy (re-run from scratch)
 
-- **PASS** `job-complete` — Every entity has each property its category's job requires (a value, or a recorded bound plus an unknown). → all required properties on record
+- **PASS** `job-complete` — Every entity has each property its category's job requires (a value, or a recorded bound plus an unknown). → missing ['mass'], each recorded as an explicit unknown
   - physics: Creator directive D4 (specs/00-creator-directives.md); spec III-3, XVII-12.
-- **PASS** `cpt-conjugates` — A particle and its antiparticle have opposite electric charge, equal spin and equal mass. → opposite charge, equal spin (mass not comparable (missing or only bounds))
+- **NOT EVALUATED** `cpt-conjugates` — A particle and its antiparticle have opposite electric charge, equal spin and equal mass. → opposite charge, equal spin confirmed; mass not comparable (missing or only bounds)
   - physics: CPT theorem (G. Lüders, Dan. Mat. Fys. Medd. 28 no. 5 (1954); W. Pauli, in Niels Bohr and the Development of Physics (1955)); Particle Data Group, Review of Particle Physics, 'Tests of Conservation Laws'.
 - **PASS** `spin-statistics-category` — Quarks and leptons (and their antiparticles) are spin-1/2 fermions; gauge bosons have spin 1; the Higgs boson has spin 0. → spin 1/2, category antilepton expects 1/2
   - physics: Particle Data Group, Review of Particle Physics, 'Standard Model and Related Topics' and the particle listings; spin-statistics theorem (W. Pauli, Phys. Rev. 58, 716 (1940)).
@@ -72,7 +72,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-9 recorded steps. First: 2026-12-20T04:40:32Z by layer0-builder.
+9 recorded steps. First: 2026-12-20T15:09:30Z by layer0-builder.
 
 - layer0-builder: 8 steps
 - watch: 1 steps

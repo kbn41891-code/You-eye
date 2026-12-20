@@ -20,7 +20,7 @@ Nothing missing.
 
 ## Properties
 
-Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
+Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Unknown = no counting source has a value; Hypothesis = a proposal, never a fact; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
 
 ### Core and measured properties
 
@@ -28,8 +28,9 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 |---|---|---|---|---|---|
 | electric_charge | — | 1/3 e | **Single source** (Observed) | PDG |  |
 | mass | s-QUARK MASS | 92.9 ± 0.7 MeV | **Single source** (Observed) | PDG |  |
-| mass | unspecified mass definition (Wikidata) | — | **Hypothesis** (Hypothesis) | — |  |
 | spin | — | 1/2 hbar | **Single source** (Observed) | PDG |  |
+
+Not counted (mass, unspecified mass definition (Wikidata)): 93 from wikidata. Copies of a source that is read directly.
 
 ## Sources behind each value
 
@@ -55,7 +56,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## What you have been reading (literature watch)
 
-33 papers that name you (INSPIRE-HEP, since 2026); 0 read so far, 11 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+33 papers that name you (INSPIRE-HEP, since 2026); 6 read so far, 11 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
 
 ### Latest papers that name you
 
@@ -64,8 +65,8 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - 2026-11-11 · Magnetized strange quark matter in hypersurface-homogeneous $f(R,T)$ cosmology: physical closure, isotropization and lat
 - 2026-11-04 · Early Evolution of Strange Quark Stars Admixed with Fermionic Dark Matter
 - 2026-11-03 · Deconfinement Confined to the Heaviest Neutron Stars: Strange Quark Matter from a Flavor-Dressed Contact Interaction
-- 2026-10-30 · A first look at strange-quark polarization in top-quark decays with CMS Open Data
-- 2026-10-27 · Quasiparticle modeling of strange quark stars with in-medium QCD effects at finite temperature and strong magnetic field
+- 2026-10-30 · A first look at strange-quark polarization in top-quark decays with CMS Open Data — The abstract reports a measurement of Λ baryon polarization in strange jets, implying that the strange quark produced in W→c s decays is fully polarized, but it does not give any numerical property of the strange quark itself.
+- 2026-10-27 · Quasiparticle modeling of strange quark stars with in-medium QCD effects at finite temperature and strong magnetic field — The abstract discusses a quasiparticle model of strange quark matter and strange quark stars, but it does not state any numerical property of the strange quark itself.
 - 2026-10-13 · Quasiparticle Modeling of Strongly Magnetized Strange Quark Systems
 - 2026-10-09 · Strange quark matter as dark matter
 - 2026-10-06 · Strange-quark-number-dependent response to partonic dynamics in baryon-rich Au+Au collisions
@@ -76,7 +77,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-10 recorded steps. First: 2026-12-20T04:40:32Z by layer0-builder.
+10 recorded steps. First: 2026-12-20T15:09:30Z by layer0-builder.
 
 - layer0-builder: 9 steps
 - watch: 1 steps

@@ -20,7 +20,7 @@ Nothing missing.
 
 ## Properties
 
-Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
+Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Unknown = no counting source has a value; Hypothesis = a proposal, never a fact; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
 
 ### Core and measured properties
 
@@ -28,7 +28,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 |---|---|---|---|---|---|
 | electric_charge | — | 0 e | **Single source** (Observed) | PDG |  |
 | gamma CHARGE | — | < 1E-46 e | **Bound only** (Unknown) | — | upper limit: 1E-46 e (pdg-2026) |
-| mass | — | < 1E-24 MeV | **Bound only** (Unknown) | — | upper limit: 1E-24 MeV (pdg-2026) |
+| mass | — | < 1E-24 MeV | **Bound only** (Unknown) | — | upper limit: 1E-24 MeV (pdg-2026); not counted, differs: 1.6E-20 (pdg-2026); not counted, differs: 0 (wikidata; copy of PDG, which is read directly (the copied edition may be older)); not counted, differs: 1E-27 (wikidata; PDG gives only a limit for this quantity; a point value is not counted) |
 | spin | — | 1 hbar | **Single source** (Observed) | PDG |  |
 
 ## Sources behind each value
@@ -68,7 +68,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-13 recorded steps. First: 2026-12-20T04:40:32Z by layer0-builder.
+13 recorded steps. First: 2026-12-20T15:09:30Z by layer0-builder.
 
 - layer0-builder: 12 steps
 - watch: 1 steps

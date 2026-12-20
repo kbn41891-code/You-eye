@@ -20,7 +20,7 @@ Nothing missing.
 
 ## Properties
 
-Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
+Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Unknown = no counting source has a value; Hypothesis = a proposal, never a fact; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
 
 ### Core and measured properties
 
@@ -29,12 +29,12 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 | (electron g-factor(e+)-electron g-factor(e-)) / g(average) | — | -5e-13 ± 2.1e-12 | **Single source** (Observed) | experiment:MRS |  |
 | (mass(e+)-mass(e-))/mass(average) | — | < 8E-09 | **Bound only** (Unknown) | — | upper limit: 8E-09  (pdg-2026) |
 | Disappearance and nuclear-de-excitation experiments | — | > 3.2E25 yr | **Bound only** (Unknown) | — | lower limit: 3.2E25 yr (pdg-2026) |
-| e ELECTRIC DIPOLE MOMENT (d) | — | < 4.1E-30 e cm | **Bound only** (Unknown) | — | upper limit: 4.1E-30 e cm (pdg-2026) |
+| e ELECTRIC DIPOLE MOMENT (d) | — | < 4.1E-30 e cm | **Bound only** (Unknown) | — | upper limit: 4.1E-30 e cm (pdg-2026); not counted, differs: -5.57e-25 (pdg-2026); not counted, differs: 6.9e-28 (pdg-2026); not counted, differs: 1.8e-27 (pdg-2026; superseded by a later result from the same root (kept, not counted)); not counted, differs: -2.7e-27 (pdg-2026; superseded by a later result from the same root (kept, not counted)); not counted, differs: -1.4e-25 (pdg-2026); not counted, differs: -1.5e-26 (pdg-2026); not counted, differs: -5e-25 (pdg-2026; superseded by a later result from the same root (kept, not counted)); not counted, differs: 6.9999999999999995e-25 (pdg-2026; superseded by a later result from the same root (kept, not counted)) |
 | electric_charge | — | 1 e | **Single source** (Observed) | PDG |  |
-| mass | — | 0.51099895069 ± 1.6e-10 MeV | **Verified** (Established) | CODATA, paper:BEIER 2002 , paper:FARNHAM 1995  | non-counting source differs: 0.51099895 (pdg-2026); non-counting source differs: 0.51099891 (pdg-2026); non-counting source differs: 0.5110034 (pdg-2026) |
+| mass | — | 0.51099895069 ± 1.6e-10 MeV | **Verified** (Established) | CODATA, paper:BEIER 2002 , paper:FARNHAM 1995  | not counted, differs: 0.51099895 (pdg-2026; superseded by a later result from the same root (kept, not counted)); not counted, differs: 0.51099891 (pdg-2026; superseded by a later result from the same root (kept, not counted)); not counted, differs: 0.5110034 (pdg-2026; superseded by a later result from the same root (kept, not counted)) |
 | mass | unit u | 0.0005485799090441 ± 9.7e-15 u | **Verified** (Established) | CODATA, paper:BEIER 2002 , paper:FARNHAM 1995  |  |
 | mean_lifetime | unit yr | > 6.6E28 yr | **Bound only** (Unknown) | — | lower limit: 6.6E28 yr (pdg-2026) |
-| mu_e/mu_B - 1 = (g-2)/2 | — | 0.00115965218062 ± 1.2e-13 | **Partly verified** (Observed) | CODATA, experiment:MRS | non-counting source differs: 0.0011596521812799999 (pdg-2026) |
+| mu_e/mu_B - 1 = (g-2)/2 | — | 0.00115965218062 ± 1.2e-13 | **Partly verified** (Observed) | CODATA, experiment:MRS | not counted, differs: 0.0011596521812799999 (pdg-2026; superseded by a later result from the same root (kept, not counted)) |
 | sigma(e+ e- --> e+- tau-+) / sigma(e+ e- --> mu+ mu-) | — | < 8.9E-06 | **Bound only** (Unknown) | — | upper limit: 8.9E-06  (pdg-2026) |
 | sigma(e+ e- --> mu+- tau-+) / sigma(e+ e- --> mu+ mu-) | — | < 4.0E-06 | **Bound only** (Unknown) | — | upper limit: 4.0E-06  (pdg-2026) |
 | spin | — | 1/2 hbar | **Single source** (Observed) | PDG |  |
@@ -101,7 +101,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-66 recorded steps. First: 2026-12-20T04:40:32Z by layer0-builder.
+66 recorded steps. First: 2026-12-20T15:09:30Z by layer0-builder.
 
 - layer0-builder: 65 steps
 - watch: 1 steps

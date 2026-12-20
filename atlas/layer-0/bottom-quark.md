@@ -20,17 +20,18 @@ Nothing missing.
 
 ## Properties
 
-Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
+Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Unknown = no counting source has a value; Hypothesis = a proposal, never a fact; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
 
 ### Core and measured properties
 
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
 | electric_charge | — | -1/3 e | **Single source** (Observed) | PDG |  |
-| mass | b-QUARK MASS | 4186 ± 6 MeV | **Verified** (Established) | experiment:BaBar, experiment:Belle, experiment:CLEO, experiment:DELPHI, experiment:ZEUS, paper:BAZAVOV 2018 , paper:BERNARDONI 2014 , paper:COLQUHOUN 2015  (+10 more) |  |
-| mass | unspecified mass definition (Wikidata) | 4183 ± 7 MeV | **Single source** (Observed) | cited: https://pdglive.lbl.gov/DataBlock.action?node=Q005M |  |
+| mass | b-QUARK MASS | 4186 ± 6 MeV | **Verified** (Established) | experiment:BaBar, experiment:Belle, experiment:CLEO, experiment:DELPHI, experiment:H1, experiment:ZEUS, paper:BAZAVOV 2018 , paper:BERNARDONI 2014  (+11 more) |  |
 | mass(b)/mass(s) MASS RATIO | — | 53.88 ± 0.12 | **Partly verified** (Observed) | paper:BAZAVOV 2018 , paper:CHAKRABORTY 2015  |  |
 | spin | — | 1/2 hbar | **Single source** (Observed) | PDG |  |
+
+Not counted (mass, unspecified mass definition (Wikidata)): 4183 from wikidata. Copies of a source that is read directly.
 
 ## Sources behind each value
 
@@ -53,13 +54,12 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - mass: 4250 MeV — Particle Data Group, 2026, Q005M/2026 measurement LATT MCNEILE 2004  doi:10.1016/j.physletb.2004.08.065 (not in PDG's average); roots: paper:MCNEILE 2004 
 - mass: 4330 MeV — Particle Data Group, 2026, Q005M/2026 measurement LATT DEDIVITIIS 2003  doi:10.1016/j.nuclphysb.2003.10.001 (not in PDG's average); roots: paper:DEDIVITIIS 2003 
 - mass: 4330 MeV — Particle Data Group, 2026, Q005M/2026 measurement CLEO MAHMOOD 2003  doi:10.1103/PhysRevD.67.072001 (not in PDG's average); roots: experiment:CLEO
-- mass: 4186 MeV — Particle Data Group, 2026, Q005M/2026 OUR EVALUATION 4.186+-0.006 (entry shared by particle and antiparticle); roots: experiment:BaBar, experiment:Belle, paper:BAZAVOV 2018 , paper:BERNARDONI 2014 , paper:COLQUHOUN 2015 , paper:COLQUHOUN 2026 , paper:DIMOPOULOS 2012 , paper:HATTON 2021 , paper:LEE 2013O
-- mass: 4183 MeV — Wikidata, Q6786 Q6786$c9ebb521-4c77-df55-9d79-85ae7ec5d419 citing https://pdglive.lbl.gov/DataBlock.action?node=Q005M; roots: cited: https://pdglive.lbl.gov/DataBlock.action?node=Q005M
+- mass: 4186 MeV — Particle Data Group, 2026, Q005M/2026 OUR EVALUATION 4.186+-0.006 (entry shared by particle and antiparticle); roots: experiment:BaBar, experiment:Belle, experiment:H1, experiment:ZEUS, paper:BAZAVOV 2018 , paper:BERNARDONI 2014 , paper:COLQUHOUN 2015 , paper:COLQUHOUN 2026 , paper:DIMOPOULOS 2012 , paper:HATTON 2021 , paper:LEE 2013O
 - mass(b)/mass(s) MASS RATIO: 53.94  — Particle Data Group, 2026, Q005A00/2026 measurement LATT BAZAVOV 2018  doi:10.1103/PhysRevD.98.054517; roots: paper:BAZAVOV 2018 
 - mass(b)/mass(s) MASS RATIO: 52.55  — Particle Data Group, 2026, Q005A00/2026 measurement LATT CHAKRABORTY 2015  doi:10.1103/PhysRevD.91.054508; roots: paper:CHAKRABORTY 2015 
 - mass(b)/mass(s) MASS RATIO: 53.87683811928053  — Particle Data Group, 2026, Q005A00/2026 OUR AVERAGE 53.88+-0.12 (entry shared by particle and antiparticle); roots: paper:BAZAVOV 2018 , paper:CHAKRABORTY 2015 
 - spin: 1/2 hbar — Particle Data Group, 2026, Q005/2026 J; roots: PDG
-- (+40 superseded or non-counting values that agree, kept in the store)
+- (+41 superseded or non-counting values that agree, kept in the store)
 
 ## Relationships
 
@@ -78,19 +78,28 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## What you have been reading (literature watch)
 
-21 papers that name you (INSPIRE-HEP, since 2026-01-02); 0 read so far, 12 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+21 papers that name you (INSPIRE-HEP, since 2026-01-02); 6 read so far, 12 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+
+### Values and limits reported about you (1)
+
+- bottom-quark mass (b-QUARK MASS) (measurement): "m_b(m_H) = 2.38 ^{+0.24}_{-0.21}	ext { GeV}" [QUOTE NOT FOUND, unreliable] — The bottom quark mass at high scale (2026-08-25, doi:10.1140/epjp/s13360-026-08035-3)
+
+### Relationships reported (2)
+
+- decay product Higgs boson (quote not found) — Next-to-leading order QCD corrections to the decay of Higgs boson into χcJ associated with (doi:10.1016/j.physletb.2026.141177)
+- produced in scattering μ+μ−→b b¯ (quote not found) — Bottom quark electroweak dipole moments at a high-energy μ−collider (arXiv:2606.24410)
 
 ### Latest papers that name you
 
 - 2026-12-08 · Probing a TeV-scale scalar decaying to a light quark and dark matter in association with a bottom quark at the LHC
-- 2026-11-18 · Search for Heavy Charged Higgs Bosons in Boosted Top and Bottom Quark Final States at a 1.4 TeV Future Lepton Collider
-- 2026-11-17 · Next-to-leading order QCD corrections to the decay of Higgs boson into χcJ associated with a bottom quark pair
-- 2026-11-16 · From Top to Bottom: Quark Mass Hierarchies in Heterotic String Theory
+- 2026-11-18 · Search for Heavy Charged Higgs Bosons in Boosted Top and Bottom Quark Final States at a 1.4 TeV Future Lepton Collider — No mention of the bottom quark itself, only of top–bottom final states.
+- 2026-11-17 · Next-to-leading order QCD corrections to the decay of Higgs boson into χcJ associated with a bottom quark pair — Mentions the bottom quark only as a decay product in the process H→b χcJ b̄.
+- 2026-11-16 · From Top to Bottom: Quark Mass Hierarchies in Heterotic String Theory — Discusses the bottom quark mass only in the context of realistic mass hierarchies, not giving a numerical value.
 - 2026-11-05 · Investigating bottom quark effects in Higgs boson pair production
 - 2026-09-24 · Bottom quark effects in Higgs boson pair production at the LHC
 - 2026-09-15 · The production of bottom-flavoured jets at the LHC through bottom-quark pair production at NNLO+PS
 - 2026-08-29 · Evidence for the dead-cone effect in bottom quark initiated jets produced in proton-proton collisions at $\sqrt{s}$ = 13
-- 2026-08-25 · The bottom quark mass at high scale
+- 2026-08-25 · The bottom quark mass at high scale — Provides a measurement of the running bottom‑quark mass at the Higgs scale.
 - 2026-08-15 · Sensitivity to single vectorlike bottom quark production at 3 TeV CLIC
 
 ## What is not known
@@ -99,7 +108,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-68 recorded steps. First: 2026-12-20T04:40:32Z by layer0-builder.
+68 recorded steps. First: 2026-12-20T15:09:30Z by layer0-builder.
 
 - layer0-builder: 67 steps
 - watch: 1 steps

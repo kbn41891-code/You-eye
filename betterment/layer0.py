@@ -25,6 +25,17 @@ from pathlib import Path
 
 ACTOR = "layer0-builder"
 
+# PDG entries that are direct measurements of a core property: (property, unit).
+MEASURED_AS = {"t-Quark Electric Charge": ("electric_charge", "e")}
+
+
+def _signed(value_text: str, p: dict) -> str:
+    """PDG lists one measurement for a particle and its antiparticle; a charge takes the particle's own sign."""
+    if (p.get("charge") or 0) < 0 and not value_text.startswith("-"):
+        return "-" + value_text
+    return value_text
+
+
 SLUG = {
     "u": ("up-quark", "up quark"), "d": ("down-quark", "down quark"), "c": ("charm-quark", "charm quark"),
     "s": ("strange-quark", "strange quark"), "t": ("top-quark", "top quark"), "b": ("bottom-quark", "bottom quark"),
@@ -42,6 +53,10 @@ SLUG = {
 COMBINATION_CODES = {"LHC", "LEP", "TEVA", "HERA", "COMB"}
 NOT_MEASUREMENT_CODES = {"THEO"}
 GENERIC_CODES = {"", "CNTR", "ASTR", "LATT", "HPGE", "RVUE", "DAMA"}
+# The experiments behind PDG's combination codes. A combination never counts by itself; when PDG's
+# average uses one, the average carries the experiments it combines as its roots.
+COMBO_MEMBERS = {"LEP": ["ALEPH", "DELPHI", "L3", "OPAL"], "TEVA": ["CDF", "D0"], "HERA": ["H1", "ZEUS"]}
+
 DETECTOR_NAMES = {"ATLS": "ATLAS", "LHCB": "LHCb", "DLPH": "DELPHI", "ALEP": "ALEPH", "BABR": "BaBar",
                   "BELL": "Belle", "BEL2": "Belle II", "BES3": "BESIII", "BORX": "Borexino"}
 
@@ -160,6 +175,11 @@ def build(store, raw: Path) -> dict:
                            else x["units"] for x in p.get(kind, [])]
             for x in p.get(kind, []):
                 prop = fixed or (("decay: " if kind == "branching_fractions" else "") + x["description"].strip())
+                # A direct measurement of a core property, listed by PDG under its own name, counts toward that
+                # property (found by the team review of 2026-12-20: the top-quark charge measured by ATLAS).
+                alias = MEASURED_AS.get(prop)
+                if alias:
+                    prop = alias[0]
                 # A definition label is needed only where one quantity has several definitions in the
                 # same unit (quark mass schemes; the top quark's direct, cross-section and pole masses).
                 my_unit = canon_units[p[kind].index(x)]
@@ -188,6 +208,8 @@ def build(store, raw: Path) -> dict:
                         note = "superseded by a later result from the same root (kept, not counted)"
                     vt, um, up, unit, xc = convert(prop, v["value"], v["error_negative"], v["error_positive"],
                                                    v.get("unit_text") or x["units"])
+                    if alias:
+                        vt, unit = _signed(vt, p), alias[1]
                     store.observe(e, prop, vt, "pdg-2026", ACTOR, unit=unit, unc_minus=um, unc_plus=up,
                                   conditions=" · ".join(c for c in (cond_base, xc) if c), roots=r,
                                   counts=bool(individual and is_latest and not summary_is_limit),
@@ -199,12 +221,16 @@ def build(store, raw: Path) -> dict:
                     report["observations"] += 1
                     if individual and v.get("used_in_average"):
                         roots.extend(r)
+                    elif v.get("used_in_average") and m["technique"] in COMBO_MEMBERS:
+                        roots.extend(f"experiment:{x}" for x in COMBO_MEMBERS[m["technique"]])
                 for sv in x["summary_values"][:1]:
                     if sv["value"] is None:
                         continue
                     vk = "upper_limit" if sv["is_upper_limit"] else "lower_limit" if sv["is_lower_limit"] else "value"
                     vt, um, up, unit, xc = convert(prop, sv["value"], sv["error_negative"], sv["error_positive"],
                                                    sv["units"])
+                    if alias:
+                        vt, unit = _signed(vt, p), alias[1]
                     if vk != "value" and not xc and unit == (sv["units"] or ""):
                         vt = limit_text(sv["value"], sv["display_value_text"])
                     cond = " · ".join(c for c in (cond_base, xc) if c)
@@ -335,7 +361,7 @@ def _wikidata(store, wd, parts, pdg_roots, pdg_limits, report) -> int:
                 if "CODATA" in c or "physics.nist.gov/cgi-bin/cuu" in c:
                     roots, counts = ["CODATA"], False
                     why = "copy of CODATA, which is read directly (the copied edition may be older)"
-                elif "Particle Data Group" in c or "Review of Particle Physics" in c or "pdg.lbl.gov" in c:
+                elif "Particle Data Group" in c or "Review of Particle Physics" in c or "pdg.lbl.gov" in c or "pdglive.lbl.gov" in c:
                     roots, counts = pdg_roots.get((n, prop), ["PDG"]), False
                     why = "copy of PDG, which is read directly (the copied edition may be older)"
                 else:

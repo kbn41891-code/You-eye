@@ -20,7 +20,7 @@ Nothing missing.
 
 ## Properties
 
-Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
+Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Unknown = no counting source has a value; Hypothesis = a proposal, never a fact; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
 
 ### Core and measured properties
 
@@ -631,17 +631,17 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## What you have been reading (literature watch)
 
-40 papers that name you (INSPIRE-HEP, since 2026); 0 read so far, 27 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+40 papers that name you (INSPIRE-HEP, since 2026); 6 read so far, 27 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
 
 ### Latest papers that name you
 
-- 2026-12-15 · Study of four top quark production and search for vector-like leptons in final states with hadronically decaying tau lep
-- 2026-12-11 · Lepton Flavor and Lepton Number Violating Pion, Kaon, and Tau Decays involving Neutrinos
-- 2026-12-04 · Search for heavy Higgs bosons decaying into a pair of tau leptons using 192 fb$^{-1}$ of $pp$ collision data with the AT
-- 2026-11-04 · Cross-Moment Consistency and the Fifth Adler Coefficient in Hadronic Tau Decays
-- 2026-10-09 · A machine-learning method for the estimation of the background from jets misidentified as hadronic tau lepton decays
+- 2026-12-15 · Study of four top quark production and search for vector-like leptons in final states with hadronically decaying tau lep — The paper discusses hadronically decaying tau leptons in the context of four‑top production and vector‑like lepton searches, but it does not provide any quantitative statements about tau properties.
+- 2026-12-11 · Lepton Flavor and Lepton Number Violating Pion, Kaon, and Tau Decays involving Neutrinos — The abstract mentions tau decays (τ→πν, τ→Kν, τ→π(K)πν) but only in the context of setting indirect limits on lepton‑flavor‑violating neutrinos; no numerical tau property is quoted.
+- 2026-12-04 · Search for heavy Higgs bosons decaying into a pair of tau leptons using 192 fb$^{-1}$ of $pp$ collision data with the AT — The study searches for heavy Higgs bosons decaying to τ⁺τ⁻ but does not report any tau‑specific measurements or limits.
+- 2026-11-04 · Cross-Moment Consistency and the Fifth Adler Coefficient in Hadronic Tau Decays — The paper focuses on the Adler coefficient in hadronic tau decays; it does not provide any numerical tau property.
+- 2026-10-09 · A machine-learning method for the estimation of the background from jets misidentified as hadronic tau lepton decays — The abstract describes a method for estimating backgrounds from jets misidentified as hadronic tau leptons; no tau property is quantified.
 - 2026-09-21 · Nonlocal advantage of quantum coherence in tau-lepton pairs from electron--positron collisions
-- 2026-09-11 · Search for a light pseudoscalar Higgs boson in final states with boosted muon pairs and tau lepton pairs in proton-proto
+- 2026-09-11 · Search for a light pseudoscalar Higgs boson in final states with boosted muon pairs and tau lepton pairs in proton-proto — The analysis targets H→aa→μμττ but does not present any tau‑specific measurements or limits.
 - 2026-09-03 · Analysis of \(\Lambda_{b}\rightarrow(\Lambda_{c},p)\tau{\overline{\nu}}_{\tau}\) decays in a \(W'\) and scalar leptoquar
 - 2026-08-11 · TauPolaris: reconstructing tau lepton polarimetric vectors with conditional normalizing flows
 - 2026-07-31 · Rare processes in ultrahigh-energy tau-lepton transport
@@ -653,7 +653,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-466 recorded steps. First: 2026-12-20T04:40:32Z by layer0-builder.
+466 recorded steps. First: 2026-12-20T15:09:30Z by layer0-builder.
 
 - layer0-builder: 465 steps
 - watch: 1 steps

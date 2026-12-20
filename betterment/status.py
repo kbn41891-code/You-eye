@@ -2,7 +2,8 @@
 
 Directive D3 (specs/00-creator-directives.md):
     3+ independent roots agree -> Verified; 2 -> Partly verified; 1 -> Single source;
-    sources disagree -> Disputed (every value kept); no source -> Hypothesis.
+    sources disagree -> Disputed (every value kept); only a limit -> Bound only;
+    no counting source -> Unknown (Hypothesis is kept for proposals, which never enter as observations).
 
 Independence: an observation carries the *roots* it ultimately comes from (an average over
 experiments carries every experiment it averages; a copy carries its original). The count is
@@ -23,8 +24,8 @@ import math
 from dataclasses import dataclass, field
 from fractions import Fraction
 
-VERIFIED, PARTLY, SINGLE, DISPUTED, HYPOTHESIS = (
-    "Verified", "Partly verified", "Single source", "Disputed", "Hypothesis")
+VERIFIED, PARTLY, SINGLE, DISPUTED, HYPOTHESIS, UNKNOWN = (
+    "Verified", "Partly verified", "Single source", "Disputed", "Hypothesis", "Unknown")
 AGREE_SIGMA = 3.0
 
 # The specification's own evidence classification (master reference, section X). Every fact carries it
@@ -32,7 +33,7 @@ AGREE_SIGMA = 3.0
 # of knowledge the claim is. Inferred, Simulated and Predicted are given when a source labels a value as
 # derived, computed by a model, or theoretical; no Layer 0 source is labelled that way yet.
 SPEC_CLASS = {"Verified": "Established", "Partly verified": "Observed", "Single source": "Observed",
-              "Disputed": "Disputed", "Hypothesis": "Hypothesis", "Bound only": "Unknown"}
+              "Disputed": "Disputed", "Hypothesis": "Hypothesis", "Bound only": "Unknown", "Unknown": "Unknown"}
 
 
 def parse(text: str) -> tuple[float, Fraction | None]:
@@ -115,14 +116,21 @@ def fact_status(observations) -> list[FactStatus]:
         # the reference is chosen among values the compiler did not exclude, when there are any
         trusted = [o for o in counting if not o["compiler_excluded"]] or counting
         if not counting:
-            out.append(FactStatus(prop, cond, HYPOTHESIS if not limits else "Bound only", None,
-                                  obs[0]["unit"], None, [], [], limits))
+            # No counting source has a value. "Hypothesis" is only for a proposal; with nothing at all it is
+            # Unknown (spec X), e.g. a value seen only in an unreferenced copy (team review, 2026-12-20).
+            noncount = [{"value": o["value_text"], "source": o["source_id"], "locator": o["locator"]} for o in values]
+            out.append(FactStatus(prop, cond, "Bound only" if limits else UNKNOWN, None,
+                                  obs[0]["unit"], None, [], [], limits, noncount))
             continue
 
         def precision(o):
             s = sigma(o)
             return -1.0 if s is None else s
-        ref = min(trusted, key=precision)
+        # The value shown is a compiler's evaluation of several independent roots when one exists (e.g. PDG's
+        # average), not the single most precise experiment (team review, 2026-12-20: the W width showed ATLAS
+        # alone). Otherwise it is the most precise counting value.
+        compiled = [o for o in trusted if len(roots_of(o)) > 1]
+        ref = min(compiled or trusted, key=precision)
         agreeing, disagreeing, excluded = [], [], []
         for o in counting:
             if agree(o, ref):

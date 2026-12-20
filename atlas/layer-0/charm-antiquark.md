@@ -20,19 +20,20 @@ Nothing missing.
 
 ## Properties
 
-Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
+Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Unknown = no counting source has a value; Hypothesis = a proposal, never a fact; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
 
 ### Core and measured properties
 
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
 | electric_charge | — | -2/3 e | **Single source** (Observed) | PDG |  |
-| mass | c-QUARK MASS | 1272.9 ± 4.5 MeV | **Verified** (Established) | experiment:BaBar, experiment:NOMD, paper:ALEXANDROU 2021 , paper:ALLISON 2008 , paper:BAZAVOV 2018 , paper:BLOSSIER 2010 , paper:CARRASCO 2014 , paper:CHAKRABORTY 2015  (+6 more) |  |
-| mass | unspecified mass definition (Wikidata) | — | **Hypothesis** (Hypothesis) | — |  |
+| mass | c-QUARK MASS | 1272.9 ± 4.5 MeV | **Verified** (Established) | experiment:BaBar, experiment:H1, experiment:NOMD, experiment:ZEUS, paper:ALEXANDROU 2021 , paper:ALLISON 2008 , paper:BAZAVOV 2018 , paper:BLOSSIER 2010  (+8 more) |  |
 | mass(b)-mass(c) QUARK MASS DIFFERENCE | — | 3.45 ± 0.05 GeV | **Verified** (Established) | PDG, experiment:BaBar, experiment:DELPHI |  |
-| mass(b)/mass(c) MASS RATIO | — | 4.578 ± 0.008 | **Verified** (Established) | paper:BAZAVOV 2018 , paper:CHAKRABORTY 2015 , paper:HATTON 2021  |  |
-| mass(c)/mass(s) MASS RATIO | — | 11.783 ± 0.025 | **Verified** (Established) | paper:ALEXANDROU 2021 , paper:BAZAVOV 2014A, paper:BAZAVOV 2018 , paper:BLOSSIER 2010 , paper:CARRASCO 2014 , paper:CHAKRABORTY 2015 , paper:DAVIES 2010 , paper:DURR 2012  |  |
+| mass(b)/mass(c) MASS RATIO | — | 4.58 ± 0.01 | **Verified** (Established) | paper:BAZAVOV 2018 , paper:CHAKRABORTY 2015 , paper:HATTON 2021  |  |
+| mass(c)/mass(s) MASS RATIO | — | 11.761 ± 0.047 | **Verified** (Established) | paper:ALEXANDROU 2021 , paper:BAZAVOV 2014A, paper:BAZAVOV 2018 , paper:BLOSSIER 2010 , paper:CARRASCO 2014 , paper:CHAKRABORTY 2015 , paper:DAVIES 2010 , paper:DURR 2012  |  |
 | spin | — | 1/2 hbar | **Single source** (Observed) | PDG |  |
+
+Not counted (mass, unspecified mass definition (Wikidata)): 1270 from wikidata. Copies of a source that is read directly.
 
 ## Sources behind each value
 
@@ -51,7 +52,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - mass: 1273 MeV — Particle Data Group, 2026, Q004M/2026 measurement LATT MCNEILE 2010  doi:10.1103/PhysRevD.82.034512 (not in PDG's average); roots: paper:MCNEILE 2010 
 - mass: 1268 MeV — Particle Data Group, 2026, Q004M/2026 measurement LATT ALLISON 2008  doi:10.1103/PhysRevD.78.054513 (not in PDG's average); roots: paper:ALLISON 2008 
 - mass: 1319 MeV — Particle Data Group, 2026, Q004M/2026 measurement LATT DEDIVITIIS 2003  doi:10.1016/j.nuclphysb.2003.10.001 (not in PDG's average); roots: paper:DEDIVITIIS 2003 
-- mass: 1272.9 MeV — Particle Data Group, 2026, Q004M/2026 OUR EVALUATION 1.2729+-0.0045 (entry shared by particle and antiparticle); roots: experiment:BaBar, experiment:NOMD, paper:ALEXANDROU 2021 , paper:BAZAVOV 2018 , paper:CARRASCO 2014 , paper:COLQUHOUN 2026 , paper:HATTON 2020 , paper:HEITGER 2021 , paper:LYTLE 2018 
+- mass: 1272.9 MeV — Particle Data Group, 2026, Q004M/2026 OUR EVALUATION 1.2729+-0.0045 (entry shared by particle and antiparticle); roots: experiment:BaBar, experiment:H1, experiment:NOMD, experiment:ZEUS, paper:ALEXANDROU 2021 , paper:BAZAVOV 2018 , paper:CARRASCO 2014 , paper:COLQUHOUN 2026 , paper:HATTON 2020 , paper:HEITGER 2021 , paper:LYTLE 2018 
 - mass(b)-mass(c) QUARK MASS DIFFERENCE: 3.472 GeV — Particle Data Group, 2026, Q004MDB/2026 measurement BABR AUBERT 2010A doi:10.1103/PhysRevD.81.032003 (not in PDG's average); roots: experiment:BaBar
 - mass(b)-mass(c) QUARK MASS DIFFERENCE: 3.42 GeV — Particle Data Group, 2026, Q004MDB/2026 measurement DLPH ABDALLAH 2006B doi:10.1140/epjc/s2005-02406-7 (not in PDG's average); roots: experiment:DELPHI
 - mass(b)-mass(c) QUARK MASS DIFFERENCE: 3.45 GeV — Particle Data Group, 2026, Q004MDB/2026 OUR EVALUATION 3.45+-0.05 (entry shared by particle and antiparticle); roots: PDG
@@ -109,7 +110,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-74 recorded steps. First: 2026-12-20T04:40:32Z by layer0-builder.
+74 recorded steps. First: 2026-12-20T15:09:30Z by layer0-builder.
 
 - layer0-builder: 73 steps
 - watch: 1 steps

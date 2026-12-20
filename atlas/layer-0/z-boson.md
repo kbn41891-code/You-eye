@@ -20,7 +20,7 @@ Nothing missing.
 
 ## Properties
 
-Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
+Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Unknown = no counting source has a value; Hypothesis = a proposal, never a fact; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
 
 ### Core and measured properties
 
@@ -29,10 +29,10 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 | <N((Sigma+ + Sigma- + Sigma0)/3)> | — | 0.084 ± 0.0094 | **Single source** (Observed) | experiment:OPAL |  |
 | <N(B*)> | — | 0.28 ± 0.032 | **Single source** (Observed) | experiment:DELPHI |  |
 | <N(D*(2010)+-)> | — | 0.1833 ± 0.0081 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:OPAL |  |
-| <N(D+-)> | — | 0.17 ± 0.017 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:OPAL |  |
+| <N(D+-)> | — | 0.187 ± 0.02 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:OPAL |  |
 | <N(D0)> | — | 0.462 ± 0.026 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:OPAL |  |
 | <N(D_s+-)> | — | 0.131 ± 0.021 | **Single source** (Observed) | experiment:OPAL |  |
-| <N(Delta(1232)++)> | — | 0.079 ± 0.014 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
+| <N(Delta(1232)++)> | — | 0.087 ± 0.033 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
 | <N(J/psi(1S))> | — | 0.0056 ± 0.0005 | **Single source** (Observed) | experiment:OPAL |  |
 | <N(K*(892)+-)> | — | 0.715 ± 0.052 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
 | <N(K*(892)0)> | — | 0.739 ± 0.022 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:OPAL, experiment:SLD |  |
@@ -40,40 +40,40 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 | <N(K0)> | — | 2.039 ± 0.025 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:SLD |  |
 | <N(K_2*(1430))> | — | 0.073 ± 0.023 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
 | <N(Lambda(1520))> | — | 0.0224 ± 0.0027 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
-| <N(Lambda)> | — | 0.404 ± 0.0073 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:SLD |  |
+| <N(Lambda)> | — | 0.3880 ± 0.009 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:SLD |  |
 | <N(Lambda_c+)> | — | 0.078 ± 0.017 | **Single source** (Observed) | experiment:OPAL |  |
 | <N(Omega-)> | — | 0.00164 ± 0.00028 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
-| <N(Sigma(1385)+ + Sigma(1385)-)> | — | 0.0479 ± 0.0029 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
+| <N(Sigma(1385)+ + Sigma(1385)-)> | — | 0.0457 ± 0.0041 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
 | <N(Sigma(1385)+)> | — | 0.0239 ± 0.0015 | **Single source** (Observed) | experiment:OPAL |  |
 | <N(Sigma(1385)-)> | — | 0.024 ± 0.0017 | **Single source** (Observed) | experiment:OPAL |  |
 | <N(Sigma+ + Sigma-)> | — | 0.181 ± 0.018 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
 | <N(Sigma+)> | — | 0.107 ± 0.01 | **Partly verified** (Observed) | experiment:L3, experiment:OPAL |  |
 | <N(Sigma-)> | — | 0.0819 ± 0.0074 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
 | <N(Sigma0)> | — | 0.0762 ± 0.0097 | **Verified** (Established) | experiment:DELPHI, experiment:L3, experiment:OPAL |  |
-| <N(Xi(1530)0)> | — | 0.0068 ± 0.00064 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
+| <N(Xi(1530)0)> | — | 0.0059 ± 0.0011 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
 | <N(Xi-)> | — | 0.02576 ± 0.00092 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
 | <N(a_0(980)+-)> | — | 0.27 ± 0.11 | **Single source** (Observed) | experiment:OPAL |  |
-| <N(charged)> | — | 20.46 ± 0.11 | **Disputed** (Disputed) | experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:MRK2, experiment:OPAL | DISAGREES: 21.21 (experiment:DELPHI; S044CHG/2026 measurement DLPH ABREU 1999  doi:10.1007/s100529801013) |
-| <N(eta')> | — | 0.14 ± 0.022 | **Verified** (Established) | experiment:ALEPH, experiment:L3, experiment:OPAL |  |
+| <N(charged)> | — | 20.76 ± 0.16 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:MRK2, experiment:OPAL |  |
+| <N(eta')> | — | 0.166 ± 0.047 | **Verified** (Established) | experiment:ALEPH, experiment:L3, experiment:OPAL |  |
 | <N(eta)> | — | 1.014 ± 0.081 | **Verified** (Established) | experiment:ALEPH, experiment:L3, experiment:OPAL |  |
 | <N(f_0(980))> | — | 0.147 ± 0.011 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
 | <N(f_1(1285))> | — | 0.165 ± 0.051 | **Single source** (Observed) | experiment:DELPHI |  |
 | <N(f_1(1420))> | — | 0.056 ± 0.012 | **Single source** (Observed) | experiment:DELPHI |  |
 | <N(f_2'(1525))> | — | 0.012 ± 0.006 | **Single source** (Observed) | experiment:DELPHI |  |
-| <N(f_2(1270))> | — | 0.155 ± 0.021 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
+| <N(f_2(1270))> | — | 0.169 ± 0.025 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
 | <N(gamma)> | — | 21.0 ± 1.2 | **Single source** (Observed) | experiment:OPAL |  |
 | <N(omega)> | — | 1.025 ± 0.058 | **Verified** (Established) | experiment:ALEPH, experiment:L3, experiment:OPAL |  |
 | <N(p)> | — | 1.046 ± 0.026 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:OPAL, experiment:SLD |  |
-| <N(phi)> | — | 0.091 ± 0.0036 | **Disputed** (Disputed) | experiment:ALEPH, experiment:DELPHI, experiment:OPAL, experiment:SLD | DISAGREES: 0.122 (experiment:ALEPH; S044PHI/2026 measurement ALEP BUSKULIC 1996H doi:10.1007/BF02907418) |
+| <N(phi)> | — | 0.0978 ± 0.0058 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:OPAL, experiment:SLD |  |
 | <N(pi+-)> | — | 17.03 ± 0.16 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:OPAL, experiment:SLD |  |
 | <N(pi0)> | — | 9.76 ± 0.26 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:OPAL |  |
 | <N(psi(2S))> | — | 0.0023 ± 0.0005 | **Single source** (Observed) | experiment:OPAL |  |
 | <N(rho+-)> | — | 2.57 ± 0.15 | **Partly verified** (Observed) | experiment:OPAL, paper:BEDDALL 2009  |  |
-| <N(rho0)> | — | 1.19 ± 0.1 | **Partly verified** (Observed) | experiment:ALEPH, experiment:DELPHI |  |
-| A(FB)**(0,b) CHARGE ASYMMETRY IN e+ e- --> b bbar | — | 9.92 ± 0.16 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:OPAL | EXCLUDED BY COMPILER, UNDER INVESTIGATION: -28.0 (experiment:TASS); non-counting source differs: 4.36 (pdg-2026) |
+| <N(rho0)> | — | 1.24 ± 0.1 | **Partly verified** (Observed) | experiment:ALEPH, experiment:DELPHI |  |
+| A(FB)**(0,b) CHARGE ASYMMETRY IN e+ e- --> b bbar | — | 9.92 ± 0.16 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:OPAL | EXCLUDED BY COMPILER, UNDER INVESTIGATION: -28.0 (experiment:TASS); not counted, differs: 4.36 (pdg-2026; superseded by a later result from the same root (kept, not counted)) |
 | A(FB)**(0,c) CHARGE ASYMMETRY IN e+ e- --> c cbar | — | 7.07 ± 0.35 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:OPAL | EXCLUDED BY COMPILER, UNDER INVESTIGATION: 14.6 (experiment:OPAL); EXCLUDED BY COMPILER, UNDER INVESTIGATION: -14.9 (experiment:JADE) |
 | A(FB)**(0,lepton) CHARGE ASYMMETRY IN e+ e- --> lepton+ lepton- | — | 1.71 ± 0.1 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:OPAL |  |
-| A(FB)**(0,mu) CHARGE ASYMMETRY IN e+ e- --> mu+ mu- | — | 1.69 ± 0.13 | **Verified** (Established) | experiment:ALEPH, experiment:AMY, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:TASS, experiment:TOPZ | EXCLUDED BY COMPILER, UNDER INVESTIGATION: 0.05 (experiment:MRK2); EXCLUDED BY COMPILER, UNDER INVESTIGATION: -46.2 (experiment:AMY); non-counting source differs: -62.0 (pdg-2026); non-counting source differs: -56.0 (pdg-2026); non-counting source differs: -7.1 (pdg-2026); non-counting source differs: -16.1 (pdg-2026) |
+| A(FB)**(0,mu) CHARGE ASYMMETRY IN e+ e- --> mu+ mu- | — | 1.69 ± 0.13 | **Verified** (Established) | experiment:ALEPH, experiment:AMY, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:TASS, experiment:TOPZ | EXCLUDED BY COMPILER, UNDER INVESTIGATION: 0.05 (experiment:MRK2); EXCLUDED BY COMPILER, UNDER INVESTIGATION: -46.2 (experiment:AMY); not counted, differs: -62.0 (pdg-2026; superseded by a later result from the same root (kept, not counted)); not counted, differs: -56.0 (pdg-2026; superseded by a later result from the same root (kept, not counted)); not counted, differs: -7.1 (pdg-2026; superseded by a later result from the same root (kept, not counted)); not counted, differs: -16.1 (pdg-2026; superseded by a later result from the same root (kept, not counted)) |
 | A(FB)**(0,s) CHARGE ASYMMETRY IN e+ e- --> s sbar | — | 9.8 ± 1.1 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
 | A(FB)**(0,tau) CHARGE ASYMMETRY IN e+ e- --> tau+ tau- | — | 1.88 ± 0.17 | **Verified** (Established) | experiment:ALEPH, experiment:AMY, experiment:CELL, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:TASS, experiment:TOPZ | EXCLUDED BY COMPILER, UNDER INVESTIGATION: -4.2 (experiment:MRK2) |
 | A(FB)**(0,u) CHARGE ASYMMETRY IN e+ e- --> u ubar | — | 4.0 ± 7.3 % | **Single source** (Observed) | experiment:OPAL |  |
@@ -104,7 +104,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 | g**nu_mathit ell | — | 0.50076 ± 0.00076 | **Single source** (Observed) | paper:LEP-SLC 2006  |  |
 | g**nu_mu | — | 0.502 ± 0.017 | **Single source** (Observed) | experiment:CHM2 |  |
 | mass | — | 91187.9 ± 2 MeV | **Verified** (Established) | experiment:ALEPH, experiment:CDF, experiment:DELPHI, experiment:H1, experiment:L3, experiment:LHCb, experiment:MRK2, experiment:OPAL (+2 more) | EXCLUDED BY COMPILER, UNDER INVESTIGATION: 91151 (experiment:TOPZ) |
-| sin**2(theta(eff)) | — | 0.23148 ± 0.00012 | **Verified** (Established) | experiment:ATLAS, experiment:CDF2, experiment:CMS, experiment:D0, experiment:LHCb, experiment:SLD, paper:LEP-SLC 2006  |  |
+| sin**2(theta(eff)) | — | 0.23148 ± 0.00012 | **Verified** (Established) | experiment:ATLAS, experiment:CDF, experiment:CDF2, experiment:CMS, experiment:D0, experiment:LHCb, experiment:SLD, paper:LEP-SLC 2006  |  |
 | spin | — | 1 hbar | **Single source** (Observed) | PDG |  |
 | width | — | 2495.5 ± 2.3 MeV | **Verified** (Established) | experiment:ALEPH, experiment:CDF, experiment:DELPHI, experiment:L3, experiment:MRK2, experiment:OPAL, experiment:UA1, experiment:UA2 (+3 more) |  |
 
@@ -542,7 +542,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - mass: 91740 MeV — Particle Data Group, 2026, S044M/2026 measurement UA2 ALITTI 1992B doi:10.1016/0370-2693(92)90332-X (not in PDG's average); roots: experiment:UA2
 - mass: 91140 MeV — Particle Data Group, 2026, S044M/2026 measurement MRK2 ABRAMS 1989B doi:10.1103/PhysRevLett.63.2173 (not in PDG's average); roots: experiment:MRK2
 - mass: 93100 MeV — Particle Data Group, 2026, S044M/2026 measurement UA1 ALBAJAR 1989  doi:10.1007/BF01548582 (not in PDG's average); roots: experiment:UA1
-- mass: 91187.87329722134 MeV — Particle Data Group, 2026, S044M/2026 OUR AVERAGE 91.1879+-0.0020; roots: experiment:CDF, experiment:LHCb
+- mass: 91187.87329722134 MeV — Particle Data Group, 2026, S044M/2026 OUR AVERAGE 91.1879+-0.0020; roots: experiment:ALEPH, experiment:CDF, experiment:DELPHI, experiment:L3, experiment:LHCb, experiment:OPAL
 - sin**2(theta(eff)): 0.23152  — Particle Data Group, 2026, S044SEF/2026 measurement CMS HAYRAPETYAN 2025AF doi:10.1016/j.physletb.2025.139526; roots: experiment:CMS
 - sin**2(theta(eff)): 0.23147  — Particle Data Group, 2026, S044SEF/2026 measurement LHCB AAIJ 2024AL doi:10.1007/JHEP12(2024)026; roots: experiment:LHCb
 - sin**2(theta(eff)): 0.2308  — Particle Data Group, 2026, S044SEF/2026 measurement ATLS AAD 2015BT doi:10.1007/JHEP09(2015)049; roots: experiment:ATLAS
@@ -552,7 +552,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - sin**2(theta(eff)): 0.23098  — Particle Data Group, 2026, S044SEF/2026 measurement SLD LEP-SLC 2006  doi:10.1016/j.physrep.2005.12.006 (not in PDG's average); roots: experiment:SLD
 - sin**2(theta(eff)): 0.23221  — Particle Data Group, 2026, S044SEF/2026 measurement  LEP-SLC 2006  doi:10.1016/j.physrep.2005.12.006 (not in PDG's average); roots: paper:LEP-SLC 2006 
 - sin**2(theta(eff)): 0.2322  — Particle Data Group, 2026, S044SEF/2026 measurement  LEP-SLC 2006  doi:10.1016/j.physrep.2005.12.006 (not in PDG's average); roots: paper:LEP-SLC 2006 
-- sin**2(theta(eff)): 0.2314834432284872  — Particle Data Group, 2026, S044SEF/2026 OUR AVERAGE 0.23148+-0.00012; roots: experiment:ATLAS, experiment:CMS, experiment:LHCb, paper:LEP-SLC 2006 
+- sin**2(theta(eff)): 0.2314834432284872  — Particle Data Group, 2026, S044SEF/2026 OUR AVERAGE 0.23148+-0.00012; roots: experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0, experiment:LHCb, paper:LEP-SLC 2006 
 - spin: 1 hbar — Particle Data Group, 2026, S044/2026 J; roots: PDG
 - width: 2495.5 MeV — Particle Data Group, 2026, S044W/2026 measurement  JANOT 2020  doi:10.1016/j.physletb.2020.135319; roots: paper:JANOT 2020 
 - width: 2495.5 MeV — Particle Data Group, 2026, S044W/2026 measurement  VOUTSINAS 2020  doi:10.1016/j.physletb.2019.135068 (not in PDG's average); roots: paper:VOUTSINAS 2020 
@@ -606,7 +606,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-489 recorded steps. First: 2026-12-20T04:40:32Z by layer0-builder.
+489 recorded steps. First: 2026-12-20T15:09:30Z by layer0-builder.
 
 - layer0-builder: 488 steps
 - watch: 1 steps

@@ -20,7 +20,7 @@ Nothing missing.
 
 ## Properties
 
-Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
+Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Unknown = no counting source has a value; Hypothesis = a proposal, never a fact; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
 
 ### Core and measured properties
 
@@ -28,8 +28,9 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 |---|---|---|---|---|---|
 | electric_charge | — | 1/3 e | **Single source** (Observed) | PDG |  |
 | mass | d-QUARK MASS | 4.7 ± 0.07 MeV | **Single source** (Observed) | PDG |  |
-| mass | unspecified mass definition (Wikidata) | — | **Hypothesis** (Hypothesis) | — |  |
 | spin | — | 1/2 hbar | **Single source** (Observed) | PDG |  |
+
+Not counted (mass, unspecified mass definition (Wikidata)): 4.67 from wikidata. Copies of a source that is read directly.
 
 ## Sources behind each value
 
@@ -67,7 +68,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-10 recorded steps. First: 2026-12-20T04:40:32Z by layer0-builder.
+10 recorded steps. First: 2026-12-20T15:09:30Z by layer0-builder.
 
 - layer0-builder: 9 steps
 - watch: 1 steps

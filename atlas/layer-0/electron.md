@@ -20,7 +20,7 @@ Nothing missing.
 
 ## Properties
 
-Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
+Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Unknown = no counting source has a value; Hypothesis = a proposal, never a fact; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
 
 ### Core and measured properties
 
@@ -29,12 +29,12 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 | (electron g-factor(e+)-electron g-factor(e-)) / g(average) | — | -5e-13 ± 2.1e-12 | **Single source** (Observed) | experiment:MRS |  |
 | (mass(e+)-mass(e-))/mass(average) | — | < 8E-09 | **Bound only** (Unknown) | — | upper limit: 8E-09  (pdg-2026) |
 | Disappearance and nuclear-de-excitation experiments | — | > 3.2E25 yr | **Bound only** (Unknown) | — | lower limit: 3.2E25 yr (pdg-2026) |
-| e ELECTRIC DIPOLE MOMENT (d) | — | < 4.1E-30 e cm | **Bound only** (Unknown) | — | upper limit: 4.1E-30 e cm (pdg-2026) |
+| e ELECTRIC DIPOLE MOMENT (d) | — | < 4.1E-30 e cm | **Bound only** (Unknown) | — | upper limit: 4.1E-30 e cm (pdg-2026); not counted, differs: -5.57e-25 (pdg-2026); not counted, differs: 6.9e-28 (pdg-2026); not counted, differs: 1.8e-27 (pdg-2026; superseded by a later result from the same root (kept, not counted)); not counted, differs: -2.7e-27 (pdg-2026; superseded by a later result from the same root (kept, not counted)); not counted, differs: -1.4e-25 (pdg-2026); not counted, differs: -1.5e-26 (pdg-2026); not counted, differs: -5e-25 (pdg-2026; superseded by a later result from the same root (kept, not counted)); not counted, differs: 6.9999999999999995e-25 (pdg-2026; superseded by a later result from the same root (kept, not counted)) |
 | electric_charge | — | -1 e | **Partly verified** (Observed) | PDG, cited: https://www.nist.gov/si-redefinition/ampere-introduction |  |
-| mass | — | 0.51099895069 ± 1.6e-10 MeV | **Verified** (Established) | CODATA, paper:BEIER 2002 , paper:FARNHAM 1995  | non-counting source differs: 0.51099895 (pdg-2026); non-counting source differs: 0.51099891 (pdg-2026); non-counting source differs: 0.5110034 (pdg-2026); non-counting source differs: 0.5109989499961641537579491663 (wikidata); non-counting source differs: 0.51099895 (wikidata) |
+| mass | — | 0.51099895069 ± 1.6e-10 MeV | **Verified** (Established) | CODATA, paper:BEIER 2002 , paper:FARNHAM 1995  | not counted, differs: 0.51099895 (pdg-2026; superseded by a later result from the same root (kept, not counted)); not counted, differs: 0.51099891 (pdg-2026; superseded by a later result from the same root (kept, not counted)); not counted, differs: 0.5110034 (pdg-2026; superseded by a later result from the same root (kept, not counted)); not counted, differs: 0.5109989499961641537579491663 (wikidata; copy of CODATA, which is read directly (the copied edition may be older)); not counted, differs: 0.51099895 (wikidata; copy of PDG, which is read directly (the copied edition may be older)) |
 | mass | unit u | 0.0005485799090441 ± 9.7e-15 u | **Verified** (Established) | CODATA, paper:BEIER 2002 , paper:FARNHAM 1995  |  |
 | mean_lifetime | unit yr | > 6.6E28 yr | **Bound only** (Unknown) | — | lower limit: 6.6E28 yr (pdg-2026) |
-| mu_e/mu_B - 1 = (g-2)/2 | — | 0.00115965218062 ± 1.2e-13 | **Partly verified** (Observed) | CODATA, experiment:MRS | non-counting source differs: 0.0011596521812799999 (pdg-2026) |
+| mu_e/mu_B - 1 = (g-2)/2 | — | 0.00115965218062 ± 1.2e-13 | **Partly verified** (Observed) | CODATA, experiment:MRS | not counted, differs: 0.0011596521812799999 (pdg-2026; superseded by a later result from the same root (kept, not counted)) |
 | sigma(e+ e- --> e+- tau-+) / sigma(e+ e- --> mu+ mu-) | — | < 8.9E-06 | **Bound only** (Unknown) | — | upper limit: 8.9E-06  (pdg-2026) |
 | sigma(e+ e- --> mu+- tau-+) / sigma(e+ e- --> mu+ mu-) | — | < 4.0E-06 | **Bound only** (Unknown) | — | upper limit: 4.0E-06  (pdg-2026) |
 | spin | — | 1/2 hbar | **Single source** (Observed) | PDG |  |
@@ -59,7 +59,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - mass: 0.51099895069 MeV — Particle Data Group, 2026, S003M/2026 OUR AVERAGE 0.51099895069+-0.00000000016 (entry shared by particle and antiparticle); roots: CODATA
 - mass: 0.51099895069 MeV — NIST CODATA recommended values, electron mass energy equivalent in MeV; roots: CODATA
 - mass: 0.5109989499961641537579491663 MeV — Wikidata, Q2225 Q2225$45e73d74-44f3-b546-1faa-b1a59d75e7f7 citing http://physics.nist.gov/cgi-bin/cuu/Value?me — copy of CODATA, which is read directly (the copied edition may be older); roots: CODATA (shown, does not count)
-- mass: 0.51099895 MeV — Wikidata, Q2225 Q2225$b123229b-4159-390f-1e16-264eb829cce9 citing Review of Particle Physics, CODATA recommended values of the fundamental physical constants: 2014, https://pdglive.lbl.gov/DataBlock.action?node=S003M — copy of CODATA, which is read directly (the copied edition may be older); roots: CODATA (shown, does not count)
+- mass: 0.51099895 MeV — Wikidata, Q2225 Q2225$b123229b-4159-390f-1e16-264eb829cce9 citing Review of Particle Physics, CODATA recommended values of the fundamental physical constants: 2014, https://pdglive.lbl.gov/DataBlock.action?node=S003M — copy of PDG, which is read directly (the copied edition may be older); roots: CODATA (shown, does not count)
 - mu_e/mu_B - 1 = (g-2)/2: 0.00115965218059  — Particle Data Group, 2026, S003MM/2026 measurement MRS FAN 2023  doi:10.1103/PhysRevLett.130.071801; roots: experiment:MRS
 - mu_e/mu_B - 1 = (g-2)/2: 0.00115965218046  — Particle Data Group, 2026, S003MM/2026 measurement RVUE MOHR 2025  doi:10.1103/RevModPhys.97.025002 (not in PDG's average) — 2022 CODATA value; roots: CODATA
 - mu_e/mu_B - 1 = (g-2)/2: 0.0011596521812799999  — Particle Data Group, 2026, S003MM/2026 measurement RVUE TIESINGA 2021  doi:10.1103/RevModPhys.93.025010 (not in PDG's average) — superseded by a later result from the same root (kept, not counted); roots: CODATA (shown, does not count)
@@ -82,15 +82,30 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## What you have been reading (literature watch)
 
-953 papers that name you (INSPIRE-HEP, since 2026); 0 read so far, 208 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+953 papers that name you (INSPIRE-HEP, since 2026); 6 read so far, 208 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+
+### Values and limits reported about you (3)
+
+- electron momentum (measurement): "transverse momenta of up to 152 times the free-space photon momentum" [word for word] — Polarization-controlled transverse electron scattering in optical near fields (2026-12-17, arXiv:2612.28810)
+- electron mass at recombination (prediction): "the joint fit gives an electron mass at recombination above its present laboratory value" [word for word] — A Varying Electron-Mass Solution to the $H_0$ and Neutrino-Mass Tensions (2026-12-15, arXiv:2612.25042)
+- gyromagnetic factor (calculation): "the gyromagnetic factor is two" [word for word] — The electron as a rotational mode: Dirac equivalence, local coupling and the decoupling of (2026-12-13, arXiv:2612.20847)
+
+### Relationships reported (6)
+
+- effect on sound horizon (word for word) — A Varying Electron-Mass Solution to the $H_0$ and Neutrino-Mass Tensions (arXiv:2612.25042)
+- affects dispersion and scattering of radio waves (word for word) — Extragalactic Probes for a Galactic Model: Validating the NE2025 Galactic Electron Density (arXiv:2612.20416)
+- coupling virtual photon (word for word) — The electron as a rotational mode: Dirac equivalence, local coupling and the decoupling of (arXiv:2612.20847)
+- interaction plasmonic near fields of a silver nanowire (quote not found) — Polarization-controlled transverse electron scattering in optical near fields (arXiv:2612.28810)
+- process ΔL = –2 (e⁻, e⁺) reactions on nuclear targets (quote not found) — From Nuclear Double Charge Exchange Reactions to Lepton Number Violating Electron Scatteri (arXiv:2612.19890)
+- correlation quark–antiquark spin (quote not found) — A Universal Spin-Correlation Node in Quark Entanglement at the Electron-Ion Collider (arXiv:2612.20179)
 
 ### Latest papers that name you
 
-- 2026-12-17 · Polarization-controlled transverse electron scattering in optical near fields
+- 2026-12-17 · Polarization-controlled transverse electron scattering in optical near fields — Describes how free electrons are scattered by plasmonic near fields in an ultrafast scanning electron microscope.
 - 2026-12-17 · Generation and transport of electron-positron beams using flying-focus pulses with orbital angular momentum
 - 2026-12-16 · Strong Matter--Matter Interaction Driven by Attosecond Relativistic Electron Beams
 - 2026-12-16 · Recoil Reshapes Coherent Free-Electron--Light Interactions
-- 2026-12-15 · A Varying Electron-Mass Solution to the $H_0$ and Neutrino-Mass Tensions
+- 2026-12-15 · A Varying Electron-Mass Solution to the $H_0$ and Neutrino-Mass Tensions — Considers a larger electron mass at recombination as a solution to cosmological tensions.
 - 2026-12-15 · Magnon-assisted high-fidelity quantum memory for superconducting qubits using trapped-electron spins
 - 2026-12-14 · Fast, CPU-based Electron Event Clustering of TPX3 Files for Electron Microscopy
 - 2026-12-14 · Many-Body Scars from Electron Choreography
@@ -104,7 +119,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-67 recorded steps. First: 2026-12-20T04:40:32Z by layer0-builder.
+67 recorded steps. First: 2026-12-20T15:09:30Z by layer0-builder.
 
 - layer0-builder: 66 steps
 - watch: 1 steps

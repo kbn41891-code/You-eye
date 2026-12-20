@@ -46,7 +46,7 @@ def build() -> int:
             fs = [f for f in facts if f.property == prop]
             if not fs:
                 cell[prop] = "unknown"
-                tally[(prop, "unknown")] += 1
+                tally[(prop, "Unknown (nothing on record)")] += 1
             else:
                 f = fs[0]
                 cell[prop] = f"{_fmt(f.value, f.unit, f.sigma) if f.value else '—'} ({f.status})"

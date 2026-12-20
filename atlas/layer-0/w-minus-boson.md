@@ -20,7 +20,7 @@ Nothing missing.
 
 ## Properties
 
-Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
+Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Unknown = no counting source has a value; Hypothesis = a proposal, never a fact; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
 
 ### Core and measured properties
 
@@ -46,7 +46,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 | mass(W+)-mass(W-) | — | -0.029 ± 0.028 GeV | **Partly verified** (Observed) | experiment:ATLAS, experiment:CDF |  |
 | mass(Z)-mass(W) | — | 10.818 ± 0.013 GeV | **Verified** (Established) | experiment:UA1, experiment:UA2, paper:PDG 2024  |  |
 | spin | — | 1 hbar | **Single source** (Observed) | PDG |  |
-| width | — | 2202 ± 47 MeV | **Verified** (Established) | experiment:ALEPH, experiment:ATLAS, experiment:CDF, experiment:D0, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:UA1 (+1 more) |  |
+| width | — | 2137 ± 54 MeV | **Verified** (Established) | experiment:ALEPH, experiment:ATLAS, experiment:CDF, experiment:D0, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:UA1 (+1 more) |  |
 
 ### Decay modes (13; products are linked once their layer is built)
 
@@ -161,7 +161,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - width: 2140 MeV — Particle Data Group, 2026, S043W/2026 measurement ALEP SCHAEL 2006  doi:10.1140/epjc/s2006-02576-8 (not in PDG's average); roots: experiment:ALEPH
 - width: 2100 MeV — Particle Data Group, 2026, S043W/2026 measurement UA2 ALITTI 1992  doi:10.1016/0370-2693(92)90333-Y (not in PDG's average); roots: experiment:UA2
 - width: 2180 MeV — Particle Data Group, 2026, S043W/2026 measurement UA1 ALBAJAR 1991  doi:10.1016/0370-2693(91)91760-S (not in PDG's average); roots: experiment:UA1
-- width: 2137.328174029357 MeV — Particle Data Group, 2026, S043W/2026 OUR AVERAGE 2.14+-0.05 (entry shared by particle and antiparticle); roots: experiment:ATLAS
+- width: 2137.328174029357 MeV — Particle Data Group, 2026, S043W/2026 OUR AVERAGE 2.14+-0.05 (entry shared by particle and antiparticle); roots: experiment:ALEPH, experiment:ATLAS, experiment:CDF, experiment:D0, experiment:DELPHI, experiment:L3, experiment:OPAL
 - (+31 superseded or non-counting values that agree, kept in the store)
 
 ## Relationships
@@ -223,7 +223,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-135 recorded steps. First: 2026-12-20T04:40:32Z by layer0-builder.
+135 recorded steps. First: 2026-12-20T15:09:30Z by layer0-builder.
 
 - layer0-builder: 134 steps
 - watch: 1 steps

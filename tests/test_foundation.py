@@ -192,3 +192,26 @@ def test_literature_watch_gives_leads_never_facts(tmp_path):
     assert sorted(l["verbatim"] for l in leads) == [0, 1]   # the invented quote is caught
     c = card(s, "bt:particle/w-plus-boson")
     assert "What you have been reading" in c and "QUOTE NOT FOUND" in c and "word for word" in c
+
+
+def test_layer0_fixes_from_team_review(layer0_store):
+    """Findings of the 2026-12-20 team review, each checked against the data and fixed."""
+    s, _ = layer0_store
+
+    def facts(e, p):
+        return [x for x in fact_status(s.observations(f"bt:particle/{e}", p))]
+    # The value shown is PDG's average of several experiments, not ATLAS's single width measurement.
+    w = facts("w-plus-boson", "width")[0]
+    assert w.value.startswith("2137") and len(w.agreeing_roots) >= 3
+    # ATLAS's direct measurement of the top-quark charge counts toward its charge (sign kept for the antiquark).
+    top = facts("top-quark", "electric_charge")[0]
+    assert top.status == PARTLY and "experiment:ATLAS" in top.agreeing_roots
+    assert facts("top-antiquark", "electric_charge")[0].value == "-2/3"
+    # A mass seen only in an unreferenced copy is Unknown, not a Hypothesis, and does not satisfy the job.
+    nu = facts("electron-neutrino", "mass")[0]
+    assert nu.status == "Unknown" and nu.value is None
+    from betterment.rules import known_properties
+    assert "mass" not in known_properties(s, "bt:particle/electron-neutrino")
+    # CPT cannot pass when the masses cannot be compared.
+    cpt = [r for r in run_all(s) if r.rule == "cpt-conjugates" and "bt:particle/electron-neutrino" in r.entities][0]
+    assert cpt.passed is None

@@ -20,7 +20,7 @@ Nothing missing.
 
 ## Properties
 
-Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
+Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Unknown = no counting source has a value; Hypothesis = a proposal, never a fact; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
 
 ### Core and measured properties
 
@@ -29,19 +29,19 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 | F_+ | — | -0.0049 ± 0.007 | **Verified** (Established) | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
 | F_- | — | 0.3148 ± 0.0099 | **Partly verified** (Observed) | experiment:ATLAS, experiment:CMS |  |
 | F_0 | — | 0.693 ± 0.013 | **Verified** (Established) | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
-| F_{V+A} | — | < 2.9E-01 | **Bound only** (Unknown) | — | upper limit: 2.9E-01  (pdg-2026) |
+| F_{V+A} | — | < 2.9E-01 | **Bound only** (Unknown) | — | upper limit: 2.9E-01  (pdg-2026); not counted, differs: -0.06 (pdg-2026) |
 | Mixing Angle of CP-even and CP-odd t-Quark Yukawa Couplings | — | 11 ± 73 degrees | **Single source** (Observed) | experiment:ATLAS |  |
-| electric_charge | — | 2/3 e | **Single source** (Observed) | PDG |  |
+| electric_charge | — | 2/3 e | **Partly verified** (Observed) | PDG, experiment:ATLAS |  |
 | mass | t-Quark Mass (Direct Measurements) | 172604 ± 270 MeV | **Verified** (Established) | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0, paper:BHAT 1998B |  |
 | mass | t-Quark Mass from Cross-Section Measurements | 162500 ± 2100 MeV | **Single source** (Observed) | experiment:D0 |  |
 | mass | t-Quark Pole Mass from Cross-Section Measurements | 172054 ± 610 MeV | **Verified** (Established) | experiment:ATLAS, experiment:CMS, experiment:D0 |  |
-| mass | unspecified mass definition (Wikidata) | 172570 ± 290 MeV | **Single source** (Observed) | cited: https://pdglive.lbl.gov/DataBlock.action?node=Q007TP |  |
 | mass(t) - mass(tbar) | — | -0.15 ± 0.2 GeV | **Verified** (Established) | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
 | spin | — | 1/2 hbar | **Single source** (Observed) | PDG |  |
 | t W Z Production Cross Section in p p Collisions at sqrt(s) = 13 TeV | — | 354 ± 110 fb | **Single source** (Observed) | experiment:CMS | EXCLUDED BY COMPILER, UNDER INVESTIGATION: 1140.0 (experiment:CMS) |
-| t-Quark Electric Charge | — | 0.64 ± 0.082 | **Single source** (Observed) | experiment:ATLAS |  |
-| width | t-quark DECAY WIDTH | 1360 ± 140 MeV | **Verified** (Established) | experiment:ATLAS, experiment:CMS, experiment:D0 |  |
+| width | t-quark DECAY WIDTH | 1424 ± 190 MeV | **Verified** (Established) | experiment:ATLAS, experiment:CMS, experiment:D0 |  |
 | |f(LV)V(tb)| | — | 0.999 ± 0.017 | **Partly verified** (Observed) | experiment:ATLAS, experiment:CMS |  |
+
+Not counted (mass, unspecified mass definition (Wikidata)): 172570 from wikidata. Copies of a source that is read directly.
 
 ### Decay modes (12; products are linked once their layer is built)
 
@@ -82,6 +82,8 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - decay: t --> q qbar b: 0.665  — Particle Data Group, 2026, Q007.11/2026 OUR AVERAGE 66.5+-1.4 (entry shared by particle and antiparticle); roots: PDG
 - decay: t --> tau nu_tau b: 0.1072609921407522  — Particle Data Group, 2026, Q007.4/2026 OUR AVERAGE 10.7+-0.5 (entry shared by particle and antiparticle); roots: PDG
 - electric_charge: 2/3 e — Particle Data Group, 2026, Q007/2026 charge; roots: PDG
+- electric_charge: 0.64 e — Particle Data Group, 2026, Q007TQ/2026 measurement ATLS AAD 2013AY doi:10.1007/JHEP11(2013)031; roots: experiment:ATLAS
+- electric_charge: 0.64 e — Particle Data Group, 2026, Q007TQ/2026 OUR AVERAGE 0.64+-0.08 (entry shared by particle and antiparticle); roots: experiment:ATLAS
 - mass: 172950 MeV — Particle Data Group, 2026, Q007TP/2026 measurement ATLS AAD 2025H doi:10.1016/j.physletb.2025.139608; roots: experiment:ATLAS
 - mass: 171770 MeV — Particle Data Group, 2026, Q007TP/2026 measurement CMS TUMASYAN 2023BB doi:10.1140/epjc/s10052-023-12050-4; roots: experiment:CMS
 - mass: 173060 MeV — Particle Data Group, 2026, Q007TP/2026 measurement CMS TUMASYAN 2023Z doi:10.1140/epjc/s10052-023-11587-8; roots: experiment:CMS
@@ -89,14 +91,13 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - mass: 171500 MeV — Particle Data Group, 2026, Q007TP/2026 measurement CDF AALTONEN 2015D doi:10.1103/PhysRevD.92.032003 (not in PDG's average); roots: experiment:CDF
 - mass: 172100 MeV — Particle Data Group, 2026, Q007TP/2026 measurement RVUE BHAT 1998B doi:10.1142/S0217751X98002389 (not in PDG's average); roots: paper:BHAT 1998B
 - mass: 173800 MeV — Particle Data Group, 2026, Q007TP/2026 measurement RVUE BHAT 1998B doi:10.1142/S0217751X98002389 (not in PDG's average); roots: paper:BHAT 1998B
-- mass: 172603.5595874743 MeV — Particle Data Group, 2026, Q007TP/2026 OUR AVERAGE 172.60+-0.27 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CMS
+- mass: 172603.5595874743 MeV — Particle Data Group, 2026, Q007TP/2026 OUR AVERAGE 172.60+-0.27 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0
 - mass: 160000 MeV — Particle Data Group, 2026, Q007TP2/2026 measurement D0 ABAZOV 2011S doi:10.1016/j.physletb.2011.08.015; roots: experiment:D0
 - mass: 162500.2846980492 MeV — Particle Data Group, 2026, Q007TP2/2026 OUR AVERAGE 162.5+2.1-1.5 (entry shared by particle and antiparticle); roots: experiment:D0
 - mass: 172930 MeV — Particle Data Group, 2026, Q007TP4/2026 measurement CMS TUMASYAN 2023R doi:10.1007/JHEP07(2023)077; roots: experiment:CMS
 - mass: 173100 MeV — Particle Data Group, 2026, Q007TP4/2026 measurement ATLS AAD 2020Q doi:10.1140/epjc/s10052-020-7907-9; roots: experiment:ATLAS
 - mass: 172800 MeV — Particle Data Group, 2026, Q007TP4/2026 measurement D0 ABAZOV 2016F doi:10.1103/PhysRevD.94.092004; roots: experiment:D0
 - mass: 172054.218792374 MeV — Particle Data Group, 2026, Q007TP4/2026 OUR AVERAGE 172.1+-0.6 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CMS, experiment:D0
-- mass: 172570 MeV — Wikidata, Q6778 Q6778$c10cb2c0-488a-9eec-cb5e-83f8c7f8729f citing https://pdglive.lbl.gov/DataBlock.action?node=Q007TP; roots: cited: https://pdglive.lbl.gov/DataBlock.action?node=Q007TP
 - mass(t) - mass(tbar): 0.83 GeV — Particle Data Group, 2026, Q007CPT/2026 measurement CMS TUMASYAN 2021G doi:10.1007/JHEP12(2021)161; roots: experiment:CMS
 - mass(t) - mass(tbar): 0.67 GeV — Particle Data Group, 2026, Q007CPT/2026 measurement ATLS AAD 2014  doi:10.1016/j.physletb.2013.12.010; roots: experiment:ATLAS
 - mass(t) - mass(tbar): -1.95 GeV — Particle Data Group, 2026, Q007CPT/2026 measurement CDF AALTONEN 2013E doi:10.1103/PhysRevD.87.052013; roots: experiment:CDF
@@ -105,8 +106,6 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - spin: 1/2 hbar — Particle Data Group, 2026, Q007/2026 J; roots: PDG
 - t W Z Production Cross Section in p p Collisions at sqrt(s) = 13 TeV: 1140.0 fb — Particle Data Group, 2026, Q007A08/2026 measurement CMS HAYRAPETYAN 2025S doi:10.1007/JHEP02(2025)177 (not in PDG's average); roots: experiment:CMS
 - t W Z Production Cross Section in p p Collisions at sqrt(s) = 13 TeV: 354.0 fb — Particle Data Group, 2026, Q007A08/2026 OUR AVERAGE 350+-110 (entry shared by particle and antiparticle); roots: experiment:CMS
-- t-Quark Electric Charge: 0.64  — Particle Data Group, 2026, Q007TQ/2026 measurement ATLS AAD 2013AY doi:10.1007/JHEP11(2013)031; roots: experiment:ATLAS
-- t-Quark Electric Charge: 0.64  — Particle Data Group, 2026, Q007TQ/2026 OUR AVERAGE 0.64+-0.08 (entry shared by particle and antiparticle); roots: experiment:ATLAS
 - width: 1760 MeV — Particle Data Group, 2026, Q007W/2026 measurement ATLS AABOUD 2018AZ doi:10.1140/epjc/s10052-018-5595-5; roots: experiment:ATLAS
 - width: 1360 MeV — Particle Data Group, 2026, Q007W/2026 measurement CMS KHACHATRYAN 2014E doi:10.1016/j.physletb.2014.06.076; roots: experiment:CMS
 - width: 2000 MeV — Particle Data Group, 2026, Q007W/2026 measurement D0 ABAZOV 2012T doi:10.1103/PhysRevD.85.091104; roots: experiment:D0
@@ -116,7 +115,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - |f(LV)V(tb)|: 0.94  — Particle Data Group, 2026, Q007A02/2026 measurement ATLS AAD 2024M doi:10.1016/j.physletb.2024.138726; roots: experiment:ATLAS
 - |f(LV)V(tb)|: 0.988  — Particle Data Group, 2026, Q007A02/2026 measurement CMS SIRUNYAN 2020AZ doi:10.1016/j.physletb.2020.135609; roots: experiment:CMS
 - |f(LV)V(tb)|: 0.9990154445368036  — Particle Data Group, 2026, Q007A02/2026 OUR AVERAGE 0.999+-0.017 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CMS
-- (+131 superseded or non-counting values that agree, kept in the store)
+- (+132 superseded or non-counting values that agree, kept in the store)
 
 ## Relationships
 
@@ -135,17 +134,26 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## What you have been reading (literature watch)
 
-143 papers that name you (INSPIRE-HEP, since 2026); 12 read so far, 83 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+143 papers that name you (INSPIRE-HEP, since 2026); 18 read so far, 83 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+
+### Relationships reported (6)
+
+- top‑quark decay W^+ + X_b (word for word) — Complete angular analysis of polarized top-quark decay at NNLO in QCD (arXiv:2612.24399)
+- production of four top quarks four top quarks (word for word) — Study of four top quark production and search for vector-like leptons in final states with (arXiv:2612.24692)
+- production of three top quarks three top quarks (word for word) — Search for three top quark production in single-lepton, same-sign dilepton, and multilepto (arXiv:2612.25344)
+- top‑quark pair production γγ\to t\bar t (word for word) — Heavy Higgs effects on top-quark spin correlations and quantum entanglement at polarized p (arXiv:2611.36763)
+- top‑quark decay with jet emission additional jet (quote not found) — Two-loop QCD helicity amplitudes for jet radiation in top-quark decay (arXiv:2612.17092)
+- top‑quark mass extraction lepton–b‑jet invariant mass m_{\ell b} (quote not found) — Disentangling Colour Reconnection and Top-Quark Mass Using Charged-Particle Flow (arXiv:2611.40436)
 
 ### Latest papers that name you
 
-- 2026-12-15 · Complete angular analysis of polarized top-quark decay at NNLO in QCD
-- 2026-12-15 · Study of four top quark production and search for vector-like leptons in final states with hadronically decaying tau lep
-- 2026-12-15 · Search for three top quark production in single-lepton, same-sign dilepton, and multilepton final states in proton-proto
+- 2026-12-15 · Complete angular analysis of polarized top-quark decay at NNLO in QCD — Provides NNLO QCD corrections to polarized top‑quark decay distributions and notes that finite‑bottom‑mass effects modify the total width only at the per‑mille level.
+- 2026-12-15 · Study of four top quark production and search for vector-like leptons in final states with hadronically decaying tau lep — Measures the production cross section of four top quarks and sets a lower limit on vector‑like lepton mass, but gives no numerical values for top‑quark properties.
+- 2026-12-15 · Search for three top quark production in single-lepton, same-sign dilepton, and multilepton final states in proton-proto — Sets an upper limit on the triple‑top production cross section, with no numerical statements about top‑quark properties.
 - 2026-12-10 · Towards Foundation Models for HEP: Learning Universal Top-Quark Event Representations
-- 2026-12-10 · Two-loop QCD helicity amplitudes for jet radiation in top-quark decay
-- 2026-11-30 · Disentangling Colour Reconnection and Top-Quark Mass Using Charged-Particle Flow
-- 2026-11-27 · Heavy Higgs effects on top-quark spin correlations and quantum entanglement at polarized photon colliders
+- 2026-12-10 · Two-loop QCD helicity amplitudes for jet radiation in top-quark decay — Computes two‑loop helicity amplitudes for top‑quark decay with an additional jet, providing ingredients for NNLO QCD description of t\bar{t}j production; no numerical values for top‑quark properties are given.
+- 2026-11-30 · Disentangling Colour Reconnection and Top-Quark Mass Using Charged-Particle Flow — Studies the impact of colour reconnection on the extracted top‑quark mass from lepton–b‑jet invariant mass, noting mass shifts of order GeV, but does not report a new top‑quark mass measurement.
+- 2026-11-27 · Heavy Higgs effects on top-quark spin correlations and quantum entanglement at polarized photon colliders — Investigates heavy‑Higgs effects on t\bar{t} production at polarized photon colliders, noting modifications to spin‑correlation coefficients and entanglement observables, but provides no numerical values for top‑quark properties.
 - 2026-11-24 · Two-loop QCD amplitudes for $pp\toγγ$ with a top-quark loop
 - 2026-11-17 · High precision theoretical predictions for the production of top-quark pairs associated with additional heavy particles 
 - 2026-11-17 · Top-Quark Physics after Evidence for Toponium
@@ -157,7 +165,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-198 recorded steps. First: 2026-12-20T04:40:32Z by layer0-builder.
+198 recorded steps. First: 2026-12-20T15:09:30Z by layer0-builder.
 
 - layer0-builder: 197 steps
 - watch: 1 steps
