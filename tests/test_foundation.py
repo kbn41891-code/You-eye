@@ -165,3 +165,4 @@ def test_card_states_responsibility_and_sources(layer0_store):
     c = card(s, "bt:particle/top-quark")
     assert "You are the intelligence of **top quark**" in c
     assert "Verified" in c and "experiment:ATLAS" in c and "What is not known" in c
+    assert "**Verified** (Established)" in c  # the spec's section X classification beside D3

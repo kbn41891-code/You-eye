@@ -19,45 +19,45 @@ Nothing missing.
 
 ## Properties
 
-Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known.
+Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
 
 ### Core and measured properties
 
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
-| F_+ | — | -0.0049 ± 0.007 | **Verified** | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
-| F_- | — | 0.3148 ± 0.0099 | **Partly verified** | experiment:ATLAS, experiment:CMS |  |
-| F_0 | — | 0.693 ± 0.013 | **Verified** | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
-| F_{V+A} | — | < 2.9E-01 | **Bound only** | — | upper limit: 2.9E-01  (pdg-2026) |
-| Mixing Angle of CP-even and CP-odd t-Quark Yukawa Couplings | — | 11 ± 73 degrees | **Single source** | experiment:ATLAS |  |
-| electric_charge | — | 2/3 e | **Single source** | PDG |  |
-| mass | t-Quark Mass (Direct Measurements) | 172604 ± 270 MeV | **Verified** | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0, paper:BHAT 1998B |  |
-| mass | t-Quark Mass from Cross-Section Measurements | 162500 ± 2100 MeV | **Single source** | experiment:D0 |  |
-| mass | t-Quark Pole Mass from Cross-Section Measurements | 172054 ± 610 MeV | **Verified** | experiment:ATLAS, experiment:CMS, experiment:D0 |  |
-| mass | unspecified mass definition (Wikidata) | 172570 ± 290 MeV | **Single source** | cited: https://pdglive.lbl.gov/DataBlock.action?node=Q007TP |  |
-| mass(t) - mass(tbar) | — | -0.15 ± 0.2 GeV | **Verified** | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
-| spin | — | 1/2 hbar | **Single source** | PDG |  |
-| t W Z Production Cross Section in p p Collisions at sqrt(s) = 13 TeV | — | 354 ± 110 fb | **Single source** | experiment:CMS | EXCLUDED BY COMPILER, UNDER INVESTIGATION: 1140.0 (experiment:CMS) |
-| t-Quark Electric Charge | — | 0.64 ± 0.082 | **Single source** | experiment:ATLAS |  |
-| width | t-quark DECAY WIDTH | 1360 ± 140 MeV | **Verified** | experiment:ATLAS, experiment:CMS, experiment:D0 |  |
-| |f(LV)V(tb)| | — | 0.999 ± 0.017 | **Partly verified** | experiment:ATLAS, experiment:CMS |  |
+| F_+ | — | -0.0049 ± 0.007 | **Verified** (Established) | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
+| F_- | — | 0.3148 ± 0.0099 | **Partly verified** (Observed) | experiment:ATLAS, experiment:CMS |  |
+| F_0 | — | 0.693 ± 0.013 | **Verified** (Established) | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
+| F_{V+A} | — | < 2.9E-01 | **Bound only** (Unknown) | — | upper limit: 2.9E-01  (pdg-2026) |
+| Mixing Angle of CP-even and CP-odd t-Quark Yukawa Couplings | — | 11 ± 73 degrees | **Single source** (Observed) | experiment:ATLAS |  |
+| electric_charge | — | 2/3 e | **Single source** (Observed) | PDG |  |
+| mass | t-Quark Mass (Direct Measurements) | 172604 ± 270 MeV | **Verified** (Established) | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0, paper:BHAT 1998B |  |
+| mass | t-Quark Mass from Cross-Section Measurements | 162500 ± 2100 MeV | **Single source** (Observed) | experiment:D0 |  |
+| mass | t-Quark Pole Mass from Cross-Section Measurements | 172054 ± 610 MeV | **Verified** (Established) | experiment:ATLAS, experiment:CMS, experiment:D0 |  |
+| mass | unspecified mass definition (Wikidata) | 172570 ± 290 MeV | **Single source** (Observed) | cited: https://pdglive.lbl.gov/DataBlock.action?node=Q007TP |  |
+| mass(t) - mass(tbar) | — | -0.15 ± 0.2 GeV | **Verified** (Established) | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
+| spin | — | 1/2 hbar | **Single source** (Observed) | PDG |  |
+| t W Z Production Cross Section in p p Collisions at sqrt(s) = 13 TeV | — | 354 ± 110 fb | **Single source** (Observed) | experiment:CMS | EXCLUDED BY COMPILER, UNDER INVESTIGATION: 1140.0 (experiment:CMS) |
+| t-Quark Electric Charge | — | 0.64 ± 0.082 | **Single source** (Observed) | experiment:ATLAS |  |
+| width | t-quark DECAY WIDTH | 1360 ± 140 MeV | **Verified** (Established) | experiment:ATLAS, experiment:CMS, experiment:D0 |  |
+| |f(LV)V(tb)| | — | 0.999 ± 0.017 | **Partly verified** (Observed) | experiment:ATLAS, experiment:CMS |  |
 
 ### Decay modes (12; products are linked once their layer is built)
 
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
-| decay: t --> H c | — | < 3.4E-04 | **Bound only** | — | upper limit: 3.4E-04  (pdg-2026) |
-| decay: t --> H u | — | < 1.9E-04 | **Bound only** | — | upper limit: 1.9E-04  (pdg-2026) |
-| decay: t --> Z q (q=u,c) | — | < 1.2E-04 | **Bound only** | — | upper limit: 1.2E-04  (pdg-2026) |
-| decay: t --> a q (q=u , c) | — | < 1E-03 | **Bound only** | — | upper limit: 1E-03  (pdg-2026) |
-| decay: t --> e nu_e b | — | 0.111 ± 0.003 | **Single source** | PDG |  |
-| decay: t --> e+- mu-+ c | — | < 2.16E-07 | **Bound only** | — | upper limit: 2.16E-07  (pdg-2026) |
-| decay: t --> e+- mu-+ u | — | < 1.2E-08 | **Bound only** | — | upper limit: 1.2E-08  (pdg-2026) |
-| decay: t --> gamma q (q=u,c) | — | < 9.5E-06 | **Bound only** | — | upper limit: 9.5E-06  (pdg-2026) |
-| decay: t --> lepton+ qbar qbar^' (q=d,s,b; q^'=u,c) | — | < 1.6E-03 | **Bound only** | — | upper limit: 1.6E-03  (pdg-2026) |
-| decay: t --> mu nu_mu b | — | 0.114 ± 0.002 | **Single source** | PDG |  |
-| decay: t --> q qbar b | — | 0.665 ± 0.014 | **Single source** | PDG |  |
-| decay: t --> tau nu_tau b | — | 0.1073 ± 0.0055 | **Single source** | PDG |  |
+| decay: t --> H c | — | < 3.4E-04 | **Bound only** (Unknown) | — | upper limit: 3.4E-04  (pdg-2026) |
+| decay: t --> H u | — | < 1.9E-04 | **Bound only** (Unknown) | — | upper limit: 1.9E-04  (pdg-2026) |
+| decay: t --> Z q (q=u,c) | — | < 1.2E-04 | **Bound only** (Unknown) | — | upper limit: 1.2E-04  (pdg-2026) |
+| decay: t --> a q (q=u , c) | — | < 1E-03 | **Bound only** (Unknown) | — | upper limit: 1E-03  (pdg-2026) |
+| decay: t --> e nu_e b | — | 0.111 ± 0.003 | **Single source** (Observed) | PDG |  |
+| decay: t --> e+- mu-+ c | — | < 2.16E-07 | **Bound only** (Unknown) | — | upper limit: 2.16E-07  (pdg-2026) |
+| decay: t --> e+- mu-+ u | — | < 1.2E-08 | **Bound only** (Unknown) | — | upper limit: 1.2E-08  (pdg-2026) |
+| decay: t --> gamma q (q=u,c) | — | < 9.5E-06 | **Bound only** (Unknown) | — | upper limit: 9.5E-06  (pdg-2026) |
+| decay: t --> lepton+ qbar qbar^' (q=d,s,b; q^'=u,c) | — | < 1.6E-03 | **Bound only** (Unknown) | — | upper limit: 1.6E-03  (pdg-2026) |
+| decay: t --> mu nu_mu b | — | 0.114 ± 0.002 | **Single source** (Observed) | PDG |  |
+| decay: t --> q qbar b | — | 0.665 ± 0.014 | **Single source** (Observed) | PDG |  |
+| decay: t --> tau nu_tau b | — | 0.1073 ± 0.0055 | **Single source** (Observed) | PDG |  |
 
 ## Sources behind each value
 
@@ -139,6 +139,6 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-197 recorded steps. First: 2026-12-20T00:24:33Z by layer0-builder.
+197 recorded steps. First: 2026-12-20T04:03:26Z by layer0-builder.
 
 - layer0-builder: 197 steps

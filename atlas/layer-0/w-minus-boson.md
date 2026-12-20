@@ -19,51 +19,51 @@ Nothing missing.
 
 ## Properties
 
-Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known.
+Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
 
 ### Core and measured properties
 
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
-| <N(K+-)> | — | 2.2 ± 0.19 | **Single source** | experiment:DELPHI |  |
-| <N(charged)> | — | 19.389 ± 0.08 | **Partly verified** | experiment:DELPHI, experiment:OPAL |  |
-| <N(p)> | — | 0.92 ± 0.14 | **Single source** | experiment:DELPHI |  |
-| <N(pi+-)> | — | 15.7 ± 0.35 | **Single source** | experiment:DELPHI |  |
-| W ANOMALOUS MAGNETIC MOMENT | — | 2.22 ± 0.2 e/2mass(W) | **Single source** | experiment:DELPHI |  |
-| W/Z MASS RATIO | — | 0.88136 ± 0.00015 | **Verified** | experiment:D0, experiment:UA2, paper:PDG 2024  |  |
-| electric_charge | — | -1 e | **Single source** | PDG |  |
-| g(1)**Z | — | 0.984 ± 0.02 | **Verified** | experiment:ALEPH, experiment:D0, experiment:DELPHI, experiment:L3, experiment:OPAL |  |
-| g(4)**Z | — | -0.30 ± 0.17 | **Partly verified** | experiment:DELPHI, experiment:OPAL |  |
-| g(5)**Z | — | -0.069 ± 0.097 | **Partly verified** | experiment:L3, experiment:OPAL |  |
-| kappa(Z) | — | 0.924 ± 0.064 | **Single source** | experiment:L3 |  |
-| kappa(gamma) | — | 0.982 ± 0.042 | **Verified** | experiment:ALEPH, experiment:D0, experiment:DELPHI, experiment:L3, experiment:OPAL |  |
-| kappatilde(Z) | — | -0.117 ± 0.062 | **Partly verified** | experiment:DELPHI, experiment:OPAL |  |
-| lambda(Z) | — | -0.088 ± 0.064 | **Single source** | experiment:L3 |  |
-| lambda(gamma) | — | -0.022 ± 0.019 | **Verified** | experiment:ALEPH, experiment:D0, experiment:DELPHI, experiment:L3, experiment:OPAL |  |
-| lambdatilde(Z) | — | -0.090 ± 0.067 | **Partly verified** | experiment:DELPHI, experiment:OPAL |  |
-| mass | — | 80362.5 ± 7.7 MeV | **Verified** | experiment:ALEPH, experiment:ATLAS, experiment:CMS, experiment:D0, experiment:DELPHI, experiment:H1, experiment:L3, experiment:LHCb (+3 more) | EXCLUDED BY COMPILER, UNDER INVESTIGATION: 80433.5 (experiment:CDF) |
-| mass(W+)-mass(W-) | — | -0.029 ± 0.028 GeV | **Partly verified** | experiment:ATLAS, experiment:CDF |  |
-| mass(Z)-mass(W) | — | 10.818 ± 0.013 GeV | **Verified** | experiment:UA1, experiment:UA2, paper:PDG 2024  |  |
-| spin | — | 1 hbar | **Single source** | PDG |  |
-| width | — | 2202 ± 47 MeV | **Verified** | experiment:ALEPH, experiment:ATLAS, experiment:CDF, experiment:D0, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:UA1 (+1 more) |  |
+| <N(K+-)> | — | 2.2 ± 0.19 | **Single source** (Observed) | experiment:DELPHI |  |
+| <N(charged)> | — | 19.389 ± 0.08 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
+| <N(p)> | — | 0.92 ± 0.14 | **Single source** (Observed) | experiment:DELPHI |  |
+| <N(pi+-)> | — | 15.7 ± 0.35 | **Single source** (Observed) | experiment:DELPHI |  |
+| W ANOMALOUS MAGNETIC MOMENT | — | 2.22 ± 0.2 e/2mass(W) | **Single source** (Observed) | experiment:DELPHI |  |
+| W/Z MASS RATIO | — | 0.88136 ± 0.00015 | **Verified** (Established) | experiment:D0, experiment:UA2, paper:PDG 2024  |  |
+| electric_charge | — | -1 e | **Single source** (Observed) | PDG |  |
+| g(1)**Z | — | 0.984 ± 0.02 | **Verified** (Established) | experiment:ALEPH, experiment:D0, experiment:DELPHI, experiment:L3, experiment:OPAL |  |
+| g(4)**Z | — | -0.30 ± 0.17 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
+| g(5)**Z | — | -0.069 ± 0.097 | **Partly verified** (Observed) | experiment:L3, experiment:OPAL |  |
+| kappa(Z) | — | 0.924 ± 0.064 | **Single source** (Observed) | experiment:L3 |  |
+| kappa(gamma) | — | 0.982 ± 0.042 | **Verified** (Established) | experiment:ALEPH, experiment:D0, experiment:DELPHI, experiment:L3, experiment:OPAL |  |
+| kappatilde(Z) | — | -0.117 ± 0.062 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
+| lambda(Z) | — | -0.088 ± 0.064 | **Single source** (Observed) | experiment:L3 |  |
+| lambda(gamma) | — | -0.022 ± 0.019 | **Verified** (Established) | experiment:ALEPH, experiment:D0, experiment:DELPHI, experiment:L3, experiment:OPAL |  |
+| lambdatilde(Z) | — | -0.090 ± 0.067 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
+| mass | — | 80362.5 ± 7.7 MeV | **Verified** (Established) | experiment:ALEPH, experiment:ATLAS, experiment:CMS, experiment:D0, experiment:DELPHI, experiment:H1, experiment:L3, experiment:LHCb (+3 more) | EXCLUDED BY COMPILER, UNDER INVESTIGATION: 80433.5 (experiment:CDF) |
+| mass(W+)-mass(W-) | — | -0.029 ± 0.028 GeV | **Partly verified** (Observed) | experiment:ATLAS, experiment:CDF |  |
+| mass(Z)-mass(W) | — | 10.818 ± 0.013 GeV | **Verified** (Established) | experiment:UA1, experiment:UA2, paper:PDG 2024  |  |
+| spin | — | 1 hbar | **Single source** (Observed) | PDG |  |
+| width | — | 2202 ± 47 MeV | **Verified** (Established) | experiment:ALEPH, experiment:ATLAS, experiment:CDF, experiment:D0, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:UA1 (+1 more) |  |
 
 ### Decay modes (13; products are linked once their layer is built)
 
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
-| decay: W+ --> D_s()+ gamma | — | < 6E-04 | **Bound only** | — | upper limit: 6E-04  (pdg-2026) |
-| decay: W+ --> K+ gamma | — | < 1.7E-06 | **Bound only** | — | upper limit: 1.7E-06  (pdg-2026) |
-| decay: W+ --> c X | — | 0.330 ± 0.012 | **Single source** | PDG |  |
-| decay: W+ --> c sbar | — | 0.31 ± 0.13 | **Single source** | PDG |  |
-| decay: W+ --> e+ nu | — | 0.1071 ± 0.0016 | **Single source** | PDG |  |
-| decay: W+ --> hadrons | — | 0.6741 ± 0.0027 | **Single source** | PDG |  |
-| decay: W+ --> invisible | — | 0.014 ± 0.029 | **Single source** | PDG |  |
-| decay: W+ --> lepton+ nu | — | 0.1086 ± 0.0009 | **Single source** | PDG |  |
-| decay: W+ --> mu+ nu | — | 0.1063 ± 0.0015 | **Single source** | PDG |  |
-| decay: W+ --> pi+ gamma | — | < 1.9E-06 | **Bound only** | — | upper limit: 1.9E-06  (pdg-2026) |
-| decay: W+ --> pi+ pi+ pi- | — | < 1.01E-06 | **Bound only** | — | upper limit: 1.01E-06  (pdg-2026) |
-| decay: W+ --> rho+ gamma | — | < 5.2E-06 | **Bound only** | — | upper limit: 5.2E-06  (pdg-2026) |
-| decay: W+ --> tau+ nu | — | 0.1138 ± 0.0021 | **Single source** | PDG |  |
+| decay: W+ --> D_s()+ gamma | — | < 6E-04 | **Bound only** (Unknown) | — | upper limit: 6E-04  (pdg-2026) |
+| decay: W+ --> K+ gamma | — | < 1.7E-06 | **Bound only** (Unknown) | — | upper limit: 1.7E-06  (pdg-2026) |
+| decay: W+ --> c X | — | 0.330 ± 0.012 | **Single source** (Observed) | PDG |  |
+| decay: W+ --> c sbar | — | 0.31 ± 0.13 | **Single source** (Observed) | PDG |  |
+| decay: W+ --> e+ nu | — | 0.1071 ± 0.0016 | **Single source** (Observed) | PDG |  |
+| decay: W+ --> hadrons | — | 0.6741 ± 0.0027 | **Single source** (Observed) | PDG |  |
+| decay: W+ --> invisible | — | 0.014 ± 0.029 | **Single source** (Observed) | PDG |  |
+| decay: W+ --> lepton+ nu | — | 0.1086 ± 0.0009 | **Single source** (Observed) | PDG |  |
+| decay: W+ --> mu+ nu | — | 0.1063 ± 0.0015 | **Single source** (Observed) | PDG |  |
+| decay: W+ --> pi+ gamma | — | < 1.9E-06 | **Bound only** (Unknown) | — | upper limit: 1.9E-06  (pdg-2026) |
+| decay: W+ --> pi+ pi+ pi- | — | < 1.01E-06 | **Bound only** (Unknown) | — | upper limit: 1.01E-06  (pdg-2026) |
+| decay: W+ --> rho+ gamma | — | < 5.2E-06 | **Bound only** (Unknown) | — | upper limit: 5.2E-06  (pdg-2026) |
+| decay: W+ --> tau+ nu | — | 0.1138 ± 0.0021 | **Single source** (Observed) | PDG |  |
 
 ## Sources behind each value
 
@@ -183,6 +183,6 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-134 recorded steps. First: 2026-12-20T00:24:33Z by layer0-builder.
+134 recorded steps. First: 2026-12-20T04:03:26Z by layer0-builder.
 
 - layer0-builder: 134 steps

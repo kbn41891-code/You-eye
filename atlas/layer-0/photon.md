@@ -19,16 +19,16 @@ Nothing missing.
 
 ## Properties
 
-Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known.
+Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
 
 ### Core and measured properties
 
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
-| electric_charge | — | 0 e | **Single source** | PDG |  |
-| gamma CHARGE | — | < 1E-46 e | **Bound only** | — | upper limit: 1E-46 e (pdg-2026) |
-| mass | — | < 1E-24 MeV | **Bound only** | — | upper limit: 1E-24 MeV (pdg-2026) |
-| spin | — | 1 hbar | **Single source** | PDG |  |
+| electric_charge | — | 0 e | **Single source** (Observed) | PDG |  |
+| gamma CHARGE | — | < 1E-46 e | **Bound only** (Unknown) | — | upper limit: 1E-46 e (pdg-2026) |
+| mass | — | < 1E-24 MeV | **Bound only** (Unknown) | — | upper limit: 1E-24 MeV (pdg-2026) |
+| spin | — | 1 hbar | **Single source** (Observed) | PDG |  |
 
 ## Sources behind each value
 
@@ -50,6 +50,6 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-12 recorded steps. First: 2026-12-20T00:24:33Z by layer0-builder.
+12 recorded steps. First: 2026-12-20T04:03:26Z by layer0-builder.
 
 - layer0-builder: 12 steps

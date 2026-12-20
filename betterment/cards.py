@@ -17,7 +17,10 @@ from .status import fact_status
 
 STATUS_MEANING = ("Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; "
                   "Disputed = sources disagree (all values kept); Hypothesis = no source; "
-                  "Bound only = only an upper or lower limit is known.")
+                  "Bound only = only an upper or lower limit is known. In brackets, the specification's "
+                  "classification (section X): Established = strong converging evidence (Verified); "
+                  "Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; "
+                  "Unknown = only a limit is known.")
 
 
 def _round(v: str, s: float | None) -> str:
@@ -48,7 +51,7 @@ def summary_line(store, entity_id: str) -> str:
     e = store.entity(entity_id)
     facts = fact_status(store.observations(entity_id))
     parts = [f"{f.property}{'[' + f.conditions + ']' if f.conditions else ''}="
-             f"{_fmt(f.value, f.unit, f.sigma) if f.value else 'bound only'} ({f.status})" for f in facts]
+             f"{_fmt(f.value, f.unit, f.sigma) if f.value else 'bound only'} ({f.status}; {f.classification})" for f in facts]
     return f"{e['name']} ({entity_id}, {e['category']}): " + "; ".join(parts)
 
 
@@ -102,7 +105,7 @@ def card(store, entity_id: str, results=None, compact: bool = False) -> str:
             "; ".join(("< " if lim["kind"] == "upper_limit" else "> ") + f"{lim['value']} {lim['unit'] or ''}".strip()
                       for lim in f.limits[:1]) or "—")
         roots = ", ".join(f.agreeing_roots[:8]) + (f" (+{len(f.agreeing_roots) - 8} more)" if len(f.agreeing_roots) > 8 else "")
-        L.append(f"| {f.property} | {f.conditions or '—'} | {val} | **{f.status}** | {roots or '—'} | {'; '.join(notes) or ''} |")
+        L.append(f"| {f.property} | {f.conditions or '—'} | {val} | **{f.status}** ({f.classification}) | {roots or '—'} | {'; '.join(notes) or ''} |")
 
     L += ["## Properties", "", STATUS_MEANING, ""]
     core = [f for f in facts if not f.property.startswith("decay: ")]

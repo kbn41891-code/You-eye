@@ -56,6 +56,8 @@ def build() -> int:
              "Do not edit by hand.", "",
              "Status: Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; "
              "Disputed = sources disagree (all values kept); Bound only = only a limit is known. "
+             "Each card also gives the specification's section X classification (Established, Observed, "
+             "Disputed, Hypothesis, Unknown). "
              "For properties with several definitions (quark masses, top mass), the first definition is shown; "
              "each card lists them all.", "",
              f"Entities: {rep['entities']} · observations: {rep['observations']} · relationships: {rep['relations']} · "

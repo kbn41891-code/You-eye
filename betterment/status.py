@@ -27,6 +27,13 @@ VERIFIED, PARTLY, SINGLE, DISPUTED, HYPOTHESIS = (
     "Verified", "Partly verified", "Single source", "Disputed", "Hypothesis")
 AGREE_SIGMA = 3.0
 
+# The specification's own evidence classification (master reference, section X). Every fact carries it
+# beside its D3 verification level: D3 says how many independent sources agree, section X says what kind
+# of knowledge the claim is. Inferred, Simulated and Predicted are given when a source labels a value as
+# derived, computed by a model, or theoretical; no Layer 0 source is labelled that way yet.
+SPEC_CLASS = {"Verified": "Established", "Partly verified": "Observed", "Single source": "Observed",
+              "Disputed": "Disputed", "Hypothesis": "Hypothesis", "Bound only": "Unknown"}
+
 
 def parse(text: str) -> tuple[float, Fraction | None]:
     """Return (float value, exact Fraction or None)."""
@@ -87,6 +94,11 @@ class FactStatus:
     limits: list[dict] = field(default_factory=list)
     noncounting_conflicts: list[dict] = field(default_factory=list)
     excluded_conflicts: list[dict] = field(default_factory=list)   # left out by the compiler; under investigation
+
+    @property
+    def classification(self) -> str:
+        """Section X classification of the specification (Established, Observed, ... Unknown)."""
+        return SPEC_CLASS[self.status]
 
 
 def fact_status(observations) -> list[FactStatus]:

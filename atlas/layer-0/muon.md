@@ -19,57 +19,57 @@ Nothing missing.
 
 ## Properties
 
-Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known.
+Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
 
 ### Core and measured properties
 
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
-| (electron g-factor(mu+)-electron g-factor(mu-))/electron g-factor(average) | — | -0.0000000011 ± 1.2e-09 | **Partly verified** | experiment:MUG2, paper:BAILEY 1979  |  |
-| (meanlife(mu+)-meanlife(mu-))/meanlife(average) | — | 0.000024 ± 7.8e-05 | **Single source** | PDG |  |
-| MUON-ELECTRON CHARGE RATIO ANOMALY q(mu+)/q(e-) + 1 | — | 0.0000000011 ± 2.1e-09 | **Single source** | paper:MEYER 2000  |  |
-| R(g) = G(C) / G(F) | — | < 3.0E-03 | **Bound only** | — | upper limit: 3.0E-03  (pdg-2026) |
-| TRANSVERSE e+ POLARIZATION IN PLANE OF mu SPIN, e+ MOMENTUM | — | 0.0074 ± 0.0079 | **Partly verified** | paper:BURKARD 1985B, paper:DANNEBERG 2005  |  |
-| TRANSVERSE e+ POLARIZATION NORMAL TO PLANE OF mu SPIN, e+ MOMENTUM | — | -0.0024 ± 0.0079 | **Partly verified** | paper:BURKARD 1985B, paper:DANNEBERG 2005  |  |
-| alpha'/A | — | -0.010 ± 0.02 | **Verified** | experiment:FIT, paper:BURKARD 1985B, paper:DANNEBERG 2005  |  |
-| alpha/A | — | 0.0004 ± 0.0043 | **Partly verified** | experiment:FIT, paper:BURKARD 1985B |  |
-| beta'/A | — | 0.0024 ± 0.0073 | **Verified** | experiment:FIT, paper:BURKARD 1985B, paper:DANNEBERG 2005  |  |
-| beta/A | — | 0.0039 ± 0.0062 | **Partly verified** | experiment:FIT, paper:BURKARD 1985B |  |
-| delta PARAMETER | — | 0.75047 ± 0.00034 | **Verified** | experiment:ASPK, experiment:HBC, experiment:SPEC, experiment:TWST, paper:KRUGER 1961  |  |
-| electric_charge | — | -1 e | **Single source** | PDG |  |
-| eta PARAMETER | — | 0.057 ± 0.034 | **Verified** | experiment:ASPK, experiment:FIT, experiment:HBC, paper:BURKARD 1985B, paper:DANNEBERG 2005  |  |
-| etabar PARAMETER | — | 0.016 ± 0.076 | **Partly verified** | experiment:ELEC, paper:BOGART 1967  |  |
-| mass | — | 105.6583755 ± 2.3e-06 MeV | **Verified** | CODATA, paper:CRANE 1971 , paper:CROWE 1972 , paper:MARIAM 1982  | non-counting source differs: 105.6583568 (pdg-2026) |
-| mass | unit u | 0.1134289257 ± 2.5e-09 u | **Single source** | CODATA |  |
-| mean_lifetime | — | 0.0000021969811 ± 2.2e-12 s | **Verified** | paper:BALANDIN 1974 , paper:BARCZYK 2008 , paper:BARDIN 1984 , paper:CHITWOOD 2007 , paper:DUCLOS 1973 , paper:GIOVANETTI 1984 , paper:TISHCHENKO 2013 , paper:WEBBER 2011  |  |
-| meanlife(mu+)/meanlife(mu-) MEAN LIFE RATIO | — | 1.000024 ± 7.8e-05 | **Verified** | paper:BAILEY 1979 , paper:BARDIN 1984 , paper:MEYER 1963  |  |
-| mu ELECTRIC DIPOLE MOMENT (d) | — | < 1.8E-19 e cm | **Bound only** | — | upper limit: 1.8E-19 e cm (pdg-2026) |
-| mu/p MAGNETIC MOMENT RATIO | — | 3.183345142 ± 7.1e-08 | **Verified** | CODATA, paper:CAMANI 1978 , paper:CASPERSON 1977 , paper:CROWE 1972 , paper:KLEMPT 1982 , paper:LIU 1999 , paper:MARIAM 1982  |  |
-| mu_mu/(ehbar/2m_mu)-1 = (g_mu-2)/2 | — | 0.00116592071 ± 1.4e-10 | **Verified** | PDG, experiment:MUG2, paper:BAILEY 1979  | EXCLUDED BY COMPILER, UNDER INVESTIGATION: 0.001162 (paper:CHARPAK 1962 ) |
-| rho PARAMETER | — | 0.74979 ± 0.00026 | **Verified** | experiment:ASPK, experiment:ICAR, experiment:TWST, paper:DERENZO 1969  |  |
-| sigma(mu- 127I --> e+ 127Sb*) / sigma(mu- 127I --> anything) | — | < 3E-10 | **Bound only** | — | upper limit: 3E-10  (pdg-2026) |
-| sigma(mu- 32S --> e+ 32Si*) / sigma(mu- 32S --> nu_mu 32P*) | — | < 9E-10 | **Bound only** | — | upper limit: 9E-10  (pdg-2026) |
-| sigma(mu- 32S --> e- 32S) / sigma(mu- 32S --> nu_mu 32P*) | — | < 7E-11 | **Bound only** | — | upper limit: 7E-11  (pdg-2026) |
-| sigma(mu- Au --> e- Au) / sigma(mu- Au --> capture) | — | < 7E-13 | **Bound only** | — | upper limit: 7E-13  (pdg-2026) |
-| sigma(mu- Pb --> e- Pb) / sigma(mu- Pb --> capture) | — | < 4.6E-11 | **Bound only** | — | upper limit: 4.6E-11  (pdg-2026) |
-| sigma(mu- Ti --> e+ Ca) / sigma(mu- Ti --> capture) | — | < 3.6E-11 | **Bound only** | — | upper limit: 3.6E-11  (pdg-2026) |
-| sigma(mu- Ti --> e- Ti) / sigma(mu- Ti --> capture) | — | < 4.3E-12 | **Bound only** | — | upper limit: 4.3E-12  (pdg-2026) |
-| spin | — | 1/2 hbar | **Single source** | PDG |  |
-| xi * (mu LONGITUDINAL POLARIZATION) * delta / rho | — | 1.0018 ± 0.0016 | **Single source** | experiment:TWST |  |
-| xi' = LONGITUDINAL POLARIZATION OF e+ | — | 0.998 ± 0.042 | **Verified** | experiment:OSPK, paper:BLOOM 1964 , paper:BUHLER 1963 , paper:BURKARD 1985 , paper:DUCLOS 1964  |  |
-| xi'' PARAMETER | — | 0.976 ± 0.045 | **Partly verified** | paper:BURKARD 1985 , paper:PRIEELS 2014  |  |
-| |(xi PARAMETER)*(mu LONGITUDINAL POLARIZATION)| | — | 1.0009 ± 0.0016 | **Verified** | experiment:EMUL, experiment:HBC, experiment:SPEC, experiment:TWST, paper:BARDON 1959 , paper:BELTRAMI 1987  | non-counting source differs: 0.903 (pdg-2026) |
+| (electron g-factor(mu+)-electron g-factor(mu-))/electron g-factor(average) | — | -0.0000000011 ± 1.2e-09 | **Partly verified** (Observed) | experiment:MUG2, paper:BAILEY 1979  |  |
+| (meanlife(mu+)-meanlife(mu-))/meanlife(average) | — | 0.000024 ± 7.8e-05 | **Single source** (Observed) | PDG |  |
+| MUON-ELECTRON CHARGE RATIO ANOMALY q(mu+)/q(e-) + 1 | — | 0.0000000011 ± 2.1e-09 | **Single source** (Observed) | paper:MEYER 2000  |  |
+| R(g) = G(C) / G(F) | — | < 3.0E-03 | **Bound only** (Unknown) | — | upper limit: 3.0E-03  (pdg-2026) |
+| TRANSVERSE e+ POLARIZATION IN PLANE OF mu SPIN, e+ MOMENTUM | — | 0.0074 ± 0.0079 | **Partly verified** (Observed) | paper:BURKARD 1985B, paper:DANNEBERG 2005  |  |
+| TRANSVERSE e+ POLARIZATION NORMAL TO PLANE OF mu SPIN, e+ MOMENTUM | — | -0.0024 ± 0.0079 | **Partly verified** (Observed) | paper:BURKARD 1985B, paper:DANNEBERG 2005  |  |
+| alpha'/A | — | -0.010 ± 0.02 | **Verified** (Established) | experiment:FIT, paper:BURKARD 1985B, paper:DANNEBERG 2005  |  |
+| alpha/A | — | 0.0004 ± 0.0043 | **Partly verified** (Observed) | experiment:FIT, paper:BURKARD 1985B |  |
+| beta'/A | — | 0.0024 ± 0.0073 | **Verified** (Established) | experiment:FIT, paper:BURKARD 1985B, paper:DANNEBERG 2005  |  |
+| beta/A | — | 0.0039 ± 0.0062 | **Partly verified** (Observed) | experiment:FIT, paper:BURKARD 1985B |  |
+| delta PARAMETER | — | 0.75047 ± 0.00034 | **Verified** (Established) | experiment:ASPK, experiment:HBC, experiment:SPEC, experiment:TWST, paper:KRUGER 1961  |  |
+| electric_charge | — | -1 e | **Single source** (Observed) | PDG |  |
+| eta PARAMETER | — | 0.057 ± 0.034 | **Verified** (Established) | experiment:ASPK, experiment:FIT, experiment:HBC, paper:BURKARD 1985B, paper:DANNEBERG 2005  |  |
+| etabar PARAMETER | — | 0.016 ± 0.076 | **Partly verified** (Observed) | experiment:ELEC, paper:BOGART 1967  |  |
+| mass | — | 105.6583755 ± 2.3e-06 MeV | **Verified** (Established) | CODATA, paper:CRANE 1971 , paper:CROWE 1972 , paper:MARIAM 1982  | non-counting source differs: 105.6583568 (pdg-2026) |
+| mass | unit u | 0.1134289257 ± 2.5e-09 u | **Single source** (Observed) | CODATA |  |
+| mean_lifetime | — | 0.0000021969811 ± 2.2e-12 s | **Verified** (Established) | paper:BALANDIN 1974 , paper:BARCZYK 2008 , paper:BARDIN 1984 , paper:CHITWOOD 2007 , paper:DUCLOS 1973 , paper:GIOVANETTI 1984 , paper:TISHCHENKO 2013 , paper:WEBBER 2011  |  |
+| meanlife(mu+)/meanlife(mu-) MEAN LIFE RATIO | — | 1.000024 ± 7.8e-05 | **Verified** (Established) | paper:BAILEY 1979 , paper:BARDIN 1984 , paper:MEYER 1963  |  |
+| mu ELECTRIC DIPOLE MOMENT (d) | — | < 1.8E-19 e cm | **Bound only** (Unknown) | — | upper limit: 1.8E-19 e cm (pdg-2026) |
+| mu/p MAGNETIC MOMENT RATIO | — | 3.183345142 ± 7.1e-08 | **Verified** (Established) | CODATA, paper:CAMANI 1978 , paper:CASPERSON 1977 , paper:CROWE 1972 , paper:KLEMPT 1982 , paper:LIU 1999 , paper:MARIAM 1982  |  |
+| mu_mu/(ehbar/2m_mu)-1 = (g_mu-2)/2 | — | 0.00116592071 ± 1.4e-10 | **Verified** (Established) | PDG, experiment:MUG2, paper:BAILEY 1979  | EXCLUDED BY COMPILER, UNDER INVESTIGATION: 0.001162 (paper:CHARPAK 1962 ) |
+| rho PARAMETER | — | 0.74979 ± 0.00026 | **Verified** (Established) | experiment:ASPK, experiment:ICAR, experiment:TWST, paper:DERENZO 1969  |  |
+| sigma(mu- 127I --> e+ 127Sb*) / sigma(mu- 127I --> anything) | — | < 3E-10 | **Bound only** (Unknown) | — | upper limit: 3E-10  (pdg-2026) |
+| sigma(mu- 32S --> e+ 32Si*) / sigma(mu- 32S --> nu_mu 32P*) | — | < 9E-10 | **Bound only** (Unknown) | — | upper limit: 9E-10  (pdg-2026) |
+| sigma(mu- 32S --> e- 32S) / sigma(mu- 32S --> nu_mu 32P*) | — | < 7E-11 | **Bound only** (Unknown) | — | upper limit: 7E-11  (pdg-2026) |
+| sigma(mu- Au --> e- Au) / sigma(mu- Au --> capture) | — | < 7E-13 | **Bound only** (Unknown) | — | upper limit: 7E-13  (pdg-2026) |
+| sigma(mu- Pb --> e- Pb) / sigma(mu- Pb --> capture) | — | < 4.6E-11 | **Bound only** (Unknown) | — | upper limit: 4.6E-11  (pdg-2026) |
+| sigma(mu- Ti --> e+ Ca) / sigma(mu- Ti --> capture) | — | < 3.6E-11 | **Bound only** (Unknown) | — | upper limit: 3.6E-11  (pdg-2026) |
+| sigma(mu- Ti --> e- Ti) / sigma(mu- Ti --> capture) | — | < 4.3E-12 | **Bound only** (Unknown) | — | upper limit: 4.3E-12  (pdg-2026) |
+| spin | — | 1/2 hbar | **Single source** (Observed) | PDG |  |
+| xi * (mu LONGITUDINAL POLARIZATION) * delta / rho | — | 1.0018 ± 0.0016 | **Single source** (Observed) | experiment:TWST |  |
+| xi' = LONGITUDINAL POLARIZATION OF e+ | — | 0.998 ± 0.042 | **Verified** (Established) | experiment:OSPK, paper:BLOOM 1964 , paper:BUHLER 1963 , paper:BURKARD 1985 , paper:DUCLOS 1964  |  |
+| xi'' PARAMETER | — | 0.976 ± 0.045 | **Partly verified** (Observed) | paper:BURKARD 1985 , paper:PRIEELS 2014  |  |
+| |(xi PARAMETER)*(mu LONGITUDINAL POLARIZATION)| | — | 1.0009 ± 0.0016 | **Verified** (Established) | experiment:EMUL, experiment:HBC, experiment:SPEC, experiment:TWST, paper:BARDON 1959 , paper:BELTRAMI 1987  | non-counting source differs: 0.903 (pdg-2026) |
 
 ### Decay modes (6; products are linked once their layer is built)
 
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
-| decay: mu- --> e- 2gamma | — | < 7.2E-11 | **Bound only** | — | upper limit: 7.2E-11  (pdg-2026) |
-| decay: mu- --> e- e+ e- | — | < 1.0E-12 | **Bound only** | — | upper limit: 1.0E-12  (pdg-2026) |
-| decay: mu- --> e- gamma | — | < 1.5E-13 | **Bound only** | — | upper limit: 1.5E-13  (pdg-2026) |
-| decay: mu- --> e- nu_e nubar_mu | — | < 1.2E-02 | **Bound only** | — | upper limit: 1.2E-02  (pdg-2026) |
-| decay: mu- --> e- nubar_e nu_mu e+ e- | — | 3.4e-05 ± 3.6e-06 | **Single source** | PDG |  |
-| decay: mu- --> e- nubar_e nu_mu gamma | — | 6.03e-08 ± 5.5e-09 | **Single source** | PDG |  |
+| decay: mu- --> e- 2gamma | — | < 7.2E-11 | **Bound only** (Unknown) | — | upper limit: 7.2E-11  (pdg-2026) |
+| decay: mu- --> e- e+ e- | — | < 1.0E-12 | **Bound only** (Unknown) | — | upper limit: 1.0E-12  (pdg-2026) |
+| decay: mu- --> e- gamma | — | < 1.5E-13 | **Bound only** (Unknown) | — | upper limit: 1.5E-13  (pdg-2026) |
+| decay: mu- --> e- nu_e nubar_mu | — | < 1.2E-02 | **Bound only** (Unknown) | — | upper limit: 1.2E-02  (pdg-2026) |
+| decay: mu- --> e- nubar_e nu_mu e+ e- | — | 3.4e-05 ± 3.6e-06 | **Single source** (Observed) | PDG |  |
+| decay: mu- --> e- nubar_e nu_mu gamma | — | 6.03e-08 ± 5.5e-09 | **Single source** (Observed) | PDG |  |
 
 ## Sources behind each value
 
@@ -205,6 +205,6 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-178 recorded steps. First: 2026-12-20T00:24:33Z by layer0-builder.
+178 recorded steps. First: 2026-12-20T04:03:26Z by layer0-builder.
 
 - layer0-builder: 178 steps

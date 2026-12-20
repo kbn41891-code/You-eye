@@ -19,298 +19,298 @@ Nothing missing.
 
 ## Properties
 
-Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known.
+Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
 
 ### Core and measured properties
 
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
-| (deltaxi)(e or mu) PARAMETER | — | 0.746 ± 0.021 | **Verified** | experiment:ALEPH, experiment:ARG, experiment:CLEO, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:SLD |  |
-| (deltaxi)(e) PARAMETER | — | 0.734 ± 0.028 | **Verified** | experiment:ALEPH, experiment:ARG, experiment:CLEO, experiment:DELPHI, experiment:OPAL, experiment:SLD |  |
-| (deltaxi)(mu) PARAMETER | — | 0.778 ± 0.037 | **Verified** | experiment:ALEPH, experiment:ARG, experiment:CLEO, experiment:DELPHI, experiment:OPAL, experiment:SLD |  |
-| (mass(tau+)-mass(tau-))/m(average) | — | < 2.8E-04 | **Bound only** | — | upper limit: 2.8E-04  (pdg-2026) |
-| (meanlife(tau+)-meanlife(tau-))/meanlife(average) | — | < 7.0E-03 | **Bound only** | — | upper limit: 7.0E-03  (pdg-2026) |
-| (xikappa)(e or mu) PARAMETER | — | 0.5 ± 0.45 | **Single source** | experiment:Belle |  |
-| (xikappa)(e) PARAMETER | — | -0.4 ± 1.2 | **Single source** | experiment:Belle |  |
-| (xikappa)(mu) PARAMETER | — | 0.8 ± 0.58 | **Single source** | experiment:Belle |  |
-| Im(alpha(tau)**w) | — | < 2.7E-03 | **Bound only** | — | upper limit: 2.7E-03  (pdg-2026) |
-| Im(d(tau)) | — | -3.85e-18 ± 6.1e-18 e cm | **Single source** | PDG |  |
-| Im(d(tau)**w) | — | < 1.1E-17 e cm | **Bound only** | — | upper limit: 1.1E-17 e cm (pdg-2026) |
-| Re(alpha(tau)**w) | — | < 1.1E-03 | **Bound only** | — | upper limit: 1.1E-03  (pdg-2026) |
-| Re(d(tau)) | — | -0.000000000000000007 ± 1.2e-17 e cm | **Single source** | PDG |  |
-| Re(d(tau)**w) | — | < 5.0E-18 e cm | **Bound only** | — | upper limit: 5.0E-18 e cm (pdg-2026) |
-| electric_charge | — | -1 e | **Single source** | PDG |  |
-| eta(e or mu) PARAMETER | — | 0.013 ± 0.02 | **Verified** | experiment:ALEPH, experiment:ARG, experiment:CLEO, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:SLD |  |
-| eta(mu) PARAMETER | — | 0.094 ± 0.073 | **Verified** | experiment:ALEPH, experiment:CLEO, experiment:DELPHI, experiment:OPAL, experiment:SLD |  |
-| etabar(mu) PARAMETER | — | -1.3 ± 1.7 | **Single source** | experiment:Belle |  |
-| mass | — | 1776.932 ± 0.088 MeV | **Verified** | experiment:ARG, experiment:BES, experiment:BESIII, experiment:BaBar, experiment:Belle, experiment:Belle II, experiment:CLEO, experiment:DLCO (+2 more) |  |
-| mean_lifetime | — | 0.00000000000029029 ± 5.3e-16 s | **Verified** | experiment:ALEPH, experiment:ARG, experiment:Belle, experiment:CLEO, experiment:DELPHI, experiment:HRS, experiment:JADE, experiment:L3 (+5 more) |  |
-| mu_tau/(ehbar/2m_tau)-1 = (g_tau-2)/2 | — | 0.0011 ± 0.0036 | **Verified** | PDG, experiment:CMS, experiment:DELPHI | EXCLUDED BY COMPILER, UNDER INVESTIGATION: -0.041 (experiment:ATLAS) |
-| rho(e or mu) PARAMETER | — | 0.745 ± 0.008 | **Verified** | experiment:ALEPH, experiment:ARG, experiment:CLEO, experiment:DELPHI, experiment:L3, experiment:MAC, experiment:OPAL, experiment:SLD |  |
-| rho(e) PARAMETER | — | 0.747 ± 0.01 | **Verified** | experiment:ALEPH, experiment:ARG, experiment:CBAL, experiment:CLEO, experiment:DELPHI, experiment:DLCO, experiment:MAC, experiment:OPAL (+1 more) |  |
-| rho(mu) PARAMETER | — | 0.763 ± 0.02 | **Verified** | experiment:ALEPH, experiment:ARG, experiment:CLEO, experiment:DELPHI, experiment:MAC, experiment:OPAL, experiment:SLD |  |
-| spin | — | 1/2 hbar | **Single source** | PDG |  |
-| tau+- --> pi+- K0S nu_tau (RATE DIFFERENCE) / (RATE SUM) | — | -0.0036 ± 0.0025 | **Single source** | experiment:BaBar |  |
-| xi'(mu) PARAMETER | — | 0.2 ± 1 | **Single source** | experiment:Belle |  |
-| xi(a_1) PARAMETER | — | 1.001 ± 0.027 | **Verified** | experiment:ALEPH, experiment:ARG, experiment:CLEO, experiment:OPAL |  |
-| xi(all hadronic modes) PARAMETER | — | 0.995 ± 0.007 | **Verified** | experiment:ALEPH, experiment:ARG, experiment:CLEO, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:SLD |  |
-| xi(e or mu) PARAMETER | — | 0.985 ± 0.03 | **Verified** | experiment:ALEPH, experiment:ARG, experiment:CLEO, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:SLD |  |
-| xi(e) PARAMETER | — | 0.994 ± 0.04 | **Verified** | experiment:ALEPH, experiment:ARG, experiment:CLEO, experiment:DELPHI, experiment:OPAL, experiment:SLD |  |
-| xi(mu) PARAMETER | — | 1.03 ± 0.059 | **Verified** | experiment:ALEPH, experiment:ARG, experiment:CLEO, experiment:DELPHI, experiment:OPAL, experiment:SLD |  |
-| xi(pi) PARAMETER | — | 0.993 ± 0.022 | **Verified** | experiment:ALEPH, experiment:CLEO, experiment:SLD |  |
-| xi(rho) PARAMETER | — | 0.994 ± 0.008 | **Verified** | experiment:ALEPH, experiment:ARG, experiment:CLEO, experiment:SLD |  |
+| (deltaxi)(e or mu) PARAMETER | — | 0.746 ± 0.021 | **Verified** (Established) | experiment:ALEPH, experiment:ARG, experiment:CLEO, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:SLD |  |
+| (deltaxi)(e) PARAMETER | — | 0.734 ± 0.028 | **Verified** (Established) | experiment:ALEPH, experiment:ARG, experiment:CLEO, experiment:DELPHI, experiment:OPAL, experiment:SLD |  |
+| (deltaxi)(mu) PARAMETER | — | 0.778 ± 0.037 | **Verified** (Established) | experiment:ALEPH, experiment:ARG, experiment:CLEO, experiment:DELPHI, experiment:OPAL, experiment:SLD |  |
+| (mass(tau+)-mass(tau-))/m(average) | — | < 2.8E-04 | **Bound only** (Unknown) | — | upper limit: 2.8E-04  (pdg-2026) |
+| (meanlife(tau+)-meanlife(tau-))/meanlife(average) | — | < 7.0E-03 | **Bound only** (Unknown) | — | upper limit: 7.0E-03  (pdg-2026) |
+| (xikappa)(e or mu) PARAMETER | — | 0.5 ± 0.45 | **Single source** (Observed) | experiment:Belle |  |
+| (xikappa)(e) PARAMETER | — | -0.4 ± 1.2 | **Single source** (Observed) | experiment:Belle |  |
+| (xikappa)(mu) PARAMETER | — | 0.8 ± 0.58 | **Single source** (Observed) | experiment:Belle |  |
+| Im(alpha(tau)**w) | — | < 2.7E-03 | **Bound only** (Unknown) | — | upper limit: 2.7E-03  (pdg-2026) |
+| Im(d(tau)) | — | -3.85e-18 ± 6.1e-18 e cm | **Single source** (Observed) | PDG |  |
+| Im(d(tau)**w) | — | < 1.1E-17 e cm | **Bound only** (Unknown) | — | upper limit: 1.1E-17 e cm (pdg-2026) |
+| Re(alpha(tau)**w) | — | < 1.1E-03 | **Bound only** (Unknown) | — | upper limit: 1.1E-03  (pdg-2026) |
+| Re(d(tau)) | — | -0.000000000000000007 ± 1.2e-17 e cm | **Single source** (Observed) | PDG |  |
+| Re(d(tau)**w) | — | < 5.0E-18 e cm | **Bound only** (Unknown) | — | upper limit: 5.0E-18 e cm (pdg-2026) |
+| electric_charge | — | -1 e | **Single source** (Observed) | PDG |  |
+| eta(e or mu) PARAMETER | — | 0.013 ± 0.02 | **Verified** (Established) | experiment:ALEPH, experiment:ARG, experiment:CLEO, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:SLD |  |
+| eta(mu) PARAMETER | — | 0.094 ± 0.073 | **Verified** (Established) | experiment:ALEPH, experiment:CLEO, experiment:DELPHI, experiment:OPAL, experiment:SLD |  |
+| etabar(mu) PARAMETER | — | -1.3 ± 1.7 | **Single source** (Observed) | experiment:Belle |  |
+| mass | — | 1776.932 ± 0.088 MeV | **Verified** (Established) | experiment:ARG, experiment:BES, experiment:BESIII, experiment:BaBar, experiment:Belle, experiment:Belle II, experiment:CLEO, experiment:DLCO (+2 more) |  |
+| mean_lifetime | — | 0.00000000000029029 ± 5.3e-16 s | **Verified** (Established) | experiment:ALEPH, experiment:ARG, experiment:Belle, experiment:CLEO, experiment:DELPHI, experiment:HRS, experiment:JADE, experiment:L3 (+5 more) |  |
+| mu_tau/(ehbar/2m_tau)-1 = (g_tau-2)/2 | — | 0.0011 ± 0.0036 | **Verified** (Established) | PDG, experiment:CMS, experiment:DELPHI | EXCLUDED BY COMPILER, UNDER INVESTIGATION: -0.041 (experiment:ATLAS) |
+| rho(e or mu) PARAMETER | — | 0.745 ± 0.008 | **Verified** (Established) | experiment:ALEPH, experiment:ARG, experiment:CLEO, experiment:DELPHI, experiment:L3, experiment:MAC, experiment:OPAL, experiment:SLD |  |
+| rho(e) PARAMETER | — | 0.747 ± 0.01 | **Verified** (Established) | experiment:ALEPH, experiment:ARG, experiment:CBAL, experiment:CLEO, experiment:DELPHI, experiment:DLCO, experiment:MAC, experiment:OPAL (+1 more) |  |
+| rho(mu) PARAMETER | — | 0.763 ± 0.02 | **Verified** (Established) | experiment:ALEPH, experiment:ARG, experiment:CLEO, experiment:DELPHI, experiment:MAC, experiment:OPAL, experiment:SLD |  |
+| spin | — | 1/2 hbar | **Single source** (Observed) | PDG |  |
+| tau+- --> pi+- K0S nu_tau (RATE DIFFERENCE) / (RATE SUM) | — | -0.0036 ± 0.0025 | **Single source** (Observed) | experiment:BaBar |  |
+| xi'(mu) PARAMETER | — | 0.2 ± 1 | **Single source** (Observed) | experiment:Belle |  |
+| xi(a_1) PARAMETER | — | 1.001 ± 0.027 | **Verified** (Established) | experiment:ALEPH, experiment:ARG, experiment:CLEO, experiment:OPAL |  |
+| xi(all hadronic modes) PARAMETER | — | 0.995 ± 0.007 | **Verified** (Established) | experiment:ALEPH, experiment:ARG, experiment:CLEO, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:SLD |  |
+| xi(e or mu) PARAMETER | — | 0.985 ± 0.03 | **Verified** (Established) | experiment:ALEPH, experiment:ARG, experiment:CLEO, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:SLD |  |
+| xi(e) PARAMETER | — | 0.994 ± 0.04 | **Verified** (Established) | experiment:ALEPH, experiment:ARG, experiment:CLEO, experiment:DELPHI, experiment:OPAL, experiment:SLD |  |
+| xi(mu) PARAMETER | — | 1.03 ± 0.059 | **Verified** (Established) | experiment:ALEPH, experiment:ARG, experiment:CLEO, experiment:DELPHI, experiment:OPAL, experiment:SLD |  |
+| xi(pi) PARAMETER | — | 0.993 ± 0.022 | **Verified** (Established) | experiment:ALEPH, experiment:CLEO, experiment:SLD |  |
+| xi(rho) PARAMETER | — | 0.994 ± 0.008 | **Verified** (Established) | experiment:ALEPH, experiment:ARG, experiment:CLEO, experiment:SLD |  |
 
 ### Decay modes (247; products are linked once their layer is built)
 
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
-| decay: tau- --> (5pi)- nu_tau | — | 0.00784 ± 0.00053 | **Single source** | PDG |  |
-| decay: tau- --> (Kbar^*(892) pi)- nu_tau --> pi- Kbar0 pi0 nu_tau | — | 0.00102 ± 0.00037 | **Single source** | PDG |  |
-| decay: tau- --> 2h- h+ omega nu_tau | — | 0.00012 ± 2.2e-05 | **Single source** | PDG |  |
-| decay: tau- --> 2pi- pi+ 3pi0 nu_tau (ex.K0) | — | 0.000194 ± 3e-05 | **Single source** | PDG |  |
-| decay: tau- --> 2pi- pi+ 3pi0 nu_tau (ex.K0, eta, f_1(1285)) | — | 0.000169 ± 4.4e-05 | **Single source** | PDG |  |
-| decay: tau- --> 2pi- pi+ 3pi0 nu_tau (ex.K0, eta, omega, f_1(1285)) | — | 0.000014 ± 2.7e-05 | **Single source** | PDG |  |
-| decay: tau- --> 2pi- pi+ omega nu_tau (ex.K0) | — | 0.0000843 ± 6.2e-06 | **Single source** | PDG |  |
-| decay: tau- --> 3h- 2h+ 2pi0 nu_tau | — | < 3.4E-06 | **Bound only** | — | upper limit: 3.4E-06  (pdg-2026) |
-| decay: tau- --> 3h- 2h+ >=0 neutrals nu_tau (ex. K0S --> pi- pi+)(``5-prong'') | — | 0.000994 ± 3.7e-05 | **Single source** | PDG |  |
-| decay: tau- --> 3h- 2h+ nu_tau (ex.K0) | — | 0.000829 ± 3.1e-05 | **Single source** | PDG |  |
-| decay: tau- --> 3h- 2h+ pi0 nu_tau (ex.K0) | — | 0.000165 ± 1.1e-05 | **Single source** | PDG |  |
-| decay: tau- --> 3pi- 2pi+ nu_tau (ex.K0, omega) | — | 0.000827 ± 3.1e-05 | **Single source** | PDG |  |
-| decay: tau- --> 3pi- 2pi+ nu_tau (ex.K0, omega, f_1(1285)) | — | 0.000775 ± 3e-05 | **Single source** | PDG |  |
-| decay: tau- --> 3pi- 2pi+ pi0 nu_tau (ex.K0) | — | 0.000164 ± 1.1e-05 | **Single source** | PDG |  |
-| decay: tau- --> 3pi- 2pi+ pi0 nu_tau (ex.K0, eta, f_1(1285)) | — | 0.000111 ± 9.8e-06 | **Single source** | PDG |  |
-| decay: tau- --> 3pi- 2pi+ pi0 nu_tau (ex.K0, eta, omega, f_1(1285)) | — | 0.0000377 ± 8.7e-06 | **Single source** | PDG |  |
-| decay: tau- --> 4h- 3h+ >=0 neutrals nu_tau (``7-prong'') | — | < 3.0E-07 | **Bound only** | — | upper limit: 3.0E-07  (pdg-2026) |
-| decay: tau- --> 4h- 3h+ nu_tau | — | < 4.3E-07 | **Bound only** | — | upper limit: 4.3E-07  (pdg-2026) |
-| decay: tau- --> 4h- 3h+ pi0 nu_tau | — | < 2.5E-07 | **Bound only** | — | upper limit: 2.5E-07  (pdg-2026) |
-| decay: tau- --> K+ 3pi- pi+ nu_tau | — | < 5.0E-06 | **Bound only** | — | upper limit: 5.0E-06  (pdg-2026) |
-| decay: tau- --> K+ 3pi- pi+ pi0 nu_tau | — | < 8E-07 | **Bound only** | — | upper limit: 8E-07  (pdg-2026) |
-| decay: tau- --> K+ K- 2pi- pi+ nu_tau | — | < 4.5E-07 | **Bound only** | — | upper limit: 4.5E-07  (pdg-2026) |
-| decay: tau- --> K- 2pi- 2pi+ nu_tau (ex.K0) | — | 0.0000006 ± 1.2e-06 | **Single source** | PDG |  |
-| decay: tau- --> K- 2pi- 2pi+ pi0 nu_tau (ex.K0) | — | 0.00000111 ± 5.7e-07 | **Single source** | PDG |  |
-| decay: tau- --> K- 2pi0 nu_tau (ex.K0) | — | 0.00065 ± 0.00022 | **Single source** | PDG |  |
-| decay: tau- --> K- 3pi0 nu_tau (ex.K0, eta) | — | 0.00048 ± 0.00021 | **Single source** | PDG |  |
-| decay: tau- --> K- >=0pi0 >=0K0 >=0gamma nu_tau | — | 0.01552 ± 0.00029 | **Single source** | PDG |  |
-| decay: tau- --> K- >=1 (pi0 or K0 or gamma) nu_tau | — | 0.00859 ± 0.00028 | **Single source** | PDG |  |
-| decay: tau- --> K- K+ K- nu_tau | — | 0.0000217 ± 8e-06 | **Single source** | PDG |  |
-| decay: tau- --> K- K+ K- nu_tau (ex. phi) | — | < 2.5E-06 | **Bound only** | — | upper limit: 2.5E-06  (pdg-2026) |
-| decay: tau- --> K- K+ K- pi0 nu_tau | — | < 4.8E-06 | **Bound only** | — | upper limit: 4.8E-06  (pdg-2026) |
-| decay: tau- --> K- K+ pi- >=0 neut. nu_tau | — | 0.001496 ± 3.3e-05 | **Single source** | PDG |  |
-| decay: tau- --> K- K+ pi- nu_tau | — | 0.001435 ± 2.7e-05 | **Single source** | PDG |  |
-| decay: tau- --> K- K+ pi- pi0 nu_tau | — | 0.000061 ± 1.8e-05 | **Single source** | PDG |  |
-| decay: tau- --> K- K0 >=0pi0 nu_tau | — | 0.002986 ± 7.3e-05 | **Single source** | PDG |  |
-| decay: tau- --> K- K0 nu_tau | — | 0.001486 ± 3.4e-05 | **Single source** | PDG |  |
-| decay: tau- --> K- K0 pi0 nu_tau | — | 0.001500 ± 7e-05 | **Single source** | PDG |  |
-| decay: tau- --> K- K0 pi0 pi0 nu_tau | — | < 1.6E-04 | **Bound only** | — | upper limit: 1.6E-04  (pdg-2026) |
-| decay: tau- --> K- K0S K0S nu_tau | — | < 6.3E-07 | **Bound only** | — | upper limit: 6.3E-07  (pdg-2026) |
-| decay: tau- --> K- K0S K0S pi0 nu_tau | — | < 4.0E-07 | **Bound only** | — | upper limit: 4.0E-07  (pdg-2026) |
-| decay: tau- --> K- h+ h- >=0 neutrals nu_tau | — | 0.00629 ± 0.00014 | **Single source** | PDG |  |
-| decay: tau- --> K- h+ pi- nu_tau (ex.K0) | — | 0.004368 ± 7.3e-05 | **Single source** | PDG |  |
-| decay: tau- --> K- h+ pi- pi0 nu_tau (ex.K0) | — | 0.00086 ± 0.00012 | **Single source** | PDG |  |
-| decay: tau- --> K- nu_tau | — | 0.006965 ± 9.6e-05 | **Single source** | PDG |  |
-| decay: tau- --> K- omega nu_tau | — | 0.000410 ± 9.2e-05 | **Single source** | PDG |  |
-| decay: tau- --> K- pi+ K- >=0 neut. nu_tau | — | < 9E-04 | **Bound only** | — | upper limit: 9E-04  (pdg-2026) |
-| decay: tau- --> K- pi+ pi- >=0 neutrals nu_tau | — | 0.00477 ± 0.00014 | **Single source** | PDG |  |
-| decay: tau- --> K- pi+ pi- >=0pi0 nu_tau (ex.K0) | — | 0.00373 ± 0.00013 | **Single source** | PDG |  |
-| decay: tau- --> K- pi+ pi- nu_tau | — | 0.003447 ± 6.9e-05 | **Single source** | PDG |  |
-| decay: tau- --> K- pi+ pi- nu_tau (ex.K0) | — | 0.002933 ± 6.8e-05 | **Single source** | PDG |  |
-| decay: tau- --> K- pi+ pi- nu_tau (ex.K0,omega) | — | 0.002927 ± 6.8e-05 | **Single source** | PDG |  |
-| decay: tau- --> K- pi+ pi- pi0 nu_tau | — | 0.00131 ± 0.00012 | **Single source** | PDG |  |
-| decay: tau- --> K- pi+ pi- pi0 nu_tau (ex.K0) | — | 0.00080 ± 0.00012 | **Single source** | PDG |  |
-| decay: tau- --> K- pi+ pi- pi0 nu_tau (ex.K0,eta) | — | 0.00076 ± 0.00012 | **Single source** | PDG |  |
-| decay: tau- --> K- pi+ pi- pi0 nu_tau (ex.K0,omega) | — | 0.00037 ± 9.4e-05 | **Single source** | PDG |  |
-| decay: tau- --> K- pi+ pi- pi0 nu_tau (ex.K0,omega,eta) | — | 0.00039 ± 0.00014 | **Single source** | PDG |  |
-| decay: tau- --> K- pi0 nu_tau | — | 0.00433 ± 0.00015 | **Single source** | PDG |  |
-| decay: tau- --> K- rho0 nu_tau --> K- pi+ pi- nu_tau | — | 0.00141 ± 0.00051 | **Single source** | PDG |  |
-| decay: tau- --> K0 h+ h- h- >=0 neutrals nu_tau | — | < 1.7E-03 | **Bound only** | — | upper limit: 1.7E-03  (pdg-2026) |
-| decay: tau- --> K0 h+ h- h- nu_tau | — | 0.00025 ± 0.0002 | **Single source** | PDG |  |
-| decay: tau- --> K0S (particles)- nu_tau | — | 0.00943 ± 0.00028 | **Single source** | PDG |  |
-| decay: tau- --> K^*()- K0 pi0 nu_tau --> pi- K0S K0S pi0 nu_tau | — | 1.08e-05 ± 2.1e-06 | **Single source** | PDG |  |
-| decay: tau- --> K^*(1410)- nu_tau | — | 0.0015 ± 0.0014 | **Single source** | PDG |  |
-| decay: tau- --> K^*(892)- >=0 neutrals >=0K(L)0 nu_tau | — | 0.0142 ± 0.0018 | **Single source** | PDG |  |
-| decay: tau- --> K^*(892)- nu_tau | — | 0.01204 ± 0.00067 | **Single source** | PDG |  |
-| decay: tau- --> K^*(892)- nu_tau --> pi- Kbar0 nu_tau | — | 0.00782 ± 0.00026 | **Single source** | PDG |  |
-| decay: tau- --> K^*(892)0 K- >=0 neutrals nu_tau | — | 0.0032 ± 0.0014 | **Single source** | PDG |  |
-| decay: tau- --> K^*(892)0 K- nu_tau | — | 0.00208 ± 0.00038 | **Single source** | PDG |  |
-| decay: tau- --> K_0^*(1430)- nu_tau | — | < 5E-04 | **Bound only** | — | upper limit: 5E-04  (pdg-2026) |
-| decay: tau- --> K_1(1270)- nu_tau | — | 0.0047 ± 0.0011 | **Single source** | PDG |  |
-| decay: tau- --> K_1(1400)- nu_tau | — | 0.0017 ± 0.0027 | **Single source** | PDG |  |
-| decay: tau- --> K_2^*(1430)- nu_tau | — | < 3E-03 | **Bound only** | — | upper limit: 3E-03  (pdg-2026) |
-| decay: tau- --> Kbar0 rho- nu_tau | — | 0.00216 ± 0.00049 | **Single source** | PDG |  |
-| decay: tau- --> Kbar^*(892)0 pi- >=0 neutrals nu_tau | — | 0.0038 ± 0.0017 | **Single source** | PDG |  |
-| decay: tau- --> Kbar^*(892)0 pi- nu_tau | — | 0.00218 ± 0.00051 | **Single source** | PDG |  |
-| decay: tau- --> Lambda pi- | — | < 4.7E-08 | **Bound only** | — | upper limit: 4.7E-08  (pdg-2026) |
-| decay: tau- --> Lambdabar pi- | — | < 4.3E-08 | **Bound only** | — | upper limit: 4.3E-08  (pdg-2026) |
-| decay: tau- --> X- (S=-1) nu_tau | — | 0.02920 ± 0.00044 | **Single source** | PDG |  |
-| decay: tau- --> a_1(1260) nu_tau --> pi- gamma nu_tau | — | 0.00040 ± 0.00015 | **Single source** | PDG |  |
-| decay: tau- --> e+ K- K- | — | < 3.3E-08 | **Bound only** | — | upper limit: 3.3E-08  (pdg-2026) |
-| decay: tau- --> e+ mu- mu- | — | < 1.3E-08 | **Bound only** | — | upper limit: 1.3E-08  (pdg-2026) |
-| decay: tau- --> e+ pi- K- | — | < 3.2E-08 | **Bound only** | — | upper limit: 3.2E-08  (pdg-2026) |
-| decay: tau- --> e+ pi- pi- | — | < 2.0E-08 | **Bound only** | — | upper limit: 2.0E-08  (pdg-2026) |
-| decay: tau- --> e- K+ K- | — | < 3.4E-08 | **Bound only** | — | upper limit: 3.4E-08  (pdg-2026) |
-| decay: tau- --> e- K0S | — | < 8E-09 | **Bound only** | — | upper limit: 8E-09  (pdg-2026) |
-| decay: tau- --> e- K0S K0S | — | < 7.1E-08 | **Bound only** | — | upper limit: 7.1E-08  (pdg-2026) |
-| decay: tau- --> e- K^*(892)0 | — | < 1.9E-08 | **Bound only** | — | upper limit: 1.9E-08  (pdg-2026) |
-| decay: tau- --> e- Kbar^*(892)0 | — | < 1.7E-08 | **Bound only** | — | upper limit: 1.7E-08  (pdg-2026) |
-| decay: tau- --> e- e+ e- | — | < 2.5E-08 | **Bound only** | — | upper limit: 2.5E-08  (pdg-2026) |
-| decay: tau- --> e- e- e+ nubar_e nu_tau | — | 2.8e-05 ± 1.5e-05 | **Single source** | PDG |  |
-| decay: tau- --> e- eta | — | < 9.2E-08 | **Bound only** | — | upper limit: 9.2E-08  (pdg-2026) |
-| decay: tau- --> e- eta eta | — | < 3.5E-05 | **Bound only** | — | upper limit: 3.5E-05  (pdg-2026) |
-| decay: tau- --> e- eta^'(958) | — | < 1.6E-07 | **Bound only** | — | upper limit: 1.6E-07  (pdg-2026) |
-| decay: tau- --> e- f_0(980) --> e- pi+ pi- | — | < 3.2E-08 | **Bound only** | — | upper limit: 3.2E-08  (pdg-2026) |
-| decay: tau- --> e- gamma | — | < 3.3E-08 | **Bound only** | — | upper limit: 3.3E-08  (pdg-2026) |
-| decay: tau- --> e- gamma gamma | — | < 2.5E-04 | **Bound only** | — | upper limit: 2.5E-04  (pdg-2026) |
-| decay: tau- --> e- light boson | — | < 4.5E-04 | **Bound only** | — | upper limit: 4.5E-04  (pdg-2026) |
-| decay: tau- --> e- mu+ mu- | — | < 2.4E-08 | **Bound only** | — | upper limit: 2.4E-08  (pdg-2026) |
-| decay: tau- --> e- nubar_e nu_tau | — | 0.17847 ± 0.00037 | **Single source** | PDG |  |
-| decay: tau- --> e- nubar_e nu_tau gamma | — | 0.01829 ± 0.00046 | **Single source** | PDG |  |
-| decay: tau- --> e- omega | — | < 2.4E-08 | **Bound only** | — | upper limit: 2.4E-08  (pdg-2026) |
-| decay: tau- --> e- phi | — | < 2.0E-08 | **Bound only** | — | upper limit: 2.0E-08  (pdg-2026) |
-| decay: tau- --> e- pi+ K- | — | < 3.7E-08 | **Bound only** | — | upper limit: 3.7E-08  (pdg-2026) |
-| decay: tau- --> e- pi+ pi- | — | < 2.3E-08 | **Bound only** | — | upper limit: 2.3E-08  (pdg-2026) |
-| decay: tau- --> e- pi- K+ | — | < 3.1E-08 | **Bound only** | — | upper limit: 3.1E-08  (pdg-2026) |
-| decay: tau- --> e- pi0 | — | < 8.0E-08 | **Bound only** | — | upper limit: 8.0E-08  (pdg-2026) |
-| decay: tau- --> e- pi0 eta | — | < 2.4E-05 | **Bound only** | — | upper limit: 2.4E-05  (pdg-2026) |
-| decay: tau- --> e- pi0 pi0 | — | < 6.5E-06 | **Bound only** | — | upper limit: 6.5E-06  (pdg-2026) |
-| decay: tau- --> e- rho0 | — | < 2.2E-08 | **Bound only** | — | upper limit: 2.2E-08  (pdg-2026) |
-| decay: tau- --> eta K- K0 nu_tau | — | < 9.0E-06 | **Bound only** | — | upper limit: 9.0E-06  (pdg-2026) |
-| decay: tau- --> eta K- nu_tau | — | 0.0001547 ± 8e-06 | **Single source** | PDG |  |
-| decay: tau- --> eta K- pi0 (non-K^*(892)) nu_tau | — | < 3.5E-05 | **Bound only** | — | upper limit: 3.5E-05  (pdg-2026) |
-| decay: tau- --> eta K- pi0 nu_tau | — | 0.000048 ± 1.2e-05 | **Single source** | PDG |  |
-| decay: tau- --> eta K^*(892)- nu_tau | — | 0.000138 ± 1.5e-05 | **Single source** | PDG |  |
-| decay: tau- --> eta Kbar0 pi- nu_tau | — | 0.000094 ± 1.5e-05 | **Single source** | PDG |  |
-| decay: tau- --> eta Kbar0 pi- pi0 nu_tau | — | < 5.0E-05 | **Bound only** | — | upper limit: 5.0E-05  (pdg-2026) |
-| decay: tau- --> eta a_1(1260)- nu_tau --> eta pi- rho0 nu_tau | — | < 3.9E-04 | **Bound only** | — | upper limit: 3.9E-04  (pdg-2026) |
-| decay: tau- --> eta eta K- nu_tau | — | < 3.0E-06 | **Bound only** | — | upper limit: 3.0E-06  (pdg-2026) |
-| decay: tau- --> eta eta pi- nu_tau | — | < 7.4E-06 | **Bound only** | — | upper limit: 7.4E-06  (pdg-2026) |
-| decay: tau- --> eta eta pi- pi0 nu_tau | — | < 2.0E-04 | **Bound only** | — | upper limit: 2.0E-04  (pdg-2026) |
-| decay: tau- --> eta pi+ pi- pi- >=0 neutrals nu_tau | — | < 3E-03 | **Bound only** | — | upper limit: 3E-03  (pdg-2026) |
-| decay: tau- --> eta pi- nu_tau | — | < 9.9E-05 | **Bound only** | — | upper limit: 9.9E-05  (pdg-2026) |
-| decay: tau- --> eta pi- pi+ pi- nu_tau (ex.K0) | — | 0.000220 ± 1.3e-05 | **Single source** | PDG |  |
-| decay: tau- --> eta pi- pi+ pi- nu_tau (ex.K0,f_1(1285)) | — | 0.000099 ± 1.6e-05 | **Single source** | PDG |  |
-| decay: tau- --> eta pi- pi0 nu_tau | — | 0.001389 ± 7.2e-05 | **Single source** | PDG |  |
-| decay: tau- --> eta pi- pi0 pi0 nu_tau | — | 0.000194 ± 3.8e-05 | **Single source** | PDG |  |
-| decay: tau- --> eta^'(958) K- nu_tau | — | < 2.4E-06 | **Bound only** | — | upper limit: 2.4E-06  (pdg-2026) |
-| decay: tau- --> eta^'(958) pi- nu_tau | — | < 4.0E-06 | **Bound only** | — | upper limit: 4.0E-06  (pdg-2026) |
-| decay: tau- --> eta^'(958) pi- pi0 nu_tau | — | < 1.2E-05 | **Bound only** | — | upper limit: 1.2E-05  (pdg-2026) |
-| decay: tau- --> f_1(1285) pi- nu_tau | — | 0.000386 ± 4.8e-05 | **Single source** | PDG |  |
-| decay: tau- --> f_1(1285) pi- nu_tau --> 3pi- 2pi+ nu_tau | — | 0.0000524 ± 4.4e-06 | **Single source** | PDG |  |
-| decay: tau- --> f_1(1285) pi- nu_tau --> eta pi- pi+ pi- nu_tau | — | 0.0001179 ± 7.5e-06 | **Single source** | PDG |  |
-| decay: tau- --> f_1(1285) pi- nu_tau --> pi- K0S K0S pi0 nu_tau | — | 0.0000068 ± 1.5e-06 | **Single source** | PDG |  |
-| decay: tau- --> f_1(1420) pi- nu_tau --> pi- K0S K0S pi0 nu_tau | — | 2.4e-06 ± 7.8e-07 | **Single source** | PDG |  |
-| decay: tau- --> h- 2omega nu_tau | — | < 5.4E-07 | **Bound only** | — | upper limit: 5.4E-07  (pdg-2026) |
-| decay: tau- --> h- 2pi0 nu_tau | — | 0.09475 ± 0.00097 | **Single source** | PDG |  |
-| decay: tau- --> h- 2pi0 nu_tau (ex.K0) | — | 0.09324 ± 0.00097 | **Single source** | PDG |  |
-| decay: tau- --> h- 3pi0 nu_tau | — | 0.01178 ± 0.00072 | **Single source** | PDG |  |
-| decay: tau- --> h- 4pi0 nu_tau (ex.K0) | — | 0.00159 ± 0.00039 | **Single source** | PDG |  |
-| decay: tau- --> h- 4pi0 nu_tau (ex.K0,eta) | — | 0.00112 ± 0.00039 | **Single source** | PDG |  |
-| decay: tau- --> h- >= 1pi0 nu_tau (ex.K0) | — | 0.36505 ± 0.00088 | **Single source** | PDG |  |
-| decay: tau- --> h- >= 2pi0 nu_tau | — | 0.10814 ± 0.00092 | **Single source** | PDG |  |
-| decay: tau- --> h- >= 3pi0 nu_tau | — | 0.01340 ± 0.00065 | **Single source** | PDG |  |
-| decay: tau- --> h- >= 3pi0 nu_tau (ex. K0) | — | 0.01255 ± 0.00065 | **Single source** | PDG |  |
-| decay: tau- --> h- >=0K(L)0 nu_tau | — | 0.12029 ± 0.00053 | **Single source** | PDG |  |
-| decay: tau- --> h- >=1 neutrals nu_tau | — | 0.37004 ± 0.00088 | **Single source** | PDG |  |
-| decay: tau- --> h- Kbar0 nu_tau | — | 0.00987 ± 0.00014 | **Single source** | PDG |  |
-| decay: tau- --> h- Kbar0 pi0 nu_tau | — | 0.00532 ± 0.00013 | **Single source** | PDG |  |
-| decay: tau- --> h- h- h+ 2pi0 nu_tau | — | 0.00505 ± 0.00031 | **Single source** | PDG |  |
-| decay: tau- --> h- h- h+ 2pi0 nu_tau (ex.K0) | — | 0.00495 ± 0.00031 | **Single source** | PDG |  |
-| decay: tau- --> h- h- h+ 2pi0 nu_tau (ex.K0,omega,eta) | — | 0.00098 ± 0.00036 | **Single source** | PDG |  |
-| decay: tau- --> h- h- h+ 3pi0 nu_tau | — | 0.000213 ± 3e-05 | **Single source** | PDG |  |
-| decay: tau- --> h- h- h+ >= 2pi0 nu_tau (ex. K0) | — | 0.00517 ± 0.00031 | **Single source** | PDG |  |
-| decay: tau- --> h- h- h+ >=0 neutrals >=0K(L)0 nu_tau | — | 0.15204 ± 0.0006 | **Single source** | PDG |  |
-| decay: tau- --> h- h- h+ >=0 neutrals nu_tau (ex. K0S --> pi+ pi-)(``3-prong'') | — | 0.14551 ± 0.00057 | **Single source** | PDG |  |
-| decay: tau- --> h- h- h+ >=1 neutrals nu_tau | — | 0.05293 ± 0.00052 | **Single source** | PDG |  |
-| decay: tau- --> h- h- h+ >=1 pi0 nu_tau (ex. K0) | — | 0.05088 ± 0.00052 | **Single source** | PDG |  |
-| decay: tau- --> h- h- h+ nu_tau | — | 0.09796 ± 0.00053 | **Single source** | PDG |  |
-| decay: tau- --> h- h- h+ nu_tau (ex.K0) | — | 0.09455 ± 0.00053 | **Single source** | PDG |  |
-| decay: tau- --> h- h- h+ nu_tau (ex.K0,omega) | — | 0.09424 ± 0.00053 | **Single source** | PDG |  |
-| decay: tau- --> h- h- h+ pi0 nu_tau | — | 0.04755 ± 0.00054 | **Single source** | PDG |  |
-| decay: tau- --> h- h- h+ pi0 nu_tau (ex. K0, omega) | — | 0.02789 ± 0.0007 | **Single source** | PDG |  |
-| decay: tau- --> h- h- h+ pi0 nu_tau (ex.K0) | — | 0.04571 ± 0.00054 | **Single source** | PDG |  |
-| decay: tau- --> h- nu_tau | — | 0.11512 ± 0.00053 | **Single source** | PDG |  |
-| decay: tau- --> h- omega 2pi0 nu_tau | — | 0.00014 ± 5e-05 | **Single source** | PDG |  |
-| decay: tau- --> h- omega >=0 neutrals nu_tau | — | 0.02399 ± 0.00075 | **Single source** | PDG |  |
-| decay: tau- --> h- omega nu_tau | — | 0.01990 ± 0.00064 | **Single source** | PDG |  |
-| decay: tau- --> h- omega pi0 nu_tau | — | 0.00409 ± 0.00042 | **Single source** | PDG |  |
-| decay: tau- --> h- pi0 nu_tau | — | 0.25926 ± 0.00089 | **Single source** | PDG |  |
-| decay: tau- --> mu+ K- K- | — | < 4.7E-08 | **Bound only** | — | upper limit: 4.7E-08  (pdg-2026) |
-| decay: tau- --> mu+ e- e- | — | < 1.5E-08 | **Bound only** | — | upper limit: 1.5E-08  (pdg-2026) |
-| decay: tau- --> mu+ pi- K- | — | < 4.8E-08 | **Bound only** | — | upper limit: 4.8E-08  (pdg-2026) |
-| decay: tau- --> mu+ pi- pi- | — | < 3.9E-08 | **Bound only** | — | upper limit: 3.9E-08  (pdg-2026) |
-| decay: tau- --> mu- K+ K- | — | < 4.4E-08 | **Bound only** | — | upper limit: 4.4E-08  (pdg-2026) |
-| decay: tau- --> mu- K0S | — | < 1.2E-08 | **Bound only** | — | upper limit: 1.2E-08  (pdg-2026) |
-| decay: tau- --> mu- K0S K0S | — | < 8.0E-08 | **Bound only** | — | upper limit: 8.0E-08  (pdg-2026) |
-| decay: tau- --> mu- K^*(892)0 | — | < 2.9E-08 | **Bound only** | — | upper limit: 2.9E-08  (pdg-2026) |
-| decay: tau- --> mu- Kbar^*(892)0 | — | < 4.3E-08 | **Bound only** | — | upper limit: 4.3E-08  (pdg-2026) |
-| decay: tau- --> mu- e+ e- | — | < 1.6E-08 | **Bound only** | — | upper limit: 1.6E-08  (pdg-2026) |
-| decay: tau- --> mu- e- e+ nubar_mu nu_tau | — | < 3.2E-05 | **Bound only** | — | upper limit: 3.2E-05  (pdg-2026) |
-| decay: tau- --> mu- eta | — | < 6.5E-08 | **Bound only** | — | upper limit: 6.5E-08  (pdg-2026) |
-| decay: tau- --> mu- eta eta | — | < 6.0E-05 | **Bound only** | — | upper limit: 6.0E-05  (pdg-2026) |
-| decay: tau- --> mu- eta^'(958) | — | < 1.3E-07 | **Bound only** | — | upper limit: 1.3E-07  (pdg-2026) |
-| decay: tau- --> mu- f_0(980) --> mu- pi+ pi- | — | < 3.4E-08 | **Bound only** | — | upper limit: 3.4E-08  (pdg-2026) |
-| decay: tau- --> mu- gamma | — | < 4.2E-08 | **Bound only** | — | upper limit: 4.2E-08  (pdg-2026) |
-| decay: tau- --> mu- gamma gamma | — | < 5.8E-04 | **Bound only** | — | upper limit: 5.8E-04  (pdg-2026) |
-| decay: tau- --> mu- light boson | — | < 2.8E-04 | **Bound only** | — | upper limit: 2.8E-04  (pdg-2026) |
-| decay: tau- --> mu- mu+ mu- | — | < 1.9E-08 | **Bound only** | — | upper limit: 1.9E-08  (pdg-2026) |
-| decay: tau- --> mu- nubar_mu nu_tau | — | 0.17366 ± 0.00036 | **Single source** | PDG |  |
-| decay: tau- --> mu- nubar_mu nu_tau gamma | — | 0.003668 ± 8.4e-05 | **Single source** | PDG |  |
-| decay: tau- --> mu- omega | — | < 3.9E-08 | **Bound only** | — | upper limit: 3.9E-08  (pdg-2026) |
-| decay: tau- --> mu- phi | — | < 2.3E-08 | **Bound only** | — | upper limit: 2.3E-08  (pdg-2026) |
-| decay: tau- --> mu- pi+ K- | — | < 8.6E-08 | **Bound only** | — | upper limit: 8.6E-08  (pdg-2026) |
-| decay: tau- --> mu- pi+ pi- | — | < 2.1E-08 | **Bound only** | — | upper limit: 2.1E-08  (pdg-2026) |
-| decay: tau- --> mu- pi- K+ | — | < 4.5E-08 | **Bound only** | — | upper limit: 4.5E-08  (pdg-2026) |
-| decay: tau- --> mu- pi0 | — | < 1.1E-07 | **Bound only** | — | upper limit: 1.1E-07  (pdg-2026) |
-| decay: tau- --> mu- pi0 eta | — | < 2.2E-05 | **Bound only** | — | upper limit: 2.2E-05  (pdg-2026) |
-| decay: tau- --> mu- pi0 pi0 | — | < 1.4E-05 | **Bound only** | — | upper limit: 1.4E-05  (pdg-2026) |
-| decay: tau- --> mu- rho0 | — | < 1.7E-08 | **Bound only** | — | upper limit: 1.7E-08  (pdg-2026) |
-| decay: tau- --> p e- e- | — | < 3.0E-08 | **Bound only** | — | upper limit: 3.0E-08  (pdg-2026) |
-| decay: tau- --> p mu- mu- | — | < 4.0E-08 | **Bound only** | — | upper limit: 4.0E-08  (pdg-2026) |
-| decay: tau- --> particle->=0 neutrals >=0K(L)0 nu_tau | — | 0.84577 ± 0.00063 | **Single source** | PDG |  |
-| decay: tau- --> particle->=0 neutrals >=0K0 nu_tau (``1-prong'') | — | 0.85236 ± 0.00062 | **Single source** | PDG |  |
-| decay: tau- --> pbar 2pi0 | — | < 3.3E-05 | **Bound only** | — | upper limit: 3.3E-05  (pdg-2026) |
-| decay: tau- --> pbar e+ e- | — | < 3.0E-08 | **Bound only** | — | upper limit: 3.0E-08  (pdg-2026) |
-| decay: tau- --> pbar e+ mu- | — | < 2.0E-08 | **Bound only** | — | upper limit: 2.0E-08  (pdg-2026) |
-| decay: tau- --> pbar e- mu+ | — | < 1.8E-08 | **Bound only** | — | upper limit: 1.8E-08  (pdg-2026) |
-| decay: tau- --> pbar eta | — | < 8.9E-06 | **Bound only** | — | upper limit: 8.9E-06  (pdg-2026) |
-| decay: tau- --> pbar gamma | — | < 3.5E-06 | **Bound only** | — | upper limit: 3.5E-06  (pdg-2026) |
-| decay: tau- --> pbar mu+ mu- | — | < 1.8E-08 | **Bound only** | — | upper limit: 1.8E-08  (pdg-2026) |
-| decay: tau- --> pbar pi0 | — | < 1.5E-05 | **Bound only** | — | upper limit: 1.5E-05  (pdg-2026) |
-| decay: tau- --> pbar pi0 eta | — | < 2.7E-05 | **Bound only** | — | upper limit: 2.7E-05  (pdg-2026) |
-| decay: tau- --> phi K- nu_tau | — | 0.000044 ± 1.6e-05 | **Single source** | PDG |  |
-| decay: tau- --> phi pi- nu_tau | — | 3.42e-05 ± 6e-06 | **Single source** | PDG |  |
-| decay: tau- --> pi(1300)- nu_tau --> ((pi pi)(S-wave) pi)- nu_tau --> (3pi)- nu_tau | — | < 1.9E-04 | **Bound only** | — | upper limit: 1.9E-04  (pdg-2026) |
-| decay: tau- --> pi(1300)- nu_tau --> (rho pi)- nu_tau --> (3pi)- nu_tau | — | < 1.0E-04 | **Bound only** | — | upper limit: 1.0E-04  (pdg-2026) |
-| decay: tau- --> pi- 2pi0 nu_tau (ex.K0) | — | 0.09259 ± 0.00096 | **Single source** | PDG |  |
-| decay: tau- --> pi- 2pi0 nu_tau (ex.K0), scalar | — | < 9E-03 | **Bound only** | — | upper limit: 9E-03  (pdg-2026) |
-| decay: tau- --> pi- 2pi0 nu_tau (ex.K0), vector | — | < 7E-03 | **Bound only** | — | upper limit: 7E-03  (pdg-2026) |
-| decay: tau- --> pi- 3pi0 nu_tau (ex.K0) | — | 0.01044 ± 0.00071 | **Single source** | PDG |  |
-| decay: tau- --> pi- K+ pi- >=0 neut. nu_tau | — | < 2.5E-03 | **Bound only** | — | upper limit: 2.5E-03  (pdg-2026) |
-| decay: tau- --> pi- K0 Kbar0 nu_tau | — | 0.00155 ± 0.00024 | **Single source** | PDG |  |
-| decay: tau- --> pi- K0 Kbar0 pi0 nu_tau | — | 0.00036 ± 0.00012 | **Single source** | PDG |  |
-| decay: tau- --> pi- K0L K0L nu_tau | — | 0.0002349 ± 6.5e-06 | **Single source** | PDG |  |
-| decay: tau- --> pi- K0L K0L pi0 nu_tau | — | 0.0000182 ± 2.1e-06 | **Single source** | PDG |  |
-| decay: tau- --> pi- K0S K0L nu_tau | — | 0.00108 ± 0.00024 | **Single source** | PDG |  |
-| decay: tau- --> pi- K0S K0L pi0 nu_tau | — | 0.00032 ± 0.00012 | **Single source** | PDG |  |
-| decay: tau- --> pi- K0S K0S nu_tau | — | 0.0002349 ± 6.5e-06 | **Single source** | PDG |  |
-| decay: tau- --> pi- K0S K0S pi0 nu_tau | — | 0.0000182 ± 2.1e-06 | **Single source** | PDG |  |
-| decay: tau- --> pi- Kbar0 (non-K^*(892)-) nu_tau | — | 0.00054 ± 0.00021 | **Single source** | PDG |  |
-| decay: tau- --> pi- Kbar0 >=1pi0 nu_tau | — | 0.00408 ± 0.00025 | **Single source** | PDG |  |
-| decay: tau- --> pi- Kbar0 nu_tau | — | 0.00838 ± 0.00014 | **Single source** | PDG |  |
-| decay: tau- --> pi- Kbar0 pi0 nu_tau | — | 0.00382 ± 0.00013 | **Single source** | PDG |  |
-| decay: tau- --> pi- Kbar0 pi0 pi0 nu_tau (ex.K0) | — | 0.00026 ± 0.00023 | **Single source** | PDG |  |
-| decay: tau- --> pi- mu- mu+ nu_tau | — | < 1.14E-05 | **Bound only** | — | upper limit: 1.14E-05  (pdg-2026) |
-| decay: tau- --> pi- nu_tau | — | 0.10815 ± 0.00051 | **Single source** | PDG |  |
-| decay: tau- --> pi- omega 2pi0 nu_tau | — | 0.000072 ± 1.6e-05 | **Single source** | PDG |  |
-| decay: tau- --> pi- omega nu_tau | — | 0.01949 ± 0.00065 | **Single source** | PDG |  |
-| decay: tau- --> pi- pi+ pi- nu_tau | — | 0.09306 ± 0.00051 | **Single source** | PDG |  |
-| decay: tau- --> pi- pi+ pi- nu_tau (ex.K0) | — | 0.09016 ± 0.00051 | **Single source** | PDG |  |
-| decay: tau- --> pi- pi+ pi- nu_tau (ex.K0), non-axial vector | — | < 2.4E-02 | **Bound only** | — | upper limit: 2.4E-02  (pdg-2026) |
-| decay: tau- --> pi- pi+ pi- nu_tau (ex.K0,omega) | — | 0.08986 ± 0.00051 | **Single source** | PDG |  |
-| decay: tau- --> pi- pi+ pi- pi0 nu_tau | — | 0.04618 ± 0.00054 | **Single source** | PDG |  |
-| decay: tau- --> pi- pi+ pi- pi0 nu_tau (ex.K0) | — | 0.04486 ± 0.00054 | **Single source** | PDG |  |
-| decay: tau- --> pi- pi+ pi- pi0 nu_tau (ex.K0,omega) | — | 0.02740 ± 0.00071 | **Single source** | PDG |  |
-| decay: tau- --> pi- pi0 non-rho(770) nu_tau | — | 0.003 ± 0.0032 | **Single source** | PDG |  |
-| decay: tau- --> pi- pi0 nu_tau | — | 0.25493 ± 0.00089 | **Single source** | PDG |  |
+| decay: tau- --> (5pi)- nu_tau | — | 0.00784 ± 0.00053 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> (Kbar^*(892) pi)- nu_tau --> pi- Kbar0 pi0 nu_tau | — | 0.00102 ± 0.00037 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> 2h- h+ omega nu_tau | — | 0.00012 ± 2.2e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> 2pi- pi+ 3pi0 nu_tau (ex.K0) | — | 0.000194 ± 3e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> 2pi- pi+ 3pi0 nu_tau (ex.K0, eta, f_1(1285)) | — | 0.000169 ± 4.4e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> 2pi- pi+ 3pi0 nu_tau (ex.K0, eta, omega, f_1(1285)) | — | 0.000014 ± 2.7e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> 2pi- pi+ omega nu_tau (ex.K0) | — | 0.0000843 ± 6.2e-06 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> 3h- 2h+ 2pi0 nu_tau | — | < 3.4E-06 | **Bound only** (Unknown) | — | upper limit: 3.4E-06  (pdg-2026) |
+| decay: tau- --> 3h- 2h+ >=0 neutrals nu_tau (ex. K0S --> pi- pi+)(``5-prong'') | — | 0.000994 ± 3.7e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> 3h- 2h+ nu_tau (ex.K0) | — | 0.000829 ± 3.1e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> 3h- 2h+ pi0 nu_tau (ex.K0) | — | 0.000165 ± 1.1e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> 3pi- 2pi+ nu_tau (ex.K0, omega) | — | 0.000827 ± 3.1e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> 3pi- 2pi+ nu_tau (ex.K0, omega, f_1(1285)) | — | 0.000775 ± 3e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> 3pi- 2pi+ pi0 nu_tau (ex.K0) | — | 0.000164 ± 1.1e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> 3pi- 2pi+ pi0 nu_tau (ex.K0, eta, f_1(1285)) | — | 0.000111 ± 9.8e-06 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> 3pi- 2pi+ pi0 nu_tau (ex.K0, eta, omega, f_1(1285)) | — | 0.0000377 ± 8.7e-06 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> 4h- 3h+ >=0 neutrals nu_tau (``7-prong'') | — | < 3.0E-07 | **Bound only** (Unknown) | — | upper limit: 3.0E-07  (pdg-2026) |
+| decay: tau- --> 4h- 3h+ nu_tau | — | < 4.3E-07 | **Bound only** (Unknown) | — | upper limit: 4.3E-07  (pdg-2026) |
+| decay: tau- --> 4h- 3h+ pi0 nu_tau | — | < 2.5E-07 | **Bound only** (Unknown) | — | upper limit: 2.5E-07  (pdg-2026) |
+| decay: tau- --> K+ 3pi- pi+ nu_tau | — | < 5.0E-06 | **Bound only** (Unknown) | — | upper limit: 5.0E-06  (pdg-2026) |
+| decay: tau- --> K+ 3pi- pi+ pi0 nu_tau | — | < 8E-07 | **Bound only** (Unknown) | — | upper limit: 8E-07  (pdg-2026) |
+| decay: tau- --> K+ K- 2pi- pi+ nu_tau | — | < 4.5E-07 | **Bound only** (Unknown) | — | upper limit: 4.5E-07  (pdg-2026) |
+| decay: tau- --> K- 2pi- 2pi+ nu_tau (ex.K0) | — | 0.0000006 ± 1.2e-06 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K- 2pi- 2pi+ pi0 nu_tau (ex.K0) | — | 0.00000111 ± 5.7e-07 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K- 2pi0 nu_tau (ex.K0) | — | 0.00065 ± 0.00022 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K- 3pi0 nu_tau (ex.K0, eta) | — | 0.00048 ± 0.00021 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K- >=0pi0 >=0K0 >=0gamma nu_tau | — | 0.01552 ± 0.00029 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K- >=1 (pi0 or K0 or gamma) nu_tau | — | 0.00859 ± 0.00028 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K- K+ K- nu_tau | — | 0.0000217 ± 8e-06 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K- K+ K- nu_tau (ex. phi) | — | < 2.5E-06 | **Bound only** (Unknown) | — | upper limit: 2.5E-06  (pdg-2026) |
+| decay: tau- --> K- K+ K- pi0 nu_tau | — | < 4.8E-06 | **Bound only** (Unknown) | — | upper limit: 4.8E-06  (pdg-2026) |
+| decay: tau- --> K- K+ pi- >=0 neut. nu_tau | — | 0.001496 ± 3.3e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K- K+ pi- nu_tau | — | 0.001435 ± 2.7e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K- K+ pi- pi0 nu_tau | — | 0.000061 ± 1.8e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K- K0 >=0pi0 nu_tau | — | 0.002986 ± 7.3e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K- K0 nu_tau | — | 0.001486 ± 3.4e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K- K0 pi0 nu_tau | — | 0.001500 ± 7e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K- K0 pi0 pi0 nu_tau | — | < 1.6E-04 | **Bound only** (Unknown) | — | upper limit: 1.6E-04  (pdg-2026) |
+| decay: tau- --> K- K0S K0S nu_tau | — | < 6.3E-07 | **Bound only** (Unknown) | — | upper limit: 6.3E-07  (pdg-2026) |
+| decay: tau- --> K- K0S K0S pi0 nu_tau | — | < 4.0E-07 | **Bound only** (Unknown) | — | upper limit: 4.0E-07  (pdg-2026) |
+| decay: tau- --> K- h+ h- >=0 neutrals nu_tau | — | 0.00629 ± 0.00014 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K- h+ pi- nu_tau (ex.K0) | — | 0.004368 ± 7.3e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K- h+ pi- pi0 nu_tau (ex.K0) | — | 0.00086 ± 0.00012 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K- nu_tau | — | 0.006965 ± 9.6e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K- omega nu_tau | — | 0.000410 ± 9.2e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K- pi+ K- >=0 neut. nu_tau | — | < 9E-04 | **Bound only** (Unknown) | — | upper limit: 9E-04  (pdg-2026) |
+| decay: tau- --> K- pi+ pi- >=0 neutrals nu_tau | — | 0.00477 ± 0.00014 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K- pi+ pi- >=0pi0 nu_tau (ex.K0) | — | 0.00373 ± 0.00013 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K- pi+ pi- nu_tau | — | 0.003447 ± 6.9e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K- pi+ pi- nu_tau (ex.K0) | — | 0.002933 ± 6.8e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K- pi+ pi- nu_tau (ex.K0,omega) | — | 0.002927 ± 6.8e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K- pi+ pi- pi0 nu_tau | — | 0.00131 ± 0.00012 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K- pi+ pi- pi0 nu_tau (ex.K0) | — | 0.00080 ± 0.00012 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K- pi+ pi- pi0 nu_tau (ex.K0,eta) | — | 0.00076 ± 0.00012 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K- pi+ pi- pi0 nu_tau (ex.K0,omega) | — | 0.00037 ± 9.4e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K- pi+ pi- pi0 nu_tau (ex.K0,omega,eta) | — | 0.00039 ± 0.00014 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K- pi0 nu_tau | — | 0.00433 ± 0.00015 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K- rho0 nu_tau --> K- pi+ pi- nu_tau | — | 0.00141 ± 0.00051 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K0 h+ h- h- >=0 neutrals nu_tau | — | < 1.7E-03 | **Bound only** (Unknown) | — | upper limit: 1.7E-03  (pdg-2026) |
+| decay: tau- --> K0 h+ h- h- nu_tau | — | 0.00025 ± 0.0002 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K0S (particles)- nu_tau | — | 0.00943 ± 0.00028 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K^*()- K0 pi0 nu_tau --> pi- K0S K0S pi0 nu_tau | — | 1.08e-05 ± 2.1e-06 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K^*(1410)- nu_tau | — | 0.0015 ± 0.0014 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K^*(892)- >=0 neutrals >=0K(L)0 nu_tau | — | 0.0142 ± 0.0018 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K^*(892)- nu_tau | — | 0.01204 ± 0.00067 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K^*(892)- nu_tau --> pi- Kbar0 nu_tau | — | 0.00782 ± 0.00026 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K^*(892)0 K- >=0 neutrals nu_tau | — | 0.0032 ± 0.0014 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K^*(892)0 K- nu_tau | — | 0.00208 ± 0.00038 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K_0^*(1430)- nu_tau | — | < 5E-04 | **Bound only** (Unknown) | — | upper limit: 5E-04  (pdg-2026) |
+| decay: tau- --> K_1(1270)- nu_tau | — | 0.0047 ± 0.0011 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K_1(1400)- nu_tau | — | 0.0017 ± 0.0027 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> K_2^*(1430)- nu_tau | — | < 3E-03 | **Bound only** (Unknown) | — | upper limit: 3E-03  (pdg-2026) |
+| decay: tau- --> Kbar0 rho- nu_tau | — | 0.00216 ± 0.00049 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> Kbar^*(892)0 pi- >=0 neutrals nu_tau | — | 0.0038 ± 0.0017 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> Kbar^*(892)0 pi- nu_tau | — | 0.00218 ± 0.00051 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> Lambda pi- | — | < 4.7E-08 | **Bound only** (Unknown) | — | upper limit: 4.7E-08  (pdg-2026) |
+| decay: tau- --> Lambdabar pi- | — | < 4.3E-08 | **Bound only** (Unknown) | — | upper limit: 4.3E-08  (pdg-2026) |
+| decay: tau- --> X- (S=-1) nu_tau | — | 0.02920 ± 0.00044 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> a_1(1260) nu_tau --> pi- gamma nu_tau | — | 0.00040 ± 0.00015 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> e+ K- K- | — | < 3.3E-08 | **Bound only** (Unknown) | — | upper limit: 3.3E-08  (pdg-2026) |
+| decay: tau- --> e+ mu- mu- | — | < 1.3E-08 | **Bound only** (Unknown) | — | upper limit: 1.3E-08  (pdg-2026) |
+| decay: tau- --> e+ pi- K- | — | < 3.2E-08 | **Bound only** (Unknown) | — | upper limit: 3.2E-08  (pdg-2026) |
+| decay: tau- --> e+ pi- pi- | — | < 2.0E-08 | **Bound only** (Unknown) | — | upper limit: 2.0E-08  (pdg-2026) |
+| decay: tau- --> e- K+ K- | — | < 3.4E-08 | **Bound only** (Unknown) | — | upper limit: 3.4E-08  (pdg-2026) |
+| decay: tau- --> e- K0S | — | < 8E-09 | **Bound only** (Unknown) | — | upper limit: 8E-09  (pdg-2026) |
+| decay: tau- --> e- K0S K0S | — | < 7.1E-08 | **Bound only** (Unknown) | — | upper limit: 7.1E-08  (pdg-2026) |
+| decay: tau- --> e- K^*(892)0 | — | < 1.9E-08 | **Bound only** (Unknown) | — | upper limit: 1.9E-08  (pdg-2026) |
+| decay: tau- --> e- Kbar^*(892)0 | — | < 1.7E-08 | **Bound only** (Unknown) | — | upper limit: 1.7E-08  (pdg-2026) |
+| decay: tau- --> e- e+ e- | — | < 2.5E-08 | **Bound only** (Unknown) | — | upper limit: 2.5E-08  (pdg-2026) |
+| decay: tau- --> e- e- e+ nubar_e nu_tau | — | 2.8e-05 ± 1.5e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> e- eta | — | < 9.2E-08 | **Bound only** (Unknown) | — | upper limit: 9.2E-08  (pdg-2026) |
+| decay: tau- --> e- eta eta | — | < 3.5E-05 | **Bound only** (Unknown) | — | upper limit: 3.5E-05  (pdg-2026) |
+| decay: tau- --> e- eta^'(958) | — | < 1.6E-07 | **Bound only** (Unknown) | — | upper limit: 1.6E-07  (pdg-2026) |
+| decay: tau- --> e- f_0(980) --> e- pi+ pi- | — | < 3.2E-08 | **Bound only** (Unknown) | — | upper limit: 3.2E-08  (pdg-2026) |
+| decay: tau- --> e- gamma | — | < 3.3E-08 | **Bound only** (Unknown) | — | upper limit: 3.3E-08  (pdg-2026) |
+| decay: tau- --> e- gamma gamma | — | < 2.5E-04 | **Bound only** (Unknown) | — | upper limit: 2.5E-04  (pdg-2026) |
+| decay: tau- --> e- light boson | — | < 4.5E-04 | **Bound only** (Unknown) | — | upper limit: 4.5E-04  (pdg-2026) |
+| decay: tau- --> e- mu+ mu- | — | < 2.4E-08 | **Bound only** (Unknown) | — | upper limit: 2.4E-08  (pdg-2026) |
+| decay: tau- --> e- nubar_e nu_tau | — | 0.17847 ± 0.00037 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> e- nubar_e nu_tau gamma | — | 0.01829 ± 0.00046 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> e- omega | — | < 2.4E-08 | **Bound only** (Unknown) | — | upper limit: 2.4E-08  (pdg-2026) |
+| decay: tau- --> e- phi | — | < 2.0E-08 | **Bound only** (Unknown) | — | upper limit: 2.0E-08  (pdg-2026) |
+| decay: tau- --> e- pi+ K- | — | < 3.7E-08 | **Bound only** (Unknown) | — | upper limit: 3.7E-08  (pdg-2026) |
+| decay: tau- --> e- pi+ pi- | — | < 2.3E-08 | **Bound only** (Unknown) | — | upper limit: 2.3E-08  (pdg-2026) |
+| decay: tau- --> e- pi- K+ | — | < 3.1E-08 | **Bound only** (Unknown) | — | upper limit: 3.1E-08  (pdg-2026) |
+| decay: tau- --> e- pi0 | — | < 8.0E-08 | **Bound only** (Unknown) | — | upper limit: 8.0E-08  (pdg-2026) |
+| decay: tau- --> e- pi0 eta | — | < 2.4E-05 | **Bound only** (Unknown) | — | upper limit: 2.4E-05  (pdg-2026) |
+| decay: tau- --> e- pi0 pi0 | — | < 6.5E-06 | **Bound only** (Unknown) | — | upper limit: 6.5E-06  (pdg-2026) |
+| decay: tau- --> e- rho0 | — | < 2.2E-08 | **Bound only** (Unknown) | — | upper limit: 2.2E-08  (pdg-2026) |
+| decay: tau- --> eta K- K0 nu_tau | — | < 9.0E-06 | **Bound only** (Unknown) | — | upper limit: 9.0E-06  (pdg-2026) |
+| decay: tau- --> eta K- nu_tau | — | 0.0001547 ± 8e-06 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> eta K- pi0 (non-K^*(892)) nu_tau | — | < 3.5E-05 | **Bound only** (Unknown) | — | upper limit: 3.5E-05  (pdg-2026) |
+| decay: tau- --> eta K- pi0 nu_tau | — | 0.000048 ± 1.2e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> eta K^*(892)- nu_tau | — | 0.000138 ± 1.5e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> eta Kbar0 pi- nu_tau | — | 0.000094 ± 1.5e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> eta Kbar0 pi- pi0 nu_tau | — | < 5.0E-05 | **Bound only** (Unknown) | — | upper limit: 5.0E-05  (pdg-2026) |
+| decay: tau- --> eta a_1(1260)- nu_tau --> eta pi- rho0 nu_tau | — | < 3.9E-04 | **Bound only** (Unknown) | — | upper limit: 3.9E-04  (pdg-2026) |
+| decay: tau- --> eta eta K- nu_tau | — | < 3.0E-06 | **Bound only** (Unknown) | — | upper limit: 3.0E-06  (pdg-2026) |
+| decay: tau- --> eta eta pi- nu_tau | — | < 7.4E-06 | **Bound only** (Unknown) | — | upper limit: 7.4E-06  (pdg-2026) |
+| decay: tau- --> eta eta pi- pi0 nu_tau | — | < 2.0E-04 | **Bound only** (Unknown) | — | upper limit: 2.0E-04  (pdg-2026) |
+| decay: tau- --> eta pi+ pi- pi- >=0 neutrals nu_tau | — | < 3E-03 | **Bound only** (Unknown) | — | upper limit: 3E-03  (pdg-2026) |
+| decay: tau- --> eta pi- nu_tau | — | < 9.9E-05 | **Bound only** (Unknown) | — | upper limit: 9.9E-05  (pdg-2026) |
+| decay: tau- --> eta pi- pi+ pi- nu_tau (ex.K0) | — | 0.000220 ± 1.3e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> eta pi- pi+ pi- nu_tau (ex.K0,f_1(1285)) | — | 0.000099 ± 1.6e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> eta pi- pi0 nu_tau | — | 0.001389 ± 7.2e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> eta pi- pi0 pi0 nu_tau | — | 0.000194 ± 3.8e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> eta^'(958) K- nu_tau | — | < 2.4E-06 | **Bound only** (Unknown) | — | upper limit: 2.4E-06  (pdg-2026) |
+| decay: tau- --> eta^'(958) pi- nu_tau | — | < 4.0E-06 | **Bound only** (Unknown) | — | upper limit: 4.0E-06  (pdg-2026) |
+| decay: tau- --> eta^'(958) pi- pi0 nu_tau | — | < 1.2E-05 | **Bound only** (Unknown) | — | upper limit: 1.2E-05  (pdg-2026) |
+| decay: tau- --> f_1(1285) pi- nu_tau | — | 0.000386 ± 4.8e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> f_1(1285) pi- nu_tau --> 3pi- 2pi+ nu_tau | — | 0.0000524 ± 4.4e-06 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> f_1(1285) pi- nu_tau --> eta pi- pi+ pi- nu_tau | — | 0.0001179 ± 7.5e-06 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> f_1(1285) pi- nu_tau --> pi- K0S K0S pi0 nu_tau | — | 0.0000068 ± 1.5e-06 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> f_1(1420) pi- nu_tau --> pi- K0S K0S pi0 nu_tau | — | 2.4e-06 ± 7.8e-07 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- 2omega nu_tau | — | < 5.4E-07 | **Bound only** (Unknown) | — | upper limit: 5.4E-07  (pdg-2026) |
+| decay: tau- --> h- 2pi0 nu_tau | — | 0.09475 ± 0.00097 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- 2pi0 nu_tau (ex.K0) | — | 0.09324 ± 0.00097 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- 3pi0 nu_tau | — | 0.01178 ± 0.00072 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- 4pi0 nu_tau (ex.K0) | — | 0.00159 ± 0.00039 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- 4pi0 nu_tau (ex.K0,eta) | — | 0.00112 ± 0.00039 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- >= 1pi0 nu_tau (ex.K0) | — | 0.36505 ± 0.00088 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- >= 2pi0 nu_tau | — | 0.10814 ± 0.00092 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- >= 3pi0 nu_tau | — | 0.01340 ± 0.00065 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- >= 3pi0 nu_tau (ex. K0) | — | 0.01255 ± 0.00065 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- >=0K(L)0 nu_tau | — | 0.12029 ± 0.00053 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- >=1 neutrals nu_tau | — | 0.37004 ± 0.00088 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- Kbar0 nu_tau | — | 0.00987 ± 0.00014 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- Kbar0 pi0 nu_tau | — | 0.00532 ± 0.00013 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- h- h+ 2pi0 nu_tau | — | 0.00505 ± 0.00031 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- h- h+ 2pi0 nu_tau (ex.K0) | — | 0.00495 ± 0.00031 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- h- h+ 2pi0 nu_tau (ex.K0,omega,eta) | — | 0.00098 ± 0.00036 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- h- h+ 3pi0 nu_tau | — | 0.000213 ± 3e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- h- h+ >= 2pi0 nu_tau (ex. K0) | — | 0.00517 ± 0.00031 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- h- h+ >=0 neutrals >=0K(L)0 nu_tau | — | 0.15204 ± 0.0006 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- h- h+ >=0 neutrals nu_tau (ex. K0S --> pi+ pi-)(``3-prong'') | — | 0.14551 ± 0.00057 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- h- h+ >=1 neutrals nu_tau | — | 0.05293 ± 0.00052 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- h- h+ >=1 pi0 nu_tau (ex. K0) | — | 0.05088 ± 0.00052 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- h- h+ nu_tau | — | 0.09796 ± 0.00053 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- h- h+ nu_tau (ex.K0) | — | 0.09455 ± 0.00053 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- h- h+ nu_tau (ex.K0,omega) | — | 0.09424 ± 0.00053 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- h- h+ pi0 nu_tau | — | 0.04755 ± 0.00054 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- h- h+ pi0 nu_tau (ex. K0, omega) | — | 0.02789 ± 0.0007 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- h- h+ pi0 nu_tau (ex.K0) | — | 0.04571 ± 0.00054 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- nu_tau | — | 0.11512 ± 0.00053 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- omega 2pi0 nu_tau | — | 0.00014 ± 5e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- omega >=0 neutrals nu_tau | — | 0.02399 ± 0.00075 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- omega nu_tau | — | 0.01990 ± 0.00064 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- omega pi0 nu_tau | — | 0.00409 ± 0.00042 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> h- pi0 nu_tau | — | 0.25926 ± 0.00089 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> mu+ K- K- | — | < 4.7E-08 | **Bound only** (Unknown) | — | upper limit: 4.7E-08  (pdg-2026) |
+| decay: tau- --> mu+ e- e- | — | < 1.5E-08 | **Bound only** (Unknown) | — | upper limit: 1.5E-08  (pdg-2026) |
+| decay: tau- --> mu+ pi- K- | — | < 4.8E-08 | **Bound only** (Unknown) | — | upper limit: 4.8E-08  (pdg-2026) |
+| decay: tau- --> mu+ pi- pi- | — | < 3.9E-08 | **Bound only** (Unknown) | — | upper limit: 3.9E-08  (pdg-2026) |
+| decay: tau- --> mu- K+ K- | — | < 4.4E-08 | **Bound only** (Unknown) | — | upper limit: 4.4E-08  (pdg-2026) |
+| decay: tau- --> mu- K0S | — | < 1.2E-08 | **Bound only** (Unknown) | — | upper limit: 1.2E-08  (pdg-2026) |
+| decay: tau- --> mu- K0S K0S | — | < 8.0E-08 | **Bound only** (Unknown) | — | upper limit: 8.0E-08  (pdg-2026) |
+| decay: tau- --> mu- K^*(892)0 | — | < 2.9E-08 | **Bound only** (Unknown) | — | upper limit: 2.9E-08  (pdg-2026) |
+| decay: tau- --> mu- Kbar^*(892)0 | — | < 4.3E-08 | **Bound only** (Unknown) | — | upper limit: 4.3E-08  (pdg-2026) |
+| decay: tau- --> mu- e+ e- | — | < 1.6E-08 | **Bound only** (Unknown) | — | upper limit: 1.6E-08  (pdg-2026) |
+| decay: tau- --> mu- e- e+ nubar_mu nu_tau | — | < 3.2E-05 | **Bound only** (Unknown) | — | upper limit: 3.2E-05  (pdg-2026) |
+| decay: tau- --> mu- eta | — | < 6.5E-08 | **Bound only** (Unknown) | — | upper limit: 6.5E-08  (pdg-2026) |
+| decay: tau- --> mu- eta eta | — | < 6.0E-05 | **Bound only** (Unknown) | — | upper limit: 6.0E-05  (pdg-2026) |
+| decay: tau- --> mu- eta^'(958) | — | < 1.3E-07 | **Bound only** (Unknown) | — | upper limit: 1.3E-07  (pdg-2026) |
+| decay: tau- --> mu- f_0(980) --> mu- pi+ pi- | — | < 3.4E-08 | **Bound only** (Unknown) | — | upper limit: 3.4E-08  (pdg-2026) |
+| decay: tau- --> mu- gamma | — | < 4.2E-08 | **Bound only** (Unknown) | — | upper limit: 4.2E-08  (pdg-2026) |
+| decay: tau- --> mu- gamma gamma | — | < 5.8E-04 | **Bound only** (Unknown) | — | upper limit: 5.8E-04  (pdg-2026) |
+| decay: tau- --> mu- light boson | — | < 2.8E-04 | **Bound only** (Unknown) | — | upper limit: 2.8E-04  (pdg-2026) |
+| decay: tau- --> mu- mu+ mu- | — | < 1.9E-08 | **Bound only** (Unknown) | — | upper limit: 1.9E-08  (pdg-2026) |
+| decay: tau- --> mu- nubar_mu nu_tau | — | 0.17366 ± 0.00036 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> mu- nubar_mu nu_tau gamma | — | 0.003668 ± 8.4e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> mu- omega | — | < 3.9E-08 | **Bound only** (Unknown) | — | upper limit: 3.9E-08  (pdg-2026) |
+| decay: tau- --> mu- phi | — | < 2.3E-08 | **Bound only** (Unknown) | — | upper limit: 2.3E-08  (pdg-2026) |
+| decay: tau- --> mu- pi+ K- | — | < 8.6E-08 | **Bound only** (Unknown) | — | upper limit: 8.6E-08  (pdg-2026) |
+| decay: tau- --> mu- pi+ pi- | — | < 2.1E-08 | **Bound only** (Unknown) | — | upper limit: 2.1E-08  (pdg-2026) |
+| decay: tau- --> mu- pi- K+ | — | < 4.5E-08 | **Bound only** (Unknown) | — | upper limit: 4.5E-08  (pdg-2026) |
+| decay: tau- --> mu- pi0 | — | < 1.1E-07 | **Bound only** (Unknown) | — | upper limit: 1.1E-07  (pdg-2026) |
+| decay: tau- --> mu- pi0 eta | — | < 2.2E-05 | **Bound only** (Unknown) | — | upper limit: 2.2E-05  (pdg-2026) |
+| decay: tau- --> mu- pi0 pi0 | — | < 1.4E-05 | **Bound only** (Unknown) | — | upper limit: 1.4E-05  (pdg-2026) |
+| decay: tau- --> mu- rho0 | — | < 1.7E-08 | **Bound only** (Unknown) | — | upper limit: 1.7E-08  (pdg-2026) |
+| decay: tau- --> p e- e- | — | < 3.0E-08 | **Bound only** (Unknown) | — | upper limit: 3.0E-08  (pdg-2026) |
+| decay: tau- --> p mu- mu- | — | < 4.0E-08 | **Bound only** (Unknown) | — | upper limit: 4.0E-08  (pdg-2026) |
+| decay: tau- --> particle->=0 neutrals >=0K(L)0 nu_tau | — | 0.84577 ± 0.00063 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> particle->=0 neutrals >=0K0 nu_tau (``1-prong'') | — | 0.85236 ± 0.00062 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> pbar 2pi0 | — | < 3.3E-05 | **Bound only** (Unknown) | — | upper limit: 3.3E-05  (pdg-2026) |
+| decay: tau- --> pbar e+ e- | — | < 3.0E-08 | **Bound only** (Unknown) | — | upper limit: 3.0E-08  (pdg-2026) |
+| decay: tau- --> pbar e+ mu- | — | < 2.0E-08 | **Bound only** (Unknown) | — | upper limit: 2.0E-08  (pdg-2026) |
+| decay: tau- --> pbar e- mu+ | — | < 1.8E-08 | **Bound only** (Unknown) | — | upper limit: 1.8E-08  (pdg-2026) |
+| decay: tau- --> pbar eta | — | < 8.9E-06 | **Bound only** (Unknown) | — | upper limit: 8.9E-06  (pdg-2026) |
+| decay: tau- --> pbar gamma | — | < 3.5E-06 | **Bound only** (Unknown) | — | upper limit: 3.5E-06  (pdg-2026) |
+| decay: tau- --> pbar mu+ mu- | — | < 1.8E-08 | **Bound only** (Unknown) | — | upper limit: 1.8E-08  (pdg-2026) |
+| decay: tau- --> pbar pi0 | — | < 1.5E-05 | **Bound only** (Unknown) | — | upper limit: 1.5E-05  (pdg-2026) |
+| decay: tau- --> pbar pi0 eta | — | < 2.7E-05 | **Bound only** (Unknown) | — | upper limit: 2.7E-05  (pdg-2026) |
+| decay: tau- --> phi K- nu_tau | — | 0.000044 ± 1.6e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> phi pi- nu_tau | — | 3.42e-05 ± 6e-06 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> pi(1300)- nu_tau --> ((pi pi)(S-wave) pi)- nu_tau --> (3pi)- nu_tau | — | < 1.9E-04 | **Bound only** (Unknown) | — | upper limit: 1.9E-04  (pdg-2026) |
+| decay: tau- --> pi(1300)- nu_tau --> (rho pi)- nu_tau --> (3pi)- nu_tau | — | < 1.0E-04 | **Bound only** (Unknown) | — | upper limit: 1.0E-04  (pdg-2026) |
+| decay: tau- --> pi- 2pi0 nu_tau (ex.K0) | — | 0.09259 ± 0.00096 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> pi- 2pi0 nu_tau (ex.K0), scalar | — | < 9E-03 | **Bound only** (Unknown) | — | upper limit: 9E-03  (pdg-2026) |
+| decay: tau- --> pi- 2pi0 nu_tau (ex.K0), vector | — | < 7E-03 | **Bound only** (Unknown) | — | upper limit: 7E-03  (pdg-2026) |
+| decay: tau- --> pi- 3pi0 nu_tau (ex.K0) | — | 0.01044 ± 0.00071 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> pi- K+ pi- >=0 neut. nu_tau | — | < 2.5E-03 | **Bound only** (Unknown) | — | upper limit: 2.5E-03  (pdg-2026) |
+| decay: tau- --> pi- K0 Kbar0 nu_tau | — | 0.00155 ± 0.00024 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> pi- K0 Kbar0 pi0 nu_tau | — | 0.00036 ± 0.00012 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> pi- K0L K0L nu_tau | — | 0.0002349 ± 6.5e-06 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> pi- K0L K0L pi0 nu_tau | — | 0.0000182 ± 2.1e-06 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> pi- K0S K0L nu_tau | — | 0.00108 ± 0.00024 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> pi- K0S K0L pi0 nu_tau | — | 0.00032 ± 0.00012 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> pi- K0S K0S nu_tau | — | 0.0002349 ± 6.5e-06 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> pi- K0S K0S pi0 nu_tau | — | 0.0000182 ± 2.1e-06 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> pi- Kbar0 (non-K^*(892)-) nu_tau | — | 0.00054 ± 0.00021 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> pi- Kbar0 >=1pi0 nu_tau | — | 0.00408 ± 0.00025 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> pi- Kbar0 nu_tau | — | 0.00838 ± 0.00014 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> pi- Kbar0 pi0 nu_tau | — | 0.00382 ± 0.00013 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> pi- Kbar0 pi0 pi0 nu_tau (ex.K0) | — | 0.00026 ± 0.00023 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> pi- mu- mu+ nu_tau | — | < 1.14E-05 | **Bound only** (Unknown) | — | upper limit: 1.14E-05  (pdg-2026) |
+| decay: tau- --> pi- nu_tau | — | 0.10815 ± 0.00051 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> pi- omega 2pi0 nu_tau | — | 0.000072 ± 1.6e-05 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> pi- omega nu_tau | — | 0.01949 ± 0.00065 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> pi- pi+ pi- nu_tau | — | 0.09306 ± 0.00051 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> pi- pi+ pi- nu_tau (ex.K0) | — | 0.09016 ± 0.00051 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> pi- pi+ pi- nu_tau (ex.K0), non-axial vector | — | < 2.4E-02 | **Bound only** (Unknown) | — | upper limit: 2.4E-02  (pdg-2026) |
+| decay: tau- --> pi- pi+ pi- nu_tau (ex.K0,omega) | — | 0.08986 ± 0.00051 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> pi- pi+ pi- pi0 nu_tau | — | 0.04618 ± 0.00054 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> pi- pi+ pi- pi0 nu_tau (ex.K0) | — | 0.04486 ± 0.00054 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> pi- pi+ pi- pi0 nu_tau (ex.K0,omega) | — | 0.02740 ± 0.00071 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> pi- pi0 non-rho(770) nu_tau | — | 0.003 ± 0.0032 | **Single source** (Observed) | PDG |  |
+| decay: tau- --> pi- pi0 nu_tau | — | 0.25493 ± 0.00089 | **Single source** (Observed) | PDG |  |
 
 ## Sources behind each value
 
@@ -635,6 +635,6 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-465 recorded steps. First: 2026-12-20T00:24:33Z by layer0-builder.
+465 recorded steps. First: 2026-12-20T04:03:26Z by layer0-builder.
 
 - layer0-builder: 465 steps

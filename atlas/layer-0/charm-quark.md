@@ -19,19 +19,19 @@ Nothing missing.
 
 ## Properties
 
-Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known.
+Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
 
 ### Core and measured properties
 
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
-| electric_charge | — | 2/3 e | **Single source** | PDG |  |
-| mass | c-QUARK MASS | 1272.9 ± 4.5 MeV | **Verified** | experiment:BaBar, experiment:NOMD, paper:ALEXANDROU 2021 , paper:ALLISON 2008 , paper:BAZAVOV 2018 , paper:BLOSSIER 2010 , paper:CARRASCO 2014 , paper:CHAKRABORTY 2015  (+6 more) |  |
-| mass | unspecified mass definition (Wikidata) | 1273 ± 4.6 MeV | **Single source** | cited: https://pdglive.lbl.gov/DataBlock.action?node=Q004M |  |
-| mass(b)-mass(c) QUARK MASS DIFFERENCE | — | 3.45 ± 0.05 GeV | **Verified** | PDG, experiment:BaBar, experiment:DELPHI |  |
-| mass(b)/mass(c) MASS RATIO | — | 4.578 ± 0.008 | **Verified** | paper:BAZAVOV 2018 , paper:CHAKRABORTY 2015 , paper:HATTON 2021  |  |
-| mass(c)/mass(s) MASS RATIO | — | 11.783 ± 0.025 | **Verified** | paper:ALEXANDROU 2021 , paper:BAZAVOV 2014A, paper:BAZAVOV 2018 , paper:BLOSSIER 2010 , paper:CARRASCO 2014 , paper:CHAKRABORTY 2015 , paper:DAVIES 2010 , paper:DURR 2012  |  |
-| spin | — | 1/2 hbar | **Single source** | PDG |  |
+| electric_charge | — | 2/3 e | **Single source** (Observed) | PDG |  |
+| mass | c-QUARK MASS | 1272.9 ± 4.5 MeV | **Verified** (Established) | experiment:BaBar, experiment:NOMD, paper:ALEXANDROU 2021 , paper:ALLISON 2008 , paper:BAZAVOV 2018 , paper:BLOSSIER 2010 , paper:CARRASCO 2014 , paper:CHAKRABORTY 2015  (+6 more) |  |
+| mass | unspecified mass definition (Wikidata) | 1273 ± 4.6 MeV | **Single source** (Observed) | cited: https://pdglive.lbl.gov/DataBlock.action?node=Q004M |  |
+| mass(b)-mass(c) QUARK MASS DIFFERENCE | — | 3.45 ± 0.05 GeV | **Verified** (Established) | PDG, experiment:BaBar, experiment:DELPHI |  |
+| mass(b)/mass(c) MASS RATIO | — | 4.578 ± 0.008 | **Verified** (Established) | paper:BAZAVOV 2018 , paper:CHAKRABORTY 2015 , paper:HATTON 2021  |  |
+| mass(c)/mass(s) MASS RATIO | — | 11.783 ± 0.025 | **Verified** (Established) | paper:ALEXANDROU 2021 , paper:BAZAVOV 2014A, paper:BAZAVOV 2018 , paper:BLOSSIER 2010 , paper:CARRASCO 2014 , paper:CHAKRABORTY 2015 , paper:DAVIES 2010 , paper:DURR 2012  |  |
+| spin | — | 1/2 hbar | **Single source** (Observed) | PDG |  |
 
 ## Sources behind each value
 
@@ -92,6 +92,6 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-71 recorded steps. First: 2026-12-20T00:24:33Z by layer0-builder.
+71 recorded steps. First: 2026-12-20T04:03:26Z by layer0-builder.
 
 - layer0-builder: 71 steps

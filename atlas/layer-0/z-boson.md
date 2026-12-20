@@ -19,160 +19,160 @@ Nothing missing.
 
 ## Properties
 
-Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known.
+Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
 
 ### Core and measured properties
 
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
-| <N((Sigma+ + Sigma- + Sigma0)/3)> | — | 0.084 ± 0.0094 | **Single source** | experiment:OPAL |  |
-| <N(B*)> | — | 0.28 ± 0.032 | **Single source** | experiment:DELPHI |  |
-| <N(D*(2010)+-)> | — | 0.1833 ± 0.0081 | **Verified** | experiment:ALEPH, experiment:DELPHI, experiment:OPAL |  |
-| <N(D+-)> | — | 0.17 ± 0.017 | **Verified** | experiment:ALEPH, experiment:DELPHI, experiment:OPAL |  |
-| <N(D0)> | — | 0.462 ± 0.026 | **Verified** | experiment:ALEPH, experiment:DELPHI, experiment:OPAL |  |
-| <N(D_s+-)> | — | 0.131 ± 0.021 | **Single source** | experiment:OPAL |  |
-| <N(Delta(1232)++)> | — | 0.079 ± 0.014 | **Partly verified** | experiment:DELPHI, experiment:OPAL |  |
-| <N(J/psi(1S))> | — | 0.0056 ± 0.0005 | **Single source** | experiment:OPAL |  |
-| <N(K*(892)+-)> | — | 0.715 ± 0.052 | **Partly verified** | experiment:DELPHI, experiment:OPAL |  |
-| <N(K*(892)0)> | — | 0.739 ± 0.022 | **Verified** | experiment:ALEPH, experiment:DELPHI, experiment:OPAL, experiment:SLD |  |
-| <N(K+-)> | — | 2.238 ± 0.044 | **Verified** | experiment:ALEPH, experiment:DELPHI, experiment:OPAL, experiment:SLD |  |
-| <N(K0)> | — | 2.039 ± 0.025 | **Verified** | experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:SLD |  |
-| <N(K_2*(1430))> | — | 0.073 ± 0.023 | **Partly verified** | experiment:DELPHI, experiment:OPAL |  |
-| <N(Lambda(1520))> | — | 0.0224 ± 0.0027 | **Partly verified** | experiment:DELPHI, experiment:OPAL |  |
-| <N(Lambda)> | — | 0.404 ± 0.0073 | **Verified** | experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:SLD |  |
-| <N(Lambda_c+)> | — | 0.078 ± 0.017 | **Single source** | experiment:OPAL |  |
-| <N(Omega-)> | — | 0.00164 ± 0.00028 | **Partly verified** | experiment:DELPHI, experiment:OPAL |  |
-| <N(Sigma(1385)+ + Sigma(1385)-)> | — | 0.0479 ± 0.0029 | **Partly verified** | experiment:DELPHI, experiment:OPAL |  |
-| <N(Sigma(1385)+)> | — | 0.0239 ± 0.0015 | **Single source** | experiment:OPAL |  |
-| <N(Sigma(1385)-)> | — | 0.024 ± 0.0017 | **Single source** | experiment:OPAL |  |
-| <N(Sigma+ + Sigma-)> | — | 0.181 ± 0.018 | **Partly verified** | experiment:DELPHI, experiment:OPAL |  |
-| <N(Sigma+)> | — | 0.107 ± 0.01 | **Partly verified** | experiment:L3, experiment:OPAL |  |
-| <N(Sigma-)> | — | 0.0819 ± 0.0074 | **Partly verified** | experiment:DELPHI, experiment:OPAL |  |
-| <N(Sigma0)> | — | 0.0762 ± 0.0097 | **Verified** | experiment:DELPHI, experiment:L3, experiment:OPAL |  |
-| <N(Xi(1530)0)> | — | 0.0068 ± 0.00064 | **Partly verified** | experiment:DELPHI, experiment:OPAL |  |
-| <N(Xi-)> | — | 0.02576 ± 0.00092 | **Partly verified** | experiment:DELPHI, experiment:OPAL |  |
-| <N(a_0(980)+-)> | — | 0.27 ± 0.11 | **Single source** | experiment:OPAL |  |
-| <N(charged)> | — | 20.46 ± 0.11 | **Disputed** | experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:MRK2, experiment:OPAL | DISAGREES: 21.21 (experiment:DELPHI; S044CHG/2026 measurement DLPH ABREU 1999  doi:10.1007/s100529801013) |
-| <N(eta')> | — | 0.14 ± 0.022 | **Verified** | experiment:ALEPH, experiment:L3, experiment:OPAL |  |
-| <N(eta)> | — | 1.014 ± 0.081 | **Verified** | experiment:ALEPH, experiment:L3, experiment:OPAL |  |
-| <N(f_0(980))> | — | 0.147 ± 0.011 | **Partly verified** | experiment:DELPHI, experiment:OPAL |  |
-| <N(f_1(1285))> | — | 0.165 ± 0.051 | **Single source** | experiment:DELPHI |  |
-| <N(f_1(1420))> | — | 0.056 ± 0.012 | **Single source** | experiment:DELPHI |  |
-| <N(f_2'(1525))> | — | 0.012 ± 0.006 | **Single source** | experiment:DELPHI |  |
-| <N(f_2(1270))> | — | 0.155 ± 0.021 | **Partly verified** | experiment:DELPHI, experiment:OPAL |  |
-| <N(gamma)> | — | 21.0 ± 1.2 | **Single source** | experiment:OPAL |  |
-| <N(omega)> | — | 1.025 ± 0.058 | **Verified** | experiment:ALEPH, experiment:L3, experiment:OPAL |  |
-| <N(p)> | — | 1.046 ± 0.026 | **Verified** | experiment:ALEPH, experiment:DELPHI, experiment:OPAL, experiment:SLD |  |
-| <N(phi)> | — | 0.091 ± 0.0036 | **Disputed** | experiment:ALEPH, experiment:DELPHI, experiment:OPAL, experiment:SLD | DISAGREES: 0.122 (experiment:ALEPH; S044PHI/2026 measurement ALEP BUSKULIC 1996H doi:10.1007/BF02907418) |
-| <N(pi+-)> | — | 17.03 ± 0.16 | **Verified** | experiment:ALEPH, experiment:DELPHI, experiment:OPAL, experiment:SLD |  |
-| <N(pi0)> | — | 9.76 ± 0.26 | **Verified** | experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:OPAL |  |
-| <N(psi(2S))> | — | 0.0023 ± 0.0005 | **Single source** | experiment:OPAL |  |
-| <N(rho+-)> | — | 2.57 ± 0.15 | **Partly verified** | experiment:OPAL, paper:BEDDALL 2009  |  |
-| <N(rho0)> | — | 1.19 ± 0.1 | **Partly verified** | experiment:ALEPH, experiment:DELPHI |  |
-| A(FB)**(0,b) CHARGE ASYMMETRY IN e+ e- --> b bbar | — | 9.92 ± 0.16 | **Verified** | experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:OPAL | EXCLUDED BY COMPILER, UNDER INVESTIGATION: -28.0 (experiment:TASS); non-counting source differs: 4.36 (pdg-2026) |
-| A(FB)**(0,c) CHARGE ASYMMETRY IN e+ e- --> c cbar | — | 7.07 ± 0.35 | **Verified** | experiment:ALEPH, experiment:DELPHI, experiment:OPAL | EXCLUDED BY COMPILER, UNDER INVESTIGATION: 14.6 (experiment:OPAL); EXCLUDED BY COMPILER, UNDER INVESTIGATION: -14.9 (experiment:JADE) |
-| A(FB)**(0,lepton) CHARGE ASYMMETRY IN e+ e- --> lepton+ lepton- | — | 1.71 ± 0.1 | **Verified** | experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:OPAL |  |
-| A(FB)**(0,mu) CHARGE ASYMMETRY IN e+ e- --> mu+ mu- | — | 1.69 ± 0.13 | **Verified** | experiment:ALEPH, experiment:AMY, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:TASS, experiment:TOPZ | EXCLUDED BY COMPILER, UNDER INVESTIGATION: 0.05 (experiment:MRK2); EXCLUDED BY COMPILER, UNDER INVESTIGATION: -46.2 (experiment:AMY); non-counting source differs: -62.0 (pdg-2026); non-counting source differs: -56.0 (pdg-2026); non-counting source differs: -7.1 (pdg-2026); non-counting source differs: -16.1 (pdg-2026) |
-| A(FB)**(0,s) CHARGE ASYMMETRY IN e+ e- --> s sbar | — | 9.8 ± 1.1 | **Partly verified** | experiment:DELPHI, experiment:OPAL |  |
-| A(FB)**(0,tau) CHARGE ASYMMETRY IN e+ e- --> tau+ tau- | — | 1.88 ± 0.17 | **Verified** | experiment:ALEPH, experiment:AMY, experiment:CELL, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:TASS, experiment:TOPZ | EXCLUDED BY COMPILER, UNDER INVESTIGATION: -4.2 (experiment:MRK2) |
-| A(FB)**(0,u) CHARGE ASYMMETRY IN e+ e- --> u ubar | — | 4.0 ± 7.3 % | **Single source** | experiment:OPAL |  |
-| A(b) | — | 0.923 ± 0.02 | **Single source** | experiment:SLD |  |
-| A(c) | — | 0.67 ± 0.027 | **Single source** | experiment:SLD |  |
-| A(e) | — | 0.1515 ± 0.0019 | **Verified** | experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:SLD |  |
-| A(mu) | — | 0.142 ± 0.015 | **Partly verified** | experiment:ATLAS, experiment:SLD |  |
-| A(s) | — | 0.895 ± 0.091 | **Single source** | experiment:SLD |  |
-| A(tau) | — | 0.1434 ± 0.0038 | **Verified** | experiment:ALEPH, experiment:CMS, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:SLD |  |
-| A**(0,e)(FB) CHARGE ASYMMETRY IN e+ e- --> e+ e- | — | 1.45 ± 0.25 | **Verified** | experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:OPAL |  |
-| C(TN) | — | 0.08 ± 0.14 | **Single source** | experiment:ALEPH |  |
-| C(TT) | — | 1.01 ± 0.12 | **Partly verified** | experiment:ALEPH, experiment:DELPHI |  |
-| Z HADRONIC POLE CROSS SECTION | — | 41.480 ± 0.033 nb | **Verified** | experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:MRK2, experiment:OPAL, paper:JANOT 2020 , paper:LEP-SLC 2006 , paper:VOUTSINAS 2020  |  |
-| electric_charge | — | 0 e | **Single source** | PDG |  |
-| g(A)**d | — | -0.527 ± 0.043 | **Verified** | experiment:CDF, experiment:D0, experiment:H1, experiment:ZEUS, paper:ABT 2016 , paper:LEP-SLC 2006  |  |
-| g(A)**e | — | -0.50111 ± 0.00035 | **Verified** | experiment:ALEPH, experiment:CDF, experiment:L3, experiment:OPAL, experiment:SLD |  |
-| g(A)**lepton | — | -0.50123 ± 0.00026 | **Verified** | experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:OPAL |  |
-| g(A)**mu | — | -0.5012 ± 0.00054 | **Verified** | experiment:ALEPH, experiment:L3, experiment:OPAL |  |
-| g(A)**tau | — | -0.50204 ± 0.00064 | **Verified** | experiment:ALEPH, experiment:L3, experiment:OPAL |  |
-| g(A)**u | — | 0.519 ± 0.033 | **Verified** | experiment:CDF, experiment:D0, experiment:H1, experiment:ZEUS, paper:ABT 2016 , paper:LEP-SLC 2006  |  |
-| g(V)**d | — | -0.379 ± 0.054 | **Verified** | experiment:CDF, experiment:D0, experiment:H1, experiment:ZEUS, paper:ABT 2016 , paper:LEP-SLC 2006  |  |
-| g(V)**lepton | — | -0.03783 ± 0.00041 | **Verified** | experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:OPAL |  |
-| g(V)**mu | — | -0.0367 ± 0.0023 | **Verified** | experiment:ALEPH, experiment:L3, experiment:OPAL |  |
-| g(V)**tau | — | -0.0366 ± 0.001 | **Verified** | experiment:ALEPH, experiment:L3, experiment:OPAL |  |
-| g(V)**u | — | 0.266 ± 0.034 | **Verified** | experiment:CDF, experiment:D0, experiment:H1, experiment:ZEUS, paper:ABT 2016 , paper:LEP-SLC 2006  |  |
-| g**e(V) | — | -0.03817 ± 0.00047 | **Verified** | experiment:ALEPH, experiment:CDF, experiment:L3, experiment:OPAL, experiment:SLD |  |
-| g**nu_e | — | 0.528 ± 0.085 | **Single source** | experiment:CHM2 |  |
-| g**nu_mathit ell | — | 0.50076 ± 0.00076 | **Single source** | paper:LEP-SLC 2006  |  |
-| g**nu_mu | — | 0.502 ± 0.017 | **Single source** | experiment:CHM2 |  |
-| mass | — | 91187.9 ± 2 MeV | **Verified** | experiment:ALEPH, experiment:CDF, experiment:DELPHI, experiment:H1, experiment:L3, experiment:LHCb, experiment:MRK2, experiment:OPAL (+2 more) | EXCLUDED BY COMPILER, UNDER INVESTIGATION: 91151 (experiment:TOPZ) |
-| sin**2(theta(eff)) | — | 0.23148 ± 0.00012 | **Verified** | experiment:ATLAS, experiment:CDF2, experiment:CMS, experiment:D0, experiment:LHCb, experiment:SLD, paper:LEP-SLC 2006  |  |
-| spin | — | 1 hbar | **Single source** | PDG |  |
-| width | — | 2495.5 ± 2.3 MeV | **Verified** | experiment:ALEPH, experiment:CDF, experiment:DELPHI, experiment:L3, experiment:MRK2, experiment:OPAL, experiment:UA1, experiment:UA2 (+3 more) |  |
+| <N((Sigma+ + Sigma- + Sigma0)/3)> | — | 0.084 ± 0.0094 | **Single source** (Observed) | experiment:OPAL |  |
+| <N(B*)> | — | 0.28 ± 0.032 | **Single source** (Observed) | experiment:DELPHI |  |
+| <N(D*(2010)+-)> | — | 0.1833 ± 0.0081 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:OPAL |  |
+| <N(D+-)> | — | 0.17 ± 0.017 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:OPAL |  |
+| <N(D0)> | — | 0.462 ± 0.026 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:OPAL |  |
+| <N(D_s+-)> | — | 0.131 ± 0.021 | **Single source** (Observed) | experiment:OPAL |  |
+| <N(Delta(1232)++)> | — | 0.079 ± 0.014 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
+| <N(J/psi(1S))> | — | 0.0056 ± 0.0005 | **Single source** (Observed) | experiment:OPAL |  |
+| <N(K*(892)+-)> | — | 0.715 ± 0.052 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
+| <N(K*(892)0)> | — | 0.739 ± 0.022 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:OPAL, experiment:SLD |  |
+| <N(K+-)> | — | 2.238 ± 0.044 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:OPAL, experiment:SLD |  |
+| <N(K0)> | — | 2.039 ± 0.025 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:SLD |  |
+| <N(K_2*(1430))> | — | 0.073 ± 0.023 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
+| <N(Lambda(1520))> | — | 0.0224 ± 0.0027 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
+| <N(Lambda)> | — | 0.404 ± 0.0073 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:SLD |  |
+| <N(Lambda_c+)> | — | 0.078 ± 0.017 | **Single source** (Observed) | experiment:OPAL |  |
+| <N(Omega-)> | — | 0.00164 ± 0.00028 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
+| <N(Sigma(1385)+ + Sigma(1385)-)> | — | 0.0479 ± 0.0029 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
+| <N(Sigma(1385)+)> | — | 0.0239 ± 0.0015 | **Single source** (Observed) | experiment:OPAL |  |
+| <N(Sigma(1385)-)> | — | 0.024 ± 0.0017 | **Single source** (Observed) | experiment:OPAL |  |
+| <N(Sigma+ + Sigma-)> | — | 0.181 ± 0.018 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
+| <N(Sigma+)> | — | 0.107 ± 0.01 | **Partly verified** (Observed) | experiment:L3, experiment:OPAL |  |
+| <N(Sigma-)> | — | 0.0819 ± 0.0074 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
+| <N(Sigma0)> | — | 0.0762 ± 0.0097 | **Verified** (Established) | experiment:DELPHI, experiment:L3, experiment:OPAL |  |
+| <N(Xi(1530)0)> | — | 0.0068 ± 0.00064 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
+| <N(Xi-)> | — | 0.02576 ± 0.00092 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
+| <N(a_0(980)+-)> | — | 0.27 ± 0.11 | **Single source** (Observed) | experiment:OPAL |  |
+| <N(charged)> | — | 20.46 ± 0.11 | **Disputed** (Disputed) | experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:MRK2, experiment:OPAL | DISAGREES: 21.21 (experiment:DELPHI; S044CHG/2026 measurement DLPH ABREU 1999  doi:10.1007/s100529801013) |
+| <N(eta')> | — | 0.14 ± 0.022 | **Verified** (Established) | experiment:ALEPH, experiment:L3, experiment:OPAL |  |
+| <N(eta)> | — | 1.014 ± 0.081 | **Verified** (Established) | experiment:ALEPH, experiment:L3, experiment:OPAL |  |
+| <N(f_0(980))> | — | 0.147 ± 0.011 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
+| <N(f_1(1285))> | — | 0.165 ± 0.051 | **Single source** (Observed) | experiment:DELPHI |  |
+| <N(f_1(1420))> | — | 0.056 ± 0.012 | **Single source** (Observed) | experiment:DELPHI |  |
+| <N(f_2'(1525))> | — | 0.012 ± 0.006 | **Single source** (Observed) | experiment:DELPHI |  |
+| <N(f_2(1270))> | — | 0.155 ± 0.021 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
+| <N(gamma)> | — | 21.0 ± 1.2 | **Single source** (Observed) | experiment:OPAL |  |
+| <N(omega)> | — | 1.025 ± 0.058 | **Verified** (Established) | experiment:ALEPH, experiment:L3, experiment:OPAL |  |
+| <N(p)> | — | 1.046 ± 0.026 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:OPAL, experiment:SLD |  |
+| <N(phi)> | — | 0.091 ± 0.0036 | **Disputed** (Disputed) | experiment:ALEPH, experiment:DELPHI, experiment:OPAL, experiment:SLD | DISAGREES: 0.122 (experiment:ALEPH; S044PHI/2026 measurement ALEP BUSKULIC 1996H doi:10.1007/BF02907418) |
+| <N(pi+-)> | — | 17.03 ± 0.16 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:OPAL, experiment:SLD |  |
+| <N(pi0)> | — | 9.76 ± 0.26 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:OPAL |  |
+| <N(psi(2S))> | — | 0.0023 ± 0.0005 | **Single source** (Observed) | experiment:OPAL |  |
+| <N(rho+-)> | — | 2.57 ± 0.15 | **Partly verified** (Observed) | experiment:OPAL, paper:BEDDALL 2009  |  |
+| <N(rho0)> | — | 1.19 ± 0.1 | **Partly verified** (Observed) | experiment:ALEPH, experiment:DELPHI |  |
+| A(FB)**(0,b) CHARGE ASYMMETRY IN e+ e- --> b bbar | — | 9.92 ± 0.16 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:OPAL | EXCLUDED BY COMPILER, UNDER INVESTIGATION: -28.0 (experiment:TASS); non-counting source differs: 4.36 (pdg-2026) |
+| A(FB)**(0,c) CHARGE ASYMMETRY IN e+ e- --> c cbar | — | 7.07 ± 0.35 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:OPAL | EXCLUDED BY COMPILER, UNDER INVESTIGATION: 14.6 (experiment:OPAL); EXCLUDED BY COMPILER, UNDER INVESTIGATION: -14.9 (experiment:JADE) |
+| A(FB)**(0,lepton) CHARGE ASYMMETRY IN e+ e- --> lepton+ lepton- | — | 1.71 ± 0.1 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:OPAL |  |
+| A(FB)**(0,mu) CHARGE ASYMMETRY IN e+ e- --> mu+ mu- | — | 1.69 ± 0.13 | **Verified** (Established) | experiment:ALEPH, experiment:AMY, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:TASS, experiment:TOPZ | EXCLUDED BY COMPILER, UNDER INVESTIGATION: 0.05 (experiment:MRK2); EXCLUDED BY COMPILER, UNDER INVESTIGATION: -46.2 (experiment:AMY); non-counting source differs: -62.0 (pdg-2026); non-counting source differs: -56.0 (pdg-2026); non-counting source differs: -7.1 (pdg-2026); non-counting source differs: -16.1 (pdg-2026) |
+| A(FB)**(0,s) CHARGE ASYMMETRY IN e+ e- --> s sbar | — | 9.8 ± 1.1 | **Partly verified** (Observed) | experiment:DELPHI, experiment:OPAL |  |
+| A(FB)**(0,tau) CHARGE ASYMMETRY IN e+ e- --> tau+ tau- | — | 1.88 ± 0.17 | **Verified** (Established) | experiment:ALEPH, experiment:AMY, experiment:CELL, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:TASS, experiment:TOPZ | EXCLUDED BY COMPILER, UNDER INVESTIGATION: -4.2 (experiment:MRK2) |
+| A(FB)**(0,u) CHARGE ASYMMETRY IN e+ e- --> u ubar | — | 4.0 ± 7.3 % | **Single source** (Observed) | experiment:OPAL |  |
+| A(b) | — | 0.923 ± 0.02 | **Single source** (Observed) | experiment:SLD |  |
+| A(c) | — | 0.67 ± 0.027 | **Single source** (Observed) | experiment:SLD |  |
+| A(e) | — | 0.1515 ± 0.0019 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:SLD |  |
+| A(mu) | — | 0.142 ± 0.015 | **Partly verified** (Observed) | experiment:ATLAS, experiment:SLD |  |
+| A(s) | — | 0.895 ± 0.091 | **Single source** (Observed) | experiment:SLD |  |
+| A(tau) | — | 0.1434 ± 0.0038 | **Verified** (Established) | experiment:ALEPH, experiment:CMS, experiment:DELPHI, experiment:L3, experiment:OPAL, experiment:SLD |  |
+| A**(0,e)(FB) CHARGE ASYMMETRY IN e+ e- --> e+ e- | — | 1.45 ± 0.25 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:OPAL |  |
+| C(TN) | — | 0.08 ± 0.14 | **Single source** (Observed) | experiment:ALEPH |  |
+| C(TT) | — | 1.01 ± 0.12 | **Partly verified** (Observed) | experiment:ALEPH, experiment:DELPHI |  |
+| Z HADRONIC POLE CROSS SECTION | — | 41.480 ± 0.033 nb | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:MRK2, experiment:OPAL, paper:JANOT 2020 , paper:LEP-SLC 2006 , paper:VOUTSINAS 2020  |  |
+| electric_charge | — | 0 e | **Single source** (Observed) | PDG |  |
+| g(A)**d | — | -0.527 ± 0.043 | **Verified** (Established) | experiment:CDF, experiment:D0, experiment:H1, experiment:ZEUS, paper:ABT 2016 , paper:LEP-SLC 2006  |  |
+| g(A)**e | — | -0.50111 ± 0.00035 | **Verified** (Established) | experiment:ALEPH, experiment:CDF, experiment:L3, experiment:OPAL, experiment:SLD |  |
+| g(A)**lepton | — | -0.50123 ± 0.00026 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:OPAL |  |
+| g(A)**mu | — | -0.5012 ± 0.00054 | **Verified** (Established) | experiment:ALEPH, experiment:L3, experiment:OPAL |  |
+| g(A)**tau | — | -0.50204 ± 0.00064 | **Verified** (Established) | experiment:ALEPH, experiment:L3, experiment:OPAL |  |
+| g(A)**u | — | 0.519 ± 0.033 | **Verified** (Established) | experiment:CDF, experiment:D0, experiment:H1, experiment:ZEUS, paper:ABT 2016 , paper:LEP-SLC 2006  |  |
+| g(V)**d | — | -0.379 ± 0.054 | **Verified** (Established) | experiment:CDF, experiment:D0, experiment:H1, experiment:ZEUS, paper:ABT 2016 , paper:LEP-SLC 2006  |  |
+| g(V)**lepton | — | -0.03783 ± 0.00041 | **Verified** (Established) | experiment:ALEPH, experiment:DELPHI, experiment:L3, experiment:OPAL |  |
+| g(V)**mu | — | -0.0367 ± 0.0023 | **Verified** (Established) | experiment:ALEPH, experiment:L3, experiment:OPAL |  |
+| g(V)**tau | — | -0.0366 ± 0.001 | **Verified** (Established) | experiment:ALEPH, experiment:L3, experiment:OPAL |  |
+| g(V)**u | — | 0.266 ± 0.034 | **Verified** (Established) | experiment:CDF, experiment:D0, experiment:H1, experiment:ZEUS, paper:ABT 2016 , paper:LEP-SLC 2006  |  |
+| g**e(V) | — | -0.03817 ± 0.00047 | **Verified** (Established) | experiment:ALEPH, experiment:CDF, experiment:L3, experiment:OPAL, experiment:SLD |  |
+| g**nu_e | — | 0.528 ± 0.085 | **Single source** (Observed) | experiment:CHM2 |  |
+| g**nu_mathit ell | — | 0.50076 ± 0.00076 | **Single source** (Observed) | paper:LEP-SLC 2006  |  |
+| g**nu_mu | — | 0.502 ± 0.017 | **Single source** (Observed) | experiment:CHM2 |  |
+| mass | — | 91187.9 ± 2 MeV | **Verified** (Established) | experiment:ALEPH, experiment:CDF, experiment:DELPHI, experiment:H1, experiment:L3, experiment:LHCb, experiment:MRK2, experiment:OPAL (+2 more) | EXCLUDED BY COMPILER, UNDER INVESTIGATION: 91151 (experiment:TOPZ) |
+| sin**2(theta(eff)) | — | 0.23148 ± 0.00012 | **Verified** (Established) | experiment:ATLAS, experiment:CDF2, experiment:CMS, experiment:D0, experiment:LHCb, experiment:SLD, paper:LEP-SLC 2006  |  |
+| spin | — | 1 hbar | **Single source** (Observed) | PDG |  |
+| width | — | 2495.5 ± 2.3 MeV | **Verified** (Established) | experiment:ALEPH, experiment:CDF, experiment:DELPHI, experiment:L3, experiment:MRK2, experiment:OPAL, experiment:UA1, experiment:UA2 (+3 more) |  |
 
 ### Decay modes (62; products are linked once their layer is built)
 
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
-| decay: Z --> (D0/Dbar0) X | — | 0.207 ± 0.02 | **Single source** | PDG |  |
-| decay: Z --> (d dbar + s sbar + b bbar)/3 | — | 0.1559 ± 0.0042 | **Single source** | PDG |  |
-| decay: Z --> (u ubar + c cbar)/2 | — | 0.1163 ± 0.0066 | **Single source** | PDG |  |
-| decay: Z --> B+ X | — | 0.0608 ± 0.0013 | **Single source** | PDG |  |
-| decay: Z --> B_s()0 X | — | 0.0159 ± 0.0013 | **Single source** | PDG |  |
-| decay: Z --> D()+- X | — | 0.122 ± 0.017 | **Single source** | PDG |  |
-| decay: Z --> D0 gamma | — | < 4.0E-06 | **Bound only** | — | upper limit: 4.0E-06  (pdg-2026) |
-| decay: Z --> D^*(2010)+- X | — | 0.114 ± 0.013 | **Single source** | PDG |  |
-| decay: Z --> D_s1(2536)+- X | — | 0.00364 ± 0.00076 | **Single source** | PDG |  |
-| decay: Z --> D_sJ(2573)+- X | — | 0.0058 ± 0.0022 | **Single source** | PDG |  |
-| decay: Z --> J/psi(1S) J/psi(1S) | — | < 2.2E-06 | **Bound only** | — | upper limit: 2.2E-06  (pdg-2026) |
-| decay: Z --> J/psi(1S) X | — | 0.00351 ± 0.00025 | **Single source** | PDG |  |
-| decay: Z --> J/psi(1S) gamma | — | < 6E-07 | **Bound only** | — | upper limit: 6E-07  (pdg-2026) |
-| decay: Z --> K0S gamma | — | < 3.1E-06 | **Bound only** | — | upper limit: 3.1E-06  (pdg-2026) |
-| decay: Z --> Lambda_c()+ X | — | 0.0154 ± 0.0033 | **Single source** | PDG |  |
-| decay: Z --> Upsilon(1,2,3S) Upsilon(1,2,3S) | — | < 1.5E-06 | **Bound only** | — | upper limit: 1.5E-06  (pdg-2026) |
-| decay: Z --> Upsilon(1S) X | — | < 4.4E-05 | **Bound only** | — | upper limit: 4.4E-05  (pdg-2026) |
-| decay: Z --> Upsilon(1S) X +Upsilon(2S) X +Upsilon(3S) X | — | 0.0001 ± 4.6e-05 | **Single source** | PDG |  |
-| decay: Z --> Upsilon(1S) gamma | — | < 1.1E-06 | **Bound only** | — | upper limit: 1.1E-06  (pdg-2026) |
-| decay: Z --> Upsilon(2S) X | — | < 1.39E-04 | **Bound only** | — | upper limit: 1.39E-04  (pdg-2026) |
-| decay: Z --> Upsilon(2S) gamma | — | < 1.3E-06 | **Bound only** | — | upper limit: 1.3E-06  (pdg-2026) |
-| decay: Z --> Upsilon(3S) X | — | < 9.4E-05 | **Bound only** | — | upper limit: 9.4E-05  (pdg-2026) |
-| decay: Z --> Upsilon(3S) gamma | — | < 2.4E-06 | **Bound only** | — | upper limit: 2.4E-06  (pdg-2026) |
-| decay: Z --> anomalous gamma + hadrons | — | < 3.2E-03 | **Bound only** | — | upper limit: 3.2E-03  (pdg-2026) |
-| decay: Z --> b bbar | — | 0.15121 ± 0.00048 | **Single source** | PDG |  |
-| decay: Z --> b bbar b bbar | — | 0.00036 ± 0.00013 | **Single source** | PDG |  |
-| decay: Z --> b-baryon X | — | 0.0138 ± 0.0022 | **Single source** | PDG |  |
-| decay: Z --> c cbar | — | 0.1203 ± 0.0021 | **Single source** | PDG |  |
-| decay: Z --> chi_c1(1P) X | — | 0.00294 ± 0.00075 | **Single source** | PDG |  |
-| decay: Z --> chi_c2(1P) X | — | < 3.2E-03 | **Bound only** | — | upper limit: 3.2E-03  (pdg-2026) |
-| decay: Z --> e+ e- | — | 0.033632 ± 4.2e-05 | **Single source** | PDG |  |
-| decay: Z --> e+ e- gamma | — | < 5.2E-04 | **Bound only** | — | upper limit: 5.2E-04  (pdg-2026) |
-| decay: Z --> e+- mu-+ | — | < 1.9E-07 | **Bound only** | — | upper limit: 1.9E-07  (pdg-2026) |
-| decay: Z --> e+- tau-+ | — | < 5.0E-06 | **Bound only** | — | upper limit: 5.0E-06  (pdg-2026) |
-| decay: Z --> eta gamma | — | < 5.1E-05 | **Bound only** | — | upper limit: 5.1E-05  (pdg-2026) |
-| decay: Z --> eta^'(958) gamma | — | < 4.2E-05 | **Bound only** | — | upper limit: 4.2E-05  (pdg-2026) |
-| decay: Z --> g g g | — | < 1.1E-02 | **Bound only** | — | upper limit: 1.1E-02  (pdg-2026) |
-| decay: Z --> gamma gamma | — | < 1.46E-05 | **Bound only** | — | upper limit: 1.46E-05  (pdg-2026) |
-| decay: Z --> gamma gamma gamma | — | < 2.2E-06 | **Bound only** | — | upper limit: 2.2E-06  (pdg-2026) |
-| decay: Z --> hadrons | — | 0.69911 ± 0.00056 | **Single source** | PDG |  |
-| decay: Z --> invisible | — | 0.2 ± 0.00055 | **Single source** | PDG |  |
-| decay: Z --> lepton+ lepton- | — | 0.033658 ± 2.3e-05 | **Single source** | PDG |  |
-| decay: Z --> lepton+ lepton- gamma gamma | — | < 6.8E-06 | **Bound only** | — | upper limit: 6.8E-06  (pdg-2026) |
-| decay: Z --> lepton+ lepton- lepton+ lepton- | — | 0.00000455 ± 1.8e-07 | **Single source** | PDG |  |
-| decay: Z --> mu+ mu- | — | 0.033662 ± 6.6e-05 | **Single source** | PDG |  |
-| decay: Z --> mu+ mu- gamma | — | < 5.6E-04 | **Bound only** | — | upper limit: 5.6E-04  (pdg-2026) |
-| decay: Z --> mu+- tau-+ | — | < 6.5E-06 | **Bound only** | — | upper limit: 6.5E-06  (pdg-2026) |
-| decay: Z --> nu nubar gamma gamma | — | < 3.1E-06 | **Bound only** | — | upper limit: 3.1E-06  (pdg-2026) |
-| decay: Z --> omega gamma | — | < 3.9E-06 | **Bound only** | — | upper limit: 3.9E-06  (pdg-2026) |
-| decay: Z --> p e | — | < 1.8E-06 | **Bound only** | — | upper limit: 1.8E-06  (pdg-2026) |
-| decay: Z --> p mu | — | < 1.8E-06 | **Bound only** | — | upper limit: 1.8E-06  (pdg-2026) |
-| decay: Z --> phi gamma | — | < 7E-07 | **Bound only** | — | upper limit: 7E-07  (pdg-2026) |
-| decay: Z --> pi+- W-+ | — | < 7E-05 | **Bound only** | — | upper limit: 7E-05  (pdg-2026) |
-| decay: Z --> pi0 gamma | — | < 2.01E-05 | **Bound only** | — | upper limit: 2.01E-05  (pdg-2026) |
-| decay: Z --> pi0 pi0 | — | < 1.52E-05 | **Bound only** | — | upper limit: 1.52E-05  (pdg-2026) |
-| decay: Z --> psi(2S) X | — | 0.0016 ± 0.00029 | **Single source** | PDG |  |
-| decay: Z --> psi(2S) gamma | — | < 1.3E-06 | **Bound only** | — | upper limit: 1.3E-06  (pdg-2026) |
-| decay: Z --> q qbar gamma gamma | — | < 5.5E-06 | **Bound only** | — | upper limit: 5.5E-06  (pdg-2026) |
-| decay: Z --> rho+- W-+ | — | < 8.3E-05 | **Bound only** | — | upper limit: 8.3E-05  (pdg-2026) |
-| decay: Z --> rho0 gamma | — | < 4.0E-06 | **Bound only** | — | upper limit: 4.0E-06  (pdg-2026) |
-| decay: Z --> tau+ tau- | — | 0.033696 ± 8.3e-05 | **Single source** | PDG |  |
-| decay: Z --> tau+ tau- gamma | — | < 7.3E-04 | **Bound only** | — | upper limit: 7.3E-04  (pdg-2026) |
+| decay: Z --> (D0/Dbar0) X | — | 0.207 ± 0.02 | **Single source** (Observed) | PDG |  |
+| decay: Z --> (d dbar + s sbar + b bbar)/3 | — | 0.1559 ± 0.0042 | **Single source** (Observed) | PDG |  |
+| decay: Z --> (u ubar + c cbar)/2 | — | 0.1163 ± 0.0066 | **Single source** (Observed) | PDG |  |
+| decay: Z --> B+ X | — | 0.0608 ± 0.0013 | **Single source** (Observed) | PDG |  |
+| decay: Z --> B_s()0 X | — | 0.0159 ± 0.0013 | **Single source** (Observed) | PDG |  |
+| decay: Z --> D()+- X | — | 0.122 ± 0.017 | **Single source** (Observed) | PDG |  |
+| decay: Z --> D0 gamma | — | < 4.0E-06 | **Bound only** (Unknown) | — | upper limit: 4.0E-06  (pdg-2026) |
+| decay: Z --> D^*(2010)+- X | — | 0.114 ± 0.013 | **Single source** (Observed) | PDG |  |
+| decay: Z --> D_s1(2536)+- X | — | 0.00364 ± 0.00076 | **Single source** (Observed) | PDG |  |
+| decay: Z --> D_sJ(2573)+- X | — | 0.0058 ± 0.0022 | **Single source** (Observed) | PDG |  |
+| decay: Z --> J/psi(1S) J/psi(1S) | — | < 2.2E-06 | **Bound only** (Unknown) | — | upper limit: 2.2E-06  (pdg-2026) |
+| decay: Z --> J/psi(1S) X | — | 0.00351 ± 0.00025 | **Single source** (Observed) | PDG |  |
+| decay: Z --> J/psi(1S) gamma | — | < 6E-07 | **Bound only** (Unknown) | — | upper limit: 6E-07  (pdg-2026) |
+| decay: Z --> K0S gamma | — | < 3.1E-06 | **Bound only** (Unknown) | — | upper limit: 3.1E-06  (pdg-2026) |
+| decay: Z --> Lambda_c()+ X | — | 0.0154 ± 0.0033 | **Single source** (Observed) | PDG |  |
+| decay: Z --> Upsilon(1,2,3S) Upsilon(1,2,3S) | — | < 1.5E-06 | **Bound only** (Unknown) | — | upper limit: 1.5E-06  (pdg-2026) |
+| decay: Z --> Upsilon(1S) X | — | < 4.4E-05 | **Bound only** (Unknown) | — | upper limit: 4.4E-05  (pdg-2026) |
+| decay: Z --> Upsilon(1S) X +Upsilon(2S) X +Upsilon(3S) X | — | 0.0001 ± 4.6e-05 | **Single source** (Observed) | PDG |  |
+| decay: Z --> Upsilon(1S) gamma | — | < 1.1E-06 | **Bound only** (Unknown) | — | upper limit: 1.1E-06  (pdg-2026) |
+| decay: Z --> Upsilon(2S) X | — | < 1.39E-04 | **Bound only** (Unknown) | — | upper limit: 1.39E-04  (pdg-2026) |
+| decay: Z --> Upsilon(2S) gamma | — | < 1.3E-06 | **Bound only** (Unknown) | — | upper limit: 1.3E-06  (pdg-2026) |
+| decay: Z --> Upsilon(3S) X | — | < 9.4E-05 | **Bound only** (Unknown) | — | upper limit: 9.4E-05  (pdg-2026) |
+| decay: Z --> Upsilon(3S) gamma | — | < 2.4E-06 | **Bound only** (Unknown) | — | upper limit: 2.4E-06  (pdg-2026) |
+| decay: Z --> anomalous gamma + hadrons | — | < 3.2E-03 | **Bound only** (Unknown) | — | upper limit: 3.2E-03  (pdg-2026) |
+| decay: Z --> b bbar | — | 0.15121 ± 0.00048 | **Single source** (Observed) | PDG |  |
+| decay: Z --> b bbar b bbar | — | 0.00036 ± 0.00013 | **Single source** (Observed) | PDG |  |
+| decay: Z --> b-baryon X | — | 0.0138 ± 0.0022 | **Single source** (Observed) | PDG |  |
+| decay: Z --> c cbar | — | 0.1203 ± 0.0021 | **Single source** (Observed) | PDG |  |
+| decay: Z --> chi_c1(1P) X | — | 0.00294 ± 0.00075 | **Single source** (Observed) | PDG |  |
+| decay: Z --> chi_c2(1P) X | — | < 3.2E-03 | **Bound only** (Unknown) | — | upper limit: 3.2E-03  (pdg-2026) |
+| decay: Z --> e+ e- | — | 0.033632 ± 4.2e-05 | **Single source** (Observed) | PDG |  |
+| decay: Z --> e+ e- gamma | — | < 5.2E-04 | **Bound only** (Unknown) | — | upper limit: 5.2E-04  (pdg-2026) |
+| decay: Z --> e+- mu-+ | — | < 1.9E-07 | **Bound only** (Unknown) | — | upper limit: 1.9E-07  (pdg-2026) |
+| decay: Z --> e+- tau-+ | — | < 5.0E-06 | **Bound only** (Unknown) | — | upper limit: 5.0E-06  (pdg-2026) |
+| decay: Z --> eta gamma | — | < 5.1E-05 | **Bound only** (Unknown) | — | upper limit: 5.1E-05  (pdg-2026) |
+| decay: Z --> eta^'(958) gamma | — | < 4.2E-05 | **Bound only** (Unknown) | — | upper limit: 4.2E-05  (pdg-2026) |
+| decay: Z --> g g g | — | < 1.1E-02 | **Bound only** (Unknown) | — | upper limit: 1.1E-02  (pdg-2026) |
+| decay: Z --> gamma gamma | — | < 1.46E-05 | **Bound only** (Unknown) | — | upper limit: 1.46E-05  (pdg-2026) |
+| decay: Z --> gamma gamma gamma | — | < 2.2E-06 | **Bound only** (Unknown) | — | upper limit: 2.2E-06  (pdg-2026) |
+| decay: Z --> hadrons | — | 0.69911 ± 0.00056 | **Single source** (Observed) | PDG |  |
+| decay: Z --> invisible | — | 0.2 ± 0.00055 | **Single source** (Observed) | PDG |  |
+| decay: Z --> lepton+ lepton- | — | 0.033658 ± 2.3e-05 | **Single source** (Observed) | PDG |  |
+| decay: Z --> lepton+ lepton- gamma gamma | — | < 6.8E-06 | **Bound only** (Unknown) | — | upper limit: 6.8E-06  (pdg-2026) |
+| decay: Z --> lepton+ lepton- lepton+ lepton- | — | 0.00000455 ± 1.8e-07 | **Single source** (Observed) | PDG |  |
+| decay: Z --> mu+ mu- | — | 0.033662 ± 6.6e-05 | **Single source** (Observed) | PDG |  |
+| decay: Z --> mu+ mu- gamma | — | < 5.6E-04 | **Bound only** (Unknown) | — | upper limit: 5.6E-04  (pdg-2026) |
+| decay: Z --> mu+- tau-+ | — | < 6.5E-06 | **Bound only** (Unknown) | — | upper limit: 6.5E-06  (pdg-2026) |
+| decay: Z --> nu nubar gamma gamma | — | < 3.1E-06 | **Bound only** (Unknown) | — | upper limit: 3.1E-06  (pdg-2026) |
+| decay: Z --> omega gamma | — | < 3.9E-06 | **Bound only** (Unknown) | — | upper limit: 3.9E-06  (pdg-2026) |
+| decay: Z --> p e | — | < 1.8E-06 | **Bound only** (Unknown) | — | upper limit: 1.8E-06  (pdg-2026) |
+| decay: Z --> p mu | — | < 1.8E-06 | **Bound only** (Unknown) | — | upper limit: 1.8E-06  (pdg-2026) |
+| decay: Z --> phi gamma | — | < 7E-07 | **Bound only** (Unknown) | — | upper limit: 7E-07  (pdg-2026) |
+| decay: Z --> pi+- W-+ | — | < 7E-05 | **Bound only** (Unknown) | — | upper limit: 7E-05  (pdg-2026) |
+| decay: Z --> pi0 gamma | — | < 2.01E-05 | **Bound only** (Unknown) | — | upper limit: 2.01E-05  (pdg-2026) |
+| decay: Z --> pi0 pi0 | — | < 1.52E-05 | **Bound only** (Unknown) | — | upper limit: 1.52E-05  (pdg-2026) |
+| decay: Z --> psi(2S) X | — | 0.0016 ± 0.00029 | **Single source** (Observed) | PDG |  |
+| decay: Z --> psi(2S) gamma | — | < 1.3E-06 | **Bound only** (Unknown) | — | upper limit: 1.3E-06  (pdg-2026) |
+| decay: Z --> q qbar gamma gamma | — | < 5.5E-06 | **Bound only** (Unknown) | — | upper limit: 5.5E-06  (pdg-2026) |
+| decay: Z --> rho+- W-+ | — | < 8.3E-05 | **Bound only** (Unknown) | — | upper limit: 8.3E-05  (pdg-2026) |
+| decay: Z --> rho0 gamma | — | < 4.0E-06 | **Bound only** (Unknown) | — | upper limit: 4.0E-06  (pdg-2026) |
+| decay: Z --> tau+ tau- | — | 0.033696 ± 8.3e-05 | **Single source** (Observed) | PDG |  |
+| decay: Z --> tau+ tau- gamma | — | < 7.3E-04 | **Bound only** (Unknown) | — | upper limit: 7.3E-04  (pdg-2026) |
 
 ## Sources behind each value
 
@@ -588,6 +588,6 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-488 recorded steps. First: 2026-12-20T00:24:33Z by layer0-builder.
+488 recorded steps. First: 2026-12-20T04:03:26Z by layer0-builder.
 
 - layer0-builder: 488 steps

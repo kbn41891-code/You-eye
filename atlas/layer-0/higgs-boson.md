@@ -19,74 +19,74 @@ Nothing missing.
 
 ## Properties
 
-Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known.
+Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; Disputed = sources disagree (all values kept); Hypothesis = no source; Bound only = only an upper or lower limit is known. In brackets, the specification's classification (section X): Established = strong converging evidence (Verified); Observed = directly measured, not yet confirmed three times; Disputed; Hypothesis; Unknown = only a limit is known.
 
 ### Core and measured properties
 
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
-| Combined final state | — | 1.035 ± 0.039 | **Verified** | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
-| Fermion coupling (kappa_F) | — | 0.939 ± 0.047 | **Partly verified** | experiment:ATLAS, experiment:CMS |  |
-| Gauge boson coupling (kappa_V) | — | 1.023 ± 0.026 | **Partly verified** | experiment:ATLAS, experiment:CMS |  |
-| H H H production | — | < 7.60E02 | **Bound only** | — | upper limit: 7.60E02  (pdg-2026) |
-| H H production | — | < 2.4E00 | **Bound only** | — | upper limit: 2.4E00  (pdg-2026) |
-| H production cross section in p p collisions at sqrt(s) = 13 TeV | — | 56.8 ± 3.5 pb | **Partly verified** | experiment:ATLAS, experiment:CMS |  |
-| H production cross section in p p collisions at sqrt(s) = 13.6 TeV | — | 58.2 ± 8.7 pb | **Single source** | experiment:ATLAS |  |
-| Higgs trilinear self coupling modifier kappa_lambda | — | 3.8 ± 3.6 | **Single source** | experiment:ATLAS |  |
-| Higgs-gauge boson quartic coupling modifier kappa_2V | — | 1.02 ± 0.23 | **Single source** | experiment:ATLAS |  |
-| W W* final state | — | 0.997 ± 0.08 | **Verified** | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
-| Z Z* final state | — | 1.024 ± 0.077 | **Partly verified** | experiment:ATLAS, experiment:CMS |  |
-| Z gamma final state | — | 2.2 ± 0.7 | **Partly verified** | PDG, experiment:CMS |  |
-| b bbar H production | — | < 3.7E00 | **Bound only** | — | upper limit: 3.7E00  (pdg-2026) |
-| b bbar final state | — | 0.94 ± 0.11 | **Verified** | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
-| c cbar final state | — | -0.5 ± 3.5 | **Partly verified** | experiment:ATLAS, experiment:CMS |  |
-| electric_charge | — | 0 e | **Single source** | PDG |  |
-| gamma gamma final state | — | 1.097 ± 0.063 | **Verified** | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
-| gamma* gamma final state | — | 1.5 ± 0.54 | **Single source** | experiment:ATLAS |  |
-| mass | — | 125110 ± 110 MeV | **Verified** | cited: http://old.elementy.ru/LHC/novosti_BAK/432973/Khiggsovskiy_bozon_vyglyadit_standartnym_v_dannykh_2016_goda/t5271853/Khiggsovskiy_bozon, cited: https://www.sciencedirect.com/science/article/pii/S0370269323002149, experiment:ATLAS, experiment:CMS | non-counting source differs: 118000 (wikidata); non-counting source differs: 251000 (wikidata); non-counting source differs: 52000 (wikidata) |
-| mu+ mu- final state | — | 1.31 ± 0.3 | **Partly verified** | experiment:ATLAS, experiment:CMS |  |
-| spin | — | 0 hbar | **Partly verified** | PDG, experiment:ATLAS |  |
-| t H production | — | 7.1 ± 2.5 | **Partly verified** | experiment:ATLAS, experiment:CMS |  |
-| t tbar H production | — | 0.91 ± 0.2 | **Verified** | experiment:ATLAS, experiment:CDF, experiment:CMS |  |
-| tau+ tau- final state | — | 0.912 ± 0.089 | **Verified** | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
-| width | — | 3.0 ± 1.5 MeV | **Partly verified** | experiment:ATLAS, experiment:CMS |  |
+| Combined final state | — | 1.035 ± 0.039 | **Verified** (Established) | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
+| Fermion coupling (kappa_F) | — | 0.939 ± 0.047 | **Partly verified** (Observed) | experiment:ATLAS, experiment:CMS |  |
+| Gauge boson coupling (kappa_V) | — | 1.023 ± 0.026 | **Partly verified** (Observed) | experiment:ATLAS, experiment:CMS |  |
+| H H H production | — | < 7.60E02 | **Bound only** (Unknown) | — | upper limit: 7.60E02  (pdg-2026) |
+| H H production | — | < 2.4E00 | **Bound only** (Unknown) | — | upper limit: 2.4E00  (pdg-2026) |
+| H production cross section in p p collisions at sqrt(s) = 13 TeV | — | 56.8 ± 3.5 pb | **Partly verified** (Observed) | experiment:ATLAS, experiment:CMS |  |
+| H production cross section in p p collisions at sqrt(s) = 13.6 TeV | — | 58.2 ± 8.7 pb | **Single source** (Observed) | experiment:ATLAS |  |
+| Higgs trilinear self coupling modifier kappa_lambda | — | 3.8 ± 3.6 | **Single source** (Observed) | experiment:ATLAS |  |
+| Higgs-gauge boson quartic coupling modifier kappa_2V | — | 1.02 ± 0.23 | **Single source** (Observed) | experiment:ATLAS |  |
+| W W* final state | — | 0.997 ± 0.08 | **Verified** (Established) | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
+| Z Z* final state | — | 1.024 ± 0.077 | **Partly verified** (Observed) | experiment:ATLAS, experiment:CMS |  |
+| Z gamma final state | — | 2.2 ± 0.7 | **Partly verified** (Observed) | PDG, experiment:CMS |  |
+| b bbar H production | — | < 3.7E00 | **Bound only** (Unknown) | — | upper limit: 3.7E00  (pdg-2026) |
+| b bbar final state | — | 0.94 ± 0.11 | **Verified** (Established) | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
+| c cbar final state | — | -0.5 ± 3.5 | **Partly verified** (Observed) | experiment:ATLAS, experiment:CMS |  |
+| electric_charge | — | 0 e | **Single source** (Observed) | PDG |  |
+| gamma gamma final state | — | 1.097 ± 0.063 | **Verified** (Established) | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
+| gamma* gamma final state | — | 1.5 ± 0.54 | **Single source** (Observed) | experiment:ATLAS |  |
+| mass | — | 125110 ± 110 MeV | **Verified** (Established) | cited: http://old.elementy.ru/LHC/novosti_BAK/432973/Khiggsovskiy_bozon_vyglyadit_standartnym_v_dannykh_2016_goda/t5271853/Khiggsovskiy_bozon, cited: https://www.sciencedirect.com/science/article/pii/S0370269323002149, experiment:ATLAS, experiment:CMS | non-counting source differs: 118000 (wikidata); non-counting source differs: 251000 (wikidata); non-counting source differs: 52000 (wikidata) |
+| mu+ mu- final state | — | 1.31 ± 0.3 | **Partly verified** (Observed) | experiment:ATLAS, experiment:CMS |  |
+| spin | — | 0 hbar | **Partly verified** (Observed) | PDG, experiment:ATLAS |  |
+| t H production | — | 7.1 ± 2.5 | **Partly verified** (Observed) | experiment:ATLAS, experiment:CMS |  |
+| t tbar H production | — | 0.91 ± 0.2 | **Verified** (Established) | experiment:ATLAS, experiment:CDF, experiment:CMS |  |
+| tau+ tau- final state | — | 0.912 ± 0.089 | **Verified** (Established) | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
+| width | — | 3.0 ± 1.5 MeV | **Partly verified** (Observed) | experiment:ATLAS, experiment:CMS |  |
 
 ### Decay modes (32; products are linked once their layer is built)
 
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
-| decay: H --> D^* gamma | — | < 1.0E-03 | **Bound only** | — | upper limit: 1.0E-03  (pdg-2026) |
-| decay: H --> J/psi J/psi | — | < 3.8E-04 | **Bound only** | — | upper limit: 3.8E-04  (pdg-2026) |
-| decay: H --> J/psi gamma | — | < 2.0E-04 | **Bound only** | — | upper limit: 2.0E-04  (pdg-2026) |
-| decay: H --> K^*(892) gamma | — | < 2.2E-04 | **Bound only** | — | upper limit: 2.2E-04  (pdg-2026) |
-| decay: H --> Upsilon(1S) Upsilon(1S) | — | < 1.7E-03 | **Bound only** | — | upper limit: 1.7E-03  (pdg-2026) |
-| decay: H --> Upsilon(1S) gamma | — | < 2.5E-04 | **Bound only** | — | upper limit: 2.5E-04  (pdg-2026) |
-| decay: H --> Upsilon(2S) gamma | — | < 4.2E-04 | **Bound only** | — | upper limit: 4.2E-04  (pdg-2026) |
-| decay: H --> Upsilon(3S) gamma | — | < 3.4E-04 | **Bound only** | — | upper limit: 3.4E-04  (pdg-2026) |
-| decay: H --> Upsilon(nS) Upsilon(mS) | — | < 3.5E-04 | **Bound only** | — | upper limit: 3.5E-04  (pdg-2026) |
-| decay: H --> W W^* | — | 0.257 ± 0.026 | **Single source** | PDG |  |
-| decay: H --> Z J/psi | — | < 1.9E-03 | **Bound only** | — | upper limit: 1.9E-03  (pdg-2026) |
-| decay: H --> Z Z^* | — | 0.028 ± 0.003 | **Single source** | PDG |  |
-| decay: H --> Z gamma | — | 0.0034 ± 0.0011 | **Single source** | PDG |  |
-| decay: H --> Z phi(1020) | — | < 3.6E-03 | **Bound only** | — | upper limit: 3.6E-03  (pdg-2026) |
-| decay: H --> Z psi(2S) | — | < 6.6E-03 | **Bound only** | — | upper limit: 6.6E-03  (pdg-2026) |
-| decay: H --> Z rho(770) | — | < 1.21E-02 | **Bound only** | — | upper limit: 1.21E-02  (pdg-2026) |
-| decay: H --> b bbar | — | 0.53 ± 0.08 | **Single source** | PDG |  |
-| decay: H --> e mu | — | < 4.4E-05 | **Bound only** | — | upper limit: 4.4E-05  (pdg-2026) |
-| decay: H --> e tau | — | < 2.0E-03 | **Bound only** | — | upper limit: 2.0E-03  (pdg-2026) |
-| decay: H --> e+ e- | — | < 3.0E-04 | **Bound only** | — | upper limit: 3.0E-04  (pdg-2026) |
-| decay: H --> gamma gamma | — | 0.0025 ± 0.0002 | **Single source** | PDG |  |
-| decay: H --> gamma invisible | — | < 1.3E-02 | **Bound only** | — | upper limit: 1.3E-02  (pdg-2026) |
-| decay: H --> invisible | — | < 1.07E-01 | **Bound only** | — | upper limit: 1.07E-01  (pdg-2026) |
-| decay: H --> mu tau | — | < 1.5E-03 | **Bound only** | — | upper limit: 1.5E-03  (pdg-2026) |
-| decay: H --> mu+ mu- | — | 0.0003 ± 9e-05 | **Single source** | PDG |  |
-| decay: H --> omega(782) gamma | — | < 5.5E-04 | **Bound only** | — | upper limit: 5.5E-04  (pdg-2026) |
-| decay: H --> phi(1020) gamma | — | < 3.0E-04 | **Bound only** | — | upper limit: 3.0E-04  (pdg-2026) |
-| decay: H --> psi(2S) J/psi | — | < 2.1E-03 | **Bound only** | — | upper limit: 2.1E-03  (pdg-2026) |
-| decay: H --> psi(2S) gamma | — | < 9.9E-04 | **Bound only** | — | upper limit: 9.9E-04  (pdg-2026) |
-| decay: H --> psi(2S) psi(2S) | — | < 3.0E-03 | **Bound only** | — | upper limit: 3.0E-03  (pdg-2026) |
-| decay: H --> rho(770) gamma | — | < 3.7E-04 | **Bound only** | — | upper limit: 3.7E-04  (pdg-2026) |
-| decay: H --> tau+ tau- | — | 0.06 ± 0.008 | **Single source** | PDG |  |
+| decay: H --> D^* gamma | — | < 1.0E-03 | **Bound only** (Unknown) | — | upper limit: 1.0E-03  (pdg-2026) |
+| decay: H --> J/psi J/psi | — | < 3.8E-04 | **Bound only** (Unknown) | — | upper limit: 3.8E-04  (pdg-2026) |
+| decay: H --> J/psi gamma | — | < 2.0E-04 | **Bound only** (Unknown) | — | upper limit: 2.0E-04  (pdg-2026) |
+| decay: H --> K^*(892) gamma | — | < 2.2E-04 | **Bound only** (Unknown) | — | upper limit: 2.2E-04  (pdg-2026) |
+| decay: H --> Upsilon(1S) Upsilon(1S) | — | < 1.7E-03 | **Bound only** (Unknown) | — | upper limit: 1.7E-03  (pdg-2026) |
+| decay: H --> Upsilon(1S) gamma | — | < 2.5E-04 | **Bound only** (Unknown) | — | upper limit: 2.5E-04  (pdg-2026) |
+| decay: H --> Upsilon(2S) gamma | — | < 4.2E-04 | **Bound only** (Unknown) | — | upper limit: 4.2E-04  (pdg-2026) |
+| decay: H --> Upsilon(3S) gamma | — | < 3.4E-04 | **Bound only** (Unknown) | — | upper limit: 3.4E-04  (pdg-2026) |
+| decay: H --> Upsilon(nS) Upsilon(mS) | — | < 3.5E-04 | **Bound only** (Unknown) | — | upper limit: 3.5E-04  (pdg-2026) |
+| decay: H --> W W^* | — | 0.257 ± 0.026 | **Single source** (Observed) | PDG |  |
+| decay: H --> Z J/psi | — | < 1.9E-03 | **Bound only** (Unknown) | — | upper limit: 1.9E-03  (pdg-2026) |
+| decay: H --> Z Z^* | — | 0.028 ± 0.003 | **Single source** (Observed) | PDG |  |
+| decay: H --> Z gamma | — | 0.0034 ± 0.0011 | **Single source** (Observed) | PDG |  |
+| decay: H --> Z phi(1020) | — | < 3.6E-03 | **Bound only** (Unknown) | — | upper limit: 3.6E-03  (pdg-2026) |
+| decay: H --> Z psi(2S) | — | < 6.6E-03 | **Bound only** (Unknown) | — | upper limit: 6.6E-03  (pdg-2026) |
+| decay: H --> Z rho(770) | — | < 1.21E-02 | **Bound only** (Unknown) | — | upper limit: 1.21E-02  (pdg-2026) |
+| decay: H --> b bbar | — | 0.53 ± 0.08 | **Single source** (Observed) | PDG |  |
+| decay: H --> e mu | — | < 4.4E-05 | **Bound only** (Unknown) | — | upper limit: 4.4E-05  (pdg-2026) |
+| decay: H --> e tau | — | < 2.0E-03 | **Bound only** (Unknown) | — | upper limit: 2.0E-03  (pdg-2026) |
+| decay: H --> e+ e- | — | < 3.0E-04 | **Bound only** (Unknown) | — | upper limit: 3.0E-04  (pdg-2026) |
+| decay: H --> gamma gamma | — | 0.0025 ± 0.0002 | **Single source** (Observed) | PDG |  |
+| decay: H --> gamma invisible | — | < 1.3E-02 | **Bound only** (Unknown) | — | upper limit: 1.3E-02  (pdg-2026) |
+| decay: H --> invisible | — | < 1.07E-01 | **Bound only** (Unknown) | — | upper limit: 1.07E-01  (pdg-2026) |
+| decay: H --> mu tau | — | < 1.5E-03 | **Bound only** (Unknown) | — | upper limit: 1.5E-03  (pdg-2026) |
+| decay: H --> mu+ mu- | — | 0.0003 ± 9e-05 | **Single source** (Observed) | PDG |  |
+| decay: H --> omega(782) gamma | — | < 5.5E-04 | **Bound only** (Unknown) | — | upper limit: 5.5E-04  (pdg-2026) |
+| decay: H --> phi(1020) gamma | — | < 3.0E-04 | **Bound only** (Unknown) | — | upper limit: 3.0E-04  (pdg-2026) |
+| decay: H --> psi(2S) J/psi | — | < 2.1E-03 | **Bound only** (Unknown) | — | upper limit: 2.1E-03  (pdg-2026) |
+| decay: H --> psi(2S) gamma | — | < 9.9E-04 | **Bound only** (Unknown) | — | upper limit: 9.9E-04  (pdg-2026) |
+| decay: H --> psi(2S) psi(2S) | — | < 3.0E-03 | **Bound only** (Unknown) | — | upper limit: 3.0E-03  (pdg-2026) |
+| decay: H --> rho(770) gamma | — | < 3.7E-04 | **Bound only** (Unknown) | — | upper limit: 3.7E-04  (pdg-2026) |
+| decay: H --> tau+ tau- | — | 0.06 ± 0.008 | **Single source** (Observed) | PDG |  |
 
 ## Sources behind each value
 
@@ -202,6 +202,6 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-338 recorded steps. First: 2026-12-20T00:24:33Z by layer0-builder.
+338 recorded steps. First: 2026-12-20T04:03:26Z by layer0-builder.
 
 - layer0-builder: 338 steps
