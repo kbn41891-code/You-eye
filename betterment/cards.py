@@ -52,7 +52,9 @@ def summary_line(store, entity_id: str) -> str:
     return f"{e['name']} ({entity_id}, {e['category']}): " + "; ".join(parts)
 
 
-def card(store, entity_id: str, results=None) -> str:
+def card(store, entity_id: str, results=None, compact: bool = False) -> str:
+    """compact=True drops the per-source list and the decay table (for reviewers with small
+    input allowances); it never drops a status, a disagreement or an unknown."""
     e = store.entity(entity_id)
     if e is None:
         raise KeyError(entity_id)
@@ -103,16 +105,28 @@ def card(store, entity_id: str, results=None) -> str:
         L.append(f"| {f.property} | {f.conditions or '—'} | {val} | **{f.status}** | {roots or '—'} | {'; '.join(notes) or ''} |")
 
     L += ["## Properties", "", STATUS_MEANING, ""]
-    table("### Core and measured properties", [f for f in facts if not f.property.startswith("decay: ")])
+    core = [f for f in facts if not f.property.startswith("decay: ")]
+    if compact and len(core) > 30:
+        keep = [f for f in core if f.property in need or f.disagreeing or f.excluded_conflicts]
+        rest = [f for f in core if f not in keep]
+        table("### Core and measured properties", keep + rest[:25])
+        L.append(f"(+{len(rest) - 25} more measured properties not shown in this compact card)\n")
+    else:
+        table("### Core and measured properties", core)
     decays = [f for f in facts if f.property.startswith("decay: ")]
-    if decays:
+    if decays and compact:
+        st = Counter(f.status for f in decays)
+        L += [f"### Decay modes: {len(decays)} on record ({dict(st)}); full table in the full card", ""]
+    elif decays:
         table(f"### Decay modes ({len(decays)}; products are linked once their layer is built)", decays)
 
-    L += ["## Sources behind each value", ""]
+    if compact:
+        L += ["## Sources behind each value", "", "(omitted in the compact card)", ""]
+    L += [] if compact else ["## Sources behind each value", ""]
     from .status import agree as _agree
     refs = {(f.property, f.conditions): f for f in facts}
     hidden = 0
-    for o in store.observations(entity_id):
+    for o in ([] if compact else store.observations(entity_id)):
         if o["value_kind"] == "value":
             f = refs.get((o["property"], o["conditions"]))
             ref = {"value_text": f.value, "unc_minus": f.sigma, "unc_plus": f.sigma} if f and f.value else None
@@ -125,7 +139,8 @@ def card(store, entity_id: str, results=None) -> str:
                      f"{', ' + o['locator'] if o['locator'] else ''}; roots: {', '.join(roots)}{flag}")
     if hidden:
         L.append(f"- (+{hidden} superseded or non-counting values that agree, kept in the store)")
-    L.append("")
+    if not compact:
+        L.append("")
 
     rels = store.relations(subject=entity_id) + store.relations(obj=entity_id)
     if rels:
