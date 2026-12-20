@@ -17,7 +17,12 @@ and on up, filling every known building block before attempting the unknown.
 - **Layer 0 built**: the 17 Standard Model particles and their 13 antiparticles, from PDG 2026,
   NIST CODATA and Wikidata, with every experiment behind each value counted as its own source.
   All checks pass. See [`atlas/layer-0/`](atlas/layer-0/README.md).
+- **Every entity learns from the literature**: it watches INSPIRE-HEP for new papers that name
+  it, and a shared model reads each abstract as that entity. The notes are quoted, checked word
+  for word, and kept as leads to verify, never as facts. Commands: `python3 -m betterment watch`,
+  `python3 -m betterment read`.
 - **Team review of Layer 0** under way; next: Layer 1 (composite particles).
+- How closely the build follows the specification: [`specs/02-spec-coverage.md`](specs/02-spec-coverage.md).
 - How far the free resources go: [`docs/resource-forecast.md`](docs/resource-forecast.md).
 
 ## Layout

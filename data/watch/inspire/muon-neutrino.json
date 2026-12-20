@@ -1,0 +1,240 @@
+{
+ "checked_through": "2026-12-13",
+ "group": "muon-neutrino",
+ "last_watch": "2026-12-20T04:35:15Z",
+ "papers": {
+  "3127940": {
+   "abstract": "We present the first measurement of the triple-differential muon antineutrino charged-current inclusive cross section, using the NOvA Near Detector and $12.5 \\times 10^{20}$ protons on target in the NuMI beam. This sample of muon antineutrino interactions is the largest ever published, with approximately 1 million selected muon antineutrino events. The triple-differential cross section is measured in the final-state kinetic energy, the scattering angle, and the available energy of the interaction. The measurement enables phase-space regions populated by differing neutrino reaction processes to be isolated and the transition regions between them to be defined. The results are compared with the predictions of the main event generators used in the neutrino community and we observe energy- and angle-dependent discrepancies across a broad range of energies and interaction types",
+   "arxiv": "2603.06718",
+   "collaborations": [
+    "NOvA"
+   ],
+   "date": "2026-03-05",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.5281/zenodo.18867876",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "First inclusive triple-differential measurement of the muon-antineutrino charged-current cross section using the NOvA Near Detector"
+  },
+  "3133016": {
+   "abstract": "Baikal-GVD is a new-generation neutrino telescope under final construction stages in Lake Baikal, Russia. With an instrumented volume already at 0.7 km${}^{3}$, Baikal-GVD is currently the largest neutrino telescope in the Northern hemisphere. A sub-degree angular resolution, made possible thanks to high purity of Baikal water, further enhances Baikal-GVD sensitivity to cosmic neutrino sources. In this work, we employ track-like events collected from the partially completed detector between April 2019 and March 2024 to search for muon neutrino fluxes from 92 astrophysical objects of interest. For this, a $\\chi^{2}$-based track reconstruction method is used along with a cut-based analysis. The analysis uses upward-going muons only, providing coverage for declinations between ${-}90^{\\circ}$ and ${+}38^{\\circ}$. No significant excess has been found, so upper limits are reported. The obtained limits are competitive with those set by ANTARES and KM3NeT. We briefly comment on a possible low-significance indication of an excess from the direction of Westerlund 1. This work sets a major milestone on the way to full-scale scientific exploitation of Baikal-GVD data.",
+   "arxiv": "2603.21261",
+   "collaborations": [
+    "GVD"
+   ],
+   "date": "2026-03-22",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1134/S1063773726700337",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "First Constraints on Point-like Astrophysical Sources Using Baikal-GVD Muon Neutrino Events"
+  },
+  "3146989": {
+   "abstract": "NOvA is a long-baseline accelerator neutrino experiment at Fermilab. Its physics goals include precision neutrino oscillation measurements, neutrino interaction cross-section measurements and beyond Standard Model explorations. We present a measurement of muon neutrino charged-current cross section with zero mesons in the final state at the NOvA near detector. This measurement is performed as a function of the kinematics of the final state muon. Our chosen interaction channel is especially sensitive to quasielastic and meson exchange current interactions and it provides handles for constraining the cross section systematic uncertainties in oscillation analyses in present and future experiments. For particle identification, we use a convolutional neural network (CNN) trained on individual particles simulated in the NOvA Near detector. This allows us to select the desired signal while reducing the potential bias from neutrino interaction modeling. We study strategies for constraining the remaining charged-pion background via Michel electron information in a template fitting approach. The main experimental result is a two-dimensional differential cross section as a function of final-state muon kinetic energy and polar angle. The parameters of this measurement, including binning and unfolding, were optimized to reduce the expected systematic uncertainty in the total cross section. The final result shows good agreement with the main GENIE-based simulation framework that was independently fine-tuned in NOvA. We finally propose improvements and subsequent steps that build on this analysis and further dissect the final states of neutrino interactions. This work has been supported by US DOE grant DE-SC0015684.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-05",
+   "document_type": [
+    "thesis"
+   ],
+   "doi": "10.31274/td-20260804-102",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Measurement of the muon neutrino charged-current mesonless cross section in the NOvA near detector"
+  },
+  "3149758": {
+   "abstract": "This paper presents the first neutrino cross-section measurement from the ICARUS detector at Fermilab, using Neutrinos at the Main Injector (NuMI) beam data collected from two beam operation periods corresponding to <math display=\"inline\"><mn>2.5</mn><mo>×</mo><msup><mn>10</mn><mn>20</mn></msup></math> protons-on-target in neutrino beam mode. The signal is defined by events with no pions produced in the final state, a topology dominated by charged-current quasielasticlike signatures. The measurement is reported as flux-averaged differential cross sections as functions of kinematic variables that provide sensitivity to the complex nuclear effects that often dominate the systematic uncertainty budgets of neutrino oscillation measurements. Specifically, this work reports cross sections in two angular variables—the angle of the outgoing lepton and the opening angle between the lepton and leading proton—and two variables characterizing the kinematic imbalance between the muon and proton in the plane transverse to the incoming neutrino. These results are compared against predictions from a variety of neutrino event generators, with <math display=\"inline\"><mi>p</mi></math> values calculated between the extracted cross sections and each prediction. Overall, the predictions agree with the data; however, the current budget of uncertainties does not yet provide sufficient discriminating power to favor a specific model.",
+   "arxiv": "2604.24925",
+   "collaborations": [
+    "ICARUS"
+   ],
+   "date": "2026-04-27",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1103/3jfl-dczc",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Measurement of muon neutrino charged-current quasielasticlike cross section using off-axis NuMI beam at ICARUS"
+  },
+  "3168390": {
+   "abstract": "We report a measurement of the muon neutrino charged-current (CC) interaction cross section on tungsten using the electronic detectors of the SND@LHC experiment at the CERN Large Hadron Collider. The analysis uses proton--proton collision data at a centre-of-mass energy of $\\sqrt{s} = 13.6$ TeV, corresponding to an integrated luminosity of $68.6 ~\\text{fb}^{-1}$ collected during LHC Run 3 in 2022 and 2023. A total of 31 $ν_μ$ CC candidates are selected against an expected background of $5.0 \\pm 1.1$ events, consistent with a signal expectation of $24^{+10}_{-9}$ events. The signal strength is measured to be $\\hatμ = 1.09^{+0.72}_{-0.37}$, and the combined muon neutrino and anti-neutrino CC cross section on tungsten is determined to be $σ(ν_μ+ \\barν_μ) = (37^{+24}_{-12})\\times 10^{-35}~\\text{cm}^2$ at a median energy of $228$ GeV. In addition, a calorimetric measurement of the hadronic energies of the neutrino candidate events is performed, making use of calibration data from dedicated test-beam campaigns.",
+   "arxiv": "2606.14669",
+   "collaborations": [
+    "SND@LHC"
+   ],
+   "date": "2026-06-12",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Measurement of the muon neutrino charged-current cross section with SND@LHC"
+  },
+  "3170994": {
+   "abstract": "Neutrino-nucleus cross-section measurements are needed to improve interaction modeling and to enable precision neutrino oscillation measurements in upcoming experiments such as the Deep Underground Neutrino Experiment (DUNE), Hyper-Kamiokande, and the Short-Baseline Neutrino program. Baryon-resonance neutrino interactions constitute a dominant contribution near the peak of the DUNE neutrino energy spectrum. We present the first measurement of muon neutrino charged-current resonance-like interactions on argon using transverse kinematic imbalance variables with the MicroBooNE detector. These observables are highly sensitive to the modeling of final-state interactions. This measurement probes kinematic imbalances using the reconstructed momenta of the muon, leading proton, and neutral pion. A comprehensive characterization of the $π^0$-proton final state is presented; however, none of the models considered are able to simultaneously reproduce all measured observables.",
+   "arxiv": "2606.23559",
+   "collaborations": [
+    "MicroBooNE"
+   ],
+   "date": "2026-06-22",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Probing Nuclear Effects with Transverse Kinematic Imbalance in Muon-neutrino Induced Charged-Current $π^0$ Production on Argon with the MicroBooNE Detector"
+  },
+  "3174887": {
+   "abstract": "The study of neutrino oscillations is a main priority for particle physics as the most immediately tractable lever on physics beyond the Standard Model. In particular, more insight into violation of the combined symmetry of charge-conjugation plus parity could yield clues to the origin of matter-antimatter asymmetry, and in some theoretical frameworks the neutrino mass could give insights into dark matter. NOvA is a long-baseline accelerator neutrino experiment with both a near and far detector that seeks to measure several of the parameters of the neutrino mixing matrix, as well as carry out a broad program of additional physics. NOvA has innovated and developed a variety of techniques in the space of neutrino physics, including expanding the use of machine learning techniques in reconstruction. NOvA has also set the stage for the next generation US-based long baseline experiment, DUNE. This dissertation details the creation of a new neutrino interaction vertex reconstruction package for NOvA, which offers enormous improvements in accuracy above the previous vertexer it replaces. This is accomplished using a Convolutional Visual Network trained on large datasets of simulated events. The vertexer is validated thoroughly against data. This dissertation also presents a cross-section measurement for $\\nu_\\mu + N \\rightarrow \\mu^- + 1\\pi^\\pm + X$ (where X does not include additional charged pions) binned in pion kinetic energy, a challenging measurement in general and for NOvA in particular. Measurements like this provide crucial inputs for neutrino interaction models utilized by neutrino oscillation experiments. This measurement in particular is important to the energy ranges relevant for DUNE in a band not well-covered by any other experiment.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-06",
+   "document_type": [
+    "thesis"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "A Measurement of the Pion-Energy Dependence of Muon Neutrino Charged-Current Scattering to Final States With One Charged Pion in NOvA"
+  },
+  "3175676": {
+   "abstract": "At ICARUS and the broader Short-Baseline Neutrino Program, few neutrino interaction channels offer as much utility as those producing neutral pions, which are an important background to electron neutrino searches and provide a standard candle for calibrating the electromagnetic shower energy scale. Beyond this, measurements of neutrino-induced neutral pions offer a probe of resonant interactions that are relevant to future accelerator neutrino experiments like the Deep Underground Neutrino Experiment. In this thesis, a measurement of charged-current muon neutrino interactions in liquid argon with a single neutral pion in the final state is presented, making use of neutrino interaction events recorded with the ICARUS T600 detector at Fermilab while exposed to the Booster Neutrino Beam. Event selection is carried out with a fully-automated machine learning reconstruction framework, allowing for the extraction of single-differential cross section measurements as a function of muon and neutral pion kinematic observables.Show more",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026",
+   "document_type": [
+    "thesis"
+   ],
+   "doi": "10.25675/3.027220",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Measurement of muon neutrino charged-current neutral pion production in liquid argon with the ICARUS T600 detector at Fermilab"
+  },
+  "3179875": {
+   "abstract": "We report the first measurement of muon-neutrino charged-current cross section as a function of kinematic imbalance (KI) observables on oxygen with no pions and at least one proton in the final state, using the T2K ND280 detector. The cross section is extracted simultaneously for carbon and oxygen targets and double-differentially as a function of several KI observables, providing new insight into the modeling of nuclear effects. This joint measurement offers direct sensitivity to the correlations between two targets, a key ingredient for reducing systematic uncertainties in neutrino oscillation experiments that employ multiple target nuclei, such as T2K and Hyper-Kamiokande. Comparisons with predictions from widely used neutrino event generators show that none of the models fully describe the data across all regions of measured phase space. These results highlight possible directions where improvements in neutrino-nucleus interaction modeling are needed for current and future neutrino oscillation experiments.",
+   "arxiv": "2607.10638",
+   "collaborations": [
+    "T2K"
+   ],
+   "date": "2026-07-12",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "First double-differential measurement of pionless charged-current muon neutrino interactions using kinematic imbalance observables on carbon and oxygen with the T2K experiment"
+  },
+  "3179894": {
+   "abstract": "We present the first joint measurement of muon neutrino CC$0πNp$ interactions on carbon and oxygen targets, in two double-differential kinematic imbalance (KI) observable spaces, $δp_{T}$-$δα_{T}$ and $p_{N}$-$\\cosθ_μ$. The measurement employs the ND280 detector of the T2K experiment and includes a detailed description of the event selection used to define signal and control regions, the evaluation of systematic uncertainties, and the signal extraction procedure, together with validation studies supporting a robust cross-section measurement. The results of this analysis indicate that current neutrino-nucleus interaction models do not adequately describe the data, and demonstrate the strong discriminating power of KI observables. This measurement highlights the need for improved theoretical nuclear modeling within neutrino interaction generators to achieve increased precision in neutrino oscillation measurements.",
+   "arxiv": "2607.10644",
+   "collaborations": [
+    "T2K"
+   ],
+   "date": "2026-07-12",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Signal selection and model-independent extraction of pionless charged-current muon neutrino cross section using double-differential kinematic imbalance observables on carbon and oxygen with the T2K experiment"
+  },
+  "3180144": {
+   "abstract": "We investigate a mixed dark matter scenario comprising weakly interacting massive particles (WIMPs) and primordial black holes (PBHs). After PBH formation, WIMPs can accrete onto them, forming ultracompact minihalos (UCMHs). The resulting WIMP number density within UCMHs is significantly enhanced compared to classical dark matter halo models, leading to a higher WIMP annihilation rate. Previous studies have focused mainly on the associated gamma-ray flux, we investigate the extragalactic neutrino flux from such annihilation. Considering the annihilation channels $\\mu ^{+}\\mu ^{-}$, $\\tau ^{+}\\tau ^{-}$, and $\\nu _{\\mu }\\bar{\\nu }_{\\mu }$, we analyze two classes of neutrino events: upward and contained events. By requiring the neutrino flux from WIMP annihilation around PBHs does not exceed the atmospheric neutrino background, we derive upper limits on the fraction of dark matter in PBHs ($f_\\textrm{PBH}$) for a one-year exposure of the IceCube experiment. These limits depend on the annihilation channel, the masses of the WIMP and PBH, and the neutrino event type. The strongest constraints come from the $\\nu _{\\mu }\\bar{\\nu }_{\\mu }$ channel, yielding $f_\\textrm{PBH} \\sim 10^{-4}$ ($4\\times 10^{-5}$) for contained (upward) events with $m_{\\chi }=10^{3}$ GeV and $M_\\textrm{PBH}=10^{3} M_{\\odot }$. Based on these bounds on PBHs, we further derive upper limits on the primordial curvature power spectrum $\\mathcal {P}_{\\mathcal {R}}$. From our strongest constraint, we obtain $\\mathcal {P}_{\\mathcal {R}} \\sim 10^{-1.65}$ at the scale $k\\sim 3\\times 10^{12}~\\mathrm {Mpc^{-1}}$.",
+   "arxiv": "2607.10524",
+   "collaborations": [],
+   "date": "2026-07-12",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1140/epjc/s10052-026-16123-y",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Constraining primordial black holes and primordial curvature power spectrum with extragalactic muon neutrino"
+  },
+  "3186661": {
+   "abstract": "We report on the constraints placed by the latest Fermilab muon g −2 measurement on the gauged U(1)Lμ−Lτ model. Since the g −2 measurement discrepancy between Standard Model (SM) prediction and experiment result is low ered down to 1σ, the combined bounds from muon neutrino trident scattering and muon g−2allow a much broader mZ′ mass range than the previous mZ′ < 300 MeV limit. Furthermore, we also explore the updated parameter space and highlight the opportunities for discovering the U(1)Lμ−Lτ model at future muon colliders.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-06-25",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": "10.1393/ncc/i2026-26119-y",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "The $U(1)_{L_\\mu-L_\\tau}$  model meets the new $(g-2)\\mu$ data and muon neutrino trident scattering"
+  },
+  "3196697": {
+   "abstract": "The Accelerator Neutrino Neutron Interaction Experiment (ANNIE) is a $26$-ton gadolinium-doped water Cherenkov detector on-axis of the Booster Neutrino Beam (BNB) at Fermilab. With ANNIE, this dissertation provides the first results of a high statistics muon neutrino charged current cross section on oxygen at a short baseline on axis. This thesis explains the necessity of the measurements and details how the measurements are performed. Focus is given on the physics behind the models used to predict neutrino cross sections. The measurements include the CC inclusive and CC$0\\pi$ cross section channels. This thesis details the processes of event selection, reconstruction, handling systematics, and unfolding as part of cross section measurements. A data unblinding procedure is documented and acts as the first implementation of data unblinding in ANNIE. These results provide additional constraints on existing neutrino interaction models and are the necessary steps for a joint analysis with liquid Argon experiments also on the BNB line.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-08-27",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Measuring Charged Current Muon Neutrino Cross Sections on Oxygen with the Accelerator Neutrino Neutron Interaction Experiment"
+  },
+  "3207726": {
+   "abstract": "The leading systematic uncertainties of the T2K's oscillation analysis stem from the modeling of neutrino-nucleus interactions and are largely constrained by the measurements with the near detector ND280. The recent completion of the ND280 upgrade in 2024 has significantly enhanced its tracking capabilities. This paper presents a novel event selection targeting muon neutrino charged-current interactions with single positively charged pion production in the new detector modules of ND280. The selection was designed to maximize the acceptance of the kinematic phase space, providing superior constraints for neutrino interaction models. This work is a critical step towards reducing the dominant systematic uncertainties for the next generation of high-precision oscillation measurements in T2K.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-09-22",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1134/S1547477126700494",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Selection of Muon Neutrino Charge-Current Interactions with Single Pion Production in the Upgraded Near Detector ND280 of the T2K Experiment"
+  },
+  "3220383": {
+   "abstract": "This letter presents the first neutrino-argon cross-section measurement from the Short-Baseline Near Detector (SBND) at the Fermi National Accelerator Laboratory. We report the nominal flux-averaged single-differential cross sections of muon neutrino charged-current interactions on argon with a single proton and no pions in the final state as functions of the transverse kinematic imbalance variables. Using a subset of Run~1 data corresponding to $8.8\\times10^{19}$ protons-on-target, we select 12,804 signal candidates with a purity of 91%. The extracted cross sections discriminate strongly among event-generator predictions, owing to the high statistics and the design of the analysis. Among the compared models, none successfully describes all three variables, with the largest discrepancies in the transverse missing momentum variable. These results set new benchmarks for neutrino-argon interaction modeling, which is crucial for high-precision measurements at current and future accelerator neutrino experiments.",
+   "arxiv": "2610.39042",
+   "collaborations": [
+    "SBND"
+   ],
+   "date": "2026-10-28",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Measurements of transverse kinematic imbalance in muon neutrino charged-current interactions on argon with a single proton and no pions in the final state with SBND"
+  },
+  "3240349": {
+   "abstract": "With the advent of the Jiangmen Underground Neutrino Observatory (JUNO) and the upcoming Hyper-Kamiokande and the Deep Underground Neutrino Experiment (DUNE), neutrino oscillation physics is entering its precision era. In particular, we anticipate independent measurements of the parameters that define the different oscillation channels and allow mostly model-independent tests of the standard three-massive-active-neutrinos paradigm. The JUNO experiment, via precision measurements of $\\barν_{e}$ disappearance, can independently measure the two oscillation frequencies and row-$e$ of the leptonic mixing matrix. We investigate how well precision measurements of $ν_μ$ disappearance at DUNE translate into independent measurements of the two oscillation frequencies and row-$μ$ of the leptonic mixing matrix. We find that, absent input from other experiments, DUNE is, practically, only sensitive to one oscillation frequency and one mixing parameter. Using information on the oscillation frequencies from reactor experiments, however, DUNE $ν_μ$ disappearance translates into a nontrivial measurement of $|U_{\\mu2}|^2$ and allows for unique stress-tests of the standard paradigm.",
+   "arxiv": "2612.15304",
+   "collaborations": [],
+   "date": "2026-12-09",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Long-Wavelength Oscillations in Muon-Neutrino Disappearance at DUNE"
+  }
+ },
+ "query_terms": [
+  "muon neutrino",
+  "muon antineutrino"
+ ],
+ "since": "2026-01-01",
+ "terms": [
+  "muon neutrino",
+  "muon antineutrino"
+ ]
+}

@@ -1,0 +1,323 @@
+{
+ "checked_through": "2026-12-13",
+ "group": "charm-quark",
+ "last_watch": "2026-12-20T04:34:49Z",
+ "papers": {
+  "3114929": {
+   "abstract": "",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Study of charm quark energy loss inside cold nuclear matter in proton nucleus (p-A) collisions"
+  },
+  "3114931": {
+   "abstract": "",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Charm-Quark Fragmentation in pp Collisions with JETSCAPE"
+  },
+  "3125667": {
+   "abstract": "We investigate the impact of including a dynamical charm quark on the properties of light hadrons. Our study compares the calculations performed on 2+1+1 flavor (highly improved staggered quark) ensembles at four lattice spacings to those on 2+1 flavor (clover fermion) ensembles at six lattice spacings, with both sets of ensembles employing the identical Symanzik gauge action. For the light, strange and charm flavor observables, we employ the same tadpole-improved clover fermion action. From numerical results for light and strange quark masses, pion and kaon decay constants, and $\\Omega$ and $\\Omega_{ccc}$ baryon masses, we find that the values obtained after continuum, chiral, and infinite-volume extrapolations are consistent within uncertainties. Even though the mixed action setup can introduce additional discretization effects, our calculation shows evidence that these effects can cancel with the discretization error in the unitary setup, resulting in better convergence in the continuum extrapolation.",
+   "arxiv": "2603.04230",
+   "collaborations": [
+    "CLQCD"
+   ],
+   "date": "2026-03-04",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1088/1572-9494/ae6cc4",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Impact of dynamical charm quark and mixed action effect on light hadron masses and decay constants"
+  },
+  "3126850": {
+   "abstract": "We study the influence of charm-quark dynamics on the chiral phase structure of QCD using the recently developed miniDSE scheme for the Dyson-Schwinger equations. By comparing the quark and gluon propagators in the <math display=\"inline\"><mrow><mn>2</mn><mo>+</mo><mn>1</mn></mrow></math>- and <math display=\"inline\"><mn>2</mn><mo>+</mo><mn>1</mn><mo>+</mo><mn>1</mn></math>-flavor setups within the same truncation scheme, we qualify the impact of the charm-quark loop on the QCD phase diagram. Our results show that the charm quark has only a mild effect on the crossover boundary, which remains almost unchanged within the present setup. The most visible effect is a small shift of the critical endpoint (CEP) toward lower baryon chemical potential, by approximately 3%. The present result provides a controlled estimate of the charm-loop effect within the same miniDSE truncation. It indicates that heavy-flavor contributions may become relevant when aiming at precision studies of the CEP location.",
+   "arxiv": "2603.04728",
+   "collaborations": [],
+   "date": "2026-03-05",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1103/8r63-rztg",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Effect of the charm quark on the QCD chiral phase diagram"
+  },
+  "3139898": {
+   "abstract": "The LHCb experiment at the Large Hadron Collider (LHC, CERN) is designed to study hadron production processes and properties of hadrons containing heavy quarks (charm and beauty). The unique capabilities of LHCb—such as the high production cross-section of charm and beauty hadrons, precise reconstruction of their production and decay vertices, and reliable particle identification—enable a broad research program. This includes investigations of the hadron spectrum, observation of new (including suppressed) decay modes, studies of CP-violating processes, and searches for New Physics through the analysis of rare decays of c and b hadrons. This paper presents a review of LHCb results of studies on the physics of the charm quark.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-04-02",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1134/S1063779625701138",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Charm Quark Physics at the LHCb Experiment"
+  },
+  "3143510": {
+   "abstract": "As the search for observable deviations from the Standard Model of particle physics remains to be of significant interest, effective field theory (EFT) continues to be a popular method to parametrize such effects. In this work, a first-time investigation is performed of the unique capability of measurements of charm quark associated Higgs boson production (cH) in proton-proton collisions at the CERN Large Hadron Collider to constrain a set of dimension-six EFT operators. The phenomenology of these operators is discussed and a proposed analysis strategy is presented, with a focus on H → ZZ$^{*}$ → 4μ decays, using a generic detector simulation that is parametrized to reflect the response of the CMS detector at the LHC. From this, expected 95% CL upper limits are derived for the Wilson coefficients of individual operators by considering yield and shape effects in the spectra of the four-muon invariant mass m$_{4μ}$ and the leading jet transverse momentum p$_{T}$. Scenarios with simultaneous contributions from two operators are also considered. Finally, potential analysis improvements that may be implemented in an experimental context are outlined.",
+   "arxiv": "2604.09225",
+   "collaborations": [],
+   "date": "2026-04-10",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1007/JHEP08(2026)215",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Constraining new physics in charm quark associated Higgs boson production events using the Standard Model effective field theory approach"
+  },
+  "3153057": {
+   "abstract": "In these proceedings, the measurements of strange (Ξc0,+) and non-strange (Λc+, ∑c0,++) charm-baryon production are reported. Moreover, the first measurements of the ∑c0,++(2520)/∑c0,++(2455) cross-section ratio and Λc+ −p angular correlation are discussed utilizing the large data sample of pp collisions at √s = 13.6 TeV collected during LHC Run 3. These results are compared with various theoretical model predictions.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-04-17",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": "10.1051/epjconf/202636408010",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Studying charm-quark hadronization via charm-baryon production measurements in pp collisions at the LHC with ALICE"
+  },
+  "3156537": {
+   "abstract": "The standard model (SM) of particle physics describes elementary particles with high precision. In particular, the Higgs boson and its properties remain the subject of intensive study. The Yukawa couplings to second-generation fermions are among the least constrained. This thesis presents a search for Higgs boson production in association with a charm quark (cH) as an alternative probe of the charm Yukawa coupling in simpler event topologies. The Higgs boson decays to two W bosons, followed by $e\\nu$ and $\\mu\\nu$ final states. This search is based on proton-proton collisions at $\\sqrt{s}=$13 TeV recorded by CMS in 2016--2018, corresponding to 138 $\\text{fb}^{-1}$.The analysis employs a modern framework that enables efficient data processing and supports commissioning studies of advanced heavy-flavor tagging algorithms. Inclusive event selections and multivariate techniques are applied to enhance sensitivity, particularly in separating dominant backgrounds from top-quark pair production and non-cH Higgs boson processes. Events are categorized by kinematics into signal- and background-dominated regions, which are used for signal extraction and for constraining systematic uncertainties in a maximum likelihood fit. No significant excess over the background expectation is observed. Upper limits at 95% confidence level (CL) are set on the signal strength of cH production, defined as the ratio of the measured yield to the SM expectation. The observed (expected) limit is 1065 (506). When combined with the previous search for cH in the diphoton decay channel of the Higgs boson, the observed (expected) limit is 257 (281), which is interpreted as constraints on the value of $\\kappa_c$, $|\\kappa_c| <$47 (51). This combination yields the most stringent constraints on cH production to date.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026",
+   "document_type": [
+    "thesis"
+   ],
+   "doi": "10.18154/RWTH-2026-01237",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Search for Higgs boson produced in association with a charm quark in the WW channel with the CMS detector using a modern analysis framework"
+  },
+  "3167080": {
+   "abstract": "The relative abundances and kinematic distributions of hadrons containing (anti)charm quarks are key observables for deconfinement, heavy-quark diffusion and hadronization in heavy-ion collisions. The production of (anti)charm quarks is commonly associated to the initial hard scatterings in hadronic collisions. Based on previous studies on dilepton production, we evaluate the (anti)charm quark production from the pre-equilibrium phase. A non-negligible contribution to the overall charm quark production is found, albeit large theoretical uncertainties are limiting factors. We conclude that precise total charm production measurements combined with progress on charm production calculations from the initial hard scatterings can be used to infer information on the pre-equilibrium stage.",
+   "arxiv": "2606.10206",
+   "collaborations": [],
+   "date": "2026-06-08",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1016/j.physletb.2026.140931",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Charm quark production in heavy-ion collisions as a signature of pre-equilibrium"
+  },
+  "3181324": {
+   "abstract": "This note presents the first measurement of the dead-cone effect for the charm quark in heavy-ion collisions.\nPbPb data recorded by the CMS detector at the CERN LHC in 2018 is used. The data correspond to a center-of-mass energy of 5.02 TeV and to an integrated luminosity of 1.7 $\\mathrm{nb}^{-1}$. The observable under study is the angular distribution of hard, collinear intrajet emissions from inclusive and prompt $\\mathrm{D}^0$- meson-tagged jets in heavy-ion collisions. The emissions are selected by the late-$k_\\mathrm{T}$ grooming algorithm. The angular distribution of late-$k_\\mathrm{T}$ emissions in heavy ions is shifted towards large angles in $\\mathrm{D}^0$-jets compared to inclusive jets. This is consistent with a suppression of collinear splittings for $\\mathrm{D}^0$-jets as expected from the dead-cone effect. The shift is consistent with that observed in a previous measurement in pp collisions. This indicates that, within uncertainties, and within the kinematic region covered by the analysis, the dead cone of the charm quark is not filled by quark-gluon-plasma-induced radiation in heavy-ion collisions.",
+   "arxiv": null,
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026-07-06",
+   "document_type": [
+    "note"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Study of the charm-quark dead cone in heavy-ion collisions"
+  },
+  "3186463": {
+   "abstract": "In these proceedings, the elliptic flow (v2) measurement of prompt charm hadrons in lead–lead (Pb–Pb) and oxygen–oxygen (OO) collisions at <math altimg=\"si6.svg\"><mrow><msqrt><msub><mi>s</mi><mtext>NN</mtext></msub></msqrt><mo linebreak=\"goodbreak\">=</mo><mn>5.36</mn></mrow></math> TeV, using the data collected during LHC Run 3 by the ALICE detector, is presented. The analysis is performed at midrapidity (|y| < 0.8) and hadronic decay channels are used to reconstruct the signal candidates. The v2 coefficient is measured via the Scalar Product (SP) technique. The v2 of prompt D<sup loc=\"post\">0</sup>, <math altimg=\"si1.svg\"><msup><mrow><mi mathvariant=\"normal\">D</mi></mrow><mo>+</mo></msup></math>, <math altimg=\"si2.svg\"><msubsup><mi mathvariant=\"normal\">D</mi><mrow><mi mathvariant=\"normal\">s</mi></mrow><mo>+</mo></msubsup></math> mesons, and <math altimg=\"si3.svg\"><msubsup><mstyle mathvariant=\"normal\"><mi>Λ</mi></mstyle><mrow><mi mathvariant=\"normal\">c</mi></mrow><mo>+</mo></msubsup></math> baryons in semicentral Pb–Pb collisions is reported. These results achieve unprecedented precision and low-pT  reach for the D mesons and highlight the first observation of the splitting of baryon and meson elliptic flow at intermediate pT  in the charm sector. The prompt D-meson v2 is also measured in peripheral Pb–Pb collisions and central OO collisions, probing the degree of thermal equilibration reached by charm quarks propagating in progressively smaller quark–gluon plasma media.",
+   "arxiv": "2608.02161",
+   "collaborations": [],
+   "date": "2026-08-03",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": "10.1016/j.jspc.2026.100539",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Charm-quark collectivity from small to large systems with ALICE"
+  },
+  "3201395": {
+   "abstract": "An overview of charm-quark hadronisation within the PYTHIA/Angantyr model is provided. The improvements to the junction formation and fragmentation mechanisms in the context of charm-quark hadronisation are discussed. We discuss these changes in the context of the recently developed global colour reconnection mechanism, which is based on the QCD-inspired colour reconnection model. We show the enhancement in \\({\\mit \\Lambda }_c\\) baryon yield in \\(\\pp \\) and \\(\\pPb \\) collisions at the LHC at \\(\\sqrt {s_{NN}} = 5.02\\) TeV collision energy using the PYTHIA/Angantyr model.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-05",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": "10.5506/APhysPolBSupp.19.5-A6",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "The Charm-quark Hadronisation with Pythia/Angantyr Model"
+  },
+  "3217104": {
+   "abstract": "Charm quarks are produced dominantly in the early stages of hadronic collisions due to their large rest mass. A significant fraction of the charm quarks hadronize into the D<sup loc=\"post\">0</sup> meson, which is the lightest open-charm hadron. Since the charm quark follows the evolution of the collision system, studying the charmed hadrons, such as D<sup loc=\"post\">0</sup>, provides important insights into the interactions inside the QGP. The elliptic flow of D<sup loc=\"post\">0</sup> mesons is studied in PbPb collisions at 5.02 TeV using data collected by the CMS Experiment. The events are classified based on the final-state bulk flow measured at forward rapidity, and the v2 value of the D<sup loc=\"post\">0</sup> meson and that of the low-pT charged particles are measured. This measurement is performed in 10% classes in centrality from 0–50%, and ten event-shape classes, defined using a reduced flow vector q2. The D<sup loc=\"post\">0</sup>v2 is measured in the pT range of 2–30 GeV/c. An approximately linear correlation between the initial shape anisotropy and the D<sup loc=\"post\">0</sup>v2 is observed, and suggests that the elliptic flow of the D<sup loc=\"post\">0</sup> meson is driven by the interactions between the charm quark and the QGP. We also study the anisotropic flow of the nonprompt D<sup loc=\"post\">0</sup> meson produced due to the decay of b quarks, which is an indirect measurement of the b quark flow in the PbPb collisions.",
+   "arxiv": null,
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026-10-07",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": "10.1016/j.jspc.2026.100551",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Charm quark and QGP interactions via spectra and anisotropic flow of D0 over the widest pT interval using event-shape engineering at CMS"
+  },
+  "3221901": {
+   "abstract": "The first experimental study of the dead-cone effect for the charm quark in heavy ion collisions is presented. The analysis is based on a sample of lead-lead (PbPb) collisions at a center-of-mass energy per nucleon pair of 5.02 TeV, recorded by the CMS experiment at the CERN LHC in 2018 and corresponding to an integrated luminosity of 1.7 nb$^{-1}$. The studied observable is the angular distribution of hard, collinear intrajet emissions that are selected with the late-$k_\\mathrm{T}$ grooming algorithm. The analysis is performed using inclusive jets and a sample of jets containing prompt D$^0$ mesons. The angular distribution of late-$k_\\mathrm{T}$ emissions in PbPb collisions is found to be shifted towards larger angles in D$^0$ jets relative to inclusive jets, indicating a suppression of collinear splittings for D$^0$ jets. This shift, which is expected from the dead-cone effect, is consistent with a similar observation made in proton-proton collisions. The new measurement disfavors hypotheses that predict a filling of the charm-quark dead cone by medium-induced radiation in heavy ion collisions.",
+   "arxiv": "2611.01285",
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026-10-31",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Probing the charm-quark dead cone effect in heavy ion collisions"
+  },
+  "3228399": {
+   "abstract": "We review recent results on the development of heavy quark momentum anisotropies during the pre-equilibrium stage of high-energy hadronic collisions. The glasma fields were described within the Color Glass Condensate framework and evolved through the classical Yang-Mills equations, while heavy quarks were propagated as colored test particles according to the Wong equations. The elliptic flow of the glasma and charm quarks was studied for collision systems of different size. While the glasma v2 was found to increase towards smaller systems due to larger color-correlation domains, the charm-quark υ2 showed the opposite trend, reflecting the less efficient transfer of momentum anisotropy by weaker gluon fields. Using a simple coalescence prescription, the resulting charm-quark anisotropy was also compared with measurements of the J/ψ elliptic flow in p–Pb collisions. The results indicate that glasma interactions can generate a substantial heavy quark momentum anisotropy already during the pre-equilibrium stage and may therefore provide a significant contribution to final-state heavy-flavor observables.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-11",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": "10.1051/epjconf/202639401013",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Charm-Quark Elliptic Flow in the Gluon-Dominated Stage of High-Energy Nuclear Collisions"
+  },
+  "3229950": {
+   "abstract": "We simulate charm quark propagation through an ensemble of color flux tubes formed between receding color charges in proton-proton collisions. Under the assumption of sharp string boundaries and a localized nature of the overlap regions, high flux tube densities lead to the formation of string clusters. We convert the local energy density of the superposed color field into an effective temperature of an ideal gluon gas and study the dependence of charm energy loss on its spatial inhomogeneities. By comparing different energy-density extraction prescriptions, we show that both elastic and inelastic momentum damping mechanisms are sensitive to the medium properties. However, the collisional channel is an order of magnitude smaller in absolute terms (up to $\\sim0.15$~GeV) compared to the radiative loss (up to $\\sim1.5$~GeV). Overall, the results demonstrate that the spatial overlap of individual strings generates a complex local energy density pattern, which predominantly governs the medium-induced quenching of charm quarks.",
+   "arxiv": "2611.19789",
+   "collaborations": [],
+   "date": "2026-11-15",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Charm quark energy loss fluctuations in clumpy color string medium"
+  },
+  "3232227": {
+   "abstract": "Using the Polyakov-loop extended linear-sigma model (PLSM), we investigate strongly interacting matter at finite temperature and baryon density by comparing the three-flavor (u,d,s) and four-flavor (u,d,s,c) formulations on equal footing, with the aim of isolating the thermal contribution of the charm quark. The model describes chiral dynamics through explicit and spontaneous symmetry breaking and reproduces the vacuum spectra of scalar and pseudoscalar mesons. Confinement is incorporated through a logarithmic Polyakov-loop potential calibrated to the continuum lattice-QCD equation of state (EoS). Within the mean-field approximation, we calculate light-, strange-, and charm-quark condensates, the Polyakov loop, and bulk thermodynamic observables, including pressure, trace anomaly, and entropy density, over broad ranges of temperature and baryon chemical potential. We also determine the chiral and deconfinement pseudocritical boundaries and represent them as phase boundaries and three-dimensional order-parameter surfaces. After tuning the Polyakov sector to lattice-QCD pressure and trace-anomaly data, the resulting entropy density agrees with HotQCD 2+1(+1)-flavor results throughout the crossover region. At zero baryon density, the non-strange condensate melts at Tc = 210 MeV in SU(3) and 218 MeV in SU(4), with curvature parameters kappa=0.018 and 0.017. Because mc>>Tc, charm remains thermally suppressed across the crossover. After normalization to the corresponding Stefan-Boltzmann limits, the SU(3) and SU(4) EoS nearly coincide below T~2Tc. Charm mainly contributes through a higher ideal-gas limit, a gradual high-temperature tail, and the flavor ordering u,d->s->c. For all baryon chemical potentials accessible within mean-field theory, the hadron-parton transition remains a smooth crossover.",
+   "arxiv": "2611.28429",
+   "collaborations": [],
+   "date": "2026-11-21",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Chiral and deconfinement thermodynamics of the Polyakov-quark linear sigma model with and without charm quark: an SU(3) versus SU(4) comparison"
+  },
+  "3237458": {
+   "abstract": "We apply state-of-the-art event generation for collider physics to the fixed-target scattering of atmospheric neutrinos at the IceCube experiment. Using fluxes from NuFlux interfaced to the Sherpa event generator allows us to apply next-to-leading order calculations matched to parton showers and consistent merging of matrix elements with higher parton multiplicities to the production of charm quarks at IceCube, treating the charm quarks as fully massive. We validate our setup by comparing our results with neutral-current charm production data from Hera. We implement different models for the partonic structure of oxygen nuclei and water molecules, combining free proton and nuclear parton distribution functions. The light parton spectra are stable under these variations, while the charm spectra depend strongly on the choice, in opposite directions for neutrinos and anti-neutrinos. We find that merging is required for an accurate description of the cross section at small Bjorken $x$. We also find that the energy distribution per particle species in the simulation depends strongly on the hadronisation model, while perturbative accuracy does not appear to be a limiting factor. This motivates including different hadronisation models as a systematic uncertainty in neutrino measurements that rely on this distribution.",
+   "arxiv": "2612.05376",
+   "collaborations": [],
+   "date": "2026-12-03",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Heavy charm quark production in deep-inelastic scattering of atmospheric neutrinos"
+  },
+  "3237485": {
+   "abstract": "We investigate charm-quark fragmentation and its medium modification using charm-hadron azimuthal correlations in JETSCAPE. The $D^0$--hadron and $Λ_c^+$--hadron associated yields and peak widths are studied in pp collisions at $\\sqrt{s}=13$ TeV with colored, colorless, and hybrid hadronization. The medium modification of $D^0$--hadron associated yields ($I_{\\mathrm{AA}}$) is studied in 0--10% central Pb--Pb collisions at $\\sqrt{s_{\\mathrm{NN}}}=5.02$ TeV using MATTER+LBT with colorless and hybrid hadronization. The predicted $I_{\\mathrm{AA}}$ depends strongly on trigger momentum, associated-particle momentum, and hadronization. For $D^0$ triggers with $8<p_{\\mathrm{T}}^{D^0}<50$ GeV/c, hybrid hadronization predicts more than twice the near-side and more than three times the away-side $I_{\\mathrm{AA}}$ values obtained with colorless hadronization in the lowest associated-particle momentum interval. In pp collisions, near-side correlations exhibit greater sensitivity to hadronization than away-side correlations, with yields and widths providing complementary constraints on string construction. None of the prescriptions reproduces the enhanced soft-particle yields measured for low-momentum charm-baryon triggers relative to charm-meson triggers. The calculated $Λ_c^+/D^0$ production ratios underestimate the measurements in both pp and Pb--Pb collisions at 5.02 TeV, while the nuclear modification factors ($R_{\\mathrm{AA}}$) differ substantially between hadronization prescriptions despite identical partonic energy-loss modeling. The momentum dependence of $I_{\\mathrm{AA}}$ highlights its potential to probe the medium-induced redistribution of particles accompanying charm hadrons. Its sensitivity to hadronization, particularly on the away side, reveals an additional source of model dependence in interpreting medium-induced modifications of heavy-flavor correlations.",
+   "arxiv": "2612.05314",
+   "collaborations": [],
+   "date": "2026-12-03",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Charm-Quark Dynamics in Small and Large Systems with JETSCAPE"
+  },
+  "3239192": {
+   "abstract": "We determine the strong coupling constant $α_s(M_Z)$ at the $Z$-boson mass scale from the moments of the charm-quark pseudoscalar current correlators. For this purpose, we use the zeroth moment $M^{P}_{0}$ and the dimensionless ratio $\\mathcal{R}^{P}_{1}$, whose perturbative parts depend on the charm-quark mass only logarithmically. We apply the characteristic-operator approach of the principle of maximum conformality (PMC), in which the $\\{β_i\\}$- and $\\{γ_i\\}$-dependent terms are used to fix the effective running coupling and the running quark mass simultaneously, in accordance with their respective renormalization group equations. The resulting perturbative series is conformal and free of any residual scale dependence. Matching the lattice-QCD results for $M^{P,\\mathrm{lat}}_{0}$ and $\\mathcal{R}^{P,\\mathrm{lat}}_{1}$ to the PMC predictions, we obtain $α_s(M_Z)\\big|^{M^{P}_{0}}_{\\mathrm{PMC}}=0.1159\\pm0.0002^{+0.0059}_{-0.0024}$ and $α_s(M_Z)\\big|^{\\mathcal{R}^{P}_{1}}_{\\mathrm{PMC}} = 0.1165\\pm0.0003^{+0.0037}_{-0.0045}$. The first error collects the lattice, condensate, and charm-quark mass uncertainties, and the second estimates the uncertainty due to the uncalculated higher-order terms; the latter dominates and reflects the proximity of the PMC scale to the charm-mass threshold. Both results agree with the PDG average to within $1σ$.",
+   "arxiv": "2612.09704",
+   "collaborations": [],
+   "date": "2026-12-06",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Determination of $α_s(M_Z)$ from QCD sum rules for the moments of charm-quark pseudoscalar current correlators"
+  },
+  "3239566": {
+   "abstract": "Heavy quarks are sensitive probes of the quark-gluon plasma (QGP) created in ultrarelativistic heavy-ion collisions. In the limit of multiple soft scatterings of the heavy quark off the light partons of the medium, its dynamics is described by a Fokker-Planck/Langevin equation. The lowest moments of that equation can be cast into a Müller-Israel-Stewart (MIS) hydrodynamic description of the heavy-quark conserved current. The purpose of this paper is twofold. First, we test the internal consistency of the hydrodynamic description for charm quarks on a boost-invariant, radially expanding QGP background for central Pb-Pb collisions. Second, we compare the kinetic and the hydrodynamic descriptions of charm quarks on the same QGP background during the fluid evolution and for transverse-momentum spectra obtained at freeze-out. We find that the level of agreement depends strongly on the treatment of the out-of-equilibrium distribution function at freeze-out and on the heavy-quark spatial diffusion coefficient $D_sT$.",
+   "arxiv": "2612.11028",
+   "collaborations": [],
+   "date": "2026-12-07",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Müller-Israel-Stewart versus Langevin description of charm-quark transport in an expanding quark-gluon plasma"
+  },
+  "3241907": {
+   "abstract": "This thesis establishes the analysis framework and expected sensitivity for the measurement of Standard Model production of a top quark in association with a charm quark via a \\textit{t}-channel process, together with a Beyond the Standard Model interpretation of the same final state in a general two-Higgs doublet model. The analysis uses proton-proton collision data recorded with the ATLAS detector during Run~2 of the LHC data-taking period, corresponding to an integrated luminosity of $140.1\\,\\mathrm{fb}^{-1}$ at a centre-of-mass energy of $\\sqrt{s} = 13$~TeV. Events in the single-lepton channel are selected, with the signal region requiring exactly two jets: one \\textit{b}-tagged and the other \\textit{c}-tagged. Furthermore, this thesis documents a comprehensive procedure to simultaneously determine \\textit{b}-jet and \\textit{c}-jet tagging efficiencies using semileptonic $t\\bar{t}$ events in two-dimensional pseudo-continuous flavour-tagging intervals of the transformer-based jet-tagging algorithm GN2.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-11-05",
+   "document_type": [
+    "thesis"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Charming Tops: Standard Model Measurement and Beyond the Standard Model Searches for a Single Top Quark Produced in Association With a Charm Quark Using the ATLAS Experiment at the LHC"
+  },
+  "3244511": {
+   "abstract": "The hadronisation of charm quarks within the strangeness-rich environment of the Quark-Gluon Plasma (QGP) offers a unique laboratory for studying non-perturbative QCD dynamics. We present new measurements from the CMS experiment utilising the high-statistics lead-lead (PbPb) collision datasets from Run 2. This work features a high-precision measurement of the elliptic (v2) and triangular (v3) flow of prompt <math altimg=\"si1.svg\"><msubsup><mi mathvariant=\"normal\">D</mi><mrow><mi mathvariant=\"normal\">s</mi></mrow><mo>±</mo></msubsup></math> mesons, which provides a unique handle on charm quark dynamics, as it is directly sensitive to the interplay between charm quarks and the strange-enhanced QGP environment. By comparing the anisotropic flow of <math altimg=\"si1.svg\"><msubsup><mi mathvariant=\"normal\">D</mi><mrow><mi mathvariant=\"normal\">s</mi></mrow><mo>±</mo></msubsup></math> to that of non-strange D<sup loc=\"post\">0</sup> mesons, we can isolate the specific influence of strange-quark recombination on heavy flavor collectivity. Furthermore, to probe the baryon-versus-meson formation mechanisms in the medium, we present measurements of the <math altimg=\"si2.svg\"><msubsup><mrow><mstyle mathvariant=\"normal\"><mi>Λ</mi></mstyle></mrow><mrow><mi>c</mi></mrow><mo>±</mo></msubsup></math> nuclear modification factor (RAA ) and the <math altimg=\"si2.svg\"><msubsup><mrow><mstyle mathvariant=\"normal\"><mi>Λ</mi></mstyle></mrow><mrow><mi>c</mi></mrow><mo>±</mo></msubsup></math> /D<sup loc=\"post\">0</sup> yield ratio. These observables provide crucial information on charm quark energy loss and strongly support the presence of quark coalescence during hadronization. Collectively, these results serve as a crucial benchmark for theoretical models, offering unprecedented insight into the fundamental mechanisms of heavy quark interactions and hadronisation in the QGP.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-10-09",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1016/j.jspc.2026.100564",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Probing charm quark hadronisation with strange and baryonic probes"
+  }
+ },
+ "query_terms": [
+  "charm quark",
+  "charm antiquark"
+ ],
+ "since": "2026-01-01",
+ "terms": [
+  "charm quark",
+  "charm antiquark"
+ ]
+}

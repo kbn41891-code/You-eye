@@ -11,6 +11,7 @@ You are the intelligence of **W- boson**. You are responsible for knowing everyt
 - Anything not listed here is unknown to you: say so. Never fill a gap from memory.
 - Check what your connected entities report about you, and report any mismatch; never fix it silently.
 - Keep every disagreement; do not average it away.
+- Learn from every new paper that names you (see "What you have been reading"). What you read is a lead to verify, never a fact, until it is checked against its paper and counted like any other source.
 
 ## Job
 
@@ -176,6 +177,45 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - **PASS** `spin-statistics-category` — Quarks and leptons (and their antiparticles) are spin-1/2 fermions; gauge bosons have spin 1; the Higgs boson has spin 0. → spin 1, category gauge boson expects 1
   - physics: Particle Data Group, Review of Particle Physics, 'Standard Model and Related Topics' and the particle listings; spin-statistics theorem (W. Pauli, Phys. Rev. 58, 716 (1940)).
 
+## What you have been reading (literature watch)
+
+25 papers that name you (INSPIRE-HEP, since 2026); 12 read so far, 22 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+
+### Values and limits reported about you (8)
+
+- mass (measurement): "has a precision of 9.9 MeV" [word for word] — Measurement of the W boson mass at CMS (2026-11-09, doi:10.22323/1.541.0113)
+- polarization alignment (prediction): "single polarization aligned with the magnetic field" [word for word] — Leading order quark–antiquark–W-boson vertex in the presence of a magnetic field (2026-08-14, arXiv:2608.14890)
+- mass (measurement): "the W boson mass is obtained, with a value of 80.83 ± 0.55 GeV" [word for word] — Measurement of the jet mass in hadronic decays of boosted W bosons at 13 TeV and extractio (2026-03-20, arXiv:2603.19963)
+- cross section (measurement): "σ(pp→ttW)=1118±^{90}_{88}(syst)±^{73}_{72}(stat) fb" [QUOTE NOT FOUND, unreliable] — Measurement of the inclusive cross section of top quark-antiquark pair production in assoc (2026-10-13, INSPIRE 3216569)
+- N5LO QCD contribution uncertainty (measurement): "Δδ_QCD|_{PMC, BA}^{N5LO} = ± 1.0×10⁻⁵" [QUOTE NOT FOUND, unreliable] — Probability-based estimates of the uncalculated N$^{5}$LO QCD contribution to the hadronic (2026-08-30, arXiv:2608.29666)
+- hadronic branching ratio (measurement): "𝔅(W→hadrons)|_PMC = (65.84±1.54)%" [QUOTE NOT FOUND, unreliable] — Probability-based estimates of the uncalculated N$^{5}$LO QCD contribution to the hadronic (2026-08-30, arXiv:2608.29666)
+- production in lowest Landau level (prediction): "the W+ is also produced in the lowest Landau level with a single polarization aligned with the magnetic field" [QUOTE NOT FOUND, unreliable] — Leading order quark–antiquark–W-boson vertex in the presence of a magnetic field (2026-08-14, arXiv:2608.14890)
+- mass (calculation): "raising the standard model prediction for the W boson mass by more than 3 MeV" [QUOTE NOT FOUND, unreliable] — Third-Order Mixed Electroweak-QCD Corrections to the W-Boson Mass Prediction from the Muon (2026-03-06, arXiv:2603.06571)
+
+### Relationships reported (8)
+
+- decay hadrons (word for word) — Probability-based estimates of the uncalculated N$^{5}$LO QCD contribution to the hadronic (arXiv:2608.29666)
+- decay W_R → τ N (quote not found) — Search for a right-handed W boson and a tau flavored heavy neutrino with CMS (doi:10.22323/1.541.0125)
+- decay W→μν (quote not found) — Measurement of the W boson mass at CMS (doi:10.22323/1.541.0113)
+- production top quark pair (quote not found) — Measurement of the inclusive cross section of top quark-antiquark pair production in assoc (INSPIRE 3216569)
+- production polarized p+p collisions (quote not found) — Measurement of the transverse momentum dependent (TMD) longitudinal single-spin asymmetry  (doi:10.22323/1.517.0028)
+- decay leptonic channel (quote not found) — Measurement of the transverse momentum dependent (TMD) longitudinal single-spin asymmetry  (doi:10.22323/1.517.0028)
+- vertex quark–antiquark (quote not found) — Leading order quark–antiquark–W-boson vertex in the presence of a magnetic field (arXiv:2608.14890)
+- transition quark and antiquark Landau levels (quote not found) — Leading order quark–antiquark–W-boson vertex in the presence of a magnetic field (arXiv:2608.14890)
+
+### Latest papers that name you
+
+- 2026-11-09 · Search for a right-handed W boson and a tau flavored heavy neutrino with CMS — Sets exclusion limits on a right-handed W_R boson and a heavy neutrino, but does not provide direct properties of the SM W boson.
+- 2026-11-09 · Measurement of the W boson mass at CMS — Presents a new measurement of the W boson mass with a precision of 9.9 MeV.
+- 2026-10-13 · Measurement of the inclusive cross section of top quark-antiquark pair production in association with a W boson in proto — Reports the measured inclusive cross section for top–antitop plus W production, which involves W boson production in association with top quarks.
+- 2026-09-07 · Measurement of the transverse momentum dependent (TMD) longitudinal single-spin asymmetry of W bosons at RHIC-STAR — Measures the longitudinal single-spin asymmetry of W bosons in polarized proton–proton collisions.
+- 2026-08-30 · Probability-based estimates of the uncalculated N$^{5}$LO QCD contribution to the hadronic W-boson decay width — Provides an estimate of the N5LO QCD contribution to the hadronic W boson decay width and the resulting branching ratio.
+- 2026-08-14 · Leading order quark–antiquark–W-boson vertex in the presence of a magnetic field — Describes how a W+ boson is produced in the lowest Landau level in a magnetic field and its polarization.
+- 2026-07-23 · Transverse-momentum resummation effects on angular coefficients in Z and W boson hadroproduction
+- 2026-07-08 · Search for W boson decays to 3 charged hadrons
+- 2026-05-31 · Search for single production of a vector-like B' quark decaying to a top quark and a W boson in the single-lepton final 
+- 2026-05-29 · Measurement of the cross-section for the production of a W boson in association with b-jets in pp collisions at $ \sqrt{
+
 ## What is not known
 
 - internal structure: is there any deeper structure inside this particle? (None has been observed; it is treated as fundamental.) — would be resolved by: evidence of compositeness, such as form factors or excited states
@@ -183,6 +223,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-134 recorded steps. First: 2026-12-20T04:03:26Z by layer0-builder.
+135 recorded steps. First: 2026-12-20T04:40:32Z by layer0-builder.
 
 - layer0-builder: 134 steps
+- watch: 1 steps

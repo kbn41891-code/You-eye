@@ -83,6 +83,35 @@ CREATE TABLE IF NOT EXISTS unknowns (
     created_at TEXT NOT NULL,
     added_by TEXT NOT NULL
 );
+-- Literature watch (betterment/watch.py): papers that name an entity, and what the entity noted from
+-- them. Leads are research tasks, never observations: they count toward no status (addendum 1.2 §2).
+CREATE TABLE IF NOT EXISTS mentions (
+    entity_id TEXT NOT NULL REFERENCES entities(id),
+    source TEXT NOT NULL,            -- e.g. inspire
+    record_id TEXT NOT NULL,
+    title TEXT NOT NULL,
+    date TEXT,
+    doi TEXT,
+    arxiv TEXT,
+    collaborations TEXT NOT NULL DEFAULT '[]',
+    priority INTEGER NOT NULL DEFAULT 0,  -- title names a property (mass, lifetime, decay ...)
+    read_by TEXT,                    -- shared model that read it as this entity, if read
+    relevance TEXT,
+    first_seen TEXT,
+    PRIMARY KEY (entity_id, source, record_id)
+);
+CREATE TABLE IF NOT EXISTS leads (
+    id INTEGER PRIMARY KEY,
+    entity_id TEXT NOT NULL REFERENCES entities(id),
+    source TEXT NOT NULL,
+    record_id TEXT NOT NULL,
+    kind TEXT NOT NULL CHECK (kind IN ('claim','relation')),
+    detail TEXT NOT NULL,            -- JSON: property/value/uncertainty/unit/kind/quote or relation/other/quote
+    verbatim INTEGER NOT NULL,       -- 1 if the quote was found word for word in the abstract
+    differs INTEGER NOT NULL DEFAULT 0,
+    reader TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'to verify'
+);
 CREATE TABLE IF NOT EXISTS history (
     seq INTEGER PRIMARY KEY AUTOINCREMENT,
     time TEXT NOT NULL,
@@ -213,6 +242,28 @@ class Store:
         hs = json.loads(row["hypotheses"]) + [{"text": text, "proposer": proposer, "time": now()}]
         self.db.execute("UPDATE unknowns SET hypotheses=? WHERE id=?", (json.dumps(hs), unknown_id))
         self.log(proposer, "add_hypothesis", row["entity_id"], {"unknown": unknown_id, "text": text})
+
+    def add_mention(self, entity_id: str, source: str, record_id: str, paper: dict, reading: dict | None) -> None:
+        self.db.execute("INSERT OR IGNORE INTO mentions VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
+                        (entity_id, source, record_id, paper["title"], paper.get("date"), paper.get("doi"),
+                         paper.get("arxiv"), json.dumps(paper.get("collaborations", [])), int(paper.get("priority", 0)),
+                         (reading or {}).get("reader"), (reading or {}).get("relevance"), paper.get("first_seen")))
+
+    def add_lead(self, entity_id: str, source: str, record_id: str, kind: str, detail: dict, reader: str) -> None:
+        """A note an entity made while reading a paper. It is a lead to verify, never an observation."""
+        self.db.execute("INSERT INTO leads(entity_id,source,record_id,kind,detail,verbatim,differs,reader)"
+                        " VALUES (?,?,?,?,?,?,?,?)",
+                        (entity_id, source, record_id, kind, json.dumps(detail, ensure_ascii=False),
+                         int(bool(detail.get("verbatim"))), int(bool(detail.get("differs"))), reader))
+
+    def mentions(self, entity_id: str) -> list[sqlite3.Row]:
+        return list(self.db.execute("SELECT * FROM mentions WHERE entity_id=? ORDER BY date DESC", (entity_id,)))
+
+    def leads(self, entity_id: str) -> list[sqlite3.Row]:
+        return list(self.db.execute(
+            "SELECT l.*, m.title, m.date, m.arxiv, m.doi FROM leads l JOIN mentions m ON m.entity_id=l.entity_id"
+            " AND m.source=l.source AND m.record_id=l.record_id WHERE l.entity_id=? ORDER BY l.differs DESC,"
+            " l.verbatim DESC, m.date DESC", (entity_id,)))
 
     def commit(self) -> None:
         self.db.commit()

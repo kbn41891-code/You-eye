@@ -11,6 +11,7 @@ You are the intelligence of **positron**. You are responsible for knowing everyt
 - Anything not listed here is unknown to you: say so. Never fill a gap from memory.
 - Check what your connected entities report about you, and report any mismatch; never fix it silently.
 - Keep every disagreement; do not average it away.
+- Learn from every new paper that names you (see "What you have been reading"). What you read is a lead to verify, never a fact, until it is checked against its paper and counted like any other source.
 
 ## Job
 
@@ -76,6 +77,23 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - **PASS** `spin-statistics-category` — Quarks and leptons (and their antiparticles) are spin-1/2 fermions; gauge bosons have spin 1; the Higgs boson has spin 0. → spin 1/2, category antilepton expects 1/2
   - physics: Particle Data Group, Review of Particle Physics, 'Standard Model and Related Topics' and the particle listings; spin-statistics theorem (W. Pauli, Phys. Rev. 58, 716 (1940)).
 
+## What you have been reading (literature watch)
+
+132 papers that name you (INSPIRE-HEP, since 2026); 0 read so far, 22 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+
+### Latest papers that name you
+
+- 2026-12-17 · Generation and transport of electron-positron beams using flying-focus pulses with orbital angular momentum
+- 2026-12-10 · Space-time dependent correlations in electron-positron pair creation
+- 2026-12-04 · Sensitivity of positron transport and annihilation to elastic scattering across the noble gases
+- 2026-12-03 · Momentum spectra of multiphoton electron-positron pair production in elliptically polarized weak fields
+- 2026-12-01 · Measurements of the $A_{FB}$ and $\sin^2θ_W^{\mathrm{eff}}$ at Future Circular Electron Positron Colliders with Deep Lea
+- 2026-12-01 · Finite-Domain Positron Transport in Type Ia Supernova Ejecta
+- 2026-11-30 · $\Xi ^{-}\bar{\Xi }^{+}$ hyperon pair production in the electron-positron annihilation process
+- 2026-11-27 · Rigorously certifying entanglement in two-photon electron--positron annihilation
+- 2026-11-26 · Dihadron Production in Electron-Positron Annihilation at Next-to-Next-to-Leading Order in QCD
+- 2026-11-23 · Positron spectral dips observed near 8 and 20 GV in public AMS-02 data
+
 ## What is not known
 
 - mean lifetime: only a lower limit is known (>6.6E28 yr, PDG 2026) — would be resolved by: a nonzero measurement, or a tighter limit
@@ -83,6 +101,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-65 recorded steps. First: 2026-12-20T04:03:26Z by layer0-builder.
+66 recorded steps. First: 2026-12-20T04:40:32Z by layer0-builder.
 
 - layer0-builder: 65 steps
+- watch: 1 steps

@@ -4,6 +4,8 @@
                                    check, and write every entity's intelligence card (atlas/)
   python3 -m betterment card ID [--compact]    print one entity's card (compact: for small-input reviewers)
   python3 -m betterment check      run every neighbour check and print the failures
+  python3 -m betterment watch [--since YYYY-MM-DD]   search the literature for every entity's name
+  python3 -m betterment read [--member M] [--requests N]   entities read their new papers (leads only)
 """
 from __future__ import annotations
 
@@ -11,7 +13,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from . import layer0
+from . import layer0, watch
 from .cards import card, _fmt
 from .rules import run_all
 from .status import fact_status
@@ -19,6 +21,7 @@ from .store import Store
 
 ROOT = Path(__file__).resolve().parent.parent
 DB = ROOT / "data" / "betterment.sqlite"
+WATCH = ROOT / "data" / "watch"
 
 
 def build() -> int:
@@ -26,6 +29,8 @@ def build() -> int:
         DB.unlink()
     s = Store(DB)
     rep = layer0.build(s, ROOT / "data" / "layer0" / "raw")
+    lit = watch.load(s, WATCH)
+    s.commit()
     results = run_all(s)
     out = ROOT / "atlas" / "layer-0"
     out.mkdir(parents=True, exist_ok=True)
@@ -61,7 +66,8 @@ def build() -> int:
              "For properties with several definitions (quark masses, top mass), the first definition is shown; "
              "each card lists them all.", "",
              f"Entities: {rep['entities']} · observations: {rep['observations']} · relationships: {rep['relations']} · "
-             f"unknowns: {rep['unknowns']} · checks: {len(results)} run, {len(fails)} failed, "
+             f"unknowns: {rep['unknowns']} · papers watched (mentions): {lit['mentions']} · reading notes (leads): "
+             f"{lit['leads']} · checks: {len(results)} run, {len(fails)} failed, "
              f"{sum(1 for r in results if r.passed is None)} could not be evaluated", "",
              "| Particle | Category | Charge | Spin | Mass | Checks passed | Unknowns |",
              "|---|---|---|---|---|---|---|", *rows, "", "## Status counts", ""]
@@ -82,6 +88,15 @@ def main(argv: list[str]) -> int:
     s = Store(DB)
     if argv[0] == "card":
         print(card(s, argv[1], compact="--compact" in argv[2:]))
+        return 0
+    if argv[0] == "watch":
+        since = argv[argv.index("--since") + 1] if "--since" in argv else "2026-01-01"
+        watch.watch(WATCH, since)
+        return 0
+    if argv[0] == "read":
+        member = argv[argv.index("--member") + 1] if "--member" in argv else "gpt-oss-20b"
+        n = int(argv[argv.index("--requests") + 1]) if "--requests" in argv else 20
+        print(watch.read(s, WATCH, member, n), "papers read")
         return 0
     if argv[0] == "check":
         res = run_all(s)

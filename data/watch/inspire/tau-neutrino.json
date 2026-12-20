@@ -1,0 +1,42 @@
+{
+ "checked_through": "2026-12-13",
+ "group": "tau-neutrino",
+ "last_watch": "2026-12-20T04:35:17Z",
+ "papers": {
+  "3110981": {
+   "abstract": "Cosmic rays have been detected with energies up to $10^{21}$ eV, however their origins remain a mystery. Ultrahigh energy (UHE, $E > 10^{17}$ eV) neutrinos, produced by cosmic ray interactions in the source environment, may be the key to solving this mystery. Capable of propagating cosmic distances undeterred, UHE neutrinos may be the only way to explore the distant universe at the most extreme energies. Detecting their minuscule flux, however, remains a major challenge.The Beamforming Elevated Array for COsmic Neutrinos (BEACON) achieves the necessary sensitivity by searching for the radio signature of Earth-skimming tau neutrinos from high elevation. UHE $\\nu_\\tau$ which skim the Earth may interact within, producing a $\\tau$-lepton which can then decay in the lower atmosphere. This decay initiates an up-going extensive air shower (EAS), which in turn produces a radio impulse. By placing phased antenna arrays on mountaintops, BEACON can monitor hundreds of square-kilometers for Earth-skimming $\\nu_\\tau$. In this dissertation, I present a Monte Carlo developed to characterize the sensitivity of BEACON to the UHE neutrino flux. Designed with flexibility in mind, this Monte Carlo can be used to optimize the BEACON design. I find that BEACON can efficiently achieve sensitivity to the UHE $\\nu_\\tau$ flux, and particularly excels at the detection of short-duration astrophysical transients. A prototype of BEACON, consisting of a single phased array in the White Mountains of California, has been operating in various configurations since 2018. The goal of the prototype is to demonstrate EAS detection by a phased radio array at high elevation. To do this, the prototype targets the flux of down-going cosmic rays. I detail the design, construction, and calibration of the BEACON prototype. I present a cosmic ray Monte Carlo developed for the BEACON prototype and a cosmic ray search conducted within the 2021 dataset. I find 1 candidate event on an predicted background of $0.3\\pm0.1$ events.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026",
+   "document_type": [
+    "thesis"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "The Sensitivity of a Mountaintop Tau Neutrino Telescope"
+  },
+  "3204004": {
+   "abstract": "We investigate the sensitivity of future muon colliders to the anomalous magnetic moment of the tau neutrino within a model-independent effective field theory framework. The analysis is performed through the subprocess $μ^{-}γ\\rightarrow μ^{-}ν\\barν$ where the initial-state photon is described using the Equivalent Photon Approximation. Signal and background events are generated with MadGraph5$\\_$aMC$@$NLO, followed by parton showering and hadronization with PYTHIA8. Detector effects are simulated using DELPHES3, while the event reconstruction and analysis are carried out via the MadAnalysis5 framework. Optimized kinematic selection criteria are determined for center-of-mass energies of 3, 10 and 30 TeV muon colliders. The expected sensitivities are evaluated using the Asimov significance method. The best sensitivity is obtained for the 30 TeV muon collider option, where the anomalous magnetic moment of the tau neutrino can be probed down to $μ_{ττ}=5.21\\times10^{-8}\\,μ_B$ at the 5$σ$ significance level assuming a 1% systematic uncertainty. Our sensitivity bounds improve the current direct experimental limit reported by the DONUT Collaboration up to one order of magnitude and demonstrate the strong potential of future muon colliders for probing neutrino electromagnetic interactions.",
+   "arxiv": "2609.16769",
+   "collaborations": [],
+   "date": "2026-09-15",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Probing the Tau Neutrino Magnetic Moment via the $μ^{-}γ\\rightarrow μ^{-}ν\\barν$ Process at Future Muon Colliders"
+  }
+ },
+ "query_terms": [
+  "tau neutrino",
+  "tau antineutrino"
+ ],
+ "since": "2026-01-01",
+ "terms": [
+  "tau neutrino",
+  "tau antineutrino"
+ ]
+}

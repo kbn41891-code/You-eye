@@ -1,0 +1,361 @@
+{
+ "checked_through": "2026-12-13",
+ "group": "w-boson",
+ "last_watch": "2026-12-20T04:35:38Z",
+ "papers": {
+  "3096764": {
+   "abstract": "",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-01-02",
+   "document_type": [
+    "thesis"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "High-precision measurement of the W boson mass with the CMS experiment"
+  },
+  "3096797": {
+   "abstract": "",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-01-02",
+   "document_type": [
+    "thesis"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Improving the Search for Higgs Boson Pair Production in the Bottom-Quark and W-Boson Decay Channel Using a Single-Lepton Resolved Final State"
+  },
+  "3098677": {
+   "abstract": "The production cross sections of the Standard Model Higgs boson decaying into a pair of W bosons have been measured in proton-proton collisions at a center-of-mass energy of 13 TeV. The analysis targets Higgs bosons produced through gluon-gluon fusion, vector boson fusion, and in association with a vector boson. Candidate events were selected based on the presence of at least two charged leptons and moderate missing transverse momentum, focusing on scenarios where at least one leptonically decaying W boson is originating from the Higgs boson. The results are presented as both inclusive and differential cross sections within the simplified template cross section framework, and include measurements of the Higgs boson’s couplings to vector bosons and fermions. Data collected by the CMS detector from 2016 to 2018, corresponding to an integrated luminosity of $138 \\, \\text {fb}^{-1}$, were utilized for this analysis. The signal strength modifier, defined as the ratio of the observed production rate in a specific decay channel to the Standard Model expectation, was measured and found to be consistent with the Standard Model.",
+   "arxiv": null,
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026-01-02",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": "10.1007/978-981-96-4986-0_48",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Higgs Boson Production Cross Section and Couplings in the W Boson Pair Decay Channel in Pp Collisions at $\\sqrt{s}= 13$ TeV with the CMS Detector"
+  },
+  "3109250": {
+   "abstract": "In this work, we present the first computation of the full one-loop electroweak radiative corrections to the process $ \\mu^- \\mu^+ \\to W^\\pm W^\\mp \\to hh $ within the Standard Model (SM). Building upon this, we investigate neutral scalar pair production via vector boson fusion at multi–TeV muon colliders in the framework of the Two-Higgs-Doublet Model (2HDM). In our phenomenological analysis, we introduce an enhancement factor, defined as the ratio of the cross section for SM-like Higgs pair production in the 2HDM to the corresponding SM prediction. This factor is systematically evaluated across the allowed regions of parameter space in both Type-X and Type-Y 2HDMs. Our results indicate that, within the viable Type-X parameter space, this factor can reach a value of 3, whereas it remains between 0.91 and 0.95 across the allowed parameter space of the Type-Y scenario. We observe that the enhancement factor exhibits distinct behaviors in the Type-X and Type-Y 2HDMs. This feature provides a promising opportunity to discriminate between the two scenarios through precision measurements of double Higgs production at future multi–TeV colliders. Furthermore, we perform a detailed scan of the cross sections for both CP-odd and CP-even Higgs pair production over the viable parameter spaces of the Type-X and Type-Y 2HDMs. In the Type-Y scenario, at a center-of-mass (CoM) energy $ \\sqrt{s} = 10\\; \\text{TeV} $ and an integrated luminosity of $ {\\cal{L}} = 10000\\; \\text{fb}^{-1} $, both CP-odd and CP-even Higgs pair production in the $ t\\bar{t}b\\bar{b} $ final state, with subsequent top-quark decays into leptons and bottom quarks, can be probed with a statistical significance exceeding the $ 2\\sigma $ level at several viable parameter points.",
+   "arxiv": "2601.12211",
+   "collaborations": [],
+   "date": "2026-01-18",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1088/1674-1137/ae62fa",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Neutral scalar pair production via W-boson fusion at multi–TeV muon colliders*"
+  },
+  "3110962": {
+   "abstract": "",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-02-11",
+   "document_type": [
+    "thesis"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Higgs, the Measurement of a Lifetime. Probing the Higgs Boson Lifetime via Its Off-Shell Production and Decay to W Boson Pairs with the ATLAS Experiment at the LHC"
+  },
+  "3115292": {
+   "abstract": "",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-01",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": "10.1393/ncc/i2026-26028-1",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "The W boson mass measurement at the CMS experiment"
+  },
+  "3124265": {
+   "abstract": "Loops of portal matter (PM) fields carrying both dark and Standard Model (SM) quantum numbers can lead to the kinetic mixing (KM) of the SM photon and the analogous dark photon (DP) of a phenomenologically interesting magnitude. However, in specific frameworks, different loops of these same PM fields can also lead to other new types of interactions between some of the SM fields and the DP via the generation of “dark moment”-like couplings, even though the SM fields carry a zero dark charge at tree level. In recent work, this possibility has been explored for the case when these SM fields are fermionic. In this paper, we extend this idea to the case of the SM <math display=\"inline\"><mi>W</mi></math> boson, employing a previously examined model wherein PM consists of a complex scalar triplet plus a complex singlet, both of which obtain vacuum expectation values and thus also generate the DP mass. While this setup results in a somewhat stronger interaction between the DP and the <math display=\"inline\"><mi>W</mi></math> than in the familiar KM setup, the rate for <math display=\"inline\"><mrow><mi>W</mi><mo>+</mo><mi>DP</mi></mrow></math> production at the LHC is shown to still be rather small and is very difficult to observe due to large SM backgrounds. The direct production of the scalar PM itself, however, is shown to lead to similar new physics signatures but with much larger rates, and are considered here in their own right. The properties of such new PM states may already be constrained by LHC searches in both the <math display=\"inline\"><msup><mi>W</mi><mo>±</mo></msup><mo>+</mo></math> missing transverse energy (MET) and <math display=\"inline\"><mrow><msup><mrow><mi>W</mi></mrow><mrow><mo>+</mo></mrow></msup><msup><mrow><mi>W</mi></mrow><mrow><mo>-</mo></mrow></msup><mo>+</mo><mi>MET</mi></mrow></math> channels.",
+   "arxiv": "2602.24122",
+   "collaborations": [],
+   "date": "2026-02-27",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1103/nsgf-zl32",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Model for dark moments of the \\(W\\) boson"
+  },
+  "3125179": {
+   "abstract": "This work reports a precise measurement of the electroweak production of a W boson in association with two jets (pp → W jj) at √s = 13 TeV, using the full Run II dataset recorded by the CMS experiment at the CERN Large Hadron Collider (LHC), corresponding to an integrated luminosity of 138 fb−1. The process, characterised by the vector boson fusion (VBF) topology, provides a sensitive probe of the gauge structure of the Standard Model (SM) and of possible deviations from it. The first part of the work establishes the theoretical and statistical foundations of the measurement, introducing the mathematical structure of the SM and its Effective Field Theory (EFT) extension, together with the likelihood based methods used for parameter inference. A brief description of the LHC and the CMS detector follows, outlining the experimental environment that enables precision measurements of electroweak processes. The analysis targets single-lepton final states (W → ℓνjj, ℓ = e, µ) consistent with the VBF topology. Particular emphasis is placed on the reliability of simulated samples and on the data-driven corrections applied to improve their modelling. A deep neural network classifier enhances the separation between electroweak and QCD components, and the signal strength is extracted with a simultaneous binned profile-likelihood fit, yielding an expected total uncertainty of 10%. Fiducial and differential measurements are also performed within a restricted particle-level phase space to reduce model dependence. Unfolded cross sections are extracted as functions of several generator-level observables, and an innovative unfolding strategy based on multiclass neural networks is compared to a traditional approach relying on reconstructed observables only. Finally, the measurement is interpreted in the context of the Standard ModelEffective Field Theory, providing sensitivity to higher-dimensional operators that modify electroweak interactions. An independent EFT interpretation of the W jj process is followed by a global CMS combination including all major bosonic channels, in which each input uses fully simulated EFT signal samples with their associated experimental and theoretical uncertainties. This combined result offers a coherent picture of the electroweak sector within the EFT framework and delivers globally consistent constraints on potential deviations from the Standard Model.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-02-02",
+   "document_type": [
+    "thesis"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Measurement of Electroweak W Boson Production via Vector‐Boson Fusion in Proton–Proton Collisions at √s = 13 TeV with the CMS Detector"
+  },
+  "3127299": {
+   "abstract": "We present the calculation of the so far missing <math display=\"inline\"><mi mathvariant=\"script\">O</mi><mo stretchy=\"false\">(</mo><msup><mi>α</mi><mn>2</mn></msup><msub><mi>α</mi><mi mathvariant=\"normal\">s</mi></msub><mo stretchy=\"false\">)</mo></math> corrections to the quantity <math display=\"inline\"><mi mathvariant=\"normal\">Δ</mi><mi>r</mi></math>, which relates the Fermi constant to the <math display=\"inline\"><mrow><mi>W</mi></mrow></math>-boson mass and enables precision predictions of the latter. While the <math display=\"inline\"><mi mathvariant=\"script\">O</mi><mo stretchy=\"false\">(</mo><msup><mi>α</mi><mn>2</mn></msup><msub><mi>α</mi><mi mathvariant=\"normal\">s</mi></msub><mo stretchy=\"false\">)</mo></math> corrections from diagrams with two closed fermion loops are already known, we here focus on the subset with one closed fermion loop, which is a substantially more complex problem. The calculation has been carried out through a combination of analytical and numerical techniques for the three-loop integrals and the on-shell renormalization. The impact of the new corrections is numerically significant, raising the standard model prediction for the <math display=\"inline\"><mrow><mi>W</mi></mrow></math>-boson mass by more than 3 MeV.",
+   "arxiv": "2603.06571",
+   "collaborations": [],
+   "date": "2026-03-06",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1103/crzt-ss4w",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Third-Order Mixed Electroweak-QCD Corrections to the <math display=\"inline\"><mi>W</mi></math>-Boson Mass Prediction from the Muon Lifetime"
+  },
+  "3132411": {
+   "abstract": "The jet mass of W bosons decaying to a quark-antiquark pair is measured in W+jets events from proton-proton collisions at a center-of-mass energy of 13 TeV. The data used were collected by the CMS experiment at the CERN LHC and correspond to an integrated luminosity of 138 fb$^{-1}$. Hadronic decays of W bosons with high momenta produce strongly collimated decay products due to the large Lorentz boost, and are reconstructed as single large-radius jets. These jets have a characteristic substructure that is exploited to distinguish them from the large background of quark- and gluon-initiated jets. The jet mass is computed using the soft-drop algorithm, which suppresses soft wide-angle radiation that leads to a broadening of the jet mass distribution. For the first time, unfolded measurements are presented of the double-differential W+jets cross section as a function of the jet transverse momentum and soft-drop mass. From these distributions, the W boson mass is obtained, with a value of 80.83 $\\pm$ 0.55 GeV, achieving the smallest uncertainty available today from an all-jets final state at a hadron collider.",
+   "arxiv": "2603.19963",
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026-03-20",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1007/JHEP07(2026)054",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Measurement of the jet mass in hadronic decays of boosted W bosons at 13 TeV and extraction of the W boson mass"
+  },
+  "3139370": {
+   "abstract": "The recent measurement of the $W$ boson mass by the CDF II collaboration exhibits a significant tension with the Standard Model (SM) prediction and other experimental determinations. In this work, we investigate the implications of this result within the framework of the Two-Higgs-Doublet Model (2HDM), focusing on radiative corrections to electroweak precision observables parameterized in terms of the oblique parameters $ΔS$, $ΔT$, and $ΔU$. Using global electroweak fits, we analyze how the inclusion of the CDF measurement modifies the preferred parameter space. We show that the observed shift in $m_W$ can be accommodated in the 2HDM through enhanced contributions to $ΔT$, arising from mass splittings in the scalar sector. The resulting constraints on the scalar spectrum are presented and compared with those obtained using previous electroweak data. These results highlight the role of precision observables in probing extended Higgs sectors and provide updated bounds on viable 2HDM parameter space.",
+   "arxiv": "2604.03382",
+   "collaborations": [],
+   "date": "2026-04-03",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Global Electroweak Fit Constraints on the Two-Higgs-Doublet Model in Light of the CDF W -Boson Mass"
+  },
+  "3147036": {
+   "abstract": "A search is performed for the single production of a heavy vector-like quark (VLQ), decaying into a W boson and a b quark. The analysis uses proton-proton collision data collected by the CMS experiment at the CERN LHC at a center-of-mass energy of 13 TeV and corresponding to an integrated luminosity of 138 fb$^{-1}$. The search targets events with leptonic W boson decays. The event signature consists of one electron or muon, large transverse momentum imbalance, at least one jet consistent with coming from the fragmentation of a b quark and having large transverse momentum, and at least one jet in the forward region of the detector. No significant excess over the standard model prediction is observed. Upper limits are set at the 95% confidence level on the production cross section of a VLQ and its coupling $κ_\\mathrm{W}$ to the standard model sector. For a VLQ decaying exclusively into Wb, the upper limit on $κ_\\mathrm{W}$ depends on the VLQ mass and reaches values as low as 0.086 for masses around 1.4 TeV. For $κ_\\mathrm{W}$ = 0.2 the lower limit on the VLQ mass is 2.4 TeV. These are the most stringent limits to date on the single production of VLQs decaying into Wb.",
+   "arxiv": "2604.17564",
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026-04-19",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Search for the single production of vector-like quarks decaying into a W boson and a b quark using single-lepton final states in proton-proton collisions at $\\sqrt{s}$ = 13 TeV"
+  },
+  "3150856": {
+   "abstract": "Precision measurements of top-quark decays provide powerful probes of physics beyond the Standard Model (SM). While the impact of dimension-six operators in the SM effective field theory (SMEFT) has been extensively studied, the role of dimension-eight contributions remains largely unexplored, despite their potential importance as experimental precision improves. In this work, we present a combined analysis of dimension-six and a representative subset of dimension-eight SMEFT effects using the W-boson helicity fractions in top-quark decays. We compute the leading-order contributions of these operators to the top-quark decay width and helicity fractions, and perform one-parameter and selected two-parameter <math display=\"inline\"><msup><mi>χ</mi><mn>2</mn></msup></math> fits to the combined ATLAS (A Toroidal LHC ApparatuS) and CMS (Compact Muon Solenoid) measurements at a reference scale <math display=\"inline\"><mrow><mi mathvariant=\"normal\">Λ</mi><mo>=</mo><mn>1</mn><mtext> </mtext><mtext> </mtext><mi>TeV</mi></mrow></math>. From the fit results, we find that the inclusion of dimension-eight contributions affects the allowed parameter space of several dimension-six coefficients through nontrivial correlations and degeneracies. Since the leading dimension-eight contributions enter at the same order <math display=\"inline\"><mrow><mi mathvariant=\"script\">O</mi><mo stretchy=\"false\">(</mo><msup><mrow><mi mathvariant=\"normal\">Λ</mi></mrow><mrow><mo>-</mo><mn>4</mn></mrow></msup><mo stretchy=\"false\">)</mo></mrow></math> as the squared dimension-six terms retained in our analysis, this highlights the importance of a consistent treatment of the EFT expansion when interpreting SMEFT constraints.",
+   "arxiv": "2605.00819",
+   "collaborations": [],
+   "date": "2026-05-01",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1103/3v41-xkzj",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "$W$-boson helicity fractions in top decay as probes of dimension-six and dimension-eight SMEFT operators"
+  },
+  "3163152": {
+   "abstract": "This paper presents a measurement of the production cross-section of a W boson associated with one or two jets, where at least one jet originates from a b-quark. The data are collected with the ATLAS detector at the LHC in proton-proton collisions at $ \\sqrt{s}=13 $ TeV, corresponding to an integrated luminosity of 140 fb$^{-1}$. Differential cross-sections are presented as a function of the transverse momentum of the b-jet for both the electron and muon decay modes of the W boson. The results corrected for all detector effects are presented in a fiducial region defined with basic lepton and jet kinematics, and compared with theoretical predictions. The combined fiducial cross-section of W + b-jets for the electron and muon channels is measured to be 16.6 ± 1.9 pb, which is consistent with the next-to-leading-order QCD prediction of 16.8 ± 2.3 pb. The relative precision of this measurement is improved by approximately a factor of two compared with the previous ATLAS measurement at $ \\sqrt{s}=7 $ TeV.[graphic not available: see fulltext]",
+   "arxiv": "2605.31205",
+   "collaborations": [
+    "ATLAS"
+   ],
+   "date": "2026-05-29",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1007/JHEP10(2026)027",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Measurement of the cross-section for the production of a W boson in association with b-jets in pp collisions at $ \\sqrt{s}=13 $ TeV with the ATLAS detector"
+  },
+  "3164549": {
+   "abstract": "A search is presented for the single production of a narrow-width vector-like B' quark that decays to a t quark and a W boson. This search targets a single-lepton final state, where a muon or electron originates either from the semileptonic decay of the t quark or from the leptonic decay of the W boson, with the other particle decaying hadronically. The (semi-)leptonic portion of the event is reconstructed from an electron or muon, missing transverse momentum, and a small-radius jet identified as a b quark jet if the muon or electron originates from the t quark. The hadronic portion of the event is reconstructed as a single large-radius jet. The originating particle of the large-radius jet is identified using a neural-network-based tagger, and the dominant background contributions are modeled from data using a neural autoregressive flow network. The data were collected from 2016 to 2018 by the CMS experiment at the LHC in proton-proton collisions at $\\sqrt{s}$ = 13 TeV, corresponding to an integrated luminosity of 138 fb$^{-1}$. This search is the most sensitive to date to the production of single narrow-width B' quarks. It excludes electroweak-singlet B' quarks with $Γ/m_\\mathrm{B'}$ = 5% for masses between 0.8 and 1.23 TeV. Limits are also placed on the production cross section of single B' quarks produced in association with t quarks, and on the coupling factor of the B' quark to electroweak bosons.",
+   "arxiv": "2606.01423",
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026-05-31",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1103/ktbp-csd3",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Search for single production of a vector-like B' quark decaying to a top quark and a W boson in the single-lepton final state in proton-proton collisions at $\\sqrt{s}$ = 13 TeV"
+  },
+  "3181327": {
+   "abstract": "A search is presented for the rare decay of the \\PW boson into the hadronic final state of three charged hadrons. This search is based on proton-proton collision data collected by the CMS experiment at the CERN LHC at center-of-mass energies of 13 and 13.6\\TeV, corresponding to integrated luminosities of 138 and 308\\fbinv, respectively. No evidence for the existence of a signal is observed. An upper limit of $2.4 \\times 10^{-7}$ is set at 95\\% confidence level on the branching fraction of the \\PW boson to three charged hadrons, improving previous results by about a factor of four.",
+   "arxiv": null,
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026-07-08",
+   "document_type": [
+    "note"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Search for W boson decays to 3 charged hadrons"
+  },
+  "3182738": {
+   "abstract": "We present a comprehensive analysis of the angular coefficients of $Z$ and $W$ boson production at hadron colliders in different kinematical ranges, using data from the ATLAS, LHCb, and CMS Collaborations at the LHC, including the recent CMS measurement at $\\sqrt{s}=13$~TeV, as well as CDF data at the Tevatron. We provide theoretical predictions obtained by consistently combining the resummation of logarithmically enhanced QCD corrections at small transverse momentum $q_T$ up to next-to-next-to-leading logarithmic accuracy (NNLL) with the fixed-order calculation through $\\mathcal{O}(α_S^2)$. The fixed-order helicity cross sections entering the finite component are evaluated using the new complete analytic NLO calculation implemented in the DYTurbo program. This implementation makes it possible to obtain fast and numerically stable predictions for all the angular coefficients and to perform an extensive study of their theoretical uncertainties. We quantify the impact of transverse-momentum resummation on the angular coefficients and we estimate the associated theoretical uncertainties, including scale variations, parton distribution functions, non-perturbative effects, the treatment of the transition region and the recoil prescription used to generate the lepton angular distribution of the resummed component. Within the estimated theoretical uncertainties, resummation improves the description of several measurements, particularly for $A_2$, while its impact on $A_0$ depends more strongly on the dataset and on the theoretical choices. The Lam--Tung combination $A_0-A_2$ is essentially unaffected by resummation.",
+   "arxiv": "2607.21395",
+   "collaborations": [],
+   "date": "2026-07-23",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Transverse-momentum resummation effects on angular coefficients in Z and W boson hadroproduction"
+  },
+  "3186740": {
+   "abstract": "A search is presented for a right-handed W boson ($\\mathrm{W}_\\mathrm{R}$) and a heavy neutral lepton (N) in the decay chain $\\mathrm{W}_\\mathrm{R}\\to\\tau\\mathrm{N}$, followed by $\\mathrm{N}\\to\\tau\\mathrm{qq}$. The $\\tau$ lepton originating from the N decay is assumed to decay leptonically, producing an electron or muon, while the other one is assumed to decay hadronically. The search explores two regions of parameter space: one where the decay products of the heavy neutral lepton are merged into a single large-radius jet, and the other where they are well separated in angular distance. The search is performed with the CMS experiment at the CERN LHC using the proton-proton collision data set collected during 2016$-$2018 at a center-of-mass energy of $13~\\mathrm{TeV}$, which corresponds to an integrated luminosity of $138~\\mathrm{fb}^{-1}$. No excess of events above the standard model expectation is observed. For an N mass of $0.1~\\mathrm{TeV}$, $\\mathrm{W}_\\mathrm{R}$ boson masses up to $3.07~\\mathrm{TeV}$ are excluded at $95\\%$ confidence level; assuming an N mass of half the $\\mathrm{W}_\\mathrm{R}$ boson mass, $\\mathrm{W}_\\mathrm{R}$ boson masses up to $3.47~\\mathrm{TeV}$ are excluded.",
+   "arxiv": null,
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026",
+   "document_type": [
+    "note"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Search for a right-handed W boson decaying into a tau-flavored heavy neutral lepton in proton-proton collisions at $\\sqrt{s} = 13~\\mathrm{TeV}$"
+  },
+  "3191573": {
+   "abstract": "We compute the leading order modification to the quark–antiquark–<math display=\"inline\"><mi>W</mi></math>-boson vertex in the presence of a constant and uniform magnetic field, specifically for the case where the quark and antiquark are the <math display=\"inline\"><mi>u</mi></math> and <math display=\"inline\"><mover accent=\"true\"><mi>d</mi><mo stretchy=\"false\">¯</mo></mover></math>, respectively. We find the selection rules for transitions where the <math display=\"inline\"><mi>u</mi></math>, <math display=\"inline\"><mover accent=\"true\"><mi>d</mi><mo stretchy=\"false\">¯</mo></mover></math>, and <math display=\"inline\"><mi>W</mi></math> boson occupy arbitrary Landau levels. We show that, for the particular case where the initial particles each occupy the lowest Landau level, the <math display=\"inline\"><msup><mi>W</mi><mo>+</mo></msup></math> is also produced in the lowest Landau level with a single polarization aligned with the magnetic field. We also illustrate the general findings by computing the case of transitions between low-lying Landau levels and show the correspondence between the polarization vectors for the <math display=\"inline\"><mi>W</mi></math> boson and the polarization states for the quark and the antiquark.",
+   "arxiv": "2608.14890",
+   "collaborations": [],
+   "date": "2026-08-14",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1103/wj7w-m4nc",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Leading order quark–antiquark–<math display=\"inline\"><mi>W</mi></math>-boson vertex in the presence of a magnetic field"
+  },
+  "3197924": {
+   "abstract": "The perturbative QCD corrections to the hadronic decay width of the W boson are currently known up to next-to-next-to-next-to-next-to-leading order ($\\mathrm {N^4LO}$), whereas the exact $\\mathrm {N^5LO}$ correction remains unavailable owing to its formidable computational complexity. In this work, we estimate the $\\mathrm {N^5LO}$ contributions by adopting Bayesian analysis (BA). Before performing the estimation, the principle of maximum conformality (PMC) is employed to improve the precision of the initial scale-dependent perturbative series. Through recursive application of the renormalization group equation, non-conformal terms are absorbed into the strong running coupling, yielding a scheme-independent, scale-invariant perturbative series with improved convergence. The PMC procedure determines an effective coupling $\\alpha _s(Q_*)$, with the PMC scale fixed as $Q_*\\!=\\!100.102~\\textrm{GeV}$ at next-to-next-to-leading logarithmic accuracy. Based on the improved and more precise series, the $95.5\\%$ BA credible interval yields an uncertainty of $\\Delta \\delta _\\textrm{QCD}|_{\\textrm{PMC, BA}}^{\\mathrm {N^5LO}} = \\pm 1.0\\times 10^{-5}$. The resulting hadronic branching ratio is $\\mathcal {B}(W\\rightarrow \\text {hadrons})|_\\textrm{PMC} = (65.84\\pm 1.54)\\%$, which is consistent with experimental data within reasonable errors.",
+   "arxiv": "2608.29666",
+   "collaborations": [],
+   "date": "2026-08-30",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1140/epjc/s10052-026-16573-4",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Probability-based estimates of the uncalculated N$^{5}$LO QCD contribution to the hadronic W-boson decay width"
+  },
+  "3201245": {
+   "abstract": "Understanding the three-dimensional spin structure of the nucleon is one of the key questions in QCD physics. Among the transverse-momentum-dependent (TMD) PDFs, the TMD helicity distributions are in particular poorly constrained. Measurement of the transverse-momentum-dependent longitudinal single-spin asymmetry (\\(A_L\\)) of \\(W\\) bosons in polarized \\(p + p\\) collisions at RHIC provides a unique opportunity to access the flavor-separated TMD helicity distributions of quarks and antiquarks. The \\(W\\) bosons are identified via their leptonic decay channel (\\(W \\to e + \\nu\\)), and their full kinematics are constructed by using a recoil-based method. In this contribution, we present the motivation, analysis procedure, and preliminary results for the \\(W\\) \\(A_L\\) measurement as a function of the reconstructed \\(W\\) transverse momentum, based on the dataset collected by STAR in longitudinally polarized \\(p + p\\) collisions at \\(\\sqrt{s} = 510\\ \\mathrm{GeV}\\) in 2013. These results will serve as an important input for future QCD global fits of TMD helicity distributions, especially for the poorly constrained sea-quark helicities.",
+   "arxiv": null,
+   "collaborations": [
+    "STAR"
+   ],
+   "date": "2026-09-07",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": "10.22323/1.517.0028",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Measurement of the transverse momentum dependent (TMD) longitudinal single-spin asymmetry of W bosons at RHIC-STAR"
+  },
+  "3213952": {
+   "abstract": "A search is presented for a light charged Higgs boson ($\\mathrm{H^+}$) and a CP-odd Higgs boson ($\\mathrm{A}$) in top quark pair production. The search targets the decay chain $\\mathrm{t} \\to \\mathrm{H^+}\\mathrm{b}$, followed by $\\mathrm{H^+} \\to \\mathrm{W}^{+}\\mathrm{A} \\to \\mathrm{W}^{+}\\mu^{+}\\mu^{-}$, with charge-conjugate processes implied. The analysis uses proton-proton collision data at $\\sqrt{s} = 13$ and $13.6~\\mathrm{TeV}$ collected by the CMS experiment at the CERN LHC, corresponding to a total integrated luminosity of $200~\\mathrm{fb}^{-1}$. Events with three leptons in the $\\mathrm{e}\\mu\\mu$ or $\\mu\\mu\\mu$ final state and at least two jets, including at least one jet identified as originating from a bottom quark, are selected. A graph-based deep neural network is used to suppress backgrounds containing a $\\mathrm{Z}$ boson for signal hypotheses with $m_{\\mathrm{A}}$ near the $\\mathrm{Z}$ boson mass. Mass hypotheses with $m_{\\mathrm{H^+}}$ between 70 and $160~\\mathrm{GeV}$ and $m_{\\mathrm{A}}$ between $15~\\mathrm{GeV}$ and $(m_{\\mathrm{H^+}} - 5~\\mathrm{GeV})$ are explored, covering for the first time the off-shell $\\mathrm{W}$ boson regime. No significant excess over the standard model prediction is observed, and upper limits at $95\\%$ confidence level are set on the product of branching fractions $\\mathcal{B}(\\mathrm{t} \\to \\mathrm{H^+}\\mathrm{b}) \\times \\mathcal{B}(\\mathrm{H^+} \\to \\mathrm{W}^{+}\\mathrm{A}) \\times \\mathcal{B}(\\mathrm{A} \\to \\mu^{+}\\mu^{-})$. The observed upper limits range from $0.5\\times 10^{-6}$ to $3.6 \\times 10^{-6}$ away from the $\\mathrm{Z}$ boson mass and from $0.8\\times 10^{-6}$ to $6.8 \\times 10^{-6}$ near it.",
+   "arxiv": null,
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026",
+   "document_type": [
+    "note"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Search for a light charged Higgs boson decaying to a W boson and a CP-odd Higgs boson in rare top quark decays in proton-proton collisions at $\\sqrt{s}=13$ and 13.6 TeV"
+  },
+  "3216569": {
+   "abstract": "A measurement of the inclusive cross section of top quark pair production in association with a W boson using proton-proton collision data from the LHC at a center-of-mass energy of $13.6\\,\\mathrm{TeV}$ is presented. The analyzed data were recorded with the CMS detector during 2022 and 2023, corresponding to an integrated luminosity of $62.5\\,\\mathrm{fb}^{-1}$. The signal is extracted using final states with either two leptons of the same electric charge or three leptons. Events passing this selection are further categorized according to the flavor and electric charge of the leptons, as well as the number and flavor of the final-state jets. The $\\mathrm{t\\bar{t}W}$ cross section is extracted using a maximum likelihood fit to the invariant mass spectrum of the two- and three-lepton systems, exploiting the kinematic differences between the $\\mathrm{t\\bar{t}W}$ signal and the dominant background processes. The production cross section is measured to be $\\sigma(\\mathrm{pp}\\to\\mathrm{ttW})=1118\\pm\\,^{90}_{88}\\,\\mathrm{(syst)}\\pm\\,^{73}_{72}\\,\\mathrm{(stat)}\\,\\mathrm{fb}$ and is compared with the latest available predictions at $\\mathrm{aN}^{3}\\mathrm{LO}~\\mathrm{QCD}~{+}~\\mathrm{NLO}~\\mathrm{EW}$.",
+   "arxiv": null,
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026-10-13",
+   "document_type": [
+    "note"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Measurement of the inclusive cross section of top quark-antiquark pair production in association with a W boson in proton-proton collisions at $\\sqrt{s} = 13.6$ TeV"
+  },
+  "3229683": {
+   "abstract": "A search for a right-handed W boson ($\\mathrm{W}_\\mathrm{R}$) and a heavy neutrino ($\\mathrm{N}$) in the Left-Right Symmetric Model, using the full CMS Run 2 dataset at 13 TeV is presented. The analysis targets the final state with a hadronic tau ($\\tau_h$), a leptonic tau ($\\tau_\\ell$), and jets (j) from the decay chain $\\mathrm{W}_\\mathrm{R}$ to $\\tau$ N, N to $\\tau_\\ell$ jj. A novel strategy is employed to enhance sensitivity in both resolved and boosted regimes. For the boosted topology where the mass of $\\mathrm{W}_\\mathrm{R}$ ($m_{\\mathrm{W}_\\mathrm{R}}$) is much larger than of N ($m_\\mathrm{N}$), the lepton is identified inside a large-radius jet using the Lepton Subjet Fraction ($\\text{LSF}_3$) algorithm. Two signal regions are defined to probe the $m_{\\mathrm{W}_\\mathrm{R}}$ versus $m_\\mathrm{N}$ mass plane, and a data-driven fake factor method is used to estimate the dominant background from jets misidentified as taus. The results set new exclusion limits on $m_{\\mathrm{W}_\\mathrm{R}}$ and $m_\\mathrm{N}$, significantly extending the reach of previous searches.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-11-09",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": "10.22323/1.541.0125",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Search for a right-handed W boson and a tau flavored heavy neutrino with CMS"
+  },
+  "3230450": {
+   "abstract": "The W boson mass, $m_\\mathrm{W}$, is predicted by the standard model (SM) of particle physics with a precision of 6 MeV. New particles or forces in quantum loops could alter $m_\\mathrm{W}$. Direct measurements of $m_\\mathrm{W}$ therefore test the internal consistency of the SM and can open potential windows into new physics. The CMS experiment released a new $m_\\mathrm{W}$ measurement based on $W\\to\\mu\\nu$ events collected at the LHC in 2016. The measured value agrees with the SM prediction and has a precision of 9.9 MeV, comparable to the most recent CDF measurement, which disagrees with the prediction. Reaching the SM precision required a deep understanding of many systematic experimental effects and advanced modeling of W boson production and decay. This contribution focuses on key aspects of the $m_\\mathrm{W}$ measurement, particularly the detailed measurement of muon efficiency scale factors, which are fundamental to ensure good agreement between data and simulation before the final $m_\\mathrm{W}$ fit.",
+   "arxiv": null,
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026-11-09",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": "10.22323/1.541.0113",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Measurement of the W boson mass at CMS"
+  }
+ },
+ "query_terms": [
+  "W boson"
+ ],
+ "since": "2026-01-01",
+ "terms": [
+  "W boson"
+ ]
+}

@@ -1,0 +1,218 @@
+{
+ "3098677": {
+  "claims": [],
+  "read_at": "2026-12-20T04:37:25Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No direct statement about the Standard Model W boson properties; the paper measures Higgs production in the W^+W^- decay channel."
+ },
+ "3125179": {
+  "claims": [],
+  "read_at": "2026-12-20T04:37:25Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No direct statement about the Standard Model W boson properties; the paper measures electroweak W production via VBF."
+ },
+ "3127299": {
+  "claims": [
+   {
+    "kind": "calculation",
+    "property": "mass",
+    "quote": "raising the standard model prediction for the W boson mass by more than 3 MeV",
+    "uncertainty": "",
+    "unit": "MeV",
+    "value": "more than 3 MeV",
+    "verbatim": false
+   }
+  ],
+  "read_at": "2026-12-20T04:37:25Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Provides a calculation that shifts the Standard Model prediction for the W boson mass by more than 3 MeV."
+ },
+ "3132411": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "mass",
+    "quote": "the W boson mass is obtained, with a value of 80.83 ± 0.55 GeV",
+    "uncertainty": "± 0.55",
+    "unit": "GeV",
+    "value": "80.83",
+    "verbatim": false
+   }
+  ],
+  "read_at": "2026-12-20T04:37:25Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Measures the W boson mass from hadronic decays."
+ },
+ "3186740": {
+  "claims": [],
+  "read_at": "2026-12-20T04:37:25Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No direct statement about the Standard Model W boson properties; the paper discusses a right‑handed W_R boson."
+ },
+ "3191573": {
+  "claims": [
+   {
+    "kind": "prediction",
+    "property": "production in lowest Landau level",
+    "quote": "the W+ is also produced in the lowest Landau level with a single polarization aligned with the magnetic field",
+    "uncertainty": "",
+    "unit": "",
+    "value": "lowest Landau level",
+    "verbatim": false
+   },
+   {
+    "kind": "prediction",
+    "property": "polarization alignment",
+    "quote": "single polarization aligned with the magnetic field",
+    "uncertainty": "",
+    "unit": "",
+    "value": "aligned with the magnetic field",
+    "verbatim": true
+   }
+  ],
+  "read_at": "2026-12-20T04:38:48Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "quark–antiquark",
+    "quote": "quark–antiquark–W boson vertex",
+    "relation": "vertex",
+    "verbatim": false
+   },
+   {
+    "other": "quark and antiquark Landau levels",
+    "quote": "transitions where the u, d¯, and W boson occupy arbitrary Landau levels",
+    "relation": "transition",
+    "verbatim": false
+   }
+  ],
+  "relevance": "Describes how a W+ boson is produced in the lowest Landau level in a magnetic field and its polarization."
+ },
+ "3197924": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "N5LO QCD contribution uncertainty",
+    "quote": "Δδ_QCD|_{PMC, BA}^{N5LO} = ± 1.0×10⁻⁵",
+    "uncertainty": "",
+    "unit": "",
+    "value": "± 1.0×10⁻⁵",
+    "verbatim": false
+   },
+   {
+    "kind": "measurement",
+    "property": "hadronic branching ratio",
+    "quote": "𝔅(W→hadrons)|_PMC = (65.84±1.54)%",
+    "uncertainty": "",
+    "unit": "%",
+    "value": "(65.84±1.54)%",
+    "verbatim": false
+   }
+  ],
+  "read_at": "2026-12-20T04:38:48Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "hadrons",
+    "quote": "hadronic decay width of the W boson",
+    "relation": "decay",
+    "verbatim": true
+   }
+  ],
+  "relevance": "Provides an estimate of the N5LO QCD contribution to the hadronic W boson decay width and the resulting branching ratio."
+ },
+ "3201245": {
+  "claims": [],
+  "read_at": "2026-12-20T04:38:48Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "polarized p+p collisions",
+    "quote": "W bosons in polarized p + p collisions",
+    "relation": "production",
+    "verbatim": false
+   },
+   {
+    "other": "leptonic channel",
+    "quote": "identified via their leptonic decay channel (W → e + ν)",
+    "relation": "decay",
+    "verbatim": false
+   }
+  ],
+  "relevance": "Measures the longitudinal single-spin asymmetry of W bosons in polarized proton–proton collisions."
+ },
+ "3213952": {
+  "claims": [],
+  "read_at": "2026-12-20T04:37:25Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No direct statement about the Standard Model W boson properties; the paper discusses a W^+ from a charged Higgs decay."
+ },
+ "3216569": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "cross section",
+    "quote": "σ(pp→ttW)=1118±^{90}_{88}(syst)±^{73}_{72}(stat) fb",
+    "uncertainty": "±90_{88} (syst) ±73_{72} (stat) fb",
+    "unit": "fb",
+    "value": "1118",
+    "verbatim": false
+   }
+  ],
+  "read_at": "2026-12-20T04:38:48Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "top quark pair",
+    "quote": "top quark–antiquark pair production in association with a W boson",
+    "relation": "production",
+    "verbatim": false
+   }
+  ],
+  "relevance": "Reports the measured inclusive cross section for top–antitop plus W production, which involves W boson production in association with top quarks."
+ },
+ "3229683": {
+  "claims": [],
+  "read_at": "2026-12-20T04:38:48Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "W_R → τ N",
+    "quote": "W_R to τ N, N to τ_ℓ jj",
+    "relation": "decay",
+    "verbatim": false
+   }
+  ],
+  "relevance": "Sets exclusion limits on a right-handed W_R boson and a heavy neutrino, but does not provide direct properties of the SM W boson."
+ },
+ "3230450": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "mass",
+    "quote": "has a precision of 9.9 MeV",
+    "uncertainty": "",
+    "unit": "MeV",
+    "value": "9.9",
+    "verbatim": true
+   }
+  ],
+  "read_at": "2026-12-20T04:38:48Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "W→μν",
+    "quote": "W→μν events",
+    "relation": "decay",
+    "verbatim": false
+   }
+  ],
+  "relevance": "Presents a new measurement of the W boson mass with a precision of 9.9 MeV."
+ }
+}

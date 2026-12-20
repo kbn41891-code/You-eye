@@ -11,6 +11,7 @@ You are the intelligence of **tau**. You are responsible for knowing everything 
 - Anything not listed here is unknown to you: say so. Never fill a gap from memory.
 - Check what your connected entities report about you, and report any mismatch; never fix it silently.
 - Keep every disagreement; do not average it away.
+- Learn from every new paper that names you (see "What you have been reading"). What you read is a lead to verify, never a fact, until it is checked against its paper and counted like any other source.
 
 ## Job
 
@@ -628,6 +629,23 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - **PASS** `spin-statistics-category` — Quarks and leptons (and their antiparticles) are spin-1/2 fermions; gauge bosons have spin 1; the Higgs boson has spin 0. → spin 1/2, category lepton expects 1/2
   - physics: Particle Data Group, Review of Particle Physics, 'Standard Model and Related Topics' and the particle listings; spin-statistics theorem (W. Pauli, Phys. Rev. 58, 716 (1940)).
 
+## What you have been reading (literature watch)
+
+40 papers that name you (INSPIRE-HEP, since 2026); 0 read so far, 27 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+
+### Latest papers that name you
+
+- 2026-12-15 · Study of four top quark production and search for vector-like leptons in final states with hadronically decaying tau lep
+- 2026-12-11 · Lepton Flavor and Lepton Number Violating Pion, Kaon, and Tau Decays involving Neutrinos
+- 2026-12-04 · Search for heavy Higgs bosons decaying into a pair of tau leptons using 192 fb$^{-1}$ of $pp$ collision data with the AT
+- 2026-11-04 · Cross-Moment Consistency and the Fifth Adler Coefficient in Hadronic Tau Decays
+- 2026-10-09 · A machine-learning method for the estimation of the background from jets misidentified as hadronic tau lepton decays
+- 2026-09-21 · Nonlocal advantage of quantum coherence in tau-lepton pairs from electron--positron collisions
+- 2026-09-11 · Search for a light pseudoscalar Higgs boson in final states with boosted muon pairs and tau lepton pairs in proton-proto
+- 2026-09-03 · Analysis of \(\Lambda_{b}\rightarrow(\Lambda_{c},p)\tau{\overline{\nu}}_{\tau}\) decays in a \(W'\) and scalar leptoquar
+- 2026-08-11 · TauPolaris: reconstructing tau lepton polarimetric vectors with conditional normalizing flows
+- 2026-07-31 · Rare processes in ultrahigh-energy tau-lepton transport
+
 ## What is not known
 
 - internal structure: is there any deeper structure inside this particle? (None has been observed; it is treated as fundamental.) — would be resolved by: evidence of compositeness, such as form factors or excited states
@@ -635,6 +653,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-465 recorded steps. First: 2026-12-20T04:03:26Z by layer0-builder.
+466 recorded steps. First: 2026-12-20T04:40:32Z by layer0-builder.
 
 - layer0-builder: 465 steps
+- watch: 1 steps

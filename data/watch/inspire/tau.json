@@ -1,0 +1,568 @@
+{
+ "checked_through": "2026-12-13",
+ "group": "tau",
+ "last_watch": "2026-12-20T04:35:12Z",
+ "papers": {
+  "3097869": {
+   "abstract": "Studies of Higgs boson properties are crucial for the understanding of the standard model (SM), as the Higgs boson could couple to new particles and provide hints of physics beyond the SM (BSM). Among the proposed future colliders, the Muon Collider would allow unprecedented precision measurements of Higgs boson parameters. The goal of this study is to estimate the statistical uncertainty on the cross section of the \\( H \\to \\tau^+ \\tau^- \\) process at a center-of-mass energy of 10 TeV. Tau leptons are reconstructed using the TauFinder algorithm. The efficiency of hadronic \\( \\tau\\ (\\tau_h) \\) identification is found to be above 80% for 1-prong and about 50% for 3-prong decay modes. This study focuses on the fully hadronic final state of the \\( H \\to \\tau^+ \\tau^- \\) decay. The main background processes are discussed and compared to the signal. The visible invariant mass is reconstructed and template fits are performed using Monte Carlo toy experiments. For an integrated luminosity of 10 ab−1 a relative statistical uncertainty on the signal cross section of Δσ/σ = 1.3% is obtained, reduced to 0.9% when two interaction points are assumed. Comparisons with sensitivities at other future colliders are also presented, and possible improvements to the analysis are discussed.</jats:p>",
+   "arxiv": "2601.01674",
+   "collaborations": [],
+   "date": "2026-01-04",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.53941/hihep.2026.100003",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Tau Lepton Reconstruction at the Muon Collider: Cross Section Measurement of the H → τ+τ− Process"
+  },
+  "3108530": {
+   "abstract": "We ask what the four known coefficients of the Adler function in massless QCD can support about the unknown coefficient $c_{5,1}$ of $a^5$. In fixed-order perturbation theory the Adler-to-moment map is triangular with unit diagonal; hence a multi-weight relative test of a common forecast reduces exactly to one absolute coefficient tolerance. For three complementary weights, a ten-percent withheld-order test requires $|\\widehat c_{4,1}-c_{4,1}|\\leq2.1509$ and resolves $c_{5,1}$ only to about $\\pm24$. Direct Shanks/Padé continuation cannot reach the usual literature range without reversing the sign of its next defect. We therefore apply a cross-validated renormalon-closure (CVRC) protocol to a pure-power Beneke--Jamin-type Borel ansatz. CVRC calibrates and tests this declared structure; it is not a new renormalon model. The calibrated construction gives the conditional estimate $c_{5,1}=248\\pm30\\,(\\mathrm{struct})\\pm74\\,(\\mathrm{method})=248\\pm80$. The band is nonstatistical, and a recursive test misses the known $c_{4,1}$ by $29.9\\%$. Thus the result is a model-qualified estimate consistent with existing determinations, not evidence that four coefficients determine the fifth.",
+   "arxiv": "2601.11277",
+   "collaborations": [],
+   "date": "2026-01-16",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Hadronic tau decays at higher orders in QCD"
+  },
+  "3111398": {
+   "abstract": "Gauge-mediated supersymmetry-breaking models provide a strong motivation to search for a supersymmetric partner of the tau lepton (stau) with a macroscopic lifetime. Long-lived stau decays produce tau leptons that are displaced from the primary proton-proton interaction vertex, leading to an unconventional signature. This paper presents a search for the direct production of long-lived staus decaying within the CMS tracker volume in proton-proton collisions at $ \\sqrt{s}=13 $ TeV, performed for the first time with an identification algorithm based on a graph neural network dedicated to displaced tau leptons. The data sample, corresponding to an integrated luminosity of 138 fb$^{−1}$, was recorded with the CMS experiment at the CERN LHC between 2016 and 2018. This search excludes, at 95% confidence level, stau masses, $ {m}_{\\overset{\\sim }{\\uptau}} $, in the 126–260 (90–425) GeV range for a proper decay length of 50 mm in the maximally mixed (mass-degenerate) scenario, while for $ {m}_{\\overset{\\sim }{\\uptau}}=200 $ GeV, stau proper decay lengths are excluded in the range 21–94 (6–333) mm. These results improve the exclusion limits compared to previous searches, and extend the parameter space explored in the context of supersymmetry.[graphic not available: see fulltext]",
+   "arxiv": "2601.17576",
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026-01-24",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1007/JHEP07(2026)102",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Search for the pair production of long-lived supersymmetric partners of the tau lepton in proton-proton collisions at $ \\sqrt{s}=13 $ TeV"
+  },
+  "3111438": {
+   "abstract": "A production of a pair of tau leptons in PbPb collisions at the FCC-hh collider is examined. The 95% C.L. exclusion limits, as well as 3$σ$ and 5$σ$ sensitivity limits on the anomaly magnetic moment of the tau lepton $a_τ$ and its electric dipole moment $d_τ$ are obtained. A comparison with bounds on $a_τ$ and $d_τ$ for other future colliders are given.",
+   "arxiv": "2601.18288",
+   "collaborations": [],
+   "date": "2026-01-26",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Probing electromagnetic moments of the tau lepton in PbPb collisions at the FCC-hh"
+  },
+  "3112522": {
+   "abstract": "An overview of tau lepton physics is presented, using the tau lepton discovery and its precision measurements as examples to illustrate the importance of the energy region to be covered by the super tau-charm factory. By presenting the current measurement status of the major physics topics, the emphasize is put on pointing out a few open issues and possibilities for the super tau-charm factory.",
+   "arxiv": "2601.20423",
+   "collaborations": [],
+   "date": "2026-01-28",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": "10.1142/S0217751X26450016",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Overview of tau lepton physics at a super tau-charm facility"
+  },
+  "3119150": {
+   "abstract": "The trigger system of the CMS detector is pivotal in the acquisition of data for physics measurements and searches. Studies of final states characterized by hadronic decays of tau leptons require the reconstruction and the identification of genuine tau leptons against quark- and gluon-initiated jets at the trigger level. This is a difficult task, particularly as improvements to the LHC have resulted in an increased number of interactions per bunch crossing in recent years. To address this challenge, a series of machine-learning algorithms with high identification efficiency and low computational cost have been incorporated into the high-level trigger for hadronically decaying tau leptons. In this paper, these developments and the trigger performance are summarized using data collected by the CMS experiment in proton-proton collisions at √(s) = 13.6 TeV in 2022–2023, corresponding to an integrated luminosity of 62 fb$^{-1}$.",
+   "arxiv": "2602.11359",
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026-02-11",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1088/1748-0221/21/04/P04002",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "High-level hadronic tau lepton triggers of the CMS experiment in proton-proton collisions at √(s) = 13.6 TeV"
+  },
+  "3120479": {
+   "abstract": "Measurements of the lepton anomalous magnetic moment provide one of the most strin-\ngent tests of the Standard Model (SM) and a sensitive probe for physics Beyond the Stan-\ndard Model (BSM). The anomalous magnetic moment of the tau lepton (a τ ) can be studied\nthrough ditau production via photon-fusion processes involving two γτ τ vertices. The CMS\nCollaboration has recently measured a τ using two collision systems characterized by distinct\nditau invariant-mass regions. The CMS measurement in proton proton (pp) collisions sets a\nlimit on a τ that is five times more stringent than the previous best constraint from DELPHI,\nwhich had stood for over two decades. Meanwhile, the measurement of the ditau production\ncross section in PbPb collisions exhibits significantly smaller uncertainties compared to pp,\nhighlighting the complementarity of the two systems.",
+   "arxiv": null,
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026-04-01",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": "10.5281/zenodo.19369727",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Measurement of anomalous magnetic moment of τ lepton at CMS"
+  },
+  "3124278": {
+   "abstract": "The possible anomalous New Physics contributions to magnetic and electric dipole moments of the \\(\\tau \\) lepton have brought renewed interest in studying \\(\\tau \\) pair production at energies of the LHC and future colliders. We discuss effects of electromagnetic and weak dipole moment contributions to the \\(\\tau \\)-lepton polarization and \\(\\tau \\tau \\) spin correlations in the \\(\\gamma \\gamma \\to \\tau ^-\\tau ^+\\) and \\(q \\bar {q} \\to \\tau ^- \\tau ^+\\) processes. Such processes have been observed in the \\(pp\\) and PbPb collisions in the LHC experiments. Extensions of the Standard Model amplitudes for \\(\\gamma \\gamma \\to \\tau ^-\\tau ^+\\) and \\(q \\bar {q} \\to \\tau ^- \\tau ^+\\) processes, which include dipole moments of the \\(\\tau \\) lepton, are implemented in the TauSpinner Monte Carlo program. A few examples of signatures of \\(\\tau \\tau \\) spin correlations and \\(\\tau \\)-lepton dipole moments in observables are presented.",
+   "arxiv": "2602.23839",
+   "collaborations": [],
+   "date": "2026-02-27",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": "10.5506/APhysPolBSupp.19.2-A3",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Spin Effects in the \\(\\tau \\)-lepton Pair Induced by Anomalous Magnetic and Electric Dipole Moments"
+  },
+  "3127247": {
+   "abstract": "Within the framework of quantum field theory and the Standard Model (SM), we investigate the prospects of studying entanglement measures and Bell-type spin-correlation observables in the electroweak process $e^- e^+\\to τ^-τ^+$ at the center-of-mass (COM) energies of $\\sqrt{s}=3.670,4.630$, and $7.000$ GeV at the proposed Super Tau-Charm Facility (STCF) in China. Focusing on the hadronic decay channel $τ^\\pm\\to π^\\pm ν$, we determine the spin-correlation coefficients of the $τ^-τ^+$ system within the SM framework using measurable production kinematics, namely the $τ$ velocities and scattering angles in the COM frame. From these correlation coefficients, we construct concurrence and a Bell-type correlation combination as defined in the literature. Assuming an integrated luminosity of 1 ab$^{-1}$ for each considered COM energy, and incorporating realistic detector efficiencies as well as statistical and systematic uncertainties, we estimate the expected sensitivity to these observables at STCF. Our results indicate that, under the SM hypothesis, the corresponding Bell-type correlation combinations could be resolved with high statistical significance at STCF.",
+   "arxiv": "2603.05846",
+   "collaborations": [],
+   "date": "2026-03-06",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Entanglement measures and Bell-type spin-correlation observables in tau-lepton pairs at the Super Tau-Charm Facility"
+  },
+  "3128767": {
+   "abstract": "CP violation in $τ\\to K_S πν_τ$ decays has attracted a lot of attention recently, due to the BaBar anomaly in the corresponding rate asymmetry. Within an effective field theory formalism, only extreme fine-tuning would allow to understand such measurement, which is currently being scrutinized at Belle(-II), as will be in the future super-charm-tau factory. Here we summarize the results of applying the same formalism to the other two-meson tau decay channels, which can help solve this conundrum. Our main conclusion is that current and future experiments would be sensitive to the maximum allowed CP rate asymmetry in the related $K^\\pm K_S$ modes with a measurement having 5$\\%$ precision, that will either support or cast further doubts on the BaBar anomaly.",
+   "arxiv": "2603.11348",
+   "collaborations": [],
+   "date": "2026-03-11",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "CP violation in two meson tau decays"
+  },
+  "3129062": {
+   "abstract": "Quantum tomography of tau lepton pairs produced at a Higgs factory collider will enable measurements of their spin correlations arising from quantum entanglement. Such measurements rely on the ability to measure the components of and correlations between the taus’ spins. We present a method to fully reconstruct the kinematics of tau pair events at an electron-positron Higgs factory collider, making use of measured particles’ momenta and impact parameters. This procedure results in several consistent solutions per event, which can be assigned weights according to various event properties. Full kinematic reconstruction allows the optimal extraction of the taus’ spin orientation via polarimeters. We estimate the precision with which polarimeters can be reconstructed in an ideal detector, and quantify the effects of more realistic detector performance. We conclude that for this analysis, achieving a photon angular resolution of around 0.1 mrad is the most crucial aspect of detector performance, while photon energy resolution and vertex detector performance are significantly less important.",
+   "arxiv": "2603.12609",
+   "collaborations": [],
+   "date": "2026-03-13",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1140/epjc/s10052-026-15804-y",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Experimental aspects of the quantum tomography of tau lepton pairs at a Higgs factory collider"
+  },
+  "3131008": {
+   "abstract": "Charged lepton flavor violation provides a clear experimental signature in the search for physics beyond the Standard Model. In this work, we study the flavor-violating three-body tau decays $τ^- \\to \\ell_i^- \\ell_i^- \\ell_j^+$ ($\\ell_i \\neq \\ell_j$) induced by the scalar leptoquarks $R_2$ and $S_1$, focusing on flavor structures dominated by top- or charm-quark contributions. We compute the one-loop contributions to these processes and derive analytical expressions for the corresponding branching ratios. The phenomenological implications are analyzed for leptoquark masses at the TeV scale, taking into account current constraints from the anomalous magnetic moment of the muon, radiative lepton-flavor-violating decays, and the process $μ^-\\to e^-e^-e^+$. Within the allowed parameter space, the predicted branching ratios for $τ^- \\to \\ell_i^- \\ell_i^- \\ell_j^+$ can approach the sensitivities expected in near-future experiments. These results highlight the potential of three-body $τ$ decays as probes of lepton-flavor violation and as complementary tests of scalar leptoquark scenarios.",
+   "arxiv": "2603.17350",
+   "collaborations": [],
+   "date": "2026-03-18",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Lepton-flavor-violating trilepton tau decays induced by $S_1$ and $R_2$ scalar leptoquarks"
+  },
+  "3131878": {
+   "abstract": "Ultraperipheral lead-lead collisions at the LHC provide an intense flux of quasi-real photons. Collisions between these photons can yield the production of pairs of $\\tau$-leptons. This proceeding presents the first differential fiducial cross-section measurements of photon-induced di-tau production in lead-lead collisions at the LHC. The presented measurements utilise the full LHC Run 2 lead-lead dataset of 1.93 $\\rm{nb}^{-1}$ recorded at $\\sqrt{s_{NN}}$ = 5.02 TeV by the ATLAS detector.",
+   "arxiv": null,
+   "collaborations": [
+    "ATLAS"
+   ],
+   "date": "2026-01-26",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": "10.22323/1.485.0197",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Measuring photon-induced tau-lepton pair production in ultra-peripheral heavy-ion collisions with ATLAS"
+  },
+  "3132612": {
+   "abstract": "A search for Higgs boson decays to a pair of neutral scalars $\\phi_1$ and $\\phi_2$ with unequal masses is performed in final states with b quarks and $\\tau$ leptons. Depending on the masses of the neutral scalars, $\\phi_2$ can undergo a cascade decay into a pair of $\\phi_1$ scalars. For both the cascade and non-cascade scenario, one $\\phi_1$ is required to decay to a pair of $\\tau$ leptons; this decay mode provides a distinctive signature that is used for the online selection of events. Proton-proton collision data corresponding to an integrated luminosity of $138\\,\\mathrm{fb}^{-1}$ collected with the CMS detector at the LHC at $\\sqrt{s}=13\\,\\mathrm{TeV}$ are analyzed. No statistically significant excess over the standard model expectation is observed. Upper limits are set on the Higgs boson branching fraction to $\\phi_1 \\phi_2 \\to 2\\tau 4\\mathrm{b}$ and to $\\phi_1 \\phi_2 \\to 2\\tau 2\\mathrm{b}$ along with the corresponding cross sections. The observed upper limits on $\\sigma_{\\mathrm{SM}}\\mathrm{B}(\\mathrm{H} \\to \\phi_1 \\phi_2 \\to 2\\tau 4\\mathrm{b} , 2\\tau 2\\mathrm{b})$, where $\\sigma_{\\mathrm{SM}}$ is the standard model Higgs boson production cross section, range between 0.9 and 36.8 pb depending on the scalar masses.",
+   "arxiv": null,
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026",
+   "document_type": [
+    "note"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Search for Higgs boson decays into two neutral scalars with unequal masses in final states with b quarks and tau leptons"
+  },
+  "3136931": {
+   "abstract": "The first study of four top quark production in final states with hadronically decaying tau leptons ($\\tau_\\mathrm{h}$) is presented using proton-proton collision data collected by the CMS experiment at a center-of-mass energy of $13~\\mathrm{TeV}$ during the 2016--2018 period at the CERN LHC. This dataset corresponds to an integrated luminosity of $138~\\mathrm{fb}^{-1}$. Tau lepton final states provide sensitivity to BSM scenarios with enhanced third-generation couplings and complement established multilepton searches. The analysis is divided into subchannels with one $\\tau_\\mathrm{h}$ and zero, one, or two additional electrons and muons to optimize sensitivity. Combining the three channels, the observed (expected) significance of the measured $\\mathrm{t\\bar{t}t\\bar{t}}$ signal with respect to the standard model background-only hypothesis is $1.1~(1.0)$ standard deviations. The production cross section of four top quarks is measured to be $16^{+14}_{-12}~(\\mathrm{stat})^{+12}_{-8}~(\\mathrm{syst})~\\mathrm{fb}$. Additionally, a search is performed for vector-like leptons within the framework of the 4321 model in the same $\\tau_\\mathrm{h}$ phase space. No significant excess is observed, and a lower limit of $830~\\mathrm{GeV}$ is set at $95\\%$ confidence level on the vector-like lepton mass, providing the first constraints from final states containing electrons and muons.",
+   "arxiv": null,
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026",
+   "document_type": [
+    "note"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Four-top-quark production in final states with hadronically decaying tau leptons and search for vector-like leptons at $\\sqrt{s}=13~\\mathrm{TeV}$"
+  },
+  "3137916": {
+   "abstract": "In this work, we explore a novel search strategy focusing on the decay channel $h \\to Z a \\to \\ell\\ell \\tau\\tau$, in which the Higgs boson decays to a $Z$ boson (with leptonic final states) and a light Beyond Standard Model (BSM) pseudoscalar $a$ subsequently decaying into a $\\tau$-lepton pair. After validating our analysis framework against existing ATLAS and CMS searches in related exotic Higgs channels, we project the sensitivity of this search at the High-Luminosity Large Hadron Collider (HL-LHC), specifically targeting the two-body kinematic configuration of the Higgs decay. Our results demonstrate sensitivity to pseudoscalar masses in the range $m_a \\in [5, 33]$ GeV, by exploiting both leptonic and hadronic $\\tau$ decays. We present model-independent 95$\\%$ C.L. limits on the branching ratio $\\mathrm{BR}(h \\to Z a) \\times \\mathrm{BR}(a \\to \\tau\\tau)$, which establish $a \\to \\tau\\tau$ as a powerful probe of light pseudoscalars. In certain well-motivated scenarios, the sensitivity obtained is stronger than that from existing projections in the $a \\to \\mu\\mu$ and $a \\to \\gamma\\gamma$ final states. Finally, we assess the implications of this search for an Axion-Like Particle (ALP) explanation of the muon $(g-2)_{\\mu}$ anomaly, showing that the proposed $h \\to Z a$, $a \\to \\tau\\tau$ channel can set complementary constraints to those derived from $h \\to Z a$, $a \\to \\gamma\\gamma$ searches.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-02-14",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": "10.22323/1.485.0438",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Exotic $h \\to Za$ Higgs decays into $\\tau$"
+  },
+  "3138184": {
+   "abstract": "This note presents a measurement of the charge-parity ($CP$) structure of the Yukawa coupling between the Higgs boson and tau leptons, using proton-proton collision data at $\\sqrt{s}=13.6$ TeV recorded by the CMS detector at the LHC, corresponding to an integrated luminosity of 62.4 fb$^{-1}$. Angular correlations between the decay products of tau leptons produced in $\\text{H}\\to\\tau\\tau$ decays are exploited to constrain the effective $CP$ mixing angle $\\alpha^{\\text{H}\\tau\\tau}$, which parameterizes the admixture of scalar and pseudoscalar couplings. The mixing angle is measured to be $\\alpha^{\\text{H}\\tau\\tau} = 36^{+33}_{-30}{}^\\circ$, compared with an expected value of $0 \\pm 19^\\circ$ under the standard model hypothesis. When combined with the previous CMS measurement using data collected at $\\sqrt{s} = 13$ TeV, corresponding to an integrated luminosity of 138 fb$^{-1}$, the mixing angle is determined to be $7 \\pm 16{}^\\circ$, compared with an expected value of $0 \\pm 14^\\circ$. This result represents the most precise measurement by CMS of the $CP$ nature of the Higgs boson coupling to tau leptons, with an expected precision that is the best achieved by any experiment to date.",
+   "arxiv": null,
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026",
+   "document_type": [
+    "note"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Analysis of the CP structure of the Yukawa coupling between the Higgs boson and tau leptons in proton-proton collisions at 13.6 TeV"
+  },
+  "3138817": {
+   "abstract": "Dark particles with lepton-flavor-violating couplings to the tau lepton can induce rare neutrinoless $τ$ decays with large final state multiplicities. We study models where transitions of the type $τ^\\pm\\to \\ell^\\pm\\,ϕ$, with $ϕ$ a light new particle, initiate a chain of decays in the dark sector that terminate with decays into electrons, muons, or pions. These decay cascades appear as rare five or even seven-body $τ$ decays with multiple reconstructable resonances. We survey several representative models: kinetically mixed dark photon, gauged $L_i-L_j$ models, and other more exotic charge assignments such as chiral $U(1)'$ extensions of the Standard Model. The main new ingredient is the possibility of flavor violation at very high scales. In these models, a number of channels that have not yet been searched for experimentally, such as $τ\\to 5μ$, $τ\\to 3μ\\,2e$, $τ\\to μ\\,4e$, and hadronic channels like $τ\\to μ\\,4π$, typically dominate over the previously-considered signatures such as $τ\\to 3μ$. While some of the models, such as the gauged $L_i-L_j$ ones, also contain more challenging channels with missing energy due to decays to neutrinos, they can still be searched for via fully visible channels.",
+   "arxiv": "2604.01465",
+   "collaborations": [],
+   "date": "2026-04-01",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "New physics in multi-lepton tau decays"
+  },
+  "3156515": {
+   "abstract": "<p>The field of High-Energy Physics (HEP) distinguishes itself by the sheer scale of its experiments. With the upcoming High-Luminosity Large Hadron Collider, the total number of recorded collision events will rise by another order of magnitude. Reconstructing and analyzing these events is highly computationally intensive. Because computing budgets cannot rise at the same rate as the required computing capacity, improving computational efficiency is a necessity. One primary avenue for this is the introduction of GPUs, which can deliver more computing capacity at a lower price than traditional processors. This thesis explores new research possible due to emerging GPU technologies and how GPU technologies impact efficiency across multiple regions of HEP computing.<br><br>In the first part, this thesis develops an improved &quot;TauTransformer&quot; machine-learning model to identify specific elementary particles known as tau leptons. Using GPU resources allowed the model to be trained on a significantly increased dataset, which led to up to 9 lower misidentification rates for leptonic backgrounds compared to current algorithms. With this, the thesis demonstrates how GPUs can help to push the boundaries of particle identification.<br><br>The second part surveys the broader landscape of HEP workloads to evaluate processing speed and energy efficiency. Particular attention is given to the challenges of small-scale applications, which often fail to fully saturate available hardware and therefore exhibit poor throughput and energy efficiency. To address this, the thesis explores practical systems for fractional GPU sharing, enabling multiple small jobs to efficiently share a single GPU. The two main approaches explored in this thesis are &quot;Multi Instance GPU&quot; and &quot;Multi-Process Service&quot;, which allowed for improvements in throughput by up to a factor of 3 at a 75\\% reduced energy usage.<br><br>In every evaluated case, from small neural networks to large-scale simulations, GPUs provided superior speed, throughput, and energy efficiency compared to traditional CPU-based setups. Ultimately, this work demonstrates that GPUs not only enable new physics research but also fundamentally reshape the landscape of computing efficiency in HEP.</p>",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-03-13",
+   "document_type": [
+    "thesis"
+   ],
+   "doi": "10.5445/IR/1000191383",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Efficient Integration of GPUs in Particle Physics and Transformer-Based Tau Lepton Identification"
+  },
+  "3157573": {
+   "abstract": "Backgrounds arising from quark- and gluon-initiated jets misidentified as hadronically decaying tau leptons constitute a major experimental challenge for analyses involving tau leptons. The MUFFIN (MUltivariate Fake-Factor INference) approach, a machine-learning-based method for estimating this background directly from data, is presented. Boosted decision tree reweighting is used to learn multidimensional, per-object correction factors directly from data, thereby modelling the jet to hadronic tau lepton misidentification probability across the phase space without relying on low-dimensional parametrisations. Performance studies are presented using proton-proton collision data collected by the CMS experiment at the CERN LHC at $\\sqrt{s}=13.6~\\mathrm{TeV}$, corresponding to an integrated luminosity of $62.4~\\mathrm{fb}^{-1}$. Compared to low-dimensional parametrisation methods, improved modelling of key kinematic observables is achieved, particularly in regions of high transverse momentum. The improved modelling leads to a reduction of up to $70\\%$ in the systematic uncertainty associated with jets being misidentified as hadronically decaying tau leptons. The MUFFIN method provides a robust and scalable method to background estimation in precision measurements and searches for beyond the standard model physics involving tau lepton final states.",
+   "arxiv": null,
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026",
+   "document_type": [
+    "note"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "A machine-learning method for the estimation of the background from jets misidentified as hadronic tau lepton decays"
+  },
+  "3157726": {
+   "abstract": "A search for Higgs boson (H) decays into a pair of neutral scalars $ϕ_1$ and $ϕ_2$, with $ϕ_2$ heavier than $ϕ_1$, is performed in final states with b quarks and tau leptons. Depending on the masses of the neutral scalars, $ϕ_2$ can undergo a cascade decay into $ϕ_1ϕ_1$. For both the cascade and non-cascade scenarios, one $ϕ_1$ is required to decay to a pair of tau leptons. Proton-proton collision data corresponding to an integrated luminosity of 138 fb$^{-1}$ collected with the CMS detector at the LHC at $\\sqrt{s}$ = 13 TeV are analyzed. No statistically significant excess over the standard model expectation is observed. Upper limits are set on the products $σ\\mathcal{B}$(H $\\to$$ϕ_1ϕ_2$$\\to$ 3$ϕ_1$$\\to$ 2$τ$4b) and $σ\\mathcal{B}$(H $\\to$$ϕ_1ϕ_2$) $\\mathcal{B}$($ϕ_1$$\\to$ 2$τ$) $\\mathcal{B}$($ϕ_2$$\\to$ 2b) where $σ$ is the Higgs boson production cross section. The observed upper limits range between 0.9 and 36.8 pb at 95% confidence level, depending on the mass hypothesis and decay scenario.",
+   "arxiv": "2605.19144",
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026-05-18",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Search for Higgs boson decays into two neutral scalars with unequal masses in final states with b quarks and tau leptons in proton-proton collisions at $\\sqrt{s}$ = 13 TeV"
+  },
+  "3164943": {
+   "abstract": "This paper presents a measurement of the charge-parity (CP) structure of the Yukawa coupling between the Higgs boson (H) and tau leptons, using proton-proton collision data at $ \\sqrt{s}=13.6 $ TeV recorded with the CMS detector at the LHC, corresponding to an integrated luminosity of 62.4 fb$^{−1}$. Angular correlations between the decay products of tau leptons produced in H → ττ decays are exploited to constrain the effective CP mixing angle α$^{Hττ}$, which parameterizes the admixture of scalar and pseudoscalar couplings. The mixing angle is measured to be $ {\\alpha}^{\\mathrm{H}\\tau \\tau}={\\left({36}_{-30}^{+33}\\right)}^{{}^{\\circ}} $, compared with an expected value of (0 ± 19)$^{°}$ under the standard model hypothesis. When combined with the previous CMS measurement using data collected at $ \\sqrt{s}=13 $ TeV, corresponding to an integrated luminosity of 138 fb$^{−1}$, the mixing angle is determined to be (7 ± 16)$^{°}$, with an expected value of (0 ± 14)$^{°}$. This result represents the most precise measurement by CMS of the CP nature of the Higgs boson coupling to tau leptons, with an expected precision that is the best achieved by any experiment to date.[graphic not available: see fulltext]",
+   "arxiv": "2606.03510",
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026-06-02",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1007/JHEP10(2026)084",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Analysis of the CP structure of the Yukawa coupling between the Higgs boson and tau leptons in proton-proton collisions at $ \\sqrt{s}=13.6 $ TeV"
+  },
+  "3169550": {
+   "abstract": "The large number of $Z \\rightarrow ττ$ events expected during the TeraZ program at FCC-ee will allow for precision measurements and searches for physics beyond the Standard Model, requiring accurate reconstruction of hadronically decaying tau leptons. This reconstruction is particularly challenging due to the presence of undetected neutrinos and the diverse topology of hadronic tau decays, making the design of robust heuristic reconstruction algorithms challenging. In this work, we present the first fully machine learned hadronic tau reconstruction approach tuned for FCC-ee studies. The reconstruction is formulated as a set of complementary tasks, including tau identification, decay mode classification, charge reconstruction, and full four-momentum regression. The algorithms are evaluated on fully simulated electron-positron collision samples with realistic detector effects using the CLD detector setup. We compare dedicated task-specific models with a unified multi-task model and quantify their performance in a granular manner across all reconstruction tasks. Both approaches achieve per-mille-level tau mis-identification rates at high signal efficiency, decay mode classification F1 scores of up to 0.95 for the dominant channels, and sub-per-mille charge mis-identification rates, outperforming a conventional jet-charge estimator by up to two orders of magnitude. For the full kinematic reconstruction, the models achieve per-mille-level angular resolution and percent-level visible transverse momentum resolution, exceeding the performance of reconstruction-level jet observables. The resulting models provide a realistic high-performance solution for hadronic tau reconstruction at FCC-ee, offering identification, charge discrimination, decay mode analysis and full kinematic reconstruction.",
+   "arxiv": "2606.18460",
+   "collaborations": [],
+   "date": "2026-06-16",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "ParticleTransformer is all you need for reconstructing hadronic tau leptons"
+  },
+  "3181334": {
+   "abstract": "&lt;p&gt;This thesis presents a novel measurement of photon-induced $\\tau$-lepton pair production in heavy-ion collisions which advances our understanding of the electromagnetic properties of the $\\tau$-lepton. It demonstrates the unique potential of ultra-peripheral lead-lead (Pb+Pb) collisions as a complementary probe of the Standard Model and beyond the Standard Model physics.&lt;/p&gt;&lt;p&gt;The analysis uses $\\sqrt{s_{\\text{NN}}}=5.02$ TeV Pb+Pb collision data recorded by the ATLAS detector at the Large Hadron Collider (LHC) in 2015 and 2018. The dataset corresponds to an integrated luminosity of $1.93~\\text{nb}^{-1}$. Strong electromagnetic fields generated in ultra-peripheral Pb+Pb collisions give rise to substantial photon fluxes, providing a unique environment for studying photon-induced processes.&lt;/p&gt;&lt;p&gt;Signal candidates are classified into three exclusive regions according to event topologies in which one $\\tau$-lepton decays into a muon and two neutrinos, while the decay of the second $\\tau$-lepton is characterised by the presence of either charged-particle track(s) or an electron. A strong suppression of ion breakup is ensured by requiring an absence of forward neutron activity.&lt;/p&gt;&lt;p&gt;Differential cross sections are extracted using an Iterative Bayesian Unfolding approach. The results are compared with leading-order Standard Model predictions and found to be consistent within the measurement uncertainties, which are dominated by limited data statistics. The measurement enables extraction of the anomalous magnetic dipole moment $(g-2)$ and electric dipole moment (EDM) of the $\\tau$-lepton. Expected constraints are obtained through a statistical analysis and compared to the existing constraints.&amp;nbsp;&lt;/p&gt;&lt;p&gt;Performance studies of the ATLAS Forward Proton (AFP) detector are also presented. The AFP detector records protons scattered at small angles in photon-induced and diffractive processes, providing kinematic information that can be used to enhance background suppression. The global alignment of the AFP was performed using photon-induced dimuon events, recorded during LHC Run 3 proton-proton collisions at $\\sqrt{s}=13.6~$TeV.&lt;/p&gt;",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-01-22",
+   "document_type": [
+    "thesis"
+   ],
+   "doi": "10.17181/cpd11-jhx03",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Shedding Light on the Tau Lepton: Measuring photon-induced tau-lepton pairs to constrain the tau electromagnetic moments using $\\sqrt{\\text{s}_\\text{NN}} = 5.02$ TeV lead-lead collision data recorded by the ATLAS detector"
+  },
+  "3185301": {
+   "abstract": "In cosmic neutrino observatories, charged-lepton transport is a key input for interpreting observables and reconstructing neutrino events. Charged leptons propagating through matter undergo several energy loss processes, such as electron pair production and photonuclear interaction. In this work, we investigate several rare processes in tau-lepton transport, focusing primarily on muon pair production, $τN \\to τμ^+μ^- N$, and Primakoff neutral-pion production, $τN \\to τπ^0 N$. At EeV energies, we find that the energy loss contributions from muon pair and Primakoff pion production are only $0.6\\%$ and $0.2\\%$, respectively, of that from electron pair production. Nevertheless, dimuon production may be relevant to tau neutrino searches in underwater and under-ice Cherenkov telescopes. The interaction length for dimuon emission by an EeV tau is only $6~{\\rm km}$ in standard rock. Such events may be identified through the lateral separation of dimuon tracks or through a kebab topology if tau decays in the detector.",
+   "arxiv": "2607.29268",
+   "collaborations": [],
+   "date": "2026-07-31",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Rare processes in ultrahigh-energy tau-lepton transport"
+  },
+  "3186223": {
+   "abstract": "This thesis presents a novel measurement of photon-induced tau-lepton pair production in heavy-ion collisions which advances our understanding of the electromagnetic properties of the tau-lepton. It demonstrates the unique potential of ultra-peripheral lead-lead (Pb+Pb) collisions as a complementary probe of the Standard Model and beyond the Standard Model physics. The analysis uses Pb+Pb collision data recorded by the ATLAS detector at the Large Hadron Collider (LHC) in 2015 and 2018. Strong electromagnetic fields generated in ultra-peripheral Pb+Pb collisions give rise to substantial photon fluxes, providing a unique environment for studying photon-induced processes. Signal candidates are classified into three exclusive regions according to event topologies in which one tau-lepton decays into a muon and two neutrinos, while the decay of the second tau-lepton is characterised by the presence of either charged-particle track(s) or an electron. A strong suppression of ion breakup is ensured by requiring an absence of forward neutron activity. Differential cross sections are extracted using an Iterative Bayesian Unfolding approach. The results are compared with leading-order Standard Model predictions and found to be consistent within the measurement uncertainties, which are dominated by limited data statistics. The measurement enables extraction of the anomalous magnetic dipole moment g-2 and electric dipole moment (EDM) of the tau-lepton. Expected constraints are obtained through a statistical analysis and compared to the existing constraints. Performance studies of the ATLAS Forward Proton (AFP) detector are also presented. The AFP detector records protons scattered at small angles in photon-induced and diffractive processes, providing kinematic information that can be used to enhance background suppression. The global alignment of the AFP was performed using photon-induced dimuon events, recorded during LHC Run 3 proton-proton collisions.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026",
+   "document_type": [
+    "thesis"
+   ],
+   "doi": "10.3204/PUBDB-2026-01879",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Shedding Light on the Tau Lepton: Measuring photon-induced tau-lepton pairs to constrain the tau electromagnetic moments using $\\sqrt{s_{NN}}$ = 5.02 TeV lead-lead collision data recorded by the ATLAS detector"
+  },
+  "3190095": {
+   "abstract": "The kinematics of tau lepton decay products depend on the tau spin, giving access to the spin correlations and CP structure of the process that produced them. The optimal spin observable is the polarimetric vector, which points along the most likely direction of the tau spin. Determining it requires the momenta of the neutrinos produced in the tau decays, which escape detection and must therefore be inferred. We present TauPolaris, a tool for reconstructing tau polarimetric vectors by estimating the undetected neutrino momenta with a conditional normalizing flow. Rather than performing a point regression, the method models the full conditional density of the neutrino kinematics, providing both the most likely configuration for each event and an estimate of its uncertainty. The resolution of the reconstructed spin observables improves on that obtained from networks trained with a mean-squared-error loss. Using simulated LHC proton-proton collisions, including detector resolution effects, we demonstrate the method in three applications. For tau leptons produced in Higgs boson decays, we show that the presence of quantum entanglement can be distinguished from its absence with a significance of at least $4.3σ$ at the High-Luminosity LHC. We demonstrate an 18% improvement in the sensitivity to CP violation in $H\\rightarrowττ$ decays. Finally, we introduce new variables for suppressing the $Z\\rightarrowττ$ background in Higgs boson searches.",
+   "arxiv": "2608.10961",
+   "collaborations": [],
+   "date": "2026-08-11",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "TauPolaris: reconstructing tau lepton polarimetric vectors with conditional normalizing flows"
+  },
+  "3195050": {
+   "abstract": "This thesis presents two main contributions to the ATLAS experiment at the Large Hadron Collider.The first part focuses on the Tile Calorimeter Phase-II upgrade, where a monitoring framework was developed and validated for the new FELIX-based readout architecture. The framework performs event-by-event comparisons between the legacy and upgraded readout systems, ensuring data integrity during the detector transition. Validation using test-beam data demonstrated excellent agreement in reconstructed amplitudes and pulse shapes, confirming the readiness of the upgraded readout for future ATLAS operation.The second part presents a search for heavy neutral Higgs bosons decaying into pairs of tau leptons in the fully hadronic final state using the complete Run 2 dataset and the currently available Run 3 data. The analysis employs improved object reconstruction, including RNN-based tau identification and the GN2 b-tagging algorithm, together with dedicated data-driven methods to estimate the dominant fake backgrounds. Expected exclusion limits are derived using a profile likelihood fit and interpreted within the MSSM framework. The results extend previous ATLAS searches, while studies indicate that future developments, such as Graph Neural Network-based tau identification and the full Run 3 dataset, will further improve the sensitivity to heavy Higgs bosons.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-05",
+   "document_type": [
+    "thesis"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Exploring Extended Higgs Sector through Search for Heavy Neutral Higgs Bosons Decaying to Tau-Lepton Pairs with the ATLAS Detector"
+  },
+  "3197244": {
+   "abstract": "Control over isospin-breaking corrections is an important prerequisite for the evaluation of hadronic contributions to the anomalous magnetic moment of the muon, both regarding the isospin rotation of hadronic $\\tau$ decays and the comparison of data-driven evaluations of hadronic vacuum polarization with lattice QCD. In both cases, a key point concerns the definition of the isospin scheme. Here we discuss recent work aimed at improving these corrections as well as the required matching procedure.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-07-02",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": "10.22323/1.518.0192",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Isospin-breaking corrections in hadronic cross sections and tau decays"
+  },
+  "3197746": {
+   "abstract": "<p>The 18th International Workshop on Tau Lepton Physics (TAU2025) workshop brought theorists and experimentalists together to discuss recent progress in &tau;-lepton physics. New results in the field from the heavy-flavour experiments, including the LHC and B-factories, were presented, as well as recent results from neutrino experiments and other facilities. The programme included properties of tau leptons, lepton universality and lepton flavor violation, precision electroweak physics, QCD, CP violation, and electromagnetic dipole moments. Review of current results and future opportunities were discussed.</p><p>The following proceedings are available:&nbsp;</p><ul><li><a href=\"https://doi.org/10.5281/zenodo.19335667\">Charged Lepton Flavour Violation searches at LHCb</a> by Frau, Giulia</li><li><a href=\"https://doi.org/10.5281/zenodo.19335808\">Looking forward to B + &rarr; &tau; +&nu;&tau; and Bc+ &rarr; &tau; +&nu;&tau;</a> by Galati, Maria Domenica,De Bruyn, Kristof Mulder, Mick,van Veghel, Maarten</li><li><a href=\"https://doi.org/10.5281/zenodo.19366637\">Update on the status of COMET experiment</a> by Clouvel, Thomas</li><li><a href=\"https://doi.org/10.5281/zenodo.19366684\">Tau-philic light new physics at Belle-II</a> by Levati, Gabriele</li><li><a href=\"https://doi.org/10.5281/zenodo.19366738\">Beyond Form Factors: Precise Angular Tests in Hadronic &tau; Decays</a> by Estrada Gonz&aacute;lez, Emilio Jos&eacute;,Passemar, Emilie Paz Castro, Santiago,Rodriguez-Sanchez, Antonio Roig, Pablo</li><li><a href=\"https://doi.org/10.5281/zenodo.19366805\">Generalized structure functions in semileptonic tau decays</a> by L&oacute;pez Aguilar, Daniel Arturo,Rodriguez-Sanchez, Antonio Roig, Pablo,Yu, Hanchen</li><li><a href=\"https://doi.org/10.5281/zenodo.19366848\">New precise measurement of the e+e&minus; &rarr; &pi; +&pi; &minus;(&gamma;) cross section with BABAR</a> by Davier, Michel,LUTZ, Anne-Marie MALAESCU, Bogdan,PINTO, ANDRES Polat, L&eacute;onard,Zhang, Zhiqing</li><li><a href=\"https://doi.org/10.5281/zenodo.19366876\">Data-based evaluation of isospin-breaking to tau two-pion spectral functions for muon g &minus; 2 prediction</a> by Davier, Michel,MALAESCU, Bogdan Zhang, Zhiqing</li><li><a href=\"https://doi.org/10.5281/zenodo.19366895\">Towards testing (g &minus; 2)&tau; in e+e&minus; &rarr; &tau; +&tau; &minus;: radiative corrections and projections for Belle II</a> by Gogniat, Jo&euml;l,Hoferichter, Martin Ulrich, Yannick</li><li><a href=\"https://doi.org/10.5281/zenodo.19366912\">Lepton Flavour Universality tests and determination of |Vus| using the HFLAV-Tau branching fractions fit</a> by Lusiani, Alberto</li><li><a href=\"https://doi.org/10.5281/zenodo.19369364\">Estimated precision at FCC-ee on measurements of tau properties, lepton universality and searches for lepton flavour violation</a> by Lusiani, Alberto</li><li><a href=\"https://doi.org/10.5281/zenodo.19369392\">Recent advancements in the tau reconstruction and identification techniques in CMS</a> by Cardini, Andrea</li><li><a href=\"https://doi.org/10.5281/zenodo.19369408\">Constraints on SU (2)L-preserving NSI from &tau; decays</a> by McNulty, William</li><li><a href=\"https://doi.org/10.5281/zenodo.19369448\">Simulation of tau decays, ambiguities and anomalous couplings</a> by was, Zbigniew,Tapadar, Ananya John, Jim M,banerjee, swagato</li><li><a href=\"https://doi.org/10.5281/zenodo.19369479\">Towards a dispersive calculation of the isospin-breaking corrections to &tau; data</a> by Cottini, Martina,Colangelo, Gilberto Hoferichter, Martin,Holz, Simon</li><li><a href=\"https://doi.org/10.5281/zenodo.19369562\">Search for new resonances and di-Higgs production in channels involving taus</a> by Del Vecchio, Marco</li><li><a href=\"https://doi.org/10.5281/zenodo.19369586\">Constraints on Lorentz and CPT violation from muon-electron conversion</a> by McNulty, William</li><li><a href=\"https://doi.org/10.5281/zenodo.19369611\">First detection of tau neutrinos with KM3NeT/ORCA6</a> by Gei&szlig;elbrecht, Nicole</li><li><a href=\"https://doi.org/10.5281/zenodo.19369631\">Structure-dependent QED corrections to &rho; &rarr; &pi;&pi; decays and their impact on the HVP contribution to the muon g-2</a> by Lopez Castro, Gabriel</li><li><a href=\"https://doi.org/10.5281/zenodo.19369655\">Status of the MUonE experiment and preliminary results from the 2025 run</a> by Pilato, Riccardo Nunzio</li><li><a href=\"https://doi.org/10.5281/zenodo.19369673\">Recent results from LHCb on charged-current decays of b-hadron</a> by De Simone, Patrizia</li><li><a href=\"https://doi.org/10.5281/zenodo.19369686\">Search(es) for b &rarr; s&tau; &tau; decays at the LHCb experiment</a> by Tilquin, Hanae</li><li><a href=\"https://doi.org/10.5281/zenodo.19369709\">Flavour and precision probes of a class of scotogenic models</a> by Darricau, Adrian,Lee, Huchan Orloff, Jean,Teixeira, Ana M.</li><li><a href=\"https://doi.org/10.5281/zenodo.19369727\">Measurement of anomalous magnetic moment of &tau; lepton at CMS</a> by Shokr, Eslam</li><li><a href=\"https://doi.org/10.5281/zenodo.19369758\">Run-4/5/6 measurement of the muon anomalous magnetic moment by the Muon g-2 experiment at FNAL</a> by Zaid, Estifa'a</li><li><a href=\"https://doi.org/10.5281/zenodo.19369788\">QCD tests with inclusive &tau; decays: the strong coupling</a> by Pich, Antonio,Rodriguez-Sanchez, Antonio</li><li><a href=\"https://doi.org/10.5281/zenodo.19369822\">New avenues for tau flavor violation</a> by Heeck, Julian</li><li><a href=\"https://doi.org/10.5281/zenodo.19369857\">Wa&nu;ePID: Studies of DOM-level waveform timing for track vs. cascade discrimination in IceCube at 5-100 GeV</a> by Eulig, Steven Young</li><li><a href=\"https://doi.org/10.5281/zenodo.19387089\">Astrophysical Tau Neutrinos in IceCube</a> by Stachurska, Juliana</li></ul>",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-03-26",
+   "document_type": [
+    "proceedings"
+   ],
+   "doi": "10.5281/zenodo.19236241",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Proceedings of the 18th International Workshop on Tau Lepton Physics (TAU2025)"
+  },
+  "3199959": {
+   "abstract": "Motivated by the recent anomalies related to <math display=\"inline\"><mrow><mi>b</mi><mo stretchy=\"false\">→</mo><mo stretchy=\"false\">(</mo><mi>c</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\">)</mo><mi>l</mi><msub><mover accent=\"true\"><mi>ν</mi><mo stretchy=\"false\">¯</mo></mover><mi>l</mi></msub></mrow></math> decays, we perform a theoretical investigation to search for new physics in <math display=\"inline\"><mrow><msub><mrow><mi mathvariant=\"normal\">Λ</mi></mrow><mrow><mi>b</mi></mrow></msub></mrow></math> decays through <math display=\"inline\"><mrow><msup><mi>W</mi><mo>′</mo></msup></mrow></math> and scalar LQ model. We have studied <math display=\"inline\"><mrow><msub><mi mathvariant=\"normal\">Λ</mi><mi>b</mi></msub><mo stretchy=\"false\">→</mo><mo stretchy=\"false\">(</mo><msub><mi mathvariant=\"normal\">Λ</mi><mi>c</mi></msub><mo>,</mo><mi>p</mi><mo stretchy=\"false\">)</mo><mi>τ</mi><msub><mover accent=\"true\"><mi>ν</mi><mo stretchy=\"false\">¯</mo></mover><mi>τ</mi></msub></mrow></math> decays, which involve a <math display=\"inline\"><mrow><mi>b</mi><mo stretchy=\"false\">→</mo><mo stretchy=\"false\">(</mo><mi>c</mi><mo>,</mo><mi>u</mi><mo stretchy=\"false\">)</mo><mi>τ</mi><msub><mover accent=\"true\"><mi>ν</mi><mo stretchy=\"false\">¯</mo></mover><mi>τ</mi></msub></mrow></math> quark level transition. To fix the values of the new coupling parameters, we performed <math display=\"inline\"><mrow><msup><mi>χ</mi><mn>2</mn></msup></mrow></math> fitting using experimental results of <math display=\"inline\"><mrow><msub><mi>R</mi><mrow><msup><mi>D</mi><mo>*</mo></msup></mrow></msub></mrow></math>, <math display=\"inline\"><mrow><msub><mi>R</mi><mrow><mi>J</mi><mo stretchy=\"false\">/</mo><mi>ψ</mi></mrow></msub></mrow></math>, <math display=\"inline\"><mrow><msubsup><mi>R</mi><mi>π</mi><mi>l</mi></msubsup></mrow></math>, <math display=\"inline\"><mrow><mi>B</mi><mi>r</mi><mo stretchy=\"false\">(</mo><msubsup><mi>B</mi><mi>c</mi><mo>+</mo></msubsup><mo stretchy=\"false\">→</mo><msup><mi>τ</mi><mo>+</mo></msup><msub><mi>ν</mi><mi>τ</mi></msub><mo stretchy=\"false\">)</mo></mrow></math>, <math display=\"inline\"><mrow><mi>B</mi><mi>r</mi><mo stretchy=\"false\">(</mo><msup><mi>B</mi><mo>−</mo></msup><mo stretchy=\"false\">→</mo><msup><mi>τ</mi><mo>−</mo></msup><msub><mover accent=\"true\"><mi>ν</mi><mo stretchy=\"false\">¯</mo></mover><mi>τ</mi></msub><mo stretchy=\"false\">)</mo></mrow></math>, and <math display=\"inline\"><mrow><mi>B</mi><mi>r</mi><mo stretchy=\"false\">(</mo><msup><mi>B</mi><mn>0</mn></msup><mo stretchy=\"false\">→</mo><msup><mi>π</mi><mo>+</mo></msup><msup><mi>τ</mi><mo>−</mo></msup><mover accent=\"true\"><mi>ν</mi><mo stretchy=\"false\">¯</mo></mover><mo stretchy=\"false\">)</mo></mrow></math>. Incorporating the best fit values of new coupling parameters, we have calculated values of the branching ratios, the lepton flavor nonuniversalities ratios, the lepton longitudinal polarization asymmetry, the lepton hadron polarization asymmetry, the forward backward asymmetry, and the ratio of the partially integrated decay rate of <math display=\"inline\"><mrow><msub><mi mathvariant=\"normal\">Λ</mi><mi>b</mi></msub><mo stretchy=\"false\">→</mo><mi>p</mi><mi>τ</mi><msub><mover accent=\"true\"><mi>ν</mi><mo stretchy=\"false\">¯</mo></mover><mi>τ</mi></msub></mrow></math> over the <math display=\"inline\"><mrow><msub><mi mathvariant=\"normal\">Λ</mi><mi>b</mi></msub><mo stretchy=\"false\">→</mo><msub><mi mathvariant=\"normal\">Λ</mi><mi>c</mi></msub><mi>τ</mi><msub><mover accent=\"true\"><mi>ν</mi><mo stretchy=\"false\">¯</mo></mover><mi>τ</mi></msub></mrow></math>. Except for forward-backward asymmetry and leptonic hadron polarization asymmetry, some observables show significant deviations, while others show slight inconsistencies with their standard model predicted values.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-09-03",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1103/7zpd-mc6v",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Analysis of \\(\\Lambda_{b}\\rightarrow(\\Lambda_{c},p)\\tau{\\overline{\\nu}}_{\\tau}\\) decays in a \\(W'\\) and scalar leptoquark model"
+  },
+  "3202901": {
+   "abstract": "A search is presented for a light pseudoscalar Higgs boson, a, using LHC proton-proton data at $\\sqrt{s}$ = 13 TeV collected by the CMS experiment from 2016 to 2018, corresponding to an integrated luminosity of 138 fb$^{-1}$. The analysis targets the process H $\\to$ aa $\\to μμττ$, where the scalar H can be either the 125 GeV Higgs boson or a heavier state. Because of the large mass difference between H and a, the two tau leptons are highly Lorentz boosted and collimated, often failing standard CMS tau lepton reconstruction. To address this, dedicated ditau reconstruction techniques, including a deep neural network, are developed to improve the efficiency for events in which at least one tau lepton decays to hadrons. No significant excess over the standard model (SM) background is observed. Model-independent upper limits at the 95% confidence level are set on the product of the Higgs boson production cross section and branching fraction, divided by the SM cross section. For a Higgs boson mass ($m_\\mathrm{H}$) equal to 125 GeV, these limits range from 5$\\times$10$^{-5}$ to 2.7$\\times$10$^{-4}$ for pseudoscalar masses between 3.6 and 21 GeV. For the first time using LHC data, upper limits are also obtained in final states with tau leptons for a hypothetical scalar boson with a mass up to 1 TeV. For $m_\\mathrm{H}$ = 1 TeV, the limits range from 3.5$\\times$10$^{-4}$ to 1.5$\\times$10$^{-3}$ for pseudoscalar masses between 3.6 and 50 GeV. In addition, limits are set for SM extensions involving two-Higgs-doublet plus singlet models for $m_\\mathrm{H}$ = 125 GeV, extending previous LHC results.",
+   "arxiv": "2609.12683",
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026-09-11",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Search for a light pseudoscalar Higgs boson in final states with boosted muon pairs and tau lepton pairs in proton-proton collisions at $\\sqrt{s}$ = 13 TeV"
+  },
+  "3206033": {
+   "abstract": "Quantum correlations have recently attracted significant attention in collider physics, with Nonlocal Advantage of Quantum Coherence (NAQC) representing the strongest form of quantum correlation studied so far. Owing to its strength, NAQC is considerably more challenging to observe than Bell nonlocality since it is only present in narrower regions of phase space. Unlike other systems, tau-lepton pair ($τ^+τ^-$) production in electron--positron ($e^+e^-$) collisions provides an ideal testing ground, as it exhibits strong quantum correlations and, in particular, NAQC over a large region of phase space. In this paper, we investigate NAQC in $e^+e^- \\to τ^+τ^-$ production at center-of-mass energies of 10.58 and 91.19~GeV, corresponding to the ongoing Belle~II and future FCC-$ee$ experiments, respectively. Remarkably, for our experimental proposal, we develop a dedicated NAQC witness, which allows to certify NAQC presence by measuring one single magnitude. We estimate the experimental sensitivities needed to establish the presence of NAQC, finding that a large fraction of the number of events (specifically, 0.18 for Belle~II and 0.31 for FCC-$ee$) contribute to the NAQC signal. A 5$σ$ observation of NAQC requires a precision of approximately 1% at Belle~II, while a precision of a few percent is sufficient at FCC-$ee$. The resulting observation would constitute the strongest form of quantum correlation measured in a collider to date. In addition, we design an experimental scheme to implement the steering game leading to the NAQC definition, representing the first implementation of a steering game in a high-energy collider. Our results are easily extendable to other electron--positron colliders with different center-of-mass energies.",
+   "arxiv": "2609.25214",
+   "collaborations": [],
+   "date": "2026-09-21",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Nonlocal advantage of quantum coherence in tau-lepton pairs from electron--positron collisions"
+  },
+  "3213818": {
+   "abstract": "Backgrounds arising from quark- and gluon-initiated jets misidentified as hadronically decaying tau leptons constitute a major experimental challenge for analyses involving tau leptons. The MUltivariate Fake-Factor INference (MUFFIN) approach, a machine-learning-based method for estimating this background directly from observed events, is presented. Boosted decision tree reweighting is used to learn multidimensional, per-object correction factors directly from observed data, thereby modelling the jet to hadronic tau lepton misidentification probability across the kinematic and topological phase space without relying on low-dimensional parametrisations. Performance studies are presented using proton-proton collision data collected by the CMS experiment at the CERN LHC at $\\sqrt{s}$ = 13.6 TeV, corresponding to an integrated luminosity of 62.4 fb$^{-1}$. Compared to low-dimensional parametrisation methods, improved modelling of key kinematic observables is achieved, particularly in regions of high $p_\\mathrm{T}$. The improved modelling leads to a reduction of up to 70% in the systematic uncertainty associated with jets being misidentified as hadronically decaying tau leptons. The MUFFIN method provides a robust and scalable method for background estimation in precision measurements and searches for beyond-the-standard-model physics involving tau lepton final states.",
+   "arxiv": "2610.13634",
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026-10-09",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1088/1748-0221/21/11/P11012",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "A machine-learning method for the estimation of the background from jets misidentified as hadronic tau lepton decays"
+  },
+  "3223126": {
+   "abstract": "The unknown coefficient $c_{5,1}$ controls the first omitted fifth-order term in fixed-order analyses of inclusive hadronic $τ$ decays. We determine what the four known Adler coefficients can actually test. For any normalized polynomial weight, the fixed-order Adler-to-moment map is triangular with unit diagonal. Hence one common Adler-coefficient error reaches every moment with the same absolute size, and a multi-weight relative test reduces to one absolute tolerance. For three representative weights, a ten-percent test resolves $c_{5,1}$ only to about $\\pm24$; the closest contour-improved test is weaker by more than an order of magnitude. Moreover, any continuation that preserves the observed sign of the direct Padé/Shanks defects gives $c_{5,1}\\geq378.03$, so values near $280$ require additional structure. A calibration-and-falsification protocol applied to a simplified Beneke--Jamin-type pure-power ansatz gives the conditional estimate $c_{5,1}=248\\pm30\\,(\\mathrm{struct})\\pm74\\,(\\mathrm{method})=248\\pm80$. At the physical order its central value coincides algebraically with the exact four-parameter fit; the protocol adds a falsifiable admissibility test and a method uncertainty, not new coefficient information. We also clarify that the often-quoted Beneke--Jamin value $283$ is a linear extrapolation of total-width FOPT te",
+   "arxiv": "2611.06824",
+   "collaborations": [],
+   "date": "2026-11-04",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Cross-Moment Consistency and the Fifth Adler Coefficient in Hadronic Tau Decays"
+  },
+  "3223793": {
+   "abstract": "Rare b-hadron decays are excellent probes of new physics (NP) due to their high level of suppression in the Standard Model (SM). Experimental measurements of b → sℓ⁺ℓ⁻ and b → cℓ⁻ν̄ observables exhibit tensions with SM predictions, directly motivating NP which causes a significant enhancement in b → sτ⁺τ⁻ processes. With current experimental sensitivity, observation of a b → sτ⁺τ⁻ process would therefore be unambiguous evidence for NP. This thesis firstly presents a search for Λb⁰ → pK⁻τ⁺τ⁻ decays, where the tau leptons are reconstructed via their decays to muons, using 5.4 fb⁻¹ of LHCb pp collision data corresponding to the years from 2016 to 2018. The expected upper limit on the branching fraction is the most stringent of any b → sτ⁺τ⁻ search to date.The LHCb detector will be upgraded to exploit the high-luminosity phase of the LHC, allowing LHCb to accumulate a 300 fb⁻¹ dataset. However, charged hadron particle identification (PID) is essential for a successful flavour physics experiment. Indeed, the identification of protons and kaons in Λb⁰ → pK⁻τ⁺τ⁻ decays and their separation from other hadron species is necessary to separate otherwise irreducible backgrounds. The Ring-Imaging Cherenkov (RICH) system in LHCb has provided excellent performance to date, but requires improvements in both spatial and time resolution to maintain PID performance at higher luminosity.The first stage of the upgrade path implements novel readout electronics as part of the RICH Long Shutdown 3 (LS3) enhancement programme. The second main contribution in this thesis describes the characterisation of a prototype electronics chain consisting of the FastIC and picoTDC ASICs. Time resolution studies are presented using beam test data from the CERN SPS for Multianode Photomultiplier Tubes coupled to the prototype electronics. Laboratory studies using a pulsed picosecond laser setup are performed using the same optoelectronic chain, with scans of the FastIC threshold used to study the gain and time resolution of the photon sensor. This detailed demonstration of a prototype detector module through beam tests and laboratory measurements offers key insight into future upgrades to the LHCb RICH detectors.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-05-28",
+   "document_type": [
+    "thesis"
+   ],
+   "doi": "10.17863/CAM.136416",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Search for rare decays of beauty baryons to tau leptons and characterisation of RICH upgrade optoelectronics at LHCb"
+  },
+  "3236579": {
+   "abstract": "The discovery of the Higgs boson in 2012 provided a strong confirmation of the theoret ical framework of the Standard Model (SM). However, there still exists a set of phenomena that are not covered by this framework and require dedicated studies. One of them is the baryon asymmetry of the universe, which is not possible without significant CP-violating effects being present in the SM. This is also possible in the Higgs sector, where many possibilities for CP-violating terms are currently being experimentally probed. This the sis focuses on a measurement of the CP structure of the Yukawa coupling between the Higgs boson and tau leptons using proton-proton collision data recorded by the CMS experiment during the early Run 3 data-taking period. This dataset corresponds to an integrated luminosity of 62.4fb−1 collected at a center-of-mass energy of 13.6TeV in 2022 and 2023. The CP state of the Higgs boson is accessed through spin correlations between the two tau leptons produced in its decay, whose subsequent leptonic or hadronic decays allow building polarimetric observables for each decay leg. For all channels, a unified approach is to define a decay plane based on the kinematic properties of the tau lepton and its visible decay products. The distribution of the angle between the two planes built on two tau leptons from the Higgs decay shows a cosinusoidal modulation, and a phase shift of this modulation gives access to the Higgs CP state. To provide a high sensitivity of the analysis to the CP observables, a dedicated event selection, including the use of a machine learning model, was developed. The background estimation with a data-driven method allowed for a significant decrease in bin-by-bin statistical fluctuations of several leading background processes. The CP-mixing angle of the tau-Higgs Yukawa coupling is extracted via a simulta neous maximum-likelihood fit to the reconstructed CP-sensitive distributions in several tau decay categories. The measured value of the CP-mixing angle αHττ obs = 36+33 −30 the expected value is αHττ ◦ and exp = 0 ± 19◦, which corresponds to the expected sensitivity for the exclusion of a pure CP-odd hypothesis at a level of 2.8σ. The measurement result is compatible with the SM expectation of a Higgs boson being a CP-even state.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-06-12",
+   "document_type": [
+    "thesis"
+   ],
+   "doi": "10.17181/6edpp-wh984",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Measurement of the CP Structure of the Higgs Boson Coupling to Tau Leptons Using Run 3 Data Collected with the CMS Detector"
+  },
+  "3238560": {
+   "abstract": "A search for heavy neutral Higgs bosons with masses between 200 GeV and 3000 GeV is performed using proton-proton collision data recorded by the ATLAS detector at the Large Hadron Collider. The data correspond to integrated luminosities of 140 fb$^{-1}$ at a center-of-mass energy of $\\sqrt{s}=$13 TeV and 52 fb$^{-1}$ at $\\sqrt{s}=$13.6 TeV. The heavy Higgs bosons are assumed to be produced either through gluon-gluon fusion or in association with $b$-quarks, and to decay into a $τ^{+}τ^{-}$ pair, with at least one $τ$-lepton decaying hadronically. No significant excess over the Standard Model background expectation is observed. Upper limits at 95% confidence level are set on the production cross section times branching fraction for a narrow-width spin-0 resonance for gluon-gluon fusion and $b$-associated production. The data are combined for an interpretation in the $M_{h}^{125}$ scenario of the Minimal Supersymmetric Standard Model. Values of $\\tanβ>8$ ($>19$) are excluded at the 95% confidence level for neutral Higgs boson masses of $1.0$ ($1.5$) TeV.",
+   "arxiv": "2612.07685",
+   "collaborations": [
+    "ATLAS"
+   ],
+   "date": "2026-12-04",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Search for heavy Higgs bosons decaying into a pair of tau leptons using 192 fb$^{-1}$ of $pp$ collision data with the ATLAS detector"
+  },
+  "3242351": {
+   "abstract": "Using comparisons of measurements and Standard Model predictions for the branching ratios of pion, kaon, and tau decays, indirect limits are obtained for $π\\to μν_{x μ} $, $π\\to e ν_{xe} $, $K \\to μν_{xμ} $, $K \\to e ν_{xe} $, $τ\\to πν_{xτ} $, $τ\\to K ν_{xτ} $ and $τ\\to π(K) πν_{xτ} $ decays, where $ν_{xe},ν_{xμ}$, and $ν_{xτ}$ are any neutrinos or antineutrinos not consistent with lepton flavor conservation and/or number conservation.",
+   "arxiv": "2612.19493",
+   "collaborations": [],
+   "date": "2026-12-11",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Lepton Flavor and Lepton Number Violating Pion, Kaon, and Tau Decays involving Neutrinos"
+  },
+  "3243209": {
+   "abstract": "The first study of the production of four top quarks in final states with hadronically decaying tau leptons ($τ_\\mathrm{h}$) is presented, using proton-proton collision data collected by the CMS experiment at a center-of-mass energy of 13 TeV during 2016$-$2018 at the LHC. This data set corresponds to an integrated luminosity of 138 fb$^{-1}$. Tau lepton final states provide sensitivity to scenarios beyond the standard model with enhanced third-generation couplings and complement established multilepton searches. The analysis is divided into subchannels with one $τ_\\mathrm{h}$ and zero, one, or two additional electrons or muons to optimize sensitivity. Combining the three channels, the production cross section of four top quarks is measured to be 16 $^{+18}_{-15}$ fb, with an observed (expected) significance of 1.1 (1.0) standard deviations with respect to the background-only hypothesis. The same final states are used to search for vector-like leptons decaying via a virtual vector leptoquark, as predicted by the 4321 model, an ultraviolet-complete extension of the standard model. No significant excess of data over the standard model background predictions is observed. A lower limit of 830 GeV is set at 95% confidence level on the vector-like lepton mass, providing the first constraints from final states containing electrons or muons.",
+   "arxiv": "2612.24692",
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026-12-15",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Study of four top quark production and search for vector-like leptons in final states with hadronically decaying tau leptons at $\\sqrt{s}$ = 13 TeV"
+  }
+ },
+ "query_terms": [
+  "tau lepton",
+  "tau leptons",
+  "tau decay",
+  "tau decays"
+ ],
+ "since": "2026-01-01",
+ "terms": [
+  "tau lepton",
+  "tau leptons",
+  "tau decay",
+  "tau decays"
+ ]
+}

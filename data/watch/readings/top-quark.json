@@ -1,0 +1,86 @@
+{
+ "3108862": {
+  "claims": [],
+  "read_at": "2026-12-20T04:35:52Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No numerical property of the top quark is reported in the abstract; the paper discusses spin correlations and comparisons to theory."
+ },
+ "3136931": {
+  "claims": [],
+  "read_at": "2026-12-20T04:35:52Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The paper reports a measurement of the four‑top production cross section but does not give any numerical property of the top quark itself."
+ },
+ "3138181": {
+  "claims": [],
+  "read_at": "2026-12-20T04:35:52Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The paper sets limits on the signal strength of tH production but does not quote any numerical property of the top quark."
+ },
+ "3157006": {
+  "claims": [],
+  "read_at": "2026-12-20T04:35:52Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The paper sets limits on the mass of a vector‑like partner of the top quark but does not give any numerical property of the top quark itself."
+ },
+ "3159745": {
+  "claims": [],
+  "read_at": "2026-12-20T04:35:52Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The paper sets limits on the branching ratio of a top‑quark decay to a heavy neutral lepton but does not quote any numerical property of the top quark itself."
+ },
+ "3159746": {
+  "claims": [],
+  "read_at": "2026-12-20T04:35:52Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The paper sets limits on FCNC branching fractions of the top quark but does not quote any numerical property of the top quark itself."
+ },
+ "3163249": {
+  "claims": [],
+  "read_at": "2026-12-20T04:36:33Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Summarises top‑quark mass measurements and lepton‑flavour universality from top decays, but gives no numerical values for the top quark itself."
+ },
+ "3211267": {
+  "claims": [],
+  "read_at": "2026-12-20T04:36:33Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Discusses modelling of top‑quark decay radiation; no numerical statements about the top quark properties."
+ },
+ "3213948": {
+  "claims": [],
+  "read_at": "2026-12-20T04:36:33Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Measures top‑quark polarization and spin correlations; no explicit numerical values for top‑quark properties are quoted."
+ },
+ "3213952": {
+  "claims": [],
+  "read_at": "2026-12-20T04:36:33Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Searches for exotic decays of the top quark; no numerical values for top‑quark properties are provided."
+ },
+ "3213961": {
+  "claims": [],
+  "read_at": "2026-12-20T04:36:33Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Determines |V_cb| from top‑quark decays; no direct numerical statements about the top quark itself."
+ },
+ "3219675": {
+  "claims": [],
+  "read_at": "2026-12-20T04:36:33Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Projects sensitivity to t̄tHH production; no numerical values for top‑quark properties are quoted."
+ }
+}

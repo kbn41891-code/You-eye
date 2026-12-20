@@ -1,0 +1,445 @@
+{
+ "checked_through": "2026-12-13",
+ "group": "strange-quark",
+ "last_watch": "2026-12-20T04:34:47Z",
+ "papers": {
+  "3105154": {
+   "abstract": "We employ the MIT bag model with density-dependent bag constant for the equation of state (EOS) to estimate the gravitational mass and Keplerian frequency of rapidly rotating strange quark stars (SQS). In Kayanikhoo et al. we discuss the structural parameters of such rotating stars under the influence of strong magnetic fields. We use the LORENE library to compute the structural parameters at different rotational frequencies in the range of 1100-1300 Hz for a non-magnetized SQS. While there is no minimum limit for the mass of slowly rotating self-bound stars, by computing the maximum rotational frequency, known as the mass-shedding limit, we show that SQS must have a minimum mass to sustain high rotational frequencies. The mass-shedding frequency in our EOS model is lower than that estimated from the MIT bag model EOS with a fixed bag constant. The Keplerian frequency in our model depends linearly on the gravitational mass at the mass-shedding limit (and similarly on the minimum mass) with the slope of 0.08 kHz/M☉. We obtain mass limits aligned with the observational data for both the heaviest and the lightest observed pulsars.",
+   "arxiv": "2601.09532",
+   "collaborations": [],
+   "date": "2026-01-14",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.32023/0001-5237/76.1.4",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Strange Quark Star II: the Minimal and Maximal Gravitational Mass and the Keplerian Configuration"
+  },
+  "3105156": {
+   "abstract": "We investigate the structural parameters of strange quark stars (SQS) under the influence of strong magnetic fields and varying rotational frequencies. The equation of state is computed using the MIT bag model with a density-dependent bag constant and considering the Landau quantization effect regarding the strong magnetic fields up to 5×1017 G in the interior of SQS. Employing the LORENE library, we calculate the structural parameters under different magnetic field strengths and rotational frequencies. Our models are compared in terms of maximum gravitational mass, deformation parameter, binding energy, and compactness. Our equation of state model demonstrates that the gravitational masses are higher than those computed using a MIT bag model with a fixed bag constant. We find the gravitational masses beyond 2.3 M☉, which are compatible with the masses of observed compact objects, such as the \"black widow\" pulsar PSR J0952-0607, and the GW190814 event detected by the LIGO/Virgo collaboration. The deformation parameter and maximum gravitational mass of SQS are characterized by fitted functions accounting for variations in both magnetic field strength and rotational frequency. We find the maximum deformation parameter of 1.55 and the maximum gravitational mass of 2.8 M☉ in the fast-rotating strongly magnetized model.",
+   "arxiv": "2601.09529",
+   "collaborations": [],
+   "date": "2026-01-14",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.32023/0001-5237/76.1.3",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Strange Quark Star I: the Maximum Gravitational Mass and Deformation of Magnetized Spinning Model"
+  },
+  "3108566": {
+   "abstract": "In this work, we study the properties of strange quark matter and reveal the evolution process of strange quark stars employing a self consistent thermodynamic treatment. A comprehensive and reliable thermodynamic basis for the study of the dynamic evolution from proto-strange quark stars to stable strange stars at a zero temperature is provided. The relative abundance of particles, equation of state, temperature, and mass-radius relationship at each stage of the evolution of stars are discussed, where the cold strange quark star are consistent with the observational mass and radius of Hess J1731-347, PSR J1231-1411, PSR J0030+0451, PSR J0348+0432, and PSR J0740+6620, which could be difficult to be explained by the standard neutron star model. A schematic diagram is provided as well, illustrating the state of different stages along the evolution of stars at a fixed baryon-mass.",
+   "arxiv": "2601.11106",
+   "collaborations": [],
+   "date": "2026-01-16",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "The properties of strange quark matter and evolution of strange quark stars"
+  },
+  "3114816": {
+   "abstract": "",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "In-Medium QCD Modeling of Vela X-1 as a Candidate Strange Quark Star"
+  },
+  "3120617": {
+   "abstract": "We introduce an anomaly-based framework to probe quark electric dipole moments in exclusive hadronic final states produced in <math display=\"inline\"><msup><mi>e</mi><mo>+</mo></msup><msup><mi>e</mi><mo>-</mo></msup></math> annihilation. Chern-Simons-induced anomalous couplings yield a clean T-odd asymmetry <math display=\"inline\"><msub><mi>A</mi><mi>T</mi></msub></math> from interference between the Standard-Model amplitude and dipole-moment contributions. As an application, <math display=\"inline\"><msup><mi>γ</mi><mo>*</mo></msup><mo stretchy=\"false\">→</mo><msup><mi>K</mi><mo>+</mo></msup><msup><mi>K</mi><mo>-</mo></msup><msup><mi>π</mi><mn>0</mn></msup></math> provides direct sensitivity to the strange-quark electric dipole moment (EDM) <math display=\"inline\"><msub><mi>d</mi><mi>s</mi></msub></math> in the chiral limit. The precision on <math display=\"inline\"><msub><mi>d</mi><mi>s</mi></msub></math> can reach <math display=\"inline\"><mi mathvariant=\"script\">O</mi><mo stretchy=\"false\">(</mo><msup><mn>10</mn><mrow><mo>-</mo><mn>16</mn></mrow></msup><mo stretchy=\"false\">)</mo><mtext> </mtext><mtext> </mtext><mi>e</mi><mtext> </mtext><mi>cm</mi></math> with existing CMD–3 data and <math display=\"inline\"><mrow><mi mathvariant=\"script\">O</mi><mo stretchy=\"false\">(</mo><msup><mrow><mn>10</mn></mrow><mrow><mo>-</mo><mn>18</mn></mrow></msup><mo stretchy=\"false\">)</mo><mtext> </mtext><mtext> </mtext><mi>e</mi><mtext> </mtext><mi>cm</mi></mrow></math> using current <math display=\"inline\"><mi>J</mi><mo>/</mo><mi>ψ</mi></math> samples at BESIII, improving the current direct constraint from hyperon EDM by two to three orders.",
+   "arxiv": "2602.14906",
+   "collaborations": [],
+   "date": "2026-02-16",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1103/rvzl-q4t1",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Strange quark electric dipole moment with topological anomalies"
+  },
+  "3121916": {
+   "abstract": "We revisit the sub-thermal bulk-viscous dissipation in strange quark matter considering all electroweak processes in the neutrino-transparent regime. The frequency-dependent bulk viscosity exhibits a strong temperature dependence and significant sensitivity to the strange quark mass. We also discuss two scenarios where bulk-viscous dissipation plays an important role: the tidal heating during the inspiral of strange quark star binaries, where bulk-viscous dissipation from non-leptonic processes, dominant at low temperatures, induces a cumulative phase shift in the gravitational waveform; and the damping of baryon density oscillations in post-merger remnants, where bulk viscosity could affect the kHz gravitational wave emission that next-generation detectors will observe. These results suggest that bulk-viscous dissipation may provide complementary information about the presence and properties of strange quark matter in dense matter through future gravitational wave observations, motivating its inclusion in the modeling of neutron star mergers.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-02-15",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1016/j.jspc.2026.100323",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Bulk-viscous dissipation in strange quark stars and mergers"
+  },
+  "3129154": {
+   "abstract": "We study anisotropic strange quark stars in $f(Q)$ gravity, incorporating a baryon-number-density-dependent bag function $B(n)$ into the MIT bag equation of state, $p=[ρ-4B(n)]/3$. Motivated by a Woods-Saxon parametrization, the density dependence of $B(n)$ provides a phenomenological description of the evolution of quark matter with increasing baryon density beyond the conventional constant-bag prescription. Adopting the Finch-Skea metric ansatz, we obtain exact solutions of the modified field equations for anisotropic matter composed of deconfined up, down and strange quarks. We investigate the thermodynamic stability through the energy per baryon, $E_B=ρ_0/n$, as a function of baryon density and identify the regimes corresponding to stable hadronic matter, metastable hybrid matter and absolutely stable strange quark matter. At sufficiently high densities, $E_B$ falls below the corresponding value for $^{56}$Fe, satisfying the stability criterion for strange quark matter. The resulting stability window, $57.55\\leq B(n)\\leq 91.55~\\mathrm{MeV/fm^3}$, supports stable three-flavour quark matter. Solving the generalized Tolman-Oppenheimer-Volkoff equations, we find a maximum stellar mass of $\\sim2.46,M_\\odot$, demonstrating that the model can accommodate massive compact stars. The resulting configurations satisfy the relevant causality and energy condition constraints, while their stability is supported by the Herrera cracking criterion and the adiabatic index. These results demonstrate that the combined effects of nonmetricity and a density-dependent bag function can substantially enrich the phenomenology of strange quark stars and provide a viable framework for exploring their internal structure and stability in modified gravity.",
+   "arxiv": "2603.12907",
+   "collaborations": [],
+   "date": "2026-03-13",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Properties of strange quark stars in $f(Q)$ gravity: A baryon number density-dependent perspective"
+  },
+  "3136089": {
+   "abstract": "We report on the status of an update of our collaboration’s previous computation [1] of light andstrange quark masses in QCD with $N_f=2+1$ dynamical flavours. Bare quark masses are extractedfrom CLS ensembles, using O(a)-improved Wilson fermions, and the mass renormalization isperformed non-perturbatively in the Schrödinger functional scheme over a wide range of scales tomake safe contact with perturbation theory. Results for five lattice spacings, down to 𝑎 ∼ 0.038 fm,and pion masses reaching the physical value are included in the analysis. This allows for theexploration of different models for cutoff and chiral effects, and a controlled extrapolation to thephysical point.",
+   "arxiv": "2603.26623",
+   "collaborations": [],
+   "date": "2026-03-27",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": "10.22323/1.518.0210",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Light and strange quark masses with Nf=2+$^{1}$Nf=2+1 Wilson fermions"
+  },
+  "3146914": {
+   "abstract": "We investigate the cosmological implications of strange quark matter in a four-dimensional locally rotationally symmetric (LRS) Bianchi type-III universe within the framework of General Relativity. By adopting the MIT bag equation of state, exact analytical solutions of the Einstein field equations are obtained for different expansion phases of the universe, in which the bag constant naturally emerges as an effective vacuum energy component. The resulting cosmological evolution exhibits a transition from an early radiation-dominated. The Hubble parameter is explicitly expressed as a function of redshift and confronted with cosmic chronometer and baryon acoustic oscillation data using a Markov Chain Monte Carlo analysis. The combined CC$+$BAO constraints $$H_{0} = 69.91^{+2.43}_{-1.94}~\\text{km~s}^{-1}~\\text{Mpc}^{-1}, \\quad \\Omega _{\\Lambda }= 0.59^{+0.11}_{-0.18}, \\quad \\Omega _{k} = 0.37^{+0.09}_{-0.12},$$ provides a qualitatively consistent description of anisotropic strange quark matter models while remaining consistent with late-time expansion measurements within a negatively curved cosmological framework. Although the imposed LRS symmetry leads to vanishing shear and effective isotropization, the intrinsic spatial curvature remains dynamically relevant at early times and leaves observable imprints on the expansion history of the universe. These results indicate that strange quark matter, through its bag constant contribution, can provide an effective and consistent description unifying early radiation-dominated evolution with late-time cosmic acceleration.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-04-16",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1007/s10509-026-04572-6",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Strange quark matter cosmology in LRS Bianchi type-III universe"
+  },
+  "3148026": {
+   "abstract": "We investigate the properties of dense quark matter and strange quark stars within a nonperturbative, Poincaré-covariant framework. Employing a symmetry-preserving vector$\\,\\otimes\\,$vector contact interaction model, we extend the quark gap equation to the regime of zero temperature and finite quark chemical potential. From the resulting momentum-independent quark propagator, we construct the equation of state (EOS) and solve the Tolman-Oppenheimer-Volkoff (TOV) equations to evaluate the mass-radius relations and tidal deformabilities of strange quark stars. We systematically analyze the sensitivity of the EOS and the macroscopic stellar properties to the model parameters, specifically the effective interaction strength and the ultraviolet cutoff. We demonstrate that reducing the coupling constant stiffens the EOS, whereas increasing the ultraviolet cutoff softens it. By confronting our predictions with multi-messenger astrophysical constraints-including pulsar mass measurements and gravitational-wave data-we identify parameter regimes that successfully describe current observations. Specifically, we find that parameter sets with $α_{ir}=0.735π$, $Λ_{uv}=0.905\\,\\mathrm{GeV}$ and $α_{ir}=0.588π$, $Λ_{uv}=0.9955\\,\\mathrm{GeV}$, alongside a vacuum bag pressure of $B \\approx (0.106\\,\\mathrm{GeV})^4$, yield stellar properties in excellent agreement with empirical constraints.",
+   "arxiv": "2604.20159",
+   "collaborations": [],
+   "date": "2026-04-22",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "A Poincaré-covariant study of strange quark stars"
+  },
+  "3149007": {
+   "abstract": "Solutions of the quark gap equation and the corresponding vacuum pressure are investigated within a modified Nambu-Jona-Lasinio model, which is a basic issue for studying the QCD equation of state (EOS) and the properties of hypothetical non-strange quark stars. In this study, the coupling strength $G$ is modified as $G=G_1+G_2\\langle\\barψψ\\rangle$ to highlight the feedback effect of the quark condensate on the gluon propagator. Our analysis reveals that the influence of the vacuum pressure on EOS stiffness critically depends on whether the chiral phase transition is a first-order transition or a smooth crossover. A small ratio $G_1/G$$(0.74\\sim0.75)$ leads to a low vacuum pressure and a first-order chiral phase transition, a scenario favored by the existence of massive pulsars. Conversely, a large $G_1/G$$(>0.96)$ leads to a high vacuum pressure and a crossover, but the corresponding EOS is ruled out by recent pulsar mass-radius observations. The model parameter space, restricted by four constraints, indicates the current quark mass is in the range $4.08\\leq m\\leq4.13$ MeV, with the quark condensate feedback contribution accounting for approximately 25%. Furthermore, it is argued that the merging compact binary in GW170817 could be non-strange quark stars, and the tidal deformability is constrained to $Λ(1.4)\\leq646$.",
+   "arxiv": "2604.22382",
+   "collaborations": [],
+   "date": "2026-04-24",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "QCD vacuum pressure and its influence on the equation of state of non-strange quark stars"
+  },
+  "3156526": {
+   "abstract": "We investigate the effects of dark matter on the properties of strange\nquark stars within the framework of general relativity with two fluids\ncoupled only by gravity. Adopting the colorr–flavor-locked model for\nstrange quark matter and considering both fermionic (free fermion gas)\nand bosonic (polytropic) equations of state for dark matter, we\nsystematically study the structure and tidal deformability of dark\nmatter-admixed strange stars. Our results show that the presence of dark\nmatter significantly modifies the mass--radius relations, with the\nmaximum mass of dark matter-admixed strange stars exhibiting a\nnon-monotonic dependence on the dark matter mass fraction \\(\\chi\\),\nwhich reaches a minimum at an intermediate value of \\(\\chi\\). The tidal\ndeformability \\(\\Lambda\\) of dark matter-admixed strange stars shows\ncomplex behavior depending on both the stellar mass and dark matter\nfraction, with \\(\\Lambda - \\beta\\) (the compactness parameter) relations\ndeviating from the universal relations observed for pure strange stars\nor dark stars. Our findings demonstrate that dark matter-admixed strange\nstars with different configurations but identical masses and radii can\nbe distinguished by their tidal deformabilities, providing potential\nobservational signatures for detecting dark matter in compact\nastrophysical objects. The results are compared with current\nastrophysical constraints from gravitational wave observations and\npulsar measurements.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-04-16",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.3390/sym18040663",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Effects of Dark Matter on the Properties of Strange Quark Stars"
+  },
+  "3157492": {
+   "abstract": "We investigate the existence of highly compact substellar objects composed of strange quark matter (SQM), focusing on finite-size strangelets with baryon number A ≤ 100. Motivated by the emergence of mass-radius outliers in the Gaia DR3 era, we employ a Bayesian exploration of the MIT bag model parameter space, explicitly accounting for finite-size surface and curvature contributions that become relevant at low baryon number. Enforcing the bulk absolute stability requirement for SQM (E/A < 930 MeV), we find that self-gravitating equilibrium sequences are confined to the substellar regime, with typical masses ∼10$^{−6}$-10$^{−2}$ M$_{⊙}$ and characteristic radii of order 10$^{2}$-∼10$^{3}$ km. We further show that rapid rotation, treated through a self-consistent framework that incorporates relativistic thermodynamics, can substantially inflate the equatorial radius and extend the accessible mass-radius domain. Although rotation does not eliminate the intrinsic high-density compactness of these configurations, it shifts the most extended models closer to the observational parameter space of massive exoplanets. A comparison with objects from the NASA Exoplanet Archive reveals a pronounced density gap separating standard atomic-matter planets and brown dwarfs from the strangelet-rich branch predicted here. We conclude that light strangelets cannot account for solar-mass white dwarfs, but they robustly predict a previously unexplored population of highly compact substellar objects, offering testable targets for future microlensing searches and high-cadence photometric surveys.",
+   "arxiv": "2605.18260",
+   "collaborations": [],
+   "date": "2026-05-18",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.3847/1538-4357/ae95f4",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Substellar Strange Quark Matter Objects: Predicting a New Class of Highly Compact Candidates"
+  },
+  "3162145": {
+   "abstract": "We investigate the properties of strange quark matter (SQM) at zero temperature within the confined-isospin-density-dependent-mass (CIDDM) model by incorporating the vector interactions. The equation of state (EOS), equivalent quark mass, isospin asymmetry, and polytropic index of SQM are analyzed. We find that including the vector interactions can significantly stiffen the EOS, thereby enhancing the maximum mass of quark stars (QSs). Considering the vector interactions within CIDDM model, the mass-radius relation of QSs can describe the recent discovered massive compact object as QSs and can satisfy the observational constraint regions of PSR J0740+6620, 4U 1702−429, PSR J0030−0451, PSR J0437−4715, PSR J0614−3329, and HESS J1731−347. In particular, our results indicate that more massive QSs in this framework exhibit smaller polytropic index, lower central baryon densities, and lower central energy and central pressure of QSs.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-05-17",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1140/epjc/s10052-026-15789-8",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Strange quark matter and quark stars in the confined-isospin-density-dependent-mass model with vector interactions"
+  },
+  "3170338": {
+   "abstract": "Strangeness enhancement is defined as the increased relative production of strange hadrons in heavy-ion collisions compared to proton--proton (pp) interactions. It was originally proposed as one of the signatures of quark--gluon plasma (QGP) formation. At the LHC, the ALICE experiment observed that strange-hadron-to-pion yield ratios rise with increasing charged-particle multiplicity at midrapidity, independently of collision energy ($\\sqrt{s}$) and system size, from pp to p--Pb and up to Pb--Pb collisions. To gain deeper insight into the mechanisms of strangeness production, the ALICE collaboration has measured the probability distribution of producing a given number of strange particles ($K^{0}_{S}$, $Λ$, $Ξ$, and $Ω$) of the same species per event in pp collisions at $\\sqrt{s}~=~5.02$ TeV. This measurement extends the study of strangeness production beyond the mean particle yield by employing, for the first time, a technique based on event-by-event particle counting. It provides a new test bench for production mechanisms, probing events with large imbalances between strange and non-strange content. The results are compared with state-of-the-art phenomenological models implemented in commonly used Monte Carlo event generators, offering enhanced sensitivity to the underlying dynamics of strangeness production.",
+   "arxiv": "2606.20213",
+   "collaborations": [],
+   "date": "2026-06-18",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Probing Strange-Quark Hadronization via (Multi-)Strange Hadron Multiplicity Distributions in Small Collision Systems with ALICE"
+  },
+  "3170868": {
+   "abstract": "Hadronic stars and strange quark stars could coexist within the so-called two-families scenario. In this respect, hadronic matter and strange quark matter correspond to two distinct equilibrium phases described by two different equations of state. We perform here the first detailed Bayesian analysis that makes use of astrophysical and laboratory data in order to constrain the equations of state adopted within the two-families scenario for hadronic and strange quark matter. In particular, in hadronic matter we consider the possible formation of hyperons and delta resonances (beside nucleons) within a class of non linear relativistic mean field models and in quark matter we consider the possible formation of a color-superconducting phase within a bag-like model. Results of the analysis indicate that, while at present both scenarios remain compatible with the data, the comparison of the Bayesian evidences shows a preference for the two-families scenario relative to our purely hadronic one-family baseline. Evaluating whether the data similarly favor the two-families scenario over a one-family model that includes hybrid stars is left to future work. The strength of this preference depends on the adopted dataset: it is moderate when only the most conservative astrophysical constraints are used, and becomes strong once the small-radius object PSR J0614–3329, the light and compact object HESS J1731–347, and the heavy-ion-collision flow data are included. Specifically, the two-families framework naturally relieves the tension between the intermediate-density softness of the equation of state required by small-radius objects, and the high-density stiffness needed to support massive pulsars. Ultimately, future detections of even more massive compact objects, very compact ordinary-mass objects, or precise measurements of two distinct masses with the same radius, would particularly strengthen the preference for two distinct compact-star families.",
+   "arxiv": "2606.21435",
+   "collaborations": [],
+   "date": "2026-06-19",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1016/j.jheap.2026.100715",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Is the coexistence of strange quark stars and hadronic stars favored by astrophysical data? A Bayesian analysis"
+  },
+  "3177929": {
+   "abstract": "We investigate the structure of strange quark stars (SQSs) in the color–flavor–locked (CFL) phase in the presence of scalar bosonic dark matter within a two–fluid formalism. The quark matter equation of state (EOS) is obtained from perturbative QCD, incorporating the latest Particle Data Group values for the running coupling and strange quark mass, while the dark matter component is modeled as a self-interacting Bose–Einstein condensate. By considering different dark matter masses and varying the pairing gap Δ and the central dark matter pressure fraction fr, we analyze the impact of dark matter on the structural properties of SQSs, including the maximum gravitational mass MTOV, the ratio of dark matter to strange-quark-matter radii RDM/RSQM, and the dimensionless tidal deformability Λ. We further examine the compatibility of the resulting mass–radius relations with the recent NICER measurements of compact stars. Within the parameter space considered in this study, we find that MTOV exhibits a non-monotonic dependence on the dark matter mass, with a critical value beyond which MTOV decreases. We also show that some pure CFL strange quark star configurations, particularly those associated with very stiff EOSs and larger maximum masses, may not simultaneously remain compatible with the Λ range inferred from GW170817 while occupying the lower mass–gap region. In contrast, the inclusion of dark matter allows two-fluid CFL strange quark star configurations to reproduce the observed properties of massive compact objects in the lower mass–gap region, such as the secondary component of GW190814, while remaining qualitatively compatible with the Λ range inferred from GW170817. We note, however, that the GW170817 constraints were originally inferred within single-fluid compact-star frameworks and therefore provide only qualitative guidance for the present two-fluid halo configurations. Our results suggest that exotic compact-star configurations may populate part of the conventionally defined lower mass–gap region.",
+   "arxiv": "2607.05972",
+   "collaborations": [],
+   "date": "2026-07-02",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1016/j.nuclphysb.2026.117576",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Two–fluid CFL strange quark stars with scalar dark matter: Critical mass and mass–gap implications"
+  },
+  "3186936": {
+   "abstract": "The Strange Quark Matter (SQM) hypothesis posits that objects composed of SQM could exist across a wide mass range, from strange planets (SPs) to strange stars (SSs). It has been proposed that gravitational waves (GWs) emitted by inspiraling SS-SP systems may be detectable by ground-based GW observatories such as advanced LIGO and the Einstein Telescope. Nevertheless, such a system may undergo an extended period of orbital evolution in a close configuration before entering the inspiraling phase. During this time, it can generate continuous GW signals at frequencies ranging from milli-hertz (mHz) to deci-hertz (dHz). The detailed characteristics of these GWs have not yet been thoroughly explored. In this study, we delve into the continuous GW features of SS-SP systems, with a focus on exploring the physically viable parameter space. We compared the GW signals emitted by these systems to the sensitivity curves of next-generation space-based GW detectors like the Deci-hertz Interferometer Gravitational wave Observatory (DECIGO) and the Big Bang Observer (BBO). Our analyses demonstrate that both the DECIGO and BBO detectors are capable of detecting continuous GWs from SS-SP systems across a broad parameter space. These GWs carry important information for testing the SQM hypothesis, as well as for advancing our understanding of supernovae and compact star merger processes.",
+   "arxiv": "2608.01408",
+   "collaborations": [],
+   "date": "2026-08-02",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Probing strange quark matter objects with future space-based gravitational wave detectors DECIGO and BBO"
+  },
+  "3190189": {
+   "abstract": "We construct a unified framework for anisotropic strange quark stars combining de Rham-Gabadadze-Tolley (dRGT)-like massive gravity with dark matter (DM) introduced via extended gravitational decoupling (EGD), in which both metric potentials are deformed by independent functions ξ(r) and h(r). Two DM density profiles are embedded in the decoupled θ-sector: the Einasto spike and the Bose–Einstein condensate (BEC). The baryonic sector is governed by the MIT bag model (quark-matter radial pressure <math altimg=\"si62.svg\"><mrow><msubsup><mi>p</mi><mi>q</mi><mi>r</mi></msubsup><mo linebreak=\"goodbreak\">=</mo><mrow><mo>(</mo><msub><mrow><mi>ε</mi></mrow><mi>q</mi></msub><mo linebreak=\"badbreak\">−</mo><mn>4</mn><mi>B</mi><mo>)</mo></mrow><mo linebreak=\"goodbreak\">/</mo><mn>3</mn></mrow></math>), while the pressure anisotropy is parametrized by the Horvat-Ilijic-Marunovic (HIM) prescription applied to the total effective radial pressure <math altimg=\"si63.svg\"><msubsup><mi>p</mi><mrow><mrow><mi mathvariant=\"normal\">e</mi></mrow><mi>f</mi><mi>f</mi></mrow><mi>r</mi></msubsup></math>. We show that the cooperative action of the graviton-mass coupling (m<sup loc=\"post\">2</sup>c1 < 0) and the DM-induced modification of the effective pressure balance (ρE0 or <math altimg=\"si64.svg\"><mrow><msub><mi>ρ</mi><mi>s</mi></msub><mo>≳</mo><mn>50</mn><mspace width=\"0.28em\"/><mrow><mi mathvariant=\"normal\">MeV</mi><mspace width=\"0.16em\"/><msup><mtext>fm</mtext><mrow><mo>−</mo><mn>3</mn></mrow></msup></mrow></mrow></math>), together with positive anisotropy (βanis > 0), drives the maximum mass into the mass-gap window 2.5–5 M⊙. The predicted GW190814 companion radii (12.3–12.8 km) and the PSR J0740+6620 radii (11.6–12.5 km) are consistent with NICER measurements. We verify the Harrison–Zel’dovich–Novikov stability criterion, the Chandrasekhar condition Γ > 4/3, the Herrera cracking condition <math altimg=\"si65.svg\"><mrow><mrow><mo stretchy=\"false\">|</mo></mrow><msubsup><mi>v</mi><mi>t</mi><mn>2</mn></msubsup><mo linebreak=\"goodbreak\">−</mo><msubsup><mi>v</mi><mi>r</mi><mn>2</mn></msubsup><mrow><mo>|</mo><mo>≤</mo><mn>1</mn></mrow></mrow></math>, causality (<math altimg=\"si66.svg\"><mrow><msubsup><mi>v</mi><mi>r</mi><mn>2</mn></msubsup><mo>,</mo><msubsup><mi>v</mi><mi>t</mi><mn>2</mn></msubsup><mo>≤</mo><mn>1</mn></mrow></math>) and all dominant energy conditions. We observe that the Buchdahl compactness bound 2M/R < 8/9 employed here is the standard GR result. In the present dRGT-like massive gravity framework, the bound receives corrections that we estimate but do not derive in full generality, confirming physical self-consistency throughout the parameter space.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-08-01",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1016/j.dark.2026.102417",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Mass-gap strange quark stars in Vegh-type massive gravity with gravitationally decoupled dark matter"
+  },
+  "3190814": {
+   "abstract": "We investigate strange quark stars (SQSs) admixed with scalar dark matter (DM), focusing on the role of microscopic interactions versus purely gravitational coupling. Specifically, we study whether the model with quark–DM interactions or the non–interacting one is more compatible with current as well as expected observational results from gravitational waves and pulsars. To this end, two distinct approaches are compared: a one–fluid model, where strange quark matter (SQM) and DM are fully mixed and interact via a Yukawa–type coupling and Bose-Einstein condensation pressure, and a two–fluid model, where SQM and DM possess independent equations of state and couple solely through gravity. For both scenarios, we determine the stellar structural properties and compute the mass–radius (<math altimg=\"si6.svg\"><mrow><mi>M</mi><mo linebreak=\"goodbreak\">−</mo><mi>R</mi></mrow></math>) and dimensionless tidal deformability–mass (Λ–M) relations, exploring a range of central DM pressure fractions fr and DM particle masses mD. Our results demonstrate that while the interacting one–fluid model yields viable configurations with MTOV > 2M⊙ that satisfy current pulsar <math altimg=\"si6.svg\"><mrow><mi>M</mi><mo linebreak=\"goodbreak\">−</mo><mi>R</mi></mrow></math> measurements alongside the Λ constraints from GW170817, the non–interacting two–fluid model more robustly meets both existing GW170817 limits and the tighter Λ bounds anticipated from next–generation gravitational wave detectors. To further demonstrate this, we investigate how both models respond to representative parameter changes, showing that in the single-fluid model, stiffening or softening the equation of state tends to violate either the predicted tighter Λ constraint or the 2.0 M⊙ mass limit. In contrast, the two-fluid model can more easily satisfy both requirements.",
+   "arxiv": "2608.12383",
+   "collaborations": [],
+   "date": "2026-07-30",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1016/j.dark.2026.102533",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Microscopic interaction versus purely gravitational coupling in strange quark stars admixed with dark matter: A one–fluid and two–fluid comparison"
+  },
+  "3191625": {
+   "abstract": "We investigate the properties of exotic Strange Quark Matter with spin polarization and the complex configuration of Strange Quark Stars using a phenomenological MIT Bag Model, enhanced by incorporating a QCD informed running strange quark mass dependent on the chemical potential. The effective mass using quasiparticle approach is utilized to understand the framework of SQM. The resulting Equation of State is constructed for two distinct parameter sets, yielding an energy per baryon below the iron limit for stable configurations and thus supporting the Bodmer Witten Terazawa hypothesis that SQM could be the actual ground state of exotic matter. This framework is then used to address the Tolman Oppenheimer Volkoff equations to study the effect of spin polarization on stellar properties. The model predicts that the maximum stellar mass increases with the degree of spin polarization, a result that diverges from previous constant mass models. Furthermore, the model predictions for mass, radius, and surface redshift are in excellent agreement with observational constraints for the compact object Vela X one. This agreement validates our theoretical approach and strengthens the candidacy of Vela X one as a Strange Quark Star. Overall, the model results highlight the importance of in medium QCD effects in describing dense matter.",
+   "arxiv": "2608.15355",
+   "collaborations": [],
+   "date": "2026-08-15",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.5506/APhysPolB.57.9-A5",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Revisiting In-medium QCD Effects on Spin-polarized Strange-quark Stars"
+  },
+  "3206907": {
+   "abstract": "Strange quark matter, as one of the most extreme dense states in astrophysics, can be explored through relativistic compact objects. Hypothetical relativistic stars composed of dense strange quark matter are characterized by the equation of state of that matter. The spontaneous scalarization of strange quark stars is influenced by the equation of state of strange quark matter. Here, we investigate how the equation of state of strange quark matter influences the spontaneous scalarization of these stars. Considering normal, color-flavor-locked (CFL), and CFL matter with a free strange quark mass quark matter in the bag models and applying the scalar-tensor gravity, we calculate the structure of scalarized strange quark stars. We investigate how the effective bag constant, perturbative QCD parameter, CFL pairing gap, and strange quark mass control the mass-radius relation, the central scalar field, the scalarization thresholds, and the scalar charge. Our results demonstrate that strange quark stars in scalar-tensor gravity are viable, testable objects, and they establish a complete framework for constraining both the gravitational theory and the properties of cold quark matter with current and future multimessenger observations.",
+   "arxiv": "2609.28408",
+   "collaborations": [],
+   "date": "2026-09-23",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1103/qdqg-3mx5",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Strange quark stars and spontaneous scalarization"
+  },
+  "3210507": {
+   "abstract": "If strange quark matter (SQM) is absolutely stable, hadronic neutron stars (NSs) and strange quark stars (QSs) may coexist in the so-called two-families scenario. A key issue is explaining how hadronic NSs can survive as long-lived metastable objects, rather than promptly converting into stable QSs. Since all NSs are born as hot protoneutron stars (PNSs), a necessary condition for their existence is that the conditions for conversion, triggered by the nucleation of the first critical SQM droplet, are not reached in every PNS. We investigate the thermal nucleation of critical SQM droplets under representative PNS conditions, accounting for flavor-composition fluctuations and finite-size effects on color superconductivity by suppressing pairing in droplets smaller than the diquark coherence length. We define the nucleation conditions as the thermodynamic state at which a critical SQM droplet is expected to nucleate statistically within the characteristic dynamical timescale of the system. Under these conditions, the reduced nucleation barrier is nearly universal, with <math display=\"inline\"><msub><mi>W</mi><mo>*</mo></msub><mo>/</mo><mi>T</mi><mo>≃</mo><mn>167</mn></math> to within a few units. Exploring the SQM parameter space of a baglike model, with a fixed hadronic equation of state compatible with a recent Bayesian analysis of the two-families scenario, we find parametrizations and surface tensions for which a canonical <math display=\"inline\"><mn>1.4</mn><msub><mi>M</mi><mo stretchy=\"false\">⊙</mo></msub></math> NS survives the PNS stage, a necessary condition for the two-families scenario. For this specific combination of hadronic and quark models, requiring such survival sets a lower bound on the hadron-quark surface tension, <math display=\"inline\"><mrow><mi>σ</mi><mo>≳</mo><mn>67</mn><mtext> </mtext><mtext> </mtext><mi>MeV</mi><mtext> </mtext><msup><mrow><mi>fm</mi></mrow><mrow><mo>-</mo><mn>2</mn></mrow></msup></mrow></math>.",
+   "arxiv": "2610.00699",
+   "collaborations": [],
+   "date": "2026-09-30",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1103/4bjg-kkn5",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Coexistence of strange quark stars and neutron stars: Metastability and nucleation in protoneutron stars"
+  },
+  "3215038": {
+   "abstract": "We examine spin-polarized Strange Quark Matter and the complex structure of Strange Quark Stars in the existence of a strong magnetic field. Our framework uses a quasiparticle model, en hanced by a QCD-informed effective quark mass dependent on both chemical potential value and magnetic field strength. The resulting Equation of State yields an energy per baryon below the iron limit, supporting the hypothesis that the actual ground state of matter is strange matter. The Tolman-Oppenheimer-Volkoff expressions are solved and find that the maximum stellar mass decreases with the degree of spin polarization, reaching as high as 2.35 Mo with a related radius 12.33 km. Furthermore, the model predictions for mass, radius, and surface redshift are in excel lent conformance to observational limitations for the massive pulsar PSR J0952-0607. These results highlight the crucial role of quasiparticle medium effects and strong magnetic fields in describing dense matter.",
+   "arxiv": "2610.19101",
+   "collaborations": [],
+   "date": "2026-10-13",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.5506/APhysPolB.57.11-A5",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Quasiparticle Modeling of Strongly Magnetized Strange Quark Systems"
+  },
+  "3217091": {
+   "abstract": "We identify a strange-quark-number-dependent hierarchy in the response to explicit partonic dynamics by comparing PHSD5.2 with its hadron–string limit in baryon-rich Au+Au collisions at <math altimg=\"si7.svg\"><mrow><msqrt><msub><mi>s</mi><mtext>NN</mtext></msub></msqrt><mo linebreak=\"goodbreak\">=</mo><mn>3.0</mn></mrow></math>–7.2 GeV. Crossing the local conversion threshold alone does not ensure a visible final-state signal: abundant-hadron flow changes little at 3–4.5 GeV, whereas the fractional yield response becomes ordered at 6.2–7.2 GeV, reaching <math altimg=\"si8.svg\"><mrow><msub><mi>S</mi><mrow><mo>|</mo><mi>s</mi><mo>|</mo><mo>=</mo><mn>1</mn></mrow></msub><mo>≃</mo><mn>0.2</mn></mrow></math>–0.3, <math altimg=\"si9.svg\"><mrow><msub><mi>S</mi><mrow><mo>|</mo><mi>s</mi><mo>|</mo><mo>=</mo><mn>2</mn></mrow></msub><mo>≃</mo><mn>0.65</mn></mrow></math>, and <math altimg=\"si10.svg\"><mrow><msub><mi>S</mi><mrow><mo>|</mo><mi>s</mi><mo>|</mo><mo>=</mo><mn>3</mn></mrow></msub><mo>≃</mo><mn>0.93</mn></mrow></math> at 7.2 GeV. The hierarchy is consistent with an enlarged recombination phase space for strange constituents released from different pre-hadronic sources, but does not by itself establish an increase in the total <math altimg=\"si11.svg\"><mrow><mi>s</mi><mo linebreak=\"goodbreak\">+</mo><mover accent=\"true\"><mi>s</mi><mo>¯</mo></mover></mrow></math> abundance or stronger strange-quark clustering. Since SX is a model-defined response rather than a direct observable, matched excitation functions of <math altimg=\"si12.svg\"><mrow><msup><mstyle mathvariant=\"normal\"><mi>Ξ</mi></mstyle><mo>−</mo></msup><mo linebreak=\"goodbreak\">/</mo><mstyle mathvariant=\"normal\"><mi>Λ</mi></mstyle></mrow></math> and <math altimg=\"si13.svg\"><mrow><msup><mstyle mathvariant=\"normal\"><mi>Ω</mi></mstyle><mo>−</mo></msup><mo linebreak=\"goodbreak\">/</mo><mstyle mathvariant=\"normal\"><mi>Λ</mi></mstyle></mrow></math>, together with high-mT proton elliptic flow, provide experimentally accessible discriminants between the predicted PHSD and HSD dynamics.",
+   "arxiv": "2610.19392",
+   "collaborations": [],
+   "date": "2026-10-06",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1016/j.physletb.2026.141031",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Strange-quark-number-dependent response to partonic dynamics in baryon-rich Au+Au collisions"
+  },
+  "3217568": {
+   "abstract": "Forty years after Witten’s proposal, we reassess whether dark matter can be made of strangelets, macroscopic clusters of up, down and strange quarks. Using a state-of-the-art lattice QCD equation of state, we show that in standard cosmology the cosmic trajectory cannot reach the QCD critical end point, so that strangelet formation cannot rely on a first-order transition. We explore a possible formation scenario near the crossover, combining strong quark correlations, a chemical-mechanical instability in the hadronic phase and subsequent stabilization through color superconductivity. Partial evaporation relates the surviving strangelet abundance to the baryonic matter released by the strangelets and determines the final mass spectrum. For parameter sets satisfying the adopted abundance and observational constraints, the surviving distributions peak at <math altimg=\"si4.svg\"><mrow><mi>A</mi><mo>∼</mo><msup><mn>10</mn><mn>35</mn></msup><mo linebreak=\"goodbreak\">−</mo><msup><mn>10</mn><mn>40</mn></msup></mrow></math>. Strangelets are not subject to Hawking evaporation and could populate mass ranges in which Hawking-radiation constraints strongly restrict primordial black holes as dominant dark matter. Lunar seismometry, motivated by the unidentified Apollo shallow moonquakes, is a promising probe.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-10-09",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1016/j.jspc.2026.100566",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Strange quark matter as dark matter"
+  },
+  "3219459": {
+   "abstract": "This work investigates the properties of spin-polarized strange quark matter (SQM) and the resulting structure of strange quark stars (SQSs) within a thermodynamically self-consistent quasiparticle framework. We construct a dynamic bag constant that is intrinsically coupled to the medium-dependent reduction of quark effective masses, thereby maintaining thermodynamic consistency as the density, temperature, and magnetic field vary. The model incorporates finite-temperature effects, strong magnetic fields, local electric charge neutrality, and weak beta equilibrium. The resulting equation of state (EoS) exhibits a temperature-dependent stiffening and a non-monotonic evolution of the squared speed of sound before approaching the conformal limit at high energy density. Solving the Tolman-Oppenheimer-Volkoff equations, we obtain maximum gravitational masses of 1.66~M_{\\odot }, 1.87~M_{\\odot }, and 2.19~M_{\\odot } at T=0, 30, and 50\\text{ MeV}, respectively, for a baseline magnetic field of 10^{15} G. We further examine the effect of stronger magnetic fields and compare the resulting stellar configurations with an Einstein-Maxwell-Dilaton equation of state. The results demonstrate the ability of the magnetized, finite-temperature quasiparticle framework to produce stable strange-star configurations with masses above 2~M_{\\odot }.",
+   "arxiv": "2610.36953",
+   "collaborations": [],
+   "date": "2026-10-27",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1007/s10509-026-04663-4",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Quasiparticle modeling of strange quark stars with in-medium QCD effects at finite temperature and strong magnetic fields"
+  },
+  "3221710": {
+   "abstract": "We present a first realization of strange-quark polarimetry in top-quark decays. The longitudinal polarization of $Λ$ baryons is measured in the strange jets of hadronic $W\\to c\\bar s$ decays in semileptonic top-quark pair events, using 16.39 fb$^{-1}$ of the public CMS data of pp collisions at $\\sqrt{s}=13$ TeV. The $W$ decay produces the strange quark fully polarized, so that the $Λ$ polarization measures the transfer of the quark polarization in fragmentation. With the limited statistics available, our result is consistent both with zero and with the transfer inferred from the flavor-averaged LEP measurements. The statistical reach with the full Run-2, Run-3 and HL-LHC datasets is projected.",
+   "arxiv": "2610.42143",
+   "collaborations": [],
+   "date": "2026-10-30",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "A first look at strange-quark polarization in top-quark decays with CMS Open Data"
+  },
+  "3222857": {
+   "abstract": "We study cold, electrically neutral, beta-equilibrated quark matter with u, d, and s quarks described by a symmetry-preserving contact interaction whose parameters are fixed in vacuum. The vector repulsion is varied as a fraction 0 < eta < 3/2 of the scalar coupling, and results are given with and without the flavor dressing of the effective coupling. Pure quark matter is not self-bound in this model, and no value of eta produces a star that reaches two solar masses while satisfying the tidal constraint from GW170817; the heaviest configurations owe their mass to an envelope of constituent quarks. We then construct hybrid stars with a relativistic mean-field hadronic phase fitted to GM1 saturation properties, using both Maxwell and Gibbs constructions and a deconfinement bag shift. Tying deconfinement to chiral restoration and requiring a continuous pressure yields an upper bound on this shift. Within that bound, quark matter appears inside stable stars only for eta < 1/2, never below about 4 n0, and only in stars between 2.2 and 2.35Msun, over a stable mass window of at most 0.02Msun. The vector strength that pure quark stars need to become massive prevents deconfinement in hybrid stars. Radii and tidal deformabilities of intermediate-mass stars are therefore set by the hadronic EoS alone; with the softer SLy4 EoS the transition moves to the maximum-mass configuration itself.",
+   "arxiv": "2611.05362",
+   "collaborations": [],
+   "date": "2026-11-03",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Deconfinement Confined to the Heaviest Neutron Stars: Strange Quark Matter from a Flavor-Dressed Contact Interaction"
+  },
+  "3227740": {
+   "abstract": "Cosmological models of magnetized strange quark matter in $f(R,T)$ gravity have so far relied on kinematic ansatzes and lacked observational tests. We revisit them for $f(R,T)=R+2μT$ on a hypersurface-homogeneous background containing the locally rotationally symmetric Bianchi I, Kantowski--Sachs and Bianchi III geometries. Treated exactly, the Maxwell field couples minimally. Because kinematic ansatzes contradict a magnetized source, we close the field equations with the bag-model equation of state and magnetic flux freezing and, adding dust and radiation, solve them exactly in limiting cases and numerically in general. Without primordial shear, the field-induced anisotropy keeps, as in general relativity, a nearly constant radiation-era level for $μ\\ge0$, then decays as the model approaches de Sitter space; an assumed present field of 1 nG leaves $(σ/H)_0\\simeq5.8\\times10^{-11}$ today. A joint fit to 32 cosmic chronometers, 1590 Pantheon+ supernova light curves and baryon acoustic oscillations from the second data release of the Dark Energy Spectroscopic Instrument gives $μ=1.12^{+0.65}_{-0.58}$ and $H_0=69.1\\pm3.2$~\\kmsMpc, and the null, weak and dominant energy conditions hold throughout. Relative to the flat $Λ$ cold dark matter model, the Akaike (AIC) and Bayesian (BIC) information criteria give $Δ\\mathrm{AIC}=-1.4$ and $Δ\\mathrm{BIC}=+4.0$, and the Bayes factor is inconclusive. The fitted bag term, $B_c^{1/4}=2.15$ meV, is an effective vacuum energy, not the quantum chromodynamics bag constant. The preference for $μ>0$ depends on the supernova sample and the prior, a constant coupling would shift matter--radiation equality, and the sign of $μ$ depends on the matter Lagrangian; $μ$ is therefore an effective late-time parameter.",
+   "arxiv": "2611.15077",
+   "collaborations": [],
+   "date": "2026-11-11",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Magnetized strange quark matter in hypersurface-homogeneous $f(R,T)$ cosmology: physical closure, isotropization and late-time observational constraints"
+  },
+  "3232175": {
+   "abstract": "We study strange quark stars admixed with fermionic dark matter (DM) in three quasistatic stages of their early evolution: the neutrino-trapped stage, the heated stage after deleptonization, and the cold stage. Quark matter is described by the MIT bag model at finite temperature with thermal gluons, a repulsive vector interaction, and, in the first stage, trapped neutrinos. The DM is modeled as a cold, asymmetric gas of fermions with masses $m_χ= 0.3$, $1$, and $3$ GeV, with and without a repulsive self-interaction, and interacts with the quark matter only through gravity. Using the two-fluid Tolman-Oppenheimer-Volkoff equations, we compute the structure, the maximum masses, and the tidal deformability of the stars in each stage for DM mass fractions $F_D$ up to $5\\%$, and we follow individual stars at fixed numbers of baryons and DM particles. The effect of DM is nearly the same in the three stages: for $m_χ= 1$ GeV and $F_D = 5\\%$, DM lowers the maximum mass by about $8\\%$ and the tidal deformability of a $1.4\\,M_\\odot$ star by about $26\\%$ in each stage, whereas the stage itself changes these quantities by only a few percent. Heavy DM forms a compact core; for $m_χ= 3$ GeV without self-interaction, the mass limit of this core can set the maximum mass of the star. Light DM can form an extended halo, which does not increase the maximum mass for the fractions considered. For $m_χ= 1$ GeV and $F_D = 5\\%$, DM lowers the largest baryon mass of a newborn star by about $0.23\\,M_\\odot$, but this limit increases from the neutrino-trapped to the cold stage in all cases considered, so that DM does not cause a delayed collapse to a black hole. In our model, pulsars of about $2\\,M_\\odot$ require a stiff quark equation of state and restrict the DM fraction to a few percent unless the DM is light.",
+   "arxiv": "2611.28054",
+   "collaborations": [],
+   "date": "2026-11-04",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Early Evolution of Strange Quark Stars Admixed with Fermionic Dark Matter"
+  },
+  "3234804": {
+   "abstract": "We investigate the role of repulsive vector interactions in dense strange quark matter within an extended MIT bag model framework. The inclusion of a mean-field vector channel modifies the thermodynamic properties of quark matter and leads to a systematic stiffening of the equation of state at supranuclear densities. We analyze the dependence of the pressure-energy density relation on the bag constant, the strong coupling parameter, and the vector interaction strength, identifying regions of parameter space consistent with the stability of self-bound strange quark matter. The resulting equations of state are applied to the Tolman-Oppenheimer-Volkoff equations to explore the global properties of compact configurations composed entirely of deconfined quark matter. We demonstrate that moderate repulsive vector interactions significantly enhance the maximum gravitational mass while preserving thermodynamic consistency and absolute stability conditions. The tidal deformability of compact stars is further investigated. By confronting the predicted dimensionless tidal deformability \\Lambda _{1.4} with current observational constraints, additional limits on the viable equations of state are obtained. Our results provide a quantitative mapping between effective quark-matter interactions and macroscopic compact-star properties, offering nuclear-astrophysics constraints on phenomenological descriptions of dense strongly interacting matter.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-11-26",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1007/s10509-026-04676-z",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Vector-enhanced strange quark matter: compact-star stability and tidal deformability constraints"
+  },
+  "3236767": {
+   "abstract": "The secondary components of gravitational wave (GW) mergers, such as GW190814 and GW200210, fall within the lower mass gap, challenging current models of compact object structures. In this work, we investigate whether these high-mass objects, along with massive pulsars such as PSR J0740+6620 and PSR J0952-0607, can be consistently interpreted as anisotropic strange quark stars (SQSs). The pressure anisotropy is determined self-consistently from the Einstein field equations, using radial equations of state (EOSs) based on the MIT bag and Nambu-Jona-Lasinio (NJL) frameworks. We perform the calculations with and without the color-flavor-locked (CFL) phase. In the absence of the CFL phase, tidal deformability and causality constraints restrict the maximum mass to 2.06 M(sun), and neither isotropic nor anisotropic configurations can reach the lower mass-gap region or the secondary-component masses inferred for GW190814 and GW200210. In the presence of the CFL phase, for both isotropic and anisotropic configurations, we obtain the allowed range of the bag constant B by imposing the tidal deformability constraint from GW170817 together with the observed mass-radius constraints of compact stars. We show that the inclusion of the CFL phase with gap parameters of 200 and 250 MeV, particularly in the presence of pressure anisotropy, significantly modifies the mass-radius relation and allows SQS configurations to reach the lower mass-gap region while satisfying the relevant observational constraints. Finally, we evaluate the compactness, surface redshift, and Buchdahl-Andreasson bound for anisotropic configurations, as well as the Buchdahl limit for isotropic cases.",
+   "arxiv": "2612.02558",
+   "collaborations": [],
+   "date": "2026-12-01",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Matching Anisotropic Strange Quark Stars properties with observational Constraints: Implications for Massive Pulsars and Secondary Components of GW190814 and GW200210"
+  }
+ },
+ "query_terms": [
+  "strange quark",
+  "strange antiquark"
+ ],
+ "since": "2026-01-01",
+ "terms": [
+  "strange quark",
+  "strange antiquark"
+ ]
+}

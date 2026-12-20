@@ -1,0 +1,137 @@
+{
+ "checked_through": "2026-12-13",
+ "group": "electron-neutrino",
+ "last_watch": "2026-12-20T04:35:14Z",
+ "papers": {
+  "3103734": {
+   "abstract": "Extra dimensions (ED) offer a valuable tool for constructing intricate models and exploring potential new physics phenomena. Our focus is to extend the Standard Model (SM) by introducing an $U(1)_{L_{\\mu } - L_{\\tau }}$ gauge group in the framework of ED, which serves as a compelling initiative aimed at addressing the muon $(g - 2)$ anomaly. In this model, only the Kaluza-Klein (KK) modes of the extra-dimensional gauge boson traverse the bulk, while SM particles remain localised on a brane, assuming a compactification ‘radius’ of order $R^{-1}$ form 1 to 1000 MeV. We present constraints on the $m_\\text {KK}$ − $g'$, where $m_\\text {KK}$ is the mass of the extra-dimensional gauge boson for the lowest KK mode, and $g'$ is the interaction coefficient between the extra-dimensional gauge boson and SM fermions. These constraints are derived from $\\nu $ − e elastic scattering measurements at DUNE Near Detector (ND), a future experiment, and compared with those from other $\\nu $ − e elastic scattering experiments, CHARM-II, TEXONO and Borexino. Our results indicate that the DUNE ND will provide stringent bounds for extra-dimensional gauge boson masses in the 1 to 1000 MeV range.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-01-02",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": "10.1007/978-981-96-4986-0_51",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Probing $U(1)_{L_{\\mu }-L_{\\tau }}$ Extra-Dimensional Model via Electron-Neutrino Elastic Scattering"
+  },
+  "3116629": {
+   "abstract": "The extension of the Standard Model by a $U(1)_{L_{\\mu }-L_{\\tau }}$ gauge group is well studied in the literature to address the discrepancy in the muon anomalous magnetic moment. In this study, we consider the $U(1)_{L_{\\mu }-L_{\\tau }}$ gauge group is five-dimensional where multiple associated massive gauge bosons appear, and these bosons contribute to the muon $(g-2)$ with other processes. We focus on the elastic electron-neutrino scattering to probe our model in the MeV-scale regions with the help of CHARM-II, BOREXINO, and the upcoming DUNE near detector (DUNE ND) experiment. Even with small kinetic mixing parameters, much of the parameter space, including those satisfying muon $(g-2)$, can be probed using several years of data from the DUNE ND experiment. In our scenario, interference effects among intermediate-state gauge bosons play an important role. Our results show the comparisons between flat and warped extra dimensions as the sensitivity from the experiments can substantially depend on the geometry of the compactification.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-02-03",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": "10.1007/978-981-95-1513-4_44",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Probing a Five Dimensional ${L_\\mu -L_\\tau }$ Model via Elastic Electron-Neutrino Scattering Processes"
+  },
+  "3129478": {
+   "abstract": "We present a new measurement of the electron neutrino charged current cross section on argon without pions in the final state. This measurement uses the full MicroBooNE booster neutrino beam dataset of <math display=\"inline\"><mrow><mn>1.3</mn><mo>×</mo><msup><mrow><mn>10</mn></mrow><mrow><mn>21</mn></mrow></msup></mrow></math> protons on target collected at Fermi National Accelerator Laboratory. Events are considered both with and without protons above the kinetic energy visibility threshold. Differential cross sections are extracted in proton and electron kinematics, including energy and angle relative to the neutrino beam direction. The relationship between the hadronic and leptonic systems is explored through the angle between the proton and electron directions. The resulting cross sections are compared to a variety of available generator predictions using different models of neutrino interactions. We find good agreement with most models in lepton kinematics and some discrepancies in the hadronic system modeling, particularly in proton angle.",
+   "arxiv": "2603.13593",
+   "collaborations": [
+    "MicroBooNE"
+   ],
+   "date": "2026-03-13",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1103/2zwr-h81t",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Measurements of the electron neutrino-argon differential cross section without pions in the final state in MicroBooNE"
+  },
+  "3139334": {
+   "abstract": "A high-precision measurement of the electron-capture (EC) decay <math><mi>Q</mi></math> value for the ground-state-to-ground-state (gs-to-gs) transition of <math><mmultiscripts><mi>Sn</mi><mprescripts/><none/><mn>113</mn></mmultiscripts></math> to <math><mmultiscripts><mi>In</mi><mprescripts/><none/><mn>113</mn></mmultiscripts></math> has been performed using the JYFLTRAP double Penning trap mass spectrometer. Employing the phase-imaging ion-cyclotron-resonance technique, the isomeric state of <math><mmultiscripts><mi>Sn</mi><mprescripts/><none/><mn>113</mn></mmultiscripts></math> at 77.389(19) keV was resolved, and the cyclotron frequency ratio was measured between the isomer <math><mmultiscripts><mi>Sn</mi><mprescripts/><none/><mrow><mn>113</mn><mi>m</mi></mrow></mmultiscripts></math> and the daughter nucleus <math><mmultiscripts><mi>In</mi><mprescripts/><none/><mn>113</mn></mmultiscripts></math>. This yielded an isomer-to-ground-state <math><mi>Q</mi></math> value of 1116.64(19) keV and gs-to-gs <math><mi>Q</mi></math> value of 1039.25(19) keV. The atomic mass excess of <math><mmultiscripts><mi>Sn</mi><mprescripts/><none/><mn>113</mn></mmultiscripts></math> was determined as <math><mrow><mo>−</mo><mn>88</mn><mspace width=\"0.16em\"/><mn>327.87</mn><mrow><mo>(</mo><mn>27</mn><mo>)</mo></mrow><mspace width=\"0.16em\"/><mspace width=\"0.16em\"/><mi>keV</mi><mo>/</mo><msup><mrow><mi>c</mi></mrow><mn>2</mn></msup></mrow></math>, in excellent agreement with the Atomic Mass Evaluation 2020 (AME2020) but with a sixfold precision improvement. Using nuclear energy-level data for <math><mmultiscripts><mi>In</mi><mprescripts/><none/><mn>113</mn></mmultiscripts></math>, we identified two low <math><mi>Q</mi></math>-value transitions of the ground state of <math><mmultiscripts><mi>Sn</mi><mprescripts/><none/><mn>113</mn></mmultiscripts></math> to excited states of <math><mmultiscripts><mi>In</mi><mprescripts/><none/><mn>113</mn></mmultiscripts></math> at 1024.280(50) keV (<math><mrow><msubsup><mi>Q</mi><mrow><mi>EC</mi></mrow><mo>*</mo></msubsup><mo>=</mo><mn>14.97</mn><mrow><mo>(</mo><mn>20</mn><mo>)</mo></mrow></mrow></math> keV, second forbidden non-unique) and 1029.650(50) keV (<math><mrow><msubsup><mi>Q</mi><mrow><mi>EC</mi></mrow><mo>*</mo></msubsup><mo>=</mo><mn>9.60</mn><mrow><mo>(</mo><mn>20</mn><mo>)</mo></mrow></mrow></math> keV, allowed). The allowed transition exhibits small energy differences [<math><mrow><msub><mi mathvariant=\"normal\">Δ</mi><mrow><mi mathvariant=\"normal\">L</mi><mn>1</mn></mrow></msub><mo>=</mo><mn>5.58</mn><mrow><mo>(</mo><mn>20</mn><mo>)</mo></mrow></mrow></math> keV, <math><mrow><msub><mi mathvariant=\"normal\">Δ</mi><mrow><mi mathvariant=\"normal\">L</mi><mn>2</mn></mrow></msub><mo>=</mo><mn>5.87</mn><mrow><mo>(</mo><mn>20</mn><mo>)</mo></mrow></mrow></math> keV] from L1 and L2 shell binding energies, enhancing endpoint events. Partial half-lives and energy-release spectra were calculated using the self-consistent Dirac-Hartree-Fock-Slater method (including exchange, overlap, shake-up, and shake-off corrections) together with the nuclear shell model and showed enhanced endpoint sensitivity for the allowed transition to the state at 1029.650 keV. Including subthreshold atomic states in the spectral function enhances the EC rate near the zero-neutrino-momentum region by a factor of 5, enabling new approaches for low-<math><mi>Q</mi></math>-value EC decays in neutrino mass studies.",
+   "arxiv": "2604.03410",
+   "collaborations": [],
+   "date": "2026-04-03",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1103/bgj9-mzcq",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Precise determination of electron-capture <math><mi>Q</mi></math> value of <math><mmultiscripts><mi>Sn</mi><mprescripts/><none/><mn>113</mn></mmultiscripts></math> decay related to electron neutrino mass measurements"
+  },
+  "3205294": {
+   "abstract": "We report the first measurement of flux-integrated cross sections as a function of kinematic imbalance variables for electron neutrino interactions on argon. Kinematic imbalance variables, applied here to electron neutrino interactions for the first time, are particularly interesting due to their sensitivity to effects such as Fermi motion, multinucleon processes, and final-state interactions, providing a detailed lens to study neutrino-nucleus interactions. These measurements are performed using MicroBooNE's full dataset of $1.3 \\times 10^{21}$ protons on target from the Booster Neutrino Beam at the Fermi National Accelerator Laboratory. The measured cross sections are compared to several neutrino event generator configurations, revealing tensions between these models and data in the regions that are expected to be less dominated by final-state interactions.",
+   "arxiv": "2609.20949",
+   "collaborations": [
+    "MicroBooNE"
+   ],
+   "date": "2026-09-17",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "First Measurement of Differential Cross Sections in Kinematic Imbalance Variables with Electron Neutrino Interactions Using the MicroBooNE Detector"
+  },
+  "3217583": {
+   "abstract": "The T2K (Tokai-to-Kamioka) experiment is a long baseline neutrino oscillation experiment in Japan. T2K aims to measure the CP violation in the lepton sector. T2K has excluded the CP conservation with more than a 90% confidence level. In the T2K oscillation analysis, the electron neutrino (𝜈𝑒) cross-section uncertainty is one of the largest systematic uncertainties. T2K collaboration conducted various upgrades to provide better sensitivity. One of the major upgrades is a new detector in the near detector system (ND280). We show the new Electromagnetic (EM) shower identification techniques using multiple detectors surrounding the SuperFGD to achieve better precision in electron-neutrino event selection. In addition, the preliminary status of the electron neutrino event selection based on simulation studies and prospects for a cross-section measurement are covered.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": "10.7566/JPSCP.45.011094",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Development of Electron Identification Methods Using Multiple Detectors for Electron-Neutrino Event Selection in the Upgraded T2K Near Detector"
+  },
+  "3231194": {
+   "abstract": "This work presents measurements of the total and single-differential electron neutrino charged-current cross sections on argon using the Short-Baseline Near Detector (SBND) at Fermilab. We present the highest statistics inclusive $ν_e + \\bar ν_e$ (95.2% $ν_e$ and 4.8% $\\barν_e$) charged-current cross section measurement on argon to date and the first inclusive $ν_e + \\bar ν_e$ cross section measurement using the Booster Neutrino Beam. Direct measurements of this channel are crucial for future studies of both long- and short-baseline neutrino oscillations through electron neutrino appearance, which in turn are vital for answering open questions in neutrino phenomenology and searching for beyond the Standard Model physics at the intensity frontier. The data used for this work were collected with an exposure of $8.81 \\times10^{19}$ protons on target, and 729 candidate events are selected with a minimum electron energy of 500 MeV. The single-differential cross sections are extracted in electron energy and angle with respect to the beam axis. The flux-averaged total cross section is measured to be $σ= [3.90 \\pm 0.18\\,\\text{(stat)} \\pm 0.41\\,\\text{(syst)}] \\times 10^{-39}$ cm$^2$/nucleon for a predicted average neutrino energy of $\\langle E_ν\\rangle=1.8$ GeV for selected events. The total and differential cross sections are compared to predictions from common neutrino event generators. The data show a preference for generators that predict a lower overall cross section.",
+   "arxiv": "2611.25098",
+   "collaborations": [],
+   "date": "2026-11-18",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Measurements of the total and differential inclusive electron neutrino charged-current cross sections on argon with SBND"
+  },
+  "3241216": {
+   "abstract": "The measurement of electron neutrino appearance during the oscillations of muon neutrinos is considered the golden channel for accelerator neutrino experiments, as it provides sensitivity to several outstanding questions in neutrino physics, spanning the neutrino mass ordering, the value of the charge-parity violating phase, $\\delta_\\mathrm{CP}$, and short-baseline anomalies that may point to new physics beyond the Standard Model. Electron neutrino scattering cross sections off a target nucleus are crucial inputs to the measurements of oscillation parameters, and are often a major source of uncertainty. This thesis presents the first flux-integrated differential cross section as a function of kinematic imbalance variables for charged-current electron neutrino scattering on argon, using the MicroBooNE detector. Kinematic imbalance variables, applied here for the first time to electron neutrino interactions, are powerful probes of nuclear effects like Fermi motion, multinucleon processes, and final-state interactions, with minimal dependence on the neutrino energy. These measurements are performed using events that contain in the final state a single visible electron, a single visible proton, and no visible pions, yielding 139 candidate data events with a selection efficiency of $\\SI{17.3}{\\%}$ and selection purity of $\\SI{63.0}{\\%}$. Leveraging the high spatial resolution of the liquid argon time projection chamber (LArTPC) technology used in MicroBooNE, this analysis utilises the full dataset corresponding to $1.3 \\times 10^{21}$ protons on target, obtained with the Booster Neutrino Beam at the Fermi National Accelerator Laboratory. The measured cross sections are compared against a range of neutrino event generator configurations, exposing discrepancies between the model predictions and data in regions of phase space expected to be less strongly influenced by final-state interactions. These measurements provide a new benchmark for improving the modelling of electron neutrino interactions that will be used in the high-precision oscillation analyses by the current and future LArTPC experiments, SBN and DUNE, which aim to directly address some of the remaining pressing questions in the neutrino sector.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026",
+   "document_type": [
+    "thesis"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "First Measurement of Electron Neutrino Cross Sections in Kinematic Imbalance Variables using the MicroBooNE Detector"
+  },
+  "3241226": {
+   "abstract": "Next-generation neutrino oscillation experiments will require significant advancements in our understanding of neutrino-nucleus interactions to achieve their planned goals, especially so for the $\\nu_e$ channel. This dissertation presents the first measurement of the charged-current mesonless $\\nu_e$ cross section as a function of the transverse kinematic imbalance (TKI) between a final-state lepton and proton. This result is obtained using data from the MINERvA experiment's medium energy beam era in forward horn current (FHC) mode, using $1.06\\times 10^{21}$ protons on target and a hydrocarbon nuclear target. The TKI methodology is based on the conservation of momentum and measures experimental observables which are sensitive to the typically inaccessible effects of intranuclear Fermi motion and final state interactions, along with other nuclear effects. The measured cross sections are compared against predictions from the GENIE neutrino event generator and existing $\\nu_\\mu$ TKI measurements. The model shows general agreement across all TKI variables, apart from a few exceptions which warrant further study.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-11",
+   "document_type": [
+    "thesis"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "A Measurement of Transverse Kinematic Imbalance in Electron Neutrino-Nucleus Interactions using the MINERvA Detector"
+  }
+ },
+ "query_terms": [
+  "electron neutrino",
+  "electron antineutrino"
+ ],
+ "since": "2026-01-01",
+ "terms": [
+  "electron neutrino",
+  "electron antineutrino"
+ ]
+}

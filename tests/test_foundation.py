@@ -166,3 +166,29 @@ def test_card_states_responsibility_and_sources(layer0_store):
     assert "You are the intelligence of **top quark**" in c
     assert "Verified" in c and "experiment:ATLAS" in c and "What is not known" in c
     assert "**Verified** (Established)" in c  # the spec's section X classification beside D3
+
+
+def test_literature_watch_gives_leads_never_facts(tmp_path):
+    """Addendum 1.2 §2: what an entity reads is a provisional lead; it never becomes an observation."""
+    import json
+    from betterment import watch
+    from betterment.store import Store
+    s = Store()
+    s.add_entity("bt:particle/w-plus-boson", "type", "gauge boson", "W+ boson", 0, "test")
+    s.add_entity("bt:particle/w-minus-boson", "type", "gauge boson", "W- boson", 0, "test")
+    (tmp_path / "inspire").mkdir(); (tmp_path / "readings").mkdir()
+    ab = r"the W boson mass is obtained, with a value of 80.83 $\pm$ 0.55 GeV, achieving"
+    (tmp_path / "inspire" / "w-boson.json").write_text(json.dumps({"group": "w-boson", "papers": {"1": {
+        "title": "Measurement of the W mass", "abstract": ab, "date": "2026-05-01", "priority": True}}}))
+    (tmp_path / "readings" / "w-boson.json").write_text(json.dumps({"1": {"reader": "m", "relevance": "x",
+        "claims": [{"property": "mass", "value": "80.83", "kind": "measurement",
+                    "quote": "with a value of 80.83 ± 0.55 GeV"},
+                   {"property": "mass", "value": "80.1", "kind": "measurement", "quote": "made up words"}],
+        "relations": []}}))
+    rep = watch.load(s, tmp_path)
+    assert rep == {"mentions": 2, "leads": 4}          # both W bosons share the watch
+    assert s.observations("bt:particle/w-plus-boson") == []
+    leads = s.leads("bt:particle/w-plus-boson")
+    assert sorted(l["verbatim"] for l in leads) == [0, 1]   # the invented quote is caught
+    c = card(s, "bt:particle/w-plus-boson")
+    assert "What you have been reading" in c and "QUOTE NOT FOUND" in c and "word for word" in c

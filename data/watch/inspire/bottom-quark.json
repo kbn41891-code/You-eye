@@ -1,0 +1,300 @@
+{
+ "checked_through": "2026-12-13",
+ "group": "bottom-quark",
+ "last_watch": "2026-12-20T04:34:51Z",
+ "papers": {
+  "3096797": {
+   "abstract": "",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-01-02",
+   "document_type": [
+    "thesis"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Improving the Search for Higgs Boson Pair Production in the Bottom-Quark and W-Boson Decay Channel Using a Single-Lepton Resolved Final State"
+  },
+  "3100284": {
+   "abstract": "A search is conducted for standard model Higgs bosons with large transverse momentum (pT) decaying to bottom quark pairs and produced in association with a hadronically decaying W or Z boson at the LHC. The result is based on a dataset of proton-proton collisions at a center-of-mass energy of 13 TeVcollected with the CMS detector in 2016–2018, corresponding to an integrated luminosity of 138<math altimg=\"si16.svg\"><mrow><mspace width=\"0.16em\"/><msup><mtext>fb</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>. Boosted Higgs, W, and Z boson decays are reconstructed using large-radius jets with pT > 450 GeV and identified with heavy-flavor classifiers based on a graph convolutional neural network. The observed signal strength relative to the standard model expectation is <math altimg=\"si17.svg\"><mrow><mi>μ</mi><mo linebreak=\"goodbreak\">=</mo><mn>0</mn><mo>.</mo><msubsup><mn>72</mn><mrow><mo>−</mo><mn>0.71</mn></mrow><mrow><mo>+</mo><mn>0.75</mn></mrow></msubsup></mrow></math> including statistical and systematic uncertainties.",
+   "arxiv": "2601.05362",
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026-01-08",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1016/j.physletb.2026.140534",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Search for a boosted Higgs boson decaying to bottom quark pairs in association with a W or Z boson in proton-proton collisions at <math altimg=\"si15.svg\"><mrow><msqrt><mi>s</mi></msqrt><mo linebreak=\"goodbreak\">=</mo><mn>13</mn><mspace width=\"0.16em\"/><mtext>TeV</mtext></mrow></math>"
+  },
+  "3137664": {
+   "abstract": "We investigate the discovery prospects of a singly produced vector-like bottom quark within the Type-II Two-Higgs-Doublet Model extended by an SU(2)L vector-like (T, B) doublet. Our analysis focuses on the non-standard decay chain B → ϕb, where <math altimg=\"si33.svg\"><mrow><mi>ϕ</mi><mo linebreak=\"goodbreak\">=</mo><mi>H</mi></mrow></math> or A, followed by <math altimg=\"si34.svg\"><mrow><mi>ϕ</mi><mo>→</mo><mi>t</mi><mover accent=\"true\"><mi>t</mi><mo>¯</mo></mover></mrow></math>, leading to a final state with one charged lepton, missing transverse energy, and multiple b-jets. We perform a full simulation of both signal and Standard Model backgrounds at <math altimg=\"si7.svg\"><mrow><msqrt><mi>s</mi></msqrt><mo linebreak=\"goodbreak\">=</mo><mn>14</mn></mrow></math> TeV. Our results show that the exotic channels B → ϕb can dominate over conventional decay modes, achieving branching ratios of order 50% for both neutral scalars in the alignment limit. A conventional cut-based analysis achieves a 5σ discovery significance only under the ideal assumption of zero systematic uncertainty and requires an integrated luminosity of <math altimg=\"si35.svg\"><mrow><mn>3</mn><mspace width=\"0.33em\"/><msup><mrow><mtext>ab</mtext></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>. By contrast, an XGBoost-based multivariate analysis substantially improves signal-background discrimination. Even in the presence of systematic uncertainties as large as 15%, the 5σ discovery reach extends to mB ≃ 1.1 TeV with <math altimg=\"si36.svg\"><mrow><mn>600</mn><mspace width=\"0.33em\"/><msup><mrow><mtext>fb</mtext></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></math> and to mB ≃ 1.4 TeV with <math altimg=\"si35.svg\"><mrow><mn>3</mn><mspace width=\"0.33em\"/><msup><mrow><mtext>ab</mtext></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>.",
+   "arxiv": "2603.29076",
+   "collaborations": [],
+   "date": "2026-03-30",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1016/j.physletb.2026.140701",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Probing heavy neutral Higgs bosons via single vector-like bottom quark production at the HL-LHC"
+  },
+  "3142276": {
+   "abstract": "The suppression of collinear gluon emissions from a massive quark, or the “dead cone effect,” is the primary manifestation of quark mass effects in parton showers. A differential measurement is presented of the emission density of bottom quarks, studied as a function of the angular separation between the emissions from the same emitter. The measurement is performed in bottom quark initiated jets originating from top quark and antiquark production with transverse momenta between 40 and 200 GeV. A proton-proton collision dataset recorded by the CMS experiment at $\\sqrt{s} = 13$ TeV with an integrated luminosity of 59.8 fb$^{-1}$ is analyzed. The measurement, corrected for detector effects, is compared to several simulation programs revealing that a parton shower model without the dead-cone effect is strongly disfavored by the data.",
+   "arxiv": null,
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026-03-27",
+   "document_type": [
+    "note"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Evidence of the dead-cone effect in bottom quark initiated jets"
+  },
+  "3148721": {
+   "abstract": "A search for dark matter produced in association with a dark Higgs boson decaying into a bottom quark-antiquark pair has been performed using proton-proton collision data at a center-of-mass energy of 13 TeV. The search uses data collected with the CMS detector at the CERN LHC during the 2016$-$2018 data-taking period, corresponding to an integrated luminosity of 138 fb$^{-1}$. The results are interpreted in terms of a theoretical model of dark matter production that, together with a spin-1 gauge boson mediator, predicts the existence of a Higgs-boson-like particle in the dark sector (i.e., a dark Higgs boson). This search focuses on an experimental signature with large missing transverse momentum from dark matter production and a resonant structure in the invariant mass of the bottom quark-antiquark pair from the dark Higgs boson decay. Upper limits at 95% confidence level on the signal strength for dark Higgs boson mass hypotheses below 160 GeV are set. Values of the mediator mass up to 4.5 (2.5) TeV are excluded at 95% confidence level for a dark Higgs boson mass of 50 (150) GeV. This represents the most stringent limits set to date for the dark Higgs boson masses considered in this study.",
+   "arxiv": "2604.20999",
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026-04-22",
+   "document_type": [
+    "article",
+    "note"
+   ],
+   "doi": "10.1140/epjc/s10052-026-16277-9",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Search for dark matter produced in association with a dark Higgs boson decaying into a bottom quark-antiquark pair in proton-proton collisions at $\\sqrt{s}$ = 13 TeV"
+  },
+  "3153587": {
+   "abstract": "We reanalyze the perturbative QCD (pQCD) corrections to quarkonium QCD sum rules and extract the heavy quark masses $ {\\overline{m}}_q\\left({\\overline{m}}_q\\right) $ (q = c, b). At present, the pQCD corrections to the correlation functions of two heavy-quark pseudoscalar and vector currents at zero momentum transfer, denoted as $ {M}_{n,q}^{X,\\mathrm{th}}\\left(X=P,V\\right) $, are calculated up to the $ \\mathcal{O}\\left({\\alpha}_s^3\\right) $ order. These corrections exhibit significant renormalization scheme and scale dependence, which introduces large theoretical uncertainties and deteriorates the precision of heavy quark mass determinations. In this work, we eliminate the renormalization scheme and scale ambiguities in the perturbative part of $ {M}_{n,q}^{X,\\mathrm{th}} $ by adopting the Principle of Maximum Conformality (PMC) within the characteristic operator (CO) approach. The CO approach, a novel extension of the standard PMC procedure, simultaneously determines the effective coupling α$_{s}$(Q$_{∗}$) and the effective quark mass $ {\\overline{m}}_q\\left({Q}_{\\ast}\\right) $. It systematically absorbs the nonconformal {β$_{i}$}-terms and {γ$_{i}$}-terms via the renormalization group equations, yielding a strictly scheme- and scale-independent conformal perturbative series. Based on the improved PMC conformal series, we further provide reliable estimates for the unknown N$^{4}$LO contributions using the Padé approximation method. The final predicted heavy quark masses in the $ \\overline{\\mathrm{MS}} $ scheme read: $ {\\overline{m}}_c\\left({\\overline{m}}_c\\right) $ = 1278.8 ± 3.9 MeV, extracted from the second moment of the charmed pseudoscalar correlator $ {M}_{2,c}^P $; and $ {\\overline{m}}_b\\left({\\overline{m}}_b\\right) $ = 4161.0 ± 9.0 MeV, extracted from the second moment of the bottom vector correlator $ {M}_{2,b}^V $. The quoted uncertainties include those from input parameters such as ∆〈α$_{s}$G$^{2}$〉, ∆α$_{s}$(m$_{Z}$), and ∆m$_{q}$, the uncertainties originating from experimental measurements and lattice QCD calculations, as well as the uncertainties come from unknown N$^{4}$LO contribution (∆$_{UHO}$). Both results agree well with the PDG world averages with deviations smaller than 2σ.",
+   "arxiv": "2605.07618",
+   "collaborations": [],
+   "date": "2026-05-08",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1007/JHEP10(2026)193",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "New determinations of the charm and bottom quark masses using QCD quarkonium sum rules"
+  },
+  "3156631": {
+   "abstract": "The inclusive cross sections for charm ($\\mathrm{c}\\overline{\\mathrm{c}}$) and bottom ($\\mathrm{b}\\overline{\\mathrm{b}}$) quark-antiquark pair production in proton-proton, proton-antiproton, and proton-nucleus collisions are studied over a wide range of center-of-mass energies, $\\sqrt{s}\\approx 10$ GeV--400 TeV. All existing data over $\\sqrt{s}\\approx 10$ GeV--13 TeV are collected and compared to calculations at next-to-next-to-leading-order (NNLO) accuracy using the new fixed-order MaunaKea open-source code for varying sets of parton distribution functions (PDFs). Relative to next-to-leading-order (NLO) predictions, the NNLO cross sections are enhanced by up to a factor of two, with the associated theoretical scale uncertainties reduced by the same amount, leading to agreement with experimental data over the full range of collision energies. The NNLO results are also compared with NLO predictions obtained within the SACOT-$m_{_\\mathrm{T}}$ general-mass variable-flavour-number scheme. Despite still sizable theoretical and experimental uncertainties, $\\mathrm{c}\\overline{\\mathrm{c}}$ cross section at multi-TeV energies can provide extra constraints on the gluon density at very small-$x$ in global PDF analyses. In the bottom sector, more precise cross section measurements at low energies, $\\sqrt{s}\\approx 10$--100 GeV, can help constraint the bottom-quark pole mass.",
+   "arxiv": "2605.16019",
+   "collaborations": [],
+   "date": "2026-05-15",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Inclusive charm and bottom quark pair production cross sections at hadron colliders at next-to-next-to-leading-order accuracy"
+  },
+  "3171500": {
+   "abstract": "We study the sensitivity of a high-energy μ-collider with center of mass energy in the multi-TeV range in testing electroweak dipole interactions of the b-quark. We parametrize the relevant deformations in the language of the Standard Model effective field theory, where the dominant modifications arise at the d = 6 level. We analyse $ {\\mu}^{+}{\\mu}^{-}\\to b\\overline{b} $ and $ {\\mu}^{+}{\\mu}^{-}\\to b\\overline{b}h $ scatterings, performing a study at the level of a fast detector simulation. Owing the chiral structure of the dipole interaction, the study of the $ {\\mu}^{+}{\\mu}^{-}\\to b\\overline{b}h $ process allows to enforce the stronger bounds on the Wilson coefficients of the d = 6 operators. The limits that can be obtained surpass present and future bounds from EW precision measurements also improving upon the ones arising from the measurement of the ∆F = 1 transitions B → X$_{s}$γ.",
+   "arxiv": "2606.24410",
+   "collaborations": [],
+   "date": "2026-06-23",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1007/JHEP10(2026)056",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Bottom quark electroweak dipole moments at a high-energy μ−collider"
+  },
+  "3188932": {
+   "abstract": "Measurements of heavy-flavour hadron production at LHC energies provide crucial tests for perturbative Quantum Chromodynamics (pQCD) calculations. The ALICE Collaboration has performed a comprehensive study of the hadronisation mechanisms of heavy quarks, i.e. charm and beauty, by measuring prompt and non-prompt charm hadrons separately. In this contribution, the final results for prompt and non-prompt charm hadrons D0, D+c, D+ and Λ0,+c, and prompt Ξ0,+ are presented. Various models implementing different hadronisation scenarios in proton–proton collisions have been compared with the measurements. In addition, the cc and bb production cross sections per unit of rapidity at midrapidity (dσ/dy |y|<0.5), derived from these measurements, are discussed. Finally, new ALICE measurements using the data samples collected during Run 3 are briefly introduced.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-08-05",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": "10.1051/epjconf/202637803014",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Investigation of charm and beauty quark hadronisation through charm hadron measurements with ALICE"
+  },
+  "3191604": {
+   "abstract": "We study the sensitivity of the Compact Linear Collider at <math display=\"inline\"><msqrt><mi>s</mi></msqrt><mo>=</mo><mn>3</mn><mtext> </mtext><mtext> </mtext><mi>TeV</mi></math> to the single electroweak production of a vectorlike bottom quark in a type II two-Higgs-doublet model extended by vectorlike quarks. We consider the process <math display=\"inline\"><msup><mi>e</mi><mo>+</mo></msup><msup><mi>e</mi><mo>-</mo></msup><mo stretchy=\"false\">→</mo><mi>B</mi><mover accent=\"true\"><mi>b</mi><mo stretchy=\"false\">¯</mo></mover><mo>+</mo><mover accent=\"true\"><mi>B</mi><mo stretchy=\"false\">¯</mo></mover><mi>b</mi></math>, followed by <math display=\"inline\"><mi>B</mi><mo stretchy=\"false\">→</mo><mi>ϕ</mi><mi>b</mi></math> with <math display=\"inline\"><mi>ϕ</mi><mo>=</mo><mi>H</mi></math>, <math display=\"inline\"><mrow><mi>A</mi></mrow></math> and <math display=\"inline\"><mi>ϕ</mi><mo stretchy=\"false\">→</mo><mi>t</mi><mover accent=\"true\"><mi>t</mi><mo stretchy=\"false\">¯</mo></mover></math>. We focus on the semileptonic final state with one charged lepton, missing transverse momentum, four <math display=\"inline\"><mi>b</mi></math>-tagged jets, and two light jets. This channel directly probes the interplay between the extended quark and Higgs sectors. After applying theoretical constraints, electroweak precision constraints, Higgs-sector bounds, and current collider limits, we perform detector-level cut-based and multivariate analyses. The cut-based analysis remains below discovery sensitivity at <math display=\"inline\"><mn>5</mn><mtext> </mtext><mtext> </mtext><msup><mi>ab</mi><mrow><mo>-</mo><mn>1</mn></mrow></msup></math>, while a multilayer perceptron and an xgboost classifier provide substantially improved signal-background separation. For viable scenarios with <math display=\"inline\"><msub><mi>m</mi><mi>B</mi></msub><mo>≃</mo><mn>1.3</mn><mi>–</mi><mn>1.5</mn><mtext> </mtext><mtext> </mtext><mi>TeV</mi></math>, the expected significance remains above <math display=\"inline\"><mn>5</mn><mi>σ</mi></math> even for a 15% uncertainty on the background normalization.",
+   "arxiv": "2608.15134",
+   "collaborations": [],
+   "date": "2026-08-15",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1103/hq19-dn7s",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Sensitivity to single vectorlike bottom quark production at 3 TeV CLIC"
+  },
+  "3191919": {
+   "abstract": "This thesis presents measurements of charm and beauty quark production in proton–proton collisions at a center-of-mass energy of √s = 5 TeV using the CMS detector at the LargeHadron Collider at CERN.Heavy-flavor production cross sections test perturbative Quantum Chromodynamics and constrain parameters such as heavy-quark masses and the proton parton distribution functions.In this work, the double-differential production cross sections of D∗ mesons are measured as functions of the transverse momentum pT and the absolute rapidity |y|, reaching very low transverse momenta. The kinematic region covered by CMS is complementary to previous measurements at the LHC. The reconstructed D∗ mesons originate either from prompt charm-quark hadronization or from decays of beauty hadrons. Because of the longer lifetime of beauty hadrons, these contributions can be statistically separated using lifetime-sensitive observables, enabling separate measurements of charm and beauty production cross sections. The systematic uncertainties are evaluated, and the results are compared to perturbative QCD predictions and to previous measurements by the LHCb, ALICE, and CMS experiments. In addition, the measured fiducial cross sections are used for a simplified Monte Carlo based preliminary extrapolation to the total heavy-quark pair production cross sections, yielding σc ¯ c ≈ 8 mb and σb¯b ≈ 0.4 mb. The charm pair production result is compatible with previous extrapolations based on ALICE and LHCb measurements and with QCD predictions within sizable uncertainties.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-04-22",
+   "document_type": [
+    "thesis"
+   ],
+   "doi": "10.3204/PUBDB-2026-01507",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Measurement of charm and beauty quark production cross sections with the CMS Experiment at the LHC at a center of mass energy of 5 TeV"
+  },
+  "3197003": {
+   "abstract": "A measurement of the $\\overline{\\text {MS}}$ bottom quark mass at the renormalization scale of the Higgs boson mass can be extracted from measurements of Higgs boson decay rates at the LHC. Using the latest ATLAS results, we extract $m_b(m_H) = 2.38 ^{+0.24}_{-0.21}\\text { GeV}$, reaching a precision of 9.5%. This measurement could be further improved at the HL-LHC and future colliders, with potential to become the most precise measurement of $m_b$ at any scale. Together with measurements at other energy scales and the predicted $m_b$ scale evolution from QCD, $m_b(m_H)$ demonstrates the \"running\" of the bottom quark mass.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-08-25",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1140/epjp/s13360-026-08035-3",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "The bottom quark mass at high scale"
+  },
+  "3197897": {
+   "abstract": "The suppression of collinear gluon emissions from a massive quark, or the ``dead-cone effect,'' is the primary manifestation of quark mass effects in parton showers. A proton-proton collision data set recorded by the CMS experiment at $\\sqrt{s}$ = 13 TeV with an integrated luminosity of 59.8 fb$^{-1}$ is analyzed. A differential measurement is presented of the emission density of bottom quark jets, studied as a function of the angular separation between iteratively declustered subjets. The measurement is performed in bottom quark initiated jets with transverse momenta between 40 and 200 GeV originating from top quark pair production. Compared to data, a parton shower Monte Carlo model that includes the dead-cone effect is favored, while a model without the dead-cone effect is disfavored with a significance of 4.3 standard deviations.",
+   "arxiv": "2608.29412",
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026-08-29",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Evidence for the dead-cone effect in bottom quark initiated jets produced in proton-proton collisions at $\\sqrt{s}$ = 13 TeV"
+  },
+  "3198835": {
+   "abstract": "Η κατανόηση των θεμελιώδων στοιχείων που αποτελούν την ύλη και των αλληλεπιδράσεών τους αποτελεί έναν από τους βασικούς στόχους της σύγχρονης φυσικής, καθοδηγώντας για δεκαετίες τόσο τη θεωρητική όσο και την πειραματική έρευνα. Το Καθιερωμένο Πρότυπο (ΚΠ) της σωματιδιακής φυσικής προσφέρει μια εξαιρετικά επιτυχημένη περιγραφή των στοιχειώδων σωματιδίων και των θεμελιωδών δυνάμεων, η οποία επιβεβαιώθηκε με την ανακάλυψη του μποζονίου Higgs το 2012 από τα πειράματα CMS και ATLAS. Η ανακάλυψη αυτή επιβεβαίωσε τον μηχανισμό που προβλέπει το αυθόρμητο σπάσιμο της ηλεκτρασθενούς συμμετρίας. Ωστόσο, σημαντικά ερωτήματα παραμένουν αναπάντητα, υποδεικνύοντας την ανάγκη για επεκτάσεις του ΚΠ. Ανάμεσα στα πιο καλά θεμελιωμένα θεωρητικά σενάρια βρίσκονται τα μοντέλα με εκτεταμένο τομέα Higgs, όπως τα Μοντέλα Δύο Διπλετών Higgs (Two-Higgs-Doublet Models), τα οποία προβλέπουν την ύπαρξη πέντε φυσικών βαθμωτών πεδίων: δύο ουδέτερων, ενός ψευδοβαθμωτού και δύο φορτισμένων μποζονίων Higgs. Η παρούσα διδακτορική διατριβή παρουσιάζει την αναζήτηση φορτισμένων μποζονίων Higgs με μάζα μεγαλύτερη από τη μάζα του top κουάρκ που διασπώνται σε ένα top κουάρκ και ένα bottom κουάρκ, σε τελικές καταστάσεις με ένα ηλεκτρόνιο ή μιόνιο και πίδακες (jets), αξιοποιώντας τοπολογία με jets μεγάλης εγκάρσιας ορμής, “boosted” jets. Η ανάλυση βασίζεται σε δεδομένα συγκρούσεων πρωτονίου–πρωτονίου που καταγράφηκαν από τον ανιχνευτή CMS σε ενέργεια κέντρου μάζας 13 TeV κατά τη διάρκεια της περιόδου λειτουργίας Run 2 (2016-2018) του Μεγάλου Επιταχυντή Αδρονίων (LHC). H συγκεκριμένη ανάλυση αποτελεί την πρώτη έρευνα που διεξάγεται με δεδομένα σκεδάσεων πρωτονίου-πρωτονίου στον LHC, και στοχεύει στην αναζήτηση της διάσπασης θετικά φορτισμένου μποζονίου Higgs που διασπάται σε top και αντι-bottom quark (και της αντίστοιχης συζυγούς ως προς το φορτίου) μέσω της τοπολογίας τελικής κατάστασης με ένα λεπτόνιο και ένα boosted jetΗ επιλεγόμενη τελική κατάσταση περιλαμβάνει ένα καλά απομονωμένο λεπτόνιο που προέρχεται από το top κουάρκ που παράγεται μαζί με το μποζόνιο Higgs και ένα, αδρονικά διασπώμενο top κουάρκ μεγάλης εγκάρσιας ορμής “boosted top”, το οποίο ανακατασκευάζεται ως ένα ενιαίο jet μεγάλης ακτίνας (AK8). Η ταυτοποίηση του boosted top κουάρκ πραγματοποιείται με τη χρήση ενός κατάλληλα κατασκευασμένου σκορ του γραφικού νευρωνικού αλγορίθμου ParticleNet, το οποίο διακρίνει jets προερχόμενους από top από jets προερχόμενους από W και γενικούς QCD jets (TvsWQCD), με τρόπο ανεξάρτητο από τη μάζα του jet. Επιλέγεται σημείο λειτουργίας που αντιστοιχεί σε ποσοστό λανθασμένης ταυτοποίησης 15%. Το κυρίαρχο υπόβαθρο από το ΚΠ προέρχεται από την παραγωγή ζεύγους top αντι-top κουάρκς, η συνεισφορά από μη-αληθή (non-prompt) λεπτόνια εκτιμάται με μεθόδους βασισμένες σε πραγματικά δεδομένα. Ως διακριτική μεταβλητή για την ανάδειξη του σήματος χρησιμοποιείται η ανακατασκευασμένη μάζα του υποψηφίου φορτισμένου μποζονίου Higgs. Η ανάλυση καθορίζει ανώτερα όρια στο γινόμενο της ενεργούς διατομής παραγωγής του φορτισμένου μποζονίου Higgs και της πιθανότητας της διάσπασης του σε top και ένα bottom κουάρκ, τα οποία κυμαίνονται από 6.375 έως 0.007 pb για μάζες μεταξύ 200 και 3000 GeV. Τα αποτελέσματα αυτά παρουσιάζουν βελτίωση σε σχέση με προηγούμενες αναζητήσεις του πειράματος CMS για μάζες άνω του 1 TeV και επεκτείνουν το εξεταζόμενο εύρος μαζών πέρα από τα υφιστάμενα αποτελέσματα του πειράματος ATLAS.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-05-15",
+   "document_type": [
+    "thesis"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Search for charged Higgs bosons decaying to a top and a bottom quark in the lepton plus jets final state using boosted topologies at the CMS experiment"
+  },
+  "3204445": {
+   "abstract": "We consider the dominant production mechanism of bottom-flavoured jets at the LHC, which proceeds through bottom-quark pair production. We compute next-to-next-to- leading-order (NNLO) QCD corrections retaining full bottom-quark mass effects and match them with a parton shower (NNLO+PS). Our predictions provide a realistic description of events with one and two bottom-flavoured jets at both the partonic and hadronic level. We compare different jet-flavour definitions and confirm that the dominant numerical differences between the jet algorithms result from the treatment of jets that contain two bottom quarks originating from $g\\to b\\bar b$ splittings. We compare our predictions, using the experimental bottom-flavour tagging prescription, with measurements by ATLAS, CMS, and LHCb at 7 and 13 TeV, finding good agreement for the distributions presented by ATLAS and CMS and a good description of the shapes of the LHCb data. We also discuss the impact of various physics effects on the considered distributions: power corrections in the bottom-quark mass, the implications of symmetric/asymmetric jet-selection cuts, as well as contributions from multi-parton interactions.",
+   "arxiv": "2609.17812",
+   "collaborations": [],
+   "date": "2026-09-15",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "The production of bottom-flavoured jets at the LHC through bottom-quark pair production at NNLO+PS"
+  },
+  "3210222": {
+   "abstract": "We reported recent progress in the calculation of bottom quark contribution to Higgs pair production. The two-loop master integrals have been calculated using an expansion in the bottom quark mass. Finite amplitudes at two loops are obtained after renormalization and infrared subtraction, serving as a strong cross-check of our master integral evaluation. We also analyze the leading logarithmic corrections to the amplitudes, which are suppressed by the bottom quarks mass.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-09-24",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": "10.22323/1.521.0073",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Bottom quark effects in Higgs boson pair production at the LHC"
+  },
+  "3225481": {
+   "abstract": "We investigate different effects of bottom quark masses in Higgs boson pair production, considering both bottom quark loops and bottom quarks in the initial state. While the effects are negligible at total cross section level, the situation is different for the Higgs boson pair invariant mass distribution close to the production threshold of the two Higgs bosons.",
+   "arxiv": "2611.08183",
+   "collaborations": [],
+   "date": "2026-11-05",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Investigating bottom quark effects in Higgs boson pair production"
+  },
+  "3229855": {
+   "abstract": "Standard Model fermion masses exhibit large hierarchies, spanning more than five orders of magnitude in the quark sector alone. In this paper, we study whether these hierarchies can be generated perturbatively at tree level in smooth heterotic Calabi-Yau compactifications, where the supergravity approximation remains under computational control. In such backgrounds, physical Yukawa couplings combine holomorphic superpotential integrals with matter field Kahler metrics. The former can be computed algebraically, while the latter require solving a coupled system of partial differential equations for the Ricci-flat metric, Hermitian Yang-Mills connections, and harmonic bundle-valued forms. Within this framework, we identify two new tree-level mechanisms by which complex structure moduli can generate fermion mass hierarchies and show analytically and numerically that both mechanisms are obstructed for previously studied tetra-quadric models. Motivated by these obstructions, we scan the existing databases of tens of thousands of complete intersection Calabi-Yau line bundle models and find a unique smooth quotient admitting a rank-three up-quark Yukawa matrix at tree level. Evaluating the physical couplings on this manifold and evolving them under the renormalization group, we obtain realistic mass hierarchies for the top, charm, up, and bottom quarks in the smooth supergravity regime.",
+   "arxiv": "2611.21751",
+   "collaborations": [],
+   "date": "2026-11-16",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "From Top to Bottom: Quark Mass Hierarchies in Heterotic String Theory"
+  },
+  "3230948": {
+   "abstract": "The discovery potential for heavy charged Higgs bosons $H^\\pm$ decaying into a top-bottom quark pair is investigated at a future $e^+e^-$ collider operating at $\\sqrt{s}=1.4~\\mathrm{TeV}$. The study considers charged Higgs masses between 200 and 600 GeV within all four Yukawa types of the two-Higgs-doublet model (2HDM). The boosted $tb$ final state is explored using complementary cut-based and machine-learning analyses based on boosted decision trees (BDT). The expected signal significance and sensitivity contours in the $(m_{H^\\pm},\\tanβ)$ plane are obtained for each Yukawa type. The resulting sensitivity extends to regions of the 2HDM parameter space beyond the projected reach of the High-Luminosity LHC (HL-LHC), demonstrating the complementary potential of a future high-energy lepton collider to probe heavy charged Higgs bosons.",
+   "arxiv": "2611.24241",
+   "collaborations": [],
+   "date": "2026-11-18",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Search for Heavy Charged Higgs Bosons in Boosted Top and Bottom Quark Final States at a 1.4 TeV Future Lepton Collider"
+  },
+  "3232858": {
+   "abstract": "This work investigates the next-to-leading order (NLO) QCD corrections to the Higgs boson decay process <math altimg=\"si1.svg\"><mrow><mi>H</mi><mo>→</mo><mi>b</mi><mo linebreak=\"goodbreak\">+</mo><msub><mi>χ</mi><mrow><mi>c</mi><mi>J</mi></mrow></msub><mo linebreak=\"goodbreak\">+</mo><mover accent=\"true\"><mi>b</mi><mo>¯</mo></mover></mrow></math> (with <math altimg=\"si24.svg\"><mrow><mi>J</mi><mo linebreak=\"goodbreak\">=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn></mrow></math>), within the nonrelativistic QCD factorization formalism. Numerically, the leading order decay width of <math altimg=\"si1.svg\"><mrow><mi>H</mi><mo>→</mo><mi>b</mi><mo linebreak=\"goodbreak\">+</mo><msub><mi>χ</mi><mrow><mi>c</mi><mi>J</mi></mrow></msub><mo linebreak=\"goodbreak\">+</mo><mover accent=\"true\"><mi>b</mi><mo>¯</mo></mover></mrow></math> is dominated by the contribution from the <math altimg=\"si3.svg\"><mrow><msup><mrow/><mn>3</mn></msup><msubsup><mi>S</mi><mn>1</mn><mrow><mo>(</mo><mn>8</mn><mo>)</mo></mrow></msubsup></mrow></math> Fock state. At NLO accuracy, the color octet (CO) <math altimg=\"si3.svg\"><mrow><msup><mrow/><mn>3</mn></msup><msubsup><mi>S</mi><mn>1</mn><mrow><mo>(</mo><mn>8</mn><mo>)</mo></mrow></msubsup></mrow></math> Fock state gives the dominant positive contribution, while the color singlet (CS) <math altimg=\"si4.svg\"><mrow><msup><mrow/><mn>3</mn></msup><msubsup><mi>P</mi><mi>J</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow></msubsup></mrow></math> Fock state provides an important negative contribution. This negative CS contribution is responsible for the ratio of the decay width of <math altimg=\"si16.svg\"><mrow><mi>H</mi><mo>→</mo><mi>b</mi><mo linebreak=\"goodbreak\">+</mo><msub><mi>χ</mi><mrow><mi>c</mi><mn>2</mn></mrow></msub><mo linebreak=\"goodbreak\">+</mo><mover accent=\"true\"><mi>b</mi><mo>¯</mo></mover></mrow></math> and <math altimg=\"si14.svg\"><mrow><mi>H</mi><mo>→</mo><mi>b</mi><mo linebreak=\"goodbreak\">+</mo><msub><mi>χ</mi><mrow><mi>c</mi><mn>1</mn></mrow></msub><mo linebreak=\"goodbreak\">+</mo><mover accent=\"true\"><mi>b</mi><mo>¯</mo></mover></mrow></math> being less than 5/3. Furthermore, the dependence of the decay width on both the factorization and renormalization scales is discussed for the process <math altimg=\"si1.svg\"><mrow><mi>H</mi><mo>→</mo><mi>b</mi><mo linebreak=\"goodbreak\">+</mo><msub><mi>χ</mi><mrow><mi>c</mi><mi>J</mi></mrow></msub><mo linebreak=\"goodbreak\">+</mo><mover accent=\"true\"><mi>b</mi><mo>¯</mo></mover></mrow></math>, and a reduced sensitivity to these scales is observed after including the NLO QCD corrections. These results show that the NLO QCD corrections are also essential and must be taken into account for the decay process <math altimg=\"si1.svg\"><mrow><mi>H</mi><mo>→</mo><mi>b</mi><mo linebreak=\"goodbreak\">+</mo><msub><mi>χ</mi><mrow><mi>c</mi><mi>J</mi></mrow></msub><mo linebreak=\"goodbreak\">+</mo><mover accent=\"true\"><mi>b</mi><mo>¯</mo></mover></mrow></math>. Therefore, studying the associated production of χcJ with a bottom quark pair from Higgs boson decay provides a unique testing ground for the color-octet mechanism. Further investigation of this process will also lead to more precise theoretical predictions for the related process <math altimg=\"si25.svg\"><mrow><mi>H</mi><mo>→</mo><mi>b</mi><mo linebreak=\"goodbreak\">+</mo><mi>J</mi><mo linebreak=\"goodbreak\">/</mo><mi>ψ</mi><mo linebreak=\"goodbreak\">+</mo><mover accent=\"true\"><mi>b</mi><mo>¯</mo></mover></mrow></math> via χcJ feed-down.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-11-17",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1016/j.physletb.2026.141177",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Next-to-leading order QCD corrections to the decay of Higgs boson into χcJ associated with a bottom quark pair"
+  },
+  "3239967": {
+   "abstract": "A minimal extension of the Standard Model that addresses both dark matter (DM) and the baryon asymmetry is investigated. The model introduces two TeV-scale color-triplet scalars. Each scalar couples to a pair of down-type quarks and to an up-type quark paired with a light Majorana fermion of $\\mathcal{O}$(GeV) mass, which serves as a viable non-thermal DM candidate. We study production of the scalar through $db$ fusion and $sb$ fusion, followed by its decay to an up quark and the DM candidate. Since the initial-state $b$ quark arises from gluon splitting, the resulting monojet signature is accompanied by a $b$-tagged jet. We estimate the LHC sensitivity for integrated luminosities of $300~\\mathrm{fb}^{-1}$ and $3000~\\mathrm{fb}^{-1}$. The resulting exclusion contours in the coupling parameter space complement previous collider searches, neutron-antineutron oscillation searches, and binary-pulsar constraints.",
+   "arxiv": "2612.13665",
+   "collaborations": [],
+   "date": "2026-12-08",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Probing a TeV-scale scalar decaying to a light quark and dark matter in association with a bottom quark at the LHC"
+  }
+ },
+ "query_terms": [
+  "bottom quark",
+  "beauty quark",
+  "bottom antiquark"
+ ],
+ "since": "2026-01-01",
+ "terms": [
+  "bottom quark",
+  "beauty quark",
+  "bottom antiquark"
+ ]
+}

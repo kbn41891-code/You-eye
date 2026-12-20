@@ -1,0 +1,399 @@
+{
+ "checked_through": "2026-12-13",
+ "group": "z-boson",
+ "last_watch": "2026-12-20T04:35:40Z",
+ "papers": {
+  "3100284": {
+   "abstract": "A search is conducted for standard model Higgs bosons with large transverse momentum (pT) decaying to bottom quark pairs and produced in association with a hadronically decaying W or Z boson at the LHC. The result is based on a dataset of proton-proton collisions at a center-of-mass energy of 13 TeVcollected with the CMS detector in 2016–2018, corresponding to an integrated luminosity of 138<math altimg=\"si16.svg\"><mrow><mspace width=\"0.16em\"/><msup><mtext>fb</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>. Boosted Higgs, W, and Z boson decays are reconstructed using large-radius jets with pT > 450 GeV and identified with heavy-flavor classifiers based on a graph convolutional neural network. The observed signal strength relative to the standard model expectation is <math altimg=\"si17.svg\"><mrow><mi>μ</mi><mo linebreak=\"goodbreak\">=</mo><mn>0</mn><mo>.</mo><msubsup><mn>72</mn><mrow><mo>−</mo><mn>0.71</mn></mrow><mrow><mo>+</mo><mn>0.75</mn></mrow></msubsup></mrow></math> including statistical and systematic uncertainties.",
+   "arxiv": "2601.05362",
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026-01-08",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1016/j.physletb.2026.140534",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Search for a boosted Higgs boson decaying to bottom quark pairs in association with a W or Z boson in proton-proton collisions at <math altimg=\"si15.svg\"><mrow><msqrt><mi>s</mi></msqrt><mo linebreak=\"goodbreak\">=</mo><mn>13</mn><mspace width=\"0.16em\"/><mtext>TeV</mtext></mrow></math>"
+  },
+  "3115318": {
+   "abstract": "This contribution presents new differential cross-section measure ments on the production of a Z boson in association with at least two b-jets as a function of variables not previously reported, using the full Run 2 dataset of proton proton collisions at a center-of-mass energy of 13 TeV recorded with the ATLAS experiment at LHC. These measurements are relevant for perturbative QCD and Higgs boson studies. This contribution also presents detector level measurements in the kinematical region of high transverse momenta of the jets, where they appear as a unique large jet, using the same dataset.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-01-12",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": "10.1393/ncc/i2026-26042-3",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Measurements of the production of a Z boson in association with 2 b-jets with the ATLAS experiment at LHC$(^\\ast)$"
+  },
+  "3130218": {
+   "abstract": "Production of the leptophilic Z’ boson at future colliders was proposed as one of the benchmark Beyond the Standard Model (BSM) scenarios for the Physics Briefing Book prepared for the 2026 update of the European Strategy for Particle Physics. Presented in this contributions are results on the sensitivity of the experiments at the International Linear Collider (ILC) and at the Linear Collider Facility (LCF) at CERN to the considered scenario. Studied as a function of the Z’ boson mass is the expected signal in the di-muon decay channel, which is expected to have the highest sensitivity. Signal and background simulation in Whizard includes effects of multi-photon emission and initial state radiation (ISR), with proper matching between ISR and matrix element domains. Expected limits on the Z’ couplings to SM leptons are presented for ILC and LCF running at 250 GeV and LCF running at 550 GeV.",
+   "arxiv": "2603.16603",
+   "collaborations": [],
+   "date": "2026-03-17",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1140/epjp/s13360-026-07541-8",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Searches for the leptophilic Z’ boson at the International Linear Collider and Linear Collider Facility"
+  },
+  "3131450": {
+   "abstract": "This study examines the production of $\\tau $ lepton pairs ($e^+ + e^- \\rightarrow Z \\rightarrow \\tau ^+ + \\tau ^-$) through the collision of electrons and positrons. This process is important for understanding the generation of fermion pairs and confirming the accuracy of the Standard Model at high energy levels. We used data from the LEP program to investigate $\\tau $ lepton production in resonance with the Z boson, both with and without a circularly polarized monochromatic laser field. In our theoretical model, $\\tau $ leptons are considered free Dirac states, while electrons and positrons are described by Dirac–Volkov states altered by the laser field. Our analysis involved using Mathematica to calculate the differential cross-section (DCS) and total cross-section (TCS). Our findings indicate that the TCS increases with laser frequency and stabilizes at specific thresholds, revealing significant effects of the laser field on the interaction dynamics. To validate our theoretical approach, we compared it with data from OPAL and Muijs (2001) and found excellent agreement in the absence of laser effects. Additionally, we examined how various laser parameters, such as the strength of the electric field and the number of exchanged photons, impact the scattering process.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-03-10",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1007/s12043-025-03062-8",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Laser-assisted electron–positron annihilation into tau pairs with associated Z-boson production"
+  },
+  "3138885": {
+   "abstract": "We study the $l^-l^+\\to ν\\barνZh$ process for future lepton colliders, whose cross section becomes larger than that for $l^-l^+\\to Zh$ in the energy region above a few TeV. We classify the amplitudes into three main groups based on the topology of each Feynman diagram; vector boson scattering, $l^-W^+$ scattering, and $W^-l^+$ scattering, and study the interference patterns among the amplitudes. We show that subtle gauge cancellation among the amplitudes at high energies in the unitary gauge is absent in the recently proposed Feynman-diagram gauge, and the physical distributions can be interpreted by the contributions from each subgroup. We also find that the interference patterns in kinematical distributions of the Z boson can be understood by those in the $l^-l^+\\to ν\\barνZ$ process.",
+   "arxiv": "2604.01686",
+   "collaborations": [],
+   "date": "2026-04-02",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1016/j.physletb.2026.141084",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Higgs production in association with a Z boson at TeV-scale lepton colliders"
+  },
+  "3140841": {
+   "abstract": "A search for a Higgs boson produced in association with a W or Z boson and decaying via a soft unclustered energy pattern (SUEP) is presented. The analysis is based on proton-proton collision data corresponding to an integrated luminosity of <math altimg=\"si12.svg\"><mrow><mn>138</mn><msup><mrow><mspace width=\"0.16em\"/><mtext>fb</mtext></mrow><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></math> collected between 2016 and 2018 at the LHC. Final states with a leptonic W or Z boson decay associated with a high multiplicity of low-momentum charged particles are explored for the first time. The results show no significant excess over the standard model background expectation. Limits are set on the production cross section of a Higgs boson that decays to a SUEP, for a range of parameters of the SUEP model. Material is provided to facilitate further interpretation of the results.",
+   "arxiv": "2604.05996",
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026-04-07",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1016/j.physletb.2026.140671",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Search for soft unclustered energy patterns produced in association with a W or Z boson in proton-proton collisions at <math altimg=\"si11.svg\"><mrow><msqrt><mi>s</mi></msqrt><mo linebreak=\"goodbreak\">=</mo><mn>13</mn><mspace width=\"0.16em\"/><mtext>TeV</mtext></mrow></math>"
+  },
+  "3141121": {
+   "abstract": "We theoretically investigate the transfer of quantum coherence and entanglement in a tripartite system arising from the weak scattering process <math altimg=\"si12.svg\"><mrow><msup><mi>e</mi><mo>+</mo></msup><msup><mi>e</mi><mo>−</mo></msup><mspace width=\"-0.16em\"/><mo>→</mo><mspace width=\"-0.16em\"/><msup><mi>μ</mi><mo>+</mo></msup><msup><mi>μ</mi><mo>−</mo></msup></mrow></math> mediated by Z-boson exchange. Our setup involves an electron–positron collision in which the incoming positron is initially entangled with a muon acting as a spectator that does not directly participate in the scattering process. Using a quantum-information framework, we track the evolution of bipartite entanglement and non-local coherence during the interaction, employing logarithmic negativity and the l1-norm of correlated coherence as quantitative measures. Restricting the analysis to the kinematically allowed region, we show that the scattering induces a redistribution of quantum correlations, transferring entanglement from the initial positron–spectator pair to the produced <math altimg=\"si13.svg\"><mrow><msup><mi>μ</mi><mo>+</mo></msup><msup><mi>μ</mi><mo>−</mo></msup></mrow></math> pair and to spectator–(produced muon) bipartitions. The process can also generate entanglement between one of the produced muons and the distant spectator, despite the absence of any direct interaction between them, illustrating a non-local transfer of quantum resources. At the same time, local coherence exhibits a more limited variation and is progressively reduced as the electron momentum in the center-of-mass frame increases, indicating that the observed behavior is predominantly governed by non-local correlations. These results demonstrate how weak scattering processes can serve as a platform for exploring the dynamics of quantum correlations in high-energy physics.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-04-04",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1016/j.physletb.2026.140408",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Transfer of quantum coherence and entanglement in weak <math altimg=\"si11.svg\"><mrow><msup><mi>e</mi><mo>+</mo></msup><msup><mi>e</mi><mo>−</mo></msup><mo>⟶</mo><msup><mi>μ</mi><mo>+</mo></msup><msup><mi>μ</mi><mo>−</mo></msup></mrow></math> scattering through Z-boson exchange"
+  },
+  "3145474": {
+   "abstract": "We study the radiative decay of the Z boson, Z → μ$^{+}$μ$^{−}$γ, at the LHC, providing both Standard Model (SM) precision analysis and new physics projections. With detailed analysis of Run-2 and future HL-LHC performances, we demonstrate that this decay mode can be measured with a statistical precision at the sub-percentage level. From existing Run-1 data, we extract Br$^{fid}$(Z → μμγ) = (3.34 ± 0.016) × 10$^{−4}$. We further explore the sensitivity of this channel to axion-like particles (ALPs) and to an anomalous U(1)$_{X}$ gauge boson coupled to the muon. Both scenarios feature resonant structures in the dimuon invariant mass spectrum within the Z → a/X + γ → μ$^{+}$μ$^{−}$γ final state. Our results show that the radiative Z decay provides a clean and statistically powerful probe of such leptophilic new physics, extending the current collider reach for ALPs and anomalous gauge forces down to g$_{X}$ ~ 𝒪(10$^{−3}$). This study highlights the potential of rare electroweak gauge boson decays as precision tests of the SM and sensitive probes of new interactions at the LHC.",
+   "arxiv": "2604.13156",
+   "collaborations": [],
+   "date": "2026-04-14",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1007/JHEP09(2026)154",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Z boson radiative decay Z → μ$^{+}$μ$^{−}$γ at the LHC"
+  },
+  "3147002": {
+   "abstract": "Asymmetry measurements in <math altimg=\"si2.svg\"><mrow><msup><mi>e</mi><mo>+</mo></msup><msup><mi>e</mi><mo>−</mo></msup><mo>→</mo><msup><mi>τ</mi><mo>+</mo></msup><msup><mi>τ</mi><mo>−</mo></msup></mrow></math> constitute a promising avenue to obtain competitive constraints on the τ dipole moments, the anomalous magnetic moment aτ and the electric dipole moment dτ, especially, once a polarized electron beam becomes available, as possible at a future polarization upgrade of the SuperKEKB collider. While the main challenges concern the measurement of these asymmetries and the calculation of radiative corrections at the relevant level of precision, at subleading orders also electroweak effects and the potential impact of four-fermion operators parameterizing other beyond-the-Standard-Model scenarios besides those described by dipole operators need to be taken into consideration. Here, we show that Z-boson contributions arise at the level of <math altimg=\"si3.svg\"><mrow><mo>≃</mo><mn>3</mn><mo linebreak=\"goodbreak\">×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow></math>, while we estimate the largest possible effect from four-fermion operators as <math altimg=\"si4.svg\"><mrow><mo>≃</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup><mi>C</mi><mspace width=\"0.16em\"/><msup><mi>v</mi><mn>2</mn></msup><mo linebreak=\"goodbreak\">/</mo><msup><mstyle mathvariant=\"normal\"><mi>Λ</mi></mstyle><mn>2</mn></msup></mrow></math>. In addition, we observe that four-fermion-operator insertions at the loop level can probe Wilson coefficients that are otherwise not constrained directly, and that the imaginary part generated by insertions of the dipole operator at loop level opens another potential avenue towards a determination of aτ without the need for a polarized electron beam. Despite the inherent loop suppression, a measurement of the required normal asymmetry <math altimg=\"si5.svg\"><msubsup><mi>A</mi><mi>N</mi><mo>±</mo></msubsup></math> with a precision of <math altimg=\"si6.svg\"><mrow><mo>≲</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>5</mn></mrow></msup></mrow></math> would allow one to probe the Schwinger term, which could define an intermediate goal to be realized in the current setting at Belle II.",
+   "arxiv": "2604.16598",
+   "collaborations": [],
+   "date": "2026-04-17",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1016/j.physletb.2026.140786",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Four-fermion operators, Z-boson exchange, and τ lepton dipole moments"
+  },
+  "3151997": {
+   "abstract": "The ATLAS, CMS and LHCb collaborations have reported data for the inclusive production of lepton pairs with invariant mass 80-100 GeV in pp collisions. We find the ATLAS data from at $\\sqrt{s}$ =8 TeV shows an unexpected vortex-like configuration of Z boson spins circulating around the beam axis. Associated with this structure is a local maximum of the entropy of the Z-boson polarization density matrix extracted using quantum tomography. Data from CMS and LHCb at $\\sqrt{s}=13$ TeV are broadly consistent. The origin of the observed phenomena is unknown but generally related to observables that are formally odd under charge conjugation, parity and time-reversal. Quantum tomography using Standard Model lepton couplings to the Z boson determines the spin-1 density matrix of the system model-independently, bypassing any model of the hadronic production process.",
+   "arxiv": "2605.03254",
+   "collaborations": [],
+   "date": "2026-05-05",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Mirror Quantum Tomography Finds Unexpected Polarization Phenomena in Z Boson Production in pp Collisions at the LHC"
+  },
+  "3154540": {
+   "abstract": "In this thesis the electroweak production of the Z boson in association with two jets is investigated focusing on its topology via the Vector Boson Fusion (VBF) mechanism and the determination of heavy boson parton densities. The first part presents a theoretical study of the Drell–Yan and electroweak~$Zjj$ production mechanisms and their particle-level comparison, demonstrating the dominance of the former and motivating the definition of a VBF-enhanced phase space to isolate electroweak contributions. The impact of electroweak corrections is discussed as a motivation for introducing electroweak (heavy boson) densities. These densities, derived from extended DGLAP evolution equations, are successfully validated using HERA DIS data and applied to VBF Z production to assess their relevance for t-channel boson dynamics and future collider studies.The second part reports fiducial and differential cross-section measurements of Z-boson production with dijets in the \\(Z \\rightarrow e^+e^-\\), \\(Z \\rightarrow \\mu^+\\mu^-\\) channels and the combination of both, analysed within a common phase space. Both inclusive (QCD~$Zjj$ + EW~$Zjj$) and electroweak (EW~$Zjj$) components are measured as functions of the dilepton transverse momentum, \\(p_T^{ll}\\). The inclusive measurement uses 59.83~fb\\(^{-1}\\) of 13~TeV CMS data from 2018, while the main result, the electroweak~$Zjj$, exploits the full Run~2 dataset of 138~fb\\(^{-1}\\) at \\(\\sqrt{s}=13\\)~TeV. The Run~2 electroweak~$Zjj$ measurement achieves a total precision of about \\(6\\%\\), establishing a new benchmark for EW~$Zjj$ studies.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026",
+   "document_type": [
+    "thesis"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Electroweak production of Z boson with two jets and determination of heavy boson densities"
+  },
+  "3166760": {
+   "abstract": "Rare decays of <math display=\"inline\"><mi>B</mi></math> mesons play a crucial role in understanding and exploring the intricacies of physics beyond the standard model. Various experimental results as well as theoretical investigations involving rare <math display=\"inline\"><mi>B</mi></math> meson decays have motivated us to investigate the rare decay, <math display=\"inline\"><mrow><mi>B</mi><mo>→</mo><mi>ω</mi><msup><mi>μ</mi><mo>+</mo></msup><msup><mi>μ</mi><mo>−</mo></msup></mrow></math>, proceeding through the quark transition <math display=\"inline\"><mrow><mi>b</mi><mo>→</mo><mi>d</mi><msup><mi>ℓ</mi><mo>+</mo></msup><msup><mi>ℓ</mi><mo>−</mo></msup></mrow></math> in standard model and nonuniversal <math display=\"inline\"><mrow><msup><mi>Z</mi><mo>′</mo></msup></mrow></math> model. We have incorporated the new physics (NP) couplings of the <math display=\"inline\"><mrow><msup><mrow><mi>Z</mi></mrow><mrow><mo>′</mo></mrow></msup></mrow></math> boson with quarks from <math display=\"inline\"><mrow><msub><mi>B</mi><mi>d</mi></msub><mo>−</mo><mover accent=\"true\"><mrow><msub><mi>B</mi><mi>d</mi></msub></mrow><mo stretchy=\"true\">¯</mo></mover></mrow></math> mixing. We have estimated the NP leptonic couplings from the experimental values of branching fractions of other <math display=\"inline\"><mrow><mi>b</mi><mo>→</mo><mi>d</mi><msup><mi>ℓ</mi><mo>+</mo></msup><msup><mi>ℓ</mi><mo>−</mo></msup></mrow></math> decays. With these NP couplings, we have estimated the branching ratio, forward-backward asymmetry, and lepton polarization asymmetries. We have observed significant deviation from standard model predictions, especially for the branching fraction and forward-backward asymmetry.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-06-02",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1103/brtr-td9f",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Exploring \\(B\\rightarrow\\omega\\mu^{+}\\mu^{-}\\) decay with \\(Z'\\) boson"
+  },
+  "3166768": {
+   "abstract": "This article presents a didactic proposal for the analysis of the decay of the Z boson into neutrinos, known as the invisible width of the Z boson, a fundamental parameter of the Standard Model. The analysis is performed using real data from the CMS experiment at the LHC, with s=13⁢TeV and integrated luminosity of 16,290⁢fb−1. The goal is to reproduce CMS results and provide a practical guide to data analysis, as well as a discussion of the underlying theoretical concepts.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1590/1806-9126-RBEF-2025-0445",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Exploring the Invisible: Analysis of the Z Boson Decay into Neutrinos with CMS Open Data"
+  },
+  "3170988": {
+   "abstract": "This paper investigates the rare decays of the Z boson into S-wave quarkonia within the Bethe-Salpeter formalism. Both double S-wave quarkonium production and radiative decays into a single S-wave quarkonium are analyzed. For double-quarkonium production, i.e., $ Z\\to VV $ and $ Z\\to VP $ (where V and P denote vector and pseudoscalar quarkonia, respectively), we consider the leading-order contributions from both QCD and electromagnetic transition via virtual photon (QED) amplitudes. The heavy-quark limit is adopted to simplify the calculations. In addition, we introduce another possible leading-order channel for Z-boson decays into double S-wave quarkonia, in which the Z boson decays into bottomonium plus charmonium via a QED amplitude. Such processes may include $ Z\\to J/\\psi+\\Upsilon(1S) $, $ Z\\to\\eta_{b}+J/\\psi $, and $ Z\\to\\eta_{c}+\\Upsilon(1S) $. Moreover, we study radiative Z-boson decays to S-wave quarkonium, namely $ Z\\to X(Q\\bar{Q})\\gamma $, where $ X(Q\\bar{Q})=J/\\psi $, $\\Upsilon $, $ \\eta_{c} $, and $ \\eta_{b} $. Interestingly, for double-charmonium and radiative charmonium production, our results are larger than the NRQCD predictions, whereas for bottomonium they are comparatively smaller. This indicates that charmonium is a relativistic system, while bottomonium is a non-relativistic system.",
+   "arxiv": "2606.22231",
+   "collaborations": [],
+   "date": "2026-06-20",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1088/1674-1137/ae9e9a",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Rare exclusive decays of the Z-boson into S-wave quarkonia within the Bethe-Salpeter formalism"
+  },
+  "3171599": {
+   "abstract": "We employ the Bethe-Salpeter (BS) model to investigate radiative decays of the Z boson into charmonium. Within the instantaneous approximation of the BS equation, we analyze the relevant decay channels for S-wave charmonium states ($ψ(nS)$, $η_{c}(nS)$, $n=1,2,3$) and P-wave charmonium states ($χ_{c0}(mP)$, $χ_{c1}(mP)$, $h_{c}(mP)$, $m=1,2$). We compute all branching fractions using leading-order Feynman diagrams. For the $J/ψ$ channel, our BS calculations suggest that prior theoretical results were likely underestimated, making our prediction more promising for future experimental measurements.",
+   "arxiv": "2606.24189",
+   "collaborations": [],
+   "date": "2026-06-23",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Rare Radiative Decays of Z boson into S- and P-wave Charmonium within the Bethe-Salpeter Model"
+  },
+  "3180722": {
+   "abstract": "The production rates of $ \\Xi^{-}/\\bar{\\Xi}^{+} $ baryons in energy-ranked jets produced from $ Z\\to{\\rm{hadrons}} $ decays are measured using $ 3.2 $ million hadronic Z decay events recorded by the DELPHI experiment. Jets are reconstructed using the Durham algorithm with $ y_{{\\rm{cut}}}=0.005 $. Quark- and gluon-enriched jet samples are obtained by ranking the jet energies in three-jet events. The softest jet is found to produce fewer $ \\Xi^{-}/\\bar{\\Xi}^{+} $ and less energetic baryons than the other jets. The ratio of $ \\Xi^{-}/\\bar{\\Xi}^{+} $ production rates in gluon and quark jets, each normalized to the corresponding mean charged-particle multiplicity, is measured to be $ 1.21 \\pm 0.18\\; {\\rm{(stat.)}} \\pm 0.26\\; {\\rm{(syst.)}} $. This result is consistent with the JETSET expectation and the OPAL measurements of $ K_S^0 $ and Λ productions in Z decays. This study presents the first measurement of the gluon-to-quark production ratio for baryons containing two s quarks, providing new insights into strange-quark production and hadronization. Future $ e^{+}e^{-} $ colliders such as CEPC and FCCee will provide much larger Z-boson samples and enable far more precise studies of the subject.",
+   "arxiv": "2607.13804",
+   "collaborations": [],
+   "date": "2026-07-15",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1088/1674-1137/aea82b",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Measurement of $ \\Xi^-/\\bar{\\Xi}^{+} $ production in jets from Z boson decays using DELPHI open data*"
+  },
+  "3182196": {
+   "abstract": "We study the impact of small-transverse-momentum resummation for neutral-current Drell-Yan lepton-pair production on the determination of collinear parton distribution functions (PDFs). We focus on measurements of the Z-boson transverse-momentum spectrum performed by ATLAS and CMS at the LHC at centre-of-mass energies of 8 and 13 TeV, and include them in PDF fits based on the NNPDF methodology. Theoretical predictions are computed at next-to-next-to-leading order (NNLO) in perturbative QCD and are supplemented with small-transverse-momentum resummation corrections at next-to-next-to-next-to-leading logarithmic accuracy obtained with RadISH. Missing higher-order uncertainties are accounted for through a theory covariance matrix constructed from renormalisation- and factorisation-scale variations. We first revisit the treatment of the 8 TeV data, replacing the fixed-order predictions used in previous analyses with numerically stable NNLO calculations, and removing the additional numerical uncertainties introduced in earlier fits. We then assess the impact of the 13 TeV measurements, of resummation corrections, and of progressively lowering the minimum cut on the dilepton transverse momentum. We find that resummation improves the description of the Z boson transverse-momentum data and is essential for ensuring the overall consistency of the PDF fits. Nevertheless, it does not conclusively support extending the fitted kinematic region to transverse momenta below a few tens of GeV. The impact of resummation on PDFs is moderate, leading primarily to a stabilisation of the gluon PDF in a kinematic region of relevance for LHC phenomenology. Finally, we comment on the fact that the treatment of correlations among theoretical uncertainties may play a central role in PDF fits to measurements with percent- and sub-percent-level precision.",
+   "arxiv": "2607.19183",
+   "collaborations": [],
+   "date": "2026-07-21",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Impact of Z-boson transverse-momentum resummation on PDF determination"
+  },
+  "3186250": {
+   "abstract": "This study reports on the use of machine learning algorithms for the detection of Z-boson events from real experimental data published in the CMS Open Data portal. The analysis is based on the CMS Run2016G DoubleMuon NanoAOD dataset, focusing on the leptonic decay channel Z → μ<sup xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">+</sup> μ<sup xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" xmlns:xlink=\"http://www.w3.org/1999/xlink\">−</sup>, which offers a clean experimental signature. The volume and complexity of the data generated by modern high-energy particle physics experiments pose significant challenges to traditional rule-based methods of event reconstruction and data analysis. Identification of Standard Model processes with high precision requires accurate event classification using interpretable and scalable data-driven approaches that can model complex non-linear correlations among detector-level observables. Physics-informed feature engineering is performed, considering kinematic, geometric, and event-level variables and accounting for resolution effects of the detector as well as pile-up and trigger efficiencies. Several classifiers have been trained to identify Z-boson signal events from background events: Random Forest (RF), XGBoost (XGB), LightGBM (LGBM), Neural Networks (NN), and a Voting Ensemble. The results of the classification show excellent performance across the models; the ensemble classifier achieves a ROC–AUC of 0.96 and an F1-score of 0.88, testifying to an optimal trade-off between signal efficiency and background rejection.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-04-22",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": "10.1109/FET68771.2026.11601269",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Machine Learning for Precise Identification of Z Boson to Muon–Antimuon Events in Data from the Compact Muon Solenoid Experiment"
+  },
+  "3186994": {
+   "abstract": "A search for a top-philic Z' boson in a final state with jets and an electron or muon is presented. The search is based on a sample of proton-proton collision data collected at $\\sqrt{s}$ = 13 TeV by the CMS experiment at the CERN LHC during 2016$-$2018, corresponding to an integrated luminosity of 138 fb$^{-1}$. The top-philic Z' boson is produced in association with a top-antitop quark pair ($\\mathrm{t\\bar{t}}$) and decays into a $\\mathrm{t\\bar{t}}$ pair, as it couples exclusively to top quarks. The analysis aims to identify a heavy Z' boson that produces Lorentz-boosted top quarks, whose hadronic decay products are merged into large-radius jets. A machine-learning algorithm is employed to identify such jets. The distribution of the invariant mass of the two top quark candidates with the highest transverse momentum is used as the discriminant variable in a Z' boson mass range of 0.5$-$3 TeV, with intrinsic widths of 4, 10, 20, and 50% relative to its mass. The results obtained are found to be in agreement with the standard model background prediction. Upper limits at 95% confidence level are set on the production cross section of the Z' boson, for each of the decay widths as a function of its mass. These results represent the most stringent constraints to date on the existence of a top-philic Z' boson.",
+   "arxiv": "2608.01251",
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026-08-02",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Search for a top-philic Z' boson decaying into a $\\mathrm{t\\bar{t}}$ pair in a final state with jets and an electron or muon in proton-proton collisions at $\\sqrt{s}$ = 13.6 TeV"
+  },
+  "3204853": {
+   "abstract": "The processes of paired charmonium and bottomonium production in Z-boson decays are investigated within the relativistic quark model. Various decay mechanisms are examined, and relativistic decay amplitudes are constructed, taking into account the relative momenta of heavy quarks. Decay widths are calculated for various mechanisms in the nonrelativistic approximation and taking into account relativistic corrections.",
+   "arxiv": "2609.19952",
+   "collaborations": [],
+   "date": "2026-09-17",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Paired charmonium and bottomonium production in rare exclusive decays of Z boson"
+  },
+  "3207661": {
+   "abstract": "In this work, a technique for obtaining constraints on the $Z{\\kern 1pt} '$-boson mass is developed for the scenario of \"ideal\" agreement of the expected data with the Standard Model at future ${{e}^{ + }}{{e}^{ - }}$ colliders. The methodology has been tested using statistical data simulation from the process ${{e}^{ + }}{{e}^{ - }} \\to {{\\mu }^{ + }}{{\\mu }^{ - }}$ at the ILC with 1 TeV center-of-mass energy and an integrated luminosity of 8 ab$^{-1}$ using unpolarized electron and positron beams. The correctness of the data simulation is confirmed by comparing the obtained constraints with asymptotic ones. As a result of testing the methodology, quantitative estimates of the $Z{\\kern 1pt} '$-boson mass have been obtained for a wide range of models within the framework of which its existence is predicted. The presented data simulation scheme and the technique for obtaining constraints are the basis for subsequent accounting for systematics and analysis of the polarization observables.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-09-22",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1134/S1547477126700275",
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Constraints on Z '-Boson Mass at ILC in the Absence of a Signal"
+  },
+  "3208300": {
+   "abstract": "We investigate the effects of Lorentz invariance violation (LIV) on the resonance structure of the Z boson in high-energy collider experiments. Building on previous work where resonance line-shape distortions were established, we extend the analysis to include spacelike and lightlike orientations of the LIV vector. The modified dispersion relation induces rapidity-dependent distortions of the resonance profile, with effects growing strongly at large rapidities. In anisotropic scenarios, the signal exhibits characteristic sidereal-time modulation due to the rotation of the Earth relative to the preferred LIV direction. We show that, while global analyses dilute the effect, dedicated studies focusing on high-rapidity bins and sidereal-time dependence can significantly enhance sensitivity. The resulting shifts in reconstructed resonance parameters can reach or exceed current experimental precision for LIV scales as low as . These results demonstrate that collider measurements of unstable gauge bosons provide a complementary and competitive probe of Lorentz violation.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.3390/particles9030073",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Isotropic and Anisotropic Lorentz-Violating Signatures in Z Boson Resonances at the LHC"
+  },
+  "3223818": {
+   "abstract": "Le Large Hadron Collider (LHC) du CERN entre dans une ère de tests sans précédent de la cohérence du modèle standard de la physique des particules. Cela exige des analyses sophistiquées et une amélioration continue des performances des détecteurs, afin d'exploiter de grands jeux de données tout en gérant des taux de collisions élevés et le vieillissement des composants. Cette thèse traite de ces deux aspects : la recherche de la désintégration du boson de Higgs H → Zγ avec le détecteur Compact Muon Solenoid (CMS), et la caractérisation ainsi que l'optimisation des performances temporelles du calorimètre électromagnétique (ECAL) de CMS pour la phase à haute luminosité du LHC (HL-LHC). La désintégration H → Zγ (B = 1.5 x 10⁻³) est l'une des plus rares du boson de Higgs au LHC et n'a pas encore été observée. Elle met en jeu le boson de Higgs et les deux bosons de jauge électrofaibles neutres : le photon et le boson Z. Se produisant via des boucles quantiques, elle est très sensible à la physique au-delà du modèle standard. Des résultats publiés, issus d'une combinaison des analyses ATLAS et CMS sur le Run 2 du LHC, montrent une différence entre le nombre d'évènements observés et les prédictions théoriques, à hauteur de 2 écarts-types. L'étude présentée dans ce manuscrit analyse les collisions proton-proton acquises par CMS pendant le Run 2 (2016-2018) et le début du Run 3 (2022-2023), correspondantes à une luminosité intégrée de L = 200 fb⁻¹. L'analyse cible les désintégrations du boson Z en paires muon-antimuon ou électron-positron, les seuls canaux offrant la précision requise sur la masse invariante des produits de désintégration. Malgré la production de plus de 20 * 10⁶ bosons de Higgs, seuls environ 300 évènements H → Zγ sont attendus après sélections, contre 80000 événements de bruit de fond (principalement des processus Drell-Yan associés à des photons ou à des jets mal identifiés). Ce travail a contribué à l'ensemble des volets majeurs de l'analyse : validation des simulations de signal basées sur les derniers calculs théoriques, optimisation de la reconstruction et de la sélection des objets physiques (incluant corrections et incertitudes systématiques), affinement de la catégorisation des événements. Le modèle de signal pour l'analyse statistique finale a été développé, suivi par l'interprétation des résultats. L'intensité du signal a été mesurée à μ = 1.10 (+0.52 / -0.61), avec une significativité observée (attendue) de 1.9σ (2.3σ). Ces résultats sont compatibles avec le modèle standard et laissent envisager une mise en évidence de H → Zγ à l'issue de l'analyse complète du Run 3, actuellement en cours, puis une observation de cette désintégration au cours des premières années du HL-LHC.Pour exploiter les futures données du HL-LHC, CMS fera l'objet d'une jouvence majeure. En particulier, l'ECAL barrel, essentiel pour mesurer les électrons et photons de H → Zγ, verra son électronique front-end et back-end entièrement remplacée. Le nouveau système répondra aux exigences de trigger de CMS, maintiendra la résolution en énergie actuelle (O(%)) et améliorera la résolution temporelle de O(150 ps) à 30 ps pour les énergies supérieures à 50 GeV. Cette thèse présente plusieurs campagnes de test sur faisceau menées au SPS du CERN pour étudier la nouvelle électronique de lecture du calorimètre : caractérisation du bruit et de la forme des signaux, simulations pour déterminer d'éventuels biais de reconstruction, étude des signaux induits par les hadrons dans les photodétecteurs, optimisation de la qualité du faisceau, étalonnage, mesures de linéarité ainsi que de résolution en énergie et en temps. Les performances satisfont aux attentes pour la jouvence de CMS et fournissent des données essentielles pour les futurs développements de simulation et de reconstruction.",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026",
+   "document_type": [
+    "thesis"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Search for the Higgs boson decay into a Z boson and a photon and optimization of the time resolution of the CMS electromagnetic calorimeter"
+  },
+  "3233615": {
+   "abstract": "We investigate $Z$-boson production in Pb--Pb collisions at $\\sqrt{s_{NN}}=5.02~\\mathrm{TeV}$ within the $k_t$-factorization framework, using four nuclear transverse-momentum-dependent parton distribution (TMD) prescriptions, namely LO-MRW, VO-MRW, MVO-MRW, and MKMRW. The aim of this study is to examine how different ordering conditions and normalization treatments influence the theoretical description of this process. We calculate the rapidity and transverse-momentum distributions using the parton-level KaTie event generator and compare the predictions with CMS measurements and collinear NLO calculations. This comparison allows us to assess the sensitivity of the predicted distributions to the choice of UPDF prescription.",
+   "arxiv": "2611.32843",
+   "collaborations": [],
+   "date": "2026-11-24",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Z boson production in lead-lead collisions: An investigation Utilizing MRW nuclear TMDs"
+  },
+  "3233636": {
+   "abstract": "The production of dileptons in proton-lead collisions probes the transverse-momentum structure of partons in a nuclear environment. We summarize a $k_t$-factorization study of $Z$ boson production at $\\sqrt{s_{\\mathrm{NN}}}=8.16\\,\\mathrm{TeV}$, comparing transverse-momentum-dependent (TMD) distributions constructed with leading-order and Next-to-leading-order Martin-Ryskin-Watt (LO-MRW and NLO-MRW) prescriptions. Parton-level predictions obtained with \\textsc{KaTie} are confronted with the CMS measurements in two invariant-mass regions, using the dilepton transverse momentum, $ϕ^*_η$ and center-of-mass rapidity. The models describe the overall trends near the $Z$ resonance, while the virtuality constraint in NLO-MRW changes the high-transverse-momentum behavior. At lower dilepton masses, both prescriptions underestimate parts of the data, particularly the NLO-MRW result. These comparisons illustrate both the potential and the limitations of last-step-evolution nuclear TMD models for $Z$ boson production in proton-nucleus collisions.",
+   "arxiv": "2611.33021",
+   "collaborations": [],
+   "date": "2026-11-24",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Z-Boson Production in Proton-Lead Collisions with MRW Nuclear TMDs"
+  },
+  "3238052": {
+   "abstract": "The first measurement of an energy-energy correlator (EEC) in lead-lead (PbPb) collision events containing an identified Z boson is presented. The data were collected by the CMS detector in 2018 at a nucleon-nucleon center-of-mass energy of 5.02 TeV and correspond to an integrated luminosity of 1.67 nb$^{-1}$. The EEC, which is predicted to be sensitive to modifications of parton showers and medium recoil in a quark-gluon plasma, is determined by summing the products of transverse momenta for all particle pairs in events containing a Z boson. The results are presented as functions of the angular separation between pairs of particles and of the PbPb collision overlap geometry. A similar analysis is also presented for proton-proton (pp) collision data, recorded in 2017, with an integrated luminosity of 301 pb$^{-1}$ at the same center-of-mass energy. Significant modification of the EEC is observed in central PbPb collisions as compared to the pp reference data. The effect disappears in PbPb collisions with smaller overlaps.",
+   "arxiv": "2612.07686",
+   "collaborations": [
+    "CMS"
+   ],
+   "date": "2026-12-04",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Energy-energy correlators in Z boson tagged PbPb and pp collisions at 5.02 TeV"
+  },
+  "3240007": {
+   "abstract": "<jats:title>Abstract</jats:title>\n                  <jats:p>\n                    We study Higgs production in association with a\n                    <jats:italic>Z</jats:italic>\n                    boson via vector boson scattering (VBS\n                    <jats:italic>Vh</jats:italic>\n                    production) at future lepton colliders, whose cross section becomes larger than for\n                    <jats:inline-formula>\n                      <jats:alternatives>\n                        <jats:tex-math>$$l^-l^+\\rightarrow Zh$$</jats:tex-math>\n                        <mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\">\n                          <mml:mrow>\n                            <mml:msup>\n                              <mml:mi>l</mml:mi>\n                              <mml:mo>-</mml:mo>\n                            </mml:msup>\n                            <mml:msup>\n                              <mml:mi>l</mml:mi>\n                              <mml:mo>+</mml:mo>\n                            </mml:msup>\n                            <mml:mo>→</mml:mo>\n                            <mml:mi>Z</mml:mi>\n                            <mml:mi>h</mml:mi>\n                          </mml:mrow>\n                        </mml:math>\n                      </jats:alternatives>\n                    </jats:inline-formula>\n                    at high energies. We classify the amplitudes into three main groups based on the topology of each Feynman diagram; VBS,\n                    <jats:inline-formula>\n                      <jats:alternatives>\n                        <jats:tex-math>$$l^-W^+$$</jats:tex-math>\n                        <mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\">\n                          <mml:mrow>\n                            <mml:msup>\n                              <mml:mi>l</mml:mi>\n                              <mml:mo>-</mml:mo>\n                            </mml:msup>\n                            <mml:msup>\n                              <mml:mi>W</mml:mi>\n                              <mml:mo>+</mml:mo>\n                            </mml:msup>\n                          </mml:mrow>\n                        </mml:math>\n                      </jats:alternatives>\n                    </jats:inline-formula>\n                    scattering, and\n                    <jats:inline-formula>\n                      <jats:alternatives>\n                        <jats:tex-math>$$W^-l^+$$</jats:tex-math>\n                        <mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\">\n                          <mml:mrow>\n                            <mml:msup>\n                              <mml:mi>W</mml:mi>\n                              <mml:mo>-</mml:mo>\n                            </mml:msup>\n                            <mml:msup>\n                              <mml:mi>l</mml:mi>\n                              <mml:mo>+</mml:mo>\n                            </mml:msup>\n                          </mml:mrow>\n                        </mml:math>\n                      </jats:alternatives>\n                    </jats:inline-formula>\n                    scattering, and study the interference patterns among the amplitudes. We show that gauge cancellation among the amplitudes at high energies in the unitary gauge is absent in the Feynman diagram gauge, and the physical distributions can be interpreted by the contributions from each subgroup.\n                  </jats:p>",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-06-16",
+   "document_type": [
+    "article"
+   ],
+   "doi": "10.1140/epjp/s13360-026-07878-0",
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Higgs production in association with a Z boson at high-energy lepton colliders"
+  },
+  "3241710": {
+   "abstract": "&lt;p&gt;The Large Hadron Collider (LHC) at CERN is entering an era of unprecedented tests of the consistency of the standard model of particle physics, requiring not only sophisticated analyses, but also continuous improvements in detector performance to fully exploit increasingly large datasets, while coping with higher collision rates and detector ageing. This thesis addresses both aspects, presenting the most recent search by the Compact Muon Solenoid (CMS) experiment for the Higgs boson decay H &amp;rarr; Z&amp;gamma; and studies assessing and improving the timing performance of the CMS electromagnetic calorimeter (ECAL) for High-Luminosity LHC (HL-LHC).The H &amp;rarr; Z&amp;gamma; decay (B = 1.5 x 10⁻&amp;sup3;) is one of the rarest Higgs boson decays accessible at the LHC and has not yet been observed. It is particularly interesting as it involves the Higgs boson together with the two neutral electroweak gauge bosons, the photon and the Z boson. It proceeds through quantum loop diagrams, making it especially sensitive to contributions from particles beyond the standard model. Previous results have shown a difference in the observed number of events with respect to the theoretical expectations at the level of 2 standard deviations.The search presented here analyzes proton-proton collisions recorded by the CMS experiment during Run 2 (2016-2018) and the first part of Run 3 (2022-2023), corresponding to an integrated luminosity of L = 200 fb⁻&amp;sup1;. The analysis focuses on Z boson decays into a muon-antimuon or electron-positron pair, the only channels providing the required precision on the invariant mass of the decay products. Despite the production of more than 20 * 10⁶ Higgs bosons, only about 300 H &amp;rarr; Z&amp;gamma; events are expected after selections, compared to approximately 80000 background events, arising predominantly from Drell-Yan processes in association with photons or jets misidentified as photons.The work described in this thesis contributed to all major aspects of the analysis. Signal simulations based on state-of-the-art theoretical calculations were extensively studied and validated. The reconstruction and selection of physics objects were optimised, with contributions to the implementation of corrections and to the evaluation of systematic uncertainties. The event categorization was refined to maximise the sensitivity of the search. The signal model used in the final statistical analysis was developed, followed by the statistical interpretation of the results. The signal strength was measured to be &amp;mu; = 1.10 (+0.52 / -0.61), with an observed (expected) significance of 1.9&amp;sigma; (2.3&amp;sigma;). The results are consistent with the standard model expectation and pave the way towards evidence for H &amp;rarr; Z&amp;gamma; with the ongoing full Run 3 analysis, and ultimately towards its observation within the first years of HL-LHC.To fully exploit the larger datasets expected at HL-LHC, the CMS detector will undergo a major upgrade. In particular, the ECAL barrel, essential to measure electrons and photons such as those used in the H &amp;rarr; Z&amp;gamma; analysis, will undergo a complete replacement of its front-end and back-end electronics. The new system will meet the CMS trigger requirements, maintain the current energy resolution (O(%)), and significantly improve the timing performance from O(150 ps) to 30 ps for energies above 50 GeV.This thesis presents beam test studies performed over multiple years at the CERN Super Proton Synchrotron to characterize the performance of the upgraded calorimeter readout system. The work includes noise and pulse shape characterization, simulation studies to assess potential reconstruction biases, investigation of hadron-induced signals, a beam tuning campaign, detector calibration, and measurements of energy linearity, energy resolution, and timing resolution. The achieved performance fulfills the requirements of the CMS upgrade and provides essential inputs for simulation and reconstruction developments that will contribute to the success.&lt;/p&gt;",
+   "arxiv": null,
+   "collaborations": [],
+   "date": "2026-10-13",
+   "document_type": [
+    "thesis"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": true,
+   "title": "Search for the Higgs boson decay into a Z boson and a photon and optimization of the time resolution of the CMS electromagnetic calorimeter"
+  },
+  "3243750": {
+   "abstract": "We investigate the next-to-leading-power (NLP) effects on the radiation function arising from the emission of both soft gluons and soft quarks in the next-to-eikonal limit, using the framework of colour ordered helicity amplitudes. To further elucidate the structure of the radiation pattern, we examine the drag effect and demonstrate that the angular asymmetry induced by QCD coherence persists even in the presence of next-to-soft corrections. Finally, we investigate the role of NLP radiation in Z+ jet production at the LHC, providing further evidence for the universal features of jet-associated vector boson production.",
+   "arxiv": "2612.26607",
+   "collaborations": [],
+   "date": "2026-12-16",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-20",
+   "priority": false,
+   "title": "Angular structures and jet associated Z boson production beyond leading power"
+  }
+ },
+ "query_terms": [
+  "Z boson"
+ ],
+ "since": "2026-01-01",
+ "terms": [
+  "Z boson"
+ ]
+}

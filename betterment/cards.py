@@ -76,7 +76,9 @@ def card(store, entity_id: str, results=None, compact: bool = False) -> str:
           "or a Bound as established.",
           "- Anything not listed here is unknown to you: say so. Never fill a gap from memory.",
           "- Check what your connected entities report about you, and report any mismatch; never fix it silently.",
-          "- Keep every disagreement; do not average it away.", ""]
+          "- Keep every disagreement; do not average it away.",
+          "- Learn from every new paper that names you (see \"What you have been reading\"). What you read is a lead "
+          "to verify, never a fact, until it is checked against its paper and counted like any other source.", ""]
 
     need = JOBS.get(e["category"], [])
     have = {f.property for f in facts}
@@ -173,6 +175,42 @@ def card(store, entity_id: str, results=None, compact: bool = False) -> str:
                      + (f" (inputs disputed: {', '.join(r.inputs_disputed)})" if r.inputs_disputed else ""))
             L.append(f"  - physics: {rule_text[r.rule].citation}")
         L.append("")
+
+    ments = store.mentions(entity_id)
+    L += ["## What you have been reading (literature watch)", ""]
+    if ments:
+        leads = store.leads(entity_id)
+        read = [m for m in ments if m["read_by"]]
+        L.append(f"{len(ments)} papers that name you (INSPIRE-HEP, since {min(m['date'] or '9' for m in ments)}); "
+                 f"{len(read)} read so far, {sum(1 for m in ments if m['priority'])} about your properties by title. "
+                 "Notes below are leads to verify, not facts; \"word for word\" means the quoted words were found in "
+                 "the abstract.")
+        cl = [l for l in leads if l["kind"] == "claim"]
+        rel = [l for l in leads if l["kind"] == "relation"]
+        lim = 6 if compact else 25
+        def ref(l):
+            return f"arXiv:{l['arxiv']}" if l["arxiv"] else (f"doi:{l['doi']}" if l["doi"] else f"INSPIRE {l['record_id']}")
+        if cl:
+            L += ["", f"### Values and limits reported about you ({len(cl)})", ""]
+            for l in cl[:lim]:
+                d = json.loads(l["detail"])
+                L.append(f"- {'**DIFFERS from your record** · ' if l['differs'] else ''}{d.get('property', '?')} "
+                         f"({d.get('kind', '?')}): \"{d.get('quote', '')[:200]}\" "
+                         f"[{'word for word' if l['verbatim'] else 'QUOTE NOT FOUND, unreliable'}] — {l['title'][:90]} "
+                         f"({l['date']}, {ref(l)})")
+        if rel:
+            L += ["", f"### Relationships reported ({len(rel)})", ""]
+            for l in rel[:lim]:
+                d = json.loads(l["detail"])
+                L.append(f"- {d.get('relation', '?')} {d.get('other', '')} "
+                         f"({'word for word' if l['verbatim'] else 'quote not found'}) — {l['title'][:90]} ({ref(l)})")
+        if not compact:
+            L += ["", "### Latest papers that name you", ""]
+            for m in ments[:10]:
+                L.append(f"- {m['date']} · {m['title'][:120]}" + (f" — {m['relevance']}" if m["relevance"] else ""))
+    else:
+        L.append("- No literature watch has run for you yet.")
+    L.append("")
 
     unk = store.unknowns(entity_id)
     L += ["## What is not known", ""]
