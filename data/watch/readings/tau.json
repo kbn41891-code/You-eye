@@ -1,0 +1,44 @@
+{
+ "3202901": {
+  "claims": [],
+  "read_at": "2026-12-20T04:46:11Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The analysis targets H→aa→μμττ but does not present any tau‑specific measurements or limits."
+ },
+ "3213818": {
+  "claims": [],
+  "read_at": "2026-12-20T04:46:11Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract describes a method for estimating backgrounds from jets misidentified as hadronic tau leptons; no tau property is quantified."
+ },
+ "3223126": {
+  "claims": [],
+  "read_at": "2026-12-20T04:46:11Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The paper focuses on the Adler coefficient in hadronic tau decays; it does not provide any numerical tau property."
+ },
+ "3238560": {
+  "claims": [],
+  "read_at": "2026-12-20T04:46:11Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The study searches for heavy Higgs bosons decaying to τ⁺τ⁻ but does not report any tau‑specific measurements or limits."
+ },
+ "3242351": {
+  "claims": [],
+  "read_at": "2026-12-20T04:46:11Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract mentions tau decays (τ→πν, τ→Kν, τ→π(K)πν) but only in the context of setting indirect limits on lepton‑flavor‑violating neutrinos; no numerical tau property is quoted."
+ },
+ "3243209": {
+  "claims": [],
+  "read_at": "2026-12-20T04:46:11Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The paper discusses hadronically decaying tau leptons in the context of four‑top production and vector‑like lepton searches, but it does not provide any quantitative statements about tau properties."
+ }
+}

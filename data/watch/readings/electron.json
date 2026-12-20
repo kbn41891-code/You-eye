@@ -1,0 +1,107 @@
+{
+ "3242373": {
+  "claims": [],
+  "read_at": "2026-12-20T04:44:07Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "ΔL = –2 (e⁻, e⁺) reactions on nuclear targets",
+    "quote": "total cross sections of ΔL = –2 (e⁻, e⁺) reactions on nuclear targets",
+    "relation": "process"
+   }
+  ],
+  "relevance": "Proposes lepton double charge exchange reactions as a probe for lepton number violating electron scattering."
+ },
+ "3242422": {
+  "claims": [],
+  "read_at": "2026-12-20T04:44:07Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "quark–antiquark spin",
+    "quote": "a transverse spin correlation changes sign at Q⁴+M⁴=4εQ²M²",
+    "relation": "correlation"
+   }
+  ],
+  "relevance": "Identifies a universal node in quark–antiquark spin correlations in deep‑inelastic scattering."
+ },
+ "3242453": {
+  "claims": [],
+  "read_at": "2026-12-20T04:44:07Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "dispersion and scattering of radio waves",
+    "quote": "Free electrons in the Milky Way impart dispersion and scattering on radio waves traversing the Galaxy",
+    "relation": "affects"
+   }
+  ],
+  "relevance": "Uses fast radio burst scattering to test a Galactic electron density model."
+ },
+ "3242509": {
+  "claims": [
+   {
+    "kind": "calculation",
+    "property": "gyromagnetic factor",
+    "quote": "the gyromagnetic factor is two",
+    "uncertainty": "",
+    "unit": "",
+    "value": "two"
+   }
+  ],
+  "read_at": "2026-12-20T04:44:07Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "virtual photon",
+    "quote": "A virtual photon acts within the four states only through its monopole and dipole parts",
+    "relation": "coupling"
+   }
+  ],
+  "relevance": "Presents a theoretical model where the electron is a rotational mode and discusses its coupling to photons."
+ },
+ "3243303": {
+  "claims": [
+   {
+    "kind": "prediction",
+    "property": "electron mass at recombination",
+    "quote": "the joint fit gives an electron mass at recombination above its present laboratory value",
+    "uncertainty": "",
+    "unit": "",
+    "value": "above its present laboratory value"
+   }
+  ],
+  "read_at": "2026-12-20T04:44:07Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "sound horizon",
+    "quote": "A larger electron mass shortens the sound horizon",
+    "relation": "effect on"
+   }
+  ],
+  "relevance": "Considers a larger electron mass at recombination as a solution to cosmological tensions."
+ },
+ "3244574": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "electron momentum",
+    "quote": "transverse momenta of up to 152 times the free-space photon momentum",
+    "uncertainty": "",
+    "unit": "times the free-space photon momentum",
+    "value": "152"
+   }
+  ],
+  "read_at": "2026-12-20T04:44:07Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "plasmonic near fields of a silver nanowire",
+    "quote": "coupling 10 keV electron pulses ... to the optically driven near field of a silver nanowire",
+    "relation": "interaction"
+   }
+  ],
+  "relevance": "Describes how free electrons are scattered by plasmonic near fields in an ultrafast scanning electron microscope."
+ }
+}

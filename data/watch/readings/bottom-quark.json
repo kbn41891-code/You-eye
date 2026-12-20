@@ -1,0 +1,65 @@
+{
+ "3171500": {
+  "claims": [],
+  "read_at": "2026-12-20T04:42:45Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "μ+μ−→b b¯",
+    "quote": "μ+μ−→b b¯",
+    "relation": "produced in scattering"
+   }
+  ],
+  "relevance": "Discusses sensitivity to electroweak dipole moments of the bottom quark, but no numerical values are given."
+ },
+ "3188932": {
+  "claims": [],
+  "read_at": "2026-12-20T04:42:45Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Mentions bottom‑quark hadronisation only in a general sense, no numerical statements."
+ },
+ "3197003": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "bottom-quark mass (b-QUARK MASS)",
+    "quote": "m_b(m_H) = 2.38 ^{+0.24}_{-0.21}\text { GeV}",
+    "uncertainty": "+0.24_{-0.21}",
+    "unit": "GeV",
+    "value": "2.38"
+   }
+  ],
+  "read_at": "2026-12-20T04:42:45Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Provides a measurement of the running bottom‑quark mass at the Higgs scale."
+ },
+ "3229855": {
+  "claims": [],
+  "read_at": "2026-12-20T04:42:45Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Discusses the bottom quark mass only in the context of realistic mass hierarchies, not giving a numerical value."
+ },
+ "3230948": {
+  "claims": [],
+  "read_at": "2026-12-20T04:42:45Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No mention of the bottom quark itself, only of top–bottom final states."
+ },
+ "3232858": {
+  "claims": [],
+  "read_at": "2026-12-20T04:42:45Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "Higgs boson",
+    "quote": "H→b+χcJ+b¯",
+    "relation": "decay product"
+   }
+  ],
+  "relevance": "Mentions the bottom quark only as a decay product in the process H→b χcJ b̄."
+ }
+}

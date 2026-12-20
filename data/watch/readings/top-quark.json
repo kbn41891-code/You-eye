@@ -82,5 +82,83 @@
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "Projects sensitivity to t̄tHH production; no numerical values for top‑quark properties are quoted."
+ },
+ "3234663": {
+  "claims": [],
+  "read_at": "2026-12-20T04:43:26Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "γγ\\to t\\bar t",
+    "quote": "γγ\\to t\\bar t",
+    "relation": "top‑quark pair production"
+   }
+  ],
+  "relevance": "Investigates heavy‑Higgs effects on t\\bar{t} production at polarized photon colliders, noting modifications to spin‑correlation coefficients and entanglement observables, but provides no numerical values for top‑quark properties."
+ },
+ "3235735": {
+  "claims": [],
+  "read_at": "2026-12-20T04:43:26Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "lepton–b‑jet invariant mass m_{\\ell b}",
+    "quote": "lepton-\\,b-jet invariant mass m_{\\ell b}",
+    "relation": "top‑quark mass extraction"
+   }
+  ],
+  "relevance": "Studies the impact of colour reconnection on the extracted top‑quark mass from lepton–b‑jet invariant mass, noting mass shifts of order GeV, but does not report a new top‑quark mass measurement."
+ },
+ "3241129": {
+  "claims": [],
+  "read_at": "2026-12-20T04:43:26Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "additional jet",
+    "quote": "top‑quark decay with the emission of an additional jet",
+    "relation": "top‑quark decay with jet emission"
+   }
+  ],
+  "relevance": "Computes two‑loop helicity amplitudes for top‑quark decay with an additional jet, providing ingredients for NNLO QCD description of t\\bar{t}j production; no numerical values for top‑quark properties are given."
+ },
+ "3243191": {
+  "claims": [],
+  "read_at": "2026-12-20T04:43:26Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "W^+ + X_b",
+    "quote": "t(\\uparrow)\\to W^+ + X_b",
+    "relation": "top‑quark decay"
+   }
+  ],
+  "relevance": "Provides NNLO QCD corrections to polarized top‑quark decay distributions and notes that finite‑bottom‑mass effects modify the total width only at the per‑mille level."
+ },
+ "3243209": {
+  "claims": [],
+  "read_at": "2026-12-20T04:43:26Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "four top quarks",
+    "quote": "production cross section of four top quarks",
+    "relation": "production of four top quarks"
+   }
+  ],
+  "relevance": "Measures the production cross section of four top quarks and sets a lower limit on vector‑like lepton mass, but gives no numerical values for top‑quark properties."
+ },
+ "3244735": {
+  "claims": [],
+  "read_at": "2026-12-20T04:43:26Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "three top quarks",
+    "quote": "production of three top quarks",
+    "relation": "production of three top quarks"
+   }
+  ],
+  "relevance": "Sets an upper limit on the triple‑top production cross section, with no numerical statements about top‑quark properties."
  }
 }
