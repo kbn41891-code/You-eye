@@ -18,7 +18,7 @@ a week). That is roughly twice the capacity of 2026-12-19.
 | | **Foundation complete** | | **Late January 2027** |
 | 3 | Molecules | When needed (D7). The first real decomposition examples pull in the first few hundred to few thousand | From February |
 | 4 | Materials, minerals | When needed | From March |
-| 5 | Proteins, DNA, cells | When needed, linked to catalogues (UniProt, PDB). They cannot be computed from their molecules; no one can do that yet | From April |
+| 5 | Proteins, DNA, cells | When needed. Each one is fully broken down into its molecules and linked to them. Its properties come from measurement (UniProt, PDB and other catalogues), with calculation from below wherever it can be done, labelled Simulated or Predicted (spec X). A full calculation from below is beyond today's computers and science; narrowing that gap is part of the discovery work (spec XI items 30–32) | From April |
 | 6 | Organs, organisms, species | When needed, from catalogues (NCBI taxonomy and others) | From spring |
 | 7 | Planets, stars, galaxies | When needed, from catalogues (NASA, SIMBAD, Gaia). Possible any time after elements | From spring |
 | — | Non-physical things: concepts, mathematics, software, processes (spec II) | Needs its own design: what "made of" means for an idea | Summer 2027 |
