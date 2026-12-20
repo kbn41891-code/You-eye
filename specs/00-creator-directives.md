@@ -89,6 +89,21 @@ Members as of 2026-12-19 (free tiers, chosen by a planted-error review test, all
 | Qwen3.8-27B | Backup reviewer | Groq free tier |
 | Manus | Joins as a full member when its plan renews | Manus |
 
+Added 2026-12-20 at the creator's request ("set up the Kaggle reviewers and any others that would be
+useful ... to speed it up"). All are free; none can charge money:
+
+| Member | Role | Service |
+|---|---|---|
+| GPT-OSS-20B | Reviewer (its own daily quota, separate from GPT-OSS-120B) | Groq free tier |
+| Nemotron-3.5-Super | Reviewer (stands in while Nemotron-3-Ultra is down at its provider) | OpenRouter free tier |
+| GLM-5.3, Gemma-4-31B | Reviewers when their free providers are not rate-limited | OpenRouter free tier |
+| Phi-4-reasoning | Batch reviewer on Kaggle's GPU (`team/kaggle.py`) | Kaggle free GPU, about 30 h a week |
+| Mistral-Small-3.1-24B | Batch reviewer on Kaggle's GPU | Kaggle free GPU |
+
+Kaggle jobs are refused automatically if Kaggle's paid "pay to scale" option is ever on, or if the
+week's free GPU hours are short. The OpenRouter key has a $0 limit, so it cannot spend.
+Mistral's and Hugging Face's own APIs are locked (they need a subscription or new credits).
+
 ## D6. Credits go to Betterment
 
 Other projects that use the same AI services are on hold so their free allowances are

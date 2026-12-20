@@ -18,20 +18,21 @@ Keep it under 500 words.
 CARD:
 """
 
-d = pathlib.Path(sys.argv[1]); member = sys.argv[2]
-out = d / member; out.mkdir(parents=True, exist_ok=True)
-tpm = MEMBERS[member]["tokens_per_minute"]
-for path in sys.argv[3:]:
-    p = pathlib.Path(path); f = out / p.name
-    if f.exists():
-        continue
-    r = ask(member, PROMPT + p.read_text(), max_tokens=900 if "qwen" in member else 2000)  # Groq caps Qwen at 1,000 output tokens/minute
-    with open(out / "calls.jsonl", "a") as log:
-        log.write(json.dumps({"card": p.name, "time": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                              "usage": r["usage"], "error": r["error"], "cut_off": r["cut_off"]}) + "\n")
-    if r["text"] is None:
-        print(p.name, "FAILED", r["error"], flush=True); break
-    f.write_text(f"<!-- {member} review of {p.name}{' (CUT OFF)' if r['cut_off'] else ''} -->\n" + r["text"].strip() + "\n")
-    print(p.name, "reviewed", flush=True)
-    if tpm:
-        time.sleep(35)
+if __name__ == "__main__":
+    d = pathlib.Path(sys.argv[1]); member = sys.argv[2]
+    out = d / member; out.mkdir(parents=True, exist_ok=True)
+    tpm = MEMBERS[member]["tokens_per_minute"]
+    for path in sys.argv[3:]:
+        p = pathlib.Path(path); f = out / p.name
+        if f.exists():
+            continue
+        r = ask(member, PROMPT + p.read_text(), max_tokens=MEMBERS[member].get("review_max_tokens", 2000))
+        with open(out / "calls.jsonl", "a") as log:
+            log.write(json.dumps({"card": p.name, "time": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                                  "usage": r["usage"], "error": r["error"], "cut_off": r["cut_off"]}) + "\n")
+        if r["text"] is None:
+            print(p.name, "FAILED", r["error"], flush=True); break
+        f.write_text(f"<!-- {member} review of {p.name}{' (CUT OFF)' if r['cut_off'] else ''} -->\n" + r["text"].strip() + "\n")
+        print(p.name, "reviewed", flush=True)
+        if tpm:
+            time.sleep(35)

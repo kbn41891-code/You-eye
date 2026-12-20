@@ -2,7 +2,7 @@
 
   python3 -m betterment build      rebuild the store from saved source data (data/), run every
                                    check, and write every entity's intelligence card (atlas/)
-  python3 -m betterment card ID    print one entity's card
+  python3 -m betterment card ID [--compact]    print one entity's card (compact: for small-input reviewers)
   python3 -m betterment check      run every neighbour check and print the failures
 """
 from __future__ import annotations
@@ -79,7 +79,7 @@ def main(argv: list[str]) -> int:
         return build()
     s = Store(DB)
     if argv[0] == "card":
-        print(card(s, argv[1]))
+        print(card(s, argv[1], compact="--compact" in argv[2:]))
         return 0
     if argv[0] == "check":
         res = run_all(s)
