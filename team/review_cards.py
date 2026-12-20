@@ -25,7 +25,7 @@ for path in sys.argv[3:]:
     p = pathlib.Path(path); f = out / p.name
     if f.exists():
         continue
-    r = ask(member, PROMPT + p.read_text(), max_tokens=2000)
+    r = ask(member, PROMPT + p.read_text(), max_tokens=900 if "qwen" in member else 2000)  # Groq caps Qwen at 1,000 output tokens/minute
     with open(out / "calls.jsonl", "a") as log:
         log.write(json.dumps({"card": p.name, "time": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                               "usage": r["usage"], "error": r["error"], "cut_off": r["cut_off"]}) + "\n")
