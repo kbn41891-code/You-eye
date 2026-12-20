@@ -34,8 +34,13 @@ are now Betterment's alone.
 1. **Reviewer requests, at Layer 3 (molecules).** Two free Groq reviewers give about 200
    reviews a day. That covers Layers 1 and 2 in a few weeks, but only thousands of molecules,
    not millions. Code checks still run on everything; only the AI review is sampled.
-2. **Storage, also at Layer 3.** Up to roughly a million molecules fits in the repository's
-   saved data; beyond that the store needs a real database host.
+2. **Storage, only if molecules are pre-built.** The specification (XVII-22, XIII) asks for
+   on-demand decomposition, selective composition, caching and sparse storage, and it never asks
+   for anything to run full-time. Each entity's knowledge is still kept permanently once built
+   (persistent memory, history and sources: III, IX). Built on demand, molecules stay small: about
+   10 KB each, so 100,000 molecules is about 1 GB. Only pre-building all 100+ million PubChem
+   compounds would need a large drive (roughly 1 TB). Added 2026-12-20 after the creator pointed
+   this out; the creator decides which way Layer 3 goes.
 3. **Claude usage, from Layer 3 onward.** Each layer so far takes one or two long build
    sessions. Whether the plan's limit is reached depends on how fast we push.
 4. **Above molecules, everything is on demand.** Entities are created when something needs
