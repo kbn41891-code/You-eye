@@ -16,8 +16,12 @@ from .status import DISPUTED, fact_status, parse, sigma, agree
 # ---- jobs ------------------------------------------------------------------
 # What an entity of each category must have on record. A missing item is a gap, never hidden.
 JOBS = {
-    "quark": ["electric_charge", "spin", "mass"],
-    "antiquark": ["electric_charge", "spin", "mass"],
+    # Quarks also carry their additive quantum numbers (PDG Quark Model review, Table 15.1; added after the
+    # 2026-12-20 team review). Lepton numbers, weak isospin and colour join the jobs once their sources are in.
+    "quark": ["electric_charge", "spin", "mass", "baryon_number", "isospin_z", "strangeness", "charm",
+              "bottomness", "topness"],
+    "antiquark": ["electric_charge", "spin", "mass", "baryon_number", "isospin_z", "strangeness", "charm",
+                  "bottomness", "topness"],
     "lepton": ["electric_charge", "spin", "mass"],
     "antilepton": ["electric_charge", "spin", "mass"],
     "gauge boson": ["electric_charge", "spin", "mass"],
@@ -79,6 +83,34 @@ def known_properties(store, entity_id):
     known (team review, 2026-12-20: neutrino mass looked "on record" from an unreferenced Wikidata value)."""
     from .status import fact_status, UNKNOWN
     return {f.property for f in fact_status(store.observations(entity_id)) if f.status != UNKNOWN}
+
+
+@rule("gell-mann-nishijima",
+      "A quark's charge equals its isospin component plus half the sum of its baryon number and flavours: "
+      "Q = Iz + (B + S + C + B' + T)/2.",
+      "Particle Data Group, Review of Particle Physics 2026, 'Quark Model' review, equation (15.1) "
+      "(generalised Gell-Mann-Nishijima formula; M. Gell-Mann, Nuovo Cim. 4 (1956) 848; T. Nakano and "
+      "K. Nishijima, Prog. Theor. Phys. 10 (1953) 581).",
+      "every quark and antiquark with these quantum numbers on record")
+def gell_mann_nishijima(store):
+    out = []
+    parts = ("isospin_z", "baryon_number", "strangeness", "charm", "bottomness", "topness")
+    for e in store.entities():
+        if e["category"] not in ("quark", "antiquark"):
+            continue
+        q = value(store, e["id"], "electric_charge")
+        vals = {p: value(store, e["id"], p) for p in parts}
+        if q is None or any(v is None for v in vals.values()):
+            missing = [p for p, v in vals.items() if v is None] + ([] if q else ["electric_charge"])
+            out.append(Result("gell-mann-nishijima", [e["id"]], None, f"missing {missing}"))
+            continue
+        f = {p: _frac(v) for p, v in vals.items()}
+        rhs = f["isospin_z"] + (f["baryon_number"] + f["strangeness"] + f["charm"] + f["bottomness"]
+                                + f["topness"]) / 2
+        ok = rhs == _frac(q)
+        out.append(Result("gell-mann-nishijima", [e["id"]], ok,
+                          f"Iz + (B+S+C+B'+T)/2 = {rhs}, charge {q.value}"))
+    return out
 
 
 @rule("job-complete",

@@ -215,3 +215,12 @@ def test_layer0_fixes_from_team_review(layer0_store):
     # CPT cannot pass when the masses cannot be compared.
     cpt = [r for r in run_all(s) if r.rule == "cpt-conjugates" and "bt:particle/electron-neutrino" in r.entities][0]
     assert cpt.passed is None
+
+
+def test_quark_quantum_numbers_satisfy_gell_mann_nishijima(layer0_store):
+    """PDG Quark Model review, Table 15.1 and eq. (15.1): every quark and antiquark's numbers add up to its charge."""
+    s, _ = layer0_store
+    res = [r for r in run_all(s) if r.rule == "gell-mann-nishijima"]
+    assert len(res) == 12 and all(r.passed is True for r in res)
+    b = [f for f in fact_status(s.observations("bt:particle/bottom-antiquark", "bottomness"))][0]
+    assert b.value == "1"   # antiquarks carry the opposite sign

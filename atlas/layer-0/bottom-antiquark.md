@@ -15,7 +15,7 @@ You are the intelligence of **bottom antiquark**. You are responsible for knowin
 
 ## Job
 
-Required on record for a antiquark: electric_charge, spin, mass
+Required on record for a antiquark: electric_charge, spin, mass, baryon_number, isospin_z, strangeness, charm, bottomness, topness
 Nothing missing.
 
 ## Properties
@@ -26,20 +26,30 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
+| baryon_number | — | -1/3 | **Single source** (Observed) | PDG |  |
+| bottomness | — | 1 | **Single source** (Observed) | PDG |  |
+| charm | — | 0 | **Single source** (Observed) | PDG |  |
 | electric_charge | — | 1/3 e | **Single source** (Observed) | PDG |  |
 | intrinsic_parity | — | -1 | **Single source** (Observed) | PDG |  |
 | isospin | — | 0 | **Single source** (Observed) | PDG |  |
+| isospin_z | — | 0 | **Single source** (Observed) | PDG |  |
 | mass | b-QUARK MASS | 4186 ± 6 MeV | **Verified** (Established) | experiment:BaBar, experiment:Belle, experiment:CLEO, experiment:DELPHI, experiment:H1, experiment:ZEUS, paper:BAZAVOV 2018 , paper:BERNARDONI 2014  (+11 more) |  |
 | mass(b)/mass(s) MASS RATIO | — | 53.88 ± 0.12 | **Partly verified** (Observed) | paper:BAZAVOV 2018 , paper:CHAKRABORTY 2015  |  |
 | spin | — | 1/2 hbar | **Single source** (Observed) | PDG |  |
+| strangeness | — | 0 | **Single source** (Observed) | PDG |  |
+| topness | — | 0 | **Single source** (Observed) | PDG |  |
 
 Not counted (mass, unspecified mass definition (Wikidata)): 4180 from wikidata. Copies of a source that is read directly.
 
 ## Sources behind each value
 
+- baryon_number: -1/3  — Particle Data Group, Review of Particle Physics 2026, review 15 'Quark Model' (revised 1 June 2026), section 15.2 and Table 15.1, Quark Model review, section 15.2; roots: PDG
+- bottomness: 1  — Particle Data Group, Review of Particle Physics 2026, review 15 'Quark Model' (revised 1 June 2026), section 15.2 and Table 15.1, Quark Model review, Table 15.1; roots: PDG
+- charm: 0  — Particle Data Group, Review of Particle Physics 2026, review 15 'Quark Model' (revised 1 June 2026), section 15.2 and Table 15.1, Quark Model review, Table 15.1; roots: PDG
 - electric_charge: 1/3 e — Particle Data Group, 2026, Q005/2026 charge; roots: PDG
 - intrinsic_parity: -1  — Particle Data Group, 2026, Q005/2026 quantum_P; roots: PDG
 - isospin: 0  — Particle Data Group, 2026, Q005/2026 quantum_I; roots: PDG
+- isospin_z: 0  — Particle Data Group, Review of Particle Physics 2026, review 15 'Quark Model' (revised 1 June 2026), section 15.2 and Table 15.1, Quark Model review, Table 15.1; roots: PDG
 - mass: 4192.3 MeV — Particle Data Group, 2026, Q005M/2026 measurement LATT COLQUHOUN 2026  doi:10.1103/hvsx-nk6m; roots: paper:COLQUHOUN 2026 
 - mass: 4202 MeV — Particle Data Group, 2026, Q005M/2026 measurement LATT HATTON 2021  doi:10.1103/PhysRevD.103.114508; roots: paper:HATTON 2021 
 - mass: 4195 MeV — Particle Data Group, 2026, Q005M/2026 measurement LATT BAZAVOV 2018  doi:10.1103/PhysRevD.98.054517; roots: paper:BAZAVOV 2018 
@@ -63,6 +73,8 @@ Not counted (mass, unspecified mass definition (Wikidata)): 4180 from wikidata. 
 - mass(b)/mass(s) MASS RATIO: 52.55  — Particle Data Group, 2026, Q005A00/2026 measurement LATT CHAKRABORTY 2015  doi:10.1103/PhysRevD.91.054508; roots: paper:CHAKRABORTY 2015 
 - mass(b)/mass(s) MASS RATIO: 53.87683811928053  — Particle Data Group, 2026, Q005A00/2026 OUR AVERAGE 53.88+-0.12 (entry shared by particle and antiparticle); roots: paper:BAZAVOV 2018 , paper:CHAKRABORTY 2015 
 - spin: 1/2 hbar — Particle Data Group, 2026, Q005/2026 J; roots: PDG
+- strangeness: 0  — Particle Data Group, Review of Particle Physics 2026, review 15 'Quark Model' (revised 1 June 2026), section 15.2 and Table 15.1, Quark Model review, Table 15.1; roots: PDG
+- topness: 0  — Particle Data Group, Review of Particle Physics 2026, review 15 'Quark Model' (revised 1 June 2026), section 15.2 and Table 15.1, Quark Model review, Table 15.1; roots: PDG
 - (+41 superseded or non-counting values that agree, kept in the store)
 
 ## Relationships
@@ -71,6 +83,8 @@ Not counted (mass, unspecified mass definition (Wikidata)): 4180 from wikidata. 
 
 ## Checks you must satisfy (re-run from scratch)
 
+- **PASS** `gell-mann-nishijima` — A quark's charge equals its isospin component plus half the sum of its baryon number and flavours: Q = Iz + (B + S + C + B' + T)/2. → Iz + (B+S+C+B'+T)/2 = 1/3, charge 1/3
+  - physics: Particle Data Group, Review of Particle Physics 2026, 'Quark Model' review, equation (15.1) (generalised Gell-Mann-Nishijima formula; M. Gell-Mann, Nuovo Cim. 4 (1956) 848; T. Nakano and K. Nishijima, Prog. Theor. Phys. 10 (1953) 581).
 - **PASS** `job-complete` — Every entity has each property its category's job requires (a value, or a recorded bound plus an unknown). → all required properties on record
   - physics: Creator directive D4 (specs/00-creator-directives.md); spec III-3, XVII-12.
 - **PASS** `cpt-conjugates` — A particle and its antiparticle have opposite electric charge, equal spin and equal mass. → opposite charge, equal spin, equal mass
@@ -112,7 +126,7 @@ Not counted (mass, unspecified mass definition (Wikidata)): 4180 from wikidata. 
 
 ## How you were built
 
-71 recorded steps. First: 2026-12-20T15:20:13Z by layer0-builder.
+77 recorded steps. First: 2026-12-20T15:35:34Z by layer0-builder.
 
-- layer0-builder: 70 steps
+- layer0-builder: 76 steps
 - watch: 1 steps

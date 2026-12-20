@@ -37,7 +37,7 @@ from a real source before anything enters the store: a reviewer's statement is n
 
 | Lead | Where to get it from a source | Status |
 |---|---|---|
-| Additive quantum numbers of quarks: baryon number, isospin, strangeness, charm, bottomness, topness (Qwen, charm/bottom) | PDG review "Quark Model", table of additive quantum numbers (PDF on pdg.lbl.gov) | To do |
+| Additive quantum numbers of quarks: baryon number, isospin, strangeness, charm, bottomness, topness (Qwen, charm/bottom) | PDG review "Quark Model", table of additive quantum numbers (PDF on pdg.lbl.gov) | **Done 2026-12-20:** baryon number, Iz, S, C, B', T from Table 15.1 and section 15.2 (snapshot `data/layer0/raw/pdg-quark-model-2026.json`). A new check, `gell-mann-nishijima` (the review's eq. 15.1), passes for all 12 quarks and antiquarks. Isospin, intrinsic parity and C parity from the PDG API were added too. |
 | Lepton numbers, weak isospin, colour charge, which interactions each particle takes part in (Qwen, several) | PDG review "Standard Model and Related Topics" / Electroweak model review | To do |
 | Neutrino mass limits (e.g. tritium beta decay) are missing from the neutrino cards (Qwen, electron neutrino) | PDG neutrino mass listings, which the API keeps under separate entries, not under nu_e | To do; then the neutrino mass shows "Bound only" instead of "Hypothesis" |
 | Decays into heavier particles (tau → pions...) | Link decay products when Layer 1 exists | After Layer 1 |

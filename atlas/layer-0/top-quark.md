@@ -15,7 +15,7 @@ You are the intelligence of **top quark**. You are responsible for knowing every
 
 ## Job
 
-Required on record for a quark: electric_charge, spin, mass
+Required on record for a quark: electric_charge, spin, mass, baryon_number, isospin_z, strangeness, charm, bottomness, topness
 Nothing missing.
 
 ## Properties
@@ -31,15 +31,21 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 | F_0 | — | 0.693 ± 0.013 | **Verified** (Established) | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
 | F_{V+A} | — | < 2.9E-01 | **Bound only** (Unknown) | — | upper limit: 2.9E-01  (pdg-2026); not counted, differs: -0.06 (pdg-2026; PDG note: Based on 700 pb**-1 of data at sqrt(s) = 1.96 TeV.) |
 | Mixing Angle of CP-even and CP-odd t-Quark Yukawa Couplings | — | 11 ± 73 degrees | **Single source** (Observed) | experiment:ATLAS |  |
+| baryon_number | — | 1/3 | **Single source** (Observed) | PDG |  |
+| bottomness | — | 0 | **Single source** (Observed) | PDG |  |
+| charm | — | 0 | **Single source** (Observed) | PDG |  |
 | electric_charge | — | 2/3 e | **Partly verified** (Observed) | PDG, experiment:ATLAS |  |
 | intrinsic_parity | — | 1 | **Single source** (Observed) | PDG |  |
 | isospin | — | 0 | **Single source** (Observed) | PDG |  |
+| isospin_z | — | 0 | **Single source** (Observed) | PDG |  |
 | mass | t-Quark Mass (Direct Measurements) | 172604 ± 270 MeV | **Verified** (Established) | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0, paper:BHAT 1998B |  |
 | mass | t-Quark Mass from Cross-Section Measurements | 162500 ± 2100 MeV | **Single source** (Observed) | experiment:D0 |  |
 | mass | t-Quark Pole Mass from Cross-Section Measurements | 172054 ± 610 MeV | **Verified** (Established) | experiment:ATLAS, experiment:CMS, experiment:D0 |  |
 | mass(t) - mass(tbar) | — | -0.15 ± 0.2 GeV | **Verified** (Established) | experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0 |  |
 | spin | — | 1/2 hbar | **Single source** (Observed) | PDG |  |
+| strangeness | — | 0 | **Single source** (Observed) | PDG |  |
 | t W Z Production Cross Section in p p Collisions at sqrt(s) = 13 TeV | — | 354 ± 110 fb | **Single source** (Observed) | experiment:CMS | EXCLUDED BY COMPILER, UNDER INVESTIGATION: 1140.0 (experiment:CMS); PDG's note: HAYRAPETYAN 2025S based on 138 fb**-1 of data. Events with 3 or more leptons are used. It is about 2sigma larger than the NLO SM prediction. |
+| topness | — | 1 | **Single source** (Observed) | PDG |  |
 | width | t-quark DECAY WIDTH | 1424 ± 190 MeV | **Verified** (Established) | experiment:ATLAS, experiment:CMS, experiment:D0 |  |
 | |f(LV)V(tb)| | — | 0.999 ± 0.017 | **Partly verified** (Observed) | experiment:ATLAS, experiment:CMS |  |
 
@@ -79,6 +85,9 @@ Not counted (mass, unspecified mass definition (Wikidata)): 172570 from wikidata
 - F_0: 0.6925052486716334  — Particle Data Group, 2026, Q007TV0/2026 OUR AVERAGE 0.693+-0.013 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0
 - Mixing Angle of CP-even and CP-odd t-Quark Yukawa Couplings: 11.0 degrees — Particle Data Group, 2026, Q007MAH/2026 measurement ATLS AAD 2024J doi:10.1016/j.physletb.2024.138469; roots: experiment:ATLAS
 - Mixing Angle of CP-even and CP-odd t-Quark Yukawa Couplings: 11.0 degrees — Particle Data Group, 2026, Q007MAH/2026 OUR AVERAGE 10+50-70 (entry shared by particle and antiparticle); roots: experiment:ATLAS
+- baryon_number: 1/3  — Particle Data Group, Review of Particle Physics 2026, review 15 'Quark Model' (revised 1 June 2026), section 15.2 and Table 15.1, Quark Model review, section 15.2; roots: PDG
+- bottomness: 0  — Particle Data Group, Review of Particle Physics 2026, review 15 'Quark Model' (revised 1 June 2026), section 15.2 and Table 15.1, Quark Model review, Table 15.1; roots: PDG
+- charm: 0  — Particle Data Group, Review of Particle Physics 2026, review 15 'Quark Model' (revised 1 June 2026), section 15.2 and Table 15.1, Quark Model review, Table 15.1; roots: PDG
 - decay: t --> e nu_e b: 0.111  — Particle Data Group, 2026, Q007.9/2026 OUR AVERAGE 11.10+-0.30 (entry shared by particle and antiparticle); roots: PDG
 - decay: t --> mu nu_mu b: 0.114  — Particle Data Group, 2026, Q007.10/2026 OUR AVERAGE 11.40+-0.20 (entry shared by particle and antiparticle); roots: PDG
 - decay: t --> q qbar b: 0.665  — Particle Data Group, 2026, Q007.11/2026 OUR AVERAGE 66.5+-1.4 (entry shared by particle and antiparticle); roots: PDG
@@ -88,6 +97,7 @@ Not counted (mass, unspecified mass definition (Wikidata)): 172570 from wikidata
 - electric_charge: 0.64 e — Particle Data Group, 2026, Q007TQ/2026 OUR AVERAGE 0.64+-0.08 (entry shared by particle and antiparticle); roots: experiment:ATLAS
 - intrinsic_parity: 1  — Particle Data Group, 2026, Q007/2026 quantum_P; roots: PDG
 - isospin: 0  — Particle Data Group, 2026, Q007/2026 quantum_I; roots: PDG
+- isospin_z: 0  — Particle Data Group, Review of Particle Physics 2026, review 15 'Quark Model' (revised 1 June 2026), section 15.2 and Table 15.1, Quark Model review, Table 15.1; roots: PDG
 - mass: 172950 MeV — Particle Data Group, 2026, Q007TP/2026 measurement ATLS AAD 2025H doi:10.1016/j.physletb.2025.139608; roots: experiment:ATLAS
 - mass: 171770 MeV — Particle Data Group, 2026, Q007TP/2026 measurement CMS TUMASYAN 2023BB doi:10.1140/epjc/s10052-023-12050-4; roots: experiment:CMS
 - mass: 173060 MeV — Particle Data Group, 2026, Q007TP/2026 measurement CMS TUMASYAN 2023Z doi:10.1140/epjc/s10052-023-11587-8; roots: experiment:CMS
@@ -108,8 +118,10 @@ Not counted (mass, unspecified mass definition (Wikidata)): 172570 from wikidata
 - mass(t) - mass(tbar): 0.8 GeV — Particle Data Group, 2026, Q007CPT/2026 measurement D0 ABAZOV 2011T doi:10.1103/PhysRevD.84.052005; roots: experiment:D0
 - mass(t) - mass(tbar): -0.145581792598028 GeV — Particle Data Group, 2026, Q007CPT/2026 OUR AVERAGE -0.15+-0.20 (entry shared by particle and antiparticle); roots: experiment:ATLAS, experiment:CDF, experiment:CMS, experiment:D0
 - spin: 1/2 hbar — Particle Data Group, 2026, Q007/2026 J; roots: PDG
+- strangeness: 0  — Particle Data Group, Review of Particle Physics 2026, review 15 'Quark Model' (revised 1 June 2026), section 15.2 and Table 15.1, Quark Model review, Table 15.1; roots: PDG
 - t W Z Production Cross Section in p p Collisions at sqrt(s) = 13 TeV: 1140.0 fb — Particle Data Group, 2026, Q007A08/2026 measurement CMS HAYRAPETYAN 2025S doi:10.1007/JHEP02(2025)177 (not in PDG's average) — PDG note: HAYRAPETYAN 2025S based on 138 fb**-1 of data. Events with 3 or more leptons are used. It is about 2sigma larger than the NLO SM prediction.; roots: experiment:CMS
 - t W Z Production Cross Section in p p Collisions at sqrt(s) = 13 TeV: 354.0 fb — Particle Data Group, 2026, Q007A08/2026 OUR AVERAGE 350+-110 (entry shared by particle and antiparticle); roots: experiment:CMS
+- topness: 1  — Particle Data Group, Review of Particle Physics 2026, review 15 'Quark Model' (revised 1 June 2026), section 15.2 and Table 15.1, Quark Model review, Table 15.1; roots: PDG
 - width: 1760 MeV — Particle Data Group, 2026, Q007W/2026 measurement ATLS AABOUD 2018AZ doi:10.1140/epjc/s10052-018-5595-5; roots: experiment:ATLAS
 - width: 1360 MeV — Particle Data Group, 2026, Q007W/2026 measurement CMS KHACHATRYAN 2014E doi:10.1016/j.physletb.2014.06.076; roots: experiment:CMS
 - width: 2000 MeV — Particle Data Group, 2026, Q007W/2026 measurement D0 ABAZOV 2012T doi:10.1103/PhysRevD.85.091104; roots: experiment:D0
@@ -127,6 +139,8 @@ Not counted (mass, unspecified mass definition (Wikidata)): 172570 from wikidata
 
 ## Checks you must satisfy (re-run from scratch)
 
+- **PASS** `gell-mann-nishijima` — A quark's charge equals its isospin component plus half the sum of its baryon number and flavours: Q = Iz + (B + S + C + B' + T)/2. → Iz + (B+S+C+B'+T)/2 = 2/3, charge 2/3
+  - physics: Particle Data Group, Review of Particle Physics 2026, 'Quark Model' review, equation (15.1) (generalised Gell-Mann-Nishijima formula; M. Gell-Mann, Nuovo Cim. 4 (1956) 848; T. Nakano and K. Nishijima, Prog. Theor. Phys. 10 (1953) 581).
 - **PASS** `job-complete` — Every entity has each property its category's job requires (a value, or a recorded bound plus an unknown). → all required properties on record
   - physics: Creator directive D4 (specs/00-creator-directives.md); spec III-3, XVII-12.
 - **PASS** `cpt-conjugates` — A particle and its antiparticle have opposite electric charge, equal spin and equal mass. → opposite charge, equal spin, equal mass
@@ -169,7 +183,7 @@ Not counted (mass, unspecified mass definition (Wikidata)): 172570 from wikidata
 
 ## How you were built
 
-200 recorded steps. First: 2026-12-20T15:20:13Z by layer0-builder.
+206 recorded steps. First: 2026-12-20T15:35:34Z by layer0-builder.
 
-- layer0-builder: 199 steps
+- layer0-builder: 205 steps
 - watch: 1 steps

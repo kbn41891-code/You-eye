@@ -52,6 +52,24 @@ WRONG | <BASE id> | <what the source actually says>
 """
 
 
+SPEC_PART = """You are a member of the Betterment build team, doing round 2 of the requirement checklists.
+Check the BASE checklist against the SOURCE TEXT below (one part of the plan). List every requirement, rule,
+principle, mechanism or obligation in the SOURCE TEXT that NO BASE item covers, even partly, and any BASE item
+that misstates it. Cite the section or item number. Report only real omissions, not wording differences.
+
+Reply with lines only, in exactly these forms (no other text):
+MISSING | <section or item> | <the requirement, complete and exact>
+WRONG | <BASE id> | <what the source actually says>
+If nothing is missing, reply: NONE
+
+=== BASE ===
+{base}
+
+=== SOURCE TEXT ({label}) ===
+{text}
+"""
+
+
 def items(member):
     """A member's round 1 list, whole parts only (cut-off parts were re-asked in halves)."""
     d = ROOT / "team/round-01-checklists" / member
@@ -90,7 +108,9 @@ if __name__ == "__main__":
                 COMPARE.format(base=BASE, other=chunk, label=f"{other}, items {i + 1}-{min(i + step, len(lines))}"),
                 checker)
     elif mode == "spec":
+        # One part of the source at a time: the whole specification at once left no room for the answer.
+        from checklist_round import parts
         checker = sys.argv[2] if len(sys.argv) > 2 else "nemotron-3.5-super"
-        run(f"spec-check-by-{checker}",
-            SPEC.format(base=BASE, directives=(ROOT / "specs/00-creator-directives.md").read_text(),
-                        spec=(ROOT / "specs/01-betterment-master-reference.md").read_text()), checker, 12000)
+        for i, (label, text) in enumerate(parts(ROOT)):
+            run(f"spec-check-{i:02d}-by-{checker}",
+                SPEC_PART.format(base=BASE, label=label, text=text), checker, 8000)

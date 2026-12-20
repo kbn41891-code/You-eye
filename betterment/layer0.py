@@ -316,6 +316,22 @@ def build(store, raw: Path) -> dict:
                              "(None has been observed; it is treated as fundamental.)", ACTOR,
                           would_resolve="evidence of compositeness, such as form factors or excited states")
         report["unknowns"] += 1
+    # Quark additive quantum numbers from PDG's Quark Model review (team review, 2026-12-20).
+    qm_path = raw / "pdg-quark-model-2026.json"
+    if qm_path.exists():
+        qm = json.loads(qm_path.read_text())
+        store.add_source("pdg-2026-quark-model", qm["source"], "review", "PDG", citation=qm["source"],
+                         url=qm["url"], license=qm["license"], notes=qm["how"])
+        for qn, nums in qm["quarks"].items():
+            for name, sign in ((qn, 1), (qn + "bar", -1)):
+                if name not in SLUG:
+                    continue
+                for prop, val in nums.items():
+                    v = Fraction(val) * sign
+                    store.observe(eid(name), prop, str(v), "pdg-2026-quark-model", ACTOR, unit="",
+                                  locator="Quark Model review, Table 15.1" if prop != "baryon_number"
+                                  else "Quark Model review, section 15.2")
+                    report["observations"] += 1
     # every excluded result that disagrees becomes an explicit open question (spec VIII-8, XVII-21)
     from .status import fact_status
     from .cards import _round

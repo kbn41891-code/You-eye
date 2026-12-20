@@ -15,7 +15,7 @@ You are the intelligence of **charm quark**. You are responsible for knowing eve
 
 ## Job
 
-Required on record for a quark: electric_charge, spin, mass
+Required on record for a quark: electric_charge, spin, mass, baryon_number, isospin_z, strangeness, charm, bottomness, topness
 Nothing missing.
 
 ## Properties
@@ -26,22 +26,32 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 | Property | Conditions | Value | Status | Independent roots that agree | Notes |
 |---|---|---|---|---|---|
+| baryon_number | — | 1/3 | **Single source** (Observed) | PDG |  |
+| bottomness | — | 0 | **Single source** (Observed) | PDG |  |
+| charm | — | 1 | **Single source** (Observed) | PDG |  |
 | electric_charge | — | 2/3 e | **Single source** (Observed) | PDG |  |
 | intrinsic_parity | — | 1 | **Single source** (Observed) | PDG |  |
 | isospin | — | 0 | **Single source** (Observed) | PDG |  |
+| isospin_z | — | 0 | **Single source** (Observed) | PDG |  |
 | mass | c-QUARK MASS | 1272.9 ± 4.5 MeV | **Verified** (Established) | experiment:BaBar, experiment:H1, experiment:NOMD, experiment:ZEUS, paper:ALEXANDROU 2021 , paper:ALLISON 2008 , paper:BAZAVOV 2018 , paper:BLOSSIER 2010  (+8 more) |  |
 | mass(b)-mass(c) QUARK MASS DIFFERENCE | — | 3.45 ± 0.05 GeV | **Verified** (Established) | PDG, experiment:BaBar, experiment:DELPHI |  |
 | mass(b)/mass(c) MASS RATIO | — | 4.58 ± 0.01 | **Verified** (Established) | paper:BAZAVOV 2018 , paper:CHAKRABORTY 2015 , paper:HATTON 2021  |  |
 | mass(c)/mass(s) MASS RATIO | — | 11.761 ± 0.047 | **Verified** (Established) | paper:ALEXANDROU 2021 , paper:BAZAVOV 2014A, paper:BAZAVOV 2018 , paper:BLOSSIER 2010 , paper:CARRASCO 2014 , paper:CHAKRABORTY 2015 , paper:DAVIES 2010 , paper:DURR 2012  |  |
 | spin | — | 1/2 hbar | **Single source** (Observed) | PDG |  |
+| strangeness | — | 0 | **Single source** (Observed) | PDG |  |
+| topness | — | 0 | **Single source** (Observed) | PDG |  |
 
 Not counted (mass, unspecified mass definition (Wikidata)): 1273 from wikidata. Copies of a source that is read directly.
 
 ## Sources behind each value
 
+- baryon_number: 1/3  — Particle Data Group, Review of Particle Physics 2026, review 15 'Quark Model' (revised 1 June 2026), section 15.2 and Table 15.1, Quark Model review, section 15.2; roots: PDG
+- bottomness: 0  — Particle Data Group, Review of Particle Physics 2026, review 15 'Quark Model' (revised 1 June 2026), section 15.2 and Table 15.1, Quark Model review, Table 15.1; roots: PDG
+- charm: 1  — Particle Data Group, Review of Particle Physics 2026, review 15 'Quark Model' (revised 1 June 2026), section 15.2 and Table 15.1, Quark Model review, Table 15.1; roots: PDG
 - electric_charge: 2/3 e — Particle Data Group, 2026, Q004/2026 charge; roots: PDG
 - intrinsic_parity: 1  — Particle Data Group, 2026, Q004/2026 quantum_P; roots: PDG
 - isospin: 0  — Particle Data Group, 2026, Q004/2026 quantum_I; roots: PDG
+- isospin_z: 0  — Particle Data Group, Review of Particle Physics 2026, review 15 'Quark Model' (revised 1 June 2026), section 15.2 and Table 15.1, Quark Model review, Table 15.1; roots: PDG
 - mass: 1271.6 MeV — Particle Data Group, 2026, Q004M/2026 measurement LATT COLQUHOUN 2026  doi:10.1103/hvsx-nk6m; roots: paper:COLQUHOUN 2026 
 - mass: 1316 MeV — Particle Data Group, 2026, Q004M/2026 measurement LATT ALEXANDROU 2021  doi:; roots: paper:ALEXANDROU 2021 
 - mass: 1296 MeV — Particle Data Group, 2026, Q004M/2026 measurement LATT HEITGER 2021  doi:10.1007/JHEP05(2021)288; roots: paper:HEITGER 2021 
@@ -74,6 +84,8 @@ Not counted (mass, unspecified mass definition (Wikidata)): 1273 from wikidata. 
 - mass(c)/mass(s) MASS RATIO: 12.0  — Particle Data Group, 2026, Q004MSR/2026 measurement LATT BLOSSIER 2010  doi:10.1103/PhysRevD.82.114513 (not in PDG's average) — PDG note: BLOSSIER 2010 determine mass(c)/mass(s) from a computation of the hadron spectrum using n_{{f}} = 2 dynamical twisted-mass Wilson fermions.; roots: paper:BLOSSIER 2010 
 - mass(c)/mass(s) MASS RATIO: 11.761  — Particle Data Group, 2026, Q004MSR/2026 OUR EVALUATION 11.761+-0.047 (entry shared by particle and antiparticle); roots: paper:ALEXANDROU 2021 , paper:BAZAVOV 2018 , paper:CARRASCO 2014 , paper:CHAKRABORTY 2015 , paper:DAVIES 2010 , paper:DURR 2012 
 - spin: 1/2 hbar — Particle Data Group, 2026, Q004/2026 J; roots: PDG
+- strangeness: 0  — Particle Data Group, Review of Particle Physics 2026, review 15 'Quark Model' (revised 1 June 2026), section 15.2 and Table 15.1, Quark Model review, Table 15.1; roots: PDG
+- topness: 0  — Particle Data Group, Review of Particle Physics 2026, review 15 'Quark Model' (revised 1 June 2026), section 15.2 and Table 15.1, Quark Model review, Table 15.1; roots: PDG
 - (+36 superseded or non-counting values that agree, kept in the store)
 
 ## Relationships
@@ -82,6 +94,8 @@ Not counted (mass, unspecified mass definition (Wikidata)): 1273 from wikidata. 
 
 ## Checks you must satisfy (re-run from scratch)
 
+- **PASS** `gell-mann-nishijima` — A quark's charge equals its isospin component plus half the sum of its baryon number and flavours: Q = Iz + (B + S + C + B' + T)/2. → Iz + (B+S+C+B'+T)/2 = 2/3, charge 2/3
+  - physics: Particle Data Group, Review of Particle Physics 2026, 'Quark Model' review, equation (15.1) (generalised Gell-Mann-Nishijima formula; M. Gell-Mann, Nuovo Cim. 4 (1956) 848; T. Nakano and K. Nishijima, Prog. Theor. Phys. 10 (1953) 581).
 - **PASS** `job-complete` — Every entity has each property its category's job requires (a value, or a recorded bound plus an unknown). → all required properties on record
   - physics: Creator directive D4 (specs/00-creator-directives.md); spec III-3, XVII-12.
 - **PASS** `cpt-conjugates` — A particle and its antiparticle have opposite electric charge, equal spin and equal mass. → opposite charge, equal spin, equal mass
@@ -114,7 +128,7 @@ Not counted (mass, unspecified mass definition (Wikidata)): 1273 from wikidata. 
 
 ## How you were built
 
-74 recorded steps. First: 2026-12-20T15:20:13Z by layer0-builder.
+80 recorded steps. First: 2026-12-20T15:35:34Z by layer0-builder.
 
-- layer0-builder: 73 steps
+- layer0-builder: 79 steps
 - watch: 1 steps
