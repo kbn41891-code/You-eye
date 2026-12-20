@@ -1,0 +1,1 @@
+{"member": "qwen3.8-27b", "time": "2026-12-19T23:47:52Z", "model": "qwen/qwen3.8-27b", "usage": {"queue_time": 0.008925603, "prompt_tokens": 1634, "prompt_time": 0.194747629, "completion_tokens": 1766, "completion_time": 3.403959175, "total_tokens": 3400, "total_time": 3.598706804}, "error": null, "cut_off": false}

@@ -1,0 +1,49 @@
+{
+ "header": "\n             Fundamental Physical Constants --- Complete Listing\n             2022 CODATA adjustment\n\n\n  From:  http://physics.nist.gov/constants\n\n\n\n  Quantity                                                       Value                 Uncertainty           Unit\n-----------------------------------------------------------------------------------------------------------------------------\nalpha particle-electron mass ratio                          7294.299 541 71          0.000 000 17             ",
+ "quantities": {
+  "W to Z mass ratio": {
+   "raw_line": "W to Z mass ratio                                           0.881 45                 0.000 13                 ",
+   "uncertainty": "0.00013",
+   "unit": "",
+   "value": "0.88145"
+  },
+  "electron mass": {
+   "raw_line": "electron mass                                               9.109 383 7139 e-31      0.000 000 0028 e-31      kg",
+   "uncertainty": "0.0000000028e-31",
+   "unit": "kg",
+   "value": "9.1093837139e-31"
+  },
+  "electron mass energy equivalent in MeV": {
+   "raw_line": "electron mass energy equivalent in MeV                      0.510 998 950 69         0.000 000 000 16         MeV",
+   "uncertainty": "0.00000000016",
+   "unit": "MeV",
+   "value": "0.51099895069"
+  },
+  "elementary charge": {
+   "raw_line": "elementary charge                                           1.602 176 634 e-19       (exact)                  C",
+   "uncertainty": "(exact)",
+   "unit": "C",
+   "value": "1.602176634e-19"
+  },
+  "muon mass": {
+   "raw_line": "muon mass                                                   1.883 531 627 e-28       0.000 000 042 e-28       kg",
+   "uncertainty": "0.000000042e-28",
+   "unit": "kg",
+   "value": "1.883531627e-28"
+  },
+  "muon mass energy equivalent in MeV": {
+   "raw_line": "muon mass energy equivalent in MeV                          105.658 3755             0.000 0023               MeV",
+   "uncertainty": "0.0000023",
+   "unit": "MeV",
+   "value": "105.6583755"
+  },
+  "tau mass": {
+   "raw_line": "tau mass                                                    3.167 54 e-27            0.000 21 e-27            kg",
+   "uncertainty": "0.00021e-27",
+   "unit": "kg",
+   "value": "3.16754e-27"
+  }
+ },
+ "source": "NIST CODATA recommended values",
+ "url": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt"
+}

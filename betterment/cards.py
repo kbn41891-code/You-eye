@@ -1,0 +1,176 @@
+"""Each entity's intelligence: an instruction card generated from the store, plus on-demand reasoning.
+
+Spec IV (individual entity intelligence), V (composition intelligence), XIII-2 (identity and
+responsibility separate from the model that reasons), XVII-18 (no continuous compute).
+Creator directive: each next part knows the steps that built the parts beneath it, so a
+composite's card carries its constituents' summaries and build history.
+
+The card is regenerated from the store every time; nothing in it is remembered.
+"""
+from __future__ import annotations
+
+import json
+from collections import Counter
+
+from .rules import JOBS, RULES, run_all
+from .status import fact_status
+
+STATUS_MEANING = ("Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; "
+                  "Disputed = sources disagree (all values kept); Hypothesis = no source; "
+                  "Bound only = only an upper or lower limit is known.")
+
+
+def _round(v: str, s: float | None) -> str:
+    """Round a value to the precision of its uncertainty (two significant digits of sigma)."""
+    if s is None or s <= 0 or "/" in v:
+        return v
+    import math
+    try:
+        x = float(v)
+    except ValueError:
+        return v
+    digits = max(0, 1 - int(math.floor(math.log10(s))))
+    out = f"{x:.{digits}f}"
+    return out if len(out) <= len(v) else v
+
+
+def _fmt(v, unit, s):
+    u = f" {unit}" if unit else ""
+    if s is None:
+        return f"{v}{u}"
+    st = f"{s:.2g}"
+    if "e" in st and 1e-3 <= s < 1e6:
+        st = f"{float(st):f}".rstrip("0").rstrip(".")
+    return f"{_round(v, s)} ± {st}{u}"
+
+
+def summary_line(store, entity_id: str) -> str:
+    e = store.entity(entity_id)
+    facts = fact_status(store.observations(entity_id))
+    parts = [f"{f.property}{'[' + f.conditions + ']' if f.conditions else ''}="
+             f"{_fmt(f.value, f.unit, f.sigma) if f.value else 'bound only'} ({f.status})" for f in facts]
+    return f"{e['name']} ({entity_id}, {e['category']}): " + "; ".join(parts)
+
+
+def card(store, entity_id: str, results=None) -> str:
+    e = store.entity(entity_id)
+    if e is None:
+        raise KeyError(entity_id)
+    results = results if results is not None else run_all(store)
+    facts = fact_status(store.observations(entity_id))
+    L = [f"# {e['name']} — intelligence card", "",
+         f"`{entity_id}` · kind: {e['kind']} · category: {e['category']} · layer {e['layer']}"
+         + (f" · symbol {e['symbol']}" if e["symbol"] else ""), ""]
+    if e["description"]:
+        L += [e["description"], ""]
+
+    L += ["## Your responsibility", "",
+          f"You are the intelligence of **{e['name']}**. You are responsible for knowing everything relevant "
+          "to yourself — not everything in existence.",
+          "- State only the facts below, with their status. Never present a Hypothesis, a Single-source value "
+          "or a Bound as established.",
+          "- Anything not listed here is unknown to you: say so. Never fill a gap from memory.",
+          "- Check what your connected entities report about you, and report any mismatch; never fix it silently.",
+          "- Keep every disagreement; do not average it away.", ""]
+
+    need = JOBS.get(e["category"], [])
+    have = {f.property for f in facts}
+    L += ["## Job", "", f"Required on record for a {e['category']}: " + (", ".join(need) or "nothing defined yet")]
+    missing = [p for p in need if p not in have]
+    L += [f"Missing: {', '.join(missing)}" if missing else "Nothing missing.", ""]
+
+    L += ["## Properties", "", STATUS_MEANING, "",
+          "| Property | Conditions | Value | Status | Independent roots that agree | Notes |",
+          "|---|---|---|---|---|---|"]
+    for f in facts:
+        notes = []
+        for d in f.disagreeing:
+            notes.append(f"DISAGREES: {d['value']} ({', '.join(d['roots'])}; {d['locator'] or d['source']})")
+        for lim in f.limits:
+            notes.append(f"{lim['kind'].replace('_', ' ')}: {lim['value']} {lim['unit'] or ''} ({lim['source']})")
+        for d in f.excluded_conflicts:
+            notes.append(f"EXCLUDED BY COMPILER, UNDER INVESTIGATION: {d['value']} ({', '.join(d['roots'])})")
+        for n in f.noncounting_conflicts:
+            notes.append(f"non-counting source differs: {n['value']} ({n['source']})")
+        val = _fmt(f.value, f.unit, f.sigma) if f.value else "—"
+        roots = ", ".join(f.agreeing_roots[:8]) + (f" (+{len(f.agreeing_roots) - 8} more)" if len(f.agreeing_roots) > 8 else "")
+        L.append(f"| {f.property} | {f.conditions or '—'} | {val} | **{f.status}** | {roots or '—'} | {'; '.join(notes) or ''} |")
+    L.append("")
+
+    L += ["## Sources behind each value", ""]
+    from .status import agree as _agree
+    refs = {(f.property, f.conditions): f for f in facts}
+    hidden = 0
+    for o in store.observations(entity_id):
+        if o["value_kind"] == "value":
+            f = refs.get((o["property"], o["conditions"]))
+            ref = {"value_text": f.value, "unc_minus": f.sigma, "unc_plus": f.sigma} if f and f.value else None
+            if not o["counts_toward_status"] and (ref is None or _agree(o, ref)):
+                hidden += 1  # superseded or non-counting and in agreement: kept in the store, not listed
+                continue
+            roots = json.loads(o["roots"]) if o["roots"] else [o["root"]]
+            flag = "" if o["counts_toward_status"] else " (shown, does not count)"
+            L.append(f"- {o['property']}: {o['value_text']} {o['unit'] or ''} — {o['source_name']}"
+                     f"{', ' + o['locator'] if o['locator'] else ''}; roots: {', '.join(roots)}{flag}")
+    if hidden:
+        L.append(f"- (+{hidden} superseded or non-counting values that agree, kept in the store)")
+    L.append("")
+
+    rels = store.relations(subject=entity_id) + store.relations(obj=entity_id)
+    if rels:
+        L += ["## Relationships", ""]
+        for r in rels:
+            q = f" ×{r['quantity']:g}" if r["quantity"] else ""
+            cond = f" [{r['conditions']}]" if r["conditions"] else ""
+            L.append(f"- `{r['subject']}` **{r['predicate']}**{q}{cond} `{r['object']}` (source: {r['source_id']})")
+        L.append("")
+
+    parts = store.relations(subject=entity_id, predicate="made_of")
+    if parts:
+        L += ["## What you are built from (their own cards, summarised)", ""]
+        for obj in dict.fromkeys(r["object"] for r in parts):
+            L.append(f"- {summary_line(store, obj)}")
+            built = Counter(h["action"] for h in store.history(obj))
+            L.append(f"  - how it was built: {dict(built)}")
+        L.append("")
+
+    mine = [r for r in results if entity_id in r.entities]
+    if mine:
+        rule_text = {r.id: r for r in RULES}
+        L += ["## Checks you must satisfy (re-run from scratch)", ""]
+        for r in mine:
+            mark = {True: "PASS", False: "FAIL", None: "NOT EVALUATED"}[r.passed]
+            L.append(f"- **{mark}** `{r.rule}` — {rule_text[r.rule].statement} → {r.detail}"
+                     + (f" (inputs disputed: {', '.join(r.inputs_disputed)})" if r.inputs_disputed else ""))
+            L.append(f"  - physics: {rule_text[r.rule].citation}")
+        L.append("")
+
+    unk = store.unknowns(entity_id)
+    L += ["## What is not known", ""]
+    if unk:
+        for u in unk:
+            L.append(f"- {u['question']}" + (f" — would be resolved by: {u['would_resolve']}" if u["would_resolve"] else ""))
+            for h in json.loads(u["hypotheses"]):
+                L.append(f"  - hypothesis (not a fact) from {h['proposer']}: {h['text']}")
+    else:
+        L.append("- No unknowns recorded yet. That is itself unverified: reviewers should look for gaps.")
+    L.append("")
+
+    hist = store.history(entity_id)
+    L += ["## How you were built", "", f"{len(hist)} recorded steps. First: {hist[0]['time']} by {hist[0]['actor']}." if hist else "No history.", ""]
+    for actor, n in Counter(h["actor"] for h in hist).items():
+        L.append(f"- {actor}: {n} steps")
+    L.append("")
+    return "\n".join(L)
+
+
+def consult(store, entity_id: str, question: str, member: str) -> dict:
+    """Ask a team model to reason *as* this entity, using only its card. The answer is logged in
+    history; it is never stored as an observation (an AI is never a source)."""
+    from team.members import ask  # the build team's connections
+    prompt = (card(store, entity_id) + "\n\n---\nAnswer as this entity, using only the card above. "
+              "If the card does not establish the answer, say it is unknown.\n\nQuestion: " + question)
+    r = ask(member, prompt, max_tokens=1500)
+    store.log(member, "consult", entity_id, {"question": question, "answer": r["text"], "error": r["error"]})
+    store.commit()
+    return r
