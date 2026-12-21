@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07090b">
+<title>SPREAD rebuild</title>
+<meta name="claude:search" content="A dark atmospheric horror puzzle-platformer played with a game controller or phone touch controls. You are a parasite that spreads through faceless laboratory workers, moving the whole hive at once through a flooded, burning industrial facility, feeding hosts to machines and leaving them behind on switches. Moody 2.5D silhouettes, fog, volumetric light and ragdoll deaths.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="game">
+  <canvas id="scene" aria-label="SPREAD"></canvas>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
+  </svg>
+
+  <div id="menu" class="screen">
+    <div class="menu-inner">
+      <h1 id="title"><span class="word">SPREAD</span><span class="drips" aria-hidden="true"><i style="left:6%;--d:0s;--h:46px"></i><i style="left:19%;--d:1.4s;--h:30px"></i><i style="left:33%;--d:.7s;--h:64px"></i><i style="left:47%;--d:2.1s;--h:26px"></i><i style="left:58%;--d:.3s;--h:52px"></i><i style="left:74%;--d:1.8s;--h:38px"></i><i style="left:88%;--d:1s;--h:58px"></i></span></h1>
+      <nav>
+        <button id="new">Story</button>
+        <button id="outbreak">Outbreak <small>a new facility every run</small></button>
+        <button id="continue">Continue story</button>
+        <button id="settings">Settings</button>
+        <button id="editorBtn">Create <small id="editorSub">difficulty, hive, moves, look, stages · play others' creations</small></button>
+      </nav>
+      <p id="note" class="note hidden"></p>
+      <div id="padStatus" class="pad">Press any controller button</div>
+      <p id="xboxTip" class="note hidden">On Xbox: press and hold <b>☰ Menu</b> once to switch Edge to <b>Game controls</b>. Then the game learns your controller. Pause with <b>LB + RB</b> together (Edge keeps View and ☰ for itself).</p>
+    </div>
+  </div>
+
+  <pre id="inputLog" class="hidden"></pre>
+  <div id="plan" class="hidden"><div id="planTop"></div><div id="planInfo"></div><div id="planKeys"></div></div>
+
+  <div id="panel" class="screen hidden">
+    <section>
+      <h2 id="panelTitle">Paused</h2>
+      <div id="pauseActions" class="list">
+        <button id="resume">Resume</button>
+        <button id="restart">Last checkpoint</button>
+        <button id="newRun">New outbreak</button>
+        <button id="tune">Settings</button>
+        <button id="mainMenu">Main menu</button>
+        <button id="layoutBtn">Controller layout</button>
+        <div id="padCard" class="padcard hidden"></div>
+        <p class="keys" id="pauseTip">B goes back to the frozen game, where you can give each host its own job.</p>
+      </div>
+      <div id="padActions" class="list hidden">
+        <p class="keys" id="padHelp">Press any button on the controller: it shows up below. Choose an action, then press the button you want for it.</p>
+        <div id="padLive" class="padlive"></div>
+        <div id="bindList" class="list"></div>
+        <button id="padReset">Reset controller buttons</button>
+        <button id="padBack">Back</button>
+      </div>
+      <div id="settingActions" class="list hidden">
+        <button id="controls">Controls: Xbox controller</button>
+        <button id="padCheckBtn">Button check <small>press each button once: the game learns your controller</small></button>
+        <button id="padSetup">Controller setup <small>test buttons, reassign them</small></button>
+        <label>Volume <output id="volumeValue"></output><input id="volume" type="range" min="0" max="100" step="5"></label>
+        <label>Brightness <output id="brightnessValue"></output><input id="brightness" type="range" min="60" max="160" step="5"></label>
+        <label>Underwater survival <output id="waterValue"></output><input id="water" type="range" min="10" max="60" step="1"></label>
+        <label class="check"><input id="hints" type="checkbox"> Prompts</label>
+        <label class="check"><input id="showInput" type="checkbox"> Show what the controller sends</label>
+        <button id="resetTuning">Restore defaults</button>
+        <button id="back">Back</button>
+        <p class="keys">Pause with LB + RB together (View on a PC): the game freezes and you can give each host a job. Y there opens the menu. Controller setup lets you test and reassign every button.<br>Keyboard: A/D move, W climb, S drop, Shift run (or double-tap), Space jump, E infect / use, Q leave a host, F gear, R strike, C dash, Z / V previous / next host, 1 everyone with me, 2 split up, Esc pause and plan (mouse or WASD moves the pointer, Space chooses, F menu)</p>
+      </div>
+    </section>
+  </div>
+
+  <div id="padCheck" class="screen hidden">
+    <section class="center">
+      <h2>Button check</h2>
+      <p class="keys" id="pcProgress"></p>
+      <p class="pcask" id="pcAsk"></p>
+      <p class="keys" id="pcWhat"></p>
+      <p class="keys" id="pcNote"></p>
+      <p class="keys pcxbox" id="pcXbox">On Xbox the controller only reaches the game in Edge's <b>Game controls</b> mode.<br>Press and hold <b>☰ Menu</b> until Edge switches (a controller icon shows in its bar). After that, leave ☰ alone: it switches Edge back.</p>
+      <p class="keys" id="pcHeard"></p>
+    </section>
+  </div>
+
+  <div id="howto" class="screen hidden">
+    <section class="center">
+      <h2>How are you playing?</h2>
+      <p class="keys">You can change this any time in Settings.</p>
+      <div class="list wide">
+        <button id="howPad">Controller or keyboard <small>Xbox: hold ☰ Menu once for Edge's Game controls</small></button>
+        <button id="howPhone">Phone <small>on-screen thumbstick and buttons</small></button>
+      </div>
+    </section>
+  </div>
+
+  <div id="finish" class="screen hidden">
+    <section class="center">
+      <h2>The outbreak has left the building.</h2>
+      <p id="finishText">Thank you for playing this build.</p>
+      <div id="report" class="report"></div>
+      <div class="list"><button id="again">Play again</button><button id="nextRun" class="hidden">Another outbreak</button><button id="exit">Main menu</button></div>
+    </section>
+  </div>
+
+  <div id="brief" class="screen hidden">
+    <section class="center">
+      <h2>Outbreak <span id="briefSeed" class="seed"></span></h2>
+      <p>The facility was rebuilt overnight. Today's experiments:</p>
+      <div id="briefList" class="report"></div>
+      <div class="list"><button id="briefGo">Begin</button><button id="briefReroll">Different facility</button><button id="briefBack">Back</button></div>
+    </section>
+  </div>
+  <div id="editor" class="screen hidden">
+    <section class="wide">
+      <h2>Create</h2>
+      <p id="edStatus" class="edstatus">Connecting…</p>
+      <div id="edTabs" class="edtabs"></div>
+      <div id="edFields" class="edfields"></div>
+      <div class="list edbar"><button id="edPlay">Play it</button><button id="edClose">Close</button></div>
+    </section>
+  </div>
+  <div id="hud" class="hidden"></div>
+
+  <div id="touch" aria-hidden="true">
+    <div id="stickZone"><div id="stickBase"><div id="stickKnob"></div></div></div>
+    <div id="touchButtons"><button data-tap="X" class="tb x">X</button><button data-tap="B" class="tb b">B</button><button data-tap="A" class="tb a">A</button><button data-tap="S" class="tb s">S</button><button data-tap="Y" class="tb y hidden" id="tapY">Y</button><button data-tap="D" class="tb d hidden" id="tapD">D</button></div>
+    <button data-tap="P" class="tb menuBtn" aria-label="Pause">☰</button>
+  </div>
+  <div id="rotate">Turn your phone sideways to play</div>
+  <div id="message"></div>
+  <div id="fade"></div>
+</main>
+<script src="js/core.js"></script>
+<script src="js/world.js"></script>
+<script src="js/actors.js"></script>
+<script src="js/game.js"></script>
+<script src="js/items.js"></script>
+<script src="js/props.js"></script>
+<script src="js/exposure.js"></script>
+<script src="js/creatures.js"></script>
+<script src="js/gen.js"></script>
+<script src="js/world2.js"></script>
+<script src="js/render.js"></script>
+<script src="js/render2.js"></script>
+<script src="js/plan.js"></script>
+<script src="js/main.js"></script>
+<script src="js/editor.js"></script>
+</body>
+</html>

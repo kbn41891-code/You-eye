@@ -1,0 +1,125 @@
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050607;color:#d6dbd9;font:16px/1.5 Inter,Arial,sans-serif;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+#game,#scene{position:absolute;inset:0;width:100%;height:100%}
+#scene{display:block}
+.screen{position:absolute;inset:0;display:flex;align-items:center;padding:clamp(24px,7vw,110px);z-index:5}
+#menu{background:linear-gradient(90deg,#030405f0 0%,#040506c8 34%,#04050600 72%)}
+.menu-inner{width:min(560px,100%)}
+h1{position:relative;margin:0 0 34px;font:400 clamp(72px,15vw,180px)/.86 Anton,Impact,'Arial Black',sans-serif;letter-spacing:.04em;color:#6c1118}
+h1 .word{display:inline-block;filter:url(#rough);text-shadow:0 0 1px #2a0508,0 12px 50px #5a0c1266;transform:skew(-2deg)}
+.drips{position:absolute;left:0;right:6%;top:78%;height:0}
+.drips i{position:absolute;top:0;width:clamp(4px,.8vw,9px);height:var(--h);background:linear-gradient(#6c1118,#4c0a10);border-radius:0 0 50% 50%;transform-origin:top;animation:drip 5.5s var(--d) infinite ease-in}
+.drips i::after{content:'';position:absolute;left:50%;bottom:-6px;width:140%;aspect-ratio:1;transform:translateX(-50%);background:#5a0d14;border-radius:50%}
+@keyframes drip{0%{transform:scaleY(.15)}70%{transform:scaleY(1)}86%{transform:scaleY(1.12);opacity:1}100%{transform:scaleY(1.12);opacity:.85}}
+nav,.list{display:grid;gap:6px;width:min(300px,100%)}
+nav button,.list button{border:0;border-left:2px solid #5d666640;text-align:left;background:#0b0f11b0;padding:13px 18px;letter-spacing:.04em;transition:background .2s,border-color .2s}
+nav button:hover,.list button:hover,.sel{background:#2a1215d0!important;border-color:#a3242e!important}
+button:disabled{opacity:.28;cursor:default}
+.pad{margin-top:26px;font-size:13px;color:#7b8486}.pad.on{color:#9bc3ad}
+#panel,#finish{justify-content:center;background:#040607e8;overflow:auto}
+.hidden{display:none!important}
+section{width:min(460px,100%);display:grid;gap:10px}
+section.center{text-align:center;justify-items:center}
+h2{font:400 clamp(30px,5vw,46px)/1.05 Anton,Impact,sans-serif;letter-spacing:.03em;margin:0 0 12px;color:#c9cfcd}
+label{display:block;font-size:15px;padding:6px 4px}
+label output{float:right;color:#aab3b5}
+label.sel{outline:2px solid #a3242e;outline-offset:2px}
+input[type=range]{width:100%;accent-color:#a3242e;display:block;margin:8px 0 2px;height:28px}
+input[type=checkbox]{accent-color:#a3242e;width:20px;height:20px;vertical-align:middle;margin-right:8px}
+.keys{font-size:13px;color:#86908f;line-height:1.7;margin:8px 0 0}
+p{color:#a6aeae}
+#message{position:absolute;bottom:11%;left:50%;transform:translateX(-50%);font-size:14px;letter-spacing:.14em;color:#cdd3d0;text-shadow:0 2px 6px #000,0 0 22px #000;max-width:85%;text-align:center;pointer-events:none;z-index:3;transition:opacity .4s}
+#fade{position:absolute;inset:0;background:#000;pointer-events:none;z-index:4;opacity:0;transition:opacity .6s}
+:focus-visible{outline:2px solid #a3242e;outline-offset:3px}
+/* phone touch controls */
+#touch{display:none;position:absolute;inset:0;z-index:4;pointer-events:none}
+#game.touch-mode.playing #touch{display:block}
+#stickZone{position:absolute;left:0;top:0;bottom:0;width:50%;pointer-events:auto;touch-action:none}
+#stickBase{position:absolute;left:18%;top:72%;width:118px;height:118px;margin:-59px 0 0 -59px;border-radius:50%;border:2px solid #d0d8d630;background:#06090b30;opacity:.5;transition:opacity .2s}
+#stickBase.live{opacity:.9}
+#stickKnob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:#d0d8d630;border:1px solid #d0d8d650}
+#touchButtons{position:absolute;right:max(22px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));width:196px;height:176px}
+.tb{position:absolute;width:64px;height:64px;border-radius:50%;border:2px solid #d0d8d63a;background:#06090b38;color:#d6dbd9b8;font-size:19px;font-weight:600;pointer-events:auto;touch-action:none;padding:0}
+.tb.down{background:#6c111880;border-color:#a3242e}
+.tb.a{right:66px;bottom:0}.tb.b{right:0;bottom:66px}.tb.x{right:132px;bottom:66px}.tb.y{right:66px;bottom:132px;border-color:#d8c0703a}
+.tb.menuBtn{top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));width:48px;height:48px;font-size:18px}
+#rotate{display:none}
+@media (orientation:portrait){#game.touch-mode.playing #rotate{display:flex;position:absolute;inset:0;z-index:6;align-items:center;justify-content:center;background:#040607f2;letter-spacing:.12em;font-size:14px;color:#a6aeae;text-align:center;padding:30px}}
+@media (max-height:520px){h1{font-size:clamp(54px,12vw,96px);margin-bottom:18px}nav button,.list button{padding:9px 14px}section{gap:4px}label{padding:2px 4px;font-size:13px}input[type=range]{margin:2px 0}h2{font-size:26px;margin-bottom:4px}.keys{display:none}}
+@media (prefers-reduced-motion:reduce){.drips i{animation:none;transform:scaleY(1)}}
+
+nav button small{display:block;font-size:11px;color:#8a9394;letter-spacing:.08em;margin-top:2px}
+#brief{justify-content:center;background:#040607ee;overflow:auto}
+.report{display:grid;gap:8px;width:min(460px,100%);text-align:left;margin:4px 0 14px}
+.report div{background:#0b0f11c8;border-left:2px solid #a3242e;padding:9px 14px;font-size:14px;color:#b9c1c0}
+.report b{display:block;color:#e2c9c9;font-weight:600;letter-spacing:.04em}
+.report .ok{border-color:#5f8a72}.report .gear{border-color:#c0a050}
+.seed{font:13px Inter,Arial,sans-serif;color:#7b8486;letter-spacing:.1em;vertical-align:middle}
+#hud{position:absolute;left:max(18px,env(safe-area-inset-left));top:max(14px,env(safe-area-inset-top));z-index:3;font-size:12px;letter-spacing:.12em;color:#c8ceccb0;text-shadow:0 1px 4px #000;pointer-events:none;line-height:1.8}
+#hud .cd{color:#7b8486}
+
+#editor{justify-content:center;background:#040607f2;overflow:auto;align-items:flex-start}
+section.wide{width:min(760px,100%)}
+.edstatus{font-size:13px;color:#9aa4a3;margin:0 0 6px;min-height:1.5em}
+.edbar{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));width:100%}
+.edfields{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:4px 22px;margin-top:10px}
+.edfields h3{grid-column:1/-1;font:400 22px/1 Anton,Impact,sans-serif;letter-spacing:.04em;color:#c9cfcd;margin:16px 0 4px}
+.edfields label{font-size:14px}
+.edfields .changed output,.edfields label.changed{color:#e2b07a}
+.edfields input[type=text]{width:100%;background:#0b0f11;border:1px solid #3a4446;color:#d6dbd9;padding:9px;font:inherit;margin-top:6px}
+.note{margin:18px 0 0;font-size:14px;color:#c9b98f;border-left:2px solid #8a7230;padding:4px 12px;max-width:480px}
+.tb.d{right:132px;bottom:132px;border-color:#7ab0d83a}
+.edtabs{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 2px}
+.edtabs button{flex:1 1 auto;padding:8px 10px;font-size:13px;min-width:0}
+.edtabs button.on{background:#2a3336;color:#e8ecea;border-color:#e2b07a66}
+.edfields{max-height:min(52vh,520px);overflow:auto;padding-right:6px}
+.edfields .presets{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.edfields .presets button{flex:1 1 130px}
+.edfields .hint{grid-column:1/-1;font-size:13px;color:#8e9897;margin:4px 0}
+.edfields input[type=number],.edfields select{width:100%;background:#0b0f11;border:1px solid #3a4446;color:#d6dbd9;padding:8px;font:inherit;margin-top:6px}
+.edfields input.hue{-webkit-appearance:none;appearance:none;height:10px;border-radius:5px;background:linear-gradient(90deg,hsl(0,72%,35%),hsl(60,72%,35%),hsl(120,72%,35%),hsl(180,72%,35%),hsl(240,72%,35%),hsl(300,72%,35%),hsl(359,72%,35%))}
+.edfields .swatch{display:inline-block;width:22px;height:22px;border-radius:50%;vertical-align:middle;margin-left:8px;border:1px solid #0008}
+.edfields .seq{grid-column:1/-1;display:grid;gap:3px}
+.seqrow{grid-column:1/-1;display:flex;align-items:center;gap:6px;font-size:14px;padding:3px 6px;background:#0e1315}
+.seqrow span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seqrow button.mini,.seqrow button{flex:0 0 auto;padding:5px 10px;font-size:13px;min-width:0}
+.edtabs button,.edfields button{border:1px solid #5d666640;background:#0b0f11d0;color:#c9cfcd;letter-spacing:.04em;transition:background .2s,border-color .2s}
+.edtabs button:hover,.edfields button:hover{background:#2a1215d0;border-color:#a3242e}
+.edfields .presets button{padding:10px 12px}
+.edtabs button.on{background:#2a3336;color:#e8ecea;border-color:#e2b07a99}
+#game.playing{cursor:none}
+.padlive{font:12px/1.6 ui-monospace,Menlo,Consolas,monospace;color:#9fb3ad;background:#06090ab0;border-left:2px solid #2c5a4f;padding:8px 12px;min-height:7.5em;white-space:pre-wrap;width:min(420px,100%)}
+#bindList{width:min(420px,100%)}#bindList button{display:flex;justify-content:space-between;gap:12px}#bindList button i{font-style:normal;color:#86908f;font-size:12px;text-align:right}
+#bindList button.wait{background:#3a2a10d0!important;border-color:#d9a13a!important}
+#panel section{max-height:100vh;overflow-y:auto}
+#panel.pausing{background:none;justify-content:flex-start;align-items:flex-start;padding:3vh 2vw}
+#panel.pausing section{width:min(300px,90vw);background:#05080ad0;border:1px solid #ffffff18;border-radius:6px;padding:12px 14px;gap:6px;max-height:88vh}
+#panel.pausing h2{font-size:24px;margin:0 0 4px}
+#panel.pausing .list button{padding:8px 12px;font-size:14px}
+#panel.pausing .padcard{font-size:12px}
+#bindList button span{flex:0 0 44%}#bindList,.padlive{width:min(560px,100%)}#padActions{width:min(560px,100%)}
+#howto{justify-content:center;background:#040607f0}.list.wide{width:min(520px,100%)}.list.wide small{display:block;margin-top:4px}
+.tb.s{right:0;bottom:0;border-color:#d870703a}
+
+/* the controller layout on the pause screen */
+.padcard { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 10px 0 4px; font-size: 14px; color: #cfd6d4; text-align: left; }
+.padcard b { display: inline-block; min-width: 34px; padding: 1px 6px; border-radius: 10px; background: #1d2427; border: 1px solid #4a5658; color: #fff; text-align: center; font-weight: 600; }
+.padcard b.A { border-color: #5cb85c; } .padcard b.B { border-color: #d9534f; } .padcard b.X { border-color: #4a90e2; } .padcard b.Y { border-color: #e0b030; }
+
+/* button check */
+#padCheck .pcask { font-size: 40px; font-weight: 700; color: #fff; margin: 18px 0 8px; }
+#padCheck #pcNote { min-height: 1.4em; color: #e0b030; }
+#padCheck .pcxbox { margin-top: 14px; color: #9fd0ff; } #padCheck #pcHeard { opacity: .6; font-size: 13px; }
+#xboxTip { color: #9fd0ff; }
+#padCheck section { background: rgba(6,9,11,.85); padding: 28px 56px; border-radius: 10px; }
+
+/* pause = plan: a small strip at the bottom; the frozen world stays in view */
+#plan{position:fixed;left:50%;top:3vh;transform:translateX(-50%);z-index:6;pointer-events:none;text-align:center;font-family:Arial,sans-serif;
+  background:#05080ab8;border:1px solid #ffffff1c;border-radius:6px;padding:.55em 1.2em .6em;min-width:min(560px,80vw);color:#e8ddd6}
+#plan.hidden{display:none}
+#planTop{font-size:1.15em;letter-spacing:.02em;color:#fff2ee}
+#planInfo{font-size:.9em;color:#e7a39c;margin-top:.25em;min-height:1.1em}
+#planKeys{font-size:.8em;color:#a9b0b3;margin-top:.3em;letter-spacing:.04em}
+
+#inputLog{position:fixed;left:10px;bottom:10px;z-index:9;margin:0;padding:6px 9px;background:#05080ad8;border:1px solid #ffffff22;border-radius:4px;color:#cfe;font:12px/1.35 monospace;pointer-events:none;max-width:46vw;white-space:pre-wrap}

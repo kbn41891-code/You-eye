@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:720}});
+const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.goto('file://'+process.cwd()+'/dist/index.html');await p.evaluate(()=>{settings.chosen=true;settings.padChecked=true;settings.controls='xbox';syncSettings();show('menu')});await p.waitForTimeout(400);
+await p.evaluate(()=>{TUNE.touch=1;newWorld(buildOutbreak(4));G.mode='play';show('play');G.intro.done=true;
+  const r=makeCritter('rat',G.cam.x-60); r.y=groundAt(r.x); G.npcs.push(r); infect(r,null); G.leader=r;
+  const c=makeCritter('cat',G.cam.x+120); c.y=groundAt(c.x); G.npcs.push(c);});
+await p.waitForTimeout(900);await p.screenshot({path:'shots/new/cat.png'});
+await p.evaluate(()=>show('pause'));await p.waitForTimeout(400);await p.screenshot({path:'shots/new/pause-pad.png'});
+console.log(errs);await b.close();})();

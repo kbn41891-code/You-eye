@@ -1,0 +1,18 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:720}});
+const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+await p.goto('file://'+process.cwd()+'/dist/index.html');await p.evaluate(()=>{if(UI.screen==='howto'){settings.chosen=true;settings.padChecked=true;show('menu')}});await p.waitForTimeout(1500);
+await p.screenshot({path:'shots/00-title.png'});
+await p.click('#new');await p.waitForTimeout(4500);await p.screenshot({path:'shots/01-intro.png'});
+const scene=async(name,fn,wait=1200)=>{await p.evaluate(fn);await p.waitForTimeout(wait);await p.screenshot({path:'shots/'+name+'.png'})};
+const setup=`(xs,extra)=>{G.intro.done=true;G.npcs=G.npcs.filter(n=>n.type==='guard'||n.x>xs[xs.length-1]+300||n.x<xs[0]-400);G.hosts=xs.map((x,i)=>{const h=makeHuman(['researcher','worker','tech'][i%3],x);h.infected=true;h.state='host';return h});G.cam.x=xs.reduce((a,b)=>a+b,0)/xs.length;G.cam.zoom=1.1;}`;
+await scene('02-lab',`(${setup})([520,560,600])`);
+await scene('03-corridor',`(${setup})([1380,1420,1460,1500]); G.input={}`);
+await scene('04-grinder',`(${setup})([2150,2190,2230]); kill(G.hosts[2],'grinder'); G.flags.grinderBusy=2`,1500);
+await scene('05-switch',`(${setup})([3060,3300,3340,3380]); G.hosts[0].held=true; G.hosts[0].task='plate'`,1600);
+await scene('06-flood',`(${setup})([4100,4160,4220,4300]); G.hosts.forEach(h=>h.y=groundAt(h.x)); G.hosts[1].wet=24; G.hosts[2].wet=14`,1200);
+await scene('07-furnace',`(${setup})([5390,5430,5470]); G.time=Math.ceil(G.time/2.9)*2.9+0.4-1.15`,700);
+await scene('08-containment',`(${setup})([6180,6220,6260,6300]); G.alarm=1; G.flags.elevator={t:3,spawned:true}`,1200);
+await scene('09-deaths',`(${setup})([1300,1340,1380,1420,1460]); kill(G.hosts[0],'disconnect'); kill(G.hosts[1],'crit',{vx:-300,vy:-200,spin:-100}); kill(G.hosts[2],'fire'); kill(G.hosts[3],'crush',{vx:0,vy:40})`,2600);
+await scene('10-exterior',`(${setup})([7000,7040,7080,7120]); G.cam.zoom=.9`,1200);
+console.log('errors',errs);await b.close()})();
