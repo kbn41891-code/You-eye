@@ -502,3 +502,10 @@ I went through Daniel's 24-section spec and every playtest request, and built wh
 ## Independent review fix
 - An outside reviewer (a different AI company's model) found that every time the game loaded, it erased the learned controller map and custom bindings, and asked for the controller check again. That's why the controls could feel different each session. Fixed in `js/core.js` (line 22). New test: `tests/keep-binds.cjs`.
 - Also flagged, not yet fixed: when every host is standing on a switch (or, in solo mode, the leader is), B can't take one back. The game only frees the last one by itself.
+
+## B takes hosts back, staff act like people
+- **B takes a host back off a switch** even when nobody else is free: every host on a switch, or, split up, the one you lead. In solo mode you can now leave your leader on a switch as long as another host exists, and B takes back a host on a switch near the middle of the screen. Test: `tests/takeback.cjs`.
+- **Staff are people now.** When there's no alarm, idle staff wander a few steps and look around, or walk over to a colleague and chat. Speech marks show who's talking, and lines are sometimes overheard ("Coffee machine's broken. Again."). Then they go back to work. They stop the moment an alarm goes off, and never start with the hive right next to them.
+- **The opening:** the researcher at the dish now leaves on their own about 9–12 seconds in, either to chat with someone across the room or to walk away for 5–9 seconds without turning back, then returns. You no longer have to wait minutes for an opening. Test: `tests/people.cjs` (8 runs: they always leave and always come back).
+- On a new floor, moving the stick now cuts the look-ahead camera short (the outside reviewer's point).
+- Full suite: all pass. Bot runs of the opening: 42 of 60 got in, 16 were caught (same range as before). Outbreak bot: 7 of 30 (as before).

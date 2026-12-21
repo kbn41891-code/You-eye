@@ -915,6 +915,10 @@ function render() {
       if (n.aimAt && n.aimT > 0) { g.globalAlpha = .25 + .6 * clamp(n.aimT / .75, 0, 1); line(hx + d * 26, hy - 1, n.aimAt.x, n.aimAt.y - 55, '#ff2a1a', 1); g.globalAlpha = 1; } }
     if (n.flamer) { rect(J.neck[0] - d * 16, J.neck[1] + 4, 9, 26, '#6a6e5a'); line(hx - d * 4, hy, hx + d * 22, hy - 2, '#2a2c2a', 3); if (n.flameT > 0) ell(hx + d * 24, hy - 2, 4, 3, '#ffb040'); else ell(hx + d * 23, hy - 2, n.windT > 0 ? 3.5 : 1.6, n.windT > 0 ? 2.5 : 1.6, '#5aa0ff'); }
   }
+  for (const n of G.npcs) if (vis(n) && n.talk && n.alive && !n.infected) {   // chatting: a small speech mark over whoever is talking
+    const x = n.x + n.face * 14, y = n.y - 112 * n.H - 2; g.fillStyle = 'rgba(225,225,215,.55)';
+    for (let i = 0; i < 3; i++) { g.beginPath(); g.arc(x + n.face * i * 6, y - (Math.sin(G.time * 6 + i) + 1) * 1.5, 1.7, 0, 7); g.fill(); }
+  }
   for (const n of G.npcs) if (vis(n) && G.mode === 'play' && !CRITTERS[n.type]) {   // what the staff think: ? filling up, ! when they know
     const alert = ['alert', 'flee', 'hunt', 'cower'].includes(n.state), sus = clamp(n.scared, 0, 1);
     if (!alert && sus < .15) continue;

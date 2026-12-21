@@ -216,7 +216,7 @@ function hiveStep(dt, inp) {
   if (inp.x) G.lastDir = sgn(inp.x);
 
   G.hist.push(inp.x || 0); if (G.hist.length > 600) G.hist.shift();
-  if (inp.hold && act.length) holdAction(act, all);
+  if (inp.hold) { if (act.length) holdAction(act, all); else takeBack(all); }
   if (inp.interact && act.length) interact(act);
   if (inp.use && act.length) useGear(act);
   if (inp.strike && act.length) strike(act);
@@ -453,6 +453,12 @@ function propBlock(x, h) {
   for (const p of LV.props) if (!p.gone && x > p.x - p.w / 2 - 7 && x < p.x + p.w / 2 + 7 && h.y > p.y - p.h + 10 && h.y - 90 * h.H < p.y && Math.abs(h.x - p.x) >= p.w / 2 + 6) return p;
   return null;
 }
+// B with nobody free (every host is on a switch, or the one you lead is): take back the one you lead, else the one nearest the middle of the screen
+function takeBack(all) {
+  const hs = all.filter(h => h.held && h.alive && !h.dying); if (!hs.length) return;
+  const h = hs.includes(G.leader) ? G.leader : hs.slice().sort((a, b) => Math.abs(a.x - G.cam.x) - Math.abs(b.x - G.cam.x))[0];
+  h.held = false; h.task = null; h.awayFar = false; G.leader = h; Sound.fx.valve(panOf(h.x)); hint('Host taken back off the switch', 1.4, true);
+}
 function holdAction(act, all) {
   // on a weigh gate that is not yet down, B always adds weight instead of taking it back
   // (counting only what will stay on it: pinned hosts and props, not the hive walking across)
@@ -466,6 +472,8 @@ function holdAction(act, all) {
   // let a host go, or leave one on a switch: whichever the hive is standing closer to
   let best = null, bd = 120;
   for (const h of all) if (h.held) for (const a of act) { const d = Math.abs(a.x - h.x); if (d < bd) { bd = d; best = h; } }
+  // split up, you may be leading someone else across the room: a host on a switch near the middle of the screen can still be taken back
+  if (!best && G.squad === 'solo') for (const h of all) if (h.held) { const d = Math.abs(h.x - G.cam.x) * .4; if (d < bd) { bd = d; best = h; } }
   const spots = [];
   for (const p of LV.plates) { p.kind = 'plate'; if (!all.some(h => h.held && h.task === p)) spots.push(p); }
   for (const v of LV.valves) { v.kind = 'valve'; if (!all.some(h => h.held && h.task === v)) spots.push(v); }
@@ -474,7 +482,7 @@ function holdAction(act, all) {
   // only a body that is actually up there can hold a high switch; the one being followed goes first
   for (const s of spots) for (const a of act) { const d = Math.abs(a.x - s.x) + (Math.abs(a.y - (s.y || 0)) > 50 ? 1e4 : 0) - (a === G.leader ? 25 : 0); if (d < pd) { pd = d; pick = a; task = s; } }
   if (best && (!task || bd <= pd)) { best.held = false; best.task = null; Sound.fx.valve(panOf(best.x)); return; }
-  if (act.length < 2) { hint('The last host cannot stay behind', 1.5, true); return; }
+  if (act.length < 2 && all.filter(h => isControl(h) && h !== (pick || act[0])).length < 1) { hint('The last host cannot stay behind', 1.5, true); return; }
   if (!pick) { const dir = G.lastDir || 1; pick = act.slice().sort((a, b) => (a.x - b.x) * dir)[0]; }
   pick.held = true; pick.vx = 0; pick.task = task;
   Sound.fx.valve(panOf(pick.x));
@@ -548,6 +556,60 @@ function smashTank(t, act) {
   LV.zones.push({ kind: t.fx, x0: t.x - span, x1: t.x + span, life: t.fx === 'gas' ? 14 : undefined, born: G.time });
 }
 
+// ---------- staff being people: they wander off, chat, stretch, then go back to work ----------
+const CHAT_LINES = ['"...and he just left it running all weekend."', '"Did you sign off on batch nine?"', '"I am not doing another night shift."', '"Is the canteen still closed?"',
+  '"Something smells off in here."', '"They want the report by Friday. Friday!"', '"Have you seen my pen? The good one?"', '"My kid has the flu again."',
+  '"Don\'t touch the dish. Seriously."', '"Who keeps moving the centrifuge?"', '"Coffee machine\'s broken. Again."', '"Did you hear something in the vents?"'];
+const peopleOK = n => ['researcher', 'worker', 'tech'].includes(n.type) && n.alive && !n.infected && !n.latchedBy && n.ground !== false && !(n.scared > .2) && !(n.wound > G.time) && !n.sickT &&
+  !n.access && !n.courierId && !n.snack && !n.held && !n.st?.stun;
+function peopleStep(n, dt, nd) {
+  if (G.alarm || !peopleOK(n)) { n.routineT = null; return; }
+  const intro = G.intro && !G.intro.done && G.mode === 'play';
+  const idleState = n.state === 'type' || n.state === 'idle' || (intro && n.state === 'inspect');
+  if (!idleState) return;
+  if (n.routineT == null) n.routineT = intro && n.state === 'inspect' ? rand(4, 8) : rand(10, 30);
+  n.routineT -= dt; if (n.routineT > 0) return;
+  n.routineT = intro ? rand(14, 24) : rand(18, 40);
+  if (!intro && nd < 260) return;   // not with the hive right there: they would notice it
+  n.prevState = n.state; n.prevFace = n.face; n.home = n.x;
+  const mates = G.npcs.filter(m => m !== n && peopleOK(m) && (m.state === 'type' || m.state === 'idle' || m.state === 'inspect') && Math.abs(m.x - n.x) < 380 && Math.abs(m.x - n.x) > 30 && Math.abs(m.y - n.y) < 30 && !walled(n.x, m.x) && !annexBetween(n.x, m.x) && !(intro && LV.dish != null && Math.abs(m.x - LV.dish) < 220));   // in the opening, only someone away from the bench
+  if (mates.length && Math.random() < .6) {
+    const m = pickFrom(mates), side = sgn(n.x - m.x) || 1, t = rand(5, 9);
+    n.state = 'chat'; n.chat = { m, x: m.x + side * 42, t, lead: true };
+    m.prevState = m.state; m.prevFace = m.face; m.home = m.x; m.state = 'chat'; m.chat = { m: n, x: m.x, t: t + 3, lead: false, wait: true }; m.routineT = rand(18, 40);
+  } else {
+    // in the opening they drift away from the dish, not toward the bench where the worm is
+    let tx = n.x + (intro && LV.dish != null ? (sgn(n.x - LV.dish) || 1) : Math.random() < .5 ? -1 : 1) * (intro ? rand(330, 480) : rand(70, 200));
+    if (walled(n.x, tx) || annexBetween(n.x, tx) || Math.abs(groundAt(tx) - n.y) > 6) tx = n.x - (tx - n.x);
+    if (walled(n.x, tx) || annexBetween(n.x, tx) || Math.abs(groundAt(tx) - n.y) > 6) { n.state = n.prevState; return; }
+    n.state = 'stroll'; n.stroll = { x: tx, look: intro ? rand(5, 9) : rand(2.5, 5), t: 0, noTurn: intro };
+  }
+}
+function chatStep(n, dt) {
+  if (!n.chat) { n.state = 'idle'; n.talk = 0; return 0; }
+  const c = n.chat, m = c.m;
+  const back = () => { n.chat = null; n.talk = 0; if (n.prevState === 'inspect') { n.state = 'walkin'; n.target = LV.dish + 52; } else { n.state = 'walkback'; } };
+  if (!m || !m.alive || m.infected || m.state !== 'chat' || G.alarm || n.scared > .2) { back(); return 0; }
+  const d = c.x - n.x;
+  if (c.lead && Math.abs(d) > 4 && !c.there) { c.walkT = (c.walkT || 0) + dt; if (c.walkT > 9) { back(); return 0; } n.face = sgn(d); return sgn(d) * 58; }
+  if (c.lead && !c.there) { c.there = true; m.chat.wait = false; }
+  if (c.wait) { n.face = sgn(m.x - n.x) || n.face; return 0; }   // the one being visited turns to watch them come over
+  n.face = sgn(m.x - n.x) || n.face; c.t -= dt;
+  n.talk = ((Math.floor(G.time * 1.3) + (c.lead ? 0 : 1)) % 2 === 0) ? 1 : 0;   // they take turns
+  if (c.lead && !c.said && Math.abs(n.x - G.cam.x) < 500 && Math.random() < dt * .5) { c.said = true; hint(pickFrom(CHAT_LINES), 2.4, true); }
+  if (c.t <= 0) { if (c.lead && m.chat) m.chat.t = Math.min(m.chat.t, 0); back(); }
+  return 0;
+}
+function strollStep(n, dt) {
+  if (!n.stroll) { n.state = 'idle'; return 0; }
+  const S = n.stroll, d = S.x - n.x;
+  if (G.alarm || n.scared > .2) { n.stroll = null; n.state = n.prevState === 'inspect' ? 'walkin' : 'walkback'; if (n.state === 'walkin') n.target = LV.dish + 52; return 0; }
+  if (!S.arrived && Math.abs(d) > 4) { S.walkT = (S.walkT || 0) + dt; if (S.walkT > 9) S.arrived = true; else { n.face = sgn(d); return sgn(d) * 45; } }
+  S.arrived = true; S.t += dt;
+  if (S.t > S.look * .5 && !S.turned && !S.noTurn) { S.turned = true; n.face = -n.face; }   // look around a bit
+  if (S.t > S.look) { n.stroll = null; if (n.prevState === 'inspect') { n.state = 'walkin'; n.target = LV.dish + 52; } else n.state = 'walkback'; }
+  return 0;
+}
 // ---------- staff ----------
 function npcStep(dt) {
   const act = controllable();
@@ -562,11 +624,15 @@ function npcStep(dt) {
     if (n.state === 'out' && n.outT > 0) { n.outT -= dt; if (n.outT <= 0 && n.type !== 'specimen') { n.state = 'cower'; n.hurt = 0; } }
     let want = 0;
     if (zoneAt(n.x, 'gas') && !(n.res && n.res.drowsy > G.time) && n.type !== 'specimen' && n.state !== 'out' && n.state !== 'retreat') { n.state = 'out'; n.scared = 0; }
+    peopleStep(n, dt, nd);
+    if (n.state !== 'chat' && n.talk) n.talk = 0;
     switch (n.state) {
+      case 'chat': want = chatStep(n, dt) * spd; break;
+      case 'stroll': want = strollStep(n, dt) * spd; break;
       case 'sweep': want = sweepStep(n, dt); break;
       case 'stomp': want = stompStep(n, dt); break;
       case 'grab': { const I = G.intro, d = I.px - n.x; if (!I || I.done || !I.grab || I.grab.n !== n) { n.state = 'walkback'; break; } n.face = sgn(d) || n.face; want = Math.abs(d) < 14 ? 0 : sgn(d) * 88; break; }   // after the worm: it has to be reached by hand
-      case 'walkback': { const d = n.home - n.x; if (Math.abs(d) < 4) { n.state = n.prevState || 'idle'; n.face = n.prevFace || n.face; } else { want = sgn(d) * 55; n.face = sgn(d); } break; }
+      case 'walkback': { const d = n.home - n.x; if (Math.abs(d) < 4) { n.state = n.prevState === 'chat' || n.prevState === 'stroll' ? 'idle' : n.prevState || 'idle'; n.face = n.prevFace || n.face; } else { want = sgn(d) * 55; n.face = sgn(d); } break; }
       case 'walkin': { const d = n.target - n.x; if (Math.abs(d) < 3) { n.state = 'inspect'; n.face = -1; } else { want = sgn(d) * 62; n.face = sgn(d); } break; }
       case 'mop': want = Math.sin(G.time * .5 + n.id) * 18; break;
       case 'guard': case 'hunter': {
@@ -1003,7 +1069,7 @@ function cameraStep(dt) {
     c.x = lerp(c.x, LV.end + 380, dt * .6); c.y = lerp(c.y, -260, dt * .5); c.zoom = lerp(c.zoom, .55, dt * .45 * (1 + k));
   } else {
     const act = controllable(), ref = act.length ? act : living();
-    if (G.reveal) { G.reveal.t += dt; if (G.reveal.t > 2.6) G.reveal = null; }   // a new floor: a slow look ahead, then back
+    if (G.reveal) { G.reveal.t += dt; if (G.reveal.t > 2.6 || (G.reveal.t > .4 && G.input && Math.abs(G.input.x || 0) > .3)) G.reveal = null; }   // moving the stick cuts it short   // a new floor: a slow look ahead, then back
     if (G.reveal && G.reveal.t < 2.2) { c.x = lerp(c.x, G.reveal.x, clamp(dt * 1.1, 0, 1)); c.zoom = lerp(c.zoom, .7, clamp(dt * .9, 0, 1)); c.y = lerp(c.y, -190, clamp(dt, 0, 1)); }
     else if (ref.length) {
       const xs = ref.map(h => h.x), avg = xs.reduce((a, b) => a + b, 0) / xs.length, mean = G.leader && (ref.includes(G.leader) || G.leader.job) ? lerp(avg, G.leader.x, .75) : avg, span = Math.max(...xs) - Math.min(...xs);
