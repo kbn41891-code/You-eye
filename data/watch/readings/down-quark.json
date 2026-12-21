@@ -1,1 +1,9 @@
-{}
+{
+ "3152049": {
+  "claims": [],
+  "read_at": "2026-12-21T04:29:34Z",
+  "reader": "nemotron-3.5-super",
+  "relations": [],
+  "relevance": "Mentions a vector-like down-type quark D and down-type quark fields d_Ri, but states no properties of the Standard Model down quark or down antiquark."
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "3103734": {
+  "claims": [],
+  "read_at": "2026-12-21T04:16:54Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about electron‑neutrino properties are made in the abstract."
+ },
+ "3116629": {
+  "claims": [],
+  "read_at": "2026-12-21T04:16:54Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about electron‑neutrino properties are made in the abstract."
+ },
+ "3129478": {
+  "claims": [],
+  "read_at": "2026-12-21T04:05:56Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Measures νe charged‑current cross section on argon without pions, no νe properties are quoted."
+ },
+ "3139334": {
+  "claims": [],
+  "read_at": "2026-12-21T04:05:56Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Determines Q‑values for Sn113 electron‑capture decay, no νe properties are quoted."
+ },
+ "3205294": {
+  "claims": [],
+  "read_at": "2026-12-21T04:05:56Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "First measurement of νe cross sections in kinematic imbalance variables, no νe properties are quoted."
+ },
+ "3217583": {
+  "claims": [],
+  "read_at": "2026-12-21T04:16:54Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about electron‑neutrino properties are made in the abstract."
+ },
+ "3231194": {
+  "claims": [],
+  "read_at": "2026-12-21T04:05:56Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Reports measured cross sections for νe+ν̄e on argon, no intrinsic νe properties are quoted."
+ },
+ "3241216": {
+  "claims": [],
+  "read_at": "2026-12-21T04:05:56Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "First flux‑integrated differential cross section for νe on argon in kinematic imbalance variables, no νe properties are quoted."
+ },
+ "3241226": {
+  "claims": [],
+  "read_at": "2026-12-21T04:05:56Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Measures νe cross sections with transverse kinematic imbalance, no νe properties are quoted."
+ }
+}

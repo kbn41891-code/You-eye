@@ -1,0 +1,86 @@
+{
+ "3241486": {
+  "claims": [],
+  "read_at": "2026-12-21T04:18:15Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the photon itself are made in this abstract."
+ },
+ "3242428": {
+  "claims": [],
+  "read_at": "2026-12-21T04:18:15Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the photon itself are made in this abstract."
+ },
+ "3242686": {
+  "claims": [],
+  "read_at": "2026-12-21T04:18:15Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the photon itself are made in this abstract."
+ },
+ "3242863": {
+  "claims": [],
+  "read_at": "2026-12-21T04:18:15Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the photon itself are made in this abstract."
+ },
+ "3242937": {
+  "claims": [],
+  "read_at": "2026-12-21T04:18:15Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the photon itself are made in this abstract."
+ },
+ "3243195": {
+  "claims": [],
+  "read_at": "2026-12-21T04:07:59Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Extends dipole subtraction formalism to photon emission from W bosons; no photon property claims are made."
+ },
+ "3243203": {
+  "claims": [],
+  "read_at": "2026-12-21T04:07:59Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Studies polarized photons in two‑photon collisions; no photon property claims are stated."
+ },
+ "3243230": {
+  "claims": [],
+  "read_at": "2026-12-21T04:07:59Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Calculates QED corrections to photon polarisation in Kerr scattering; no photon property claims are given."
+ },
+ "3244501": {
+  "claims": [],
+  "read_at": "2026-12-21T04:18:15Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the photon itself are made in this abstract."
+ },
+ "3244563": {
+  "claims": [],
+  "read_at": "2026-12-21T04:07:59Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Describes a system for measuring absolute photon flux but does not state any intrinsic properties of the photon."
+ },
+ "3244678": {
+  "claims": [],
+  "read_at": "2026-12-21T04:07:59Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Discusses photon loss and distinguishability thresholds in a spin‑photon architecture but gives no numerical values or limits for photon properties."
+ },
+ "3244686": {
+  "claims": [],
+  "read_at": "2026-12-21T04:07:59Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Reports strong coupling between a microwave photon and an Andreev spin, but does not provide any photon property claims."
+ }
+}

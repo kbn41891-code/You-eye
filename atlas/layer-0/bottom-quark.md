@@ -102,29 +102,35 @@ Not counted (mass, unspecified mass definition (Wikidata)): 4183 from wikidata. 
 
 ## What you have been reading (literature watch)
 
-21 papers that name you (INSPIRE-HEP, since 2026-01-02); 6 read so far, 12 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+21 papers that name you (INSPIRE-HEP, since 2026-01-02); 20 read so far, 12 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
 
-### Values and limits reported about you (1)
+### Values and limits reported about you (3)
 
+- mass (measurement): "${\overline{m}}_b\left({\overline{m}}_b\right) = 4161.0 \pm 9.0\text{ MeV}" [word for word] — New determinations of the charm and bottom quark masses using QCD quarkonium sum rules (2026-05-08, arXiv:2605.07618)
+- cross section (measurement): "σb¯b ≈ 0.4 mb" [word for word] — Measurement of charm and beauty quark production cross sections with the CMS Experiment at (2026-04-22, doi:10.3204/PUBDB-2026-01507)
 - bottom-quark mass (b-QUARK MASS) (measurement): "m_b(m_H) = 2.38 ^{+0.24}_{-0.21}	ext { GeV}" [QUOTE NOT FOUND, unreliable] — The bottom quark mass at high scale (2026-08-25, doi:10.1140/epjp/s13360-026-08035-3)
 
-### Relationships reported (2)
+### Relationships reported (6)
 
+- bottom quark scalar production via db fusion and sb fusion (word for word) — Probing a TeV-scale scalar decaying to a light quark and dark matter in association with a (arXiv:2612.13665)
+- bottom quark charged Higgs boson (word for word) — Search for charged Higgs bosons decaying to a top and a bottom quark in the lepton plus je (INSPIRE 3198835)
+- bottom quark-antiquark pair dark Higgs boson (word for word) — Search for dark matter produced in association with a dark Higgs boson decaying into a bot (arXiv:2604.20999)
+- bottom quark pairs Higgs boson (word for word) — Search for a boosted Higgs boson decaying to bottom quark pairs in association with a W or (arXiv:2601.05362)
 - decay product Higgs boson (quote not found) — Next-to-leading order QCD corrections to the decay of Higgs boson into χcJ associated with (doi:10.1016/j.physletb.2026.141177)
 - produced in scattering μ+μ−→b b¯ (quote not found) — Bottom quark electroweak dipole moments at a high-energy μ−collider (arXiv:2606.24410)
 
 ### Latest papers that name you
 
-- 2026-12-08 · Probing a TeV-scale scalar decaying to a light quark and dark matter in association with a bottom quark at the LHC
+- 2026-12-08 · Probing a TeV-scale scalar decaying to a light quark and dark matter in association with a bottom quark at the LHC — Probing a TeV-scale scalar decaying to a light quark and dark matter in association with a bottom quark at the LHC
 - 2026-11-18 · Search for Heavy Charged Higgs Bosons in Boosted Top and Bottom Quark Final States at a 1.4 TeV Future Lepton Collider — No mention of the bottom quark itself, only of top–bottom final states.
 - 2026-11-17 · Next-to-leading order QCD corrections to the decay of Higgs boson into χcJ associated with a bottom quark pair — Mentions the bottom quark only as a decay product in the process H→b χcJ b̄.
 - 2026-11-16 · From Top to Bottom: Quark Mass Hierarchies in Heterotic String Theory — Discusses the bottom quark mass only in the context of realistic mass hierarchies, not giving a numerical value.
-- 2026-11-05 · Investigating bottom quark effects in Higgs boson pair production
-- 2026-09-24 · Bottom quark effects in Higgs boson pair production at the LHC
-- 2026-09-15 · The production of bottom-flavoured jets at the LHC through bottom-quark pair production at NNLO+PS
-- 2026-08-29 · Evidence for the dead-cone effect in bottom quark initiated jets produced in proton-proton collisions at $\sqrt{s}$ = 13
+- 2026-11-05 · Investigating bottom quark effects in Higgs boson pair production — Discusses effects of bottom quark masses in Higgs boson pair production, noting negligible impact on total cross section but significant near threshold.
+- 2026-09-24 · Bottom quark effects in Higgs boson pair production at the LHC — Reports calculation of bottom quark contributions to Higgs pair production, including two-loop master integrals expanded in bottom quark mass and leading logarithmic corrections suppressed by the bottom quark mass.
+- 2026-09-15 · The production of bottom-flavoured jets at the LHC through bottom-quark pair production at NNLO+PS — Studies bottom-flavoured jet production via bottom-quark pair production, including full bottom-quark mass effects at NNLO+PS and comparisons to data.
+- 2026-08-29 · Evidence for the dead-cone effect in bottom quark initiated jets produced in proton-proton collisions at $\sqrt{s}$ = 13 — Measures emission density of bottom quark jets to observe the dead-cone effect, confirming suppression of collinear gluon emissions from a massive quark.
 - 2026-08-25 · The bottom quark mass at high scale — Provides a measurement of the running bottom‑quark mass at the Higgs scale.
-- 2026-08-15 · Sensitivity to single vectorlike bottom quark production at 3 TeV CLIC
+- 2026-08-15 · Sensitivity to single vectorlike bottom quark production at 3 TeV CLIC — Investigates single electroweak production of a vectorlike bottom quark at 3 TeV CLIC, focusing on decay to a Higgs boson and a bottom quark.
 
 ## What is not known
 
@@ -132,7 +138,7 @@ Not counted (mass, unspecified mass definition (Wikidata)): 4183 from wikidata. 
 
 ## How you were built
 
-78 recorded steps. First: 2026-12-20T15:36:23Z by layer0-builder.
+78 recorded steps. First: 2026-12-21T04:36:32Z by layer0-builder.
 
 - layer0-builder: 77 steps
 - watch: 1 steps

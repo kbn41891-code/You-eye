@@ -1,0 +1,125 @@
+{
+ "3140841": {
+  "claims": [],
+  "read_at": "2026-12-21T04:20:20Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Search for Higgs + Z production; no Z‑boson property reported."
+ },
+ "3145474": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "Br^fid(Z→μμγ)",
+    "quote": "Br^fid(Z → μμγ) = (3.34 ± 0.016) × 10^−4",
+    "uncertainty": "±0.016",
+    "unit": "×10^−4",
+    "value": "(3.34 ± 0.016) ×10^−4"
+   }
+  ],
+  "read_at": "2026-12-21T04:20:20Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Measures the fiducial branching fraction of the radiative Z‑boson decay Z→μμγ."
+ },
+ "3147002": {
+  "claims": [
+   {
+    "kind": "calculation",
+    "property": "Z‑boson contributions",
+    "quote": "Z‑boson contributions arise at the level of ≃3×10^−6",
+    "uncertainty": "",
+    "unit": "",
+    "value": "≈3×10^−6"
+   }
+  ],
+  "read_at": "2026-12-21T04:20:20Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Quantifies Z‑boson contributions to τ‑lepton dipole moment observables."
+ },
+ "3151997": {
+  "claims": [],
+  "read_at": "2026-12-21T04:20:20Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Reports an unexpected vortex‑like configuration of Z‑boson spins; no numerical Z‑boson property given."
+ },
+ "3166760": {
+  "claims": [],
+  "read_at": "2026-12-21T04:20:20Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Studies B→ωμ⁺μ⁻ decay in a Z′ model; no direct Z‑boson property reported."
+ },
+ "3170988": {
+  "claims": [],
+  "read_at": "2026-12-21T04:20:20Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "J/ψ + ϒ(1S)",
+    "quote": "Z→J/ψ+Υ(1S)",
+    "relation": "decays into"
+   },
+   {
+    "other": "η_b + J/ψ",
+    "quote": "Z→η_b+J/ψ",
+    "relation": "decays into"
+   },
+   {
+    "other": "η_c + Υ(1S)",
+    "quote": "Z→η_c+Υ(1S)",
+    "relation": "decays into"
+   },
+   {
+    "other": "S‑wave quarkonium + γ",
+    "quote": "Z→X(Q\\bar{Q})γ",
+    "relation": "decays into"
+   }
+  ],
+  "relevance": "Discusses Z‑boson decays into S‑wave quarkonia and related processes."
+ },
+ "3171599": {
+  "claims": [],
+  "read_at": "2026-12-21T04:10:03Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Investigates radiative decays of the Z boson into charmonium states; no quantitative Z‑boson property claims are presented."
+ },
+ "3180722": {
+  "claims": [],
+  "read_at": "2026-12-21T04:10:03Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Measures Xi−/Xi+ production rates in jets from Z‑boson decays, but gives no numerical Z‑boson property values."
+ },
+ "3186994": {
+  "claims": [],
+  "read_at": "2026-12-21T04:10:03Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Searches for a top‑philic Z′ boson; does not report any Z‑boson measurements."
+ },
+ "3204853": {
+  "claims": [],
+  "read_at": "2026-12-21T04:10:03Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Studies paired charmonium and bottomonium production in Z‑boson decays, but provides no quantitative Z‑boson properties."
+ },
+ "3207661": {
+  "claims": [],
+  "read_at": "2026-12-21T04:10:03Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Presents constraints on a hypothetical Z′ boson mass; no numerical statements about the Standard Model Z boson."
+ },
+ "3241710": {
+  "claims": [],
+  "read_at": "2026-12-21T04:10:03Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Discusses Z boson decays into muon‑antimuon or electron‑positron pairs as part of the H→Zγ search."
+ }
+}

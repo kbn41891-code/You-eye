@@ -79,7 +79,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## What you have been reading (literature watch)
 
-132 papers that name you (INSPIRE-HEP, since 2026); 0 read so far, 22 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+132 papers that name you (INSPIRE-HEP, since 2026); 6 read so far, 22 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
 
 ### Latest papers that name you
 
@@ -101,7 +101,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-66 recorded steps. First: 2026-12-20T15:36:23Z by layer0-builder.
+66 recorded steps. First: 2026-12-21T04:36:32Z by layer0-builder.
 
 - layer0-builder: 65 steps
 - watch: 1 steps

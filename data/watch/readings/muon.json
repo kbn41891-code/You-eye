@@ -1,10 +1,150 @@
 {
+ "3230266": {
+  "claims": [],
+  "read_at": "2026-12-21T04:15:32Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Studies dipole moments of the τ lepton at future muon colliders; no direct muon property claims."
+ },
+ "3230686": {
+  "claims": [],
+  "read_at": "2026-12-21T04:15:32Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Summarises precision muon physics, including measurements of muon charge, mass, and magnetic moment."
+ },
+ "3232249": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "muon anomalous magnetic anomaly aμ",
+    "quote": "precision of 127 ppb",
+    "uncertainty": "",
+    "unit": "ppb",
+    "value": "127"
+   }
+  ],
+  "read_at": "2026-12-21T04:15:32Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Describes computing strategies for the Fermilab Muon g-2 experiment, which measured aμ with 127 ppb precision."
+ },
+ "3233094": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "muon anomalous magnetic anomaly aμ",
+    "quote": "final accuracy of 124 parts per billion (ppb)",
+    "uncertainty": "",
+    "unit": "ppb",
+    "value": "124"
+   }
+  ],
+  "read_at": "2026-12-21T04:15:32Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Details the final Fermilab Muon g‑2 measurement of aμ with 124 ppb accuracy."
+ },
+ "3234547": {
+  "claims": [],
+  "read_at": "2026-12-21T04:04:34Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Reviews hadronic light‑by‑light contributions to muon g‑2; no muon property values are quoted."
+ },
+ "3235709": {
+  "claims": [],
+  "read_at": "2026-12-21T04:04:34Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Considers intense muon beams for heavy neutral lepton searches; no muon property values are quoted."
+ },
+ "3235966": {
+  "claims": [],
+  "read_at": "2026-12-21T04:04:34Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Studies a future muon–proton collider; no muon property values are quoted."
+ },
+ "3237332": {
+  "claims": [],
+  "read_at": "2026-12-21T04:04:34Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "right‑handed charged currents",
+    "quote": "Polarised muon decay provides a low‑energy test of the right‑handed charged currents",
+    "relation": "polarized muon decay"
+   }
+  ],
+  "relevance": "Discusses polarized muon decay as a test of right‑handed currents; no numerical muon property values are given."
+ },
+ "3239528": {
+  "claims": [],
+  "read_at": "2026-12-21T04:04:34Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "vector meson polarization",
+    "quote": "the muon polarization normal to the decay plane of the semileptonic decay, but also from the the different polarization states of the vector meson",
+    "relation": "muon polarization normal to decay plane"
+   }
+  ],
+  "relevance": "Mentions muon polarization in semileptonic B+ and D+ decays but gives no numerical values for muon properties."
+ },
+ "3239621": {
+  "claims": [],
+  "read_at": "2026-12-21T04:04:34Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Describes searches for long‑lived charged particles using the ATLAS muon spectrometer; no muon property values are quoted."
+ },
+ "3240067": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "muon anomalous magnetic anomaly aμ",
+    "quote": "final precision of 127 ppb",
+    "uncertainty": "",
+    "unit": "ppb",
+    "value": "127"
+   }
+  ],
+  "read_at": "2026-12-21T04:15:32Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Reviews the history and precision of muon anomalous magnetic moment measurements, including the Fermilab result."
+ },
  "3241576": {
   "claims": [],
   "read_at": "2026-12-20T04:45:29Z",
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "No statements about the muon or antimuon properties are made in this abstract."
+ },
+ "3241989": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "muon anomalous magnetic anomaly aμ",
+    "quote": "aμ = 1165920705 (148) ×10−12",
+    "uncertainty": "148",
+    "unit": "×10−12",
+    "value": "1165920705"
+   },
+   {
+    "kind": "measurement",
+    "property": "muon anomalous magnetic anomaly aμ",
+    "quote": "final accuracy of 124 parts per billion (ppb)",
+    "uncertainty": "",
+    "unit": "ppb",
+    "value": "124"
+   }
+  ],
+  "read_at": "2026-12-21T04:15:32Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Reports the most precise measurement of the muon anomalous magnetic moment aμ."
  },
  "3242831": {
   "claims": [],

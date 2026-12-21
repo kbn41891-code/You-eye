@@ -6,6 +6,20 @@
   "relations": [],
   "relevance": "No direct statement about the Standard Model W boson properties; the paper measures Higgs production in the W^+W^- decay channel."
  },
+ "3109250": {
+  "claims": [],
+  "read_at": "2026-12-21T04:19:39Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract presents calculations of W‑boson mediated processes and cross‑section ratios, but it does not state any numerical properties or relations of the W boson itself."
+ },
+ "3124265": {
+  "claims": [],
+  "read_at": "2026-12-21T04:19:39Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract extends the concept of dark moments to the W boson and discusses production rates involving W+DP, but no numerical values or relations for the W boson itself are given."
+ },
  "3125179": {
   "claims": [],
   "read_at": "2026-12-20T04:37:25Z",
@@ -46,6 +60,13 @@
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "Measures the W boson mass from hadronic decays."
+ },
+ "3182738": {
+  "claims": [],
+  "read_at": "2026-12-21T04:19:39Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract discusses angular coefficients for Z and W boson production but does not provide any numerical properties or relations specific to the W boson."
  },
  "3186740": {
   "claims": [],

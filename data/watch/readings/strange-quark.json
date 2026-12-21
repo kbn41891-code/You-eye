@@ -1,10 +1,66 @@
 {
+ "3105154": {
+  "claims": [],
+  "read_at": "2026-12-21T04:00:26Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the strange quark itself are made in this abstract."
+ },
+ "3105156": {
+  "claims": [],
+  "read_at": "2026-12-21T04:00:26Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the strange quark itself are made in this abstract."
+ },
+ "3120617": {
+  "claims": [],
+  "read_at": "2026-12-21T04:00:26Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the strange quark itself are made in this abstract."
+ },
+ "3136089": {
+  "claims": [],
+  "read_at": "2026-12-21T04:00:26Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the strange quark itself are made in this abstract."
+ },
+ "3162145": {
+  "claims": [],
+  "read_at": "2026-12-21T04:00:26Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the strange quark itself are made in this abstract."
+ },
+ "3170338": {
+  "claims": [],
+  "read_at": "2026-12-21T04:21:42Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the strange quark itself are made in the abstract."
+ },
+ "3170868": {
+  "claims": [],
+  "read_at": "2026-12-21T04:21:42Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the strange quark itself are made in the abstract."
+ },
  "3177929": {
   "claims": [],
   "read_at": "2026-12-20T04:41:22Z",
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "The abstract studies CFL strange quark stars with dark matter, but it does not provide any numerical property of the strange quark itself."
+ },
+ "3186936": {
+  "claims": [],
+  "read_at": "2026-12-21T04:21:42Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the strange quark itself are made in the abstract."
  },
  "3190189": {
   "claims": [],
@@ -27,6 +83,41 @@
   "relations": [],
   "relevance": "The abstract describes a model of strange quark matter with a QCD‑informed running strange quark mass, but it does not provide any numerical value or limit for the strange quark mass or other properties."
  },
+ "3206907": {
+  "claims": [],
+  "read_at": "2026-12-21T04:21:42Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the strange quark itself are made in the abstract."
+ },
+ "3210507": {
+  "claims": [],
+  "read_at": "2026-12-21T04:21:42Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the strange quark itself are made in the abstract."
+ },
+ "3215038": {
+  "claims": [],
+  "read_at": "2026-12-21T04:11:25Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the strange quark itself are present in the abstract."
+ },
+ "3217091": {
+  "claims": [],
+  "read_at": "2026-12-21T04:21:42Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the strange quark itself are made in the abstract."
+ },
+ "3217568": {
+  "claims": [],
+  "read_at": "2026-12-21T04:11:25Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the strange quark itself are present in the abstract."
+ },
  "3219459": {
   "claims": [],
   "read_at": "2026-12-20T04:41:22Z",
@@ -40,5 +131,40 @@
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "The abstract reports a measurement of Λ baryon polarization in strange jets, implying that the strange quark produced in W→c s decays is fully polarized, but it does not give any numerical property of the strange quark itself."
+ },
+ "3222857": {
+  "claims": [],
+  "read_at": "2026-12-21T04:11:25Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the strange quark itself are present in the abstract."
+ },
+ "3227740": {
+  "claims": [],
+  "read_at": "2026-12-21T04:11:25Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the strange quark itself are present in the abstract."
+ },
+ "3232175": {
+  "claims": [],
+  "read_at": "2026-12-21T04:11:25Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the strange quark itself are present in the abstract."
+ },
+ "3234804": {
+  "claims": [],
+  "read_at": "2026-12-21T04:11:25Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the strange quark itself are present in the abstract."
+ },
+ "3236767": {
+  "claims": [],
+  "read_at": "2026-12-21T04:00:26Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the strange quark itself are made in this abstract."
  }
 }

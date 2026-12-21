@@ -74,20 +74,20 @@ Not counted (mass, unspecified mass definition (Wikidata)): 93 from wikidata. Co
 
 ## What you have been reading (literature watch)
 
-33 papers that name you (INSPIRE-HEP, since 2026); 6 read so far, 11 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+33 papers that name you (INSPIRE-HEP, since 2026); 24 read so far, 11 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
 
 ### Latest papers that name you
 
-- 2026-12-01 · Matching Anisotropic Strange Quark Stars properties with observational Constraints: Implications for Massive Pulsars and
-- 2026-11-26 · Vector-enhanced strange quark matter: compact-star stability and tidal deformability constraints
-- 2026-11-11 · Magnetized strange quark matter in hypersurface-homogeneous $f(R,T)$ cosmology: physical closure, isotropization and lat
-- 2026-11-04 · Early Evolution of Strange Quark Stars Admixed with Fermionic Dark Matter
-- 2026-11-03 · Deconfinement Confined to the Heaviest Neutron Stars: Strange Quark Matter from a Flavor-Dressed Contact Interaction
+- 2026-12-01 · Matching Anisotropic Strange Quark Stars properties with observational Constraints: Implications for Massive Pulsars and — No statements about the strange quark itself are made in this abstract.
+- 2026-11-26 · Vector-enhanced strange quark matter: compact-star stability and tidal deformability constraints — No statements about the strange quark itself are present in the abstract.
+- 2026-11-11 · Magnetized strange quark matter in hypersurface-homogeneous $f(R,T)$ cosmology: physical closure, isotropization and lat — No statements about the strange quark itself are present in the abstract.
+- 2026-11-04 · Early Evolution of Strange Quark Stars Admixed with Fermionic Dark Matter — No statements about the strange quark itself are present in the abstract.
+- 2026-11-03 · Deconfinement Confined to the Heaviest Neutron Stars: Strange Quark Matter from a Flavor-Dressed Contact Interaction — No statements about the strange quark itself are present in the abstract.
 - 2026-10-30 · A first look at strange-quark polarization in top-quark decays with CMS Open Data — The abstract reports a measurement of Λ baryon polarization in strange jets, implying that the strange quark produced in W→c s decays is fully polarized, but it does not give any numerical property of the strange quark itself.
 - 2026-10-27 · Quasiparticle modeling of strange quark stars with in-medium QCD effects at finite temperature and strong magnetic field — The abstract discusses a quasiparticle model of strange quark matter and strange quark stars, but it does not state any numerical property of the strange quark itself.
-- 2026-10-13 · Quasiparticle Modeling of Strongly Magnetized Strange Quark Systems
-- 2026-10-09 · Strange quark matter as dark matter
-- 2026-10-06 · Strange-quark-number-dependent response to partonic dynamics in baryon-rich Au+Au collisions
+- 2026-10-13 · Quasiparticle Modeling of Strongly Magnetized Strange Quark Systems — No statements about the strange quark itself are present in the abstract.
+- 2026-10-09 · Strange quark matter as dark matter — No statements about the strange quark itself are present in the abstract.
+- 2026-10-06 · Strange-quark-number-dependent response to partonic dynamics in baryon-rich Au+Au collisions — No statements about the strange quark itself are made in the abstract.
 
 ## What is not known
 
@@ -95,7 +95,7 @@ Not counted (mass, unspecified mass definition (Wikidata)): 93 from wikidata. Co
 
 ## How you were built
 
-18 recorded steps. First: 2026-12-20T15:36:23Z by layer0-builder.
+18 recorded steps. First: 2026-12-21T04:36:32Z by layer0-builder.
 
 - layer0-builder: 17 steps
 - watch: 1 steps

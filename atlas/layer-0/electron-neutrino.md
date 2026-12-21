@@ -55,19 +55,19 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## What you have been reading (literature watch)
 
-9 papers that name you (INSPIRE-HEP, since 2026); 0 read so far, 6 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+9 papers that name you (INSPIRE-HEP, since 2026); 9 read so far, 6 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
 
 ### Latest papers that name you
 
-- 2026-11-18 · Measurements of the total and differential inclusive electron neutrino charged-current cross sections on argon with SBND
-- 2026-11 · A Measurement of Transverse Kinematic Imbalance in Electron Neutrino-Nucleus Interactions using the MINERvA Detector
-- 2026-09-17 · First Measurement of Differential Cross Sections in Kinematic Imbalance Variables with Electron Neutrino Interactions Us
-- 2026-04-03 · Precise determination of electron-capture Q value of Sn113 decay related to electron neutrino mass measurements
-- 2026-03-13 · Measurements of the electron neutrino-argon differential cross section without pions in the final state in MicroBooNE
-- 2026-02-03 · Probing a Five Dimensional ${L_\mu -L_\tau }$ Model via Elastic Electron-Neutrino Scattering Processes
-- 2026-01-02 · Probing $U(1)_{L_{\mu }-L_{\tau }}$ Extra-Dimensional Model via Electron-Neutrino Elastic Scattering
-- 2026 · Development of Electron Identification Methods Using Multiple Detectors for Electron-Neutrino Event Selection in the Upg
-- 2026 · First Measurement of Electron Neutrino Cross Sections in Kinematic Imbalance Variables using the MicroBooNE Detector
+- 2026-11-18 · Measurements of the total and differential inclusive electron neutrino charged-current cross sections on argon with SBND — Reports measured cross sections for νe+ν̄e on argon, no intrinsic νe properties are quoted.
+- 2026-11 · A Measurement of Transverse Kinematic Imbalance in Electron Neutrino-Nucleus Interactions using the MINERvA Detector — Measures νe cross sections with transverse kinematic imbalance, no νe properties are quoted.
+- 2026-09-17 · First Measurement of Differential Cross Sections in Kinematic Imbalance Variables with Electron Neutrino Interactions Us — First measurement of νe cross sections in kinematic imbalance variables, no νe properties are quoted.
+- 2026-04-03 · Precise determination of electron-capture Q value of Sn113 decay related to electron neutrino mass measurements — Determines Q‑values for Sn113 electron‑capture decay, no νe properties are quoted.
+- 2026-03-13 · Measurements of the electron neutrino-argon differential cross section without pions in the final state in MicroBooNE — Measures νe charged‑current cross section on argon without pions, no νe properties are quoted.
+- 2026-02-03 · Probing a Five Dimensional ${L_\mu -L_\tau }$ Model via Elastic Electron-Neutrino Scattering Processes — No statements about electron‑neutrino properties are made in the abstract.
+- 2026-01-02 · Probing $U(1)_{L_{\mu }-L_{\tau }}$ Extra-Dimensional Model via Electron-Neutrino Elastic Scattering — No statements about electron‑neutrino properties are made in the abstract.
+- 2026 · Development of Electron Identification Methods Using Multiple Detectors for Electron-Neutrino Event Selection in the Upg — No statements about electron‑neutrino properties are made in the abstract.
+- 2026 · First Measurement of Electron Neutrino Cross Sections in Kinematic Imbalance Variables using the MicroBooNE Detector — First flux‑integrated differential cross section for νe on argon in kinematic imbalance variables, no νe properties are quoted.
 
 ## What is not known
 
@@ -76,7 +76,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-9 recorded steps. First: 2026-12-20T15:36:23Z by layer0-builder.
+9 recorded steps. First: 2026-12-21T04:36:32Z by layer0-builder.
 
 - layer0-builder: 8 steps
 - watch: 1 steps

@@ -1,0 +1,182 @@
+{
+ "3224044": {
+  "claims": [
+   {
+    "kind": "statement",
+    "property": "gluon mass",
+    "quote": "Despite the presence of the mass gap, gluons remain massless",
+    "uncertainty": "",
+    "unit": "",
+    "value": "massless"
+   }
+  ],
+  "read_at": "2026-12-21T04:18:58Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "infrared singularities",
+    "quote": "sum up all the severe (more singular than $1/q^2$) infrared singularities which can be accommodated by a single full gluon propagator",
+    "relation": "gluon propagator contains severe infrared singularities"
+   },
+   {
+    "other": "physical spectrum",
+    "quote": "it itself prevents gluons to appear in the physical spectrum",
+    "relation": "gluon propagator prevents gluons from appearing in the physical spectrum"
+   }
+  ],
+  "relevance": "States that gluons remain massless despite a mass gap in the gluon propagator."
+ },
+ "3226473": {
+  "claims": [
+   {
+    "kind": "calculation",
+    "property": "gluon mass",
+    "quote": "The zero‑momentum value of the gluon propagator evaluated in the Pinch Technique–Background‑Field Method (PT‑BFM) naturally emerges in the derivation",
+    "uncertainty": "",
+    "unit": "",
+    "value": "zero‑momentum value of the gluon propagator evaluated in the Pinch Technique–Background‑Field Method (PT‑BFM)"
+   }
+  ],
+  "read_at": "2026-12-21T04:18:58Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "Schwinger mechanism",
+    "quote": "the BRST quartet structure incorporates a unique mechanism for dynamical gluon mass generation -- namely, the Schwinger mechanism",
+    "relation": "gluon mass generation via Schwinger mechanism"
+   },
+   {
+    "other": "global gauge charge",
+    "quote": "the Schwinger mechanism is a Higgs mechanism, in that it occurs together with the spontaneous breaking of the global gauge charge",
+    "relation": "gluon mass generation associated with spontaneous breaking of global gauge charge"
+   }
+  ],
+  "relevance": "Links dynamical gluon mass generation to the Schwinger mechanism and color confinement."
+ },
+ "3227978": {
+  "claims": [],
+  "read_at": "2026-12-21T04:18:58Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "spin‑1 quarkonium",
+    "quote": "gluon transverse‑momentum‑dependent fragmentation functions (TMDFFs) into quarkonium through next‑to‑leading order in perturbative QCD",
+    "relation": "gluon fragments into spin‑1 quarkonium"
+   },
+   {
+    "other": "gluon polarization",
+    "quote": "We account for all polarization configurations of both the fragmenting gluon and the produced $J^{\rm PC}=1^{--}$ quarkonium",
+    "relation": "gluon polarization configurations affect fragmentation"
+   }
+  ],
+  "relevance": "Computes gluon transverse‑momentum‑dependent fragmentation functions into spin‑1 quarkonium."
+ },
+ "3232876": {
+  "claims": [
+   {
+    "kind": "calculation",
+    "property": "gluon mass",
+    "quote": "critical coupling of <math altimg=\"si13.svg\"><mrow><msub><mi>α</mi><mi>c</mi></msub><mo linebreak=\"goodbreak\">=</mo><mi>π</mi><mo linebreak=\"goodbreak\">/</mo><mrow><mo>(</mo><mn>3</mn><msub><mi>C</mi><mi>A</mi></msub><mo>)</mo></mrow></mrow></math>",
+    "uncertainty": "",
+    "unit": "",
+    "value": "parameter‑free continuous phase transition at a critical coupling of <math altimg=\"si13.svg\"><mrow><msub><mi>α</mi><mi>c</mi></msub><mo linebreak=\"goodbreak\">=</mo><mi>π</mi><mo linebreak=\"goodbreak\">/</mo><mrow><mo>(</mo><mn>3</mn><msub><mi>C</mi><mi>A</mi></msub><mo>)</mo></mrow></mrow></math>"
+   },
+   {
+    "kind": "calculation",
+    "property": "gluon mass",
+    "quote": "confronting this threshold (<math altimg=\"si14.svg\"><mrow><msub><mi>α</mi><mi>c</mi></msub><mo linebreak=\"goodbreak\">=</mo><mi>π</mi><mo linebreak=\"goodbreak\">/</mo><mn>9</mn></mrow></math>) with the universal infrared freezing limit of the effective strong coupling (<math altimg=\"si15.svg\"><mrow><msub><mi>α</mi><mtext>eff</mtext></msub><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo linebreak=\"goodbreak\">=</mo><mi>π</mi></mrow></math>) analytically indicates that the physical gauge vacuum resides well within the non‑perturbative massive phase",
+    "uncertainty": "",
+    "unit": "",
+    "value": "confronting this threshold (<math altimg=\"si14.svg\"><mrow><msub><mi>α</mi><mi>c</mi></msub><mo linebreak=\"goodbreak\">=</mo><mi>π</mi><mo linebreak=\"goodbreak\">/</mo><mn>9</mn></mrow></math>) with the universal infrared freezing limit of the effective strong coupling (<math altimg=\"si15.svg\"><mrow><msub><mi>α</mi><mtext>eff</mtext></msub><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo linebreak=\"goodbreak\">=</mo><mi>π</mi></mrow></math>) analytically indicates that the physical gauge vacuum resides well within the non‑perturbative massive phase"
+   }
+  ],
+  "read_at": "2026-12-21T04:18:58Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "conformal symmetry",
+    "quote": "the breaking of conformal symmetry into a massive phase is a universal topological consequence of the Yang‑Mills vacuum",
+    "relation": "gluon mass generation is a consequence of breaking of conformal symmetry"
+   }
+  ],
+  "relevance": "Provides a dynamical generation of a gluon mass scale and a critical coupling for the transition."
+ },
+ "3235615": {
+  "claims": [],
+  "read_at": "2026-12-21T04:18:58Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "gluon",
+    "quote": "The exchanged gluons gain anisotropic Debye mass in quark‑gluon plasma with shear",
+    "relation": "gluon exchanges acquire anisotropic Debye mass"
+   },
+   {
+    "other": "quarkonium",
+    "quote": "giving rise to a tensor type correction to the quarkonium potential",
+    "relation": "gluon exchange leads to tensor‑type correction to quarkonium potential"
+   }
+  ],
+  "relevance": "Mentions exchanged gluons acquiring anisotropic Debye mass in a sheared quark‑gluon plasma."
+ },
+ "3235977": {
+  "claims": [],
+  "read_at": "2026-12-21T04:18:58Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "gluon fields",
+    "quote": "The dijet production cross section is therefore written in the form of higher‑twist expansion in terms of the gluon‑field correlators",
+    "relation": "gluon fields appear in higher‑twist expansion of dijet cross section"
+   },
+   {
+    "other": "gluon TMDs",
+    "quote": "which are further related to the gluon TMDs distributions",
+    "relation": "gluon TMDs are related to gluon‑field correlators"
+   }
+  ],
+  "relevance": "Discusses gluon transverse‑momentum‑dependent (TMD) correlators in DIS dijet production."
+ },
+ "3236754": {
+  "claims": [],
+  "read_at": "2026-12-21T04:08:40Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the gluon itself are made in this abstract."
+ },
+ "3239058": {
+  "claims": [],
+  "read_at": "2026-12-21T04:08:40Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the gluon itself are made in this abstract."
+ },
+ "3239062": {
+  "claims": [],
+  "read_at": "2026-12-21T04:08:40Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the gluon itself are made in this abstract."
+ },
+ "3240271": {
+  "claims": [],
+  "read_at": "2026-12-21T04:08:40Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the gluon itself are made in this abstract."
+ },
+ "3243117": {
+  "claims": [],
+  "read_at": "2026-12-21T04:08:40Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the gluon itself are made in this abstract."
+ },
+ "3243760": {
+  "claims": [],
+  "read_at": "2026-12-21T04:08:40Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the gluon itself are made in this abstract."
+ }
+}

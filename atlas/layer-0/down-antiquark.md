@@ -74,11 +74,11 @@ Not counted (mass, unspecified mass definition (Wikidata)): 4.67 from wikidata. 
 
 ## What you have been reading (literature watch)
 
-1 papers that name you (INSPIRE-HEP, since 2026-05-05); 0 read so far, 0 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+1 papers that name you (INSPIRE-HEP, since 2026-05-05); 1 read so far, 0 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
 
 ### Latest papers that name you
 
-- 2026-05-05 · Real and complex singlet-scalar benchmarks with a vector-like down quark for $B\rightarrow X_s\gamma $ and $B_s-\bar{B}_
+- 2026-05-05 · Real and complex singlet-scalar benchmarks with a vector-like down quark for $B\rightarrow X_s\gamma $ and $B_s-\bar{B}_ — Mentions a vector-like down-type quark D and down-type quark fields d_Ri, but states no properties of the Standard Model down quark or down antiquark.
 
 ## What is not known
 
@@ -86,7 +86,7 @@ Not counted (mass, unspecified mass definition (Wikidata)): 4.67 from wikidata. 
 
 ## How you were built
 
-18 recorded steps. First: 2026-12-20T15:36:23Z by layer0-builder.
+18 recorded steps. First: 2026-12-21T04:36:32Z by layer0-builder.
 
 - layer0-builder: 17 steps
 - watch: 1 steps

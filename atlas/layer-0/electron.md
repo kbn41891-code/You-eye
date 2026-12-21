@@ -88,22 +88,30 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## What you have been reading (literature watch)
 
-953 papers that name you (INSPIRE-HEP, since 2026); 6 read so far, 208 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+953 papers that name you (INSPIRE-HEP, since 2026); 24 read so far, 208 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
 
-### Values and limits reported about you (3)
+### Values and limits reported about you (8)
 
 - electron momentum (measurement): "transverse momenta of up to 152 times the free-space photon momentum" [word for word] — Polarization-controlled transverse electron scattering in optical near fields (2026-12-17, arXiv:2612.28810)
 - electron mass at recombination (prediction): "the joint fit gives an electron mass at recombination above its present laboratory value" [word for word] — A Varying Electron-Mass Solution to the $H_0$ and Neutrino-Mass Tensions (2026-12-15, arXiv:2612.25042)
 - gyromagnetic factor (calculation): "the gyromagnetic factor is two" [word for word] — The electron as a rotational mode: Dirac equivalence, local coupling and the decoupling of (2026-12-13, arXiv:2612.20847)
+- electron localization (simulation): "the electron spreads uniformly over the closed surface in its lowest energy state" [word for word] — Electron localization on open and capped conical frusta in an axial magnetic field (2026-12-10, arXiv:2612.29178)
+- electron localization (simulation): "the electron concentrates more strongly near the narrow end of a sharply tapered cone" [word for word] — Electron localization on open and capped conical frusta in an axial magnetic field (2026-12-10, arXiv:2612.29178)
+- polarization (measurement): "81.66% of polarization" [word for word] — Electron spin depolarization during phase-locked acceleration triggered by laser–solid int (2026-12-01, doi:10.1063/5.0342299)
+- electron localization (simulation): "the electron concentrates near the narrow end as that end approaches a sharp tip" [QUOTE NOT FOUND, unreliable] — Electron localization on open and capped conical frusta in an axial magnetic field (2026-12-10, arXiv:2612.29178)
+- electron localization (simulation): "shifts toward the wider region" [QUOTE NOT FOUND, unreliable] — Electron localization on open and capped conical frusta in an axial magnetic field (2026-12-10, arXiv:2612.29178)
 
-### Relationships reported (6)
+### Relationships reported (9)
 
 - effect on sound horizon (word for word) — A Varying Electron-Mass Solution to the $H_0$ and Neutrino-Mass Tensions (arXiv:2612.25042)
 - affects dispersion and scattering of radio waves (word for word) — Extragalactic Probes for a Galactic Model: Validating the NE2025 Galactic Electron Density (arXiv:2612.20416)
 - coupling virtual photon (word for word) — The electron as a rotational mode: Dirac equivalence, local coupling and the decoupling of (arXiv:2612.20847)
+- electron motion influenced by magnetic field magnetic field along the cone axis (word for word) — Electron localization on open and capped conical frusta in an axial magnetic field (arXiv:2612.29178)
+- electron spin qubit interacts with hole spin qubit via dipole-dipole coupling hole spin qubit (word for word) — Dipolar Ising coupling between electron and hole spin qubits in ambipolar SiMOS quantum do (arXiv:2612.14119)
 - interaction plasmonic near fields of a silver nanowire (quote not found) — Polarization-controlled transverse electron scattering in optical near fields (arXiv:2612.28810)
 - process ΔL = –2 (e⁻, e⁺) reactions on nuclear targets (quote not found) — From Nuclear Double Charge Exchange Reactions to Lepton Number Violating Electron Scatteri (arXiv:2612.19890)
 - correlation quark–antiquark spin (quote not found) — A Universal Spin-Correlation Node in Quark Entanglement at the Electron-Ion Collider (arXiv:2612.20179)
+- electron pair (NV-P1) couples via dipolar interaction NV center and P1 center (quote not found) — Nuclear hyperpolarization through a coupled spin-1 and spin-1/2 electron pair: analytical  (arXiv:2612.09669)
 
 ### Latest papers that name you
 
@@ -125,7 +133,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-69 recorded steps. First: 2026-12-20T15:36:23Z by layer0-builder.
+69 recorded steps. First: 2026-12-21T04:36:32Z by layer0-builder.
 
 - layer0-builder: 68 steps
 - watch: 1 steps

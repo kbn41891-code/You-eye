@@ -1,1 +1,44 @@
-{}
+{
+ "3168717": {
+  "claims": [],
+  "read_at": "2026-12-21T04:14:50Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No mention of positrons."
+ },
+ "3181036": {
+  "claims": [],
+  "read_at": "2026-12-21T04:14:50Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No mention of positrons."
+ },
+ "3184897": {
+  "claims": [],
+  "read_at": "2026-12-21T04:14:50Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No mention of positrons."
+ },
+ "3195457": {
+  "claims": [],
+  "read_at": "2026-12-21T04:14:50Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No mention of positrons."
+ },
+ "3197867": {
+  "claims": [],
+  "read_at": "2026-12-21T04:14:50Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Describes a positron beam experiment searching for dark photons via missing-mass technique."
+ },
+ "3200834": {
+  "claims": [],
+  "read_at": "2026-12-21T04:14:50Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Describes a positron beam experiment searching for dark photons."
+ }
+}

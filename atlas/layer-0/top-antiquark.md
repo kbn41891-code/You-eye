@@ -152,16 +152,36 @@ Not counted (mass, unspecified mass definition (Wikidata)): 172760 from wikidata
 
 ## What you have been reading (literature watch)
 
-143 papers that name you (INSPIRE-HEP, since 2026); 18 read so far, 83 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+143 papers that name you (INSPIRE-HEP, since 2026); 36 read so far, 83 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
 
-### Relationships reported (6)
+### Values and limits reported about you (4)
+
+- branching fraction of t → HNL + ℓ + b (limit): "Observed upper limits at 95% confidence level are set on the branching fraction of the top quark decay into an HNL, a charged lepton, and a bottom quark, varying between [1.1 (0.71)] ×10$^{-5}$ ..." [QUOTE NOT FOUND, unreliable] — Search for heavy neutral leptons in top quark decays with same-sign, same-flavor dilepton  (2026-11-03, arXiv:2611.04904)
+- branching fraction of t → HNL + ℓ + b (limit): "... varying between [1.1 (0.71)] ×10$^{-5}$ and [4.8 (3.0)] ×10$^{-5}$ ..." [QUOTE NOT FOUND, unreliable] — Search for heavy neutral leptons in top quark decays with same-sign, same-flavor dilepton  (2026-11-03, arXiv:2611.04904)
+- branching fraction of t → HNL + ℓ + b (limit): "and between [3.7 (3.4)] ×10$^{-6}$ and [2.4 (1.3)] ×10$^{-5}$ ..." [QUOTE NOT FOUND, unreliable] — Search for heavy neutral leptons in top quark decays with same-sign, same-flavor dilepton  (2026-11-03, arXiv:2611.04904)
+- branching fraction of t → HNL + ℓ + b (limit): "... and between [3.7 (3.4)] ×10$^{-6}$ and [2.4 (1.3)] ×10$^{-5}$ ..." [QUOTE NOT FOUND, unreliable] — Search for heavy neutral leptons in top quark decays with same-sign, same-flavor dilepton  (2026-11-03, arXiv:2611.04904)
+
+### Relationships reported (19)
 
 - top‑quark decay W^+ + X_b (word for word) — Complete angular analysis of polarized top-quark decay at NNLO in QCD (arXiv:2612.24399)
 - production of four top quarks four top quarks (word for word) — Study of four top quark production and search for vector-like leptons in final states with (arXiv:2612.24692)
 - production of three top quarks three top quarks (word for word) — Search for three top quark production in single-lepton, same-sign dilepton, and multilepto (arXiv:2612.25344)
 - top‑quark pair production γγ\to t\bar t (word for word) — Heavy Higgs effects on top-quark spin correlations and quantum entanglement at polarized p (arXiv:2611.36763)
+- production top quark pair (t\bar t) (word for word) — Steerability in top quark decays at the LHC (arXiv:2611.23368)
+- decay top quark (word for word) — Search for heavy top quark partners with charge 5/3 in the single-lepton final state in pr (arXiv:2611.14335)
+- decay top quark (word for word) — Search for heavy top quark partners with charge 5/3 in the single-lepton final state in pr (arXiv:2611.14335)
+- production top quark (word for word) — Charming Tops: Standard Model Measurement and Beyond the Standard Model Searches for a Sin (INSPIRE 3241907)
+- decay heavy neutral lepton (HNL) (word for word) — Search for heavy neutral leptons in top quark decays with same-sign, same-flavor dilepton  (arXiv:2611.04904)
+- decay W boson (word for word) — Search for heavy neutral leptons in top quark decays with same-sign, same-flavor dilepton  (arXiv:2611.04904)
 - top‑quark decay with jet emission additional jet (quote not found) — Two-loop QCD helicity amplitudes for jet radiation in top-quark decay (arXiv:2612.17092)
 - top‑quark mass extraction lepton–b‑jet invariant mass m_{\ell b} (quote not found) — Disentangling Colour Reconnection and Top-Quark Mass Using Charged-Particle Flow (arXiv:2611.40436)
+- production top quark (quote not found) — Measurement of top-quark production cross-sections and charge asymmetry at LHCb (doi:10.22323/1.541.0145)
+- production antitop quark (quote not found) — Measurement of top-quark production cross-sections and charge asymmetry at LHCb (doi:10.22323/1.541.0145)
+- asymmetry top quark (quote not found) — Measurement of top-quark production cross-sections and charge asymmetry at LHCb (doi:10.22323/1.541.0145)
+- production top quark pair (quote not found) — ATLAS measurements of top-quark pair production at the threshold (doi:10.22323/1.541.0147)
+- coupling top quark Yukawa coupling (quote not found) — ATLAS measurements of top-quark pair production at the threshold (doi:10.22323/1.541.0147)
+- production top quark pair (quote not found) — Top-Quark Pair Production and Decay in Extended Higgs Sectors (arXiv:2611.08388)
+- decay top quark (quote not found) — Top-Quark Pair Production and Decay in Extended Higgs Sectors (arXiv:2611.08388)
 
 ### Latest papers that name you
 
@@ -183,7 +203,7 @@ Not counted (mass, unspecified mass definition (Wikidata)): 172760 from wikidata
 
 ## How you were built
 
-207 recorded steps. First: 2026-12-20T15:36:23Z by layer0-builder.
+207 recorded steps. First: 2026-12-21T04:36:32Z by layer0-builder.
 
 - layer0-builder: 206 steps
 - watch: 1 steps

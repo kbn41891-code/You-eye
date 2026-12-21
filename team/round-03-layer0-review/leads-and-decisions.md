@@ -80,3 +80,10 @@ from a real source before anything enters the store: a reviewer's statement is n
    will be classed Predicted.
 2. Whether lattice-QCD calculations by independent groups count as independent roots for quark
    masses (currently yes, one root per paper).
+
+## From the literature watch (leads to check against the paper itself; never observations until verified)
+
+| Found | Lead | Why it matters | Status |
+|---|---|---|---|
+| 2026-12-21, GPT-OSS-20B reading as the bottom quark | arXiv:2605.07618 ("New determinations of the charm and bottom quark masses using QCD quarkonium sum rules", 2026-05-08) states, **word for word**, m̄_b(m̄_b) = 4161.0 ± 9.0 MeV | The record (PDG 2026 average, Verified) is 4186 ± 6 MeV in the same scheme (MS-bar at its own mass). That is 25 MeV lower, about 2.3 combined standard deviations. This may be a real tension, or the paper may later enter PDG's average. | To verify: read the paper's result section, check the scheme and the uncertainty breakdown. Then enter it as a paper-root observation only if it holds |
+| 2026-12-21, as the muon | doi:10.1016/j.jspc.2026.100610 quotes a_μ = 1165920705(148) × 10⁻¹² | It agrees with the record (Fermilab final result, already on the card through PDG). The quote check failed only on formatting. | Nothing to do |

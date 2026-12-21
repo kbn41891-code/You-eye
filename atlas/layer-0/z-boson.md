@@ -578,7 +578,19 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## What you have been reading (literature watch)
 
-29 papers that name you (INSPIRE-HEP, since 2026); 0 read so far, 16 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+29 papers that name you (INSPIRE-HEP, since 2026); 12 read so far, 16 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+
+### Values and limits reported about you (2)
+
+- Z‑boson contributions (calculation): "Z‑boson contributions arise at the level of ≃3×10^−6" [QUOTE NOT FOUND, unreliable] — Four-fermion operators, Z-boson exchange, and τ lepton dipole moments (2026-04-17, arXiv:2604.16598)
+- Br^fid(Z→μμγ) (measurement): "Br^fid(Z → μμγ) = (3.34 ± 0.016) × 10^−4" [QUOTE NOT FOUND, unreliable] — Z boson radiative decay Z → μ$^{+}$μ$^{−}$γ at the LHC (2026-04-14, arXiv:2604.13156)
+
+### Relationships reported (4)
+
+- decays into J/ψ + ϒ(1S) (quote not found) — Rare exclusive decays of the Z-boson into S-wave quarkonia within the Bethe-Salpeter forma (arXiv:2606.22231)
+- decays into η_b + J/ψ (quote not found) — Rare exclusive decays of the Z-boson into S-wave quarkonia within the Bethe-Salpeter forma (arXiv:2606.22231)
+- decays into η_c + Υ(1S) (quote not found) — Rare exclusive decays of the Z-boson into S-wave quarkonia within the Bethe-Salpeter forma (arXiv:2606.22231)
+- decays into S‑wave quarkonium + γ (quote not found) — Rare exclusive decays of the Z-boson into S-wave quarkonia within the Bethe-Salpeter forma (arXiv:2606.22231)
 
 ### Latest papers that name you
 
@@ -586,12 +598,12 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - 2026-12-04 · Energy-energy correlators in Z boson tagged PbPb and pp collisions at 5.02 TeV
 - 2026-11-24 · Z boson production in lead-lead collisions: An investigation Utilizing MRW nuclear TMDs
 - 2026-11-24 · Z-Boson Production in Proton-Lead Collisions with MRW Nuclear TMDs
-- 2026-10-13 · Search for the Higgs boson decay into a Z boson and a photon and optimization of the time resolution of the CMS electrom
-- 2026-09-22 · Constraints on Z '-Boson Mass at ILC in the Absence of a Signal
-- 2026-09-17 · Paired charmonium and bottomonium production in rare exclusive decays of Z boson
-- 2026-08-02 · Search for a top-philic Z' boson decaying into a $\mathrm{t\bar{t}}$ pair in a final state with jets and an electron or 
+- 2026-10-13 · Search for the Higgs boson decay into a Z boson and a photon and optimization of the time resolution of the CMS electrom — Discusses Z boson decays into muon‑antimuon or electron‑positron pairs as part of the H→Zγ search.
+- 2026-09-22 · Constraints on Z '-Boson Mass at ILC in the Absence of a Signal — Presents constraints on a hypothetical Z′ boson mass; no numerical statements about the Standard Model Z boson.
+- 2026-09-17 · Paired charmonium and bottomonium production in rare exclusive decays of Z boson — Studies paired charmonium and bottomonium production in Z‑boson decays, but provides no quantitative Z‑boson properties.
+- 2026-08-02 · Search for a top-philic Z' boson decaying into a $\mathrm{t\bar{t}}$ pair in a final state with jets and an electron or  — Searches for a top‑philic Z′ boson; does not report any Z‑boson measurements.
 - 2026-07-21 · Impact of Z-boson transverse-momentum resummation on PDF determination
-- 2026-07-15 · Measurement of $ \Xi^-/\bar{\Xi}^{+} $ production in jets from Z boson decays using DELPHI open data*
+- 2026-07-15 · Measurement of $ \Xi^-/\bar{\Xi}^{+} $ production in jets from Z boson decays using DELPHI open data* — Measures Xi−/Xi+ production rates in jets from Z‑boson decays, but gives no numerical Z‑boson property values.
 
 ## What is not known
 
@@ -606,7 +618,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-489 recorded steps. First: 2026-12-20T15:36:23Z by layer0-builder.
+489 recorded steps. First: 2026-12-21T04:36:32Z by layer0-builder.
 
 - layer0-builder: 488 steps
 - watch: 1 steps

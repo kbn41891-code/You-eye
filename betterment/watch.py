@@ -214,7 +214,7 @@ def read(store, watch_dir: Path, member: str = "gpt-oss-20b", requests: int = 20
             papers, readings = st["papers"], st["readings"]
             text = "\n\n".join(f"[id {r}] {clean(papers[r]['title'])}\n{papers[r]['abstract'][:2500]}" for r in chunk)
             ans = ask(member, READ_PROMPT.format(name=st["name"], facts=st["facts"], papers=text),
-                      max_tokens=2500, retries=2)
+                      max_tokens=max(2500, MEMBERS[member].get("review_max_tokens", 0)), retries=2)
             used += 1
             if not ans["text"]:
                 log(f"{g}: reading failed ({ans['error']}); stopping")

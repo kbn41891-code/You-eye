@@ -1,4 +1,121 @@
 {
+ "3202229": {
+  "claims": [],
+  "read_at": "2026-12-21T04:03:11Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Mentions electrons only in the context of detector performance and efficiency measurements, not intrinsic properties."
+ },
+ "3226514": {
+  "claims": [],
+  "read_at": "2026-12-21T04:24:25Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the fundamental properties of the electron are made in this abstract."
+ },
+ "3226577": {
+  "claims": [],
+  "read_at": "2026-12-21T04:24:25Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the fundamental properties of the electron are made in this abstract."
+ },
+ "3230932": {
+  "claims": [],
+  "read_at": "2026-12-21T04:24:25Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the fundamental properties of the electron are made in this abstract."
+ },
+ "3231194": {
+  "claims": [],
+  "read_at": "2026-12-21T04:24:25Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the fundamental properties of the electron are made in this abstract."
+ },
+ "3233578": {
+  "claims": [],
+  "read_at": "2026-12-21T04:24:25Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the fundamental properties of the electron are made in this abstract."
+ },
+ "3233908": {
+  "claims": [],
+  "read_at": "2026-12-21T04:14:09Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Simulates electron spin dynamics in NV centers; no electron property values quoted."
+ },
+ "3234532": {
+  "claims": [],
+  "read_at": "2026-12-21T04:14:09Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Derives decay widths for electron processes but no numerical electron property values are quoted."
+ },
+ "3234714": {
+  "claims": [],
+  "read_at": "2026-12-21T04:14:09Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Describes experimental setup; no electron property values quoted."
+ },
+ "3236359": {
+  "claims": [],
+  "read_at": "2026-12-21T04:14:09Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Measures electroweak observables at electron–positron colliders; no electron property stated."
+ },
+ "3236924": {
+  "claims": [],
+  "read_at": "2026-12-21T04:14:09Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Discusses axion–electron coupling but does not give numerical values for electron properties."
+ },
+ "3239184": {
+  "claims": [],
+  "read_at": "2026-12-21T04:03:11Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "NV center and P1 center",
+    "quote": "the electron transitions of an NV center and a nearby substitutional-nitrogen (P1) center cross",
+    "relation": "electron pair (NV-P1) couples via dipolar interaction"
+   }
+  ],
+  "relevance": "Describes electron pairs (NV and P1 centers) but no intrinsic electron properties are given."
+ },
+ "3239188": {
+  "claims": [],
+  "read_at": "2026-12-21T04:03:11Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Mentions an electron-capture supernova but no electron properties are stated."
+ },
+ "3240183": {
+  "claims": [],
+  "read_at": "2026-12-21T04:03:11Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "hole spin qubit",
+    "quote": "a longitudinal electric dipole-dipole interaction between spatially separated electron and hole spin qubits",
+    "relation": "electron spin qubit interacts with hole spin qubit via dipole-dipole coupling"
+   }
+  ],
+  "relevance": "Discusses electron spin qubits and their interaction with hole spin qubits, but no intrinsic electron properties are quantified."
+ },
+ "3240994": {
+  "claims": [],
+  "read_at": "2026-12-21T04:03:11Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the electron itself, only about detector performance and background rejection."
+ },
  "3242373": {
   "claims": [],
   "read_at": "2026-12-20T04:44:07Z",
@@ -82,6 +199,29 @@
   ],
   "relevance": "Considers a larger electron mass at recombination as a solution to cosmological tensions."
  },
+ "3244318": {
+  "claims": [],
+  "read_at": "2026-12-21T04:24:25Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the fundamental properties of the electron are made in this abstract."
+ },
+ "3244400": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "polarization",
+    "quote": "81.66% of polarization",
+    "uncertainty": "",
+    "unit": "%",
+    "value": "81.66%"
+   }
+  ],
+  "read_at": "2026-12-21T04:14:09Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Studies spin dynamics of accelerated electrons, giving a polarization fraction for a specific energy range."
+ },
  "3244574": {
   "claims": [
    {
@@ -103,5 +243,51 @@
    }
   ],
   "relevance": "Describes how free electrons are scattered by plasmonic near fields in an ultrafast scanning electron microscope."
+ },
+ "3244713": {
+  "claims": [
+   {
+    "kind": "simulation",
+    "property": "electron localization",
+    "quote": "the electron concentrates near the narrow end as that end approaches a sharp tip",
+    "uncertainty": "",
+    "unit": "",
+    "value": "concentrates near the narrow end as that end approaches a sharp tip"
+   },
+   {
+    "kind": "simulation",
+    "property": "electron localization",
+    "quote": "the electron spreads uniformly over the closed surface in its lowest energy state",
+    "uncertainty": "",
+    "unit": "",
+    "value": "spreads uniformly over the closed surface in its lowest energy state"
+   },
+   {
+    "kind": "simulation",
+    "property": "electron localization",
+    "quote": "the electron concentrates more strongly near the narrow end of a sharply tapered cone",
+    "uncertainty": "",
+    "unit": "",
+    "value": "concentrates more strongly near the narrow end of a sharply tapered cone"
+   },
+   {
+    "kind": "simulation",
+    "property": "electron localization",
+    "quote": "shifts toward the wider region",
+    "uncertainty": "",
+    "unit": "",
+    "value": "shifts toward the wider region on a more gently tapered cone"
+   }
+  ],
+  "read_at": "2026-12-21T04:03:11Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "magnetic field along the cone axis",
+    "quote": "A magnetic field along the cone axis can reinforce or reverse this tendency",
+    "relation": "electron motion influenced by magnetic field"
+   }
+  ],
+  "relevance": "Describes how an electron behaves on a conical surface in a magnetic field."
  }
 }

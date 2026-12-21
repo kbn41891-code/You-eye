@@ -1,1 +1,128 @@
-{}
+{
+ "3125667": {
+  "claims": [],
+  "read_at": "2026-12-21T04:01:07Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the charm quark itself are made in the abstract."
+ },
+ "3153057": {
+  "claims": [],
+  "read_at": "2026-12-21T04:01:07Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the charm quark itself are made in the abstract."
+ },
+ "3156537": {
+  "claims": [],
+  "read_at": "2026-12-21T04:01:07Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the charm quark itself are made in the abstract."
+ },
+ "3167080": {
+  "claims": [],
+  "read_at": "2026-12-21T04:22:23Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract mentions charm‑quark production but does not state any numerical property of the charm quark."
+ },
+ "3181324": {
+  "claims": [],
+  "read_at": "2026-12-21T04:22:23Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The study measures the dead‑cone effect for charm quarks but provides no quantitative charm‑quark property values."
+ },
+ "3186463": {
+  "claims": [],
+  "read_at": "2026-12-21T04:22:23Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Only collective flow measurements of charm hadrons are mentioned; no direct charm‑quark property values are given."
+ },
+ "3201395": {
+  "claims": [],
+  "read_at": "2026-12-21T04:22:23Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The paper discusses hadronisation models for charm quarks but gives no numerical property values for the charm quark itself."
+ },
+ "3217104": {
+  "claims": [],
+  "read_at": "2026-12-21T04:22:23Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract discusses charm quark dynamics via D0 mesons but does not give any numerical property of the charm quark."
+ },
+ "3221901": {
+  "claims": [],
+  "read_at": "2026-12-21T04:12:06Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Measures the dead‑cone effect for charm quarks in jets but does not quote any intrinsic property of the charm quark."
+ },
+ "3228399": {
+  "claims": [],
+  "read_at": "2026-12-21T04:12:06Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Reviews charm‑quark elliptic flow in the glasma but does not give a numerical property of the charm quark."
+ },
+ "3229950": {
+  "claims": [],
+  "read_at": "2026-12-21T04:12:06Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Simulates energy loss of a propagating charm quark but provides no numerical property of the quark itself."
+ },
+ "3232227": {
+  "claims": [],
+  "read_at": "2026-12-21T04:12:06Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Investigates thermodynamics of a system including a charm quark but reports only condensates and thermodynamic observables, not a charm‑quark property."
+ },
+ "3237458": {
+  "claims": [],
+  "read_at": "2026-12-21T04:12:06Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Describes production of charm quarks in neutrino scattering but gives no numerical property of the charm quark itself."
+ },
+ "3237485": {
+  "claims": [],
+  "read_at": "2026-12-21T04:12:06Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Studies charm‑quark fragmentation and medium modification but does not quote any intrinsic property of the charm quark."
+ },
+ "3239192": {
+  "claims": [],
+  "read_at": "2026-12-21T04:01:07Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the charm quark itself are made in the abstract."
+ },
+ "3239566": {
+  "claims": [],
+  "read_at": "2026-12-21T04:01:07Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the charm quark itself are made in the abstract."
+ },
+ "3241907": {
+  "claims": [],
+  "read_at": "2026-12-21T04:01:07Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the charm quark itself are made in the abstract."
+ },
+ "3244511": {
+  "claims": [],
+  "read_at": "2026-12-21T04:22:23Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No numerical or property information about the charm quark itself is reported in the abstract."
+ }
+}

@@ -199,20 +199,26 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## What you have been reading (literature watch)
 
-229 papers that name you (INSPIRE-HEP, since 2026); 0 read so far, 159 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+229 papers that name you (INSPIRE-HEP, since 2026); 12 read so far, 159 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+
+### Values and limits reported about you (3)
+
+- H→b¯bZ contribution to total width (calculation): "The $b\bar{b}Z$ contribution amounts to about $0.5\%$ of the total width" [word for word] — Mixed QCD and electroweak corrections to Higgs boson decay to massive bottom quarks (2026-12-17, arXiv:2612.28973)
+- κλ (measurement): "la mesure du modificateur du couplage d’auto-interaction du boson de Higgs (kappa_lambda) dans le canal de désintégration H → ZZ* → 4l" [word for word] — Optimization of electron identification and measurement of the Higgs boson self-coupling v (2026-12-09, doi:10.17181/hzzck-8hj66)
+- B(H→SUEP) (limit): "expected 95% confidence level upper limits on $\mathcal{B}(H\to\mathrm{SUEP})$ between $2.8\times10^{-5}$ and $2.8\times10^{-3}$" [QUOTE NOT FOUND, unreliable] — Soft unclustered energy patterns from Higgs boson decays at the FCC-ee (2026-12-01, arXiv:2612.02682)
 
 ### Latest papers that name you
 
-- 2026-12-17 · Mixed QCD and electroweak corrections to Higgs boson decay to massive bottom quarks
+- 2026-12-17 · Mixed QCD and electroweak corrections to Higgs boson decay to massive bottom quarks — Provides a calculation of the Higgs boson decay width into bottom quarks, including a small contribution from the H→b¯bZ channel.
 - 2026-12-16 · Pseudoscalar Higgs boson rapidity distributions in gluon-gluon fusion: next-to-soft virtual resummation with modern PDFs
-- 2026-12-15 · Search for rare processes and LFV decays of the Higgs boson at ATLAS
-- 2026-12-09 · Optimization of electron identification and measurement of the Higgs boson self-coupling via off-shell decays to four le
+- 2026-12-15 · Search for rare processes and LFV decays of the Higgs boson at ATLAS — Describes searches for rare Higgs decays and lepton‑flavour‑violating decays, but does not give numerical results about the Higgs properties.
+- 2026-12-09 · Optimization of electron identification and measurement of the Higgs boson self-coupling via off-shell decays to four le — Measures the Higgs self‑coupling modifier κλ in the off‑shell H→ZZ*→4ℓ channel.
 - 2026-12-09 · Benchmarks for charged Higgs boson searches in the Type-I 2HDM+a model
 - 2026-12-08 · Interference effects in MSSM Higgs boson searches at high $\tan β$
 - 2026-12-07 · Higgs boson pair production in HEFT and SMEFT: NLO QCD cross sections as functions of Wilson coefficients
-- 2026-12-04 · Lepton flavor violation by three units in Higgs boson decays to six leptons
+- 2026-12-04 · Lepton flavor violation by three units in Higgs boson decays to six leptons — Sets upper limits on a rare Higgs decay to six leptons via a light scalar, but no numerical value for Higgs properties is given.
 - 2026-12-02 · Higgs boson production and Transition form factors in $γ^\ast γ^\ast$ fusion
-- 2026-12-01 · Soft unclustered energy patterns from Higgs boson decays at the FCC-ee
+- 2026-12-01 · Soft unclustered energy patterns from Higgs boson decays at the FCC-ee — Provides projected limits on the branching ratio of exotic Higgs decays to soft unclustered energy patterns (SUEPs) at FCC‑ee.
 
 ## What is not known
 
@@ -220,7 +226,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-339 recorded steps. First: 2026-12-20T15:36:23Z by layer0-builder.
+339 recorded steps. First: 2026-12-21T04:36:32Z by layer0-builder.
 
 - layer0-builder: 338 steps
 - watch: 1 steps

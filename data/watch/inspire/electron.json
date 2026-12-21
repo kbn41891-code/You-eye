@@ -1,7 +1,7 @@
 {
- "checked_through": "2026-12-13",
+ "checked_through": "2026-12-14",
  "group": "electron",
- "last_watch": "2026-12-20T04:35:03Z",
+ "last_watch": "2026-12-21T03:59:17Z",
  "papers": {
   "3069046": {
    "abstract": "A new electron cooler for the Antiproton Decelerator (AD) ring at CERN is under construction and will be installed in the next long shutdown (2026-2028) to replace the existing 40-year-old device. This paper presents the design of the new electron cooler’s normal conducting magnet system comprising three straight solenoid sections joined by two toroidal field sections. Compared to the existing electron cooler magnet system, the new magnet system gives a factor five improvement of cooling region field quality. The field correction scheme used to achieve this improvement will be discussed in detail. The upgrade has the potential to reduce the length of the electron cooling plateaus in the AD cycle and thereby increase the number of antiprotons available to CERN’s rich antimatter physics program.",

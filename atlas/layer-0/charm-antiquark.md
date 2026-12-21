@@ -107,20 +107,20 @@ Not counted (mass, unspecified mass definition (Wikidata)): 1270 from wikidata. 
 
 ## What you have been reading (literature watch)
 
-23 papers that name you (INSPIRE-HEP, since 2026); 0 read so far, 4 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+23 papers that name you (INSPIRE-HEP, since 2026); 18 read so far, 4 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
 
 ### Latest papers that name you
 
-- 2026-12-07 · Müller-Israel-Stewart versus Langevin description of charm-quark transport in an expanding quark-gluon plasma
-- 2026-12-06 · Determination of $α_s(M_Z)$ from QCD sum rules for the moments of charm-quark pseudoscalar current correlators
-- 2026-12-03 · Heavy charm quark production in deep-inelastic scattering of atmospheric neutrinos
-- 2026-12-03 · Charm-Quark Dynamics in Small and Large Systems with JETSCAPE
-- 2026-11-21 · Chiral and deconfinement thermodynamics of the Polyakov-quark linear sigma model with and without charm quark: an SU(3) 
-- 2026-11-15 · Charm quark energy loss fluctuations in clumpy color string medium
-- 2026-11-05 · Charming Tops: Standard Model Measurement and Beyond the Standard Model Searches for a Single Top Quark Produced in Asso
-- 2026-11 · Charm-Quark Elliptic Flow in the Gluon-Dominated Stage of High-Energy Nuclear Collisions
-- 2026-10-31 · Probing the charm-quark dead cone effect in heavy ion collisions
-- 2026-10-09 · Probing charm quark hadronisation with strange and baryonic probes
+- 2026-12-07 · Müller-Israel-Stewart versus Langevin description of charm-quark transport in an expanding quark-gluon plasma — No statements about the charm quark itself are made in the abstract.
+- 2026-12-06 · Determination of $α_s(M_Z)$ from QCD sum rules for the moments of charm-quark pseudoscalar current correlators — No statements about the charm quark itself are made in the abstract.
+- 2026-12-03 · Heavy charm quark production in deep-inelastic scattering of atmospheric neutrinos — Describes production of charm quarks in neutrino scattering but gives no numerical property of the charm quark itself.
+- 2026-12-03 · Charm-Quark Dynamics in Small and Large Systems with JETSCAPE — Studies charm‑quark fragmentation and medium modification but does not quote any intrinsic property of the charm quark.
+- 2026-11-21 · Chiral and deconfinement thermodynamics of the Polyakov-quark linear sigma model with and without charm quark: an SU(3)  — Investigates thermodynamics of a system including a charm quark but reports only condensates and thermodynamic observables, not a charm‑quark property.
+- 2026-11-15 · Charm quark energy loss fluctuations in clumpy color string medium — Simulates energy loss of a propagating charm quark but provides no numerical property of the quark itself.
+- 2026-11-05 · Charming Tops: Standard Model Measurement and Beyond the Standard Model Searches for a Single Top Quark Produced in Asso — No statements about the charm quark itself are made in the abstract.
+- 2026-11 · Charm-Quark Elliptic Flow in the Gluon-Dominated Stage of High-Energy Nuclear Collisions — Reviews charm‑quark elliptic flow in the glasma but does not give a numerical property of the charm quark.
+- 2026-10-31 · Probing the charm-quark dead cone effect in heavy ion collisions — Measures the dead‑cone effect for charm quarks in jets but does not quote any intrinsic property of the charm quark.
+- 2026-10-09 · Probing charm quark hadronisation with strange and baryonic probes — No numerical or property information about the charm quark itself is reported in the abstract.
 
 ## What is not known
 
@@ -128,7 +128,7 @@ Not counted (mass, unspecified mass definition (Wikidata)): 1270 from wikidata. 
 
 ## How you were built
 
-82 recorded steps. First: 2026-12-20T15:36:23Z by layer0-builder.
+82 recorded steps. First: 2026-12-21T04:36:32Z by layer0-builder.
 
 - layer0-builder: 81 steps
 - watch: 1 steps

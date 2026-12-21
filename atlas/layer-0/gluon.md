@@ -49,7 +49,28 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## What you have been reading (literature watch)
 
-295 papers that name you (INSPIRE-HEP, since 2026); 0 read so far, 61 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+295 papers that name you (INSPIRE-HEP, since 2026); 12 read so far, 61 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+
+### Values and limits reported about you (4)
+
+- gluon mass (statement): "Despite the presence of the mass gap, gluons remain massless" [word for word] — The Mass Gap Approach to QCD. III. Solution of the gluon confinement problem (2026-11-05, arXiv:2611.07897)
+- gluon mass (calculation): "critical coupling of <math altimg="si13.svg"><mrow><msub><mi>α</mi><mi>c</mi></msub><mo linebreak="goodbreak">=</mo><mi>π</mi><mo linebreak="goodbreak">/</mo><mrow><mo>(</mo><mn>3</mn><msub><mi>C</mi>" [QUOTE NOT FOUND, unreliable] — Universal bifurcation threshold for dynamical gluon mass generation (2026-11-12, doi:10.1016/j.physletb.2026.141151)
+- gluon mass (calculation): "confronting this threshold (<math altimg="si14.svg"><mrow><msub><mi>α</mi><mi>c</mi></msub><mo linebreak="goodbreak">=</mo><mi>π</mi><mo linebreak="goodbreak">/</mo><mn>9</mn></mrow></math>) with the " [QUOTE NOT FOUND, unreliable] — Universal bifurcation threshold for dynamical gluon mass generation (2026-11-12, doi:10.1016/j.physletb.2026.141151)
+- gluon mass (calculation): "The zero‑momentum value of the gluon propagator evaluated in the Pinch Technique–Background‑Field Method (PT‑BFM) naturally emerges in the derivation" [QUOTE NOT FOUND, unreliable] — Dynamical gluon mass generation, the Schwinger mechanism, spontaneous symmetry breaking, a (2026-11-06, arXiv:2611.09631)
+
+### Relationships reported (11)
+
+- gluon TMDs are related to gluon‑field correlators gluon TMDs (word for word) — Correlation limit of DIS dijet production at the subeikonal order and gluon TMDs (arXiv:2611.40919)
+- gluon exchange leads to tensor‑type correction to quarkonium potential quarkonium (word for word) — Quarkonium spin alignment in sheared quark-gluon plasma (arXiv:2611.39481)
+- gluon mass generation via Schwinger mechanism Schwinger mechanism (word for word) — Dynamical gluon mass generation, the Schwinger mechanism, spontaneous symmetry breaking, a (arXiv:2611.09631)
+- gluon mass generation associated with spontaneous breaking of global gauge charge global gauge charge (word for word) — Dynamical gluon mass generation, the Schwinger mechanism, spontaneous symmetry breaking, a (arXiv:2611.09631)
+- gluon propagator contains severe infrared singularities infrared singularities (word for word) — The Mass Gap Approach to QCD. III. Solution of the gluon confinement problem (arXiv:2611.07897)
+- gluon fields appear in higher‑twist expansion of dijet cross section gluon fields (quote not found) — Correlation limit of DIS dijet production at the subeikonal order and gluon TMDs (arXiv:2611.40919)
+- gluon exchanges acquire anisotropic Debye mass gluon (quote not found) — Quarkonium spin alignment in sheared quark-gluon plasma (arXiv:2611.39481)
+- gluon mass generation is a consequence of breaking of conformal symmetry conformal symmetry (quote not found) — Universal bifurcation threshold for dynamical gluon mass generation (doi:10.1016/j.physletb.2026.141151)
+- gluon fragments into spin‑1 quarkonium spin‑1 quarkonium (quote not found) — Polarized gluon TMD fragmentation into spin-1 quarkonium at NLO (arXiv:2611.15918)
+- gluon polarization configurations affect fragmentation gluon polarization (quote not found) — Polarized gluon TMD fragmentation into spin-1 quarkonium at NLO (arXiv:2611.15918)
+- gluon propagator prevents gluons from appearing in the physical spectrum physical spectrum (quote not found) — The Mass Gap Approach to QCD. III. Solution of the gluon confinement problem (arXiv:2611.07897)
 
 ### Latest papers that name you
 
@@ -57,7 +78,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - 2026-12-17 · Full-Color Two-Loop Six-Gluon Amplitudes in $\mathcal{N}{=}4$ Super Yang-Mills Theory
 - 2026-12-17 · Numerical two-loop six-gluon QCD amplitudes
 - 2026-12-16 · Gluon helicity correlations in double parton distributions at small-$x$
-- 2026-12-16 · Decays of glueball within constituent gluon model
+- 2026-12-16 · Decays of glueball within constituent gluon model — No statements about the gluon itself are made in this abstract.
 - 2026-12-16 · A first look at the two-loop QCD amplitudes for $t\bar{t}H$ production in the gluon channel
 - 2026-12-16 · Four-Gluon Amplitudes in Global de Sitter Spacetime
 - 2026-12-16 · Pseudoscalar Higgs boson rapidity distributions in gluon-gluon fusion: next-to-soft virtual resummation with modern PDFs
@@ -71,7 +92,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-11 recorded steps. First: 2026-12-20T15:36:23Z by layer0-builder.
+11 recorded steps. First: 2026-12-21T04:36:32Z by layer0-builder.
 
 - layer0-builder: 10 steps
 - watch: 1 steps

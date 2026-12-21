@@ -1,4 +1,67 @@
 {
+ "3100284": {
+  "claims": [],
+  "read_at": "2026-12-21T04:01:49Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "Higgs boson",
+    "quote": "Higgs bosons with large transverse momentum (pT) decaying to bottom quark pairs",
+    "relation": "bottom quark pairs"
+   }
+  ],
+  "relevance": "Search for a boosted Higgs boson decaying to bottom quark pairs in association with a W or Z boson in proton-proton collisions at s=13TeV"
+ },
+ "3137664": {
+  "claims": [],
+  "read_at": "2026-12-21T04:23:03Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the properties of the Standard Model bottom quark are made in this abstract."
+ },
+ "3142276": {
+  "claims": [],
+  "read_at": "2026-12-21T04:23:03Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract discusses the dead‑cone effect for bottom‑quark initiated jets but does not provide any numerical values or limits for the bottom quark itself."
+ },
+ "3148721": {
+  "claims": [],
+  "read_at": "2026-12-21T04:01:49Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "dark Higgs boson",
+    "quote": "dark Higgs boson decaying into a bottom quark-antiquark pair",
+    "relation": "bottom quark-antiquark pair"
+   }
+  ],
+  "relevance": "Search for dark matter produced in association with a dark Higgs boson decaying into a bottom quark-antiquark pair in proton-proton collisions at $\\sqrt{s}$ = 13 TeV"
+ },
+ "3153587": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "mass",
+    "quote": "${\\overline{m}}_b\\left({\\overline{m}}_b\\right) = 4161.0 \\pm 9.0\\text{ MeV}",
+    "uncertainty": "± 9.0",
+    "unit": "MeV",
+    "value": "4161.0"
+   }
+  ],
+  "read_at": "2026-12-21T04:01:49Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "New determinations of the charm and bottom quark masses using QCD quarkonium sum rules"
+ },
+ "3156631": {
+  "claims": [],
+  "read_at": "2026-12-21T04:12:47Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Provides inclusive cross sections for bottom–antibottom pair production at NNLO, noting potential to constrain the bottom-quark pole mass at low energies."
+ },
  "3171500": {
   "claims": [],
   "read_at": "2026-12-20T04:42:45Z",
@@ -19,6 +82,29 @@
   "relations": [],
   "relevance": "Mentions bottom‑quark hadronisation only in a general sense, no numerical statements."
  },
+ "3191604": {
+  "claims": [],
+  "read_at": "2026-12-21T04:12:47Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Investigates single electroweak production of a vectorlike bottom quark at 3 TeV CLIC, focusing on decay to a Higgs boson and a bottom quark."
+ },
+ "3191919": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "cross section",
+    "quote": "σb¯b ≈ 0.4 mb",
+    "uncertainty": "",
+    "unit": "mb",
+    "value": "0.4"
+   }
+  ],
+  "read_at": "2026-12-21T04:01:49Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Measurement of charm and beauty quark production cross sections with the CMS Experiment at the LHC at a center of mass energy of 5 TeV"
+ },
  "3197003": {
   "claims": [
    {
@@ -34,6 +120,47 @@
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "Provides a measurement of the running bottom‑quark mass at the Higgs scale."
+ },
+ "3197897": {
+  "claims": [],
+  "read_at": "2026-12-21T04:12:47Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Measures emission density of bottom quark jets to observe the dead-cone effect, confirming suppression of collinear gluon emissions from a massive quark."
+ },
+ "3198835": {
+  "claims": [],
+  "read_at": "2026-12-21T04:01:49Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "charged Higgs boson",
+    "quote": "charged Higgs bosons decaying to a top and a bottom quark",
+    "relation": "bottom quark"
+   }
+  ],
+  "relevance": "Search for charged Higgs bosons decaying to a top and a bottom quark in the lepton plus jets final state using boosted topologies at the CMS experiment"
+ },
+ "3204445": {
+  "claims": [],
+  "read_at": "2026-12-21T04:12:47Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Studies bottom-flavoured jet production via bottom-quark pair production, including full bottom-quark mass effects at NNLO+PS and comparisons to data."
+ },
+ "3210222": {
+  "claims": [],
+  "read_at": "2026-12-21T04:12:47Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Reports calculation of bottom quark contributions to Higgs pair production, including two-loop master integrals expanded in bottom quark mass and leading logarithmic corrections suppressed by the bottom quark mass."
+ },
+ "3225481": {
+  "claims": [],
+  "read_at": "2026-12-21T04:12:47Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Discusses effects of bottom quark masses in Higgs boson pair production, noting negligible impact on total cross section but significant near threshold."
  },
  "3229855": {
   "claims": [],
@@ -61,5 +188,18 @@
    }
   ],
   "relevance": "Mentions the bottom quark only as a decay product in the process H→b χcJ b̄."
+ },
+ "3239967": {
+  "claims": [],
+  "read_at": "2026-12-21T04:01:49Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "scalar production via db fusion and sb fusion",
+    "quote": "production of the scalar through $db$ fusion and $sb$ fusion",
+    "relation": "bottom quark"
+   }
+  ],
+  "relevance": "Probing a TeV-scale scalar decaying to a light quark and dark matter in association with a bottom quark at the LHC"
  }
 }

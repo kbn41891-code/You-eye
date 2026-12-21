@@ -1,4 +1,83 @@
 {
+ "3120479": {
+  "claims": [
+   {
+    "kind": "limit",
+    "property": "tau (mu_tau/(ħ/2m_tau)-1) = (g_tau-2)/2",
+    "quote": "sets a limit on a τ",
+    "uncertainty": "",
+    "unit": "",
+    "value": "5×10^-?"
+   }
+  ],
+  "read_at": "2026-12-21T04:16:13Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Measurement of the anomalous magnetic moment of the tau lepton (aτ) via ditau production; provides a limit on aτ."
+ },
+ "3127247": {
+  "claims": [],
+  "read_at": "2026-12-21T04:16:13Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Investigation of entanglement and Bell‑type spin‑correlation observables in e⁻e⁺→τ⁻τ⁺; no tau property values given."
+ },
+ "3128767": {
+  "claims": [],
+  "read_at": "2026-12-21T04:16:13Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Discussion of CP violation in two‑meson tau decays; no tau property values given."
+ },
+ "3131008": {
+  "claims": [],
+  "read_at": "2026-12-21T04:16:13Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Analysis of three‑body lepton‑flavor‑violating tau decays induced by scalar leptoquarks; no tau property values given."
+ },
+ "3138817": {
+  "claims": [],
+  "read_at": "2026-12-21T04:16:13Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Study of rare multi‑body tau decays induced by lepton‑flavor‑violating couplings to dark sector particles; no tau property values given."
+ },
+ "3157726": {
+  "claims": [],
+  "read_at": "2026-12-21T04:05:15Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about tau properties are present in the abstract."
+ },
+ "3164943": {
+  "claims": [],
+  "read_at": "2026-12-21T04:05:15Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about tau properties are present in the abstract."
+ },
+ "3195050": {
+  "claims": [],
+  "read_at": "2026-12-21T04:16:13Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Search for heavy neutral Higgs bosons decaying to tau‑lepton pairs; no direct tau property measurement reported."
+ },
+ "3197244": {
+  "claims": [],
+  "read_at": "2026-12-21T04:05:15Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about tau properties are present in the abstract."
+ },
+ "3199959": {
+  "claims": [],
+  "read_at": "2026-12-21T04:05:15Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about tau properties are present in the abstract."
+ },
  "3202901": {
   "claims": [],
   "read_at": "2026-12-20T04:46:11Z",
@@ -19,6 +98,20 @@
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "The paper focuses on the Adler coefficient in hadronic tau decays; it does not provide any numerical tau property."
+ },
+ "3223793": {
+  "claims": [],
+  "read_at": "2026-12-21T04:05:15Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about tau properties are present in the abstract."
+ },
+ "3236579": {
+  "claims": [],
+  "read_at": "2026-12-21T04:05:15Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about tau properties are present in the abstract."
  },
  "3238560": {
   "claims": [],

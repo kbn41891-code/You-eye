@@ -179,7 +179,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## What you have been reading (literature watch)
 
-25 papers that name you (INSPIRE-HEP, since 2026); 12 read so far, 22 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+25 papers that name you (INSPIRE-HEP, since 2026); 15 read so far, 22 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
 
 ### Values and limits reported about you (8)
 
@@ -211,7 +211,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - 2026-09-07 · Measurement of the transverse momentum dependent (TMD) longitudinal single-spin asymmetry of W bosons at RHIC-STAR — Measures the longitudinal single-spin asymmetry of W bosons in polarized proton–proton collisions.
 - 2026-08-30 · Probability-based estimates of the uncalculated N$^{5}$LO QCD contribution to the hadronic W-boson decay width — Provides an estimate of the N5LO QCD contribution to the hadronic W boson decay width and the resulting branching ratio.
 - 2026-08-14 · Leading order quark–antiquark–W-boson vertex in the presence of a magnetic field — Describes how a W+ boson is produced in the lowest Landau level in a magnetic field and its polarization.
-- 2026-07-23 · Transverse-momentum resummation effects on angular coefficients in Z and W boson hadroproduction
+- 2026-07-23 · Transverse-momentum resummation effects on angular coefficients in Z and W boson hadroproduction — The abstract discusses angular coefficients for Z and W boson production but does not provide any numerical properties or relations specific to the W boson.
 - 2026-07-08 · Search for W boson decays to 3 charged hadrons
 - 2026-05-31 · Search for single production of a vector-like B' quark decaying to a top quark and a W boson in the single-lepton final 
 - 2026-05-29 · Measurement of the cross-section for the production of a W boson in association with b-jets in pp collisions at $ \sqrt{
@@ -223,7 +223,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-135 recorded steps. First: 2026-12-20T15:36:23Z by layer0-builder.
+135 recorded steps. First: 2026-12-21T04:36:32Z by layer0-builder.
 
 - layer0-builder: 134 steps
 - watch: 1 steps

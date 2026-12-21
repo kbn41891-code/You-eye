@@ -1,7 +1,7 @@
 {
- "checked_through": "2026-12-13",
+ "checked_through": "2026-12-14",
  "group": "positron",
- "last_watch": "2026-12-20T04:35:05Z",
+ "last_watch": "2026-12-21T03:59:18Z",
  "papers": {
   "3097694": {
    "abstract": "We investigate induced Compton scattering of a circularly polarized Alfvén wave propagating in a magnetized electron-positron pair plasma using one-dimensional particle-in-cell simulations. In this system, two distinct modes of density fluctuations, referred to as the charged mode and the neutral mode, are theoretically expected to arise through parametric instabilities. Our simulations confirm these predictions: In the charged mode, the electron and positron densities fluctuate oppositely (Langmuir-like), while in the neutral mode, the charge is Debye screened and both species fluctuate in phase (acousticlike). The linear growth rates obtained from the simulations are in good agreement with analytical estimates for both modes. We also find that, in some cases, the linear growth saturates before full scattering occurs, allowing the incident wave to propagate without significant attenuation. Our results allow us to determine whether induced Compton scattering grows linearly in magnetized pair plasmas, offering a foundation for studies of fast radio bursts and laser-plasma experiments.",
