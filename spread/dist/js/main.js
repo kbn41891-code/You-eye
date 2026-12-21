@@ -35,6 +35,7 @@ function show(screen) {
   $('panelTitle').textContent = screen === 'settings' ? 'Settings' : screen === 'pad' ? 'Controller setup' : 'Menu';
   $('continue').disabled = !storySave();
   $('game').classList.toggle('playing', screen === 'play');
+  $('game').classList.toggle('planning', screen === 'plan');
   UI.index = 0; highlight();
 }
 // the highlight follows the cursor when it rests on an option

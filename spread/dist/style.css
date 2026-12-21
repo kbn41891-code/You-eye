@@ -35,7 +35,12 @@ p{color:#a6aeae}
 :focus-visible{outline:2px solid #a3242e;outline-offset:3px}
 /* phone touch controls */
 #touch{display:none;position:absolute;inset:0;z-index:4;pointer-events:none}
-#game.touch-mode.playing #touch{display:block}
+#game.touch-mode.playing #touch,#game.touch-mode.planning #touch{display:block}
+/* phone, frozen time: no stick (a tap on the world picks, a drag slides the view); formation, call back and both host flips are shown */
+#game.planning #stickZone{display:none}
+.tb.f{display:none;right:0;bottom:132px;border-color:#9ad8703a}
+#game.planning .tb.f,#game.planning .tb.y,#game.planning .tb.d{display:block!important}
+#stickBase.run{border-color:#a3242e;box-shadow:0 0 18px #a3242e80}
 #stickZone{position:absolute;left:0;top:0;bottom:0;width:50%;pointer-events:auto;touch-action:none}
 #stickBase{position:absolute;left:18%;top:72%;width:118px;height:118px;margin:-59px 0 0 -59px;border-radius:50%;border:2px solid #d0d8d630;background:#06090b30;opacity:.5;transition:opacity .2s}
 #stickBase.live{opacity:.9}
@@ -124,3 +129,4 @@ section.wide{width:min(760px,100%)}
 #planKeys{font-size:.8em;color:#a9b0b3;margin-top:.3em;letter-spacing:.04em}
 
 #inputLog{position:fixed;left:10px;bottom:10px;z-index:9;margin:0;padding:6px 9px;background:#05080ad8;border:1px solid #ffffff22;border-radius:4px;color:#cfe;font:12px/1.35 monospace;pointer-events:none;max-width:46vw;white-space:pre-wrap}
+#game.planning,#game.planning canvas{touch-action:none}

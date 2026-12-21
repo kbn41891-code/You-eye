@@ -108,7 +108,7 @@ const Plan = (() => {
     let a = inp.confirm;
     if (clicks.length) { const c = clicks[clicks.length - 1]; [P.x, P.y] = screenToWorld(c.x, c.y); look(); a = true; }
     const hv = P.hover;
-    if (inp.pause) { resume(); return; }
+    if (inp.pause) { if (settings.controls === 'phone') { show('pause'); return; } resume(); return; }   // phone: ☰ is the only way to the full menu (settings, restart, quit)
     if (inp.swap || inp.swapBack) { show('pause'); return; }    // a stick click: the menu (settings, restart, quit)
     const rt = inp.sprint && !P.rtWas; P.rtWas = inp.sprint;
     if (a) {
@@ -135,6 +135,16 @@ const Plan = (() => {
     if (inp.hold) { if (P.sels.length) { P.sels = []; P.sel = null; Sound.fx.ui(); } else { resume(); return; } }   // B: let go of the choice, then resume
     bar();
   }
+  // phones: in frozen time a tap on the world points and chooses (like a click), a drag slides the view
+  { const T = { id: null };
+    const el = $('game');
+    if (el && el.addEventListener) {
+      el.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch' || UI.screen !== 'plan' || !P || (e.target.closest && e.target.closest('button'))) return; T.id = e.pointerId; T.x = e.clientX; T.y = e.clientY; T.cam = G.cam.x; T.moved = false; }, true);
+      el.addEventListener('pointermove', e => { if (e.pointerId !== T.id || !P) return; const dx = e.clientX - T.x; if (Math.abs(dx) > 12) T.moved = true; if (T.moved) G.cam.x = T.cam - dx / Z(); }, true);
+      const up = e => { if (e.pointerId !== T.id) return; T.id = null; if (!T.moved && P && UI.screen === 'plan') { Input.clicks.push({ x: e.clientX, y: e.clientY }); if (Input.clicks.length > 4) Input.clicks.shift(); } };
+      el.addEventListener('pointerup', up, true); el.addEventListener('pointercancel', e => { if (e.pointerId === T.id) T.id = null; }, true);
+    }
+  }
   function bar() {
     const el = $('plan'); if (!el) return;
     el.classList.toggle('hidden', !P);
@@ -151,6 +161,7 @@ const Plan = (() => {
     const jobs = alive().filter(h => h.job).length, waiting = alive().filter(h => h.held && !h.job).length;
     $('planInfo').textContent = (P.msg && now() - P.msgT < 2.5 ? P.msg : (jobs ? jobs + ' with a job' : 'No jobs yet') + (waiting ? ' · ' + waiting + ' waiting' : ''));
     const RB = btnName('strike'), LB = btnName('dash'), RT = btnName('sprint'), Ypad = btnName('use');
+    if (settings.controls === 'phone') { $('planKeys').textContent = 'Tap a host, then tap where it goes or what to do  ·  drag to look around  ·  S / D flip through hosts  ·  X add to group  ·  F formation: ' + formation().name + '  ·  Y call back  ·  B ' + (P.sels.length ? 'unchoose' : 'resume') + '  ·  ☰ menu'; return; }
     $('planKeys').textContent = 'Stick: pointer  ·  ' + LB + ' / ' + RB + ' flip through hosts  ·  ' + X + ' add to group  ·  ' + RT + ' formation: ' + formation().name + '  ·  ' + Ypad + ' call back  ·  ' + B + ' ' + (P.sels.length ? 'unchoose' : 'resume') + '  ·  stick click: menu';
   }
   function draw() {

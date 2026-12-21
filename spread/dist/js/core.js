@@ -138,7 +138,7 @@ const Input = (() => {
   }, true);
 
   // phone touch layer: floating joystick on the left half, A / X / B and pause on the right
-  const touch = { id: null, ox: 0, oy: 0, x: 0, y: 0, taps: new Set(), held: new Set() };
+  const touch = { id: null, ox: 0, oy: 0, x: 0, y: 0, run: false, taps: new Set(), held: new Set() };
   function setupTouch() {
     const zone = $('stickZone'), knob = $('stickKnob'), base = $('stickBase');
     if (!zone || !zone.addEventListener) return;
@@ -146,6 +146,8 @@ const Input = (() => {
     const place = e => {
       let dx = e.clientX - touch.ox, dy = e.clientY - touch.oy; const d = Math.hypot(dx, dy), k = d > R ? R / d : 1; dx *= k; dy *= k;
       touch.x = Math.abs(dx / R) < .12 ? 0 : dx / R; touch.y = Math.abs(dy / R) < .35 ? 0 : -dy / R;
+      // run on a phone: push the thumb out past the ring (the ring lights up red); back inside it walks
+      touch.run = Math.abs(e.clientX - touch.ox) > R * 1.25; base.classList.toggle('run', touch.run);
       knob.style.transform = `translate(${dx}px,${dy}px)`;
     };
     zone.addEventListener('pointerdown', e => {
@@ -154,7 +156,7 @@ const Input = (() => {
       try { zone.setPointerCapture(e.pointerId); } catch (err) {} place(e); e.preventDefault(); Sound.unlock();
     });
     zone.addEventListener('pointermove', e => { if (e.pointerId === touch.id) { place(e); e.preventDefault(); } });
-    const end = e => { if (e.pointerId !== touch.id) return; touch.id = null; touch.x = touch.y = 0; knob.style.transform = ''; base.classList.remove('live'); };
+    const end = e => { if (e.pointerId !== touch.id) return; touch.id = null; touch.x = touch.y = 0; touch.run = false; knob.style.transform = ''; base.classList.remove('live', 'run'); };
     zone.addEventListener('pointerup', end); zone.addEventListener('pointercancel', end);
     for (const b of document.querySelectorAll('[data-tap]')) {
       b.addEventListener('pointerdown', e => { touch.taps.add(b.dataset.tap); touch.held.add(b.dataset.tap); b.classList.add('down'); e.preventDefault(); e.stopPropagation(); Sound.unlock(); });
@@ -246,7 +248,7 @@ const Input = (() => {
       if (dir && dir !== tapDir) { if (dir === tapLast && now - tapT < 320) tapRun = dir; tapLast = dir; tapT = now; }
       if (!dir && Math.abs(rx0) < .2) { if (tapRun && tapDir) tapT = now; tapRun = 0; }
       if (dir && tapRun && dir !== tapRun) tapRun = 0;
-      tapDir = dir; if (tapRun) sprint = true; }
+      tapDir = dir; if (tapRun) sprint = true; if (touch.run && touch.x) sprint = true; }
     const fromCursor = false;   // cursor steering happens in the game (willStep), in world space
     if (Math.abs(ly) > .35) y = -ly; else if (dy) y = dy; else y = touch.y;
     // menus
@@ -254,7 +256,7 @@ const Input = (() => {
     const axisAdj = lx < -.6 ? -1 : lx > .6 ? 1 : 0, adjEdge = axisAdj !== prevAxisX ? axisAdj : 0; prevAxisX = axisAdj;
     const t = touch.taps;
     const r = {
-      x, y, sprint, fromCursor,
+      x, y, sprint: sprint || t.has('F'), fromCursor,
       jump: E('jump') || t.has('A'),
       jumpHeld: H('jump') || touch.held.has('A') || (bindsFor('jump').includes('m:click') && performance.now() - clickT < 260),
       dash: E('dash') || t.has('D'),
@@ -268,7 +270,7 @@ const Input = (() => {
       nav: E('up') || edges.has('gp:Up') ? -1 : E('down') || edges.has('gp:Down') ? 1 : axisEdge,
       adjust: E('right') || edges.has('gp:Right') ? 1 : E('left') || edges.has('gp:Left') ? -1 : adjEdge,
       adjustHeld: axisAdj,
-      confirm: edges.has('m:menuclick') || edges.has('gp:A') || edges.has('k:Enter') || edges.has('k:Space') || (E('jump') && !edges.has('m:click')),
+      confirm: t.has('A') || edges.has('m:menuclick') || edges.has('gp:A') || edges.has('k:Enter') || edges.has('k:Space') || (E('jump') && !edges.has('m:click')),
       back: edges.has('gp:B') || edges.has('gp:View') || edges.has('k:Escape') || edges.has('k:Backspace') || edges.has('x:back') || E('hold'),
       pad: !!p || padMode === 'browser', padId: p ? p.id : padMode === 'browser' ? 'Xbox browser buttons' : ''
     };

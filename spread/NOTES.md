@@ -520,3 +520,8 @@ I went through Daniel's 24-section spec and every playtest request, and built wh
 - Fixed while testing: a second person could walk in to watch the dish in the opening and never look away, leaving no way in.
 - Automated test browsers draw WebGL in software (about a third of normal speed), so they default to the flat look; the 3D screenshot tests turn 3D on themselves.
 - Browsers only allow speech after a real key press or tap; the first one opens the voice. If Edge on Xbox treats controller presses as not counting, hints are spoken once any key/tap has happened. Rumble needs Edge's Gamepad vibration support; if it is missing nothing happens.
+
+## Phone: run and frozen time
+- Run on a phone: push the thumb out past the stick's ring (the ring turns red); ease back inside to walk. Double-tap still works too.
+- Frozen time (☰) now works by touch. It used to get no input on a phone at all (the buttons hid and screen taps were ignored), so you couldn't even resume. Now: tap a host, then tap where it goes or what to do; drag to look around; S / D flip through hosts; X adds to the group; F changes formation; Y calls back; B unchooses, then resumes; ☰ opens the full menu.
+- Test: tests/phone-plan.cjs.
