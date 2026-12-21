@@ -1,0 +1,14 @@
+# Round 2: additions accepted into the master checklist
+
+Mistral-Small-3.1-24B (Kaggle GPU, 2026-12-21) compared Claude's round 1 list with Qwen3.8-27B's and
+GPT-OSS-120B's lists, and with the full specification and directives, part by part (16 checks; its answers are
+in `mistral-small-3.1-24b/`). It reported 567 distinct lines as MISSING, and none as WRONG or CONTRADICTS.
+The lead checked each one against the base list (see `rejected.md`). Most of them restate or split a base item.
+These four are genuine omissions. "Found by" names the member whose list had the requirement and the member who
+flagged it.
+
+ID | section | requirement | found by
+F-3 | Front | The authorship and concept-origin record stays with the specification, unaltered: Kory Newman is the concept originator; the concept was documented 14 Dec 2026; the authorship declaration was added 15 Dec 2026; edition 1.1; the record is not a legal determination of patentability, ownership of abstract ideas, or authorship of every passage. (Before, this was a NOTE, which is not checked.) | Qwen3.8-27B (P1-1 to P1-7), flagged by Mistral-Small-3.1-24B
+D-36 | D5 | No spending. Every team member runs on a free tier. Kaggle jobs are refused automatically if the paid "pay to scale" option is on, or if the week's free GPU hours are short. The OpenRouter key has a $0 limit. Mistral's and Hugging Face's own paid APIs stay locked. | GPT-OSS-120B (Db-13 to Db-18), flagged by Mistral-Small-3.1-24B
+D-37 | D8 | The order holds: the master checklist first, then the layers, then self-proposal at the discovery step (spec XXI, step 59). Small proposals that only fill known gaps (today, the literature watch's leads) are allowed as soon as an entity exists. | GPT-OSS-120B (Db-40 to Db-42), flagged by Mistral-Small-3.1-24B
+XVIII-5 | XVIII | Each step of the cycle does what the spec defines, not just carries its name. Identify: discover an entity, phenomenon, process, relationship or composition. Decompose: investigate every identifiable constituent, property, internal structure, process and relationship. Create intelligence: establish entity intelligences and their persistent knowledge responsibilities. Compose: establish composition intelligences for meaningful combinations and interactions. Connect: establish relevant relationships throughout the network. Verify: independently challenge representations, evidence, calculations and conclusions. Investigate: explore unknowns, contradictions, overlooked connections and new hypotheses. Experiment: simulate, calculate, measure and conduct controlled physical experiments where possible. Update: update affected intelligences, preserve history, notify connected compositions. Improve: evaluate the architecture itself and improve its reasoning, decomposition, verification and resource efficiency. | Qwen3.8-27B (P3b-27 to P3b-36) and GPT-OSS-120B (P3ba-25 to P3ba-34), flagged by Mistral-Small-3.1-24B
