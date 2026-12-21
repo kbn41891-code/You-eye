@@ -1,0 +1,309 @@
+[REASONING ONLY]
+Let me start by understanding the task. I'm a senior game reviewer and QA lead. The player says "It feels like s*** ... it was better before." Every update made new progress but broke things that already worked.
+
+I need to analyze:
+A. REGRESSIONS / BROKEN REQUESTS: things the player asked for that are missing, half-done, or likely broken by later changes. Quote the request and give evidence (file + function or code snippet).
+B. FEEL PROBLEMS on Xbox controller: controls, camera, hive following, menus, readability, difficulty spikes.
+C. CODE RISKS: systems fighting each other.
+D. TOP 10 FIXES in priority order, small and safe, must not remove anything the player asked for.
+
+Let me go through the player requests carefully:
+
+Key player requests (verbatim):
+1. "Can you just talk to it?" - unclear
+2. "I'd recommend the movement and animation patch first... Keep it based on V0.0.2. Preserve controls and puzzle behavior, and rerun the existing checks. Please keep the switch, grinder, and new game findings logged separately. The grinder behavior especially needs Daniel's design call."
+3. "So which one of these do I need to send him and download"
+4. "Why would you just send the animation hand off and not the patch and all that"
+5. "I sent him a text but he ran out of credit to continue so what can we do to further the project or possibly Branch off and do our own version of it so that way there's still progress being made till he gets his credits"
+6. "Let's just continue on from everything we had and build our own version of it that we can present ly so that we can pull it up and it must function on Xbox"
+7. "Can you create a second setting that can switch it to a phone controller version"
+8. "Everything about that's crap and you know it do I need to turn it up to high effort or what like why are you not trying the graphics suck it didn't do the dying animation you need to actually read what it's supposed to do and build it your way don't just bottleneck yourself because you seen what it started building"
+9. "Could you make it different every run like truly different puzzles physics and combination enemies other experiments that create other effects truly random which leads to some really funny runs"
+10. [Image: original 1280x2880...] - scaling issue
+11. "Yes, build the editor with undo"
+12. "It's close but levels need to be longer and a little more intricate"
+13. "Still a little sloppy control wise and needs wide range of difficulty settings and customization Fully customizable characters, movesets, abilities, stats, and stages. That can be saved for others to try later"
+14. "make a zip for Daniel with everything"
+15. [Request interrupted]
+16. "The scaling is off the characters are tiny compared to the table for the experiment is setting on at the beginning let's really refine and Polish this into something with a higher standard of visual effect and graphics animations really polishing it to feel more like an actual produced game like limbo"
+17. "Yes will he be able to give that to chat and try it"
+18. "It's not working on the Xbox it's wigging out and that's drawing a cursor on the screen and moving the cursor around not the character and the character just sitting there shaking vibrating freaking out"
+19. "Okay this cursor pops up if I use the analog after I hold it for so long which is I think what you were going for well I say that now it's not but it's close cuz when I hit B it pauses it and then I can start moving the cursor but during the game I still can't even get off the table I can control the parasite but I can't attach and I can only control it with the d-pad controls not the analogs really spend some time finding the controls so they work properly"
+20. "Trying it on Xbox but I did manage to infect the first person but it was very janky and didn't work properly and I can't infect anyone else you really need to work on the controls and then working as they're supposed to and I seen nothing about the cursor thing that I described implemented"
+21. "Continue where you left off at 1:20 p.m."
+22. "Continue where you left off"
+23. "I didn't mean to hit radio I was trying to listen to what you said again"
+24. [Request interrupted by user for tool use]
+25. "Why are you redoing everything all I said was to reread what you f****** did"
+26. "No you were just done with the rat fix and I went to hit the play button to listen to you read whatever thing you wrote was and it hit the two arrows cycling in a circle and rero every f****** thing you just did so did you just lose all that progress because you got the button so close"
+27. "If there's still more work to be done why are you sending me s*** and wasting my credits we already talked about this send it to me when you've got everything I told you done"
+28. "The controls are still all wacky and the scientists are jerky and the fly did not let me take control of it it just killed it"
+29. "The controller layouts are not right I keep getting to this point where it's like leave a host on the switch and no button leaves a host none of the buttons are mapped out right"
+30. "I said doing a button check I hit x and it's not recognizing it"
+31. "The game controls are still whack every time I triangle it brings up the cursor mode the cursor mode is dumb it's not working out let's just get rid of the cursor mode the only time the cursor pulls up is when you hit select to go to pause menu and yes x is not working I have to hit up on the d-pad when it thinks it's x analog sticks are all black they don't know what's going on they're all inverted and backwards and a makes me move to One direction for some reason will you actually try to sort that out"
+32. "Which file do I send Daniel?"
+33. "Yeah but I'm wanting him to have access to everything that's became of the game since his version I don't want to water down version I want the full game ZIP"
+34. "That's not working for one went in the positive menu it's interacting with the browser itself and going to full screen mode and it's blocking half The view with the menu options and it needs to not dark out the screen and you need to be able to select characters and interactions and things to pick up and places you want someone to go"
+35. "It's still having a lot of glitches and killing the host when infecting animals and the controls are still really wet and the menu for individual commands is not working as intended at all"
+36. "This session's worker process was restarted..."
+37. "Finish the project there are a lot of bugs that need worked out"
+38. "You were supposed to hand over a completely polished finished game every feature ever described and a bunch added that you can learn from relating games"
+
+So the player's key asks:
+- Movement and animation patch based on V0.0.2, preserve controls and puzzle behavior, rerun existing checks, keep switch/grinder/new game findings logged separately, grinder behavior needs Daniel's design call.
+- Branch off and build own version, must function on Xbox.
+- Second setting to switch to phone controller version.
+- Editor with undo.
+- Levels longer and more intricate.
+- Wide range of difficulty settings and customization; fully customizable characters, movesets, abilities, stats, stages; saved for others to try later.
+- Scaling off: characters tiny compared to table; refine/polish visuals like Limbo; dying animation missing ("it didn't do the dying animation").
+- Xbox: cursor mode problems; B pauses; can't get off table; can control parasite but can't attach; only D-pad controls not analogs; infect first person janky, can't infect anyone else; cursor thing not implemented.
+- Controls wacky, scientists jerky, fly killed instead of taking control.
+- Controller layouts not right; leave a host on switch, no button leaves host; buttons not mapped right.
+- Button check: hit X not recognized.
+- Triangle brings cursor mode; get rid of cursor mode; X not working, have to hit up on D-pad when it thinks it's X; analog sticks all black/inverted/backwards; A makes move one direction.
+- Pause menu interacting with browser itself, going full screen, blocking half view with menu options, needs to not dark out screen, select characters and interactions and things to pick up and places you want someone to go.
+- Killing host when infecting animals; controls really wet; menu for individual commands not working as intended.
+- Scientists shouldn't kill you from across room; bare handed has to be physically reachable (from builder notes: "scientists must reach you").
+- Leave people behind; bring them back behind group; they stay behind.
+- Take control of whoever I last commanded; split up: one button everybody follows me, another they do their own task.
+- More formations: spread out, command-and-conquer style while paused.
+- Instant catch/kill of NPCs feels overpowered.
+- Head exploding radius too much.
+- Rupture blood too much.
+- "every feature ever described and a bunch added".
+
+Now the builder notes describe a huge amount of work. The task: find where the build MISSES THE MARK. Report regressions/broken requests, feel problems on Xbox controller, code risks, top 10 fixes.
+
+Let me analyze the code for regressions.
+
+Key areas to check:
+
+1. **Cursor mode removed** — player said "let's just get rid of the cursor mode" — builder removed it. But then later player requests mention cursor for pause planning: "make the pause menu not invasive: the game freezes and you can use the cursor to tell each infected person its own task for when it is unpaused." So pause cursor is wanted. The builder implemented pause = plan with pointer. OK.
+
+But wait — there's a contradiction: the player said "get rid of the cursor mode" but then "you can use the cursor to tell each infected person its own task". The builder removed cursor mode for gameplay but kept pointer in pause. That seems aligned.
+
+2. **Button check issues**: Player: "I said doing a button check I hit x and it's not recognizing it". Builder notes say Button check learns raw layout, 18 steps. Let me check PadCheck code for bugs.
+
+In PadCheck.tick: `if (i < 0) { // learn the resting position... if (!base || r.buttons.some(Boolean)) { if (!base && !r.buttons.some(Boolean)) base = r; if (base && r.buttons.some(Boolean)) { const k = r.buttons.findIndex(Boolean); begin(base); map.b.A = { k: 'b', i: k }; next(); } else draw(); return; } return; }`
+
+Hmm, there's a bug: if base is set and buttons pressed, it assigns map.b.A = first pressed button index. But wait — the first pressed button might not be A! The player pressed "any button" to start... Actually the prompt says "Press any button on the controller" then "Let go of everything, then press A". The code: when i<0 and base exists and buttons pressed, it takes the first pressed button as A. But the player might press B first! The draw() says at i<0: `$('pcAsk').textContent = r ? 'Let go of everything, then press A' : 'Press any button on the controller'`. But the code doesn't check that the pressed button is released first (waitUp logic starts at begin). Actually begin sets waitUp = true, so after begin it waits for rest. But the initial capture: `const k = r.buttons.findIndex(Boolean); begin(base); map.b.A = {k:'b', i:k}; next();` — it assigns whatever button was pressed as A without verifying it's actually A. If the player pressed X to start, X becomes A. That's a mis-map. Actually the text says "press A" but code accepts any button. Hmm, but maybe intentional? The step STEPS[0] is A. The check should verify the button the player pressed is A... but on Xbox Edge, buttons arrive as keys, and Input.raw() reads Gamepad API only? Let me check raw(): `const p = pickPad(); return p ? {id: p.id, mapping: p.mapping, buttons: p.buttons.map(pressedB), axes: ...} : null;` — raw() returns null if no gamepad via Gamepad API! On Xbox in browsing mode (no Gamepad API passthrough), raw() returns null, so PadCheck.tick returns early: `if (!r) { if (Input.keys.has('k:Escape')...) ... draw(); return; }`. So the button check can't learn buttons when Edge converts to keys?? Wait, but tests/padmap.cjs simulates such a controller via Gamepad API presumably. The builder notes say "Not tested on a real Xbox." The player's complaint "I said doing a button check I hit x and it's not recognizing it" — in the code, when r is null (no Gamepad API), the check can't proceed past i<0? Let's re-read:
+
+```
+function tick() {
+    const r = Input.raw();
+    ...
+    if (!r) { if (Input.keys.has('k:Escape') || Input.keys.has('k:Backspace')) { i = -1; show(...); return; } draw(); return; }   // no controller: Esc leaves
+```
+
+So without Gamepad API, the button check stalls at i<0 forever (draw() shows "Press any button on the controller" but nothing happens since r is null). Actually wait — in browsing mode on Xbox, Edge converts controller to keys; the Gamepad API might still be available? The builder notes: "In Game controls, every button reaches the game through the Gamepad API." In browsing mode, buttons reach as keys. So during Button check in browsing mode, raw() returns null (no gamepad connected via API? Actually navigator.getGamepads() might still list the pad...). Hmm. The padStatus function reads navigator.getGamepads() and shows "Controller connected". pickPad filters connected. In browsing mode Edge may still expose the gamepad object? Unclear. The builder note says "If Edge passes the controller straight to the game (Gamepad API working), the game leaves cursor mode by itself". 
+
+Actually there's a real issue: PadCheck maps buttons by raw index `r.buttons.findIndex(...)`. But in Xbox browsing mode where buttons arrive as keys (Enter, Escape, arrows), the Gamepad API pad may report buttons differently or not at all. The player said "I hit x and it's not recognizing it" — consistent with the check stalling when the pad doesn't reach via Gamepad API.
+
+Also `map.b.A = { k: 'b', i: k }` at start: if the first button pressed to begin is, say, the D-pad... it's assigned to A. Bug.
+
+3. **X not working / D-pad up infects**: Builder notes say fixed: "D-pad ↑ no longer infects. An old rule made 'up' do the X action; it is gone." Let me check the code. In core.js read(): `interact: E('interact') || t.has('X')` with comment "only the infect / use button infects: never up, on any device". But BIND_DEFAULTS interact: ['gp:X', 'k:KeyE', 'k:KeyX']. Hmm, but what about `up` action: ['gp:LSUp', 'k:ArrowUp', 'k:KeyW']. And in defaultsFor: `if (!live && (a === 'up' || a === 'down')) return d.concat(a === 'up' ? ['gp:Up'] : ['gp:Down']);` — when the pad doesn't reach directly (browsing mode), D-pad up/down tokens gp:Up/gp:DpadUp... wait gp:Up is D-pad up. So in browsing mode, D-pad up = climb. OK.
+
+But there's the tokensOf function: on Xbox UA, ArrowUp → 'gp:Up' etc. So D-pad up arrives as gp:Up token. Then `up` action binds gp:LSUp (stick up) and defaultsFor adds gp:Up when !live. But `rally` binds gp:Up! BIND_DEFAULTS rally: ['gp:Up', 'k:Digit1', 'k:KeyG']. Conflict: gp:Up is both "Up / climb" (when !live) and "rally" (Everyone follow me). In defaultsFor: `if (!live && (a === 'rally' || a === 'split')) return d.filter(t => !t.startsWith('gp:'));` — so when not live, rally/split drop gp:Up/gp:Down. OK so in browsing mode D-pad up = climb, rally = Digit1/G only. In live mode (Game controls), D-pad up = rally (everyone follow me), and climb is stick up only? But builder notes say "Climbing and dropping are on the stick now; the D-pad's left and right still move." And D-pad ↑ rally, ↓ split. OK consistent.
+
+But wait — the player said "X is actually up still on the D-pad" (playtest report in last round): "Every time it says to use B to control something, it doesn't work. X is actually up still on the D-pad." Builder fixed: "D-pad ↑ no longer infects. An old rule made 'up' do the X action; it is gone." Let me search the code for where up might trigger interact... In read(): `interact: E('interact')`. E checks bindsFor('interact') tokens in edges. interact binds gp:X, k:KeyE, k:KeyX. Up tokens: gp:LSUp, k:ArrowUp, k:KeyW for action 'up'. Hmm, but `nav: E('up') || edges.has('gp:Up') ? -1 : ...`. 
+
+Wait — there's `confirm: edges.has('m:menuclick') || edges.has('gp:A') || edges.has('k:Enter') || edges.has('k:Space') || (E('jump') && !edges.has('m:click'))`. On Xbox browsing mode, A arrives as Enter (tokensOf maps Enter→gp:A). OK.
+
+Hmm, but where's the old "up infects" rule? Maybe in game.js hiveStep: `if (inp.interact && act.length) interact(act);` and inp.interact from read(). The comment says up on keyboard also uses things: in read() there's a comment "(up on the keyboard also uses things; up on a stick never does, so a nudge on the stick cannot infect anyone)" but the code `interact: E('interact') || t.has('X')` — E('interact') is bindsFor('interact') which is gp:X, k:KeyE, k:KeyX. Up is not there. But maybe elsewhere: in game.js there might be code where inp.y < -.5 triggers interact? Let me check... In hiveStep jump section: `else if (control && inp.jump && !wet) { if (!h.ground && h.coy <= 0 && TUNE.slam && (inp.y || 0) < -.5) {...slam...`. Not infect.
+
+Hmm, the builder says fixed. But the player's latest playtest says "X is actually up still on the D-pad" — reported in "Last round" notes, and builder says fixed with tests/fixes.cjs. But we're reviewing the current build which includes that fix. Let me check tokensOf again: on Xbox UA, ArrowUp → pad = 'Up' from the map {ArrowUp: 'Up',...}; `if (pad && !XBOX_KEYNAMES[e.key]) { t.push('gp:' + pad); return t; }`. So ArrowUp → gp:Up only (returns early, doesn't also push k:ArrowUp). Good — so D-pad up no longer k:ArrowUp which was bound to 'up' action AND possibly interact? interact binds k:KeyE, k:KeyX — not ArrowUp. Hmm.
+
+Wait, actually the old rule: "Pushing the stick up no longer secretly counts as 'infect'. It used to, so a small nudge infected people while the prompt said X. Up on the keyboard (W / arrow) still uses things." So somewhere up should still use things on keyboard. Let me search game.js for inp.y usage with interact... In the provided game.js excerpt, I see `hiveStep`: `if (inp.interact && act.length) interact(act);`. I don't see up→interact. Maybe in creatures.js or elsewhere not provided. The provided files: core.js, main.js, plan.js, game.js. The builder notes reference many other files (world.js, gen.js, creatures.js, render.js...). We only have these four files plus notes. So we must base evidence on provided files.
+
+Let me now focus on the main deliverables: regressions vs player requests.
+
+Player request: "I'd recommend the movement and animation patch first. It directly serves the top design priority without mixing in unresolved gameplay decisions. Keep it based on V0.0.2. Preserve controls and puzzle behavior, and rerun the existing checks. Please keep the switch, grinder, and new game findings logged separately. The grinder behavior especially needs Daniel's design call."
+
+The builder instead did a from-scratch rebuild "built from DESIGN.md rather than patched onto 0.0.2" — directly contradicting "Keep it based on V0.0.2. Preserve controls and puzzle behavior". That's a major miss: the player asked to preserve controls and puzzle behavior from V0.0.2; the rebuild changed everything. Evidence: builder notes "A from-scratch rebuild of the browser prototype, built from DESIGN.md rather than patched onto 0.0.2." And controls changed repeatedly (grip 15 was 5.5–8.5, jump buffer, coyote time...). The player: "The controls are still all wacky" etc.
+
+Also "rerun the existing checks" — builder ran tests but "Not tested on a real Xbox" repeatedly. The player's core complaint: Xbox functionality. "it must function on Xbox". Builder notes end every section with "Not tested on a real Xbox." That's the biggest miss: the platform requirement.
+
+Player: "it didn't do the dying animation" — graphics suck, dying animation missing. Builder notes claim ragdolls for every death... but player says dying animation didn't happen. Let me check code for death animations: kill() with SLOW_DEATHS sets h.dying with dur; stepDying handles. For instant deaths toRagdoll. Hmm, "it didn't do the dying animation" was early. Later polish round redrew characters. Can't verify render.js. But maybe there's a bug: in stepDying for fire etc. Let me check `kill(h,'fall')` path: `if (h.infected && v > dieAt) { h.y = gy; kill(h, 'fall', { vy: -60, vx: h.vx }); return; }` — kill with kind 'fall' not in SLOW_DEATHS so toRagdoll immediately with o.vx ?? h.vx... o = {vy:-60, vx:h.vx} so o.vx defined. OK.
+
+Hmm wait, there's a bug in kill(): `if (SLOW_DEATHS[kind]) { h.dying = {...}; ... return; }` — for slow deaths it returns without ragdoll; stepDying at end calls toRagdoll when d.t >= d.dur. For 'disconnect' dur 1.7: tremble hands to head knees buckle per notes. OK.
+
+Let me look for actual regressions in code. Let me check the "leave a host on the switch" B behavior: holdAction. Player: "I keep getting to this point where it's like leave a host on the switch and no button leaves a host none of the buttons are mapped out right". Builder fixed prompts. Let me check holdAction code for bugs:
+
+```
+function holdAction(act, all) {
+  const fixedW = s => all.filter(h => h.held && Math.abs(h.x - s.x) < 52).reduce((w,h)=>w+weightOf(h),0) + propWeightNear(s.x, 60);
+  const sc = LV.scales.find(s => fixedW(s) < s.need && act.some(a => Math.abs(a.x - s.x) < 110));
+  if (sc) { if (act.length < 2) { hint(...); return; } const h = act.slice().sort(...)[0]; sc.kind='scale'; h.held=true; h.vx=0; h.task=sc; return; }
+  let best=null, bd=120;
+  for (const h of all) if (h.held) for (const a of act) { const d = Math.abs(a.x - h.x); if (d < bd) { bd=d; best=h; } }
+  ...
+```
+
+Bug: `bd` starts 120; best found only if some held host within 120 of an act host. If the held host is farther than 120, best stays null even though player wants to take it back. The prompt says "Take the host back" when within 110 (focusStep: `G.hosts.find(h => h.held && act.some(a => Math.abs(h.x - a.x) < 110))`). Inconsistent thresholds 120 vs 110 — minor.
+
+Then spots: plates not already held, valves not already held, scales always. pick: nearest act host to a spot with same-level y check `Math.abs(a.y - (s.y||0)) > 50 ? 1e4 : 0` minus leader bonus 25. `if (best && (!task || bd <= pd)) { best.held=false; ... return; }` — take back if best exists and (no task or bd<=pd). Hmm: if there's a held host nearby AND a switch nearby, bd <= pd might release the host instead of pinning? The intent "whichever the hive is standing closer to". OK.
+
+`if (act.length < 2) { hint('The last host cannot stay behind'); return; }` — but this check happens AFTER the take-back branch, fine. But note: if act.length < 2 and best exists (take back), it returns earlier — good, last host can take back? Actually taking back your last host... whatever.
+
+Bug: when picking a host to leave on switch: `pick.held = true; pick.vx = 0; pick.task = task;` but doesn't check pick is not already held... spots exclude plates/valves already held by someone (all.some(h => h.held && h.task === p)). Scales always in spots even if already held? `for (const s of LV.scales) { s.kind='scale'; spots.push(s); }` — no exclusion! So B on a scale already held could assign another host? But earlier sc branch handles scales needing weight. If scale already satisfied (fixedW >= need), sc undefined, falls through; spots includes scale; pick nearest host to scale → could pin a second host on an already-satisfied scale, wasting a host. Hmm, but also `if (act.length < 2)` guard. Minor.
+
+Bigger: the weigh gate branch `if (sc)` requires act.some within 110 of scale x. fixedW counts held hosts within 52 and props. If gate not yet down and hive near, B pins nearest host to scale — but the hint earlier said B on scale prompt "Weigh it down". OK.
+
+Now the player request: "leave a host on the switch and no button leaves a host" — the fix was prompts. Let me check focusStep B prompts: plates branch: `else if ((o = find(LV.plates, 90, p => !p.on)))` — only plates not on. If plate already on (host holding), the prompt for taking back: `else { const hh = G.hosts.find(h => h.held && act.some(a => Math.abs(h.x - a.x) < 110)); if (hh) f = pick(hh, ..., 'B', 'Take the host back'); }`. But this is in the final else — only reached if no plates/valves/scales/heavy found. If a held host is near a plate that's already on... plate.on true so first branch skipped (p => !p.on). valves branch: `find(LV.valves, 90, v => LV.pools[v.pool].water < 60)` — if valve done (water >= 60), skipped. scales !s.on skipped if on. So else reached, hh found → prompt Take the host back with B. OK.
+
+But bug: the valve branch `f = pick(o, [...], act.length < 2 ? '' : 'B', act.length < 2 ? 'A host has to stay...' : 'Leave a host at the valve')` — key '' when act.length<2 so no button shown, good.
+
+Hmm, wait: in focusStep plates branch: `else if (act.length < 2) f = pick(o, box, '', 'Needs a weight...')` else `f = pick(o, box, 'B', 'Leave a host on the switch')`. But it doesn't check whether the plate is reachable height-wise first? It does: first sub-branch `if (!act.some(h => Math.abs(h.y - (o.y||0)) <= 50)) f = pick(o, box, '', 'Too high...')`. OK.
+
+Now — the player's specific complaint "leave a host on the switch and no button leaves a host none of the buttons are mapped out right" — B bind: hold: ['gp:B', 'k:KeyQ', 'k:KeyB', 'x:back']. On Xbox browsing mode, B arrives as Escape → tokensOf maps Escape→'gp:B'? Let's check: `const pad = {...}[e.code || e.key]` — Escape key: the map has Escape: 'B'. `if (pad && !XBOX_KEYNAMES[e.key]) { t.push('gp:' + pad); return t; }` — Escape not in XBOX_KEYNAMES (which maps GamepadA etc.), so t=['gp:B']. Good, B works as gp:B. But ALSO the browser back: armBack catches popstate adding x:back token; hold binds include 'x:back' so browser back = B too. And pause binds include k:Escape? defaultsFor pause on Xbox filters gp:View only; pause: ['gp:LB+RB','gp:View','gp:Menu','k:KeyP','k:Enter','k:Escape'] — wait k:Escape in pause binds! But tokensOf maps Escape→gp:B and returns early (only gp:B token, no k:Escape). Because `if (pad && !XBOX_KEYNAMES[e.key]) { t.push('gp:' + pad); return t; }` returns before pushing k:Escape. Good. But on non-Xbox, Escape → k:Escape token → pause. OK.
+
+But hmm — `E('hold')` includes bindsFor('hold') tokens: gp:B etc. And `back: edges.has('gp:B') || ... || E('hold')` in read() r.back. In menus, back action... menuInput(inp) uses inp.back → goBack. B in pause menu = let go/resume per plan. OK.
+
+Now the player: "every time I triangle it brings up the cursor mode" — triangle = Y on PlayStation terms? Xbox Y. Y bind use: ['gp:Y',...]. Cursor mode removed; but "Settings has two control choices: controller/keyboard and phone" and syncSettings: `$('game').classList.toggle('cursor-mode', settings.controls === 'xbox')` — settings.controls 'xbox' still exists in syncSettings text mapping {phone, xbox} but controls v3 migration maps 'xbox'→'controller'. The toggle cursor-mode class remains for controls==='xbox' which can't happen after migration? DEFAULTS controls touchFirst?'phone':'controller'. Old saved 'xbox' migrated. OK dead code.
+
+Let me now check the analog sticks inverted complaint: "analog sticks are all black they don't know what's going on they're all inverted and backwards and a makes me move to One direction for some reason". Builder: Button check learns raw layout; sticks axes with sign. In read(): `const st = (k, dflt) => M && M[k] ? dz(M[k].s * (+p.axes[M[k].i] || 0)) : (p.mapping === 'standard' || !M ? axis(p, dflt) : 0);` If M (learned map) exists but M[k] undefined for lx? map has lx/ly/rx/ry keys set during check steps 15-18. If check skipped (button missing?) map.lx may be undefined → st returns 0? `M && M[k] ? ... : (p.mapping==='standard'||!M ? axis(p,dflt) : 0)` — if M exists and M.lx undefined → falls to `p.mapping === 'standard' || !M ? axis(...) : 0` → mapping not standard → 0. So stick dead if map incomplete. Edge case.
+
+Bigger bug: in PadCheck, stick steps: `if (s[3]) { if (ad > .6) { map[s[0]] = { i: ai, s: Math.sign(r.axes[ai] - base.axes[ai]) }; next(); } return; }` — records axis and sign for "right"/"down". But `taken(k, v)` for stick axes: `stickAx = new Set(['lx','ly','rx','ry'].filter(k => map[k]).map(k => map[k].i)); const taken = (k,v) => s[3] ? ua.has(k) : stickAx.has(k) || ...` — for stick steps (s[3]) taken = ua.has(k) where ua = usedAxes() = axes used by buttons map.b (triggers as axes) plus stick axes already mapped. OK.
+
+But there's a subtle bug: `let ai = -1, ad = 0; r.axes.forEach((v,k) => { const d = Math.abs(v - base.axes[k]); if (d > ad && !taken(k, v)) { ad = d; ai = k; } });` For stick step, if the player pushes stick right, axis moves; but if triggers resting at -1 (as in test) and base.axes includes them... d small. OK.
+
+However: `if (ad > .6)` requires movement > .6 from rest. Fine.
+
+The check `rest(r)`: `r.buttons.every(b => !b) && r.axes.every((v,k) => Math.abs(v - base.axes[k]) < (hatAx(k) ? .1 : .3))`. hatAx(k) = Math.abs(base.axes[k]) > 1.05. OK.
+
+A real bug: In tick, `if (waitUp) { if (rest(r)) { waitUp = false; armedT = now(); } return; }` — waits for rest before arming. But `if (now() - armedT < 150) return;` after. Then step detection. If player holds button too long... fine.
+
+Another: `const bi = r.buttons.findIndex((b,k) => b && !base.buttons[k] && !ub.has(k));` base.buttons recorded at begin. OK.
+
+`if (r.buttons.some((b,k) => b && ub.has(k))) { note already mapped; waitUp = true; return; }` — sets waitUp=true but doesn't reset armedT... then next tick waitUp branch waits rest(r) — if still holding same button, rest false (button pressed) so stuck until release. OK.
+
+Hmm, the player said button check X not recognized. Possibly because in browsing mode raw() null. Let me verify: raw() uses pickPad() which uses navigator.getGamepads(). On Xbox Edge browsing mode, does getGamepads() return the pad? The builder's padcheck-gamemode test simulates. The player's real Xbox report: "I said doing a button check I hit x and it's not recognizing it" — from an earlier round; builder then rebuilt button check (18 steps). Current code PadCheck 18 steps STEPS length: A,B,X,Y,LB,RB,LT,RT,LS,RS,Up,Down,Left,Right,lx,ly,rx,ry = 18. OK.
+
+But note STEPS[i][3] truthy for lx,ly,rx,ry only (the `,1`). For LT/RT steps: buttons or axes? LT step expects button press; if LT is an axis (trigger as axis), `bi` findIndex buttons false; then `if (ad > (hatAx(ai) ? .2 : .6))` axis branch maps trigger as axis with v and r. taken() for non-stick: `stickAx.has(k) || Object.values(map.b).some(q => q.k==='a' && q.i===k && Math.abs(q.v - v) < .2)` prevents reusing same axis for same value. OK.
+
+D-pad as hat axis: srcOn handles |src.r| > 1.05 hat. In check, D-pad Up step: pressing D-pad up moves hat axis to -1 (up) per note "eight positions from -1 (up) clockwise". `map.b['Up'] = {k:'a', i: ai, v: round(axes[ai]*100)/100, r: base.axes[ai]}`. v = -1 for up. srcOn: `Math.abs(src.r) > 1.05` hat branch: at = round((v+1)*3.5)&7 for current axis value; want same for src.v; d<=1 diagonal counts. OK.
+
+This is deep; the review should point out code risks not exhaustively verify.
+
+Let me now systematically map player requests to code to find regressions.
+
+Request: "Can you create a second setting that can switch it to a phone controller version" — Settings controls toggle exists: $('controls').onclick toggles phone/controller. Phone touch mode exists (touch layer). But player asked "second setting that can switch it to a phone controller version" — implemented? settings.controls 'phone' with touch buttons. There's howto screen with howPad/howPhone. Seems present. But syncSettings text: `({phone:'Phone touch', xbox:'Xbox browser (cursor)'}[settings.controls] || 'Controller / keyboard')` — 'xbox' dead. Minor.
+
+Request: "build the editor with undo" — Editor exists? MENUS.editor: [] empty list! `editor: []` in MENUS. And show('editor') toggles $('editor'). The builder notes mention editor.cjs updated for tabs, Create screen replaced Editor? "Create screen (was Editor), tabs..." So the editor was replaced by Create screen. Player asked "build the editor with undo" — did they get undo? MENUS.editor = [] means no menu items; can't verify editor.js (not provided). The notes say "Create screen (was Editor)". Hmm, the player asked for editor with undo; builder turned Editor into Create with tabs (Difficulty, Hive stats, Moves, Mutations, Look, Stage, Rules, Creations, Share). Undo? Not mentioned in notes. Can't confirm from files. I should flag: editor menu empty in main.js MENUS.editor = [] — the pause/menu 'editorBtn' in menu list references editor screen; if editor.js missing/broken... Actually menu list includes 'editorBtn'. MENUS.editor empty means items() empty; fine.
+
+Request: "levels need to be longer and a little more intricate" — builder: Outbreak rooms 2-3 puzzles each, runs twice as long. Story? "One seamless facility, 8 connected areas" Story level. Player might mean story levels longer. Can't verify world.js. Flag: Story length unchanged? Unknown.
+
+Request: "wide range of difficulty settings and customization Fully customizable characters, movesets, abilities, stats, and stages. That can be saved for others to try later" — Create screen tabs cover Difficulty presets, Hive stats, Moves, Mutations, Look, Stage, Rules, Creations, Share. Creations saved per userId max 12, share. Seems implemented per notes. But "Fully customizable characters" Look tab: parasite colour, how much it shows, pallor, patient zero. Moves: air jumps, dash, glide, ground slam, short hop. Abilities stats stages. OK per notes. Can't verify code (editor.js/create not provided). Flag unverified.
+
+Request: "make a zip for Daniel with everything" / "full game ZIP" — process thing, not code.
+
+Request: scaling off characters tiny compared to table — builder Polish round resized: 51 units = 1m, person ~1.8m, benches .92m hip height... "Characters redrawn". Player earlier complaint addressed? The image mapping note "[Image: original 1280x2880, displayed at 1145x2576. Multiply coordinates by 1.12...]" suggests scaling math. Can't verify render. Flag: check scale dial etc. Actually there's "scale dial all resized" in notes. OK.
+
+Request: "it didn't do the dying animation" — check death code. Let me look for missing dying animation: kill(h,'fall') immediate ragdoll — ragdoll is the death animation? Player said dying animation missing early on. Current code has slow deaths with tremble etc. in creatures.js maybe not provided. Flag: verify disconnect animation: SLOW_DEATHS disconnect 1.7 with stepDying generic (no special pose?) — stepDying for non-grinder just lerps vx and at end toRagdoll. The "tremble, hands to head, knees buckle" would be in animate() or pose() not provided. Hmm.
+
+Let me check `kill(h, 'crit')` path: shove: `if (h.hits >= ...) kill(h,'crit', {vx: sgn*380, vy:-200, spin: sgn*120}); else injure(...)`. kill crit not SLOW → toRagdoll with o.vx ?? h.vx → o.vx defined. OK. But note: shove() increments h.hits BEFORE absorb check? `if (!absorb(h)) h.hits++;` absorb returns true if armorHits>0 decrements and returns true without hits++. OK. But shove kills at hits >= round(3*toughness) — 3 shoves kill per notes. TUNE.toughness default 1 → 3. OK. But `X().fragile` kills instantly any shove. OK.
+
+Bug in shove: `if (h.hits >= Math.max(1, Math.round(3 * TUNE.toughness)) || X().fragile) kill(...)` — but injure(h, arm/leg) also called in else branch — wait if kill condition true, kill returns? kill() checks `if (!h.alive || h.dying) return;` h.alive true... kill proceeds. But then `else injure(...)` — the else is attached to if kill? Code:
+
+```
+if (h.hits >= ... || X().fragile) kill(h, 'crit', {...});
+else injure(h, Math.random() < .5 ? 'arm' : 'leg');
+```
+
+OK fine.
+
+But shove sets `h.vx = sgn(h.x - g.x) * 430; h.vy = -160; h.ground = false;` then kill with vx override. fine.
+
+Now — "killing the host when infecting animals" fixed per notes takeCritter staggers. creatures.js not provided; trust notes but flag test coverage.
+
+Let me look at bigger structural issues: C. CODE RISKS: systems fighting each other.
+
+1. Velocity writes: hiveStep writes h.vx multiple places: dash sets h.vx = dashDir*TUNE.dash; else if stagger/fly lerp vx to 0; else if !h.mag lerp(h.vx, mv*max,...). Then moveBody collision sets h.vx = Math.min(0, h.vx) etc. Then devicesOnBody magnets lerp vx toward magnet; pads set vx = pdir*|p.vx|; fans add wind (separate h.wind not vx). conveyors add to h.wind. Then in hiveStep after moveBody: separation push `h.x = nx` direct x writes (not velocity) — several blocks writing h.x: holdAction spot lerp h.x; ladder lerp h.x; separation loop h.x = nx; moveBody nx clamp. Also `h.x = lerp(h.x, spot.x...)` in hiveStep while moveBody also moves x — order: spot lerp before moveBody? In hiveStep: spot block before jump block; moveBody later. Both write h.x in same tick — spot lerp then moveBody adds vx*dt. OK but fighting.
+
+2. G.leader writes: controllable() sets G.leader when squad solo; close() sets G.leader = P.last; hiveStep swapBody; step() clears leader if not controllable; cameraStep uses G.leader. Multiple writers.
+
+3. G.squad 'all'/'solo' written by rally/splitUp and Plan close? Plan close: "you take control of the last host you ordered" sets G.leader but squad? resume after plan jobs: notes say "Giving jobs in the pause splits up by itself when you resume" — where? plan.js close() sets G.leader = P.last if no job/held. But squad? Let me search plan.js close: doesn't set G.squad='solo'. Notes: "Giving jobs in the pause splits up by itself when you resume. The last host you ordered is the one you have". Hmm in plan.js tick assign(): `P.gave = true; ... h.job = {...}` doesn't set squad. Maybe in game.js resume? resume() { G.paused=false; Plan.close(); show('play'); } Plan.close sets leader. Where's split on resume? Maybe Plan.close elsewhere... The provided plan.js close() shown doesn't set G.squad='solo'. tests/plan.cjs checks "after resume you have the last host you ordered, and moving takes it over from its job" and squad.cjs "Jobs given in the pause: split up on resume, with host 0". If squad not set to solo on resume, controllable() returns all hosts with jobs excluded (isControl excludes h.job). Hmm isControl = ableBody && !h.job && !h.latched. So hosts with jobs not steered anyway. "split up by itself" maybe G.squad='solo' set somewhere in Plan.close? Not in provided code. Let me re-read plan.js close():
+
+```
+function close() {
+    if (P && P.last && P.last.alive && !P.last.dying && !P.last.held && !P.last.job) { G.leader = P.last; hint(...); }
+    G.plan = null; P = null; bar();
+}
+```
+
+No squad change. But game.js resume() calls Plan.close(). Hmm, maybe squad set in Plan.tick when gave? Not seen. This could be a regression: "Giving jobs in the pause splits up by itself when you resume" claimed in notes but code absent in provided files — maybe in another file (plan handled in game.js? No). I can flag: cannot find squad='solo' on resume in provided files; squad.cjs test expects it. Actually wait — maybe controllable() handles: `if (G.squad !== 'solo') return c;` default squad 'all' after newWorld sets G.squad='all'. On resume from pause with jobs, squad stays 'all' → all controllable hosts without jobs follow; hosts with jobs do jobs. The notes say split up by itself... Let me check `splitUp()` sets G.squad='solo' only on D-pad down. Hmm. There might be code in Plan.tick: `if (P.gave) ...`? Not present. I'll flag as unverified/likely missing: "Jobs given in pause split up on resume" not implemented in plan.js close/tick as provided.
+
+Actually wait, let me re-read the builder note: "Giving jobs in the pause splits up by itself when you resume. The last host you ordered is the one you have, and the camera rides with it." And tests/squad.cjs: "Jobs given in the pause: split up on resume, with host 0, the one just ordered, as yours." So there must be code. In plan.js tick: `if (a) { ... else if (P.sel) { assign(P.sel, hv); P.last = P.sel; } ...` assign sets P.gave=true. Maybe close() checks P.gave? Provided close() doesn't. Unless game.js resume does more... resume() { G.paused = false; Plan.close(); show('play'); } Hmm. Maybe Plan.close in full file has more; the excerpt shows full close? It shows close() with the comment. I'll note it as risk: squad split-on-resume logic not visible; if missing, "everyone follows you" breaks jobs? Actually if squad 'all', hosts with jobs excluded from controllable via isControl !h.job — they do jobs regardless. The "split" aspect: you keep only last ordered host? controllable() with squad 'all' returns all isControl hosts — including other hosts without jobs. Notes say split up by itself... Contradiction risk.
+
+Let me check `G.leader` handling in controllable: `if (G.squad !== 'solo') return c;` where c = hosts filter isControl && !outView. So squad all → all controllable follow stick. The last-ordered host being "the one you have" only matters solo. If squad stays 'all' after pause jobs, then after resume all hosts follow you except job holders — but notes claim split. Flag.
+
+4. Zoom outView writes in cameraStep and hiveStep reads; controllable filters !h.outView. cameraStep sets outView for zoomLvl>0; also forces near host visible. hiveStep reach loop: `if (h.outView || h.job || h.held || solo...) continue;` holds signal. OK.
+
+5. Global state leaks: settings migrations controlsV 3→4 reset binds each visit? `if (settings.controlsV !== 3) { settings.controlsV = 3; settings.binds = null; settings.padChecked=false; settings.padMap=null; } if (settings.controlsV === 3) { settings.controlsV = 4; settings.binds = null; }` — BUG: first condition sets controlsV=3 then second immediately sets 4 and nulls binds AGAIN — but also every load: controlsV===4 now, first if false (===3? no, 4) wait: settings.controlsV saved as 4; on load !==3 true → set 3, binds null... then ===3 true → set 4, binds null again. So EVERY page load wipes binds! Wait: `if (settings.controlsV !== 3) { settings.controlsV = 3; settings.binds = null; ... }` — on load with controlsV=4: !==3 → true → controlsV=3, binds=null. Then `if (settings.controlsV === 3) { settings.controlsV = 4; settings.binds = null; }` → true → controlsV=4, binds=null again. Net: binds always null on load; padMap kept? padMap not nulled in second if (only binds). First if nulls padMap too when !==3 — but after first if controlsV=3 so second if runs... The migration intended v3→v4 once. As written, every session resets binds (custom rebinds lost) but keeps padMap? First if: `settings.padChecked = false; settings.padMap = null;` when controlsV !== 3. Since controlsV becomes 4 after first load, subsequent loads: !==3 true again! Because saved value is 4 ≠ 3. So every load: padMap=null, padChecked=false, binds=null. That means the learned controller map is wiped every session — on Xbox, Button check reruns? padChecked false triggers PadCheck.start in tick menu: `if (r && UI.screen !== 'padcheck' && !settings.padChecked && (r.mapping !== 'standard' || IS_XBOX_UA())) PadCheck.start(...)`. So every load re-runs button check automatically? That matches player complaints? Actually player complained button check X not recognized. And custom binds lost every session — "old button maps and checks are reset, because they were built for the cursor mode" intended once, but code resets every load. REGRESSION: rebinding lost on reload. Evidence core.js settings migration block. This is a solid find.
+
+Wait, more carefully: the intent: v3 users migrate to v4 keeping padMap ("the learned controller map is kept" per comment). Code: first if handles !==3 (includes v3? controlsV===3 → !==3 false, skip). Second if controlsV===3 → set 4, binds null (map kept). So for a v3 user: first if skipped, second runs once → v4, binds nulled once, map kept. Saved v4. Next load: !==3 (4) true → controlsV=3, binds null, padChecked false, padMap null — WRONG, re-migration. Then ===3 → v4 binds null again. So yes every load wipes binds AND padMap AND padChecked. The comment says map kept but code nulls padMap in first if. Definitely a bug: learned controller map lost every session → on Xbox the game re-runs Button check automatically every launch (padChecked false) — annoying; and if check fails on Xbox (raw null in browsing mode) controls scrambled again. This is likely THE regression causing "controls still wacky" every session.
+
+Let me double check first if condition: `if (settings.controlsV !== 3) { settings.controlsV = 3; settings.binds = null; settings.padChecked = false; settings.padMap = null; }` Yes.
+
+So fix: only migrate when controlsV < 4 or ===3 once. TOP fix candidate.
+
+6. Another: `const touchFirst = matchMedia('(pointer:coarse)')...` DEFAULTS controls touchFirst?'phone':'controller'. On Xbox? pointer fine → controller. OK.
+
+7. IS_XBOX_UA vs IS_XBOX duplicate functions both /xbox/i.test UA. fine.
+
+8. In read(): `const H = a => bindsFor(a).some(t => held.has(t)), E = a => bindsFor(a).some(t => edges.has(t));` edges from pressed set cleared each read? `pressed.clear()` at end of read() — but edges computed before clear within same call; note keydown adds to pressed via down() only if capture? down(t): `if (!keys.has(t)) { pressed.add(t); if (capture) capture(t); } keys.add(t);` So pressed accumulates new tokens since last read; read clears at end. But Gamepad edges: `if (v) { held.add(t); if (!prev[t]) { edges.add(t); ...} } prev[t]=v;` prev persists across reads (closure prev={}). OK. But bug: prev never cleaned for tokens not in named? fine.
+
+Chord logic: bumpWait per bumper; edges.delete(t) when bumper pressed alone then if other held within? Let me trace: press LB alone: edges.has('gp:LB') true → edges.delete('gp:LB'); held.has('gp:RB')? no → bumpWait['gp:LB']=nowT. chordOn false. After 70ms: `for t of ['gp:LB','gp:RB'] if (bumpWait[t] && nowT-bumpWait[t] > 70) { bumpWait[t]=0; if (!chordOn) edges.add(t); }` → edges.add('gp:LB') delayed 70ms → dash fires 70ms late? LB dash: E('dash') edges gp:LB added after 70ms — dash input delayed 70ms every press? Wait but if chord (both pressed within window): press LB then RB quickly: LB edges deleted, bumpWait LB set; RB edges.has → delete, held.has(LB) true && bumpWait[LB] truthy → bumpWait[LB]=0; chordOn=true; chordSent false→ edges.add('gp:LB+RB') pause. OK. LB alone: dash edge delayed 70ms — feels laggy but notes say "A bumper on its own waits 70 ms before it counts, so the chord doesn't also dash or strike" intentional. But bug: if you press LB, hold, then press RB after 70ms+ (not chord) — RB alone strike delayed 70ms too. Also if LB held and RB pressed within 70ms window but released before? chordOn requires both held at edges time... `if (chordOn && !(held.has LB && held.has RB)) chordOn=false;` each tick. OK.
+
+But subtle: bumpWait[t] set only when edges.has(t) i.e. fresh press. If LB pressed (edge) sets bumpWait LB=nowT; if RB pressed 50ms later: RB edge deleted, held.has(LB) true, bumpWait[LB] truthy → chord. If RB pressed 100ms later: RB edge deleted? code: `for (const [t,o] of [['gp:LB','gp:RB'],['gp:RB','gp:LB']]) if (edges.has(t)) { edges.delete(t); if (held.has(o) && bumpWait[o]) {...chord} else bumpWait[t] = nowT; }` RB edge at 100ms: held.has(LB) true but bumpWait[LB] was cleared at 70ms (set 0) → falsy → else bumpWait[RB]=nowT. Then 70ms later RB edge added (strike delayed). And LB edge already added at 70ms (dash fired when LB alone). So pressing LB then RB 100ms later: dash fires at 70ms, strike at 170ms. Laggy but intended-ish.
+
+However chord pause: LB+RB together: both edges same tick? Press both simultaneously: edges has LB → delete, held RB? maybe not yet same tick... order dependent. If LB edge processed first tick, RB next tick within 70ms → chordOn. OK.
+
+Bug: `if (chordOn && !chordSent) { edges.add('gp:LB+RB'); held.add('gp:LB+RB'); chordSent=true; if (capture) capture(...) }` — held.add persists while chordOn; when released chordOn=false, chordSent=false but held 'gp:LB+RB' stays in held until? held is Set of tokens; never removed! held.add('gp:LB+RB') never deleted on release → H('pause') bindsFor('pause') includes 'gp:LB+RB' → held.has → pause action H true forever after first chord?! Let me check: keys set deleted on keyup for keys; but 'gp:LB+RB' added directly to held Set — read() local `held = new Set(keys)` — wait inside read(): `const held = new Set(keys), edges = new Set(pressed);` then controller loop adds to held (local). The chord block: `edges.add('gp:LB+RB'); held.add('gp:LB+RB');` local held. Next read creates new held from keys — 'gp:LB+RB' not in keys (never keydown) → lost. OK local only. Fine. But `prev[t]` for 'gp:LB+RB'? not tracked; edges added each chord press? chordSent guard per chordOn cycle: `if (!chordOn) chordSent=false;` reset on release. OK.
+
+But pause bind includes 'gp:LB+RB' AND E('pause') edges.has('gp:LB+RB') only on edge (fresh). held H('pause') would keep pausing? inp.pause = E('pause') edge only. OK.
+
+9. `confirm: edges.has('m:menuclick') || edges.has('gp:A') || edges.has('k:Enter') || edges.has('k:Space') || (E('jump') && !edges.has('m:click'))` — on Xbox browsing mode A arrives Enter→gp:A token (tokensOf maps Enter→gp:A? map {Enter:'A', NumpadEnter:'A'...} pad='A' → t.push('gp:A')). But ALSO k:Enter? tokensOf returns early after gp push when pad && !XBOX_KEYNAMES[e.key] — Enter not GamepadX name → return [gp:A] only. So k:Enter never on Xbox. confirm via gp:A edge. But note E('jump') includes gp:A (jump binds gp:A) → confirm also true when jump pressed?! `(E('jump') && !edges.has('m:click'))` — jump edge (A pressed) → confirm true in menus — A both jump and confirm; intended? In menus confirm=A. jump bind gp:A same button. OK consistent.
+
+But bug: `back: edges.has('gp:B') || edges.has('gp:View') || edges.has('k:Escape') || edges.has('k:Backspace') || edges.has('x:back') || E('hold')` — E('hold') includes gp:B anyway; but also k:KeyQ/k:KeyB keyboard B = hold = back in menus? B in pause menu = let go/resume per plan; menuInput back → goBack. Hmm B backs out of menus — player might press B to leave host... in menus fine.
+
+Wait — k:Escape on Xbox: tokensOf maps Escape→gp:B returns early, so k:Escape never on Xbox UA. But pause binds k:Escape for keyboard PC. On Xbox pressing B (Escape) → gp:B token → hold action AND back. In play, B = leave host. OK. But ALSO browser back popstate x:back added to pressed via popstate listener; hold binds x:back → B again double? fine.
+
+10. armBack: pushState on Xbox; popstate adds x:back token AND pressed.add('x:back') directly (not via down()) — pressed cleared each read; popstate async could add after read? edge lost? pressed.add in popstate handler anytime; read() copies pressed to edges at start; if popstate between reads, next read catches. OK. But `if (capture) capture('x:back')` during padcheck rebinding B? fine.
+
+11. Now game.js hiveStep: `if (inp.hold && act.length) holdAction(act, all);` — B pressed while act empty (no controllable hosts, e.g., all on jobs/solo?) nothing. Player: "no button leaves a host" maybe because act excludes held hosts? controllable() = isControl(h) && !outView; isControl excludes h.held? ableBody includes !h.held? ableBody = h.alive && !h.dying && !h.held && twitch<=0... yes excludes held hosts. So when your only host is holding a switch, act empty → B does nothing → "no button leaves a host"! Wait but focusStep take-back prompt uses act.some within 110 of held host hh — act excludes held hosts themselves but other hosts? If hive has other free hosts near the held one, act nonempty. If ALL hosts held (e.g., two switches), act empty → holdAction never called → B can't take back! The builder note: "a hive made only of hosts left on switches lets the last one go" in hiveStep: `if (!act.length && all.length && all.every(h => h.held)) { const h = all[all.length-1]; h.held=false;...}` auto-release last. But taking back a specific host when all held: B unresponsive. Player complaint "leave a host on the switch and no button leaves a host" — matches! Because act.length===0 when all hosts held (isControl excludes held). Actually wait: isControl(h) = ableBody(h) && !h.job && !h.latched; ableBody includes !h.held. So held hosts not controllable. If you have 2 hosts, one holding switch, one free: act=[free] length1 → holdAction runs with act=[free]. take-back branch: best = held host within 120 of act hosts. OK works. If both held: act empty → nothing. Also `if (inp.hold && act.length)` guard. So B dead when all hosts pinned. REGRESSION vs "no button leaves a host" fix? The prompt fix says B prompts only when B would really do it... focusStep else-branch take-back prompt requires act.some within 110 — act could be empty → no prompt either. Hmm but if all held and hive standing at switch, player wants take back. The auto-release last-host rule only frees the last one. Flag.
+
+Actually also solo squad: controllable returns [G.leader] only; if leader holding switch? isControl excludes held → c excludes leader → controllable() solo branch: `if (G.leader && c.includes(G.leader)) return [G.leader]; if (G.leader && alive && !dying && G.leader.job) return []; G.leader = c.sort(...)[0] || null; return G.leader ? [G.leader] : [];` If leader held (on switch), c empty → G.leader reassigned to nearest controllable or null → act empty → B dead while solo with leader on switch. Player: split up, host on switch, press B to take back — nothing. Flag as feel problem.
+
+12. Camera: cameraStep zoom auto `auto = clamp(1.28 - span*.0007 - (living().length-1)*.035, .62, 1.28)` big hive zoom out; reveal look-ahead 2.2s blocks camera follow? During reveal camera lerp to reveal.x ignoring hive — if hive moves during reveal (2.2s) camera stuck? reveal only when new floor; player controls during? "camera pulls back and pans ahead for about two seconds, then returns" while game plays? If hive walks during reveal camera doesn't follow until done — feel problem: camera ignores hive 2.2s. Flag.
+
+Also `c.x = lerp(c.x, mean + (G.lastDir||1)*70, dt*2.2)` offset 70px ahead of facing — fine.
+
+Zoom levels: right stick up/down three levels; zoomIn bind gp:RSUp, gp:LT... LT cycles? notes "Right stick up/down (or LT, which cycles)". zoomIn tokens gp:RSUp, gp:LT, k:Equal... LT also sprint? No sprint RT. LT zoomIn edge each press cycles? `if (inp.zoomIn || inp.zoomOut)` E('zoomIn') edge — holding LT re-triggers? edges only fresh press; holding LT continuous? E edges.has token added once on press (prev false→true adds edge once) then held no new edges → zoomIn only on press. LT held → single cycle? notes "LT, which cycles" maybe tap. OK.
+
+13. Difficulty spikes: soldiers fire lethal rounds every 1.8s after 0.75s aim red line; containment flame lances 1s burst set hosts alight; "Fire is the one thing the parasite can't come back from". Endless layers harder. Player asked wide difficulty settings — Create Difficulty presets Gentle/Normal/Hard/Brutal + toughness etc. OK.
+
+But feel: "scientists shouldn't be able to just kill you because they've seen you move from across the room… bare handed it has to be physically reachable" — builder fixed intro reach. But guards shove within 52px etc. soldiers aim within ~520px lethal — from across room? 520px ~ 10m? scale 51 units/m → 520px ≈ 10.2 units? wait units: person 1.8m = ~92 units? Hmm "51 units = 1 m" so 520px units? The sees() range 470 units ≈ 9.2m. Soldier aim 520 units ≈ 10m across room lethal — player said bare-handed must be physically reachable; soldiers have guns though (spec). Player complaint was scientists bare-handed. OK.
+
+14. Readability: HUD only outbreak; story no HUD? fine Limbo-like minimal.
+
+Menus: pause plan pointer with left stick; "At the edge of the screen the view slides along" G.cam.x += edge*420/Z()/60 per tick while pointer at edge — but pointer clamped to view `P.x = clamp(P.x, G.cam.x - half + 6, ...)` so pointer can't go beyond screen; sliding moves cam so pointer stays; OK. But `sp = 560/Z()/60` pointer speed per tick at 60fps; frame dt fixed 1/60 ticks; fine.
+
+Plan tick: `if (inp.x || inp.y) { P.x += inp.x*sp; P.y -= inp.y*sp; }` inp.x from stick; but ALSO movement stick moves pointer — while paused world frozen fine. But note inp.x also used... fine.
+
+Bug plan tick: `const rt = inp.sprint && !P.rtWas; P.rtWas = inp.sprint;` RT formation cycle edge. OK. But sprint bind RT also run; in pause RT cycles formation — player holding RT to run then pause? fine.
+
+`if (inp.swap || inp.swapBack) { show('pause'); return; }` stick click → full menu. But swap binds RS click next host in play; in plan stick click menu. Player asked stick click menu? notes "Stick click / V: the menu". OK.
+
+Plan A on host choose; A again elsewhere job. X add group. B let go/resume. Y call back. LB/RB flip hosts. LB+RB/Esc resume. View? pause bind gp:View except Xbox. On Xbox View no pause (Edge takes it) — LB+RB. Player on Xbox pressing View toggles fullscreen browser — "it's interacting with the browser itself and going to full screen mode" complaint; builder: View no longer pauses on Xbox; but Edge still uses View for fullscreen — page can't stop; player pressing View still fullscreens browser? Builder says "A web page can't stop that. On Xbox, View no longer pauses." So pressing View on Xbox still goes fullscreen — player complaint "going to full screen mode" NOT fixed (unavoidable?) but at least game doesn't pause. Hmm player asked pause not dark screen etc. The fullscreen-on-View remains on Xbox. Flag: cannot remove Edge behavior; but maybe prevent default? They said can't stop. OK.
+
+Pause menu "blocking half The view with the menu options" fixed: veil gone, small strip. Y menu small card top-left no dark gradient. OK per notes; code plan.js bar() draws strip; can't fully verify CSS.
+
+"select characters and interactions and things to pick up and places you want someone to go" — under() covers hosts, people infect, animals, bodies reanimate, items pick up, buttons, tanks, machines, devices, doors, plates valves scales floor go. Looks covered. But bugs in under(): `for (const q of LV.plates) add(Object.assign(q, {kind:'plate'}), q.x, (q.y||0)-4, 44, {kind:'hold', label:'Stand on the switch and stay'})` — mutates LV.plates entries adding kind:'plate' permanently (Object.assign(q,...)) — leaks state into level objects; repeated adds fine but kind persists; also `add(Object.assign(q, {kind:'valve'})` mutates valves; scales `Object.assign(q,{kind:'scale'})`. Global state leak into LV (level) objects — code risk C. Also holdAction sets sc.kind='scale' etc. mutating level objects. Flag.
+
+Also under() host hit: `hit = (o,pad) => Math.abs(o.x - wx) < 20*o.W + pad && wy > o.y - 108*o.H - 8 && wy < o.y + 16;` hosts first sorted by |x-wx|. OK.
+
+Bug: in under(), corpses reanimate add c.pts.hip — corpses pts may be undefined for critter corpses? guarded isCritter(c.h). OK.
+
+15. jobMove infect behindOK: `(h.x - j.o.x) * (j.o.face || 1) < 0 && Math.abs(h.x - j.o.x)

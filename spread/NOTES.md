@@ -498,3 +498,7 @@ I went through Daniel's 24-section spec and every playtest request, and built wh
   - With one host the catwalk could be a dead end: someone has to stay on the plate up there, and the room sometimes had nobody to infect. It now always has at least one worker below.
   - **Outbreak bot** (`tests/outbreak.cjs`, 30 facilities in a row, goal level −2): this build cleared 8 of 30 in one run and 4 of 30 in another; last round's build cleared 9 of 30 on the same bot. With the new visitors turned off it cleared 7 of 30, so they aren't what makes it harder. The failures are the bot's own limits: timing on scales, grinders and high switches, and runs that are down to one host. None of them were crashes or dead ends.
   - Ladders were also checked with the experiments that change movement (turbo, glue, magnets, hiccups, drunk, low gravity, bouncy, conga): 10 hosts go up and back down in each case. Glue and drunk hives are slower, so they need longer than the test's 7-second walk to reach the far ladder.
+
+## Independent review fix
+- An outside reviewer (a different AI company's model) found that every time the game loaded, it erased the learned controller map and custom bindings, and asked for the controller check again. That's why the controls could feel different each session. Fixed in `js/core.js` (line 22). New test: `tests/keep-binds.cjs`.
+- Also flagged, not yet fixed: when every host is standing on a switch (or, in solo mode, the leader is), B can't take one back. The game only frees the last one by itself.

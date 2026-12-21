@@ -19,7 +19,7 @@ let settings = Object.assign({}, DEFAULTS);
 try { Object.assign(settings, JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}')); } catch (e) {}
 // controls v3: no cursor mode; button maps learned from the controller itself (older maps came from the cursor mode and were wrong)
 if (settings.controls === 'xbox') settings.controls = 'controller';
-if (settings.controlsV !== 3) { settings.controlsV = 3; settings.binds = null; settings.padChecked = false; settings.padMap = null; }
+if (!(settings.controlsV >= 3)) { settings.controlsV = 3; settings.binds = null; settings.padChecked = false; settings.padMap = null; }
 if (settings.controlsV === 3) { settings.controlsV = 4; settings.binds = null; }   // D-pad up / down became the group commands; the learned controller map is kept
 function storeSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch (e) {} }
 
