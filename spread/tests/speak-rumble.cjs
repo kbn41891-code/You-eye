@@ -1,0 +1,21 @@
+// hints are read aloud once (not every frame, not again within 25 s), the setting turns it off, rumble reaches the pad's actuator
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+await p.addInitScript(()=>{window.__said=[];Object.defineProperty(window,'speechSynthesis',{value:{speak:u=>__said.push(u.text),cancel(){},getVoices:()=>[]},configurable:true});window.SpeechSynthesisUtterance=function(t){this.text=t};
+  window.__rum=[];const pad={id:'x',index:0,connected:true,mapping:'standard',axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0})),vibrationActuator:{playEffect:(k,o)=>{__rum.push(o.strongMagnitude);return Promise.resolve()}}};
+  navigator.getGamepads=()=>[pad];});
+await p.goto('file://'+process.cwd()+'/dist/index.html');
+await p.evaluate(()=>{settings.chosen=true;settings.padChecked=true;settings.gfx='classic';newWorld(buildOutbreak(11));G.mode='play';show('play');});
+const o={};
+await p.evaluate(()=>{const f=()=>{hint('LB+RB Pause the game',.3,true);if(!window.__stop)requestAnimationFrame(f)};f()});await p.waitForTimeout(1500);
+o.said=await p.evaluate(()=>__said.slice());
+await p.evaluate(()=>{window.__stop=1});await p.waitForTimeout(400);await p.evaluate(()=>{window.__stop=0;const f=()=>{hint('LB+RB Pause the game',.3,true);if(!window.__stop)requestAnimationFrame(f)};f()});await p.waitForTimeout(1000);
+o.notRepeated=await p.evaluate(()=>__said.length===1);
+await p.evaluate(()=>{window.__stop=1;settings.speak=false});await p.waitForTimeout(300);await p.evaluate(()=>{hint('Something new',2,true)});await p.waitForTimeout(1000);
+o.offWorks=await p.evaluate(()=>__said.length===1);
+await p.evaluate(()=>{G.cam.shake=16});await p.waitForTimeout(200);
+await p.evaluate(()=>Input.rumble(.5,.5,100));
+o.rumble=await p.evaluate(()=>__rum.length>0);
+await p.evaluate(()=>{settings.rumble=false;__rum.length=0;Input.rumble(1,1,500)});o.rumbleOff=await p.evaluate(()=>__rum.length===0);
+o.errs=errs;console.log(JSON.stringify(o));
+const pass=o.said.length===1&&/both bumpers/.test(o.said[0])&&o.notRepeated&&o.offWorks&&o.rumble&&o.rumbleOff&&!errs.length;console.log(pass?'PASS':'FAIL');await b.close()})();

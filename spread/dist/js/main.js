@@ -5,7 +5,7 @@ const MENUS = {
   menu: ['new', 'outbreak', 'continue', 'settings', 'editorBtn'],
   pause: ['resume', 'restart', 'newRun', 'tune', 'mainMenu', 'layoutBtn'],
   editor: [],
-  settings: ['controls', 'padCheckBtn', 'padSetup', 'volume', 'brightness', 'water', 'hints', 'showInput', 'resetTuning', 'back'],
+  settings: ['controls', 'padCheckBtn', 'padSetup', 'volume', 'brightness', 'water', 'hints', 'speak', 'rumble', 'gfx3d', 'showInput', 'resetTuning', 'back'],
   pad: [],
   howto: ['howPad', 'howPhone'],
   finish: ['again', 'nextRun', 'exit'],
@@ -70,7 +70,7 @@ function goBack() {
 }
 function syncSettings() {
   for (const k of Object.keys(SLIDERS)) { $(k).value = settings[k]; $(k + 'Value').textContent = settings[k] + (k === 'water' ? ' s' : k === 'brightness' || k === 'volume' ? '%' : ''); }
-  $('hints').checked = settings.hints; $('showInput').checked = !!settings.showInput;
+  $('hints').checked = settings.hints; $('showInput').checked = !!settings.showInput; $('gfx3d').checked = settings.gfx !== 'classic' && (R3.ok || !R3.tried); $('rumble').checked = settings.rumble !== false; $('speak').checked = settings.speak !== false;
   $('controls').textContent = 'Controls: ' + ({ phone: 'Phone touch', xbox: 'Xbox browser (cursor)' }[settings.controls] || 'Controller / keyboard');
   $('game').classList.toggle('cursor-mode', settings.controls === 'xbox'); Input.armBack();
   $('game').classList.toggle('touch-mode', settings.controls === 'phone');
@@ -193,6 +193,9 @@ const PadSetup = (() => {
 $('resetTuning').onclick = () => { settings = Object.assign({}, DEFAULTS); syncSettings(); };
 for (const k of Object.keys(SLIDERS)) $(k).oninput = () => { settings[k] = +$(k).value; syncSettings(); };
 $('hints').onchange = () => { settings.hints = $('hints').checked; syncSettings(); };
+$('gfx3d').onchange = () => { settings.gfx = $('gfx3d').checked ? '3d' : 'classic'; if (settings.gfx === '3d' && !R3.ok && typeof setup3D === 'function') setup3D(); syncSettings(); };
+$('speak').onchange = () => { settings.speak = $('speak').checked; syncSettings(); if (settings.speak) speakLine('Hints will be read out'); else try { speechSynthesis.cancel(); } catch (e) {} };
+$('rumble').onchange = () => { settings.rumble = $('rumble').checked; syncSettings(); if (settings.rumble) Input.rumble(.5, .5, 160); };
 $('showInput').onchange = () => { settings.showInput = $('showInput').checked; syncSettings(); };
 // the controller readout: what reaches the game, raw and by name, so a wrong button can be traced
 function inputReadout() {
@@ -239,15 +242,41 @@ function tick(dt) {
   Sound.update(audioEnv());
 }
 let last = performance.now(), acc = 0, frames = 0, slowT = 0;
+// the line at the bottom of the screen is also read out, once it has settled; the same line is not repeated for a while
+const Speak = { text: '', since: 0, said: new Map(), voice: null };
+// browsers only let a page talk after a real press: the first key or tap opens the voice
+for (const ev of ['keydown', 'pointerdown']) addEventListener(ev, function prime() { try { if (window.speechSynthesis && window.SpeechSynthesisUtterance) { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } } catch (e) {} removeEventListener(ev, prime); }, { once: true });
+function speakLine(s) {
+  try {
+    const ss = window.speechSynthesis; if (!ss || !window.SpeechSynthesisUtterance) return;
+    if (!Speak.voice) { const vs = ss.getVoices() || []; Speak.voice = vs.find(v => /^en/i.test(v.lang) && /natural|online/i.test(v.name)) || vs.find(v => /^en/i.test(v.lang)) || null; }
+    const said = s.replace(/\bLB\+RB\b/g, 'both bumpers').replace(/\bLB\b/g, 'left bumper').replace(/\bRB\b/g, 'right bumper').replace(/\bLT\b/g, 'left trigger').replace(/\bRT\b/g, 'right trigger').replace(/\bLS\b/g, 'left stick').replace(/\bRS\b/g, 'right stick').replace(/[·•]/g, ',');
+    const u = new SpeechSynthesisUtterance(said); if (Speak.voice) u.voice = Speak.voice;
+    u.rate = 1; u.pitch = .9; u.volume = clamp((settings.volume ?? 80) / 100, 0, 1);
+    ss.cancel(); ss.speak(u);
+  } catch (e) {}
+}
+function speakStep(s) {
+  if (settings.speak === false || settings.volume === 0) return;
+  const now = performance.now();
+  if (s !== Speak.text) { if (!s && Speak.text && UI.screen !== 'play') try { speechSynthesis.cancel(); } catch (e) {} Speak.text = s; Speak.since = now; return; }   // paused or in a menu: stop talking
+  if (!s || now - Speak.since < 350) return;
+  const last = Speak.said.get(s);
+  if (last !== undefined && now - last < 25000) return;
+  Speak.said.set(s, now); Speak.since = Infinity; speakLine(s);
+}
 function frame(now) {
   const dt = Math.min((now - last) / 1000, .1); last = now; acc += dt;
   // a bug in one frame must never freeze the game: log it and keep going
   try { let n = 0; while (acc >= 1 / 60 && n < 5) { tick(1 / 60); acc -= 1 / 60; n++; } if (n === 5) acc = 0; } catch (e) { acc = 0; console.error(e); }
   try { render(); } catch (e) { console.error(e); }
+  // big shakes (explosions, grinders, crushes) are felt in the hands too
+  { const sh = (G.cam && G.cam.shake) || 0; if (G.mode === 'play' && UI.screen === 'play' && sh > 7 && sh > (G.lastShake || 0) + 3) Input.rumble(clamp(sh / 18, .3, 1), clamp(sh / 30, .2, .7), 200); G.lastShake = sh; }
   // adaptive quality: if frames run slow, render fewer pixels
   slowT = dt > .024 ? slowT + dt : Math.max(0, slowT - dt * .5);
   if (slowT > 2 && (R.quality || 1) > .55) { R.quality = (R.quality || 1) - .15; resizeRender(); slowT = 0; }
   $('message').textContent = G.mode === 'play' && UI.screen === 'play' ? G.notice : '';
+  speakStep($('message').textContent);
   $('fade').style.opacity = G.over > 0 ? clamp(G.over / 1, 0, 1) : 0;
   if (++frames % 30 === 0) padStatus();
   if (frames % 6 === 0) inputReadout();

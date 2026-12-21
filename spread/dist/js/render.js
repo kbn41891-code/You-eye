@@ -11,6 +11,7 @@ function setupRender() {
   for (let i = 0; i < id.data.length; i += 4) { const v = Math.random() * 255; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 22; }
   gg.putImageData(id, 0, 0);
   resizeRender(); addEventListener('resize', resizeRender);
+  if (typeof setup3D === 'function') setup3D();
 }
 function resizeRender() {
   R.W = innerWidth; R.H = innerHeight;
@@ -21,6 +22,7 @@ function resizeRender() {
   R.vig = document.createElement('canvas'); R.vig.width = R.c.width; R.vig.height = R.c.height;
   const v = R.vig.getContext('2d'), w = R.vig.width, h = R.vig.height, gr = v.createRadialGradient(w * .5, h * .48, h * .25, w * .5, h * .5, Math.max(w, h) * .72);
   gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(.6, 'rgba(2,4,6,.35)'); gr.addColorStop(1, 'rgba(1,2,3,.92)'); v.fillStyle = gr; v.fillRect(0, 0, w, h);
+  if (typeof resize3D === 'function') resize3D();
 }
 const rgb = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
 const mix = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
@@ -63,7 +65,7 @@ function stripes(x, y, w, h, a = '#8a7230', b = '#15181a') { g.save(); g.beginPa
 function worldT(f = 1, cam = G.cam) {
   const Z = R.S * lerp(1, cam.zoom, f) * (f < 1 ? lerp(.82, 1, f) : 1), d = R.dpr;
   const t = G.time || 0, hx = (noise1(t * .35) - .5) * 5 + (noise1(t * 1.1 + 40) - .5) * 1.2, hy = (noise1(t * .3 + 9) - .5) * 3.5;   // handheld drift
-  const sx = (cam.shake ? rand(-cam.shake, cam.shake) : 0) * f + hx * f, sy = (cam.shake ? rand(-cam.shake, cam.shake) : 0) * f + hy * f;
+  const fs = R.frameShake, sx = (fs ? fs[0] : cam.shake ? rand(-cam.shake, cam.shake) : 0) * f + hx * f, sy = (fs ? fs[1] : cam.shake ? rand(-cam.shake, cam.shake) : 0) * f + hy * f;
   g.setTransform(d * Z, 0, 0, d * Z, d * (R.W / 2 - cam.x * f * Z + sx), d * (R.H / 2 - cam.y * Z * lerp(.6, 1, f) + sy));
   return Z;
 }
@@ -770,7 +772,7 @@ function volumetrics(sb) {
     g.beginPath(); g.moveTo(L.x - 40, L.y + 6); g.lineTo(L.x + 40, L.y + 6); g.lineTo(L.x + 170, L.y + 430); g.lineTo(L.x - 170, L.y + 430); g.closePath(); g.fill();
     rect(L.x - 46, L.y - 4, 92, 6, rgb(L.c, .9 * (L.cur ?? 1)));
     ell(L.x, L.y + 2, 80, 16, rgb(L.c, .12 * (L.cur ?? 1)));
-    if (L.y < 0 && !inPool(L.x)) { g.fillStyle = lin(0, 4, 0, 70, [[0, rgb(L.c, .14 * (L.cur ?? 1))], [1, rgb(L.c, 0)]]); g.fillRect(L.x - 34, 2, 68, 70); }
+    if (L.y < 0 && !inPool(L.x) && !(typeof use3D === 'function' && use3D())) { g.fillStyle = lin(0, 4, 0, 70, [[0, rgb(L.c, .14 * (L.cur ?? 1))], [1, rgb(L.c, 0)]]); g.fillRect(L.x - 34, 2, 68, 70); }
   }
   for (let i = 0; i < 60; i++) { const x = G.cam.x - 700 + ((hash(i) * 1400 + G.time * (6 + i % 5)) % 1400), y = -380 + ((hash(i * 3) * 420 + Math.sin(G.time * .3 + i) * 20) % 420); ell(x, y, .9, .9, 'rgba(220,230,230,.18)'); }
   drawParticles(true); drawFire(); drawFields();
@@ -892,6 +894,10 @@ function drawWill() {   // Xbox browser mode: the cursor drawn as the parasite's
   g.restore();
 }
 function render() {
+  if (typeof setup3D === 'function' && settings.gfx !== 'classic' && !R3.ok && !R3.tried) { setup3D(); if (R3.ok && typeof resize3D === 'function') resize3D(); }
+  if (typeof use3D === 'function' && use3D()) { show3D(true); return render3D(); }
+  if (typeof show3D === 'function') show3D(false);
+  R.frameShake = null;
   g = R.g; const sb = sectionBlend(G.cam.x);
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1;
   drawSky(sb); drawFar(sb); drawMid(sb); drawRoom(sb);

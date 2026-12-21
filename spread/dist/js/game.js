@@ -119,6 +119,7 @@ function infect(n, src) {
   if (TUNE.hostSize !== 1 && !n.grown) { n.H *= TUNE.hostSize; n.W *= TUNE.hostSize; n.grown = true; }
   // armed people let go of their weapons as they turn: the hive does not use guns, but someone else can pick them up
   if (n.type === 'guard' && !isCritter(n)) { const w = n.soldier ? 'pistol' : n.flamer ? 'torch' : pickFrom(['baton', 'taser']); LV.pickups.push({ x: Math.round(n.x + (n.face || 1) * 16), gear: w, dropT: G.time }); n.gearDropped = w; }
+  if (G.mode === 'play' && Math.abs(n.x - G.cam.x) < 900) Input.rumble(.25, .55, 140);
   n.infected = true; n.state = 'host'; n.twitch = 1.15; n.held = false; n.vx = 0; n.disc = 0; n.order = G.stats.infected++;
   if (X().rebel && n.order === 2) n.rebel = true;
   G.npcs = G.npcs.filter(p => p !== n); G.hosts.push(n);
@@ -167,6 +168,7 @@ function toRagdoll(h, J, vx, vy, o = {}) {
   G.corpses.push(rd); if (G.corpses.length > 50) G.corpses.shift();
   G.hosts = G.hosts.filter(x => x !== h); G.npcs = G.npcs.filter(x => x !== h);
   Sound.fx.collapse(panOf(h.x), inPool(h.x));
+  if (wasHost && G.mode === 'play') Input.rumble(.7, .5, 220);
   if (X().explode && wasHost) burstHost(h.x, h.y - 50);
 }
 function burstHost(x, y) {
@@ -633,7 +635,9 @@ function npcStep(dt) {
       case 'stomp': want = stompStep(n, dt); break;
       case 'grab': { const I = G.intro, d = I.px - n.x; if (!I || I.done || !I.grab || I.grab.n !== n) { n.state = 'walkback'; break; } n.face = sgn(d) || n.face; want = Math.abs(d) < 14 ? 0 : sgn(d) * 88; break; }   // after the worm: it has to be reached by hand
       case 'walkback': { const d = n.home - n.x; if (Math.abs(d) < 4) { n.state = n.prevState === 'chat' || n.prevState === 'stroll' ? 'idle' : n.prevState || 'idle'; n.face = n.prevFace || n.face; } else { want = sgn(d) * 55; n.face = sgn(d); } break; }
-      case 'walkin': { const d = n.target - n.x; if (Math.abs(d) < 3) { n.state = 'inspect'; n.face = -1; } else { want = sgn(d) * 62; n.face = sgn(d); } break; }
+      case 'walkin': { const d = n.target - n.x; const w0 = Math.abs(d) < 3 && Math.abs(n.target - LV.dish) < 140 && G.intro && !G.intro.done && typeof introWatcher === 'function' ? introWatcher() : null;
+        if (w0 && w0 !== n) { if (!(n.home > LV.dish + 200)) n.home = LV.dish + 260 + (n.id % 5) * 40; if (!n.prevState || n.prevState === 'inspect') n.prevState = 'idle'; n.prevFace = 1; n.state = 'walkback'; }   // only one person watches the dish in the opening: a second one would never look away
+        else if (Math.abs(d) < 3) { n.state = 'inspect'; n.face = -1; } else { want = sgn(d) * 62; n.face = sgn(d); } break; }
       case 'mop': want = Math.sin(G.time * .5 + n.id) * 18; break;
       case 'guard': case 'hunter': {
         if (n.state === 'hunter' && nearest && nd > 40) { n.face = sgn(nearest.x - n.x); want = n.face * 95 * spd; }
@@ -1119,7 +1123,7 @@ function onFootstep(h, speed) {
   if (Math.abs(h.x - G.cam.x) > 800 || G.mode !== 'play') return;
   Sound.fx.step(panOf(h.x), feetWet(h), clamp(speed / 200, 0, 1) + (h.type === 'guard' || h.type === 'specimen' ? .5 : 0), Math.max(1, G.hosts.length));
 }
-function onLand(h, air) { if (air > .25 && Math.abs(h.x - G.cam.x) < 800 && G.mode === 'play') { Sound.fx.land(panOf(h.x), clamp(air, 0, 1)); if (feetWet(h)) Sound.fx.splash(panOf(h.x)); } }
+function onLand(h, air) { if (air > .25 && Math.abs(h.x - G.cam.x) < 800 && G.mode === 'play') { if (h === G.leader && air > .45) Input.rumble(clamp(air * .5, .15, .6), .2, 90); Sound.fx.land(panOf(h.x), clamp(air, 0, 1)); if (feetWet(h)) Sound.fx.splash(panOf(h.x)); } }
 function audioEnv() {
   const cx = G.cam.x, lead = controllable()[0], near = (x, r) => clamp(1 - Math.abs(cx - x) / r, 0, 1), mx = a => a.length ? Math.max(...a) : 0;
   const th = themeAt(cx);

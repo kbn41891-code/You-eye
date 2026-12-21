@@ -65,6 +65,9 @@
         <label>Brightness <output id="brightnessValue"></output><input id="brightness" type="range" min="60" max="160" step="5"></label>
         <label>Underwater survival <output id="waterValue"></output><input id="water" type="range" min="10" max="60" step="1"></label>
         <label class="check"><input id="hints" type="checkbox"> Prompts</label>
+        <label class="check"><input id="speak" type="checkbox"> Read hints aloud</label>
+        <label class="check"><input id="rumble" type="checkbox"> Controller rumble</label>
+        <label class="check"><input id="gfx3d" type="checkbox"> 3D graphics <small>(turn off if it runs slowly)</small></label>
         <label class="check"><input id="showInput" type="checkbox"> Show what the controller sends</label>
         <button id="resetTuning">Restore defaults</button>
         <button id="back">Back</button>
@@ -145,6 +148,8 @@
 <script src="js/world2.js"></script>
 <script src="js/render.js"></script>
 <script src="js/render2.js"></script>
+<script src="js/vendor/three.min.js"></script>
+<script src="js/render3d.js"></script>
 <script src="js/plan.js"></script>
 <script src="js/main.js"></script>
 <script src="js/editor.js"></script>

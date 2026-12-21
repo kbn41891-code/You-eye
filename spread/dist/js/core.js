@@ -17,6 +17,8 @@ const DEFAULTS = { controls: touchFirst ? 'phone' : 'controller', volume: 80, br
 function IS_XBOX_UA() { return /xbox/i.test(navigator.userAgent || ''); }
 let settings = Object.assign({}, DEFAULTS);
 try { Object.assign(settings, JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}')); } catch (e) {}
+// automated test browsers draw WebGL in software, far slower than any console: they use the flat look unless a test asks for 3D
+try { if (navigator.webdriver && !settings.gfx) settings.gfx = 'classic'; } catch (e) {}
 // controls v3: no cursor mode; button maps learned from the controller itself (older maps came from the cursor mode and were wrong)
 if (settings.controls === 'xbox') settings.controls = 'controller';
 if (!(settings.controlsV >= 3)) { settings.controlsV = 3; settings.binds = null; settings.padChecked = false; settings.padMap = null; }
@@ -236,13 +238,13 @@ const Input = (() => {
     // movement: analog stick first (if it reaches the page), then any bound buttons / keys, then touch, then cursor
     let x = 0, y = 0, sprint = H('sprint');
     const dx = (H('right') ? 1 : 0) - (H('left') ? 1 : 0), dy = (H('up') ? 1 : 0) - (H('down') ? 1 : 0);
-    if (Math.abs(lx) > .16) { x = sgn(lx) * clamp((Math.abs(lx) - .16) / .8, 0, 1); }
+    if (Math.abs(lx) > .16) { const k = clamp((Math.abs(lx) - .16) / .78, 0, 1); x = sgn(lx) * k * (.55 + .45 * k); }
     else if (dx) x = dx;
     else if (touch.x) { x = touch.x; }
     // run: double-tap a direction (stick, D-pad, keys or touch) and keep holding it; or hold the run button
-    { const dir = x > .5 ? 1 : x < -.5 ? -1 : 0, now = performance.now();
+    { const rx0 = Math.abs(lx) > .16 ? lx : x, dir = rx0 > .5 ? 1 : rx0 < -.5 ? -1 : 0, now = performance.now();   // the run tap reads the raw stick, not the walking curve
       if (dir && dir !== tapDir) { if (dir === tapLast && now - tapT < 320) tapRun = dir; tapLast = dir; tapT = now; }
-      if (!dir && Math.abs(x) < .2) { if (tapRun && tapDir) tapT = now; tapRun = 0; }
+      if (!dir && Math.abs(rx0) < .2) { if (tapRun && tapDir) tapT = now; tapRun = 0; }
       if (dir && tapRun && dir !== tapRun) tapRun = 0;
       tapDir = dir; if (tapRun) sprint = true; }
     const fromCursor = false;   // cursor steering happens in the game (willStep), in world space
@@ -273,8 +275,23 @@ const Input = (() => {
     pressed.clear(); t.clear();
     return r;
   }
+  // rumble: both motors through the Gamepad API where the browser offers it (Edge on Xbox does); never more than one pulse in flight
+  let rumbleUntil = 0, rumbleLvl = 0;
+  function rumble(strong, weak = strong * .6, ms = 120) {
+    if (settings.rumble === false) return;
+    const nowT = performance.now(), lvl = Math.max(strong, weak);
+    if (nowT < rumbleUntil && lvl <= rumbleLvl) return;
+    rumbleUntil = nowT + ms; rumbleLvl = lvl;
+    try {
+      const p = pickPad(); if (!p) return;
+      const a = p.vibrationActuator || (p.hapticActuators && p.hapticActuators[0]);
+      if (!a) return;
+      if (a.playEffect) a.playEffect('dual-rumble', { duration: ms, strongMagnitude: clamp(strong, 0, 1), weakMagnitude: clamp(weak, 0, 1) }).catch(() => {});
+      else if (a.pulse) a.pulse(clamp(lvl, 0, 1), ms);
+    } catch (e) {}
+  }
   return {
-    read, setupTouch, setSim: f => { sim = f; }, usingPad: () => padMode !== 'none', padLive: () => padLive, raw, keys, log, lead: null, aim: null, hold: false, cursor, clicks, steerOn,
+    read, setupTouch, rumble, setSim: f => { sim = f; }, usingPad: () => padMode !== 'none', padLive: () => padLive, raw, keys, log, lead: null, aim: null, hold: false, cursor, clicks, steerOn,
     mode: () => padMode, armBack,
     capture: f => { capture = f; }   // Controller setup: receive the next token pressed
   };

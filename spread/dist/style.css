@@ -1,7 +1,8 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050607;color:#d6dbd9;font:16px/1.5 Inter,Arial,sans-serif;-webkit-user-select:none;user-select:none}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
-#game,#scene{position:absolute;inset:0;width:100%;height:100%}
+#game,#scene,.layer3d{position:absolute;inset:0;width:100%;height:100%}
+.layer3d{display:block}
 #scene{display:block}
 .screen{position:absolute;inset:0;display:flex;align-items:center;padding:clamp(24px,7vw,110px);z-index:5}
 #menu{background:linear-gradient(90deg,#030405f0 0%,#040506c8 34%,#04050600 72%)}
