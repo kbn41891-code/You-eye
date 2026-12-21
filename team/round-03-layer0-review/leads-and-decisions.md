@@ -2,8 +2,8 @@
 
 Reviewers (all 17 cards unless noted): Qwen3.8-27B; GPT-OSS-20B (Groq); Nemotron-3.5-Super
 (OpenRouter; 14 of 17 on 2026-12-20, rest re-running); Mistral-Small-3.1-24B (Kaggle GPU);
-Phi-4-reasoning (Kaggle GPU; 7 of 17 so far, its reasoning ran past 4,096 tokens on the rest, so they
-are being re-run with more room). GPT-OSS-120B reviews when its allowance allows. Every lead below must be confirmed
+Phi-4-reasoning (Kaggle GPU; all 17: the 10 whose reasoning ran past 4,096 tokens were re-run with 9,000 on
+2026-12-20, against the cards as they stood before that day's fixes). GPT-OSS-120B reviews when its allowance allows. Every lead below must be confirmed
 from a real source before anything enters the store: a reviewer's statement is never a fact.
 
 ## Fixed because of the review
@@ -33,6 +33,20 @@ from a real source before anything enters the store: a reviewer's statement is n
 | Compiler-excluded results lack PDG's reason (GPT-OSS-20B, Nemotron: CDF W mass, ATLAS tau g-2, Z asymmetries) | **Accepted, research task:** fetch PDG's footnote for each excluded measurement and show it. |
 | Spin shown as "1/2 hbar" (Nemotron, GPT-OSS-20B) | Accepted as a display detail: "1/2 (in units of ħ)". Low priority. |
 
+### Phi-4 re-run (10 cards, collected 2026-12-21): each lead checked against today's data
+
+| Lead | Decision |
+|---|---|
+| Top quark has two charge entries, 2/3 e and 0.64 ± 0.082 (top) | **Already fixed before the review arrived.** ATLAS's measurement is now read as a measurement of the charge, and the row is Partly verified (PDG + ATLAS). |
+| Neutrino mass labelled "Hypothesis"; gluon mass "Hypothesis" (muon neutrino, gluon) | **Already fixed:** both now show **Unknown**. The gluon mass is listed under "What is not known", with no value invented. |
+| Z card lacks a width, parity and C (Z) | **Width rejected:** the card has it, 2495.5 ± 2.3 MeV, Verified from 11 experiments. **Parity and C accepted** as a research task (the PDG API leaves them empty for the Z). |
+| Higgs mass "conflicts" with Wikidata values 118000, 251000 and 52000 MeV (Higgs) | **Rejected as an error; the display stays.** These are unreferenced Wikidata numbers. They don't count and are already shown as "not counted, origin unknown". |
+| Lepton numbers, colour, weak isospin and interactions missing (electron, muon, tau, up, top, W, Z) | Weak isospin of the fermions is in now. The rest is the existing quantum-number task. |
+| "Lifetime should be listed beside the width" (Higgs, top, W) | **Rejected as an observation:** a lifetime computed as ħ/Γ is a derived value, not a measurement. It can be shown as derived later. Low priority. |
+| Branching ratios not detailed (Higgs, W, top) | **Rejected:** they are on record (the cards summarise them by count). They link to decay products at Layer 1. |
+| Up-quark mass scheme unclear (up) | Same as the existing mass-scheme task. |
+| More sources for the excluded tau g-2 and CDF W mass (tau, W) | PDG's exclusion notes are shown now. Nothing more until the team checks the papers. |
+
 ## Accepted: research tasks (need a source first)
 
 | Lead | Where to get it from a source | Status |
@@ -42,9 +56,12 @@ from a real source before anything enters the store: a reviewer's statement is n
 | Neutrino mass limits (e.g. tritium beta decay) are missing from the neutrino cards (Qwen, electron neutrino) | PDG neutrino mass listings, which the API keeps under separate entries, not under nu_e | To do; then the neutrino mass shows "Bound only" instead of "Hypothesis" |
 | Decays into heavier particles (tau → pions...) | Link decay products when Layer 1 exists | After Layer 1 |
 | More independent roots for charge and spin (27 of 30 charges and 29 of 30 spins are Single source). **Top priority: every reviewer raised it** | Direct measurements first, as with the top-quark charge (ATLAS): R-ratio and deep-inelastic-scattering determinations of quark charges, the Higgs spin-parity analyses (ATLAS, CMS), photon and neutrino charge limits, CODATA for the electron | Research |
-| PDG's reason for each compiler-excluded result | PDG footnotes (pdg API `footnotes`) | To do |
+| PDG's reason for each compiler-excluded result | PDG footnotes (pdg API `footnotes`) | **Done 2026-12-20:** each excluded result shows PDG's own note |
 | Mass scheme and scale shown for every quark-mass row (MS-bar at 2 GeV, running mass at m_q, pole mass, kinetic ...) | PDG quark mass review | To do |
 | Open questions the cards lack: CP-violating phase, mass ordering, Dirac or Majorana, sterile neutrinos (neutrinos; 9–22 reviews each); colour confinement (quarks, gluon); EDMs; top Yukawa; Higgs self-coupling | PDG reviews "Neutrino Masses, Mixing and Oscillations", "Quantum Chromodynamics", "Status of Higgs Boson Physics", each cited as where the gap is documented | To do |
+| Higgs CP / parity (Phi-4); C and P of the W and Z (Phi-4); weak isospin of the W, Z and Higgs | The PDG API gives only J for the H, W and Z (P, C and I are empty), so they need the Higgs review's spin-parity section (ATLAS and CMS 0+ results) and the Electroweak Model review | To do. Recorded as missing, not filled in from what "everyone knows" |
+| Magnetic moment of the electron in J/T (Phi-4) | CODATA 2022 (electron magnetic moment) and PDG's mu_e/mu_B | To do |
+| Label PDG's Michel parameters and the W's multiplicities (<N(K±)> ...) so a reader knows they are decay measurements, not intrinsic properties (Phi-4) | PDG listing headers | Display detail, low priority |
 | Job too thin: colour charge, weak isospin, baryon and lepton numbers and interactions should be required (Nemotron, several) | Add to JOBS once their sources are in, so that cards say "Missing" until then | To do, with the quantum-number task |
 
 ## Rejected, with reasons

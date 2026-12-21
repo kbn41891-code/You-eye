@@ -114,11 +114,17 @@ def wait(slug, max_hours, poll_s=60):
 # The job stops starting new cards when its time is nearly spent and rewrites result.json after every card,
 # so a slow model still returns what it finished.
 JOB = r"""
-import json, re, subprocess, sys, time
+import json, os, re, subprocess, sys, time
 T0 = time.time()
+os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "transformers", "accelerate", "bitsandbytes"],
                check=True)
 import torch
+# Long prompts (about 14k tokens) ran a T4 out of memory in the plain attention path, which builds the whole
+# token-by-token table at once; the memory-efficient path does not.
+torch.backends.cuda.enable_math_sdp(False)
+torch.backends.cuda.enable_flash_sdp(False)
+torch.backends.cuda.enable_mem_efficient_sdp(True)
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 REPO, MAX_NEW, DEADLINE, PROMPT, CARDS = %(repo)r, %(max_new)d, %(deadline)d, %(prompt)r, json.loads(%(cards)r)
 Q4 = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.float16, bnb_4bit_quant_type="nf4")
@@ -139,7 +145,12 @@ for name, text in CARDS.items():
     t = time.time()
     enc = tok.apply_chat_template([{"role": "user", "content": PROMPT + text}], add_generation_prompt=True,
                                   return_tensors="pt", return_dict=True).to(model.device)
-    out = model.generate(**enc, max_new_tokens=MAX_NEW, **dec)
+    try:
+        out = model.generate(**enc, max_new_tokens=MAX_NEW, **dec)
+    except (torch.OutOfMemoryError, RuntimeError) as e:  # one item too big must not lose the rest
+        del enc; torch.cuda.empty_cache()
+        res["reviews"][name] = {"text": "", "error": f"{type(e).__name__}: {str(e)[:300]}", "cut_off": False}
+        json.dump(res, open("result.json", "w")); continue
     new = out[0][enc["input_ids"].shape[1]:]
     raw = tok.decode(new, skip_special_tokens=True)
     cut = len(new) >= MAX_NEW

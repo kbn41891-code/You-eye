@@ -2,6 +2,7 @@
 
     python3 -I team/master_round.py compare <other_member> [<checker>]   # what <other_member>'s list has that the base lacks
     python3 -I team/master_round.py spec [<checker>]                    # what the base misses from the spec itself
+    python3 -I team/master_round.py kaggle [<kaggle member>]            # both of the above as one free GPU job
 
 The base is Claude's round 1 list. Answers are saved under team/round-05-master-checklist/; the lead merges them
 into team/master-checklist.md, recording every addition with the member that found it.
@@ -95,8 +96,29 @@ def run(name, prompt, checker, max_tokens=8000):
     print(name, "done" if r["text"] else f"FAILED {r['error']}", flush=True)
 
 
+def prompts():
+    """Every round 2 prompt, by output name: comparisons with the other lists, then the spec part by part."""
+    from checklist_round import parts
+    out = {}
+    for other in ("qwen3.8-27b", "gpt-oss-120b"):
+        lines, step = items(other), 150
+        for i in range(0, len(lines), step):
+            out[f"compare-{other}-{i // step + 1:02d}.md"] = COMPARE.format(
+                base=BASE, other="\n".join(lines[i:i + step]),
+                label=f"{other}, items {i + 1}-{min(i + step, len(lines))}")
+    for i, (label, text) in enumerate(parts(ROOT)):
+        out[f"spec-check-{i:02d}.md"] = SPEC_PART.format(base=BASE, label=label, text=text)
+    return out
+
+
 if __name__ == "__main__":
     mode = sys.argv[1]
+    if mode == "kaggle":
+        from kaggle import KAGGLE_MEMBERS, review
+        member = sys.argv[2] if len(sys.argv) > 2 else "mistral-small-3.1-24b"
+        KAGGLE_MEMBERS[member].update(max_new_tokens=2000, hours=4.0)
+        print(review(OUT, member, prompts(), "", wait_for_it=False))
+        sys.exit()
     if mode == "compare":
         other = sys.argv[2]
         checker = sys.argv[3] if len(sys.argv) > 3 else "nemotron-3.5-super"
