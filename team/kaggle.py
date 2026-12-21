@@ -120,12 +120,7 @@ os.environ["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-U", "transformers", "accelerate", "bitsandbytes"],
                check=True)
 import torch
-# Long prompts (about 14k tokens) ran a T4 out of memory in the plain attention path, which builds the whole
-# token-by-token table at once; the memory-efficient path does not.
-torch.backends.cuda.enable_math_sdp(False)
-torch.backends.cuda.enable_flash_sdp(False)
-torch.backends.cuda.enable_mem_efficient_sdp(True)
-from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
+from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig, DynamicCache
 REPO, MAX_NEW, DEADLINE, PROMPT, CARDS = %(repo)r, %(max_new)d, %(deadline)d, %(prompt)r, json.loads(%(cards)r)
 Q4 = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_compute_dtype=torch.float16, bnb_4bit_quant_type="nf4")
 tok = AutoTokenizer.from_pretrained(REPO)
@@ -146,9 +141,19 @@ for name, text in CARDS.items():
     enc = tok.apply_chat_template([{"role": "user", "content": PROMPT + text}], add_generation_prompt=True,
                                   return_tensors="pt", return_dict=True).to(model.device)
     try:
-        out = model.generate(**enc, max_new_tokens=MAX_NEW, **dec)
+        # A long prompt read in one pass needs a table of every token against every other token (about 14k tokens
+        # ran a T4 out of memory), so it is read 2,048 tokens at a time into the cache, and generate goes on from there.
+        ids, cache, CH = enc["input_ids"], DynamicCache(), 2048
+        with torch.no_grad():
+            for i in range(0, ids.shape[1] - 1, CH):
+                j = min(i + CH, ids.shape[1] - 1)
+                model(input_ids=ids[:, i:j], past_key_values=cache, use_cache=True, logits_to_keep=1,
+                      cache_position=torch.arange(i, j, device=ids.device))
+        out = model.generate(input_ids=ids, attention_mask=torch.ones_like(ids), past_key_values=cache,
+                             max_new_tokens=MAX_NEW, **dec)
+        del cache
     except (torch.OutOfMemoryError, RuntimeError) as e:  # one item too big must not lose the rest
-        del enc; torch.cuda.empty_cache()
+        enc = cache = None; torch.cuda.empty_cache()
         res["reviews"][name] = {"text": "", "error": f"{type(e).__name__}: {str(e)[:300]}", "cut_off": False}
         json.dump(res, open("result.json", "w")); continue
     new = out[0][enc["input_ids"].shape[1]:]
@@ -188,7 +193,7 @@ def save(round_dir, member, slug, st=None):
         f.write(json.dumps({"job": slug, "status": st, "time": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                             "load_s": (result or {}).get("load_s"), "total_s": (result or {}).get("total_s"),
                             "stopped": (result or {}).get("stopped"),
-                            "cards": {k: {x: v[x] for x in ("tokens", "seconds", "cut_off")}
+                            "cards": {k: {x: v.get(x) for x in ("tokens", "seconds", "cut_off", "error")}
                                       for k, v in (result or {}).get("reviews", {}).items()}}) + "\n")
     if result is None:
         (out / "job-log-tail.txt").write_text(log)
