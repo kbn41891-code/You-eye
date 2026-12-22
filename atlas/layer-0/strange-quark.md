@@ -80,7 +80,7 @@ Not counted (mass, unspecified mass definition (Wikidata)): 93.5 from wikidata. 
 
 ## What you have been reading (literature watch)
 
-33 papers that name you (INSPIRE-HEP, since 2026); 24 read so far, 11 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+33 papers that name you (INSPIRE-HEP, since 2026); 32 read so far, 11 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
 
 ### Latest papers that name you
 
@@ -101,7 +101,7 @@ Not counted (mass, unspecified mass definition (Wikidata)): 93.5 from wikidata. 
 
 ## How you were built
 
-19 recorded steps. First: 2026-12-21T04:36:32Z by layer0-builder.
+19 recorded steps. First: 2026-12-22T04:24:48Z by layer0-builder.
 
 - layer0-builder: 18 steps
 - watch: 1 steps

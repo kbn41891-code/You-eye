@@ -199,16 +199,40 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## What you have been reading (literature watch)
 
-229 papers that name you (INSPIRE-HEP, since 2026); 12 read so far, 159 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+230 papers that name you (INSPIRE-HEP, since 2026); 30 read so far, 160 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
 
-### Values and limits reported about you (3)
+### Values and limits reported about you (10)
 
 - H→b¯bZ contribution to total width (calculation): "The $b\bar{b}Z$ contribution amounts to about $0.5\%$ of the total width" [word for word] — Mixed QCD and electroweak corrections to Higgs boson decay to massive bottom quarks (2026-12-17, arXiv:2612.28973)
 - κλ (measurement): "la mesure du modificateur du couplage d’auto-interaction du boson de Higgs (kappa_lambda) dans le canal de désintégration H → ZZ* → 4l" [word for word] — Optimization of electron identification and measurement of the Higgs boson self-coupling v (2026-12-09, doi:10.17181/hzzck-8hj66)
+- mass (measurement): "The measured value, 125.04 ± 0.12 GeV" [word for word] — Higgs Boson Mass Measurement in h →zz →4ℓ Channel With the CMS Detector and Assessing the  (2026-10-27, doi:10.17181/c2g29-xn045)
 - B(H→SUEP) (limit): "expected 95% confidence level upper limits on $\mathcal{B}(H\to\mathrm{SUEP})$ between $2.8\times10^{-5}$ and $2.8\times10^{-3}$" [QUOTE NOT FOUND, unreliable] — Soft unclustered energy patterns from Higgs boson decays at the FCC-ee (2026-12-01, arXiv:2612.02682)
+- h→Zγ width (prediction): "the predicted h→Zγ width can reach about 7.5 keV" [QUOTE NOT FOUND, unreliable] — Higgs boson decays into gauge bosons: theoretical predictions in RNS (2026-11-01, arXiv:2611.02196)
+- h→γγ width (prediction): "the h→γγ and h→gg widths remain close to their Standard Model predictions" [QUOTE NOT FOUND, unreliable] — Higgs boson decays into gauge bosons: theoretical predictions in RNS (2026-11-01, arXiv:2611.02196)
+- h→gg width (prediction): "the h→γγ and h→gg widths remain close to their Standard Model predictions" [QUOTE NOT FOUND, unreliable] — Higgs boson decays into gauge bosons: theoretical predictions in RNS (2026-11-01, arXiv:2611.02196)
+- c_{H\tilde{W}} (limit): "The constraint on c_{H\tilde{W}} is measured to be 38% better than the previous Run 2 measurement" [QUOTE NOT FOUND, unreliable] — Search for CP Violation in the Vector-Boson-Fusion Production of the Higgs Boson in the $H (2026-10-16, doi:10.17181/4zb49-k6p32)
+- higgs-boson signal strength (measurement): "The Run 3 analysis measures a Higgs boson signal strength of μ=1.6±0.6" [QUOTE NOT FOUND, unreliable] — Evidence of the Dimuon Decay of the Higgs Boson and Search for the New Dimuon Resonance wi (2026-09-29, INSPIRE 3213962)
+- higgs-boson tH production cross section (measurement): "The measured signal strength is μtH = 8.1 ± 2.6" [QUOTE NOT FOUND, unreliable] — Search for Associated Production of a Higgs Boson with a Single Top Quark at $\sqrt s = 13 (2026-09-22, doi:10.1134/S1547477126700391)
+
+### Relationships reported (13)
+
+- decay displaced jets (word for word) — Using Upgrades to the ATLAS Hardware Trigger to Search for Rare Couplings of the Higgs Bos (INSPIRE 3226089)
+- decay diphoton (word for word) — Using Upgrades to the ATLAS Hardware Trigger to Search for Rare Couplings of the Higgs Bos (INSPIRE 3226089)
+- production VBF (word for word) — Search for CP Violation in the Vector-Boson-Fusion Production of the Higgs Boson in the $H (doi:10.17181/4zb49-k6p32)
+- production b\bar{b} H (quote not found) — Anatomy of quark-mass power corrections in associated Higgs-boson production with heavy fl (arXiv:2612.30882)
+- production c\bar{c} H (quote not found) — Anatomy of quark-mass power corrections in associated Higgs-boson production with heavy fl (arXiv:2612.30882)
+- decay Zγ (quote not found) — Higgs boson decays into gauge bosons: theoretical predictions in RNS (arXiv:2611.02196)
+- decay γγ (quote not found) — Higgs boson decays into gauge bosons: theoretical predictions in RNS (arXiv:2611.02196)
+- decay gg (quote not found) — Higgs boson decays into gauge bosons: theoretical predictions in RNS (arXiv:2611.02196)
+- production Higgs boson pair producing long‑lived neutral scalars (quote not found) — Using Upgrades to the ATLAS Hardware Trigger to Search for Rare Couplings of the Higgs Bos (INSPIRE 3226089)
+- production X→S H (quote not found) — Search for doubly resonant beyond the Standard Model process with one Higgs boson and one  (doi:10.17181/jxg9y-n2t68)
+- decay H→b\bar{b} (quote not found) — Search for doubly resonant beyond the Standard Model process with one Higgs boson and one  (doi:10.17181/jxg9y-n2t68)
+- decay H→γγ (quote not found) — Search for doubly resonant beyond the Standard Model process with one Higgs boson and one  (doi:10.17181/jxg9y-n2t68)
+- decay γγ (quote not found) — Search for CP Violation in the Vector-Boson-Fusion Production of the Higgs Boson in the $H (doi:10.17181/4zb49-k6p32)
 
 ### Latest papers that name you
 
+- 2026-12-18 · Anatomy of quark-mass power corrections in associated Higgs-boson production with heavy flavours — Discusses Higgs‑boson production in association with heavy‑quark pairs and the impact of quark‑mass power corrections on cross‑sections and kinematic distributions.
 - 2026-12-17 · Mixed QCD and electroweak corrections to Higgs boson decay to massive bottom quarks — Provides a calculation of the Higgs boson decay width into bottom quarks, including a small contribution from the H→b¯bZ channel.
 - 2026-12-16 · Pseudoscalar Higgs boson rapidity distributions in gluon-gluon fusion: next-to-soft virtual resummation with modern PDFs
 - 2026-12-15 · Search for rare processes and LFV decays of the Higgs boson at ATLAS — Describes searches for rare Higgs decays and lepton‑flavour‑violating decays, but does not give numerical results about the Higgs properties.
@@ -218,7 +242,6 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - 2026-12-07 · Higgs boson pair production in HEFT and SMEFT: NLO QCD cross sections as functions of Wilson coefficients
 - 2026-12-04 · Lepton flavor violation by three units in Higgs boson decays to six leptons — Sets upper limits on a rare Higgs decay to six leptons via a light scalar, but no numerical value for Higgs properties is given.
 - 2026-12-02 · Higgs boson production and Transition form factors in $γ^\ast γ^\ast$ fusion
-- 2026-12-01 · Soft unclustered energy patterns from Higgs boson decays at the FCC-ee — Provides projected limits on the branching ratio of exotic Higgs decays to soft unclustered energy patterns (SUEPs) at FCC‑ee.
 
 ## What is not known
 
@@ -226,7 +249,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-339 recorded steps. First: 2026-12-21T04:36:32Z by layer0-builder.
+339 recorded steps. First: 2026-12-22T04:24:48Z by layer0-builder.
 
 - layer0-builder: 338 steps
 - watch: 1 steps

@@ -1,10 +1,94 @@
 {
+ "3100284": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "signal strength μ for Higgs→bb̄ in association with W or Z",
+    "quote": "μ = 0.72−0.71+0.75",
+    "uncertainty": "-0.71/+0.75",
+    "unit": "",
+    "value": "0.72"
+   }
+  ],
+  "read_at": "2026-12-22T04:05:28Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "W or Z boson",
+    "quote": "produced in association with a hadronically decaying W or Z boson",
+    "relation": "association"
+   }
+  ],
+  "relevance": "Search for Higgs → bb̄ in association with a W or Z boson; reports signal strength relative to SM."
+ },
+ "3115318": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "differential cross‑section for Z+2b‑jets",
+    "quote": "new differential cross‑section measure ments on the production of a Z boson in association with at least two b‑jets",
+    "uncertainty": "",
+    "unit": "",
+    "value": ""
+   }
+  ],
+  "read_at": "2026-12-22T04:05:28Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "b‑jets",
+    "quote": "Z boson in association with at least two b‑jets",
+    "relation": "association"
+   }
+  ],
+  "relevance": "Reports differential cross‑section measurements for Z boson production with two b‑jets."
+ },
+ "3130218": {
+  "claims": [],
+  "read_at": "2026-12-22T04:19:14Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the Z boson are made in the abstract."
+ },
+ "3131450": {
+  "claims": [],
+  "read_at": "2026-12-22T04:19:14Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "$\tau$ lepton pairs",
+    "quote": "production of $\tau$ lepton pairs ($e^+ + e^- \rightarrow Z \rightarrow \tau ^+ + \tau ^-$)",
+    "relation": "production of $\tau$ lepton pairs ($e^+ + e^- \rightarrow Z \rightarrow \tau ^+ + \tau ^-$)"
+   }
+  ],
+  "relevance": "Describes Z‑boson mediated tau‑pair production in the presence of a laser field."
+ },
+ "3138885": {
+  "claims": [],
+  "read_at": "2026-12-22T04:19:14Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "$l^-l^+\to ν\barνZ$ process",
+    "quote": "interference patterns in kinematical distributions of the Z boson can be understood by those in the $l^-l^+\to ν\barνZ$ process",
+    "relation": "interference patterns in kinematical distributions of the Z boson can be understood by those in the $l^-l^+\to ν\barνZ$ process"
+   }
+  ],
+  "relevance": "Discusses Z boson production and its kinematic distributions in high‑energy lepton collisions."
+ },
  "3140841": {
   "claims": [],
   "read_at": "2026-12-21T04:20:20Z",
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "Search for Higgs + Z production; no Z‑boson property reported."
+ },
+ "3141121": {
+  "claims": [],
+  "read_at": "2026-12-22T04:13:02Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No numerical or property information about the Z boson is provided in the abstract."
  },
  "3145474": {
   "claims": [
@@ -45,12 +129,47 @@
   "relations": [],
   "relevance": "Reports an unexpected vortex‑like configuration of Z‑boson spins; no numerical Z‑boson property given."
  },
+ "3154540": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "total precision",
+    "quote": "The Run‑2 electroweak $Zjj$ measurement achieves a total precision of about $6\\%$",
+    "uncertainty": "",
+    "unit": "%",
+    "value": "about 6%"
+   }
+  ],
+  "read_at": "2026-12-22T04:19:14Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "dijets",
+    "quote": "Z‑boson production with dijets in the $Z \\rightarrow e^+e^-$, $Z \\rightarrow \\mu^+\\mu^-$ channels",
+    "relation": "Z‑boson production with dijets in the $Z \\rightarrow e^+e^-$, $Z \\rightarrow \\mu^+\\mu^-$ channels"
+   }
+  ],
+  "relevance": "Reports electroweak Z‑boson production with two jets and a measurement precision of about 6 %."
+ },
  "3166760": {
   "claims": [],
   "read_at": "2026-12-21T04:20:20Z",
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "Studies B→ωμ⁺μ⁻ decay in a Z′ model; no direct Z‑boson property reported."
+ },
+ "3166768": {
+  "claims": [],
+  "read_at": "2026-12-22T04:05:28Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "neutrinos",
+    "quote": "decay of the Z boson into neutrinos",
+    "relation": "decay"
+   }
+  ],
+  "relevance": "Didactic analysis of the invisible decay Z→νν̄; no numerical results quoted in the abstract."
  },
  "3170988": {
   "claims": [],
@@ -94,6 +213,20 @@
   "relations": [],
   "relevance": "Measures Xi−/Xi+ production rates in jets from Z‑boson decays, but gives no numerical Z‑boson property values."
  },
+ "3182196": {
+  "claims": [],
+  "read_at": "2026-12-22T04:13:02Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No numerical or property information about the Z boson is provided in the abstract."
+ },
+ "3186250": {
+  "claims": [],
+  "read_at": "2026-12-22T04:13:02Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No numerical or property information about the Z boson is provided in the abstract."
+ },
  "3186994": {
   "claims": [],
   "read_at": "2026-12-21T04:10:03Z",
@@ -115,11 +248,111 @@
   "relations": [],
   "relevance": "Presents constraints on a hypothetical Z′ boson mass; no numerical statements about the Standard Model Z boson."
  },
+ "3208300": {
+  "claims": [],
+  "read_at": "2026-12-22T04:19:14Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "resonance profile",
+    "quote": "The modified dispersion relation induces rapidity‑dependent distortions of the resonance profile",
+    "relation": "rapidty‑dependent distortions of the resonance profile"
+   },
+   {
+    "other": "sidereal‑time modulation",
+    "quote": "characteristic sidereal‑time modulation due to the rotation of the Earth relative to the preferred LIV direction",
+    "relation": "sidereal‑time modulation due to the rotation of the Earth relative to the preferred LIV direction"
+   }
+  ],
+  "relevance": "Studies Lorentz‑violating effects on the Z‑boson resonance shape."
+ },
+ "3223818": {
+  "claims": [
+   {
+    "kind": "prediction",
+    "property": "branching ratio B(H→Zγ)",
+    "quote": "B = 1.5 x 10⁻³",
+    "uncertainty": "",
+    "unit": "",
+    "value": "1.5 x 10⁻³"
+   },
+   {
+    "kind": "measurement",
+    "property": "signal strength μ for H→Zγ",
+    "quote": "μ = 1.10 (+0.52 / -0.61)",
+    "uncertainty": "+0.52 / -0.61",
+    "unit": "",
+    "value": "1.10"
+   }
+  ],
+  "read_at": "2026-12-22T04:05:28Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "Higgs boson",
+    "quote": "décintégration du boson de Higgs H → Zγ",
+    "relation": "decay"
+   },
+   {
+    "other": "photon",
+    "quote": "boson de Higgs H → Zγ ... photon",
+    "relation": "decay"
+   }
+  ],
+  "relevance": "Search for H→Zγ; quotes branching ratio and signal strength for Z boson in the decay."
+ },
+ "3233615": {
+  "claims": [],
+  "read_at": "2026-12-22T04:13:02Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No numerical or property information about the Z boson is provided in the abstract."
+ },
+ "3233636": {
+  "claims": [],
+  "read_at": "2026-12-22T04:13:02Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No numerical or property information about the Z boson is provided in the abstract."
+ },
+ "3238052": {
+  "claims": [],
+  "read_at": "2026-12-22T04:05:28Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "Z boson",
+    "quote": "events containing an identified Z boson",
+    "relation": "tagging"
+   }
+  ],
+  "relevance": "First measurement of energy‑energy correlator in Z‑tagged PbPb and pp collisions; no Z‑boson property values quoted."
+ },
+ "3240007": {
+  "claims": [],
+  "read_at": "2026-12-22T04:13:02Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No numerical or property information about the Z boson is provided in the abstract."
+ },
  "3241710": {
   "claims": [],
   "read_at": "2026-12-21T04:10:03Z",
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "Discusses Z boson decays into muon‑antimuon or electron‑positron pairs as part of the H→Zγ search."
+ },
+ "3243750": {
+  "claims": [],
+  "read_at": "2026-12-22T04:05:28Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "jet",
+    "quote": "Z+ jet production",
+    "relation": "production"
+   }
+  ],
+  "relevance": "Studies next‑to‑leading‑power effects in Z+jet production; no numerical Z‑boson properties quoted."
  }
 }

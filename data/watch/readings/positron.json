@@ -1,10 +1,106 @@
 {
+ "3115068": {
+  "claims": [],
+  "read_at": "2026-12-22T04:15:46Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "e⁺e⁻ collisions at FCC‑ee",
+    "quote": "generated from simulations of $e^+ e^-$ collisions",
+    "relation": "positrons are part of the final state in simulated e⁺e⁻ collisions"
+   }
+  ],
+  "relevance": "Mentions positrons only as part of the event topology; no quantitative positron data."
+ },
+ "3123650": {
+  "claims": [],
+  "read_at": "2026-12-22T04:15:46Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "top‑antitop pair",
+    "quote": "off‑shell production of a top‑antitop pair in the semi‑leptonic decay channel in electron‑positron collisions",
+    "relation": "positrons appear in semi‑leptonic decays of top quarks"
+   }
+  ],
+  "relevance": "Describes top‑antitop production in electron‑positron collisions; no positron‑specific statements."
+ },
+ "3134119": {
+  "claims": [],
+  "read_at": "2026-12-22T04:15:46Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "electron‑positron annihilation",
+    "quote": "baryon‑antibaryon pairs, which are produced in electron‑positron annihilation",
+    "relation": "positrons are produced in electron‑positron annihilation"
+   }
+  ],
+  "relevance": "Discusses properties of positrons produced in electron‑positron annihilation but does not quantify any positron property."
+ },
+ "3148516": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "branching ratio of positron emission from Xe-125",
+    "quote": "total branching ratio of $0.29\\pm0.08_{\\text{stat.}}\\pm0.04_{\\text{sys.}}$%",
+    "uncertainty": "±0.08_stat.±0.04_sys.",
+    "unit": "%",
+    "value": "0.29"
+   }
+  ],
+  "read_at": "2026-12-22T04:15:46Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "Xe-125",
+    "quote": "positron emission has been confirmed by direct measurement to at least the 243 keV level of $^{125}\\text{I}$",
+    "relation": "positron emission is a decay mode of Xe-125"
+   }
+  ],
+  "relevance": "Reports positron emission from Xe-125 decay and measures its branching ratio."
+ },
+ "3153509": {
+  "claims": [],
+  "read_at": "2026-12-22T04:08:55Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Uses a 4 GeV positron beam in a beam‑dump experiment; no positron property values are stated."
+ },
+ "3167670": {
+  "claims": [],
+  "read_at": "2026-12-22T04:08:55Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Presents a fitting tool for positron annihilation lifetime spectra; no new positron property values are given."
+ },
  "3168717": {
   "claims": [],
   "read_at": "2026-12-21T04:14:50Z",
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "No mention of positrons."
+ },
+ "3168966": {
+  "claims": [],
+  "read_at": "2026-12-22T04:08:55Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Describes a silicon strip detector module used to detect positrons from muon decays, but does not state any intrinsic property of the positron itself."
+ },
+ "3170786": {
+  "claims": [],
+  "read_at": "2026-12-22T04:08:55Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Discusses electron–positron annihilation processes in general; no specific positron property is quantified."
+ },
+ "3177157": {
+  "claims": [],
+  "read_at": "2026-12-22T04:08:55Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Describes a positron lifetime spectrometer; no positron property values are reported."
  },
  "3181036": {
   "claims": [],
@@ -40,5 +136,138 @@
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "Describes a positron beam experiment searching for dark photons."
+ },
+ "3207659": {
+  "claims": [],
+  "read_at": "2026-12-22T04:08:55Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Reports on electron‑positron collider data; no positron property values are extracted."
+ },
+ "3234460": {
+  "claims": [],
+  "read_at": "2026-12-22T04:21:59Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Studies hadron production in electron‑positron annihilation; no positron‑specific claims."
+ },
+ "3235356": {
+  "claims": [],
+  "read_at": "2026-12-22T04:21:59Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Examines entanglement of photons from positron‑electron annihilation, but does not state positron properties."
+ },
+ "3236384": {
+  "claims": [
+   {
+    "kind": "simulation",
+    "property": "mean residual energy of escaping positrons (500‑day cohort)",
+    "quote": "mean residual energy 0.46 MeV for the 500‑day cohort",
+    "uncertainty": "",
+    "unit": "MeV",
+    "value": "0.46"
+   },
+   {
+    "kind": "simulation",
+    "property": "total escaping positrons per event",
+    "quote": "about $3.7\\times10^{52}$ escaping positrons per event",
+    "uncertainty": "",
+    "unit": "",
+    "value": "3.7×10^52"
+   },
+   {
+    "kind": "simulation",
+    "property": "mean energy of escaping positrons",
+    "quote": "mean energy 0.42 MeV",
+    "uncertainty": "",
+    "unit": "MeV",
+    "value": "0.42"
+   }
+  ],
+  "read_at": "2026-12-22T04:21:59Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "cobalt‑56 decay",
+    "quote": "positrons from cobalt‑56 decay remain trapped in the ejecta or escape",
+    "relation": "escape from supernova ejecta"
+   }
+  ],
+  "relevance": "Considers positrons produced by cobalt‑56 decay in supernova ejecta, giving escape fractions and mean residual energies."
+ },
+ "3237556": {
+  "claims": [],
+  "read_at": "2026-12-22T04:21:59Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Studies electron‑positron pair production, but does not provide quantitative properties of the positron itself."
+ },
+ "3237636": {
+  "claims": [],
+  "read_at": "2026-12-22T04:21:59Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Describes positron‑antihyperon production in electron‑positron annihilation, but no quantitative positron properties are given."
+ },
+ "3238816": {
+  "claims": [],
+  "read_at": "2026-12-22T04:21:59Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Discusses positron transport and annihilation in noble gases."
+ },
+ "3241104": {
+  "claims": [],
+  "read_at": "2026-12-22T04:15:46Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "Sauter‑Schwinger regime",
+    "quote": "the electrons and positrons emerge at a finite distance corresponding to the tunneling length in the non‑perturbative Sauter‑Schwinger regime",
+    "relation": "positrons emerge at a finite distance corresponding to the tunneling length in the Sauter‑Schwinger regime"
+   },
+   {
+    "other": "Breit‑Wheeler regime",
+    "quote": "they originate from the same position in the dynamical Breit‑Wheeler regime",
+    "relation": "positrons originate from the same position in the dynamical Breit‑Wheeler regime"
+   }
+  ],
+  "relevance": "Studies creation of electron‑positron pairs by strong fields and their spatial correlations."
+ },
+ "3244907": {
+  "claims": [
+   {
+    "kind": "prediction",
+    "property": "transport distance of produced pairs",
+    "quote": "transport the produced pairs over a distance more than an order of magnitude longer",
+    "uncertainty": "",
+    "unit": "",
+    "value": "more than an order of magnitude longer"
+   },
+   {
+    "kind": "simulation",
+    "property": "number of produced electron‑positron pairs",
+    "quote": "producing a comparable number of electron‑positron pairs",
+    "uncertainty": "",
+    "unit": "",
+    "value": "comparable"
+   }
+  ],
+  "read_at": "2026-12-22T04:15:46Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "photon decay",
+    "quote": "The decay of a photon into an electron‑positron pair in an intense laser pulse",
+    "relation": "positrons are produced by photon decay in a flying‑focus laser pulse"
+   },
+   {
+    "other": "flying‑focus pulse",
+    "quote": "to both produce electron‑positron pairs and transversely confine them",
+    "relation": "positrons are transversely confined by the flying‑focus pulse"
+   }
+  ],
+  "relevance": "Reports production of electron‑positron pairs by photon decay in a flying‑focus laser pulse and their transport distance."
  }
 }

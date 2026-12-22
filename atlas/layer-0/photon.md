@@ -50,20 +50,33 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## What you have been reading (literature watch)
 
-1292 papers that name you (INSPIRE-HEP, since 2026); 12 read so far, 251 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+1299 papers that name you (INSPIRE-HEP, since 2026); 36 read so far, 252 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+
+### Values and limits reported about you (3)
+
+- effective scale Λ (limit): "Λ/(C_1-C_2)^{1/4}\lesssim1.8\,\mathrm{MeV}" [word for word] — CMB Circular Polarization from Photon-Dark Photon Scattering (2026-11-26, arXiv:2611.35843)
+- pair generation rate (measurement): "spectral pair generation rate of $4.24 \times 10^6$ pairs s$^{-1}$ mW$^{-1}$ nm$^{-1}$" [word for word] — Compact and Long-Term Stable Polarization Entangled Photon-Pair Source (2026-11-21, arXiv:2611.29046)
+- photon gauge invariance (calculation): "photon gauge invariance ($q^\lambda V_{\dots\lambda\dots} = 0$)" [QUOTE NOT FOUND, unreliable] — General Formulation of Covariant Tensor Amplitudes for Purely Hadronic and Single-photon R (2026-11-16, arXiv:2611.20482)
+
+### Relationships reported (4)
+
+- photon polarization initial-state photon polarization configurations (word for word) — Heavy Higgs effects on top-quark spin correlations and quantum entanglement at polarized p (arXiv:2611.36763)
+- photon decay γ→e^- e^+ (word for word) — Electron and photon decays in dimension-six Lorentz-violating QED beyond the asymptotic re (arXiv:2611.36178)
+- photon decay e^-\to e^- γ (word for word) — Electron and photon decays in dimension-six Lorentz-violating QED beyond the asymptotic re (arXiv:2611.36178)
+- single‑photon radiative decay A(J_M) → γ + X(J_X) (quote not found) — General Formulation of Covariant Tensor Amplitudes for Purely Hadronic and Single-photon R (arXiv:2611.20482)
 
 ### Latest papers that name you
 
+- 2026-12-18 · Momentum-space decomposition of a refracted photon state and its Fermi-Dirac statistical constraints
+- 2026-12-18 · Thermodynamic Topology, Photon Spheres and Shadows of Schwarzschild Black Holes from a Generalized Uncertainty Principle
+- 2026-12-18 · One-loop corrections to photon velocity in scalar LIV QED
+- 2026-12-18 · Probing Photophobic Axion-Like Particles via Associated Photon-Jet Production and Digluon Decays at the High-Luminosity  — mentions photon as a tag in ALP searches but no intrinsic photon properties
+- 2026-12-18 · Tracing chaotic lensing in rotating boson star images with fundamental photon orbits
 - 2026-12-17 · Optical potential shaping and photon recoil suppression through coherent scattering
 - 2026-12-17 · Quantum jumps, excitation capacity, and the order of interference photon blockade
 - 2026-12-17 · A New System for Measurement of Absolute Photon Flux at the High Intensity $γ$-Ray Source — Describes a system for measuring absolute photon flux but does not state any intrinsic properties of the photon.
 - 2026-12-17 · Quantum strong Mpemba effect across Liouvillian exceptional points in the anisotropic Rabi model with two-photon relaxat
 - 2026-12-17 · Estimating the real part of thin-film Kerr susceptibility from cavity photon correlations
-- 2026-12-17 · CSS Floquet Codes in a Spin-Photon Hybrid Architecture — Discusses photon loss and distinguishability thresholds in a spin‑photon architecture but gives no numerical values or limits for photon properties.
-- 2026-12-17 · Time scaling and delay estimation with Hong-Ou-Mandel interferometry using photon pairs and classical light
-- 2026-12-17 · On the regularity of the gluing constructions for black holes and photon spheres in static spaces
-- 2026-12-17 · Semi-Supervised Learning for Photon-Proton Discrimination at LHAASO-KM2A
-- 2026-12-17 · Photon transverse momentum and interference in exclusive $J/ψ$ and $ϕ$ photoproduction in ultra-peripheral collisions wi
 
 ## What is not known
 
@@ -72,7 +85,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-15 recorded steps. First: 2026-12-21T04:36:32Z by layer0-builder.
+15 recorded steps. First: 2026-12-22T04:24:48Z by layer0-builder.
 
 - layer0-builder: 14 steps
 - watch: 1 steps

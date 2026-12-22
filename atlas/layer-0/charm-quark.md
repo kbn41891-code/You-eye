@@ -113,7 +113,17 @@ Not counted (mass, unspecified mass definition (Wikidata)): 1273 from wikidata. 
 
 ## What you have been reading (literature watch)
 
-23 papers that name you (INSPIRE-HEP, since 2026); 18 read so far, 4 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+23 papers that name you (INSPIRE-HEP, since 2026); 21 read so far, 4 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+
+### Values and limits reported about you (1)
+
+- shift of the critical endpoint (CEP) toward lower baryon chemical potential (measurement): "by approximately 3%" [word for word] — Effect of the charm quark on the QCD chiral phase diagram (2026-03-05, arXiv:2603.04728)
+
+### Relationships reported (3)
+
+- production Higgs boson (word for word) — Constraining new physics in charm quark associated Higgs boson production events using the (arXiv:2604.09225)
+- production charm hadrons (word for word) — Charm Quark Physics at the LHCb Experiment (doi:10.1134/S1063779625701138)
+- effect of charm‑quark loop on the QCD phase diagram (quote not found) — Effect of the charm quark on the QCD chiral phase diagram (arXiv:2603.04728)
 
 ### Latest papers that name you
 
@@ -134,7 +144,7 @@ Not counted (mass, unspecified mass definition (Wikidata)): 1273 from wikidata. 
 
 ## How you were built
 
-82 recorded steps. First: 2026-12-21T04:36:32Z by layer0-builder.
+82 recorded steps. First: 2026-12-22T04:24:48Z by layer0-builder.
 
 - layer0-builder: 81 steps
 - watch: 1 steps

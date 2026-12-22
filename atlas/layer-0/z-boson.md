@@ -578,31 +578,48 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## What you have been reading (literature watch)
 
-29 papers that name you (INSPIRE-HEP, since 2026); 12 read so far, 16 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+29 papers that name you (INSPIRE-HEP, since 2026); 29 read so far, 16 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
 
-### Values and limits reported about you (2)
+### Values and limits reported about you (7)
 
+- branching ratio B(H→Zγ) (prediction): "B = 1.5 x 10⁻³" [word for word] — Search for the Higgs boson decay into a Z boson and a photon and optimization of the time  (2026, INSPIRE 3223818)
+- signal strength μ for H→Zγ (measurement): "μ = 1.10 (+0.52 / -0.61)" [word for word] — Search for the Higgs boson decay into a Z boson and a photon and optimization of the time  (2026, INSPIRE 3223818)
 - Z‑boson contributions (calculation): "Z‑boson contributions arise at the level of ≃3×10^−6" [QUOTE NOT FOUND, unreliable] — Four-fermion operators, Z-boson exchange, and τ lepton dipole moments (2026-04-17, arXiv:2604.16598)
 - Br^fid(Z→μμγ) (measurement): "Br^fid(Z → μμγ) = (3.34 ± 0.016) × 10^−4" [QUOTE NOT FOUND, unreliable] — Z boson radiative decay Z → μ$^{+}$μ$^{−}$γ at the LHC (2026-04-14, arXiv:2604.13156)
+- differential cross‑section for Z+2b‑jets (measurement): "new differential cross‑section measure ments on the production of a Z boson in association with at least two b‑jets" [QUOTE NOT FOUND, unreliable] — Measurements of the production of a Z boson in association with 2 b-jets with the ATLAS ex (2026-01-12, doi:10.1393/ncc/i2026-26042-3)
+- signal strength μ for Higgs→bb̄ in association with W or Z (measurement): "μ = 0.72−0.71+0.75" [QUOTE NOT FOUND, unreliable] — Search for a boosted Higgs boson decaying to bottom quark pairs in association with a W or (2026-01-08, arXiv:2601.05362)
+- total precision (measurement): "The Run‑2 electroweak $Zjj$ measurement achieves a total precision of about $6\%$" [QUOTE NOT FOUND, unreliable] — Electroweak production of Z boson with two jets and determination of heavy boson densities (2026, INSPIRE 3154540)
 
-### Relationships reported (4)
+### Relationships reported (16)
 
+- production jet (word for word) — Angular structures and jet associated Z boson production beyond leading power (arXiv:2612.26607)
+- tagging Z boson (word for word) — Energy-energy correlators in Z boson tagged PbPb and pp collisions at 5.02 TeV (arXiv:2612.07686)
+- association W or Z boson (word for word) — Search for a boosted Higgs boson decaying to bottom quark pairs in association with a W or (arXiv:2601.05362)
+- decay neutrinos (word for word) — Exploring the Invisible: Analysis of the Z Boson Decay into Neutrinos with CMS Open Data (doi:10.1590/1806-9126-RBEF-2025-0445)
 - decays into J/ψ + ϒ(1S) (quote not found) — Rare exclusive decays of the Z-boson into S-wave quarkonia within the Bethe-Salpeter forma (arXiv:2606.22231)
 - decays into η_b + J/ψ (quote not found) — Rare exclusive decays of the Z-boson into S-wave quarkonia within the Bethe-Salpeter forma (arXiv:2606.22231)
 - decays into η_c + Υ(1S) (quote not found) — Rare exclusive decays of the Z-boson into S-wave quarkonia within the Bethe-Salpeter forma (arXiv:2606.22231)
 - decays into S‑wave quarkonium + γ (quote not found) — Rare exclusive decays of the Z-boson into S-wave quarkonia within the Bethe-Salpeter forma (arXiv:2606.22231)
+- interference patterns in kinematical distributions of the Z boson can be understood by those in the $l^-l^+	o νarνZ$ process $l^-l^+	o νarνZ$ process (quote not found) — Higgs production in association with a Z boson at TeV-scale lepton colliders (arXiv:2604.01686)
+- production of $	au$ lepton pairs ($e^+ + e^- ightarrow Z ightarrow 	au ^+ + 	au ^-$) $	au$ lepton pairs (quote not found) — Laser-assisted electron–positron annihilation into tau pairs with associated Z-boson produ (doi:10.1007/s12043-025-03062-8)
+- association b‑jets (quote not found) — Measurements of the production of a Z boson in association with 2 b-jets with the ATLAS ex (doi:10.1393/ncc/i2026-26042-3)
+- Z‑boson production with dijets in the $Z \rightarrow e^+e^-$, $Z \rightarrow \mu^+\mu^-$ channels dijets (quote not found) — Electroweak production of Z boson with two jets and determination of heavy boson densities (INSPIRE 3154540)
+- rapidty‑dependent distortions of the resonance profile resonance profile (quote not found) — Isotropic and Anisotropic Lorentz-Violating Signatures in Z Boson Resonances at the LHC (doi:10.3390/particles9030073)
+- sidereal‑time modulation due to the rotation of the Earth relative to the preferred LIV direction sidereal‑time modulation (quote not found) — Isotropic and Anisotropic Lorentz-Violating Signatures in Z Boson Resonances at the LHC (doi:10.3390/particles9030073)
+- decay Higgs boson (quote not found) — Search for the Higgs boson decay into a Z boson and a photon and optimization of the time  (INSPIRE 3223818)
+- decay photon (quote not found) — Search for the Higgs boson decay into a Z boson and a photon and optimization of the time  (INSPIRE 3223818)
 
 ### Latest papers that name you
 
-- 2026-12-16 · Angular structures and jet associated Z boson production beyond leading power
-- 2026-12-04 · Energy-energy correlators in Z boson tagged PbPb and pp collisions at 5.02 TeV
-- 2026-11-24 · Z boson production in lead-lead collisions: An investigation Utilizing MRW nuclear TMDs
-- 2026-11-24 · Z-Boson Production in Proton-Lead Collisions with MRW Nuclear TMDs
+- 2026-12-16 · Angular structures and jet associated Z boson production beyond leading power — Studies next‑to‑leading‑power effects in Z+jet production; no numerical Z‑boson properties quoted.
+- 2026-12-04 · Energy-energy correlators in Z boson tagged PbPb and pp collisions at 5.02 TeV — First measurement of energy‑energy correlator in Z‑tagged PbPb and pp collisions; no Z‑boson property values quoted.
+- 2026-11-24 · Z boson production in lead-lead collisions: An investigation Utilizing MRW nuclear TMDs — No numerical or property information about the Z boson is provided in the abstract.
+- 2026-11-24 · Z-Boson Production in Proton-Lead Collisions with MRW Nuclear TMDs — No numerical or property information about the Z boson is provided in the abstract.
 - 2026-10-13 · Search for the Higgs boson decay into a Z boson and a photon and optimization of the time resolution of the CMS electrom — Discusses Z boson decays into muon‑antimuon or electron‑positron pairs as part of the H→Zγ search.
 - 2026-09-22 · Constraints on Z '-Boson Mass at ILC in the Absence of a Signal — Presents constraints on a hypothetical Z′ boson mass; no numerical statements about the Standard Model Z boson.
 - 2026-09-17 · Paired charmonium and bottomonium production in rare exclusive decays of Z boson — Studies paired charmonium and bottomonium production in Z‑boson decays, but provides no quantitative Z‑boson properties.
 - 2026-08-02 · Search for a top-philic Z' boson decaying into a $\mathrm{t\bar{t}}$ pair in a final state with jets and an electron or  — Searches for a top‑philic Z′ boson; does not report any Z‑boson measurements.
-- 2026-07-21 · Impact of Z-boson transverse-momentum resummation on PDF determination
+- 2026-07-21 · Impact of Z-boson transverse-momentum resummation on PDF determination — No numerical or property information about the Z boson is provided in the abstract.
 - 2026-07-15 · Measurement of $ \Xi^-/\bar{\Xi}^{+} $ production in jets from Z boson decays using DELPHI open data* — Measures Xi−/Xi+ production rates in jets from Z‑boson decays, but gives no numerical Z‑boson property values.
 
 ## What is not known
@@ -618,7 +635,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-489 recorded steps. First: 2026-12-21T04:36:32Z by layer0-builder.
+489 recorded steps. First: 2026-12-22T04:24:48Z by layer0-builder.
 
 - layer0-builder: 488 steps
 - watch: 1 steps

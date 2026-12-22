@@ -15,6 +15,192 @@
   "relations": [],
   "relevance": "Measures the Higgs self‑coupling modifier κλ in the off‑shell H→ZZ*→4ℓ channel."
  },
+ "3206029": {
+  "claims": [],
+  "read_at": "2026-12-22T04:19:55Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract discusses limitations of quantum tomography in Higgs boson decays but does not provide any numerical Higgs property."
+ },
+ "3207779": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "higgs-boson tH production cross section",
+    "quote": "The measured signal strength is μtH = 8.1 ± 2.6",
+    "uncertainty": "2.6",
+    "unit": "",
+    "value": "8.1"
+   }
+  ],
+  "read_at": "2026-12-22T04:19:55Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract reports a measurement of the Higgs boson production cross‑section in association with a single top quark."
+ },
+ "3210236": {
+  "claims": [],
+  "read_at": "2026-12-22T04:19:55Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract discusses theoretical predictions for Higgs boson pair production but does not quote any numerical Higgs property."
+ },
+ "3210563": {
+  "claims": [],
+  "read_at": "2026-12-22T04:19:55Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract studies Higgs production via weak‑boson fusion and its decay to bottom quarks, but no numerical Higgs property is quoted."
+ },
+ "3211478": {
+  "claims": [],
+  "read_at": "2026-12-22T04:13:43Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": ""
+ },
+ "3211677": {
+  "claims": [],
+  "read_at": "2026-12-22T04:19:55Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract discusses Higgs boson compositeness effects but does not give any numerical property of the Higgs itself."
+ },
+ "3213962": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "higgs-boson signal strength",
+    "quote": "The Run 3 analysis measures a Higgs boson signal strength of μ=1.6±0.6",
+    "uncertainty": "0.6",
+    "unit": "",
+    "value": "1.6"
+   }
+  ],
+  "read_at": "2026-12-22T04:19:55Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract reports a measurement of the Higgs boson signal strength in the dimuon channel."
+ },
+ "3215229": {
+  "claims": [],
+  "read_at": "2026-12-22T04:13:43Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": ""
+ },
+ "3218622": {
+  "claims": [],
+  "read_at": "2026-12-22T04:13:43Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": ""
+ },
+ "3219674": {
+  "claims": [],
+  "read_at": "2026-12-22T04:13:43Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": ""
+ },
+ "3219691": {
+  "claims": [],
+  "read_at": "2026-12-22T04:06:10Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "X→S H",
+    "quote": "additional scalar resonances in the X→S H→b\\bar{b}γγ final state",
+    "relation": "production"
+   },
+   {
+    "other": "H→b\\bar{b}",
+    "quote": "H→b\\bar{b}γγ",
+    "relation": "decay"
+   },
+   {
+    "other": "H→γγ",
+    "quote": "H→b\\bar{b}γγ",
+    "relation": "decay"
+   }
+  ],
+  "relevance": "Searches for a scalar resonance decaying to a Higgs boson and a scalar in the b\\bar{b}γγ final state."
+ },
+ "3219693": {
+  "claims": [
+   {
+    "kind": "limit",
+    "property": "c_{H\\tilde{W}}",
+    "quote": "The constraint on c_{H\\tilde{W}} is measured to be 38% better than the previous Run 2 measurement",
+    "uncertainty": "",
+    "unit": "",
+    "value": "38% better than previous Run 2 measurement"
+   }
+  ],
+  "read_at": "2026-12-22T04:06:10Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "VBF",
+    "quote": "produced via the Vector Boson Fusion (VBF) process",
+    "relation": "production"
+   },
+   {
+    "other": "γγ",
+    "quote": "H→γγ",
+    "relation": "decay"
+   }
+  ],
+  "relevance": "Investigates CP violation in Higgs production via VBF with H→γγ decays and sets limits on the CP‑odd Wilson coefficient c_{H\\tilde{W}}."
+ },
+ "3222279": {
+  "claims": [
+   {
+    "kind": "prediction",
+    "property": "h→Zγ width",
+    "quote": "the predicted h→Zγ width can reach about 7.5 keV",
+    "uncertainty": "",
+    "unit": "keV",
+    "value": "7.5 keV"
+   },
+   {
+    "kind": "prediction",
+    "property": "h→γγ width",
+    "quote": "the h→γγ and h→gg widths remain close to their Standard Model predictions",
+    "uncertainty": "",
+    "unit": "",
+    "value": "close to Standard Model prediction"
+   },
+   {
+    "kind": "prediction",
+    "property": "h→gg width",
+    "quote": "the h→γγ and h→gg widths remain close to their Standard Model predictions",
+    "uncertainty": "",
+    "unit": "",
+    "value": "close to Standard Model prediction"
+   }
+  ],
+  "read_at": "2026-12-22T04:06:10Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "Zγ",
+    "quote": "loop‑induced decays h→Zγ",
+    "relation": "decay"
+   },
+   {
+    "other": "γγ",
+    "quote": "loop‑induced decays h→γγ",
+    "relation": "decay"
+   },
+   {
+    "other": "gg",
+    "quote": "loop‑induced decays h→gg",
+    "relation": "decay"
+   }
+  ],
+  "relevance": "Provides theoretical predictions for loop‑induced Higgs decays to Zγ, γγ, and gg within the Radiatively Natural Supersymmetry framework."
+ },
  "3222416": {
   "claims": [],
   "read_at": "2026-12-21T04:21:01Z",
@@ -35,6 +221,52 @@
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "No numerical or property information about the Higgs boson is reported in the abstract."
+ },
+ "3225905": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "mass",
+    "quote": "The measured value, 125.04 ± 0.12 GeV",
+    "uncertainty": "± 0.12",
+    "unit": "GeV",
+    "value": "125.04"
+   }
+  ],
+  "read_at": "2026-12-22T04:06:10Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Measures the Higgs‑boson mass in the H→ZZ→4ℓ channel with CMS data."
+ },
+ "3226089": {
+  "claims": [],
+  "read_at": "2026-12-22T04:06:10Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "Higgs boson pair producing long‑lived neutral scalars",
+    "quote": "a Higgs boson pair producing long‑lived neutral scalars that decay back into SM quarks",
+    "relation": "production"
+   },
+   {
+    "other": "displaced jets",
+    "quote": "search for displaced jets in the ATLAS inner detector",
+    "relation": "decay"
+   },
+   {
+    "other": "diphoton",
+    "quote": "Global Trigger upgrade’s diphoton algorithm",
+    "relation": "decay"
+   }
+  ],
+  "relevance": "Describes trigger upgrades aimed at improving sensitivity to rare Higgs‑boson couplings and decays, including displaced jets and photon channels."
+ },
+ "3227361": {
+  "claims": [],
+  "read_at": "2026-12-22T04:13:43Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": ""
  },
  "3228720": {
   "claims": [],
@@ -87,6 +319,13 @@
   "relations": [],
   "relevance": "Sets upper limits on a rare Higgs decay to six leptons via a light scalar, but no numerical value for Higgs properties is given."
  },
+ "3241710": {
+  "claims": [],
+  "read_at": "2026-12-22T04:13:43Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": ""
+ },
  "3244787": {
   "claims": [],
   "read_at": "2026-12-21T04:10:44Z",
@@ -109,5 +348,23 @@
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "Provides a calculation of the Higgs boson decay width into bottom quarks, including a small contribution from the H→b¯bZ channel."
+ },
+ "3245871": {
+  "claims": [],
+  "read_at": "2026-12-22T04:06:10Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "b\\bar{b} H",
+    "quote": "Higgs‑boson production in association with a heavy‑quark pair",
+    "relation": "production"
+   },
+   {
+    "other": "c\\bar{c} H",
+    "quote": "similar observables in c\\bar{c} H production",
+    "relation": "production"
+   }
+  ],
+  "relevance": "Discusses Higgs‑boson production in association with heavy‑quark pairs and the impact of quark‑mass power corrections on cross‑sections and kinematic distributions."
  }
 }

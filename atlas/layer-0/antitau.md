@@ -631,11 +631,38 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## What you have been reading (literature watch)
 
-40 papers that name you (INSPIRE-HEP, since 2026); 18 read so far, 27 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+40 papers that name you (INSPIRE-HEP, since 2026); 40 read so far, 27 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
 
-### Values and limits reported about you (1)
+### Values and limits reported about you (16)
 
+- interaction length for dimuon emission by an EeV tau (simulation): "only 6 km in standard rock" [word for word] — Rare processes in ultrahigh-energy tau-lepton transport (2026-07-31, arXiv:2607.29268)
+- a_τ (limit): "95% C.L. exclusion limits" [word for word] — Probing electromagnetic moments of the tau lepton in PbPb collisions at the FCC-hh (2026-01-26, arXiv:2601.18288)
+- a_τ (prediction): "5$σ$ sensitivity limits" [word for word] — Probing electromagnetic moments of the tau lepton in PbPb collisions at the FCC-hh (2026-01-26, arXiv:2601.18288)
+- d_τ (limit): "95% C.L. exclusion limits" [word for word] — Probing electromagnetic moments of the tau lepton in PbPb collisions at the FCC-hh (2026-01-26, arXiv:2601.18288)
+- d_τ (prediction): "5$σ$ sensitivity limits" [word for word] — Probing electromagnetic moments of the tau lepton in PbPb collisions at the FCC-hh (2026-01-26, arXiv:2601.18288)
+- a_τ (prediction): "extraction of the anomalous magnetic dipole moment $(g-2)$" [word for word] — Shedding Light on the Tau Lepton: Measuring photon-induced tau-lepton pairs to constrain t (2026-01-22, doi:10.17181/cpd11-jhx03)
+- a_τ (prediction): "extraction of the anomalous magnetic dipole moment g-2" [word for word] — Shedding Light on the Tau Lepton: Measuring photon-induced tau-lepton pairs to constrain t (2026, doi:10.3204/PUBDB-2026-01879)
+- energy loss contribution from muon pair production (simulation): "0.6% of that from electron pair production" [QUOTE NOT FOUND, unreliable] — Rare processes in ultrahigh-energy tau-lepton transport (2026-07-31, arXiv:2607.29268)
+- energy loss contribution from Primakoff pion production (simulation): "0.2% of that from electron pair production" [QUOTE NOT FOUND, unreliable] — Rare processes in ultrahigh-energy tau-lepton transport (2026-07-31, arXiv:2607.29268)
 - tau (mu_tau/(ħ/2m_tau)-1) = (g_tau-2)/2 (limit): "sets a limit on a τ" [QUOTE NOT FOUND, unreliable] — Measurement of anomalous magnetic moment of τ lepton at CMS (2026-04-01, doi:10.5281/zenodo.19369727)
+- a_τ (prediction): "3$σ$ sensitivity limits" [QUOTE NOT FOUND, unreliable] — Probing electromagnetic moments of the tau lepton in PbPb collisions at the FCC-hh (2026-01-26, arXiv:2601.18288)
+- d_τ (prediction): "3$σ$ sensitivity limits" [QUOTE NOT FOUND, unreliable] — Probing electromagnetic moments of the tau lepton in PbPb collisions at the FCC-hh (2026-01-26, arXiv:2601.18288)
+- d_τ (prediction): "electric dipole moment (EDM)" [QUOTE NOT FOUND, unreliable] — Shedding Light on the Tau Lepton: Measuring photon-induced tau-lepton pairs to constrain t (2026-01-22, doi:10.17181/cpd11-jhx03)
+- αHττ (measurement): "αHττ = 36+33−30°" [QUOTE NOT FOUND, unreliable] — Analysis of the CP structure of the Yukawa coupling between the Higgs boson and tau lepton (2026, INSPIRE 3138184)
+- αHττ (measurement): "the mixing angle is determined to be 7±16°" [QUOTE NOT FOUND, unreliable] — Analysis of the CP structure of the Yukawa coupling between the Higgs boson and tau lepton (2026, INSPIRE 3138184)
+- d_τ (prediction): "electric dipole moment (EDM)" [QUOTE NOT FOUND, unreliable] — Shedding Light on the Tau Lepton: Measuring photon-induced tau-lepton pairs to constrain t (2026, doi:10.3204/PUBDB-2026-01879)
+
+### Relationships reported (9)
+
+- decay Higgs boson (word for word) — TauPolaris: reconstructing tau lepton polarimetric vectors with conditional normalizing fl (arXiv:2608.10961)
+- production four‑top quark (word for word) — Four-top-quark production in final states with hadronically decaying tau leptons and searc (INSPIRE 3136931)
+- misidentification jets (word for word) — A machine-learning method for the estimation of the background from jets misidentified as  (INSPIRE 3157573)
+- production electron–positron collisions (quote not found) — Nonlocal advantage of quantum coherence in tau-lepton pairs from electron--positron collis (arXiv:2609.25214)
+- correlation nonlocal advantage of quantum coherence (NAQC) (quote not found) — Nonlocal advantage of quantum coherence in tau-lepton pairs from electron--positron collis (arXiv:2609.25214)
+- background Z→ττ (quote not found) — TauPolaris: reconstructing tau lepton polarimetric vectors with conditional normalizing fl (arXiv:2608.10961)
+- process muon pair production (quote not found) — Rare processes in ultrahigh-energy tau-lepton transport (arXiv:2607.29268)
+- process Primakoff neutral‑pion production (quote not found) — Rare processes in ultrahigh-energy tau-lepton transport (arXiv:2607.29268)
+- decay Higgs boson (quote not found) — Analysis of the CP structure of the Yukawa coupling between the Higgs boson and tau lepton (INSPIRE 3138184)
 
 ### Latest papers that name you
 
@@ -644,11 +671,11 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - 2026-12-04 · Search for heavy Higgs bosons decaying into a pair of tau leptons using 192 fb$^{-1}$ of $pp$ collision data with the AT — The study searches for heavy Higgs bosons decaying to τ⁺τ⁻ but does not report any tau‑specific measurements or limits.
 - 2026-11-04 · Cross-Moment Consistency and the Fifth Adler Coefficient in Hadronic Tau Decays — The paper focuses on the Adler coefficient in hadronic tau decays; it does not provide any numerical tau property.
 - 2026-10-09 · A machine-learning method for the estimation of the background from jets misidentified as hadronic tau lepton decays — The abstract describes a method for estimating backgrounds from jets misidentified as hadronic tau leptons; no tau property is quantified.
-- 2026-09-21 · Nonlocal advantage of quantum coherence in tau-lepton pairs from electron--positron collisions
+- 2026-09-21 · Nonlocal advantage of quantum coherence in tau-lepton pairs from electron--positron collisions — studies quantum correlations in tau‑lepton pairs from e⁺e⁻ collisions
 - 2026-09-11 · Search for a light pseudoscalar Higgs boson in final states with boosted muon pairs and tau lepton pairs in proton-proto — The analysis targets H→aa→μμττ but does not present any tau‑specific measurements or limits.
 - 2026-09-03 · Analysis of \(\Lambda_{b}\rightarrow(\Lambda_{c},p)\tau{\overline{\nu}}_{\tau}\) decays in a \(W'\) and scalar leptoquar — No statements about tau properties are present in the abstract.
-- 2026-08-11 · TauPolaris: reconstructing tau lepton polarimetric vectors with conditional normalizing flows
-- 2026-07-31 · Rare processes in ultrahigh-energy tau-lepton transport
+- 2026-08-11 · TauPolaris: reconstructing tau lepton polarimetric vectors with conditional normalizing flows — introduces a tool for reconstructing tau polarimetric vectors
+- 2026-07-31 · Rare processes in ultrahigh-energy tau-lepton transport — examines rare energy‑loss processes for high‑energy tau leptons in matter
 
 ## What is not known
 
@@ -657,7 +684,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-470 recorded steps. First: 2026-12-21T04:36:32Z by layer0-builder.
+470 recorded steps. First: 2026-12-22T04:24:48Z by layer0-builder.
 
 - layer0-builder: 469 steps
 - watch: 1 steps

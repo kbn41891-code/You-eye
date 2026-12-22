@@ -6,6 +6,166 @@
   "relations": [],
   "relevance": "Mentions electrons only in the context of detector performance and efficiency measurements, not intrinsic properties."
  },
+ "3213769": {
+  "claims": [],
+  "read_at": "2026-12-22T04:21:18Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Studies electron mobility and free ion yield in a liquid, but no electron property claims."
+ },
+ "3215868": {
+  "claims": [],
+  "read_at": "2026-12-22T04:21:18Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "dark photon",
+    "quote": "production of an invisible dark photon via the process e^+ e^- → ℓ^+ ℓ^- A'",
+    "relation": "production"
+   }
+  ],
+  "relevance": "Mentions electron–positron collisions producing a dark photon but no electron property claims."
+ },
+ "3216077": {
+  "claims": [],
+  "read_at": "2026-12-22T04:21:18Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "vacuum chamber walls",
+    "quote": "energy distribution of electrons impinging on the vacuum chamber walls",
+    "relation": "interaction"
+   }
+  ],
+  "relevance": "Describes electron cloud energy distributions in the LHC."
+ },
+ "3216562": {
+  "claims": [],
+  "read_at": "2026-12-22T04:21:18Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No mention of the electron itself."
+ },
+ "3216935": {
+  "claims": [
+   {
+    "kind": "limit",
+    "property": "electron electric dipole moment",
+    "quote": "Without a local electron dipole, exact electron-EDM cancellation still leaves a timelike τ signal proportional to the four-τ coefficient.",
+    "uncertainty": "",
+    "unit": "e·cm",
+    "value": "0"
+   }
+  ],
+  "read_at": "2026-12-22T04:21:18Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Discusses electron EDM and its cancellation with a four‑τ interaction."
+ },
+ "3217389": {
+  "claims": [],
+  "read_at": "2026-12-22T04:15:05Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the electron itself are made in the abstract."
+ },
+ "3217674": {
+  "claims": [],
+  "read_at": "2026-12-22T04:21:18Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "high-spin nuclear qudits",
+    "quote": "leverages the exchange interactions between neighboring electron spins as a tunable bus to mediate long-range interactions between spatially separated nuclei",
+    "relation": "mediated coupling"
+   }
+  ],
+  "relevance": "Uses electron spins as a bus to couple nuclear qudits, but no electron property claims."
+ },
+ "3217994": {
+  "claims": [],
+  "read_at": "2026-12-22T04:15:05Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the electron itself are made in the abstract."
+ },
+ "3218781": {
+  "claims": [],
+  "read_at": "2026-12-22T04:15:05Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No numerical claims about the electron’s properties are made in the abstract."
+ },
+ "3218968": {
+  "claims": [],
+  "read_at": "2026-12-22T04:15:05Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the electron itself are made in the abstract."
+ },
+ "3218972": {
+  "claims": [],
+  "read_at": "2026-12-22T04:15:05Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the electron itself are made in the abstract."
+ },
+ "3219411": {
+  "claims": [],
+  "read_at": "2026-12-22T04:15:05Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the electron itself are made in the abstract."
+ },
+ "3221721": {
+  "claims": [],
+  "read_at": "2026-12-22T04:08:14Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the electron are made in this abstract."
+ },
+ "3222989": {
+  "claims": [],
+  "read_at": "2026-12-22T03:59:17Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Derives a selection rule for electron–phonon coupling; no electron property is quoted."
+ },
+ "3223153": {
+  "claims": [],
+  "read_at": "2026-12-22T03:59:17Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Calculates a nuclear recoil correction in muonic atoms; no electron property is quoted."
+ },
+ "3223409": {
+  "claims": [],
+  "read_at": "2026-12-22T04:08:14Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the electron are made in this abstract."
+ },
+ "3223738": {
+  "claims": [],
+  "read_at": "2026-12-22T04:08:14Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the electron are made in this abstract."
+ },
+ "3225715": {
+  "claims": [],
+  "read_at": "2026-12-22T03:59:17Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Uses the bound‑electron g‑factor to determine a nuclear charge radius; no electron property is quoted."
+ },
+ "3225839": {
+  "claims": [],
+  "read_at": "2026-12-22T03:59:17Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Describes an electron injector design; no electron property is quoted."
+ },
  "3226514": {
   "claims": [],
   "read_at": "2026-12-21T04:24:25Z",
@@ -13,12 +173,26 @@
   "relations": [],
   "relevance": "No statements about the fundamental properties of the electron are made in this abstract."
  },
+ "3226527": {
+  "claims": [],
+  "read_at": "2026-12-22T03:59:17Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Proposes a method to detect exotic electron–electron interactions but does not state any electron property values."
+ },
  "3226577": {
   "claims": [],
   "read_at": "2026-12-21T04:24:25Z",
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "No statements about the fundamental properties of the electron are made in this abstract."
+ },
+ "3227386": {
+  "claims": [],
+  "read_at": "2026-12-22T04:08:14Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the electron are made in this abstract."
  },
  "3230932": {
   "claims": [],
@@ -33,6 +207,13 @@
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "No statements about the fundamental properties of the electron are made in this abstract."
+ },
+ "3232939": {
+  "claims": [],
+  "read_at": "2026-12-22T04:08:14Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the electron are made in this abstract."
  },
  "3233578": {
   "claims": [],
@@ -115,6 +296,13 @@
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "No statements about the electron itself, only about detector performance and background rejection."
+ },
+ "3241226": {
+  "claims": [],
+  "read_at": "2026-12-22T04:08:14Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the electron are made in this abstract."
  },
  "3242373": {
   "claims": [],
@@ -243,6 +431,13 @@
    }
   ],
   "relevance": "Describes how free electrons are scattered by plasmonic near fields in an ultrafast scanning electron microscope."
+ },
+ "3244680": {
+  "claims": [],
+  "read_at": "2026-12-22T03:59:17Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Describes a spectrometer that manipulates electron spins but does not give numerical properties of the electron."
  },
  "3244713": {
   "claims": [

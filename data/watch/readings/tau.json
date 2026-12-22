@@ -1,4 +1,95 @@
 {
+ "3097869": {
+  "claims": [],
+  "read_at": "2026-12-22T04:01:21Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No direct numerical tau property is reported in the abstract."
+ },
+ "3108530": {
+  "claims": [],
+  "read_at": "2026-12-22T04:01:21Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No direct numerical tau property is reported in the abstract."
+ },
+ "3111398": {
+  "claims": [],
+  "read_at": "2026-12-22T04:01:21Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No direct numerical tau property is reported in the abstract."
+ },
+ "3111438": {
+  "claims": [
+   {
+    "kind": "limit",
+    "property": "a_τ",
+    "quote": "95% C.L. exclusion limits",
+    "uncertainty": "",
+    "unit": "",
+    "value": "95% C.L. exclusion limits"
+   },
+   {
+    "kind": "prediction",
+    "property": "a_τ",
+    "quote": "3$σ$ sensitivity limits",
+    "uncertainty": "",
+    "unit": "",
+    "value": "3σ sensitivity limits"
+   },
+   {
+    "kind": "prediction",
+    "property": "a_τ",
+    "quote": "5$σ$ sensitivity limits",
+    "uncertainty": "",
+    "unit": "",
+    "value": "5σ sensitivity limits"
+   },
+   {
+    "kind": "limit",
+    "property": "d_τ",
+    "quote": "95% C.L. exclusion limits",
+    "uncertainty": "",
+    "unit": "",
+    "value": "95% C.L. exclusion limits"
+   },
+   {
+    "kind": "prediction",
+    "property": "d_τ",
+    "quote": "3$σ$ sensitivity limits",
+    "uncertainty": "",
+    "unit": "",
+    "value": "3σ sensitivity limits"
+   },
+   {
+    "kind": "prediction",
+    "property": "d_τ",
+    "quote": "5$σ$ sensitivity limits",
+    "uncertainty": "",
+    "unit": "",
+    "value": "5σ sensitivity limits"
+   }
+  ],
+  "read_at": "2026-12-22T04:23:22Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Provides exclusion and sensitivity limits on the tau anomalous magnetic moment and electric dipole moment from PbPb collisions at the FCC‑hh."
+ },
+ "3112522": {
+  "claims": [],
+  "read_at": "2026-12-22T04:17:09Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract gives a general overview of tau physics at a super tau‑charm factory but does not state any specific tau property values."
+ },
+ "3119150": {
+  "claims": [],
+  "read_at": "2026-12-22T04:17:09Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract reports on trigger performance for hadronic tau decays but contains no numerical tau property statements."
+ },
  "3120479": {
   "claims": [
    {
@@ -15,6 +106,13 @@
   "relations": [],
   "relevance": "Measurement of the anomalous magnetic moment of the tau lepton (aτ) via ditau production; provides a limit on aτ."
  },
+ "3124278": {
+  "claims": [],
+  "read_at": "2026-12-22T04:01:21Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No direct numerical tau property is reported in the abstract."
+ },
  "3127247": {
   "claims": [],
   "read_at": "2026-12-21T04:16:13Z",
@@ -29,6 +127,13 @@
   "relations": [],
   "relevance": "Discussion of CP violation in two‑meson tau decays; no tau property values given."
  },
+ "3129062": {
+  "claims": [],
+  "read_at": "2026-12-22T04:17:09Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract describes a method for kinematic reconstruction and spin measurement but gives no numerical values for tau properties."
+ },
  "3131008": {
   "claims": [],
   "read_at": "2026-12-21T04:16:13Z",
@@ -36,12 +141,96 @@
   "relations": [],
   "relevance": "Analysis of three‑body lepton‑flavor‑violating tau decays induced by scalar leptoquarks; no tau property values given."
  },
+ "3131878": {
+  "claims": [],
+  "read_at": "2026-12-22T04:23:22Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Reports first differential fiducial cross‑section measurements of photon‑induced di‑tau production in lead‑lead collisions at the LHC."
+ },
+ "3132612": {
+  "claims": [],
+  "read_at": "2026-12-22T04:01:21Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No direct numerical tau property is reported in the abstract."
+ },
+ "3136931": {
+  "claims": [],
+  "read_at": "2026-12-22T04:10:18Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "four‑top quark",
+    "quote": "four top quark production in final states with hadronically decaying tau leptons",
+    "relation": "production"
+   }
+  ],
+  "relevance": "mentions hadronically decaying tau leptons in a four‑top production study"
+ },
+ "3137916": {
+  "claims": [],
+  "read_at": "2026-12-22T04:01:21Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No direct numerical tau property is reported in the abstract."
+ },
+ "3138184": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "αHττ",
+    "quote": "αHττ = 36+33−30°",
+    "uncertainty": "+33",
+    "unit": "°",
+    "value": "36"
+   },
+   {
+    "kind": "measurement",
+    "property": "αHττ",
+    "quote": "the mixing angle is determined to be 7±16°",
+    "uncertainty": "±16",
+    "unit": "°",
+    "value": "7"
+   }
+  ],
+  "read_at": "2026-12-22T04:10:18Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "Higgs boson",
+    "quote": "H→ττ decays",
+    "relation": "decay"
+   }
+  ],
+  "relevance": "measures the CP mixing angle of the Higgs–tau Yukawa coupling"
+ },
  "3138817": {
   "claims": [],
   "read_at": "2026-12-21T04:16:13Z",
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "Study of rare multi‑body tau decays induced by lepton‑flavor‑violating couplings to dark sector particles; no tau property values given."
+ },
+ "3156515": {
+  "claims": [],
+  "read_at": "2026-12-22T04:17:09Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract discusses a machine‑learning model for tau identification and GPU performance; it does not provide any tau property claims."
+ },
+ "3157573": {
+  "claims": [],
+  "read_at": "2026-12-22T04:10:18Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "jets",
+    "quote": "jets misidentified as hadronically decaying tau leptons",
+    "relation": "misidentification"
+   }
+  ],
+  "relevance": "describes a background estimation method for jets misidentified as hadronic tau leptons"
  },
  "3157726": {
   "claims": [],
@@ -57,6 +246,122 @@
   "relations": [],
   "relevance": "No statements about tau properties are present in the abstract."
  },
+ "3169550": {
+  "claims": [],
+  "read_at": "2026-12-22T04:17:09Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the tau’s intrinsic properties are made in the abstract; it only discusses reconstruction performance."
+ },
+ "3181334": {
+  "claims": [
+   {
+    "kind": "prediction",
+    "property": "a_τ",
+    "quote": "extraction of the anomalous magnetic dipole moment $(g-2)$",
+    "uncertainty": "",
+    "unit": "",
+    "value": "extraction of the anomalous magnetic dipole moment $(g-2)$"
+   },
+   {
+    "kind": "prediction",
+    "property": "d_τ",
+    "quote": "electric dipole moment (EDM)",
+    "uncertainty": "",
+    "unit": "",
+    "value": "extraction of the electric dipole moment (EDM)"
+   }
+  ],
+  "read_at": "2026-12-22T04:23:22Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Measures photon‑induced tau‑lepton pair production in Pb+Pb collisions to constrain the tau electromagnetic moments."
+ },
+ "3185301": {
+  "claims": [
+   {
+    "kind": "simulation",
+    "property": "energy loss contribution from muon pair production",
+    "quote": "0.6% of that from electron pair production",
+    "uncertainty": "",
+    "unit": "%",
+    "value": "0.6"
+   },
+   {
+    "kind": "simulation",
+    "property": "energy loss contribution from Primakoff pion production",
+    "quote": "0.2% of that from electron pair production",
+    "uncertainty": "",
+    "unit": "%",
+    "value": "0.2"
+   },
+   {
+    "kind": "simulation",
+    "property": "interaction length for dimuon emission by an EeV tau",
+    "quote": "only 6 km in standard rock",
+    "uncertainty": "",
+    "unit": "km",
+    "value": "6"
+   }
+  ],
+  "read_at": "2026-12-22T04:10:18Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "muon pair production",
+    "quote": "τN → τμ+μ− N",
+    "relation": "process"
+   },
+   {
+    "other": "Primakoff neutral‑pion production",
+    "quote": "τN → τπ0 N",
+    "relation": "process"
+   }
+  ],
+  "relevance": "examines rare energy‑loss processes for high‑energy tau leptons in matter"
+ },
+ "3186223": {
+  "claims": [
+   {
+    "kind": "prediction",
+    "property": "a_τ",
+    "quote": "extraction of the anomalous magnetic dipole moment g-2",
+    "uncertainty": "",
+    "unit": "",
+    "value": "extraction of the anomalous magnetic dipole moment g-2"
+   },
+   {
+    "kind": "prediction",
+    "property": "d_τ",
+    "quote": "electric dipole moment (EDM)",
+    "uncertainty": "",
+    "unit": "",
+    "value": "extraction of the electric dipole moment (EDM)"
+   }
+  ],
+  "read_at": "2026-12-22T04:23:22Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Repeats the measurement of photon‑induced tau‑lepton pair production in Pb+Pb collisions to constrain the tau electromagnetic moments."
+ },
+ "3190095": {
+  "claims": [],
+  "read_at": "2026-12-22T04:10:18Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "Higgs boson",
+    "quote": "for tau leptons produced in Higgs boson decays",
+    "relation": "decay"
+   },
+   {
+    "other": "Z→ττ",
+    "quote": "suppressing the Z→ττ background",
+    "relation": "background"
+   }
+  ],
+  "relevance": "introduces a tool for reconstructing tau polarimetric vectors"
+ },
  "3195050": {
   "claims": [],
   "read_at": "2026-12-21T04:16:13Z",
@@ -71,6 +376,13 @@
   "relations": [],
   "relevance": "No statements about tau properties are present in the abstract."
  },
+ "3197746": {
+  "claims": [],
+  "read_at": "2026-12-22T04:17:09Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract is a general overview of the workshop and does not contain any quantitative statements about the tau or antitau."
+ },
  "3199959": {
   "claims": [],
   "read_at": "2026-12-21T04:05:15Z",
@@ -84,6 +396,24 @@
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "The analysis targets H→aa→μμττ but does not present any tau‑specific measurements or limits."
+ },
+ "3206033": {
+  "claims": [],
+  "read_at": "2026-12-22T04:10:18Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "electron–positron collisions",
+    "quote": "τ+τ− production in electron–positron (e+e−) collisions",
+    "relation": "production"
+   },
+   {
+    "other": "nonlocal advantage of quantum coherence (NAQC)",
+    "quote": "Nonlocal Advantage of Quantum Coherence (NAQC) ... in τ+τ− production",
+    "relation": "correlation"
+   }
+  ],
+  "relevance": "studies quantum correlations in tau‑lepton pairs from e⁺e⁻ collisions"
  },
  "3213818": {
   "claims": [],

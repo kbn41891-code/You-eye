@@ -1,4 +1,237 @@
 {
+ "3206141": {
+  "claims": [
+   {
+    "kind": "prediction",
+    "property": "muon mean lifetime",
+    "quote": "there is a reduction of the mean lifetime of the muon",
+    "uncertainty": "",
+    "unit": "",
+    "value": "reduction"
+   }
+  ],
+  "read_at": "2026-12-22T04:22:41Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Shows that maximal proper acceleration spacetimes reduce the muon mean lifetime."
+ },
+ "3207726": {
+  "claims": [],
+  "read_at": "2026-12-22T04:22:41Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "muon neutrino charged‑current with single π⁺ production",
+    "quote": "muon neutrino charged-current interactions with single positively charged pion production",
+    "relation": "interaction type"
+   }
+  ],
+  "relevance": "Describes selection of muon neutrino charged‑current interactions producing a single π⁺ in ND280."
+ },
+ "3208058": {
+  "claims": [
+   {
+    "kind": "limit",
+    "property": "branching ratio upper limit",
+    "quote": "we obtain an upper limit of 1e-5 on the branching ratio of the exotic muon decay at 95% confidence level",
+    "uncertainty": "",
+    "unit": "",
+    "value": "1e-5"
+   }
+  ],
+  "read_at": "2026-12-22T04:22:41Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "μ → e X⁰",
+    "quote": "for the decay channel μ to eX0",
+    "relation": "decay channel"
+   }
+  ],
+  "relevance": "Presents feasibility of searching for exotic muon decay μ → e X⁰ at HIAF."
+ },
+ "3209225": {
+  "claims": [],
+  "read_at": "2026-12-22T04:22:41Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "μ⁻ → e⁻ ν̄_e ν_μ γ",
+    "quote": "radiative muon decay, μ⁻→ e⁻ν̄_eν_μγ",
+    "relation": "decay channel"
+   }
+  ],
+  "relevance": "Studies sensitivity of radiative muon decay to higher‑dimension four‑fermion operators."
+ },
+ "3211009": {
+  "claims": [],
+  "read_at": "2026-12-22T04:22:41Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "Transport Solenoid (TS)",
+    "quote": "slow negative muons were transported through the TS to the experimental area",
+    "relation": "transported through"
+   },
+   {
+    "other": "copper absorber",
+    "quote": "identifies stopped negative muons by detecting delayed electrons emitted after the muons stop in a copper absorber",
+    "relation": "stopped in"
+   }
+  ],
+  "relevance": "Describes transport and measurement of low‑momentum negative muons for a muon‑to‑electron conversion experiment."
+ },
+ "3212163": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "a_μ^{π^0} + a_μ^η + a_μ^{η'}",
+    "quote": "a_μ^{π^0} + a_μ^η + a_μ^{η'} = 84.3(0.8)",
+    "uncertainty": "0.8",
+    "unit": "10^{-11}",
+    "value": "84.3"
+   },
+   {
+    "kind": "measurement",
+    "property": "a_μ^{η_c}",
+    "quote": "a_μ^{η_c} = 0.82(0.04)",
+    "uncertainty": "0.04",
+    "unit": "10^{-11}",
+    "value": "0.82"
+   },
+   {
+    "kind": "prediction",
+    "property": "a_μ^{η_b}",
+    "quote": "a value of a_μ^{η_b} that is negligible",
+    "uncertainty": "",
+    "unit": "",
+    "value": "negligible"
+   },
+   {
+    "kind": "measurement",
+    "property": "∑_P a_μ^P",
+    "quote": "The total contribution is ∑ _{𝒫} a_μ^{𝒫} = 85.1(0.8) / 10^{11}",
+    "uncertainty": "0.8",
+    "unit": "10^{-11}",
+    "value": "85.1"
+   }
+  ],
+  "read_at": "2026-12-22T04:22:41Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Provides estimates of the muon anomalous magnetic moment contributions from pseudoscalar mesons."
+ },
+ "3212920": {
+  "claims": [],
+  "read_at": "2026-12-22T04:16:28Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about muon properties are made in the abstract."
+ },
+ "3215657": {
+  "claims": [
+   {
+    "kind": "calculation",
+    "property": "a_μ^{HVP, FLAG}",
+    "quote": "a_μ^{\\rm HVP, FLAG}(\\rm{iso}) = (720.0 \\pm 6.9) \\times 10^{-10}",
+    "uncertainty": "6.9",
+    "unit": "×10^{-10}",
+    "value": "720.0"
+   },
+   {
+    "kind": "calculation",
+    "property": "a_μ^{HVP, WP25}",
+    "quote": "a_μ^{\\rm HVP, WP25}(\\rm{iso}) = (714.8 \\pm 7.4) \\times 10^{-10}",
+    "uncertainty": "7.4",
+    "unit": "×10^{-10}",
+    "value": "714.8"
+   },
+   {
+    "kind": "calculation",
+    "property": "a_μ^{HVP}",
+    "quote": "a_μ^{\\rm HVP}= (714.9 \\pm 8.1)\\times 10^{-10}",
+    "uncertainty": "8.1",
+    "unit": "×10^{-10}",
+    "value": "714.9"
+   }
+  ],
+  "read_at": "2026-12-22T04:16:28Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Presents lattice‑QCD calculations of the hadronic‑vacuum‑polarization contribution to the muon anomalous magnetic moment."
+ },
+ "3216960": {
+  "claims": [
+   {
+    "kind": "calculation",
+    "property": "Δa_μ^{HVP,LO}[ρππ]",
+    "quote": "Δa_μ^{\\mathrm{HVP,LO}}[ρππ] = -2.32(1.64)\\times 10^{-10}",
+    "uncertainty": "1.64",
+    "unit": "×10^{-10}",
+    "value": "-2.32"
+   }
+  ],
+  "read_at": "2026-12-22T04:16:28Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Provides a calculated isospin‑breaking correction to the muon anomalous magnetic moment."
+ },
+ "3218082": {
+  "claims": [],
+  "read_at": "2026-12-22T04:09:36Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the muon’s intrinsic properties are present in the abstract."
+ },
+ "3218599": {
+  "claims": [],
+  "read_at": "2026-12-22T04:16:28Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about muon properties are made in the abstract."
+ },
+ "3218786": {
+  "claims": [],
+  "read_at": "2026-12-22T04:09:36Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the muon’s intrinsic properties are present in the abstract."
+ },
+ "3220383": {
+  "claims": [],
+  "read_at": "2026-12-22T04:09:36Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the muon’s intrinsic properties are present in the abstract."
+ },
+ "3220568": {
+  "claims": [],
+  "read_at": "2026-12-22T04:09:36Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the muon’s intrinsic properties are present in the abstract."
+ },
+ "3220999": {
+  "claims": [],
+  "read_at": "2026-12-22T04:09:36Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the muon’s intrinsic properties are present in the abstract."
+ },
+ "3221183": {
+  "claims": [],
+  "read_at": "2026-12-22T04:16:28Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about muon properties are made in the abstract."
+ },
+ "3227386": {
+  "claims": [],
+  "read_at": "2026-12-22T04:09:36Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the muon’s intrinsic properties are present in the abstract."
+ },
  "3230266": {
   "claims": [],
   "read_at": "2026-12-21T04:15:32Z",
@@ -28,6 +261,13 @@
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "Describes computing strategies for the Fermilab Muon g-2 experiment, which measured aμ with 127 ppb precision."
+ },
+ "3232891": {
+  "claims": [],
+  "read_at": "2026-12-22T04:16:28Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Describes the J‑PARC muon g‑2/EDM experiment but does not provide numerical values for muon properties."
  },
  "3233094": {
   "claims": [

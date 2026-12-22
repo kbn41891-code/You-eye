@@ -1,4 +1,208 @@
 {
+ "3227749": {
+  "claims": [],
+  "read_at": "2026-12-22T04:24:03Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract mentions photon background observations and conversion probabilities but does not state any intrinsic property of the photon."
+ },
+ "3228018": {
+  "claims": [],
+  "read_at": "2026-12-22T04:24:03Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract discusses photon statistics and bunching in nanolasers but does not provide any intrinsic property of the photon."
+ },
+ "3228677": {
+  "claims": [],
+  "read_at": "2026-12-22T04:24:03Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract discusses photon couplings of axions but does not give any direct property of the photon itself."
+ },
+ "3229995": {
+  "claims": [
+   {
+    "kind": "calculation",
+    "property": "photon gauge invariance",
+    "quote": "photon gauge invariance ($q^\\lambda V_{\\dots\\lambda\\dots} = 0$)",
+    "uncertainty": "",
+    "unit": "",
+    "value": "q^λV_{…λ…}=0"
+   }
+  ],
+  "read_at": "2026-12-22T04:24:03Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "A(J_M) → γ + X(J_X)",
+    "quote": "single‑photon radiative decays $A(J_M) \\to γ+ X(J_X)$",
+    "relation": "single‑photon radiative decay"
+   }
+  ],
+  "relevance": "The abstract discusses a covariant tensor representation for single‑photon radiative decays and the requirement of photon gauge invariance."
+ },
+ "3230669": {
+  "claims": [],
+  "read_at": "2026-12-22T04:24:03Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract refers to ultra‑high‑energy photons as neutral particles but does not provide any quantitative property or relation of the photon itself."
+ },
+ "3230841": {
+  "claims": [],
+  "read_at": "2026-12-22T04:24:03Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the photon’s intrinsic properties or relations are made in this abstract."
+ },
+ "3232304": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "pair generation rate",
+    "quote": "spectral pair generation rate of $4.24 \\times 10^6$ pairs s$^{-1}$ mW$^{-1}$ nm$^{-1}$",
+    "uncertainty": "",
+    "unit": "pairs s^{-1} mW^{-1} nm^{-1}",
+    "value": "4.24 \\times 10^6"
+   }
+  ],
+  "read_at": "2026-12-22T04:17:50Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Reports on a photon-pair source; gives photon pair generation rate and heralding efficiency but no single-photon intrinsic properties."
+ },
+ "3233658": {
+  "claims": [],
+  "read_at": "2026-12-22T04:17:50Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Discusses photon pairs hyperentangled in polarization; no photon intrinsic property claims."
+ },
+ "3234507": {
+  "claims": [
+   {
+    "kind": "limit",
+    "property": "effective scale Λ",
+    "quote": "Λ/(C_1-C_2)^{1/4}\\lesssim1.8\\,\\mathrm{MeV}",
+    "uncertainty": "",
+    "unit": "MeV",
+    "value": "1.8 MeV"
+   }
+  ],
+  "read_at": "2026-12-22T04:17:50Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Considers photon–dark photon scattering; provides limits on effective scale Λ but no photon intrinsic properties."
+ },
+ "3234532": {
+  "claims": [],
+  "read_at": "2026-12-22T04:17:50Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "γ→e^- e^+",
+    "quote": "γ\\to e^- e^+",
+    "relation": "photon decay"
+   },
+   {
+    "other": "e^-\\to e^- γ",
+    "quote": "e^- \\to e^- γ",
+    "relation": "photon decay"
+   }
+  ],
+  "relevance": "Analyzes photon decay processes in Lorentz-violating QED; gives decay widths but no photon intrinsic properties."
+ },
+ "3234663": {
+  "claims": [],
+  "read_at": "2026-12-22T04:17:50Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "initial-state photon polarization configurations",
+    "quote": "different initial-state photon polarization configurations",
+    "relation": "photon polarization"
+   }
+  ],
+  "relevance": "Studies photon–photon collisions producing top quarks; mentions photon polarization configurations but no photon property values."
+ },
+ "3235632": {
+  "claims": [],
+  "read_at": "2026-12-22T04:11:40Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "mentions soft photon production but no property claims"
+ },
+ "3235643": {
+  "claims": [],
+  "read_at": "2026-12-22T04:17:50Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Describes methods to certify internal entanglement of a photon’s polarization with other degrees of freedom, but does not state any intrinsic photon properties."
+ },
+ "3236135": {
+  "claims": [],
+  "read_at": "2026-12-22T04:11:40Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "mentions dark photon but no property claims"
+ },
+ "3236226": {
+  "claims": [],
+  "read_at": "2026-12-22T04:11:40Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "mentions photon amplification but no property claims"
+ },
+ "3236497": {
+  "claims": [],
+  "read_at": "2026-12-22T04:11:40Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "mentions virtual and real photons but no property claims"
+ },
+ "3237939": {
+  "claims": [],
+  "read_at": "2026-12-22T04:03:24Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "computes axion–photon coupling, no photon intrinsic properties"
+ },
+ "3238086": {
+  "claims": [],
+  "read_at": "2026-12-22T04:11:40Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "mentions photon mode but no property claims"
+ },
+ "3239115": {
+  "claims": [],
+  "read_at": "2026-12-22T04:03:24Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "analyzes photon counting in cavity Raman sensing, no photon intrinsic properties"
+ },
+ "3239611": {
+  "claims": [],
+  "read_at": "2026-12-22T04:03:24Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "studies photon blockade in a cavity but does not give photon intrinsic properties"
+ },
+ "3240260": {
+  "claims": [],
+  "read_at": "2026-12-22T04:03:24Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "uses initial‑state radiation photon as a trigger but does not state photon properties"
+ },
+ "3240352": {
+  "claims": [],
+  "read_at": "2026-12-22T04:03:24Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "describes photon–magnon coupling but no photon intrinsic properties"
+ },
  "3241486": {
   "claims": [],
   "read_at": "2026-12-21T04:18:15Z",
@@ -55,6 +259,13 @@
   "relations": [],
   "relevance": "Calculates QED corrections to photon polarisation in Kerr scattering; no photon property claims are given."
  },
+ "3244061": {
+  "claims": [],
+  "read_at": "2026-12-22T04:11:40Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "mentions entangled photon pairs but no property claims"
+ },
  "3244501": {
   "claims": [],
   "read_at": "2026-12-21T04:18:15Z",
@@ -82,5 +293,12 @@
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "Reports strong coupling between a microwave photon and an Andreev spin, but does not provide any photon property claims."
+ },
+ "3245850": {
+  "claims": [],
+  "read_at": "2026-12-22T04:03:24Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "mentions photon as a tag in ALP searches but no intrinsic photon properties"
  }
 }

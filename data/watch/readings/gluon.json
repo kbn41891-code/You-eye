@@ -1,4 +1,173 @@
 {
+ "3195196": {
+  "claims": [],
+  "read_at": "2026-12-22T04:18:32Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Considers gluon fusion and splitting processes in a magnetic field but does not state any gluon property."
+ },
+ "3200813": {
+  "claims": [],
+  "read_at": "2026-12-22T04:18:32Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Describes gluon dynamics in a magnetic field but does not give any numerical property of the gluon."
+ },
+ "3202395": {
+  "claims": [
+   {
+    "kind": "calculation",
+    "property": "gluon mass",
+    "quote": "the Born fits give m_g=300–423 MeV",
+    "uncertainty": "",
+    "unit": "MeV",
+    "value": "300–423"
+   },
+   {
+    "kind": "calculation",
+    "property": "gluon mass",
+    "quote": "the eikonal fits give 264–360 MeV",
+    "uncertainty": "",
+    "unit": "MeV",
+    "value": "264–360"
+   },
+   {
+    "kind": "calculation",
+    "property": "gluon mass",
+    "quote": "the U‑matrix fits give 243–328 MeV",
+    "uncertainty": "",
+    "unit": "MeV",
+    "value": "243–328"
+   },
+   {
+    "kind": "calculation",
+    "property": "gluon mass",
+    "quote": "changes m_g by a mean absolute relative shift of 1.77% over 20 unitarized‑fit comparisons, with a maximum of 2.17%",
+    "uncertainty": "2.17%",
+    "unit": "%",
+    "value": "1.77%"
+   }
+  ],
+  "read_at": "2026-12-22T04:18:32Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "two nonperturbative gluons in a color‑singlet state",
+    "quote": "the Born input is the Reggeized Landshoff‑Nachtmann exchange of two nonperturbative gluons in a color‑singlet state",
+    "relation": "bound state"
+   }
+  ],
+  "relevance": "Provides fitted values for the dynamical gluon mass scale from elastic pp scattering data."
+ },
+ "3204577": {
+  "claims": [],
+  "read_at": "2026-12-22T04:18:32Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Studies the ghost–gluon vertex but does not provide any gluon property."
+ },
+ "3205671": {
+  "claims": [],
+  "read_at": "2026-12-22T04:18:32Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Mentions gluon–gluon fusion as a production mechanism for the Higgs but gives no gluon property."
+ },
+ "3208599": {
+  "claims": [],
+  "read_at": "2026-12-22T04:12:20Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "transverse‑traceless gluon amplitude A_g(t)+B_g(t)",
+    "quote": "requires nucleon spin transfer",
+    "relation": "gluon response"
+   }
+  ],
+  "relevance": "directly refers to transverse‑traceless gluon responses in near‑threshold J/ψ photoproduction"
+ },
+ "3209219": {
+  "claims": [],
+  "read_at": "2026-12-22T04:12:20Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "uses gluon saturation and dipole amplitude in deep‑inelastic scattering, but no gluon property is measured or calculated"
+ },
+ "3209402": {
+  "claims": [],
+  "read_at": "2026-12-22T04:12:20Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "studies the response of the quark‑gluon plasma to an external magnetic field, no gluon property is specified"
+ },
+ "3210210": {
+  "claims": [],
+  "read_at": "2026-12-22T04:18:32Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Discusses gluon fusion in Di‑Higgs production but does not state any property of the gluon itself."
+ },
+ "3210640": {
+  "claims": [],
+  "read_at": "2026-12-22T04:12:20Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "references gluon only as part of the chromomagnetic field in heavy‑quark spin dynamics, no gluon property is given"
+ },
+ "3215229": {
+  "claims": [],
+  "read_at": "2026-12-22T04:12:20Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "Higgs boson pair production",
+    "quote": "via gluon fusion",
+    "relation": "gluon fusion"
+   }
+  ],
+  "relevance": "mentions gluon fusion as the production mechanism for Higgs boson pairs but does not state any property of the gluon itself"
+ },
+ "3217107": {
+  "claims": [],
+  "read_at": "2026-12-22T04:12:20Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "discusses gluon in the context of a generalized uncertainty principle affecting phase‑space density, but no gluon property is quantified"
+ },
+ "3220168": {
+  "claims": [],
+  "read_at": "2026-12-22T04:04:04Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Analyzes electromagnetic response of quark‑gluon plasma, not gluon specifics"
+ },
+ "3220543": {
+  "claims": [],
+  "read_at": "2026-12-22T04:04:04Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Studies heavy‑quark potential, not gluon properties"
+ },
+ "3220819": {
+  "claims": [],
+  "read_at": "2026-12-22T04:04:04Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Examines net‑charge fluctuations in QGP, no gluon‑specific statements"
+ },
+ "3221059": {
+  "claims": [],
+  "read_at": "2026-12-22T04:04:04Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "gluon",
+    "quote": "gluon fusion",
+    "relation": "gluon fusion into π0, η, η'"
+   }
+  ],
+  "relevance": "Investigates gluon fusion into neutral mesons in a magnetic field"
+ },
  "3224044": {
   "claims": [
    {
@@ -25,6 +194,13 @@
    }
   ],
   "relevance": "States that gluons remain massless despite a mass gap in the gluon propagator."
+ },
+ "3225626": {
+  "claims": [],
+  "read_at": "2026-12-22T04:04:04Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Describes soft‑gluon coupling for massive quarks"
  },
  "3226473": {
   "claims": [
@@ -178,5 +354,18 @@
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "No statements about the gluon itself are made in this abstract."
+ },
+ "3245684": {
+  "claims": [],
+  "read_at": "2026-12-22T04:04:04Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "gluon",
+    "quote": "rotating gluon plasma",
+    "relation": "rotating gluon plasma"
+   }
+  ],
+  "relevance": "Discusses rotating gluon plasma and its properties"
  }
 }

@@ -50,7 +50,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## What you have been reading (literature watch)
 
-16 papers that name you (INSPIRE-HEP, since 2026); 6 read so far, 10 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+16 papers that name you (INSPIRE-HEP, since 2026); 10 read so far, 10 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
 
 ### Latest papers that name you
 
@@ -59,10 +59,10 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - 2026-09-22 · Selection of Muon Neutrino Charge-Current Interactions with Single Pion Production in the Upgraded Near Detector ND280 o
 - 2026-08-27 · Measuring Charged Current Muon Neutrino Cross Sections on Oxygen with the Accelerator Neutrino Neutron Interaction Exper — No statements about intrinsic properties of the muon neutrino are made in the abstract.
 - 2026-07-12 · First double-differential measurement of pionless charged-current muon neutrino interactions using kinematic imbalance o
-- 2026-07-12 · Signal selection and model-independent extraction of pionless charged-current muon neutrino cross section using double-d
-- 2026-07-12 · Constraining primordial black holes and primordial curvature power spectrum with extragalactic muon neutrino
+- 2026-07-12 · Signal selection and model-independent extraction of pionless charged-current muon neutrino cross section using double-d — No statements about muon‑neutrino properties are made in the abstract.
+- 2026-07-12 · Constraining primordial black holes and primordial curvature power spectrum with extragalactic muon neutrino — No statements about muon‑neutrino properties are made in the abstract.
 - 2026-06-25 · The $U(1)_{L_\mu-L_\tau}$ model meets the new $(g-2)\mu$ data and muon neutrino trident scattering
-- 2026-06-22 · Probing Nuclear Effects with Transverse Kinematic Imbalance in Muon-neutrino Induced Charged-Current $π^0$ Production on
+- 2026-06-22 · Probing Nuclear Effects with Transverse Kinematic Imbalance in Muon-neutrino Induced Charged-Current $π^0$ Production on — No statements about muon‑neutrino properties are made in the abstract.
 - 2026-06-12 · Measurement of the muon neutrino charged-current cross section with SND@LHC
 
 ## What is not known
@@ -72,7 +72,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-8 recorded steps. First: 2026-12-21T04:36:32Z by layer0-builder.
+8 recorded steps. First: 2026-12-22T04:24:48Z by layer0-builder.
 
 - layer0-builder: 7 steps
 - watch: 1 steps

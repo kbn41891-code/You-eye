@@ -152,16 +152,25 @@ Not counted (mass, unspecified mass definition (Wikidata)): 172760 from wikidata
 
 ## What you have been reading (literature watch)
 
-143 papers that name you (INSPIRE-HEP, since 2026); 36 read so far, 83 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+143 papers that name you (INSPIRE-HEP, since 2026); 54 read so far, 83 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
 
-### Values and limits reported about you (4)
+### Values and limits reported about you (13)
 
+- electroweak electric dipole moment operator scale (prediction): "project a 95% CL sensitivity to new-physics scales (the inverse dipole couplings) of 10-15 TeV for the electroweak electric dipoles at the FCC-ee" [word for word] — Probing CP-violating top-quark dipole moments with tomographic observables (2026-08-12, arXiv:2608.12463)
+- top chromo-electric dipole moment operator scale (prediction): "of 40 (200) TeV for the top chromo-electric dipole moment at the LHC Run 2 (HL-LHC)." [word for word] — Probing CP-violating top-quark dipole moments with tomographic observables (2026-08-12, arXiv:2608.12463)
+- σ(t t̄ a) × BR(a → ττ) (limit): "ranging from 0.4 pb at m_a=20 GeV to 0.05 pb at m_a=85 GeV." [word for word] — Search for Lorentz-boosted di-$τ$ resonances produced in association with top quark pairs  (2026-07-30, arXiv:2607.28484)
+- uncertainty on top‑quark mass interpretation (prediction): "an uncertainty about 200-300 MeV, hence of the order of Λ_QCD." [word for word] — Top-quark mass interpretation from simulation of top-flavoured mesons (2026-07-27, arXiv:2607.24935)
 - branching fraction of t → HNL + ℓ + b (limit): "Observed upper limits at 95% confidence level are set on the branching fraction of the top quark decay into an HNL, a charged lepton, and a bottom quark, varying between [1.1 (0.71)] ×10$^{-5}$ ..." [QUOTE NOT FOUND, unreliable] — Search for heavy neutral leptons in top quark decays with same-sign, same-flavor dilepton  (2026-11-03, arXiv:2611.04904)
 - branching fraction of t → HNL + ℓ + b (limit): "... varying between [1.1 (0.71)] ×10$^{-5}$ and [4.8 (3.0)] ×10$^{-5}$ ..." [QUOTE NOT FOUND, unreliable] — Search for heavy neutral leptons in top quark decays with same-sign, same-flavor dilepton  (2026-11-03, arXiv:2611.04904)
 - branching fraction of t → HNL + ℓ + b (limit): "and between [3.7 (3.4)] ×10$^{-6}$ and [2.4 (1.3)] ×10$^{-5}$ ..." [QUOTE NOT FOUND, unreliable] — Search for heavy neutral leptons in top quark decays with same-sign, same-flavor dilepton  (2026-11-03, arXiv:2611.04904)
 - branching fraction of t → HNL + ℓ + b (limit): "... and between [3.7 (3.4)] ×10$^{-6}$ and [2.4 (1.3)] ×10$^{-5}$ ..." [QUOTE NOT FOUND, unreliable] — Search for heavy neutral leptons in top quark decays with same-sign, same-flavor dilepton  (2026-11-03, arXiv:2611.04904)
+- FCNC top quark decay branching fractions (limit): "place the most stringent limits to date on FCNC top quark decay branching fractions via two-quark–two-lepton interactions." [QUOTE NOT FOUND, unreliable] — Search for top quark flavor-changing neutral currents in multilepton final states using an (2026-08-20, arXiv:2608.19547)
+- fiducial cross‑section × branching ratio (limit): "upper limits on the fiducial cross-section times branching ratio as a function of the masses of the VLQ and the spin-0 particle." [QUOTE NOT FOUND, unreliable] — Search for pair-production of vector-like $T$ quarks decaying into a top quark and a spin- (2026-07-30, arXiv:2607.28381)
+- |V_cb| (measurement): "The measured value is |V_cb|=4.59^{+0.44}_{-0.48}(stat)^{+0.64}_{-0.76}(syst)×10^{-2}." [QUOTE NOT FOUND, unreliable] — Measurement of the $\vert V_\text{cb}\vert$ element of the CKM matrix from top quark pair  (2026-07-30, INSPIRE 3185625)
+- Γt (prediction): "Γt = 1.321 (4)(2) × |Vtb|^2 + 0.027 (mt − 172.69) GeV" [QUOTE NOT FOUND, unreliable] — Precise predictions for the top quark decay$^\star$ (2026-05-09, doi:10.1016/j.jspc.2026.100402)
+- σt t̄ (measurement): "σt t̄ = 3.42−0.51+0.54 (stat)−0.43+0.50 (syst) μb" [QUOTE NOT FOUND, unreliable] — Measurement of the top quark pair production cross section in PbPb collisions at $ \sqrt{s (2026-04-29, arXiv:2604.27091)
 
-### Relationships reported (19)
+### Relationships reported (25)
 
 - top‑quark decay W^+ + X_b (word for word) — Complete angular analysis of polarized top-quark decay at NNLO in QCD (arXiv:2612.24399)
 - production of four top quarks four top quarks (word for word) — Study of four top quark production and search for vector-like leptons in final states with (arXiv:2612.24692)
@@ -173,6 +182,10 @@ Not counted (mass, unspecified mass definition (Wikidata)): 172760 from wikidata
 - production top quark (word for word) — Charming Tops: Standard Model Measurement and Beyond the Standard Model Searches for a Sin (INSPIRE 3241907)
 - decay heavy neutral lepton (HNL) (word for word) — Search for heavy neutral leptons in top quark decays with same-sign, same-flavor dilepton  (arXiv:2611.04904)
 - decay W boson (word for word) — Search for heavy neutral leptons in top quark decays with same-sign, same-flavor dilepton  (arXiv:2611.04904)
+- production top quark (word for word) — Search for top quark flavor-changing neutral currents in multilepton final states using an (arXiv:2608.19547)
+- production top quark pair (word for word) — Probing CP-violating top-quark dipole moments with tomographic observables (arXiv:2608.12463)
+- production top quark pair (word for word) — Search for Lorentz-boosted di-$τ$ resonances produced in association with top quark pairs  (arXiv:2607.28484)
+- decay top quark (word for word) — Search for pair-production of vector-like $T$ quarks decaying into a top quark and a spin- (arXiv:2607.28381)
 - top‑quark decay with jet emission additional jet (quote not found) — Two-loop QCD helicity amplitudes for jet radiation in top-quark decay (arXiv:2612.17092)
 - top‑quark mass extraction lepton–b‑jet invariant mass m_{\ell b} (quote not found) — Disentangling Colour Reconnection and Top-Quark Mass Using Charged-Particle Flow (arXiv:2611.40436)
 - production top quark (quote not found) — Measurement of top-quark production cross-sections and charge asymmetry at LHCb (doi:10.22323/1.541.0145)
@@ -182,6 +195,8 @@ Not counted (mass, unspecified mass definition (Wikidata)): 172760 from wikidata
 - coupling top quark Yukawa coupling (quote not found) — ATLAS measurements of top-quark pair production at the threshold (doi:10.22323/1.541.0147)
 - production top quark pair (quote not found) — Top-Quark Pair Production and Decay in Extended Higgs Sectors (arXiv:2611.08388)
 - decay top quark (quote not found) — Top-Quark Pair Production and Decay in Extended Higgs Sectors (arXiv:2611.08388)
+- decay W boson (quote not found) — Measurement of the $\vert V_\text{cb}\vert$ element of the CKM matrix from top quark pair  (INSPIRE 3185625)
+- bound state top‑flavoured meson (quote not found) — Top-quark mass interpretation from simulation of top-flavoured mesons (arXiv:2607.24935)
 
 ### Latest papers that name you
 
@@ -203,7 +218,7 @@ Not counted (mass, unspecified mass definition (Wikidata)): 172760 from wikidata
 
 ## How you were built
 
-207 recorded steps. First: 2026-12-21T04:36:32Z by layer0-builder.
+207 recorded steps. First: 2026-12-22T04:24:48Z by layer0-builder.
 
 - layer0-builder: 206 steps
 - watch: 1 steps

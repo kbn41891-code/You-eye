@@ -179,22 +179,29 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## What you have been reading (literature watch)
 
-25 papers that name you (INSPIRE-HEP, since 2026); 15 read so far, 22 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+25 papers that name you (INSPIRE-HEP, since 2026); 21 read so far, 22 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
 
-### Values and limits reported about you (8)
+### Values and limits reported about you (12)
 
 - mass (measurement): "has a precision of 9.9 MeV" [word for word] — Measurement of the W boson mass at CMS (2026-11-09, doi:10.22323/1.541.0113)
 - polarization alignment (prediction): "single polarization aligned with the magnetic field" [word for word] — Leading order quark–antiquark–W-boson vertex in the presence of a magnetic field (2026-08-14, arXiv:2608.14890)
+- coupling κ_W (VLQ → Wb) (limit): "the upper limit on κ_W depends on the VLQ mass and reaches values as low as 0.086 for masses around 1.4 TeV" [word for word] — Search for the single production of vector-like quarks decaying into a W boson and a b qua (2026-04-19, arXiv:2604.17564)
+- W boson mass shift (Δm_W) (discussion): "The recent measurement of the $W$ boson mass by the CDF II collaboration exhibits a significant tension with the Standard Model (SM) prediction" [word for word] — Global Electroweak Fit Constraints on the Two-Higgs-Doublet Model in Light of the CDF W -B (2026-04-03, arXiv:2604.03382)
 - mass (measurement): "the W boson mass is obtained, with a value of 80.83 ± 0.55 GeV" [word for word] — Measurement of the jet mass in hadronic decays of boosted W bosons at 13 TeV and extractio (2026-03-20, arXiv:2603.19963)
 - cross section (measurement): "σ(pp→ttW)=1118±^{90}_{88}(syst)±^{73}_{72}(stat) fb" [QUOTE NOT FOUND, unreliable] — Measurement of the inclusive cross section of top quark-antiquark pair production in assoc (2026-10-13, INSPIRE 3216569)
 - N5LO QCD contribution uncertainty (measurement): "Δδ_QCD|_{PMC, BA}^{N5LO} = ± 1.0×10⁻⁵" [QUOTE NOT FOUND, unreliable] — Probability-based estimates of the uncalculated N$^{5}$LO QCD contribution to the hadronic (2026-08-30, arXiv:2608.29666)
 - hadronic branching ratio (measurement): "𝔅(W→hadrons)|_PMC = (65.84±1.54)%" [QUOTE NOT FOUND, unreliable] — Probability-based estimates of the uncalculated N$^{5}$LO QCD contribution to the hadronic (2026-08-30, arXiv:2608.29666)
 - production in lowest Landau level (prediction): "the W+ is also produced in the lowest Landau level with a single polarization aligned with the magnetic field" [QUOTE NOT FOUND, unreliable] — Leading order quark–antiquark–W-boson vertex in the presence of a magnetic field (2026-08-14, arXiv:2608.14890)
+- branching fraction (W→3 charged hadrons) (limit): "An upper limit of $2.4 	imes 10^{-7}$ is set at 95\% confidence level on the branching fraction of the \PW boson to three charged hadrons" [QUOTE NOT FOUND, unreliable] — Search for W boson decays to 3 charged hadrons (2026-07-08, INSPIRE 3181327)
+- fiducial cross‑section (W + b‑jets) (measurement): "The combined fiducial cross‑section of W + b‑jets for the electron and muon channels is measured to be 16.6 ± 1.9 pb" [QUOTE NOT FOUND, unreliable] — Measurement of the cross-section for the production of a W boson in association with b-jet (2026-05-29, arXiv:2605.31205)
 - mass (calculation): "raising the standard model prediction for the W boson mass by more than 3 MeV" [QUOTE NOT FOUND, unreliable] — Third-Order Mixed Electroweak-QCD Corrections to the W-Boson Mass Prediction from the Muon (2026-03-06, arXiv:2603.06571)
 
-### Relationships reported (8)
+### Relationships reported (13)
 
 - decay hadrons (word for word) — Probability-based estimates of the uncalculated N$^{5}$LO QCD contribution to the hadronic (arXiv:2608.29666)
+- decay B' → t + W (word for word) — Search for single production of a vector-like B' quark decaying to a top quark and a W bos (arXiv:2606.01423)
+- production single B' quark production in association with t quarks (word for word) — Search for single production of a vector-like B' quark decaying to a top quark and a W bos (arXiv:2606.01423)
+- decay VLQ → W + b (word for word) — Search for the single production of vector-like quarks decaying into a W boson and a b qua (arXiv:2604.17564)
 - decay W_R → τ N (quote not found) — Search for a right-handed W boson and a tau flavored heavy neutrino with CMS (doi:10.22323/1.541.0125)
 - decay W→μν (quote not found) — Measurement of the W boson mass at CMS (doi:10.22323/1.541.0113)
 - production top quark pair (quote not found) — Measurement of the inclusive cross section of top quark-antiquark pair production in assoc (INSPIRE 3216569)
@@ -202,6 +209,8 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - decay leptonic channel (quote not found) — Measurement of the transverse momentum dependent (TMD) longitudinal single-spin asymmetry  (doi:10.22323/1.517.0028)
 - vertex quark–antiquark (quote not found) — Leading order quark–antiquark–W-boson vertex in the presence of a magnetic field (arXiv:2608.14890)
 - transition quark and antiquark Landau levels (quote not found) — Leading order quark–antiquark–W-boson vertex in the presence of a magnetic field (arXiv:2608.14890)
+- production W + b‑jets (quote not found) — Measurement of the cross-section for the production of a W boson in association with b-jet (arXiv:2605.31205)
+- decay t → W + b (quote not found) — $W$-boson helicity fractions in top decay as probes of dimension-six and dimension-eight S (arXiv:2605.00819)
 
 ### Latest papers that name you
 
@@ -212,9 +221,9 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - 2026-08-30 · Probability-based estimates of the uncalculated N$^{5}$LO QCD contribution to the hadronic W-boson decay width — Provides an estimate of the N5LO QCD contribution to the hadronic W boson decay width and the resulting branching ratio.
 - 2026-08-14 · Leading order quark–antiquark–W-boson vertex in the presence of a magnetic field — Describes how a W+ boson is produced in the lowest Landau level in a magnetic field and its polarization.
 - 2026-07-23 · Transverse-momentum resummation effects on angular coefficients in Z and W boson hadroproduction — The abstract discusses angular coefficients for Z and W boson production but does not provide any numerical properties or relations specific to the W boson.
-- 2026-07-08 · Search for W boson decays to 3 charged hadrons
-- 2026-05-31 · Search for single production of a vector-like B' quark decaying to a top quark and a W boson in the single-lepton final 
-- 2026-05-29 · Measurement of the cross-section for the production of a W boson in association with b-jets in pp collisions at $ \sqrt{
+- 2026-07-08 · Search for W boson decays to 3 charged hadrons — Sets an upper limit on the branching fraction of W→3 charged hadrons.
+- 2026-05-31 · Search for single production of a vector-like B' quark decaying to a top quark and a W boson in the single-lepton final  — Provides limits on B' quark production and its coupling to electroweak bosons, including the W boson.
+- 2026-05-29 · Measurement of the cross-section for the production of a W boson in association with b-jets in pp collisions at $ \sqrt{ — Measures the cross‑section for W boson production in association with b‑jets.
 
 ## What is not known
 
@@ -223,7 +232,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-135 recorded steps. First: 2026-12-21T04:36:32Z by layer0-builder.
+135 recorded steps. First: 2026-12-22T04:24:48Z by layer0-builder.
 
 - layer0-builder: 134 steps
 - watch: 1 steps

@@ -6,6 +6,54 @@
   "relations": [],
   "relevance": "No statements about the charm quark itself are made in the abstract."
  },
+ "3126850": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "shift of the critical endpoint (CEP) toward lower baryon chemical potential",
+    "quote": "by approximately 3%",
+    "uncertainty": "",
+    "unit": "%",
+    "value": "approximately 3%"
+   }
+  ],
+  "read_at": "2026-12-22T03:57:55Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "charm‑quark loop on the QCD phase diagram",
+    "quote": "charm‑quark loop on the QCD phase diagram",
+    "relation": "effect of"
+   }
+  ],
+  "relevance": "examines the influence of the charm quark on the QCD chiral phase diagram"
+ },
+ "3139898": {
+  "claims": [],
+  "read_at": "2026-12-22T03:57:55Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "charm hadrons",
+    "quote": "study hadron production processes and properties of hadrons containing heavy quarks (charm and beauty)",
+    "relation": "production"
+   }
+  ],
+  "relevance": "review of LHCb results on charm‑quark physics"
+ },
+ "3143510": {
+  "claims": [],
+  "read_at": "2026-12-22T03:57:55Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "Higgs boson",
+    "quote": "charm quark associated Higgs boson production (cH)",
+    "relation": "production"
+   }
+  ],
+  "relevance": "studies charm‑quark associated Higgs boson production to constrain EFT operators"
+ },
  "3153057": {
   "claims": [],
   "read_at": "2026-12-21T04:01:07Z",

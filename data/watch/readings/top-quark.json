@@ -20,6 +20,29 @@
   "relations": [],
   "relevance": "The paper sets limits on the signal strength of tH production but does not quote any numerical property of the top quark."
  },
+ "3148536": {
+  "claims": [],
+  "read_at": "2026-12-22T04:20:36Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Constrains Wilson coefficients in EFT involving the top quark but does not quote any specific top‑quark property."
+ },
+ "3150962": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "σt t̄",
+    "quote": "σt t̄ = 3.42−0.51+0.54 (stat)−0.43+0.50 (syst) μb",
+    "uncertainty": "-0.51 +0.54",
+    "unit": "μb",
+    "value": "3.42"
+   }
+  ],
+  "read_at": "2026-12-22T04:20:36Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Reports the inclusive top‑quark pair production cross‑section in PbPb collisions."
+ },
  "3157006": {
   "claims": [],
   "read_at": "2026-12-20T04:35:52Z",
@@ -47,6 +70,225 @@
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "Summarises top‑quark mass measurements and lepton‑flavour universality from top decays, but gives no numerical values for the top quark itself."
+ },
+ "3163387": {
+  "claims": [],
+  "read_at": "2026-12-22T04:20:36Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No numerical property of the top quark is quoted."
+ },
+ "3164549": {
+  "claims": [],
+  "read_at": "2026-12-22T04:14:24Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract searches for a B′ quark decaying to a top quark and a W boson, but does not provide numerical values for top‑quark properties."
+ },
+ "3166795": {
+  "claims": [],
+  "read_at": "2026-12-22T04:20:36Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Mentions the extraction of the top‑quark mass from single‑top events but gives no numerical value."
+ },
+ "3167591": {
+  "claims": [],
+  "read_at": "2026-12-22T04:14:24Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract studies electroweak corrections involving top‑quark operators, but does not quote any numerical values for top‑quark properties."
+ },
+ "3177255": {
+  "claims": [
+   {
+    "kind": "prediction",
+    "property": "Γt",
+    "quote": "Γt = 1.321 (4)(2) × |Vtb|^2 + 0.027 (mt − 172.69) GeV",
+    "uncertainty": "(4)(2)",
+    "unit": "GeV",
+    "value": "1.321"
+   }
+  ],
+  "read_at": "2026-12-22T04:20:36Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Provides a theoretical prediction for the semi‑leptonic decay width of the top quark."
+ },
+ "3180681": {
+  "claims": [],
+  "read_at": "2026-12-22T04:14:24Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract mentions the extraction of the top‑quark Yukawa coupling, but no numerical value is provided in the abstract."
+ },
+ "3183163": {
+  "claims": [],
+  "read_at": "2026-12-22T04:14:24Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract reports a simultaneous determination of the top‑quark pole mass among other SM parameters, but does not give a numerical value in the abstract."
+ },
+ "3183917": {
+  "claims": [
+   {
+    "kind": "prediction",
+    "property": "uncertainty on top‑quark mass interpretation",
+    "quote": "an uncertainty about 200-300 MeV, hence of the order of Λ_QCD.",
+    "uncertainty": "",
+    "unit": "MeV",
+    "value": "200-300 MeV"
+   }
+  ],
+  "read_at": "2026-12-22T04:07:33Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "top‑flavoured meson",
+    "quote": "simulate fictitious top‑flavoured mesons, whose mass can be related to any top mass definition, such as the pole mass, by means of Heavy Quark Effective Theory.",
+    "relation": "bound state"
+   }
+  ],
+  "relevance": "Simulation of top‑flavoured mesons to relate measured top‑quark mass to pole mass; estimates uncertainty of 200‑300 MeV."
+ },
+ "3184977": {
+  "claims": [
+   {
+    "kind": "limit",
+    "property": "σ(t t̄ a) × BR(a → ττ)",
+    "quote": "ranging from 0.4 pb at m_a=20 GeV to 0.05 pb at m_a=85 GeV.",
+    "uncertainty": "",
+    "unit": "pb",
+    "value": "0.4 pb at m_a=20 GeV to 0.05 pb at m_a=85 GeV"
+   }
+  ],
+  "read_at": "2026-12-22T04:07:33Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "top quark pair",
+    "quote": "produced in association with a top-antitop quark pair",
+    "relation": "production"
+   }
+  ],
+  "relevance": "Search for a pseudoscalar resonance produced with a top‑antitop pair; sets limits on σ(t t̄ a) × BR(a → ττ)."
+ },
+ "3184979": {
+  "claims": [
+   {
+    "kind": "limit",
+    "property": "fiducial cross‑section × branching ratio",
+    "quote": "upper limits on the fiducial cross-section times branching ratio as a function of the masses of the VLQ and the spin-0 particle.",
+    "uncertainty": "",
+    "unit": "",
+    "value": "upper limits as a function of VLQ and spin‑0 masses"
+   }
+  ],
+  "read_at": "2026-12-22T04:07:33Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "top quark",
+    "quote": "Each VLQ is assumed to decay into a top quark and an exotic (pseudo)scalar S.",
+    "relation": "decay"
+   }
+  ],
+  "relevance": "Search for pair‑produced vector‑like T quarks decaying to a top quark and a spin‑0 particle; sets limits on fiducial cross‑section × branching ratio."
+ },
+ "3185625": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "|V_cb|",
+    "quote": "The measured value is |V_cb|=4.59^{+0.44}_{-0.48}(stat)^{+0.64}_{-0.76}(syst)×10^{-2}.",
+    "uncertainty": "+0.44-0.48 (stat) +0.64-0.76 (syst)",
+    "unit": "",
+    "value": "4.59"
+   }
+  ],
+  "read_at": "2026-12-22T04:07:33Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "W boson",
+    "quote": "value of |V_cb| is extracted from the branching fraction of the W→cb decay.",
+    "relation": "decay"
+   }
+  ],
+  "relevance": "Measurement of |V_cb| from top‑quark pair events; provides a value for the CKM element."
+ },
+ "3186189": {
+  "claims": [],
+  "read_at": "2026-12-22T04:14:24Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract discusses a sensitivity study for a simultaneous measurement of the top‑quark mass and its decay width using ATLAS data."
+ },
+ "3190846": {
+  "claims": [
+   {
+    "kind": "prediction",
+    "property": "electroweak electric dipole moment operator scale",
+    "quote": "project a 95% CL sensitivity to new-physics scales (the inverse dipole couplings) of 10-15 TeV for the electroweak electric dipoles at the FCC-ee",
+    "uncertainty": "",
+    "unit": "TeV",
+    "value": "10-15 TeV"
+   },
+   {
+    "kind": "prediction",
+    "property": "top chromo-electric dipole moment operator scale",
+    "quote": "of 40 (200) TeV for the top chromo-electric dipole moment at the LHC Run 2 (HL-LHC).",
+    "uncertainty": "",
+    "unit": "TeV",
+    "value": "40 (200) TeV"
+   }
+  ],
+  "read_at": "2026-12-22T04:07:33Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "top quark pair",
+    "quote": "reconstructs the full spin density matrix of top-quark pairs from dilepton angular correlations",
+    "relation": "production"
+   }
+  ],
+  "relevance": "Study of CP‑violating dipole moments of the top quark; projects sensitivity to dipole operators."
+ },
+ "3193628": {
+  "claims": [
+   {
+    "kind": "limit",
+    "property": "FCNC top quark decay branching fractions",
+    "quote": "place the most stringent limits to date on FCNC top quark decay branching fractions via two-quark–two-lepton interactions.",
+    "uncertainty": "",
+    "unit": "",
+    "value": "most stringent limits to date"
+   }
+  ],
+  "read_at": "2026-12-22T04:07:33Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "top quark",
+    "quote": "search for flavor-changing neutral current (FCNC) interactions involving the top quark in production and decay.",
+    "relation": "production"
+   }
+  ],
+  "relevance": "Search for FCNC interactions involving the top quark; sets limits on FCNC decay branching fractions."
+ },
+ "3195047": {
+  "claims": [],
+  "read_at": "2026-12-22T04:20:36Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Describes a method to extract a left/right asymmetry in cos θ for hadronic top decays, but no numerical value for the top‑quark property is given."
+ },
+ "3201418": {
+  "claims": [],
+  "read_at": "2026-12-22T04:14:24Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract describes a feasibility study for measuring the top‑quark mass at FCC‑ee via a threshold scan, but no numerical result is quoted in the abstract."
  },
  "3211267": {
   "claims": [],

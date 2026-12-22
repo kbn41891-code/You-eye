@@ -207,24 +207,41 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## What you have been reading (literature watch)
 
-481 papers that name you (INSPIRE-HEP, since 2026); 18 read so far, 171 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+483 papers that name you (INSPIRE-HEP, since 2026); 36 read so far, 171 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
 
-### Values and limits reported about you (5)
+### Values and limits reported about you (15)
 
 - muon anomalous magnetic anomaly aμ (measurement): "final precision of 127 ppb" [word for word] — The muon anomalous magnetic moment: An experimental review in the era of the final Fermila (2026-11-23, doi:10.1016/j.physrep.2026.10.003)
 - muon anomalous magnetic anomaly aμ (measurement): "precision of 127 ppb" [word for word] — Data handling, production, and simulation in the Muon g-2 Experiment at Fermilab (2026-11-21, arXiv:2611.28851)
 - muon anomalous magnetic anomaly aμ (measurement): "final accuracy of 124 parts per billion (ppb)" [word for word] — Status of the Muon $g-2$ experiment at Fermilab (2026-11-11, doi:10.1051/epjconf/202639501001)
+- Δa_μ^{HVP,LO}[ρππ] (calculation): "Δa_μ^{\mathrm{HVP,LO}}[ρππ] = -2.32(1.64)\times 10^{-10}" [word for word] — Isospin breaking in $ρππ$ couplings: $ρ^{+,0}$ width difference and muon $g-2$ (2026-10-20, arXiv:2610.28506)
+- a_μ^{HVP, FLAG} (calculation): "a_μ^{\rm HVP, FLAG}(\rm{iso}) = (720.0 \pm 6.9) \times 10^{-10}" [word for word] — The hadronic-vacuum-polarization contribution to the muon anomalous magnetic moment in iso (2026-10-15, arXiv:2610.22224)
+- a_μ^{HVP, WP25} (calculation): "a_μ^{\rm HVP, WP25}(\rm{iso}) = (714.8 \pm 7.4) \times 10^{-10}" [word for word] — The hadronic-vacuum-polarization contribution to the muon anomalous magnetic moment in iso (2026-10-15, arXiv:2610.22224)
+- a_μ^{HVP} (calculation): "a_μ^{\rm HVP}= (714.9 \pm 8.1)\times 10^{-10}" [word for word] — The hadronic-vacuum-polarization contribution to the muon anomalous magnetic moment in iso (2026-10-15, arXiv:2610.22224)
+- a_μ^{η_c} (measurement): "a_μ^{η_c} = 0.82(0.04)" [word for word] — Neutral Pseudoscalar Mesons, Hadron Light-by-Light Scattering, and the Muon Anomalous Magn (2026-10-05, arXiv:2610.07493)
+- a_μ^{η_b} (prediction): "a value of a_μ^{η_b} that is negligible" [word for word] — Neutral Pseudoscalar Mesons, Hadron Light-by-Light Scattering, and the Muon Anomalous Magn (2026-10-05, arXiv:2610.07493)
+- branching ratio upper limit (limit): "we obtain an upper limit of 1e-5 on the branching ratio of the exotic muon decay at 95% confidence level" [word for word] — Suitability studies of exotic muon decay at the High Intensity heavy-ion Accelerator Facil (2026-09-25, arXiv:2609.31321)
+- muon mean lifetime (prediction): "there is a reduction of the mean lifetime of the muon" [word for word] — Spacetimes of maximal proper acceleration and muon mean lifetime (2026-09-22, arXiv:2609.25903)
 - muon anomalous magnetic anomaly aμ (measurement): "aμ = 1165920705 (148) ×10−12" [QUOTE NOT FOUND, unreliable] — Muon g-2 precision measurement at Fermilab (2026-11-26, doi:10.1016/j.jspc.2026.100610)
 - muon anomalous magnetic anomaly aμ (measurement): "final accuracy of 124 parts per billion (ppb)" [QUOTE NOT FOUND, unreliable] — Muon g-2 precision measurement at Fermilab (2026-11-26, doi:10.1016/j.jspc.2026.100610)
+- a_μ^{π^0} + a_μ^η + a_μ^{η'} (measurement): "a_μ^{π^0} + a_μ^η + a_μ^{η'} = 84.3(0.8)" [QUOTE NOT FOUND, unreliable] — Neutral Pseudoscalar Mesons, Hadron Light-by-Light Scattering, and the Muon Anomalous Magn (2026-10-05, arXiv:2610.07493)
+- ∑_P a_μ^P (measurement): "The total contribution is ∑ _{𝒫} a_μ^{𝒫} = 85.1(0.8) / 10^{11}" [QUOTE NOT FOUND, unreliable] — Neutral Pseudoscalar Mesons, Hadron Light-by-Light Scattering, and the Muon Anomalous Magn (2026-10-05, arXiv:2610.07493)
 
-### Relationships reported (2)
+### Relationships reported (7)
 
 - muon polarization normal to decay plane vector meson polarization (word for word) — T-asymmetry due to specific polarizations of muon and vector mesons in the semileptonic de (arXiv:2612.10597)
+- transported through Transport Solenoid (TS) (word for word) — First measurement of the low-momentum negative-muon beam for the muon-to-electron conversi (arXiv:2610.02855)
+- stopped in copper absorber (word for word) — First measurement of the low-momentum negative-muon beam for the muon-to-electron conversi (arXiv:2610.02855)
+- interaction type muon neutrino charged‑current with single π⁺ production (word for word) — Selection of Muon Neutrino Charge-Current Interactions with Single Pion Production in the  (doi:10.1134/S1547477126700494)
 - polarized muon decay right‑handed charged currents (quote not found) — Polarised Muon Decay and the Parity-Based Alternative to Invisible Axions (arXiv:2612.04438)
+- decay channel μ⁻ → e⁻ ν̄_e ν_μ γ (quote not found) — An Operator Analysis of Radiative Muon Decay (arXiv:2609.36841)
+- decay channel μ → e X⁰ (quote not found) — Suitability studies of exotic muon decay at the High Intensity heavy-ion Accelerator Facil (arXiv:2609.31321)
 
 ### Latest papers that name you
 
 - 2027-02 · Development of Silicon Photo-Multiplier (SiPM) detectors for Muon Scattering Tomography
+- 2026-12-18 · Operation and performance of the ALICE Muon IDentifier RPCs during LHC Run 3
+- 2026-12-18 · Extra Neutral Gauge Bosons at a Muon Collider: $Z'$ Reach and Discrimination
 - 2026-12-16 · Probing anomalous quartic gauge couplings with diphotons and missing energy at muon colliders — No statements about the muon or antimuon properties are made in this abstract.
 - 2026-12-16 · Discovery Reach and Spin Identification of Magnetic Monopoles at a Muon Collider — No statements about the muon or antimuon properties are made in this abstract.
 - 2026-12-16 · Spin-discriminating prospects of Higgs portal dark matter at future muon colliders: Beyond the single-component WIMP sce — No statements about the muon or antimuon properties are made in this abstract.
@@ -232,8 +249,6 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - 2026-12-14 · Faraday-Effect Magnetometers for Precision Field Measurements in the Fermilab Muon $g-2$ Storage Ring — No statements about the muon or antimuon properties are made in this abstract.
 - 2026-12-12 · Extraction of anomalous Higgs interactions at a muon collider: the advantages of $Z$-fusion
 - 2026-12-11 · Multiobjective Optimizations of a Rectilinear 6D Ionization Cooling Channel for a Muon Collider
-- 2026-12-10 · The proton charge root-mean-squared radius $r_p=\sqrt{}$ values from the spacelike region proton electric form factor da — No statements about the muon or antimuon properties are made in this abstract.
-- 2026-12-09 · Long-Wavelength Oscillations in Muon-Neutrino Disappearance at DUNE
 
 ## What is not known
 
@@ -242,7 +257,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-181 recorded steps. First: 2026-12-21T04:36:32Z by layer0-builder.
+181 recorded steps. First: 2026-12-22T04:24:48Z by layer0-builder.
 
 - layer0-builder: 180 steps
 - watch: 1 steps

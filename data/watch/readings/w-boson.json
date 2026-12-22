@@ -61,6 +61,113 @@
   "relations": [],
   "relevance": "Measures the W boson mass from hadronic decays."
  },
+ "3139370": {
+  "claims": [
+   {
+    "kind": "discussion",
+    "property": "W boson mass shift (Δm_W)",
+    "quote": "The recent measurement of the $W$ boson mass by the CDF II collaboration exhibits a significant tension with the Standard Model (SM) prediction",
+    "uncertainty": "",
+    "unit": "",
+    "value": ""
+   }
+  ],
+  "read_at": "2026-12-22T04:04:46Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Discusses how the W‑boson mass shift affects electroweak fits in the 2HDM."
+ },
+ "3147036": {
+  "claims": [
+   {
+    "kind": "limit",
+    "property": "coupling κ_W (VLQ → Wb)",
+    "quote": "the upper limit on κ_W depends on the VLQ mass and reaches values as low as 0.086 for masses around 1.4 TeV",
+    "uncertainty": "",
+    "unit": "",
+    "value": "0.086"
+   }
+  ],
+  "read_at": "2026-12-22T04:04:46Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "VLQ → W + b",
+    "quote": "decaying into a W boson and a b quark",
+    "relation": "decay"
+   }
+  ],
+  "relevance": "Sets limits on the coupling of a vector‑like quark to the W boson."
+ },
+ "3150856": {
+  "claims": [],
+  "read_at": "2026-12-22T04:04:46Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "t → W + b",
+    "quote": "W‑boson helicity fractions in top‑quark decays",
+    "relation": "decay"
+   }
+  ],
+  "relevance": "Uses W‑boson helicity fractions in top decay to constrain SMEFT operators."
+ },
+ "3163152": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "fiducial cross‑section (W + b‑jets)",
+    "quote": "The combined fiducial cross‑section of W + b‑jets for the electron and muon channels is measured to be 16.6 ± 1.9 pb",
+    "uncertainty": "± 1.9",
+    "unit": "pb",
+    "value": "16.6 ± 1.9"
+   }
+  ],
+  "read_at": "2026-12-22T04:04:46Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "W + b‑jets",
+    "quote": "production cross‑section of a W boson associated with one or two jets, where at least one jet originates from a b‑quark",
+    "relation": "production"
+   }
+  ],
+  "relevance": "Measures the cross‑section for W boson production in association with b‑jets."
+ },
+ "3164549": {
+  "claims": [],
+  "read_at": "2026-12-22T04:04:46Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "B' → t + W",
+    "quote": "decays to a t quark and a W boson",
+    "relation": "decay"
+   },
+   {
+    "other": "single B' quark production in association with t quarks",
+    "quote": "production cross section of single B' quarks produced in association with t quarks",
+    "relation": "production"
+   }
+  ],
+  "relevance": "Provides limits on B' quark production and its coupling to electroweak bosons, including the W boson."
+ },
+ "3181327": {
+  "claims": [
+   {
+    "kind": "limit",
+    "property": "branching fraction (W→3 charged hadrons)",
+    "quote": "An upper limit of $2.4 \times 10^{-7}$ is set at 95\\% confidence level on the branching fraction of the \\PW boson to three charged hadrons",
+    "uncertainty": "",
+    "unit": "",
+    "value": "2.4 × 10^{-7}"
+   }
+  ],
+  "read_at": "2026-12-22T04:04:46Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Sets an upper limit on the branching fraction of W→3 charged hadrons."
+ },
  "3182738": {
   "claims": [],
   "read_at": "2026-12-21T04:19:39Z",
