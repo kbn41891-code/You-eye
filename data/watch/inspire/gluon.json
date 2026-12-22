@@ -1,7 +1,7 @@
 {
- "checked_through": "2026-12-14",
+ "checked_through": "2026-12-15",
  "group": "gluon",
- "last_watch": "2026-12-21T03:59:29Z",
+ "last_watch": "2026-12-22T03:57:02Z",
  "papers": {
   "3097792": {
    "abstract": "We study the spin-orbit correlations (SOCs) of the pion using overlap of light-front wave functions (LFWFs). Going beyond the leading Fock sector, we incorporate one gluon in the wave function. The analytic form of the higher Fock component of the LFWF is constructed by incorporating a perturbative gluon to the pion state. This allows us to explore the role of quark-gluon interactions in the spin-orbit correlation within a model calculation. We investigate the kinetic and canonical spin-orbit correlations of quarks in the pion, which arise from different decompositions of the energy-momentum tensor. We further explore the difference between kinetic and canonical SOC arising from the inclusion of higher Fock sector containing gluon.",
@@ -3847,6 +3847,32 @@
    "first_seen": "2026-12-20",
    "priority": false,
    "title": "Numerical two-loop six-gluon QCD amplitudes"
+  },
+  "3245684": {
+   "abstract": "Numerical simulations have revealed that rotating gluon plasma possesses several remarkable features, such as the increase of the critical deconfinement temperature with rotation, the emergence of an unusual inhomogeneous phase that defies the Tolman-Ehrenfest picture, and the presence of a negative moment of inertia in a finite, but phenomenologically relevant range of temperatures above the deconfinement transition. We show that all these properties are interconnected to each other. We analytically relate the curvature of the deconfining transition in the rotating gluon medium to the discontinuity of the specific moment of inertia and the latent heat at the first order Yang-Mills phase transition and then confirm the validity of our formula numerically. Generalizations of this formula to a crossover transition in QCD and a second-order phase transition are presented. We further interpret the exotic behavior of rotating plasma as a manifestation of an effective negative centrifugal force acting on gluons and quarks in the temperature range where the moment of inertia is negative.",
+   "arxiv": "2612.29608",
+   "collaborations": [],
+   "date": "2026-12-17",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-22",
+   "priority": true,
+   "title": "Relating negative moment of inertia and phase structure of vortical gluon plasma"
+  },
+  "3245869": {
+   "abstract": "We present next-to-leading order electroweak corrections to diphoton production through gluon fusion, $gg \\to γγ$, focusing on the interplay between contributions with massless and massive quark loops. We consider EW corrections with massless internal quarks and QED corrections to amplitudes with a massive top quark loop. Two-loop diagrams with a virtual photon and massless quarks are obtained analytically, while those involving a virtual $W$ or $Z$ boson or a photon with massive quark loops are obtained using polynomial interpolation of a numerical grid. We study the relative importance of contributions obtained through the interference of these two-loop amplitudes with massless and massive one-loop amplitudes in different regions of the diphoton invariant mass $m_{γγ}$.",
+   "arxiv": "2612.30893",
+   "collaborations": [],
+   "date": "2026-12-18",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-22",
+   "priority": false,
+   "title": "Next-to-leading order electroweak corrections to diphoton production in gluon fusion"
   }
  },
  "query_terms": [

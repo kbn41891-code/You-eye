@@ -1,7 +1,7 @@
 {
- "checked_through": "2026-12-14",
+ "checked_through": "2026-12-15",
  "group": "photon",
- "last_watch": "2026-12-21T03:59:27Z",
+ "last_watch": "2026-12-22T03:57:00Z",
  "papers": {
   "3096953": {
    "abstract": "We present a Fisher-information (FI) framework for photon-efficient fluorescence lifetime imaging microscopy (FLIM) that treats temporal sampling as a controllable design variable under a fixed photon (dose) budget. Starting from a Poisson photon-counting model for bi-exponential fluorescence decays convolved with a finite instrument response function (IRF) and including additive background, we derive FI for both time-binned TCSPC histograms and programmable time-gated acquisitions. To ensure robustness when nuisance parameters such as IRF width, temporal offset, and background level are uncertain, we compute an effective FI using a Schur-complement marginalization and select hardware-feasible temporal designs by maximizing D-optimal criteria over candidate libraries. Across instrument-agnostic simulations spanning IRF broadening and increasing background fractions, FI-driven temporal designs consistently improve photon efficiency relative to uniform sampling, while nuisance-aware planning yields more stable gains under mismatch than naive optimization. Monte Carlo studies with maximum-likelihood estimation confirm that higher effective FI translates into reduced estimator variance and improved parametric map quality at fixed photon budgets. Finally, we map the same FI core to two practical deployment pathways: adaptive re-binning for TCSPC FLIM and adaptive gate placement/width selection for time-gated FLIM, enabling information-theoretic acquisition without hardware modification.",
@@ -16871,6 +16871,97 @@
    "first_seen": "2026-12-20",
    "priority": false,
    "title": "Photon transverse momentum and interference in exclusive $J/ψ$ and $ϕ$ photoproduction in ultra-peripheral collisions with the Sartre event generator"
+  },
+  "3245695": {
+   "abstract": "We consider a non-extremal dilatonic dyonic black hole carrying electric and magnetic charges, $Q_1$ and $Q_2$, within a four-dimensional gravitational model containing one scalar field and one Abelian two-form. The dilaton coupling constant satisfies $λ^2 = \\frac{3}{2}$, and the solution is associated with the $A_2$ Toda chain. Circular null geodesics are described by a fifth-degree polynomial master equation for the photon-sphere radial coordinate $R_0$. Previous studies established the existence and uniqueness of its solution outside the event horizon, $R_0 > 2 μ$, and the instability of the corresponding photon orbits. Here we derive expressions for the orbital angular frequency, the Lyapunov exponent, and the eikonal quasinormal mode frequencies of a neutral massless test scalar field. All these quantities are expressed in terms of the unique root $x_0 = R_0/(2μ)$ of the master equation satisfying $x_0 > 1$. The Schwarzschild and Reissner-Nordström limits are recovered, and numerical examples are presented.",
+   "arxiv": "2612.29663",
+   "collaborations": [],
+   "date": "2026-12-17",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-22",
+   "priority": false,
+   "title": "Photon sphere and eikonal quasinormal modes for non-extremal dyonic $A_2$ Toda black hole"
+  },
+  "3245702": {
+   "abstract": "We analyze the momentum-space decomposition of a refracted photon state at a planar dielectric interface. Because the interface is translationally invariant along its tangent direction, the tangential wave vector k_x is a conserved quantum number; in the momentum representation this is the continuity k_{i,x} = k_{t,x}. Writing the refracted momentum as a linear combination of the incident and reflected momenta, P_t = alpha P_i + beta P_r + gamma e_V, we show that the refractive index can be expressed as the momentum ratio n = P_t / (alpha P_i + beta P_r). This is a definition in momentum space; only in the special case alpha = 1, beta = -1, gamma = 0, together with the energy balance P_t v = P_i c - P_r c, does it reduce to n = c/v. The sign of alpha beta fixes the coherence branch: alpha beta > 0 is the sum-weighted branch with |n| <= 1, while alpha beta < 0 is the difference-weighted branch with |n| >= 1, the latter corresponding to propagation from a less dense to a denser medium. The n < 1 branch requires momentum exchange with the medium, described by a momentum-deficit vector P_a = P_i - P_r - P_t, which we connect to a microscopic photon-particle exchange model with hbar k and potential steps V_1, V_2. Treating the medium particles as fermions, we derive a Fermi-Dirac statistical expression for the temperature-dependent refractive index n(T) and its low-temperature Sommerfeld expansion. Because the band dispersion and the particle-photon interaction are not specified, no precise n(T) is predicted; the framework gives the sign dn/dT > 0 under the parabolic approximation, consistent with near-infrared data on Si and Ge, with the estimated ordering Ge > Si consistent with measured values. The negative-index branch appears as a sign choice within the same alpha beta < 0 branch and requires epsilon < 0, mu < 0 for physical realization.",
+   "arxiv": "2612.29921",
+   "collaborations": [],
+   "date": "2026-12-18",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-22",
+   "priority": false,
+   "title": "Momentum-space decomposition of a refracted photon state and its Fermi-Dirac statistical constraints"
+  },
+  "3245704": {
+   "abstract": "We present a non-extreme dyonic-like dilatonic charged black hole solution in a 4D gravitational model featuring $n > 1$ scalar and two Abelian vector fields, coupled via exponential terms involving two dilatonic coupling vectors. The solution is characterized by a dimensionless parameter $a$ ($0 < a < 2$), a function of these coupling vectors. The paper analyzes null and timelike circular geodesics, crucial for astrophysics, and eikonal approximation quasinormal modes of test fields. We report the black hole shadow angle and critical impact parameter, and consider a generalization to $n = +\\infty$.",
+   "arxiv": "2612.29632",
+   "collaborations": [],
+   "date": "2026-12-17",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-22",
+   "priority": false,
+   "title": "Photon sphere and shadow for a dyon-like black hole"
+  },
+  "3245773": {
+   "abstract": "In this paper, based on the spacetime metric deformation induced by the generalized uncertainty principle (GUP), we investigate the thermodynamic topology, photon sphere and shadow of a deformed Schwarzschild black hole, and employ Duan's topological current method to explore the influence of the GUP correction parameter on the topology of the photon sphere. Our results show that, compared with the standard Schwarzschild black hole, the event horizon location and ADM mass of the deformed black hole remain unchanged, whereas both the photon sphere radius and the black hole shadow size decrease monotonically with the increase of the GUP correction parameter, exhibiting a distinct quantum-gravitational optical shift. Further analysis reveals that within this GUP-corrected framework, the total topological charges of both the deformed Schwarzschild black hole and its photon sphere remain $W=-1$, with no topological phase transition occurring. This indicates that the topological properties in both the thermodynamic phase space and the optical structure of black holes exhibit remarkable stability against quantum gravity corrections. Finally, by comparing with the Event Horizon Telescope (EHT) observational data of the Galactic Center black hole Sgr A*, this study establishes new observational constraints bounds for the GUP parameter. This work provides a theoretical foundation and an observational pathway for testing quantum gravity effects in strong gravitational field regimes.",
+   "arxiv": "2612.30222",
+   "collaborations": [],
+   "date": "2026-12-18",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-22",
+   "priority": false,
+   "title": "Thermodynamic Topology, Photon Spheres and Shadows of Schwarzschild Black Holes from a Generalized Uncertainty Principle"
+  },
+  "3245834": {
+   "abstract": "We calculate the finite momentum-dependent part of the photon polarization operator in scalar quantum electrodynamics (scalar QED) with different maximal velocities for photons and scalars. We sum one-particle irreducible diagrams into the modified photon propagator and determine the physical photon dispersion relation as the location of its pole. We show that the photon dispersion relation, as well as its group velocity, acquires one-loop momentum-dependent radiative correction, which exhibits a negative quartic momentum dependence in limit of small Lorentz violation. We constrain the Lorentz-violating parameters for charged pions and for heavy and light millicharged scalars appearing in new-physics models.",
+   "arxiv": "2612.30805",
+   "collaborations": [],
+   "date": "2026-12-18",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-22",
+   "priority": false,
+   "title": "One-loop corrections to photon velocity in scalar LIV QED"
+  },
+  "3245850": {
+   "abstract": "Axion-like particles (ALPs) are light pseudoscalars predicted in Standard Model extensions, among which photophobic ALPs with a vanishing tree-level diphoton coupling form a key benchmark. Even in this photophobic limit, single-photon channels remain sensitive through the gauge-invariant $aZγ$ vertex and initial-state quark radiation. We study the High-Luminosity LHC (HL-LHC) sensitivity to independent gluonic ($C_{GG}$) and electroweak ($C_{WW}$) couplings in $pp\\to aγj$ with $a\\to gg$. Combining boosted and resolved hadronic spectra with both production modes and their interference, we compare conventional readout ($p_T^γ>120$ GeV) and data scouting ($p_T^γ>50$ GeV) across $M_Z$. At $15-50$ GeV, the HL-LHC independently probes $|C_{GG}|$ alongside tight LEP bounds on $|C_{WW}|$; near the $Z$-decay endpoint ($65-75$ GeV), conventional readout outperforms scouting in $|C_{WW}|$; and above $M_Z$ ($100-150$ GeV), scouting gives tighter $|C_{GG}|$ bounds that remain robust under background systematics. The optimal selection depends on both ALP mass and target interaction, while competing $a\\to Zγ$ decays above $M_Z$ saturate the digluon rate at large $|C_{WW}/C_{GG}|$ and set the boundary with direct $Zγ$ searches. We further analyze photon--resonance kinematics below $M_Z$ to separate gluonic and electroweak production origins and quantify the resulting coupling-extraction bias. These results highlight photon-tagged hadronic resonance searches as a mass-resolved probe of gluon-induced photophobic ALPs across $M_Z$, and clarify where hadron-collider scouting, lepton-collider $Z$ decays, and electroweak $Zγ$ searches each provide the leading sensitivity.",
+   "arxiv": "2612.30804",
+   "collaborations": [],
+   "date": "2026-12-18",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-22",
+   "priority": true,
+   "title": "Probing Photophobic Axion-Like Particles via Associated Photon-Jet Production and Digluon Decays at the High-Luminosity LHC"
+  },
+  "3245938": {
+   "abstract": "We trace the fine chaotic structure in thin-disk images of rotating boson stars (RBSs) to distinct branches of unstable fundamental photon orbits (FPOs). For one of the more compact configurations in our sample, we identify several FPO families using an equatorial Poincaré return map. On the observer's screen, rays approaching one unstable branch trace the outer boundary of the chaotic region and the boundaries of internal chaotic islands. Because this branch connects to an unstable equatorial light ring, these chaotic structures arise only in configurations with equatorial light rings. Other unstable FPOs map to the interior of the chaotic region, where some coincide with local peaks in the equatorial crossing count and others mark internal band edges. From the orbital instability and its mapping to the screen, we derive a semianalytic estimate for the width over which rays make more than $N_\\ast$ equatorial crossings near an FPO, finding that this width decreases exponentially with $N_\\ast$. For images scaled to M87*, a $20\\,μ\\mathrm{as}$ Gaussian beam smooths out the fine structure, leaving brighter centers in the RBS images than in their spin-matched Kerr counterparts.",
+   "arxiv": "2612.31049",
+   "collaborations": [],
+   "date": "2026-12-18",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-22",
+   "priority": false,
+   "title": "Tracing chaotic lensing in rotating boson star images with fundamental photon orbits"
   }
  },
  "query_terms": [

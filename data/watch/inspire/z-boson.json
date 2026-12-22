@@ -1,7 +1,7 @@
 {
- "checked_through": "2026-12-14",
+ "checked_through": "2026-12-15",
  "group": "z-boson",
- "last_watch": "2026-12-21T03:59:32Z",
+ "last_watch": "2026-12-22T03:57:05Z",
  "papers": {
   "3100284": {
    "abstract": "A search is conducted for standard model Higgs bosons with large transverse momentum (pT) decaying to bottom quark pairs and produced in association with a hadronically decaying W or Z boson at the LHC. The result is based on a dataset of proton-proton collisions at a center-of-mass energy of 13 TeVcollected with the CMS detector in 2016–2018, corresponding to an integrated luminosity of 138<math altimg=\"si16.svg\"><mrow><mspace width=\"0.16em\"/><msup><mtext>fb</mtext><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>. Boosted Higgs, W, and Z boson decays are reconstructed using large-radius jets with pT > 450 GeV and identified with heavy-flavor classifiers based on a graph convolutional neural network. The observed signal strength relative to the standard model expectation is <math altimg=\"si17.svg\"><mrow><mi>μ</mi><mo linebreak=\"goodbreak\">=</mo><mn>0</mn><mo>.</mo><msubsup><mn>72</mn><mrow><mo>−</mo><mn>0.71</mn></mrow><mrow><mo>+</mo><mn>0.75</mn></mrow></msubsup></mrow></math> including statistical and systematic uncertainties.",

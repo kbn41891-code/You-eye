@@ -1,7 +1,7 @@
 {
- "checked_through": "2026-12-14",
+ "checked_through": "2026-12-15",
  "group": "muon",
- "last_watch": "2026-12-21T03:59:20Z",
+ "last_watch": "2026-12-22T03:56:52Z",
  "papers": {
   "3083335": {
    "abstract": "The international particle physics community, among various options for developing future high-energy particle colliders and exploring fundamental interactions, considers Muon Colliders (MC) as a significant opportunity to achieve high discovery potential and integrated luminosity compatible with a compact and cost-effective accelerator machine. An international muon collider collaboration (IMCC) has recently been established, following the recommendations of the European Strategy for Particle Physics (ESPP), to develop a conceptual design for a Muon Collider with a 10 TeV center-of-mass energy. From the analysis of the collider's various magnetic components, large stored energies for the capture and cooling solenoids, very high magnetic fields up to 40 T for the final cooling solenoids, and large bore (up to 140 mm) and high-field combined function magnets for the accelerator and collider rings are required. High-temperature superconductors (HTS) enable the technology to address these challenges and achieve the required collider performances. Given the peculiar accelerator stages of the muon collider, most superconducting magnets are required to operate in steady-state mode, with normal-conducting dipoles handling rapid acceleration and fast field variations, allowing the use of HTS-coated conductors to enhance magnet performance compared to low-temperature superconductors (LTS) technology. This aspect is also fundamental in advancing the energy efficiency and sustainability goals of next-generation accelerator facilities for high-energy physics. By enabling magnet operation at temperatures above liquid helium, HTS offer the potential to significantly reduce the energy consumption of entire accelerator complexes. This energy-saving capability must be increasingly prioritized in magnet design strategies with different impacts on the collider performance, cost, and feasibility. In this paper, we elaborate on the above aspects, discussing the technological challenges for the 10 TeV muon collider configuration and how HTS will make them viable and efficient to pave the way to new compact and high-performance particle collider machines capable of overcoming the current energy frontier.",
@@ -6405,6 +6405,34 @@
    "first_seen": "2026-12-20",
    "priority": false,
    "title": "A compact electron accelerator for muon production"
+  },
+  "3245838": {
+   "abstract": "ALICE (A Large Ion Collider Experiment) is a multi-purpose detector installed at the CERN Large Hadron Collider (LHC). Its main goal is the characterization of the quark-gluon plasma (QGP) in ultra-relativistic heavy-ion collisions. The QGP is a state of nuclear matter where quarks and gluons are not confined into hadrons. In the forward rapidity region (2.5 < y < 4) ALICE is equipped with a muon spectrometer (MS), allowing the study of the muonic decays of quarkonia (bound states of c$\\bar{\\mathrm{c}}$ and b$\\bar{\\mathrm{b}}$ quarks) and open heavy-flavor particles, both key probes to investigate QGP. During the LHC Run 1 and Run 2, event selection in the MS was based on a hardware trigger provided by a set of 72 Resistive Plate Chambers (RPCs) operated in maxi-avalanche mode and referred to as Muon Trigger (MTR). Following a successful upgrade during the LHC Long Shutdown 2 (2019-2022), ALICE is now taking data in continuous readout mode without a hardware trigger and the Muon Trigger has evolved into a Muon Identifier (MID). To cope with increased luminosities, prevent aging and enable triggerless readout mode, two major upgrades were carried out. The front-end electronics now include a pre-amplification stage, allowing low-gain (avalanche) operation with lower threshold and high voltage, while the back-end electronics were adapted for continuous readout. These upgrades allow the detector to operate safely and without dead time at a hadronic interaction rate of 50 kHz in Pb-Pb collisions, an increase by more than a factor 5 with respect to Run 2. A summary of the MID operation during the whole LHC Run 3 will be presented in the contribution. This includes an overview of the RPC performance in terms of efficiency, dark current, dark counting rate and data quality, as well as a report on the charge integrated during Run 3 and a comparison with the Run 1 and Run 2 trends.",
+   "arxiv": "2612.30740",
+   "collaborations": [
+    "ALICE"
+   ],
+   "date": "2026-12-18",
+   "document_type": [
+    "conference paper"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-22",
+   "priority": false,
+   "title": "Operation and performance of the ALICE Muon IDentifier RPCs during LHC Run 3"
+  },
+  "3245867": {
+   "abstract": "New physics extensions of the Standard Model gauge group generally predict additional gauge bosons. In this work, we probe a large set of such models with extra neutral gauge bosons ($Z'$) at a future multi-TeV muon collider. Cross sections for fermion-antifermion pair production along with chiral and angular asymmetries are sensitive to off-shell contributions of $Z'$ bosons with masses well beyond the collision energy. We account for systematic uncertainties from detector projections and show that hadronic final states complement the information from previous leptonic studies. Combining hadronic and leptonic final states considerably extends the mass reach beyond existing bounds and projections for the high-luminosity LHC. We find that a 10 TeV muon collider could probe $Z'$ masses up to 120 TeV. Furthermore, for all considered BSM models with a $Z'$ mass that is discoverable, all of the alternative BSM hypotheses remain distinguishable from it at the 95% confidence level.",
+   "arxiv": "2612.31015",
+   "collaborations": [],
+   "date": "2026-12-18",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-22",
+   "priority": false,
+   "title": "Extra Neutral Gauge Bosons at a Muon Collider: $Z'$ Reach and Discrimination"
   }
  },
  "query_terms": [

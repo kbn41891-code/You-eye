@@ -1,7 +1,7 @@
 {
- "checked_through": "2026-12-14",
+ "checked_through": "2026-12-15",
  "group": "electron",
- "last_watch": "2026-12-21T03:59:17Z",
+ "last_watch": "2026-12-22T03:56:49Z",
  "papers": {
   "3069046": {
    "abstract": "A new electron cooler for the Antiproton Decelerator (AD) ring at CERN is under construction and will be installed in the next long shutdown (2026-2028) to replace the existing 40-year-old device. This paper presents the design of the new electron cooler’s normal conducting magnet system comprising three straight solenoid sections joined by two toroidal field sections. Compared to the existing electron cooler magnet system, the new magnet system gives a factor five improvement of cooling region field quality. The field correction scheme used to achieve this improvement will be discussed in detail. The upgrade has the potential to reduce the length of the electron cooling plateaus in the AD cycle and thereby increase the number of antiprotons available to CERN’s rich antimatter physics program.",
@@ -12437,6 +12437,19 @@
    "priority": true,
    "title": "Polarization-controlled transverse electron scattering in optical near fields"
   },
+  "3244680": {
+   "abstract": "We present the open design and implementation of an X-/Q-band pulse EPR/ENDOR/DNP spectrometer based on arbitrary waveform generators (AWGs) for both microwave (MW) and radiofrequency (RF) pulse generation. The dual-AWG architecture enables optimal control of electron and nuclear spins through shaped pulses in arbitrary pulse sequences, method development and state-of-the-art pulse electron paramagnetic resonance (EPR), electron-nuclear double resonance (ENDOR) and dynamic nuclear polarization (DNP) experiments. MW frequency up and downconversion is achieved through sequential single-sideband mixing, from pulse generation and detection at an intermediate-frequency (IF) stage to X band (8.8 - 10.4 GHz) and subsequently to Q band (32.6 - 35.0 GHz). The filtering scheme ensures high signal fidelity (> 50 dB dynamic range) and sensitivity while maintaining >1 GHz instantaneous bandwidth, sufficient for broadband pulse generation and echo detection. Spectrometer performance is characterized through MW frequency-response measurements, spurious-signal analysis, and sensitivity benchmarking against other pulse EPR instruments. The MATLAB-based control software enables automated 2D hyperfine sub-level correlation (HYSCORE) experiments, from initial echo search to HYSCORE acquisition, including automated $τ$ value selection based on 3-pulse electron spin echo envelope modulation (ESEEM) analysis. The non-blocking asynchronous acquisition architecture enables broadband transient detection over time windows of up to 50 $μ$s without data-transfer bottlenecks for single shots down to sub-millisecond repetition times, facilitating efficient echo-train acquisition with up to circa threefold sensitivity enhancement. These demanding experiments are used to study current limitations, as well as to highlight pathways for further performance improvements within this modern spectrometer architecture.",
+   "arxiv": "2612.27551",
+   "collaborations": [],
+   "date": "2026-12-16",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-22",
+   "priority": true,
+   "title": "A pulsed electron paramagnetic resonance and dynamic nuclear polarization spectrometer with shaped microwave and radiofrequency pulses"
+  },
   "3244713": {
    "abstract": "How does the shape of a hollow cone influence where an electron is most likely to be found? We study an electron moving on a cone with its tip removed, first with two open rims and then with both ends closed by spherical caps. We compare two descriptions of its motion. One determines the motion from distances measured along the surface. The other also accounts for the attraction that arises when a thin material layer confines the electron to a curved surface. In the first description, the electron spreads uniformly over the closed surface in its lowest energy state. In the second, it concentrates near the narrow end as that end approaches a sharp tip. A magnetic field along the cone axis can reinforce or reverse this tendency. Over the same range of fields, the electron concentrates more strongly near the narrow end of a sharply tapered cone, while on a more gently tapered cone it changes its angular motion and shifts toward the wider region. The thickness of the layer limits how far these predictions can be extended toward a perfectly sharp tip.",
    "arxiv": "2612.29178",
@@ -12462,6 +12475,32 @@
    "first_seen": "2026-12-20",
    "priority": false,
    "title": "Generation and transport of electron-positron beams using flying-focus pulses with orbital angular momentum"
+  },
+  "3245760": {
+   "abstract": "An axion-like particle that escapes the detector can carry information about its electroweak interactions through the visible particles produced in association with it. We investigate this possibility in $e^+e^-\\to e^+e^-a$ at the Future Circular electron-positron Collider with $\\sqrt{s}=240\\,\\mathrm{GeV}$ by testing the photophobic benchmark ($C_{BB}=-C_{WW}$) against the photophilic reference ($C_{BB}=C_{WW}$). Although both share the same pseudoscalar Lorentz structure, the absence of tree-level two-photon fusion in the photophobic case alters the angular and transverse-momentum distributions of the accompanying electrons. A three-class multivariate analysis combines these observables, following physics preselection cuts against $e^+e^-γ$, $Z$-pole, $W^+W^-$, high-recoil $ν\\barν$, and $τ^+τ^-$ backgrounds, to isolate the photophobic signal from photophilic ALP and Standard Model backgrounds. With the ALP samples normalized to equal production rates, the conditional area under the receiver operating characteristic curve between the two ALP classes reaches $0.722$. For a photophobic signal and an integrated luminosity of $10.8\\,\\mathrm{ab}^{-1}$, the binned likelihood-ratio test yields a median expected exclusion of the photophilic hypothesis at the $95\\%$ confidence level up to a sampled mass of $m_a\\simeq 0.361\\,\\mathrm{GeV}$, probing photophobic couplings down to $Λ_P^{-1}\\simeq 1.48\\times10^{-4}\\,\\mathrm{GeV}^{-1}$ at $m_a\\simeq 1\\,\\mathrm{MeV}$. The accompanying electron kinematics thus provide a direct probe of the ALP electroweak coupling structure even when the ALP decays invisibly.",
+   "arxiv": "2612.30029",
+   "collaborations": [],
+   "date": "2026-12-18",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-22",
+   "priority": false,
+   "title": "Discriminating photophobic axion-like particles through electron kinematics at FCC-ee"
+  },
+  "3245892": {
+   "abstract": "Can the double-slit interference of one electron wavepacket be imaged in a single exposure? A single electron wavepacket propagating through both slits produces interference in the conserved Dirac current, and the spatial modulation survives integration over the full electron passage. In the wave-entity picture, this is a spatial structure of the electron itself. We propose to test whether it is retained in energy deposition through phase-controlled cathodoluminescence imaging. Localized impacts and spatially distributed deposition can give the same accumulated image but different spatial records within one exposure. For $30\\,\\mathrm{keV}$ electrons, the distributed-deposition benchmark predicts two-fringe resolution rates of 12.9% and 18.0% per single-electron input at relative slit phases $0$ and $π$, respectively. At 30 gates/s and a mean incident occupancy of 0.003, acquiring 250 expected two-fringe-resolved exposures at each phase requires 10.3 hours of live acquisition, excluding calibration. A complementary no-slit test examines whether the deposition extent follows the prepared wavepacket width.",
+   "arxiv": "2612.30949",
+   "collaborations": [],
+   "date": "2026-12-18",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-22",
+   "priority": false,
+   "title": "Electron Double-Slit Interference in a Single Transit"
   }
  },
  "query_terms": [

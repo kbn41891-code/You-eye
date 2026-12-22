@@ -1,7 +1,7 @@
 {
- "checked_through": "2026-12-14",
+ "checked_through": "2026-12-15",
  "group": "higgs-boson",
- "last_watch": "2026-12-21T03:59:33Z",
+ "last_watch": "2026-12-22T03:57:06Z",
  "papers": {
   "3096797": {
    "abstract": "",
@@ -3141,6 +3141,19 @@
    "first_seen": "2026-12-20",
    "priority": true,
    "title": "Mixed QCD and electroweak corrections to Higgs boson decay to massive bottom quarks"
+  },
+  "3245871": {
+   "abstract": "We investigate Higgs-boson production in association with a heavy-quark pair, focusing on the role of sub-leading power corrections in the quark mass. We isolate these contributions numerically in a gauge-invariant and fully differential manner up to third order in the strong coupling by subtracting the quasi-collinear logarithmic terms from the massive-scheme calculation. We validate the procedure through a scan over small quark masses, which also allows us to extract the finite massless contribution. Building on this separation, we construct a General-Mass Variable Flavour Number Scheme (GMVFNS) for $b\\bar b H$ production by supplementing the five-flavour-scheme prediction with the isolated power corrections. This provides a fully differential matching of flavour schemes for $b\\bar b H$ production within a GMVFNS at fixed-order accuracy in QCD. We study the impact of power corrections on the Higgs-boson rapidity and transverse momentum distributions, and on the total inclusive cross-section at third order in the strong coupling. We also assess the impact of power corrections on $b$-jet related observables, as well as on similar observables in $c\\bar c H$ production.",
+   "arxiv": "2612.30882",
+   "collaborations": [],
+   "date": "2026-12-18",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-22",
+   "priority": true,
+   "title": "Anatomy of quark-mass power corrections in associated Higgs-boson production with heavy flavours"
   }
  },
  "query_terms": [
