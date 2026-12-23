@@ -1,4 +1,36 @@
 {
+ "3200158": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "signal strength μ",
+    "quote": "μ = 1.10^{+0.52}_{-0.61}",
+    "uncertainty": "+0.52 -0.61",
+    "unit": "",
+    "value": "1.10"
+   }
+  ],
+  "read_at": "2026-12-23T04:02:38Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Observed signal strength for H→Zγ decay"
+ },
+ "3202079": {
+  "claims": [
+   {
+    "kind": "prediction",
+    "property": "production cross section",
+    "quote": "H→b\\bar{b} production cross section can be measured with statistical precisions of 0.18%",
+    "uncertainty": "",
+    "unit": "statistical precision",
+    "value": "0.18%"
+   }
+  ],
+  "read_at": "2026-12-23T04:02:38Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Projected precisions for Higgs measurements at a 10 TeV muon collider"
+ },
  "3202229": {
   "claims": [
    {
@@ -14,6 +46,36 @@
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "Measures the Higgs self‑coupling modifier κλ in the off‑shell H→ZZ*→4ℓ channel."
+ },
+ "3202901": {
+  "claims": [],
+  "read_at": "2026-12-23T04:02:38Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Upper limits on product of production cross section and branching fraction for H→aa→μμττ"
+ },
+ "3204991": {
+  "claims": [
+   {
+    "kind": "limit",
+    "property": "width",
+    "quote": "Γ_H < 307 (258) MeV",
+    "uncertainty": "",
+    "unit": "MeV",
+    "value": "307"
+   }
+  ],
+  "read_at": "2026-12-23T04:02:38Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Upper limit on Higgs total width"
+ },
+ "3205210": {
+  "claims": [],
+  "read_at": "2026-12-23T04:02:38Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Limits on Higgs branching ratio to dark photons, no numerical value given"
  },
  "3206029": {
   "claims": [],
@@ -65,6 +127,13 @@
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "The abstract discusses Higgs boson compositeness effects but does not give any numerical property of the Higgs itself."
+ },
+ "3211693": {
+  "claims": [],
+  "read_at": "2026-12-23T04:02:38Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Review of Higgs couplings and self‑interactions, no numerical values for the Higgs itself"
  },
  "3213962": {
   "claims": [

@@ -1,4 +1,82 @@
 {
+ "3222332": {
+  "claims": [],
+  "read_at": "2026-12-23T04:01:16Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "ordinary photon",
+    "quote": "convert into ordinary photons",
+    "relation": "conversion"
+   }
+  ],
+  "relevance": "Searches for dark photon dark matter via conversion into ordinary photons at a metal plate."
+ },
+ "3222838": {
+  "claims": [],
+  "read_at": "2026-12-23T04:01:16Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "strong magnetic field",
+    "quote": "photon dispersion in the presence of a strong external magnetic field",
+    "relation": "propagation"
+   }
+  ],
+  "relevance": "Studies photon dispersion and phase velocity in strong magnetic fields."
+ },
+ "3223403": {
+  "claims": [],
+  "read_at": "2026-12-23T04:01:16Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "two isolated photons",
+    "quote": "two isolated photons",
+    "relation": "production"
+   }
+  ],
+  "relevance": "Measures production cross‑sections of isolated photon pairs in proton‑proton collisions."
+ },
+ "3224014": {
+  "claims": [],
+  "read_at": "2026-12-23T04:01:16Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "ordinary photon",
+    "quote": "convert to ordinary photons",
+    "relation": "conversion"
+   }
+  ],
+  "relevance": "Investigates conversion of dark photons into ordinary photons on a metallic surface."
+ },
+ "3226573": {
+  "claims": [],
+  "read_at": "2026-12-23T04:01:16Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "axion-like particle (ALP)",
+    "quote": "photon-ALP conversion",
+    "relation": "photon–ALP conversion"
+   }
+  ],
+  "relevance": "Discusses photon survival probability and photon–ALP conversion in astrophysical magnetic fields."
+ },
+ "3226694": {
+  "claims": [],
+  "read_at": "2026-12-23T04:01:16Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "ordinary photon",
+    "quote": "converts into photons",
+    "relation": "conversion"
+   }
+  ],
+  "relevance": "Describes conversion of dark photons into ordinary photons at a metal surface."
+ },
  "3227749": {
   "claims": [],
   "read_at": "2026-12-22T04:24:03Z",

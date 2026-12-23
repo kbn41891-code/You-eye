@@ -20,6 +20,118 @@
   "relations": [],
   "relevance": "The paper sets limits on the signal strength of tH production but does not quote any numerical property of the top quark."
  },
+ "3138841": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "branching ratio of t → bH⁺ with H⁺ mass 80–150 GeV",
+    "quote": "the branching ratio of the top quark decaying into a charged Higgs boson with mass in the range 80–150 GeV and a bottom quark reaches 0.97",
+    "uncertainty": "",
+    "unit": "",
+    "value": "0.97"
+   }
+  ],
+  "read_at": "2026-12-23T04:03:20Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "charged Higgs boson H⁺",
+    "quote": "top quark decay process into a charged Higgs boson (t → bH⁺)",
+    "relation": "decay"
+   }
+  ],
+  "relevance": "The abstract reports a branching ratio for the top‑quark decay t → bH⁺ in a laser field."
+ },
+ "3142277": {
+  "claims": [],
+  "read_at": "2026-12-23T04:03:20Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "three top quarks",
+    "quote": "standard model production of three top quarks",
+    "relation": "production"
+   }
+  ],
+  "relevance": "The abstract sets an upper limit on the cross section for three‑top production but does not give any numerical property of the top quark itself."
+ },
+ "3144374": {
+  "claims": [],
+  "read_at": "2026-12-23T04:03:20Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "heavy resonance → top quark + scalar boson",
+    "quote": "a new heavy resonance decaying to a top quark and a neutral scalar boson",
+    "relation": "decay"
+   },
+   {
+    "other": "vector‑like top quark T′",
+    "quote": "The single production of a vector-like top quark, T′, is used as a benchmark model for the signal process",
+    "relation": "production"
+   }
+  ],
+  "relevance": "The abstract discusses a search for a heavy resonance decaying to a top quark and a scalar boson, but gives no numerical property of the top quark."
+ },
+ "3145470": {
+  "claims": [],
+  "read_at": "2026-12-23T04:03:20Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "four top quark events",
+    "quote": "four top quark production in the 2 lepton channel",
+    "relation": "production"
+   }
+  ],
+  "relevance": "The abstract sets limits on BSM resonances in four‑top production but does not provide any numerical property of the top quark itself."
+ },
+ "3145858": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "decay width of t → (b̄c)[^1S0] + c + c + s̄",
+    "quote": "the decay widths for ... (b̄c)[^1S0] ... are 0.2251 MeV",
+    "uncertainty": "",
+    "unit": "MeV",
+    "value": "0.2251"
+   },
+   {
+    "kind": "measurement",
+    "property": "decay width of t → (b̄c)[^3S1] + c + c + s̄",
+    "quote": "the decay widths for ... (b̄c)[^3S1] ... are 0.3099 MeV",
+    "uncertainty": "",
+    "unit": "MeV",
+    "value": "0.3099"
+   },
+   {
+    "kind": "measurement",
+    "property": "decay width of t → (c̄c)[^1S0] + b + c + s̄",
+    "quote": "the decay widths for ... (c̄c)[^1S0] ... are 0.0537 MeV",
+    "uncertainty": "",
+    "unit": "MeV",
+    "value": "0.0537"
+   },
+   {
+    "kind": "measurement",
+    "property": "decay width of t → (c̄c)[^3S1] + b + c + s̄",
+    "quote": "the decay widths for ... (c̄c)[^3S1] ... are 0.0555 MeV",
+    "uncertainty": "",
+    "unit": "MeV",
+    "value": "0.0555"
+   }
+  ],
+  "read_at": "2026-12-23T04:03:20Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "doubly heavy quarkonium states (b̄c, c̄c)",
+    "quote": "production of doubly heavy quarkonium, (b̄c) or (c̄c), via top-quark decays",
+    "relation": "decay"
+   }
+  ],
+  "relevance": "The abstract reports decay widths for top-quark–mediated production of doubly heavy quarkonium states."
+ },
  "3148536": {
   "claims": [],
   "read_at": "2026-12-22T04:20:36Z",
@@ -42,6 +154,24 @@
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "Reports the inclusive top‑quark pair production cross‑section in PbPb collisions."
+ },
+ "3153077": {
+  "claims": [],
+  "read_at": "2026-12-23T04:03:20Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "PbPb collisions",
+    "quote": "top quark production in heavy ion collisions provides an avenue to investigate nuclear parton distribution functions",
+    "relation": "production"
+   },
+   {
+    "other": "W boson and b quark pair",
+    "quote": "the top predominantly decays into a W boson and b quark pair",
+    "relation": "decay"
+   }
+  ],
+  "relevance": "The abstract discusses top quark production in PbPb collisions and its decay to Wb, but does not give any numerical property of the top quark itself."
  },
  "3157006": {
   "claims": [],
@@ -290,6 +420,75 @@
   "relations": [],
   "relevance": "The abstract describes a feasibility study for measuring the top‑quark mass at FCC‑ee via a threshold scan, but no numerical result is quoted in the abstract."
  },
+ "3202521": {
+  "claims": [],
+  "read_at": "2026-12-23T03:57:09Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "pseudoscalar A",
+    "quote": "CP‑odd type‑II two‑Higgs‑doublet‑model pseudoscalar A with a spin‑1 leptophobic topcolor Z′",
+    "relation": "decay"
+   },
+   {
+    "other": "vector Z′",
+    "quote": "CP‑odd type‑II two‑Higgs‑doublet‑model pseudoscalar A with a spin‑1 leptophobic topcolor Z′",
+    "relation": "decay"
+   }
+  ],
+  "relevance": "Studies spin‑correlation differences between a pseudoscalar and a vector resonance decaying to t t̄."
+ },
+ "3207779": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "tH signal strength",
+    "quote": "The measured signal strength is μtH = 8.1 ± 2.6 (stat.) ± 2.0 (syst.)",
+    "uncertainty": "± 2.6 (stat) ± 2.0 (syst)",
+    "unit": "",
+    "value": "8.1"
+   }
+  ],
+  "read_at": "2026-12-23T03:57:09Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "Higgs boson",
+    "quote": "associated production of a Higgs boson with a single top quark (tH)",
+    "relation": "production"
+   }
+  ],
+  "relevance": "Searches for the associated production of a Higgs boson with a single top quark (tH) and measures its signal strength."
+ },
+ "3209089": {
+  "claims": [],
+  "read_at": "2026-12-23T03:57:09Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "CP‑violating top‑quark operators",
+    "quote": "constraints on CP‑violating top‑quark interactions",
+    "relation": "interaction"
+   }
+  ],
+  "relevance": "Constrains CP‑violating top‑quark interactions through electric dipole moment observables."
+ },
+ "3210051": {
+  "claims": [
+   {
+    "kind": "calculation",
+    "property": "top-quark mass shift",
+    "quote": "For M_t = 172.3 GeV, the shift is -216 MeV",
+    "uncertainty": "",
+    "unit": "MeV",
+    "value": "-216 MeV"
+   }
+  ],
+  "read_at": "2026-12-23T03:57:09Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Provides a higher‑order QCD–EW correction to the top‑quark pole mass and its shift relative to the MS̄ mass."
+ },
  "3211267": {
   "claims": [],
   "read_at": "2026-12-20T04:36:33Z",
@@ -339,6 +538,24 @@
   "relations": [],
   "relevance": "Studies the chromo‑electric dipole moment of the top quark near the toponium production threshold."
  },
+ "3214635": {
+  "claims": [],
+  "read_at": "2026-12-23T03:57:09Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "single‑top quark",
+    "quote": "single top quarks and top antiquarks produced via the t‑channel exchange of a virtual W‑boson",
+    "relation": "production"
+   },
+   {
+    "other": "single‑antitop quark",
+    "quote": "single top quarks and top antiquarks produced via the t‑channel exchange of a virtual W‑boson",
+    "relation": "production"
+   }
+  ],
+  "relevance": "Measures differential cross sections for single‑top and single‑antitop production in the t‑channel and compares them to theory."
+ },
  "3215229": {
   "claims": [],
   "read_at": "2026-12-21T04:23:44Z",
@@ -352,6 +569,19 @@
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "Measures the inclusive cross section of top‑quark pair production in association with a W boson."
+ },
+ "3217135": {
+  "claims": [],
+  "read_at": "2026-12-23T03:57:09Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "t → cH",
+    "quote": "search for flavor‑changing neutral Higgs (FCNH) interactions in top‑quark decays",
+    "relation": "decay"
+   }
+  ],
+  "relevance": "Searches for flavor‑changing neutral Higgs interactions in top‑quark decays (t → cH) using the diphoton channel."
  },
  "3218131": {
   "claims": [],

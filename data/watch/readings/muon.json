@@ -211,6 +211,13 @@
   "relations": [],
   "relevance": "No statements about the muon’s intrinsic properties are present in the abstract."
  },
+ "3220818": {
+  "claims": [],
+  "read_at": "2026-12-23T03:59:13Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No direct muon property stated in the abstract."
+ },
  "3220999": {
   "claims": [],
   "read_at": "2026-12-22T04:09:36Z",
@@ -225,12 +232,40 @@
   "relations": [],
   "relevance": "No statements about muon properties are made in the abstract."
  },
+ "3221811": {
+  "claims": [],
+  "read_at": "2026-12-23T03:59:13Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No direct muon property stated in the abstract."
+ },
+ "3222396": {
+  "claims": [],
+  "read_at": "2026-12-23T03:59:13Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No direct muon property stated in the abstract."
+ },
+ "3226646": {
+  "claims": [],
+  "read_at": "2026-12-23T03:59:13Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No direct muon property stated in the abstract."
+ },
  "3227386": {
   "claims": [],
   "read_at": "2026-12-22T04:09:36Z",
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "No statements about the muon’s intrinsic properties are present in the abstract."
+ },
+ "3230087": {
+  "claims": [],
+  "read_at": "2026-12-23T03:59:13Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No direct muon property stated in the abstract."
  },
  "3230266": {
   "claims": [],
@@ -420,5 +455,12 @@
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "No statements about the muon or antimuon properties are made in this abstract."
+ },
+ "3243925": {
+  "claims": [],
+  "read_at": "2026-12-23T03:59:13Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No direct muon property stated in the abstract."
  }
 }

@@ -6,6 +6,34 @@
   "relations": [],
   "relevance": "Mentions electrons only in the context of detector performance and efficiency measurements, not intrinsic properties."
  },
+ "3209728": {
+  "claims": [],
+  "read_at": "2026-12-23T03:57:50Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the electron’s intrinsic properties or relations are made in this abstract."
+ },
+ "3211009": {
+  "claims": [],
+  "read_at": "2026-12-23T03:57:50Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the electron’s intrinsic properties or relations are made in this abstract."
+ },
+ "3212295": {
+  "claims": [],
+  "read_at": "2026-12-23T03:57:50Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the electron’s intrinsic properties or relations are made in this abstract."
+ },
+ "3212968": {
+  "claims": [],
+  "read_at": "2026-12-23T03:57:50Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the electron’s intrinsic properties or relations are made in this abstract."
+ },
  "3213769": {
   "claims": [],
   "read_at": "2026-12-22T04:21:18Z",
@@ -81,6 +109,13 @@
    }
   ],
   "relevance": "Uses electron spins as a bus to couple nuclear qudits, but no electron property claims."
+ },
+ "3217858": {
+  "claims": [],
+  "read_at": "2026-12-23T03:57:50Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the electron’s intrinsic properties or relations are made in this abstract."
  },
  "3217994": {
   "claims": [],
@@ -484,5 +519,12 @@
    }
   ],
   "relevance": "Describes how an electron behaves on a conical surface in a magnetic field."
+ },
+ "3246309": {
+  "claims": [],
+  "read_at": "2026-12-23T03:57:50Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the electron’s intrinsic properties or relations are made in this abstract."
  }
 }
