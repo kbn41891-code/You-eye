@@ -1,7 +1,7 @@
 {
- "checked_through": "2026-12-15",
+ "checked_through": "2026-12-16",
  "group": "gluon",
- "last_watch": "2026-12-22T03:57:02Z",
+ "last_watch": "2026-12-23T03:56:55Z",
  "papers": {
   "3097792": {
    "abstract": "We study the spin-orbit correlations (SOCs) of the pion using overlap of light-front wave functions (LFWFs). Going beyond the leading Fock sector, we incorporate one gluon in the wave function. The analytic form of the higher Fock component of the LFWF is constructed by incorporating a perturbative gluon to the pion state. This allows us to explore the role of quark-gluon interactions in the spin-orbit correlation within a model calculation. We investigate the kinetic and canonical spin-orbit correlations of quarks in the pion, which arise from different decompositions of the energy-momentum tensor. We further explore the difference between kinetic and canonical SOC arising from the inclusion of higher Fock sector containing gluon.",
@@ -3873,6 +3873,19 @@
    "first_seen": "2026-12-22",
    "priority": false,
    "title": "Next-to-leading order electroweak corrections to diphoton production in gluon fusion"
+  },
+  "3246336": {
+   "abstract": "The study of double Higgs boson production (HH) and the trilinear Higgs self coupling is currently one of the major topics of interest in high energy physics. The study of these processes allows for both the constraint of standard model (SM) properties and a multitude of different physics scenarios within one single analysis. As experimental HH analyses mature, their sensitivity to beyond the SM scenarios is expanding, including to effective field theory (EFT) interpretations within the Higgs EFT (HEFT) framework. The high dimensionality of the associated parameter space, however, poses a significant computational challenge if not complemented by methods to effectively model the HH signal over the tested parameter space without the need for large scale simulation/processing. This paper discusses one such approach, the \"matrix-inversion\" method, as applied to the EFT modeling of gluon-gluon fusion HH events. We discuss the choice of basis, potential expansions of the method, and different schemes for evaluating the associated uncertainties.",
+   "arxiv": "2612.32273",
+   "collaborations": [],
+   "date": "2026-12-19",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-23",
+   "priority": false,
+   "title": "Effective templates: Modeling gluon-fusion Di-Higgs signal in HEFT using the matrix method at the LHC and HL-LHC"
   }
  },
  "query_terms": [

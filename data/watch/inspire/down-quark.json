@@ -1,7 +1,7 @@
 {
- "checked_through": "2026-12-15",
+ "checked_through": "2026-12-16",
  "group": "down-quark",
- "last_watch": "2026-12-22T03:56:41Z",
+ "last_watch": "2026-12-23T03:56:35Z",
  "papers": {
   "3152049": {
    "abstract": "We study a simple extension of the Standard Model with a vector-like down-type quark D and a neutral singlet scalar $\\mathcal{S}=S_R,\\Phi $. The scalar is considered in two forms, a real field $S_R=S_R^\\dagger $ and a complex field $\\Phi \\ne \\Phi ^\\dagger $. The interaction $-\\lambda _i\\mathcal{S}\\bar{D}_L d_{Ri}+\\mathrm{h.c.}$ generates the radiative transitions $b\\rightarrow s\\gamma $ and $b\\rightarrow sg$ at one loop. Since $\\mathcal{S}$ has no electric charge or color, the gauge boson is emitted from the internal D line, giving $C_{7\\gamma }^\\textrm{NP}/C_{8G}^\\textrm{NP}=Q_D=-1/3$ at the matching scale for $\\Delta B=1$ dipole transitions. For $M_D=m_\\mathcal{S}=1~\\textrm{TeV}$ and $|\\lambda _s^*\\lambda _b|=1$, the low scale contribution is $|C_{7\\gamma }^\\textrm{NP,eff}(\\mu _b)|\\simeq 1.1\\times 10^{-3}$, This is about $0.4\\%$ of the Standard Model value $|C_{7\\gamma }^\\textrm{SM,eff}(\\mu _b)|\\simeq 0.30$. We also discuss $B_s-\\bar{B}_s$ mixing. In the real-scalar case, the direct and crossed box diagrams cancel in the exact minimal limit. In the complex-scalar case, the direct box contribution remains and gives a bound on the flavor $|\\lambda _s^*\\lambda _b|$ at the level of a few tenths for TeV-scale masses. Thus, in these minimal benchmarks, $B\\rightarrow X_s\\gamma $ is radiatively safe, while $B_s-\\bar{B}_s$ mixing gives the stronger constraint in the complex-scalar $\\Phi $ benchmark.",

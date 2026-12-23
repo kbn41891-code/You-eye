@@ -1,7 +1,7 @@
 {
- "checked_through": "2026-12-15",
+ "checked_through": "2026-12-16",
  "group": "strange-quark",
- "last_watch": "2026-12-22T03:56:43Z",
+ "last_watch": "2026-12-23T03:56:36Z",
  "papers": {
   "3105154": {
    "abstract": "We employ the MIT bag model with density-dependent bag constant for the equation of state (EOS) to estimate the gravitational mass and Keplerian frequency of rapidly rotating strange quark stars (SQS). In Kayanikhoo et al. we discuss the structural parameters of such rotating stars under the influence of strong magnetic fields. We use the LORENE library to compute the structural parameters at different rotational frequencies in the range of 1100-1300 Hz for a non-magnetized SQS. While there is no minimum limit for the mass of slowly rotating self-bound stars, by computing the maximum rotational frequency, known as the mass-shedding limit, we show that SQS must have a minimum mass to sustain high rotational frequencies. The mass-shedding frequency in our EOS model is lower than that estimated from the MIT bag model EOS with a fixed bag constant. The Keplerian frequency in our model depends linearly on the gravitational mass at the mass-shedding limit (and similarly on the minimum mass) with the slope of 0.08 kHz/M☉. We obtain mass limits aligned with the observational data for both the heaviest and the lightest observed pulsars.",

@@ -1,7 +1,7 @@
 {
- "checked_through": "2026-12-15",
+ "checked_through": "2026-12-16",
  "group": "photon",
- "last_watch": "2026-12-22T03:57:00Z",
+ "last_watch": "2026-12-23T03:56:54Z",
  "papers": {
   "3096953": {
    "abstract": "We present a Fisher-information (FI) framework for photon-efficient fluorescence lifetime imaging microscopy (FLIM) that treats temporal sampling as a controllable design variable under a fixed photon (dose) budget. Starting from a Poisson photon-counting model for bi-exponential fluorescence decays convolved with a finite instrument response function (IRF) and including additive background, we derive FI for both time-binned TCSPC histograms and programmable time-gated acquisitions. To ensure robustness when nuisance parameters such as IRF width, temporal offset, and background level are uncertain, we compute an effective FI using a Schur-complement marginalization and select hardware-feasible temporal designs by maximizing D-optimal criteria over candidate libraries. Across instrument-agnostic simulations spanning IRF broadening and increasing background fractions, FI-driven temporal designs consistently improve photon efficiency relative to uniform sampling, while nuisance-aware planning yields more stable gains under mismatch than naive optimization. Monte Carlo studies with maximum-likelihood estimation confirm that higher effective FI translates into reduced estimator variance and improved parametric map quality at fixed photon budgets. Finally, we map the same FI core to two practical deployment pathways: adaptive re-binning for TCSPC FLIM and adaptive gate placement/width selection for time-gated FLIM, enabling information-theoretic acquisition without hardware modification.",
@@ -16962,6 +16962,123 @@
    "first_seen": "2026-12-22",
    "priority": false,
    "title": "Tracing chaotic lensing in rotating boson star images with fundamental photon orbits"
+  },
+  "3246153": {
+   "abstract": "Hyperspectral sensing can detect early plant disease from subtle differences in leaf reflectance when symptoms are not yet visible. Conventional spectrometers illuminate leaf surfaces with intense light, which can change leaf properties that affect reflectance and interfere with disease detection. Single-photon quantum sensing probes one photon at a time to limit illumination-induced disturbance and eliminates photon-number fluctuations at the source, enabling more photon-efficient measurements than weak laser illumination. However, this low-light sensing approach requires repeated illumination to accumulate sufficient photon counts. In this paper, we report a quantum sensing pipeline that combines the photon-efficiency advantage of a single-photon emitter with CLASSES, a classifier-informed photon acquisition algorithm. Before measurement, the transmitter allocates photons across the selected wavelengths according to classifier sensitivity and measurement uncertainty. During measurement, the receiver uses likelihood evidence defined by the classifier boundary to stop acquisition once the accumulated photon counts provide sufficient support for a decision. We evaluate the pipeline on hyperspectral measurements of grapevine downy mildew using photon-counting simulations. With both sources using CLASSES, the single-photon emitter uses 16.9-33.0% fewer emitted photons than classical laser illumination at comparable disease-discrimination performance. Relative to a uniform fixed-budget baseline using the same single-photon emitter, CLASSES reduces the mean emitted-photon requirement by 39.3-76.1% across the evaluated operating points, with modest losses in disease discrimination.",
+   "arxiv": "2612.31945",
+   "collaborations": [],
+   "date": "2026-12-19",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-23",
+   "priority": false,
+   "title": "Wavelength-selective Single-photon Quantum Sensing for Fast Plant Disease Detection"
+  },
+  "3246177": {
+   "abstract": "Quantum dots emitting directly in the telecom C-band are a prime photon source for photonic quantum technologies. While the generation of indistinguishable single photons from such devices has been demonstrated, the generation of multi-photon entangled states remains challenging. Here, we use actively demultiplexed single photons from a telecom C-band quantum dot and a fibre-integrated 4x4 multiport splitter to generate postselected four-photon entanglement. By adjusting only single-photon input polarisations, the same setup generates four-photon GHZ and W states and heralded two-photon Bell states. We achieve fidelities of 0.947$\\pm$0.009 to the GHZ state, 0.837$\\pm$0.010 to the W state, and 0.94$\\pm$0.04 and 0.96$\\pm$0.03 to the heralded Bell states. To our knowledge, this is the first generation of genuine four-photon entanglement from a quantum dot emitting directly in the telecom C-band, reaching fidelities previously only achieved with probabilistic photon sources. This paves the way for near-term multi-party quantum technologies in existing fibre networks.",
+   "arxiv": "2612.31499",
+   "collaborations": [],
+   "date": "2026-12-18",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-23",
+   "priority": false,
+   "title": "Reconfigurable four-photon entanglement from a telecom C-band quantum dot"
+  },
+  "3246225": {
+   "abstract": "Parahydrogen prepared in a coherent superposition of its two lowest vibrational levels has been proposed for detecting dark photons through a two-photon emission process. Such a detector will also amplify vacuum photon fluctuations alongside signal fields. We study vacuum fluctuation amplification in parahydrogen using 1+1D Maxwell-Bloch simulations, and in particular we compare photon counting and output pulse timing for discriminating signal versus vacuum fluctuations. We find that for regimes where the parahydrogen amplifies input signal fields, there are advantageous photon counting strategies to discriminate against vacuum backgrounds. In particular, in the regime where the parahydrogen amplifies both signal and vacuum fluctuations to the point that an order-one fraction of the sample de-excites (a \"saturated regime\"), we find that there is a method to discriminate vacuum fluctuations from signal fields using the timing of output photon pulses.",
+   "arxiv": "2612.31578",
+   "collaborations": [],
+   "date": "2026-12-18",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-23",
+   "priority": false,
+   "title": "Vacuum fluctuations in two-photon superradiance detectors"
+  },
+  "3246227": {
+   "abstract": "We study a generalised theory of electromagnetism (GEM) in an expanding universe. We quantise the theory and construct the photon propagator at leading adiabatic order in general expanding spacetimes. Unlike the de Broglie-Proca theory, in which the massive photon carries three dynamical degrees of freedom, the GEM propagator acquires a mass, but retains the two dynamical degrees of freedom of the massless photon. A second important distinction concerns the coupling of the photon mass to the cosmological expansion. In the conformal Weyl frame, the de Broglie-Proca propagator exhibits an effective mass proportional to the scale factor. In GEM, by contrast, the mass is generated by a longitudinal vector field that does not couple to the expansion in the Weyl frame. To investigate the quantum backreaction on the gravitational background, we compute the one-loop energy-momentum tensor. We find that both the vacuum and thermal contributions of GEM photons scale as radiation. This contrasts with the de Broglie-Proca theory, in which the vacuum contribution scales as a cosmological constant, while the thermal contribution approaches radiation-like scaling in the high-temperature limit.",
+   "arxiv": "2612.31501",
+   "collaborations": [],
+   "date": "2026-12-18",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-23",
+   "priority": false,
+   "title": "Massive photon propagator for Generalised Electromagnetism in cosmological spaces"
+  },
+  "3246286": {
+   "abstract": "This paper investigates single-photon scattering and reflection nonreciprocity in a waveguide-QED system composed of a topological giant atom coupled to a one-dimensional infinite waveguide. The giant atom is formed by a finite Su-Schrieffer-Heeger (SSH) atomic chain, with only its first and last atoms coupled to the waveguide at two spatially separated points. Using a real-space approach, we derive analytical expressions for the scattering amplitudes of a single photon incident from either the left or the right side of the waveguide. The results reveal that the reflection of resonant photons can be continuously tuned by changing the ratio of the intracell to intercell coupling strengths in the SSH chain. In the topologically nontrivial phase, the broad reflection structure around resonance is predominantly associated with an edge-state-related scattering channel, whereas the sharp reflection peaks in the non-resonant region originate from bulk-state modes. Increasing the number of atoms in the SSH chain leads to more bulk-state-related reflection peaks. The accumulated phase between the two coupling points shifts the frequencies of completely reflected photons and periodically modulates the reflection spectrum. The broad reflection structure near resonance is relatively robust against hopping-strength, atomic-frequency, and accumulated-phase disorder, while the narrow bulk-state-related reflection peaks are more sensitive. When atomic dissipation and asymmetric waveguide couplings are included, the system exhibits pronounced reflection nonreciprocity, even though the transmission remains reciprocal. At specific accumulated phases, perfect nonreciprocal reflection for resonant photons can be achieved by jointly tuning the SSH topological parameter and the atomic dissipation rate. This nonreciprocal response is also periodically controlled by the accumulated phase.",
+   "arxiv": "2612.31872",
+   "collaborations": [],
+   "date": "2026-12-19",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-23",
+   "priority": false,
+   "title": "Tunable single-photon scattering and reflection nonreciprocity in topological giant atom-waveguide coupled systems"
+  },
+  "3246305": {
+   "abstract": "A comprehensive assessment of $W$-boson pair production via photon-photon fusion ($γγ\\rightarrow W^+W^-$) from the Large Hadron Collider (LHC) to future circular electron-positron colliders is presented. Starting from the Equivalent Photon Approximation, the theoretical progression from elastic dipole form factors to data-driven LUXqed photon parton distribution functions (PDFs) constrained by deep inelastic scattering structure functions ($F_2$ and $F_L$) is traced. Both purely elastic ($pp \\rightarrow p W^+W^- p$) and proton-dissociative ($pp \\rightarrow p^{(*)} W^+W^- X$) modes are examined, highlighting impact-parameter-dependent eikonal soft survival probabilities ($S^2_{\\text{eik}}$) and next-to-leading-order (NLO) electroweak Sudakov corrections regulating high-mass tails ($M_{WW} \\gg M_W$). Experimentally, Run 2 measurements at $\\sqrt{s} = 13$ TeV in the $W^+W^- \\rightarrow e^\\pmμ^\\mpν\\barν$ channel are reviewed, focusing on the ATLAS observation ($8.4σ$, $σ_{\\text{fid}} = 3.13 \\pm 0.31\\,\\text{(stat.)} \\pm 0.28\\,\\text{(syst.)}$ fb) and CMS analyses. Background-suppression strategies, including central track vetoes ($n_{\\text{tracks}} = 0$) and forward proton tagging with the AFP and CMS-TOTEM PPS Roman Pot spectrometers ($M_{γγ} = \\sqrt{sξ_1ξ_2}$), are detailed. Finally, 95% C.L. constraints on dimension-8 SMEFT operators ($f_{M,i}/Λ^4 \\sim 10^{-1}\\text{ TeV}^{-4}$, $f_{T,i}/Λ^4 \\sim 10^{-2}\\text{ TeV}^{-4}$), unitarity bounds, and precision projections for LHC Run 3, HL-LHC, CEPC, FCC-ee, and multi-TeV colliders are outlined.",
+   "arxiv": "2612.31990",
+   "collaborations": [],
+   "date": "2026-12-19",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-23",
+   "priority": false,
+   "title": "Two-Photon $W^+W^-$ Production from the LHC to CEPC"
+  },
+  "3246335": {
+   "abstract": "In magnetic fields exceeding the characteristic scale of quantum electrodynamics, cyclotron resonances substantially alter the properties of thermal radiation. A nonlocal effective field theory framework is developed for stable radiation modes in an intrinsically anisotropic magnetized medium, consistent with the fundamental principles of stability, causality, unitarity, and local commutativity. Together with photon transparency and monotonicity of the dispersion relation, we find that the latter flattens at large transverse momenta near but below the first pair-production threshold. The corresponding partition function of the magnetized photon system is established, providing a basis for investigating thermal radiation phenomena under equilibrium conditions at low temperatures. As a main phenomenological result, we show that the resulting modified Planck radiation law exhibits a resonance at the first pair production threshold which competes with the Wien peak, producing a crossover in the low-energy-$γ$ region of the photons' thermal spectrum. Above the crossover temperature, thermal quanta pile up forming a macroscopic slow-light state of low dimensional motion that resembles a many-body photon condensate. This unconventional radiation phase may exist in the strongly magnetized pair-photon fireball of a magnetar flare, significantly contributing to its heat capacity and leaving imprints on the cooling evolution of the bursts.",
+   "arxiv": "2612.32495",
+   "collaborations": [],
+   "date": "2026-12-19",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-23",
+   "priority": false,
+   "title": "Nonlocal quantum field theory approach to a blackbody-radiation crossover in a magnetized pair-photon plasma"
+  },
+  "3246343": {
+   "abstract": "The deterministic model of radiation reaction for relativistic electrons in a strong electromagnetic field is extended to include photon statistics. Starting from the kinetic equation, we derive a closed system of ordinary differential equations for the moments of the joint distribution of the electron energy and of the number of emitted photons. The system gives the mean photon number, its variance and the leading correction to Poisson statistics, the latter expressed through the second factorial cumulant. Comparison with first-principles Monte Carlo simulations shows that the mean photon number is reproduced to better than $1\\%$ over the whole range $χ_0 \\le 2$ studied, whereas the accuracy of the closure for the energy variance and for the second factorial cumulant degrades as $χ_0$ grows. Photon statistics matter when an electron emits only a few photons, which is the case for an electron beam interacting with a short laser pulse. The model is applied to both nonlinear and linear Compton scattering, the latter being the regime of Compton radiation sources.",
+   "arxiv": "2612.32554",
+   "collaborations": [],
+   "date": "2026-12-19",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-23",
+   "priority": false,
+   "title": "Deterministic model of radiation reaction with photon statistics"
+  },
+  "3246445": {
+   "abstract": "Photon ring polarimetry offers a direct probe of frame dragging in the near-horizon regime. We demonstrate this by examining gravitational Faraday rotation, the rotation of a photon's polarization relative to a local basis transverse to its momentum, in a broad class of stationary, axisymmetric, and integrable spacetimes. For a distant observer, rays that complete progressively more half-orbits near the unstable photon orbit produce successive photon rings, labeled by image order $n$. In the large-$n$ limit, rays contributing to the $n$th and $(n+2)$th rings differ by one complete polar cycle. We show that the additional polarization rotation over this cycle vanishes, while the measured electric-vector position angle (EVPA) difference approaches the azimuthal separation of the images, $δ$ (modulo $π$). We derive this quantity analytically for an observer along the rotation axis and show that it probes frame dragging at the unstable photon orbit and vanishes in the nonrotating limit. We also show that the leading-order corrections decay exponentially with $n$. This observable complements other near-horizon observables, including the shadow size, the relative radii of adjacent photon rings, and the time delay between successive rings. Its achromatic gravitational contribution can be distinguished from wavelength-dependent plasma Faraday rotation through multifrequency polarimetry. We also show that the cancellation of polarization rotation over a complete polar cycle extends to circular, stationary, and axisymmetric spacetimes, including nonseparable ones, that admit a null geodesic confined to a timelike hypersurface $r=r_0$ with $\\dot{r}=\\ddot{r}=0$ throughout the orbit and polar motion between two turning points.",
+   "arxiv": "2612.33570",
+   "collaborations": [],
+   "date": "2026-12-20",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-23",
+   "priority": false,
+   "title": "Gravitational Faraday Rotation in Photon Rings: A Probe of Frame Dragging in General Axisymmetric Spacetimes"
   }
  },
  "query_terms": [

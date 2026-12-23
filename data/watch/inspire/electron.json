@@ -1,7 +1,7 @@
 {
- "checked_through": "2026-12-15",
+ "checked_through": "2026-12-16",
  "group": "electron",
- "last_watch": "2026-12-22T03:56:49Z",
+ "last_watch": "2026-12-23T03:56:42Z",
  "papers": {
   "3069046": {
    "abstract": "A new electron cooler for the Antiproton Decelerator (AD) ring at CERN is under construction and will be installed in the next long shutdown (2026-2028) to replace the existing 40-year-old device. This paper presents the design of the new electron cooler’s normal conducting magnet system comprising three straight solenoid sections joined by two toroidal field sections. Compared to the existing electron cooler magnet system, the new magnet system gives a factor five improvement of cooling region field quality. The field correction scheme used to achieve this improvement will be discussed in detail. The upgrade has the potential to reduce the length of the electron cooling plateaus in the AD cycle and thereby increase the number of antiprotons available to CERN’s rich antimatter physics program.",
@@ -12501,6 +12501,32 @@
    "first_seen": "2026-12-22",
    "priority": false,
    "title": "Electron Double-Slit Interference in a Single Transit"
+  },
+  "3246187": {
+   "abstract": "Dual-phase xenon experiments set the strongest limits on dark matter (DM)-nucleon scattering above a few GeV, but lose most of their sensitivity for sub-GeV masses, whose nuclear recoils fall below the keV-scale reconstruction threshold. We show that some of this reach can be recovered with data that experiments with continuous recording already have. The dark-electron rate, i.e., the raw electron hit rate, is usually discarded or heavily cut as background, but it can be used to perform an annual modulation search with the Migdal effect. This lowers the threshold to a single electron while retaining most of the exposure. We use this strategy to estimate the sensitivity of PandaX-4T, XENONnT, LZ, PandaX-xT, and XLZD. At the current measured dark-electron rate, a one-year exposure of an LZ-sized detector with continuous recording could reach the strongest existing limits for DM masses of tens of MeV for a heavy mediator. With an order-of-magnitude reduction in this rate, XLZD could improve on all current direct detection limits by at least an order of magnitude over a broad range of MeV-scale masses. Our work motivates new analyses that can be performed now with existing data, at no extra cost.",
+   "arxiv": "2612.31490",
+   "collaborations": [],
+   "date": "2026-12-18",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-23",
+   "priority": false,
+   "title": "New Probe of Dark Matter-Nucleon Scattering with the Xenon Dark-Electron Rate"
+  },
+  "3246309": {
+   "abstract": "Spatially offset or multipeaked gamma-ray emission can complicate the association of an extended source with a nearby pulsar. Building on the magnetic-mirage framework for anisotropic transport and projection, we test whether a single pulsar-injected electron population can produce displaced X-ray synchrotron and TeV inverse-Compton morphologies. We follow electron trajectories through three-dimensional turbulent magnetic fields and construct paired emission maps for a finite-duration episode of hemispheric injection. The two bands weight the electron-energy distribution differently, and the synchrotron brightness also depends on the local transverse magnetic field. In one field realization and viewing direction, the brightness maxima are about 16 pc apart, while the full-map centroids differ by about 2 pc. Equal apertures centered on the two maxima exchange their brightness ranking between bands. Across three field realizations, we find examples with more X-ray peaks than TeV peaks and others with more TeV peaks than X-ray peaks. Distinct bright regions in the two bands can thus share an accelerator, making an association based on peak positions alone ambiguous.",
+   "arxiv": "2612.32133",
+   "collaborations": [],
+   "date": "2026-12-19",
+   "document_type": [
+    "article"
+   ],
+   "doi": null,
+   "first_seen": "2026-12-23",
+   "priority": true,
+   "title": "Spatial Offsets between X-ray and TeV Emission from a Single Pulsar-Injected Electron Population in Magnetic-Mirage Halos"
   }
  },
  "query_terms": [
