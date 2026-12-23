@@ -1,4 +1,157 @@
 {
+ "3212469": {
+  "claims": [],
+  "read_at": "2026-12-23T04:20:33Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the photon’s intrinsic properties are made in this abstract."
+ },
+ "3212886": {
+  "claims": [],
+  "read_at": "2026-12-23T04:20:33Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the photon’s intrinsic properties are made in this abstract."
+ },
+ "3214410": {
+  "claims": [],
+  "read_at": "2026-12-23T04:20:33Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the photon’s intrinsic properties are made in this abstract."
+ },
+ "3215223": {
+  "claims": [],
+  "read_at": "2026-12-23T04:20:33Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the photon’s intrinsic properties are made in this abstract."
+ },
+ "3215868": {
+  "claims": [],
+  "read_at": "2026-12-23T04:15:44Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the photon are made in this abstract."
+ },
+ "3215978": {
+  "claims": [],
+  "read_at": "2026-12-23T04:15:44Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the photon are made in this abstract."
+ },
+ "3216037": {
+  "claims": [],
+  "read_at": "2026-12-23T04:15:44Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the photon are made in this abstract."
+ },
+ "3216898": {
+  "claims": [],
+  "read_at": "2026-12-23T04:15:44Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the photon are made in this abstract."
+ },
+ "3216963": {
+  "claims": [],
+  "read_at": "2026-12-23T04:15:44Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "axion‑like particle (ALP)",
+    "quote": "We investigate photon-to-axion-like-particle (ALP) conversion in a finite, linearly polarized laser pulse",
+    "relation": "photon-to-ALP conversion"
+   }
+  ],
+  "relevance": "The abstract discusses photon‑to‑ALP conversion and polarization effects, but does not give any numerical properties of the photon itself."
+ },
+ "3217360": {
+  "claims": [],
+  "read_at": "2026-12-23T04:10:55Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No direct statement about photon properties is made in the abstract."
+ },
+ "3218054": {
+  "claims": [
+   {
+    "kind": "review",
+    "property": "localization",
+    "quote": "single photons cannot be strictly localized",
+    "uncertainty": "",
+    "unit": "",
+    "value": "cannot be strictly localized"
+   }
+  ],
+  "read_at": "2026-12-23T04:10:55Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract states that single photons cannot be strictly localized."
+ },
+ "3218972": {
+  "claims": [],
+  "read_at": "2026-12-23T04:10:55Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No direct statement about photon properties is made in the abstract."
+ },
+ "3220428": {
+  "claims": [],
+  "read_at": "2026-12-23T04:06:05Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "axion-like particles",
+    "quote": "heat it through their decay photons",
+    "relation": "produced by"
+   }
+  ],
+  "relevance": "Mentions photons produced by axion decay; no statements about the photon’s own properties."
+ },
+ "3220496": {
+  "claims": [],
+  "read_at": "2026-12-23T04:06:05Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "null geodesics",
+    "quote": "Using the null geodesic equations, we determine the event horizon and photon sphere radii",
+    "relation": "traced by"
+   }
+  ],
+  "relevance": "Studies photon sphere of a black hole; no statements about the photon’s intrinsic properties."
+ },
+ "3220567": {
+  "claims": [],
+  "read_at": "2026-12-23T04:10:55Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No direct statement about photon properties is made in the abstract."
+ },
+ "3220620": {
+  "claims": [],
+  "read_at": "2026-12-23T04:10:55Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No direct statement about photon properties is made in the abstract."
+ },
+ "3221649": {
+  "claims": [],
+  "read_at": "2026-12-23T04:06:05Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Discusses photon‑number measurements in catodyne detection; no statements about the photon itself."
+ },
+ "3221712": {
+  "claims": [],
+  "read_at": "2026-12-23T04:06:05Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Compares photon sources for quantum key distribution; no statements about the photon’s intrinsic properties."
+ },
  "3222332": {
   "claims": [],
   "read_at": "2026-12-23T04:01:16Z",
@@ -11,6 +164,37 @@
    }
   ],
   "relevance": "Searches for dark photon dark matter via conversion into ordinary photons at a metal plate."
+ },
+ "3222420": {
+  "claims": [
+   {
+    "kind": "limit",
+    "property": "photon mass",
+    "quote": "derive a photon mass bound of 1 eV",
+    "uncertainty": "",
+    "unit": "eV",
+    "value": "1 eV"
+   },
+   {
+    "kind": "limit",
+    "property": "photon mass",
+    "quote": "1 eV ($ 10^ {- 36} $ kg)",
+    "uncertainty": "",
+    "unit": "kg",
+    "value": "10^ {- 36} kg"
+   }
+  ],
+  "read_at": "2026-12-23T04:06:05Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Provides a bound on the photon mass from Cherenkov radiation data."
+ },
+ "3222422": {
+  "claims": [],
+  "read_at": "2026-12-23T04:06:05Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Describes a neutral nitrogen‑vacancy center; no statements about the photon."
  },
  "3222838": {
   "claims": [],
@@ -50,6 +234,20 @@
    }
   ],
   "relevance": "Investigates conversion of dark photons into ordinary photons on a metallic surface."
+ },
+ "3225943": {
+  "claims": [],
+  "read_at": "2026-12-23T04:10:55Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No direct statement about photon properties is made in the abstract."
+ },
+ "3226089": {
+  "claims": [],
+  "read_at": "2026-12-23T04:15:44Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the photon are made in this abstract."
  },
  "3226573": {
   "claims": [],
@@ -288,6 +486,13 @@
   "relations": [],
   "relevance": "No statements about the photon itself are made in this abstract."
  },
+ "3241710": {
+  "claims": [],
+  "read_at": "2026-12-23T04:20:33Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the photon’s intrinsic properties are made in this abstract."
+ },
  "3242428": {
   "claims": [],
   "read_at": "2026-12-21T04:18:15Z",
@@ -343,6 +548,13 @@
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "mentions entangled photon pairs but no property claims"
+ },
+ "3244086": {
+  "claims": [],
+  "read_at": "2026-12-23T04:20:33Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the photon’s intrinsic properties are made in this abstract."
  },
  "3244501": {
   "claims": [],

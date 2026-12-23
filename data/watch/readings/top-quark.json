@@ -6,6 +6,55 @@
   "relations": [],
   "relevance": "No numerical property of the top quark is reported in the abstract; the paper discusses spin correlations and comparisons to theory."
  },
+ "3109633": {
+  "claims": [],
+  "read_at": "2026-12-23T04:13:00Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Four-top production, no direct top property values"
+ },
+ "3110114": {
+  "claims": [],
+  "read_at": "2026-12-23T04:17:49Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "reviews top‑quark mass measurements and other properties, including lepton‑flavour universality tests"
+ },
+ "3111118": {
+  "claims": [],
+  "read_at": "2026-12-23T04:17:49Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "mentions cross‑section measurements of top‑quark and associated production processes"
+ },
+ "3112557": {
+  "claims": [],
+  "read_at": "2026-12-23T04:13:00Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Top-quark loop in Higgs pair production, no numerical top property"
+ },
+ "3113767": {
+  "claims": [],
+  "read_at": "2026-12-23T04:13:00Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Search for vector-like top quark T, not the SM top"
+ },
+ "3119882": {
+  "claims": [],
+  "read_at": "2026-12-23T04:13:00Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Top-quark asymmetries study"
+ },
+ "3122865": {
+  "claims": [],
+  "read_at": "2026-12-23T04:13:00Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No direct statements about top-quark properties"
+ },
  "3136931": {
   "claims": [],
   "read_at": "2026-12-20T04:35:52Z",
@@ -251,6 +300,22 @@
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "The abstract mentions the extraction of the top‑quark Yukawa coupling, but no numerical value is provided in the abstract."
+ },
+ "3181333": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "top-quark mass (t-Quark Mass (Direct Measurements))",
+    "quote": "m_top = 172.52 ± 0.14 (stat) ± 0.30 (syst) GeV",
+    "uncertainty": "± 0.14 (stat) ± 0.30 (syst)",
+    "unit": "GeV",
+    "value": "172.52"
+   }
+  ],
+  "read_at": "2026-12-23T04:13:00Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Top-quark mass measurement using J/ψ decays"
  },
  "3183163": {
   "claims": [],
@@ -694,6 +759,20 @@
   ],
   "relevance": "The abstract describes a modified event generator for top‑quark pair production in extended Higgs sectors, but it does not give any numerical property of the top quark."
  },
+ "3226303": {
+  "claims": [],
+  "read_at": "2026-12-23T04:22:37Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract does not provide any numerical or property claims about the top quark."
+ },
+ "3226510": {
+  "claims": [],
+  "read_at": "2026-12-23T04:22:37Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract does not mention any numerical or property claims about the top quark."
+ },
  "3227297": {
   "claims": [],
   "read_at": "2026-12-21T04:02:30Z",
@@ -711,6 +790,34 @@
    }
   ],
   "relevance": "The abstract discusses limits on the pair production cross‑section of a heavy vector‑like quark X$_{5/3}$ that decays to a top quark and a W boson or a charged Higgs, but it does not give any direct measurement of top‑quark properties."
+ },
+ "3228925": {
+  "claims": [],
+  "read_at": "2026-12-23T04:22:37Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No numerical or property claims about the top quark are stated in the abstract."
+ },
+ "3229647": {
+  "claims": [],
+  "read_at": "2026-12-23T04:22:37Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract does not provide any numerical or property claims about the top quark."
+ },
+ "3229664": {
+  "claims": [],
+  "read_at": "2026-12-23T04:22:37Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No explicit top‑quark property values or limits are given in the abstract."
+ },
+ "3229684": {
+  "claims": [],
+  "read_at": "2026-12-23T04:22:37Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract does not contain any numerical or property claims about the top quark."
  },
  "3229698": {
   "claims": [],
@@ -753,6 +860,28 @@
   ],
   "relevance": "The abstract reports on measurements of the top‑quark pair production cross‑section at threshold and a determination of the top‑quark Yukawa coupling, but it does not provide any direct top‑quark property values."
  },
+ "3230319": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "top-quark toponium cross‑section",
+    "quote": "cross sections range from about 3 to 13 pb",
+    "uncertainty": "",
+    "unit": "pb",
+    "value": "3 to 13 pb"
+   }
+  ],
+  "read_at": "2026-12-23T04:17:49Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "top‑antiquark (toponium)",
+    "quote": "toponium, the tt̅ bound state",
+    "relation": "top‑quark bound state"
+   }
+  ],
+  "relevance": "reports evidence for toponium (tt̅ bound state) and discusses its cross‑sections"
+ },
  "3230751": {
   "claims": [],
   "read_at": "2026-12-21T04:02:30Z",
@@ -766,12 +895,46 @@
   ],
   "relevance": "The abstract reports on the sensitivity of the LHC to detect steerability of top‑quark pair states, but does not provide any numerical property of the top quark itself."
  },
+ "3231643": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "top‑quark production cross‑section in Pb+Pb at 5.02 TeV",
+    "quote": "The cross section is compared to theoretical predictions based on various nPDF sets.",
+    "uncertainty": "",
+    "unit": "",
+    "value": ""
+   }
+  ],
+  "read_at": "2026-12-23T04:17:49Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "nuclear matter (Pb+Pb)",
+    "quote": "Top quarks produced in heavy‑ion collisions are expected to be attractive candidates for probing the quark‑gluon plasma",
+    "relation": "top‑quark production in heavy‑ion collisions"
+   },
+   {
+    "other": "photon‑nucleus interactions",
+    "quote": "high‑energy photons emitted by one nucleus interact with partons in the other",
+    "relation": "jet production in ultra‑peripheral Pb+Pb collisions"
+   }
+  ],
+  "relevance": "observes top‑quark production in Pb+Pb collisions and studies jet production in ultra‑peripheral collisions"
+ },
  "3233095": {
   "claims": [],
   "read_at": "2026-12-21T04:23:44Z",
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "Measures the CP properties of the top Yukawa coupling using Higgs production in association with a single top quark."
+ },
+ "3233544": {
+  "claims": [],
+  "read_at": "2026-12-23T04:17:49Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "computes two‑loop QCD amplitudes for diphoton production with a closed top‑quark loop"
  },
  "3234663": {
   "claims": [],
@@ -798,6 +961,13 @@
    }
   ],
   "relevance": "Studies the impact of colour reconnection on the extracted top‑quark mass from lepton–b‑jet invariant mass, noting mass shifts of order GeV, but does not report a new top‑quark mass measurement."
+ },
+ "3241019": {
+  "claims": [],
+  "read_at": "2026-12-23T04:17:49Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "studies event representations for top‑quark production and classification"
  },
  "3241129": {
   "claims": [],

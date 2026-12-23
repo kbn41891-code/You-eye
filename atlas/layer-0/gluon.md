@@ -49,11 +49,14 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## What you have been reading (literature watch)
 
-297 papers that name you (INSPIRE-HEP, since 2026); 30 read so far, 62 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+298 papers that name you (INSPIRE-HEP, since 2026); 60 read so far, 62 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
 
-### Values and limits reported about you (8)
+### Values and limits reported about you (18)
 
 - gluon mass (statement): "Despite the presence of the mass gap, gluons remain massless" [word for word] — The Mass Gap Approach to QCD. III. Solution of the gluon confinement problem (2026-11-05, arXiv:2611.07897)
+- gluon mass (calculation): "gluon mass parameter" [word for word] — Dynamical effects of gluon mass and small longitudinal momentum in heavy-quark bound state (2026-06-28, arXiv:2606.29455)
+- gluon screening mass (calculation): "increase in the gluon screening mass" [word for word] — From magnetic to inverse magnetic catalysis: The interplay of quark and gluon mass generat (2026-06-21, arXiv:2606.23736)
+- gluon pole mass (calculation): "exactly define the dynamically generated gluon pole mass" [word for word] — The Mass Gap Approach to QCD. II. The non-perturbative renormalization theory for the mass (2026-05-20, arXiv:2605.21547)
 - gluon mass (calculation): "critical coupling of <math altimg="si13.svg"><mrow><msub><mi>α</mi><mi>c</mi></msub><mo linebreak="goodbreak">=</mo><mi>π</mi><mo linebreak="goodbreak">/</mo><mrow><mo>(</mo><mn>3</mn><msub><mi>C</mi>" [QUOTE NOT FOUND, unreliable] — Universal bifurcation threshold for dynamical gluon mass generation (2026-11-12, doi:10.1016/j.physletb.2026.141151)
 - gluon mass (calculation): "confronting this threshold (<math altimg="si14.svg"><mrow><msub><mi>α</mi><mi>c</mi></msub><mo linebreak="goodbreak">=</mo><mi>π</mi><mo linebreak="goodbreak">/</mo><mn>9</mn></mrow></math>) with the " [QUOTE NOT FOUND, unreliable] — Universal bifurcation threshold for dynamical gluon mass generation (2026-11-12, doi:10.1016/j.physletb.2026.141151)
 - gluon mass (calculation): "The zero‑momentum value of the gluon propagator evaluated in the Pinch Technique–Background‑Field Method (PT‑BFM) naturally emerges in the derivation" [QUOTE NOT FOUND, unreliable] — Dynamical gluon mass generation, the Schwinger mechanism, spontaneous symmetry breaking, a (2026-11-06, arXiv:2611.09631)
@@ -61,8 +64,15 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - gluon mass (calculation): "the eikonal fits give 264–360 MeV" [QUOTE NOT FOUND, unreliable] — Unitarity dressing of the dynamical gluon mass scale (2026-09-09, arXiv:2609.10903)
 - gluon mass (calculation): "the U‑matrix fits give 243–328 MeV" [QUOTE NOT FOUND, unreliable] — Unitarity dressing of the dynamical gluon mass scale (2026-09-09, arXiv:2609.10903)
 - gluon mass (calculation): "changes m_g by a mean absolute relative shift of 1.77% over 20 unitarized‑fit comparisons, with a maximum of 2.17%" [QUOTE NOT FOUND, unreliable] — Unitarity dressing of the dynamical gluon mass scale (2026-09-09, arXiv:2609.10903)
+- κ_g (limit): "|κ_g| ∈ [0.80, 1.20] at 68% CL" [QUOTE NOT FOUND, unreliable] — Constraints on the Higgs-gluon effective coupling through $h \to γγ$ decays at the LHC (2026-06-09, arXiv:2606.10576)
+- κ_g (limit): "|κ_g| ∈ [0.80, 1.20] at 68% CL" [QUOTE NOT FOUND, unreliable] — Constraints on the Higgs-gluon effective coupling through $h \to γγ$ decays at the LHC (2026-06-09, arXiv:2606.10576)
+- κ_g (limit): "|κ_g| ∈ [0.70, 1.30] at 95% CL" [QUOTE NOT FOUND, unreliable] — Constraints on the Higgs-gluon effective coupling through $h \to γγ$ decays at the LHC (2026-06-09, arXiv:2606.10576)
+- κ_g (limit): "|κ_g| ∈ [0.70, 1.30] at 95% CL" [QUOTE NOT FOUND, unreliable] — Constraints on the Higgs-gluon effective coupling through $h \to γγ$ decays at the LHC (2026-06-09, arXiv:2606.10576)
+- gluon mass (calculation): "Evidence from lattice and continuum studies supports the existence of a fully nonperturbative Higgs mechanism generating mass for gluons in linear covariant gauges." [QUOTE NOT FOUND, unreliable] — Nonperturbative Higgs-Schwinger mechanism at the origin of the gluon mass and color confin (2026-03-23, arXiv:2603.22181)
+- gluon mass (calculation): "gluons acquire a gauge‑invariant mass through a topological B∧F interaction." [QUOTE NOT FOUND, unreliable] — Topological Gluon Mass and Shear Viscosity of the Quark--Gluon Plasma (2026-03-14, arXiv:2603.13947)
+- gluon mass (prediction): "when the topological mass scale is comparable to the soft momentum scale of the plasma, m∼gT" [QUOTE NOT FOUND, unreliable] — Topological Gluon Mass and Shear Viscosity of the Quark--Gluon Plasma (2026-03-14, arXiv:2603.13947)
 
-### Relationships reported (16)
+### Relationships reported (30)
 
 - rotating gluon plasma gluon (word for word) — Relating negative moment of inertia and phase structure of vortical gluon plasma (arXiv:2612.29608)
 - gluon TMDs are related to gluon‑field correlators gluon TMDs (word for word) — Correlation limit of DIS dijet production at the subeikonal order and gluon TMDs (arXiv:2611.40919)
@@ -73,6 +83,13 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - gluon fusion into π0, η, η' gluon (word for word) — Two gluon fusion into a $π^0$, $η$, or $η'$ in a relatively weak magnetic field (arXiv:2610.41020)
 - gluon fusion Higgs boson pair production (word for word) — Top-Quark Mass Scheme Uncertainties in Higgs Boson Pair Production via Gluon Fusion (arXiv:2610.20551)
 - gluon response transverse‑traceless gluon amplitude A_g(t)+B_g(t) (word for word) — Gottfried-Jackson polarization filters for holographic dilaton and transverse-traceless gl (arXiv:2609.33908)
+- auxiliary color-octet scalar field corresponding to the longitudinally polarized gluons auxiliary color-octet scalar field (word for word) — Dynamical effects of gluon mass and small longitudinal momentum in heavy-quark bound state (arXiv:2606.29455)
+- production channel Higgs boson (word for word) — Search for dark photons from Higgs boson decays in the gluon-gluon fusion channel in proto (arXiv:2606.14362)
+- effective coupling Higgs boson (word for word) — Constraints on the Higgs-gluon effective coupling through $h \to γγ$ decays at the LHC (arXiv:2606.10576)
+- interaction compact charmonium (word for word) — Scalar and spin-two energy-momentum-tensor structure in near-threshold charmonium probes o (arXiv:2606.08835)
+- mass-shell structure massive full gluon propagator (word for word) — The Mass Gap Approach to QCD. II. The non-perturbative renormalization theory for the mass (arXiv:2605.21547)
+- confinement massive gluon states (word for word) — The Mass Gap Approach to QCD. II. The non-perturbative renormalization theory for the mass (arXiv:2605.21547)
+- propagator gluon (word for word) — Interplay of magnetic field and non-extensivity on heavy quark potential in the quark-gluo (doi:10.1088/1674-1137/ae662d)
 - gluon fields appear in higher‑twist expansion of dijet cross section gluon fields (quote not found) — Correlation limit of DIS dijet production at the subeikonal order and gluon TMDs (arXiv:2611.40919)
 - gluon exchanges acquire anisotropic Debye mass gluon (quote not found) — Quarkonium spin alignment in sheared quark-gluon plasma (arXiv:2611.39481)
 - gluon mass generation is a consequence of breaking of conformal symmetry conformal symmetry (quote not found) — Universal bifurcation threshold for dynamical gluon mass generation (doi:10.1016/j.physletb.2026.141151)
@@ -80,9 +97,12 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - gluon polarization configurations affect fragmentation gluon polarization (quote not found) — Polarized gluon TMD fragmentation into spin-1 quarkonium at NLO (arXiv:2611.15918)
 - gluon propagator prevents gluons from appearing in the physical spectrum physical spectrum (quote not found) — The Mass Gap Approach to QCD. III. Solution of the gluon confinement problem (arXiv:2611.07897)
 - bound state two nonperturbative gluons in a color‑singlet state (quote not found) — Unitarity dressing of the dynamical gluon mass scale (arXiv:2609.10903)
+- small‑p⁺ divergences in the dynamics of gluons small‑p⁺ divergences (quote not found) — Dynamical effects of gluon mass and small longitudinal momentum in heavy-quark bound state (arXiv:2606.29455)
+- gluon screening mass suppresses the quark‑gluon interaction quark‑gluon interaction (quote not found) — From magnetic to inverse magnetic catalysis: The interplay of quark and gluon mass generat (arXiv:2606.23736)
 
 ### Latest papers that name you
 
+- 2026-12-19 · Effective templates: Modeling gluon-fusion Di-Higgs signal in HEFT using the matrix method at the LHC and HL-LHC
 - 2026-12-18 · Next-to-leading order electroweak corrections to diphoton production in gluon fusion
 - 2026-12-17 · Exact resistive electromagnetic fields on a Bjorken background: general solution, late-time attractor, and field-driven 
 - 2026-12-17 · Full-Color Two-Loop Six-Gluon Amplitudes in $\mathcal{N}{=}4$ Super Yang-Mills Theory
@@ -92,7 +112,6 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - 2026-12-16 · Decays of glueball within constituent gluon model — No statements about the gluon itself are made in this abstract.
 - 2026-12-16 · A first look at the two-loop QCD amplitudes for $t\bar{t}H$ production in the gluon channel
 - 2026-12-16 · Four-Gluon Amplitudes in Global de Sitter Spacetime
-- 2026-12-16 · Pseudoscalar Higgs boson rapidity distributions in gluon-gluon fusion: next-to-soft virtual resummation with modern PDFs
 
 ## What is not known
 
@@ -101,7 +120,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-11 recorded steps. First: 2026-12-22T04:24:48Z by layer0-builder.
+11 recorded steps. First: 2026-12-23T04:28:32Z by layer0-builder.
 
 - layer0-builder: 10 steps
 - watch: 1 steps

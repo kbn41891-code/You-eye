@@ -1,4 +1,439 @@
 {
+ "3178480": {
+  "claims": [],
+  "read_at": "2026-12-23T04:21:56Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No numerical statements about the Higgs boson properties."
+ },
+ "3179893": {
+  "claims": [],
+  "read_at": "2026-12-23T04:21:56Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No numerical statements about the Higgs boson properties."
+ },
+ "3182458": {
+  "claims": [
+   {
+    "kind": "limit",
+    "property": "H H H production cross‑section upper limit",
+    "quote": "observed (expected) 95% confidence level upper limits on the signal cross section are set at 44 (43) fb",
+    "uncertainty": "",
+    "unit": "fb",
+    "value": "44"
+   },
+   {
+    "kind": "limit",
+    "property": "H H H production cross‑section upper limit (expected)",
+    "quote": "observed (expected) 95% confidence level upper limits on the signal cross section are set at 44 (43) fb",
+    "uncertainty": "",
+    "unit": "fb",
+    "value": "43"
+   },
+   {
+    "kind": "limit",
+    "property": "κ4",
+    "quote": "observed (expected) constraint on the quartic coupling modifier κ4 is -177 < κ4 < 185 (-180 < κ4 < 190)",
+    "uncertainty": "",
+    "unit": "",
+    "value": "-177 < κ4 < 185"
+   },
+   {
+    "kind": "limit",
+    "property": "κ3",
+    "quote": "corresponding constraint on the trilinear coupling modifier κ3 is -7.4 < κ3 < 12.4 (-6.4 < κ3 < 11.2)",
+    "uncertainty": "",
+    "unit": "",
+    "value": "-7.4 < κ3 < 12.4"
+   }
+  ],
+  "read_at": "2026-12-23T04:21:56Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "trilinear and quartic Higgs self‑couplings",
+    "quote": "The H H H process is directly sensitive to both the trilinear and quartic Higgs self‑couplings",
+    "relation": "H H H production"
+   }
+  ],
+  "relevance": "Provides limits on triple‑Higgs production cross‑section and on the Higgs self‑coupling modifiers κ4 and κ3."
+ },
+ "3182759": {
+  "claims": [],
+  "read_at": "2026-12-23T04:21:56Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the Higgs boson itself."
+ },
+ "3183142": {
+  "claims": [],
+  "read_at": "2026-12-23T04:21:56Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the Higgs boson properties."
+ },
+ "3183316": {
+  "claims": [],
+  "read_at": "2026-12-23T04:17:07Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "gluon‑gluon fusion",
+    "quote": "differential cross‑section measurements in Higgs boson transverse momentum for gluon‑gluon fusion production",
+    "relation": "production via"
+   },
+   {
+    "other": "vector‑boson fusion",
+    "quote": "inclusive cross‑section measurement for vector‑boson fusion production",
+    "relation": "production via"
+   },
+   {
+    "other": "ττ",
+    "quote": "Cross‑section measurements of boosted Higgs boson production in final states with pairs of hadronically decaying τ‑leptons",
+    "relation": "decays to"
+   }
+  ],
+  "relevance": "Measures cross‑sections for boosted Higgs production in the ττ final state, but does not provide numerical values for Higgs properties."
+ },
+ "3183548": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "width",
+    "quote": "yielding $Γ_H$ = 5.1$^{+2.0}_{-1.8}$ MeV",
+    "uncertainty": "+2.0_-1.8",
+    "unit": "MeV",
+    "value": "5.1"
+   }
+  ],
+  "read_at": "2026-12-23T04:17:07Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "gluon‑fusion",
+    "quote": "Tests of gluon‑fusion production within the standard model effective field theory framework are performed.",
+    "relation": "production via"
+   },
+   {
+    "other": "ZZ and WW",
+    "quote": "A combined analysis of the H→ZZ and PH→WW channels is performed to improve sensitivity to the Higgs boson width",
+    "relation": "decays to"
+   }
+  ],
+  "relevance": "Provides a direct measurement of the Higgs boson width from off‑shell production."
+ },
+ "3183589": {
+  "claims": [
+   {
+    "kind": "prediction",
+    "property": "branching ratio of h → bs",
+    "quote": "the branching ratio of $h \rightarrow bs$ can significantly deviate from the Standard Model (SM) expectation",
+    "uncertainty": "",
+    "unit": "",
+    "value": ""
+   }
+  ],
+  "read_at": "2026-12-23T04:17:07Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "b s",
+    "quote": "Higgs decay process $h \rightarrow bs$",
+    "relation": "decays to"
+   }
+  ],
+  "relevance": "Discusses a flavor-violating decay of the Higgs boson, h → bs, within a specific supersymmetric model."
+ },
+ "3184961": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "mass",
+    "quote": "The Higgs boson mass is measured to be $m_H$ = 125.13 ± 0.15 GeV",
+    "uncertainty": "0.15",
+    "unit": "GeV",
+    "value": "125.13"
+   },
+   {
+    "kind": "measurement",
+    "property": "mass",
+    "quote": "resulting in $m_H$ = 125.06 ± 0.14 GeV",
+    "uncertainty": "0.14",
+    "unit": "GeV",
+    "value": "125.06"
+   }
+  ],
+  "read_at": "2026-12-23T04:17:07Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Provides a precise measurement of the Higgs boson mass in the diphoton channel."
+ },
+ "3186560": {
+  "claims": [
+   {
+    "kind": "limit",
+    "property": "κ3 at 3 TeV",
+    "quote": "0.80<κ_3<1.29 at 3 TeV",
+    "uncertainty": "",
+    "unit": "",
+    "value": "0.80"
+   },
+   {
+    "kind": "limit",
+    "property": "κ3 at 10 TeV",
+    "quote": "0.96<κ_3<1.05 at 10 TeV",
+    "uncertainty": "",
+    "unit": "",
+    "value": "0.96"
+   }
+  ],
+  "read_at": "2026-12-23T04:12:19Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "vector boson fusion Higgs pair production",
+    "quote": "Higgs boson pair production via vector boson fusion",
+    "relation": "production"
+   },
+   {
+    "other": "b̄b b̄b",
+    "quote": "b̄b b̄b final state",
+    "relation": "final state"
+   }
+  ],
+  "relevance": "projected sensitivity to trilinear Higgs self‑coupling at multi‑TeV muon colliders"
+ },
+ "3187358": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "signal strength μ",
+    "quote": "μ= 0.64^{+0.44}_{-0.39}",
+    "uncertainty": "+0.44/-0.39",
+    "unit": "",
+    "value": "0.64"
+   },
+   {
+    "kind": "measurement",
+    "property": "signal strength μ (combined)",
+    "quote": "μ= 1.03^{+0.35}_{-0.32}",
+    "uncertainty": "+0.35/-0.32",
+    "unit": "",
+    "value": "1.03"
+   }
+  ],
+  "read_at": "2026-12-23T04:12:19Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "H → γℓℓ (ℓ = e, μ) with mℓℓ < 30 GeV",
+    "quote": "Higgs boson decaying into a photon and a pair of electrons or muons with an invariant mass mℓℓ < 30 GeV",
+    "relation": "decay"
+   }
+  ],
+  "relevance": "measurement of Higgs → γℓℓ with low‑mass dilepton system"
+ },
+ "3187937": {
+  "claims": [],
+  "read_at": "2026-12-23T04:12:19Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "W boson fusion di‑Higgs production",
+    "quote": "W boson fusion di‑Higgs production",
+    "relation": "production"
+   },
+   {
+    "other": "κλ, κV, κ2V",
+    "quote": "Higgs self‑coupling modifier (κλ) and Higgs‑gauge boson coupling modifiers (κV and κ2V)",
+    "relation": "modifier"
+   }
+  ],
+  "relevance": "studies sensitivity to Higgs self‑coupling via W‑boson fusion at a 3 TeV collider"
+ },
+ "3188737": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "inclusive production rate relative to SM",
+    "quote": "0.990 ± 0.027",
+    "uncertainty": "±0.027",
+    "unit": "",
+    "value": "0.990"
+   },
+   {
+    "kind": "measurement",
+    "property": "self‑coupling modifier κλ",
+    "quote": "κλ= 1.3^{+3.1}_{-1.6}",
+    "uncertainty": "+3.1/-1.6",
+    "unit": "",
+    "value": "1.3"
+   },
+   {
+    "kind": "measurement",
+    "property": "b‑quark running mass at Higgs scale",
+    "quote": "m_b(m_H) = 2.73^{+0.27}_{-0.25} GeV",
+    "uncertainty": "+0.27/-0.25",
+    "unit": "GeV",
+    "value": "2.73"
+   },
+   {
+    "kind": "measurement",
+    "property": "total width Γ_H",
+    "quote": "Γ_H = 3.6^{+2.1}_{-1.6} MeV",
+    "uncertainty": "+2.1/-1.6",
+    "unit": "MeV",
+    "value": "3.6"
+   }
+  ],
+  "read_at": "2026-12-23T04:12:19Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "pp collisions at √s = 13 TeV",
+    "quote": "proton–proton collision data collected by the ATLAS experiment at the LHC at √s = 13 TeV",
+    "relation": "production"
+   }
+  ],
+  "relevance": "provides inclusive Higgs production rate, self‑coupling modifier, b‑quark mass, total width"
+ },
+ "3188848": {
+  "claims": [
+   {
+    "kind": "calculation",
+    "property": "total decay width to doubly heavy baryons",
+    "quote": "We have provided accurate predictions for the total decay widths and branching ratios of Higgs boson into these baryons.",
+    "uncertainty": "",
+    "unit": "",
+    "value": ""
+   }
+  ],
+  "read_at": "2026-12-23T04:17:07Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "Ξ_cc, Ξ_cc*, Ξ_bb, Ξ_bb*, Ξ_bc, Ξ_bc*, Λ_bc",
+    "quote": "Higgs boson decays into the Ξ_cc, Ξ_cc*, Ξ_bb, Ξ_bb*, Ξ_bc, Ξ_bc*, and Λ_bc baryons",
+    "relation": "decays to"
+   }
+  ],
+  "relevance": "Calculates decay widths and branching ratios of the Higgs boson into doubly heavy baryons."
+ },
+ "3190416": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "mass",
+    "quote": "FCC‑ee can reach a Higgs boson mass precision of 4 MeV",
+    "uncertainty": "",
+    "unit": "MeV",
+    "value": "4 MeV"
+   }
+  ],
+  "read_at": "2026-12-23T04:12:19Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "mentions Higgs boson mass precision achievable at FCC‑ee"
+ },
+ "3191597": {
+  "claims": [],
+  "read_at": "2026-12-23T04:07:28Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "bs",
+    "quote": "process h → bs",
+    "relation": "decay"
+   }
+  ],
+  "relevance": "Analysis of the rare decay h → bs in a Generational Three‑Higgs‑Doublet Model."
+ },
+ "3196317": {
+  "claims": [
+   {
+    "kind": "limit",
+    "property": "trilinear self‑coupling modifier",
+    "quote": "upper bound on the trilinear self‑coupling modifier ... to ~4.9 from the experimental limit of 6.1",
+    "uncertainty": "",
+    "unit": "",
+    "value": "4.9"
+   }
+  ],
+  "read_at": "2026-12-23T04:07:28Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "trilinear",
+    "quote": "trilinear and quartic self‑couplings",
+    "relation": "self‑coupling"
+   },
+   {
+    "other": "quartic",
+    "quote": "trilinear and quartic self‑couplings",
+    "relation": "self‑coupling"
+   }
+  ],
+  "relevance": "Impact of higher‑order contributions on Higgs‑boson self‑couplings."
+ },
+ "3198036": {
+  "claims": [],
+  "read_at": "2026-12-23T04:07:28Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "Vγ (V = Z, γ)",
+    "quote": "heavy CP‑even Higgs boson, H → Vγ (V = Z, γ)",
+    "relation": "decay"
+   },
+   {
+    "other": "gluon-gluon fusion",
+    "quote": "both produced via gluon-gluon fusion",
+    "relation": "production"
+   }
+  ],
+  "relevance": "Two-loop QCD corrections to heavy CP-even Higgs decays into Vγ in a Type‑I THDM."
+ },
+ "3198782": {
+  "claims": [
+   {
+    "kind": "limit",
+    "property": "width",
+    "quote": "The observed (expected) limit on the Higgs boson width is Γ_H < 92 (138) MeV at 95% confidence level.",
+    "uncertainty": "",
+    "unit": "MeV",
+    "value": "92"
+   }
+  ],
+  "read_at": "2026-12-23T04:07:28Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "γγ",
+    "quote": "H → γγ process",
+    "relation": "decay"
+   },
+   {
+    "other": "gluon-gluon fusion",
+    "quote": "continuum γγ production, both produced via gluon-gluon fusion",
+    "relation": "production"
+   }
+  ],
+  "relevance": "Constraint on the Higgs boson width from diphoton final state interference."
+ },
+ "3199153": {
+  "claims": [],
+  "read_at": "2026-12-23T04:07:28Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "vector boson fusion",
+    "quote": "Higgs boson production via vector boson fusion (VBF)",
+    "relation": "production"
+   }
+  ],
+  "relevance": "Simulation study of Higgs boson production via vector boson fusion with anomalous couplings."
+ },
  "3200158": {
   "claims": [
    {
@@ -14,6 +449,31 @@
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "Observed signal strength for H→Zγ decay"
+ },
+ "3201436": {
+  "claims": [],
+  "read_at": "2026-12-23T04:21:56Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the Higgs boson properties."
+ },
+ "3201493": {
+  "claims": [],
+  "read_at": "2026-12-23T04:17:07Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "dark matter candidates",
+    "quote": "First, the Higgs boson’s couplings to dark matter candidates are investigated by analyzing fully and partially invisible decay channels.",
+    "relation": "couplings to dark matter candidates"
+   },
+   {
+    "other": "new high-mass scalar bosons",
+    "quote": "Second, interactions between the Higgs and new high-mass scalar bosons are probed to explore extensions of the scalar sector.",
+    "relation": "interactions with new high-mass scalar bosons"
+   }
+  ],
+  "relevance": "No numerical or property claim about the Higgs boson itself is made; the abstract only discusses using the Higgs as a probe for new physics."
  },
  "3202079": {
   "claims": [
@@ -83,6 +543,24 @@
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "The abstract discusses limitations of quantum tomography in Higgs boson decays but does not provide any numerical Higgs property."
+ },
+ "3207379": {
+  "claims": [],
+  "read_at": "2026-12-23T04:07:28Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "Higgs boson pair production",
+    "quote": "non‑resonant Higgs boson pair production",
+    "relation": "production"
+   },
+   {
+    "other": "bbWW",
+    "quote": "fully leptonic bbWW final state",
+    "relation": "decay"
+   }
+  ],
+  "relevance": "Search for non‑resonant Higgs boson pair production in the fully leptonic bbWW final state."
  },
  "3207779": {
   "claims": [
@@ -357,6 +835,19 @@
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "No numerical or property information about the Higgs boson is reported in the abstract."
+ },
+ "3231960": {
+  "claims": [],
+  "read_at": "2026-12-23T04:12:19Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "pp → HH → 4b",
+    "quote": "pp→HH→4b",
+    "relation": "production"
+   }
+  ],
+  "relevance": "search for Higgs pair production in 4b final state, no numerical claim about Higgs properties"
  },
  "3232858": {
   "claims": [],

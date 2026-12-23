@@ -1,10 +1,317 @@
 {
+ "3110779": {
+  "claims": [],
+  "read_at": "2026-12-23T04:21:14Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Extracts a model‑independent dipole amplitude using PINNs, which depends on gluon saturation dynamics, but no explicit gluon property values are given."
+ },
+ "3113739": {
+  "claims": [],
+  "read_at": "2026-12-23T04:21:14Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Derives the BK equation for dipole gluon density; no numerical gluon property is stated."
+ },
+ "3115430": {
+  "claims": [],
+  "read_at": "2026-12-23T04:21:14Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Studies decay properties of two‑ and three‑gluon glueballs, inferring the gluon component in certain mesons, but no numerical gluon property is quoted."
+ },
+ "3125663": {
+  "claims": [],
+  "read_at": "2026-12-23T04:21:14Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Measures an observable sensitive to gluon polarization in the parton shower, confirming that gluon spin effects are present, but no quantitative gluon property is reported."
+ },
+ "3127239": {
+  "claims": [],
+  "read_at": "2026-12-23T04:21:14Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Describes a Bayesian emulator for quark‑gluon plasma modeling; no direct statements about gluon properties are made."
+ },
+ "3128062": {
+  "claims": [],
+  "read_at": "2026-12-23T04:21:14Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Discusses the gluon Sivers function and its small‑x evolution, but does not give numerical properties of the gluon itself."
+ },
+ "3128451": {
+  "claims": [],
+  "read_at": "2026-12-23T04:16:25Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "V→ggg",
+    "quote": "the three‑gluon decay V→ggg",
+    "relation": "decay"
+   }
+  ],
+  "relevance": "Discusses three‑gluon decays of quarkonia, no direct gluon property values."
+ },
+ "3129877": {
+  "claims": [
+   {
+    "kind": "calculation",
+    "property": "gluon mass",
+    "quote": "gluons acquire a gauge‑invariant mass through a topological B∧F interaction.",
+    "uncertainty": "",
+    "unit": "",
+    "value": "gauge‑invariant mass through a topological B∧F interaction"
+   },
+   {
+    "kind": "prediction",
+    "property": "gluon mass",
+    "quote": "when the topological mass scale is comparable to the soft momentum scale of the plasma, m∼gT",
+    "uncertainty": "",
+    "unit": "",
+    "value": "m∼gT"
+   }
+  ],
+  "read_at": "2026-12-23T04:16:25Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Introduces a topological gluon mass and its effect on transport properties."
+ },
+ "3132767": {
+  "claims": [
+   {
+    "kind": "calculation",
+    "property": "gluon mass",
+    "quote": "Evidence from lattice and continuum studies supports the existence of a fully nonperturbative Higgs mechanism generating mass for gluons in linear covariant gauges.",
+    "uncertainty": "",
+    "unit": "",
+    "value": "non‑perturbative Higgs mechanism generates mass for gluons"
+   }
+  ],
+  "read_at": "2026-12-23T04:16:25Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "unphysical Goldstone boson",
+    "quote": "The corresponding unphysical Goldstone boson is a bound‑state superposition of two gluons, three gluons, a ghost‑antighost, and a quark‑antiquark pair.",
+    "relation": "bound state"
+   }
+  ],
+  "relevance": "Mentions a non‑perturbative mechanism that generates a gluon mass."
+ },
+ "3136451": {
+  "claims": [],
+  "read_at": "2026-12-23T04:16:25Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Studies photon production from gluon splitting/fusion, no gluon property values."
+ },
+ "3148495": {
+  "claims": [],
+  "read_at": "2026-12-23T04:16:25Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Considers gluon production in a chiral magnetic background, but does not give numerical gluon properties."
+ },
+ "3149852": {
+  "claims": [],
+  "read_at": "2026-12-23T04:16:25Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Discusses the anomalous dimension of the gluon operator, not a direct property of the gluon itself."
+ },
+ "3157750": {
+  "claims": [],
+  "read_at": "2026-12-23T04:11:36Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "single transverse‑spin asymmetry (SSA) in J/ψ production",
+    "quote": "twist‑3 gluon contribution to the single transverse‑spin asymmetry (SSA) in J/ψ production",
+    "relation": "contribution"
+   },
+   {
+    "other": "three‑dimensional motion of gluons inside the proton",
+    "quote": "serves as a key probe to understand the three‑dimensional motion of gluons inside the proton",
+    "relation": "probe"
+   }
+  ],
+  "relevance": "The abstract describes the twist‑3 gluon contribution to single transverse‑spin asymmetry in J/ψ production, indicating a role for gluons in spin‑dependent observables."
+ },
+ "3158555": {
+  "claims": [
+   {
+    "kind": "calculation",
+    "property": "gluon pole mass",
+    "quote": "exactly define the dynamically generated gluon pole mass",
+    "uncertainty": "",
+    "unit": "",
+    "value": "dynamically generated"
+   }
+  ],
+  "read_at": "2026-12-23T04:11:36Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "massive full gluon propagator",
+    "quote": "mass-shell structure of the massive full gluon propagator",
+    "relation": "mass-shell structure"
+   },
+   {
+    "other": "massive gluon states",
+    "quote": "prevents them to appear in the physical spectrum (confinement of the massive gluon states)",
+    "relation": "confinement"
+   }
+  ],
+  "relevance": "The abstract introduces a dynamically generated gluon pole mass and discusses its properties in the context of a non‑perturbative renormalization program."
+ },
+ "3166375": {
+  "claims": [],
+  "read_at": "2026-12-23T04:11:36Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "compact charmonium",
+    "quote": "the leading interaction of compact charmonium with soft gluonic fields",
+    "relation": "interaction"
+   }
+  ],
+  "relevance": "The abstract discusses the interaction of compact charmonium with soft gluonic fields via the chromoelectric operator, but does not give any numerical values for gluon properties."
+ },
+ "3167185": {
+  "claims": [
+   {
+    "kind": "limit",
+    "property": "κ_g",
+    "quote": "|κ_g| ∈ [0.80, 1.20] at 68% CL",
+    "uncertainty": "",
+    "unit": "",
+    "value": "0.80"
+   },
+   {
+    "kind": "limit",
+    "property": "κ_g",
+    "quote": "|κ_g| ∈ [0.80, 1.20] at 68% CL",
+    "uncertainty": "",
+    "unit": "",
+    "value": "1.20"
+   },
+   {
+    "kind": "limit",
+    "property": "κ_g",
+    "quote": "|κ_g| ∈ [0.70, 1.30] at 95% CL",
+    "uncertainty": "",
+    "unit": "",
+    "value": "0.70"
+   },
+   {
+    "kind": "limit",
+    "property": "κ_g",
+    "quote": "|κ_g| ∈ [0.70, 1.30] at 95% CL",
+    "uncertainty": "",
+    "unit": "",
+    "value": "1.30"
+   }
+  ],
+  "read_at": "2026-12-23T04:11:36Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "Higgs boson",
+    "quote": "Higgs-gluon effective coupling modifier, κ_g",
+    "relation": "effective coupling"
+   }
+  ],
+  "relevance": "The abstract reports constraints on the Higgs–gluon effective coupling modifier κ_g, which is related to the gluon’s interaction strength with the Higgs boson."
+ },
+ "3168364": {
+  "claims": [],
+  "read_at": "2026-12-23T04:06:46Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about gluon properties."
+ },
+ "3168549": {
+  "claims": [],
+  "read_at": "2026-12-23T04:11:36Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "Higgs boson",
+    "quote": "The analysis is optimised for the gluon-gluon fusion production channel",
+    "relation": "production channel"
+   }
+  ],
+  "relevance": "The abstract discusses gluon-gluon fusion as the production channel for Higgs boson decays, but does not provide any numerical or qualitative information about gluon properties."
+ },
+ "3170833": {
+  "claims": [],
+  "read_at": "2026-12-23T04:06:46Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about gluon properties."
+ },
+ "3171483": {
+  "claims": [
+   {
+    "kind": "calculation",
+    "property": "gluon screening mass",
+    "quote": "increase in the gluon screening mass",
+    "uncertainty": "",
+    "unit": "",
+    "value": ""
+   }
+  ],
+  "read_at": "2026-12-23T04:06:46Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "quark‑gluon interaction",
+    "quote": "gluon screening mass suppresses the quark‑gluon interaction",
+    "relation": "gluon screening mass suppresses the quark‑gluon interaction"
+   }
+  ],
+  "relevance": "Mentions an increase in the gluon screening mass in a magnetic field."
+ },
+ "3177311": {
+  "claims": [],
+  "read_at": "2026-12-23T04:06:46Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about gluon properties."
+ },
+ "3177393": {
+  "claims": [],
+  "read_at": "2026-12-23T04:06:46Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about gluon properties."
+ },
  "3180438": {
   "claims": [],
   "read_at": "2026-12-23T04:01:57Z",
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "No statements about gluon properties."
+ },
+ "3180944": {
+  "claims": [],
+  "read_at": "2026-12-23T04:11:36Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "gluon",
+    "quote": "non‑extensive corrections to the gluon self‑energy and the resummed gluon propagator",
+    "relation": "self‑energy"
+   },
+   {
+    "other": "gluon",
+    "quote": "resummed gluon propagator in the Keldysh representation",
+    "relation": "propagator"
+   }
+  ],
+  "relevance": "The abstract discusses the gluon self‑energy and propagator in a magnetised, non‑extensive quark‑gluon plasma, but does not provide numerical values for gluon properties."
  },
  "3183116": {
   "claims": [],
@@ -196,6 +503,33 @@
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "Examines net‑charge fluctuations in QGP, no gluon‑specific statements"
+ },
+ "3220826": {
+  "claims": [
+   {
+    "kind": "calculation",
+    "property": "gluon mass",
+    "quote": "gluon mass parameter",
+    "uncertainty": "",
+    "unit": "",
+    "value": ""
+   }
+  ],
+  "read_at": "2026-12-23T04:06:46Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "auxiliary color-octet scalar field",
+    "quote": "auxiliary color-octet scalar field corresponding to the longitudinally polarized gluons",
+    "relation": "auxiliary color-octet scalar field corresponding to the longitudinally polarized gluons"
+   },
+   {
+    "other": "small‑p⁺ divergences",
+    "quote": "small‑p⁺ divergences in the dynamics of gluons",
+    "relation": "small‑p⁺ divergences in the dynamics of gluons"
+   }
+  ],
+  "relevance": "Discusses a gluon mass parameter and its role in regularizing divergences."
  },
  "3221059": {
   "claims": [],

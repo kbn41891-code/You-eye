@@ -152,64 +152,74 @@ Not counted (mass, unspecified mass definition (Wikidata)): 172760 from wikidata
 
 ## What you have been reading (literature watch)
 
-143 papers that name you (INSPIRE-HEP, since 2026); 54 read so far, 83 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+143 papers that name you (INSPIRE-HEP, since 2026); 84 read so far, 83 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
 
-### Values and limits reported about you (13)
+### Values and limits reported about you (23)
 
+- top-quark toponium cross‑section (measurement): "cross sections range from about 3 to 13 pb" [word for word] — Top-Quark Physics after Evidence for Toponium (2026-11-17, arXiv:2611.22421)
+- top‑quark production cross‑section in Pb+Pb at 5.02 TeV (measurement): "The cross section is compared to theoretical predictions based on various nPDF sets." [word for word] — Top quark and UPC jet probes of nuclear matter with ATLAS (2026-11-15, INSPIRE 3231643)
+- top-quark mass shift (calculation): "For M_t = 172.3 GeV, the shift is -216 MeV" [word for word] — $\mathcal{O}(αα_s^2)$ corrections to the Top Quark mass (2026-09-30, arXiv:2609.40229)
 - electroweak electric dipole moment operator scale (prediction): "project a 95% CL sensitivity to new-physics scales (the inverse dipole couplings) of 10-15 TeV for the electroweak electric dipoles at the FCC-ee" [word for word] — Probing CP-violating top-quark dipole moments with tomographic observables (2026-08-12, arXiv:2608.12463)
 - top chromo-electric dipole moment operator scale (prediction): "of 40 (200) TeV for the top chromo-electric dipole moment at the LHC Run 2 (HL-LHC)." [word for word] — Probing CP-violating top-quark dipole moments with tomographic observables (2026-08-12, arXiv:2608.12463)
 - σ(t t̄ a) × BR(a → ττ) (limit): "ranging from 0.4 pb at m_a=20 GeV to 0.05 pb at m_a=85 GeV." [word for word] — Search for Lorentz-boosted di-$τ$ resonances produced in association with top quark pairs  (2026-07-30, arXiv:2607.28484)
 - uncertainty on top‑quark mass interpretation (prediction): "an uncertainty about 200-300 MeV, hence of the order of Λ_QCD." [word for word] — Top-quark mass interpretation from simulation of top-flavoured mesons (2026-07-27, arXiv:2607.24935)
+- branching ratio of t → bH⁺ with H⁺ mass 80–150 GeV (measurement): "the branching ratio of the top quark decaying into a charged Higgs boson with mass in the range 80–150 GeV and a bottom quark reaches 0.97" [word for word] — Laser-assisted production of the light charged Higgs boson from top quark decay in the typ (2026-03-31, arXiv:2604.01243)
 - branching fraction of t → HNL + ℓ + b (limit): "Observed upper limits at 95% confidence level are set on the branching fraction of the top quark decay into an HNL, a charged lepton, and a bottom quark, varying between [1.1 (0.71)] ×10$^{-5}$ ..." [QUOTE NOT FOUND, unreliable] — Search for heavy neutral leptons in top quark decays with same-sign, same-flavor dilepton  (2026-11-03, arXiv:2611.04904)
 - branching fraction of t → HNL + ℓ + b (limit): "... varying between [1.1 (0.71)] ×10$^{-5}$ and [4.8 (3.0)] ×10$^{-5}$ ..." [QUOTE NOT FOUND, unreliable] — Search for heavy neutral leptons in top quark decays with same-sign, same-flavor dilepton  (2026-11-03, arXiv:2611.04904)
 - branching fraction of t → HNL + ℓ + b (limit): "and between [3.7 (3.4)] ×10$^{-6}$ and [2.4 (1.3)] ×10$^{-5}$ ..." [QUOTE NOT FOUND, unreliable] — Search for heavy neutral leptons in top quark decays with same-sign, same-flavor dilepton  (2026-11-03, arXiv:2611.04904)
 - branching fraction of t → HNL + ℓ + b (limit): "... and between [3.7 (3.4)] ×10$^{-6}$ and [2.4 (1.3)] ×10$^{-5}$ ..." [QUOTE NOT FOUND, unreliable] — Search for heavy neutral leptons in top quark decays with same-sign, same-flavor dilepton  (2026-11-03, arXiv:2611.04904)
+- tH signal strength (measurement): "The measured signal strength is μtH = 8.1 ± 2.6 (stat.) ± 2.0 (syst.)" [QUOTE NOT FOUND, unreliable] — Search for Associated Production of a Higgs Boson with a Single Top Quark at $\sqrt s = 13 (2026-09-22, doi:10.1134/S1547477126700391)
 - FCNC top quark decay branching fractions (limit): "place the most stringent limits to date on FCNC top quark decay branching fractions via two-quark–two-lepton interactions." [QUOTE NOT FOUND, unreliable] — Search for top quark flavor-changing neutral currents in multilepton final states using an (2026-08-20, arXiv:2608.19547)
 - fiducial cross‑section × branching ratio (limit): "upper limits on the fiducial cross-section times branching ratio as a function of the masses of the VLQ and the spin-0 particle." [QUOTE NOT FOUND, unreliable] — Search for pair-production of vector-like $T$ quarks decaying into a top quark and a spin- (2026-07-30, arXiv:2607.28381)
 - |V_cb| (measurement): "The measured value is |V_cb|=4.59^{+0.44}_{-0.48}(stat)^{+0.64}_{-0.76}(syst)×10^{-2}." [QUOTE NOT FOUND, unreliable] — Measurement of the $\vert V_\text{cb}\vert$ element of the CKM matrix from top quark pair  (2026-07-30, INSPIRE 3185625)
 - Γt (prediction): "Γt = 1.321 (4)(2) × |Vtb|^2 + 0.027 (mt − 172.69) GeV" [QUOTE NOT FOUND, unreliable] — Precise predictions for the top quark decay$^\star$ (2026-05-09, doi:10.1016/j.jspc.2026.100402)
 - σt t̄ (measurement): "σt t̄ = 3.42−0.51+0.54 (stat)−0.43+0.50 (syst) μb" [QUOTE NOT FOUND, unreliable] — Measurement of the top quark pair production cross section in PbPb collisions at $ \sqrt{s (2026-04-29, arXiv:2604.27091)
+- decay width of t → (b̄c)[^1S0] + c + c + s̄ (measurement): "the decay widths for ... (b̄c)[^1S0] ... are 0.2251 MeV" [QUOTE NOT FOUND, unreliable] — Production of doubly heavy quarkonium associated with two heavy quarks via top quark decay (2026-04-16, arXiv:2604.15015)
+- decay width of t → (b̄c)[^3S1] + c + c + s̄ (measurement): "the decay widths for ... (b̄c)[^3S1] ... are 0.3099 MeV" [QUOTE NOT FOUND, unreliable] — Production of doubly heavy quarkonium associated with two heavy quarks via top quark decay (2026-04-16, arXiv:2604.15015)
+- decay width of t → (c̄c)[^1S0] + b + c + s̄ (measurement): "the decay widths for ... (c̄c)[^1S0] ... are 0.0537 MeV" [QUOTE NOT FOUND, unreliable] — Production of doubly heavy quarkonium associated with two heavy quarks via top quark decay (2026-04-16, arXiv:2604.15015)
+- decay width of t → (c̄c)[^3S1] + b + c + s̄ (measurement): "the decay widths for ... (c̄c)[^3S1] ... are 0.0555 MeV" [QUOTE NOT FOUND, unreliable] — Production of doubly heavy quarkonium associated with two heavy quarks via top quark decay (2026-04-16, arXiv:2604.15015)
+- top-quark mass (t-Quark Mass (Direct Measurements)) (measurement): "m_top = 172.52 ± 0.14 (stat) ± 0.30 (syst) GeV" [QUOTE NOT FOUND, unreliable] — Measurement of the top-quark mass using events with $J/\psi$ mesons decaying into a muon p (2026-03, INSPIRE 3181333)
 
-### Relationships reported (25)
+### Relationships reported (43)
 
 - top‑quark decay W^+ + X_b (word for word) — Complete angular analysis of polarized top-quark decay at NNLO in QCD (arXiv:2612.24399)
 - production of four top quarks four top quarks (word for word) — Study of four top quark production and search for vector-like leptons in final states with (arXiv:2612.24692)
 - production of three top quarks three top quarks (word for word) — Search for three top quark production in single-lepton, same-sign dilepton, and multilepto (arXiv:2612.25344)
 - top‑quark pair production γγ\to t\bar t (word for word) — Heavy Higgs effects on top-quark spin correlations and quantum entanglement at polarized p (arXiv:2611.36763)
+- top‑quark bound state top‑antiquark (toponium) (word for word) — Top-Quark Physics after Evidence for Toponium (arXiv:2611.22421)
 - production top quark pair (t\bar t) (word for word) — Steerability in top quark decays at the LHC (arXiv:2611.23368)
 - decay top quark (word for word) — Search for heavy top quark partners with charge 5/3 in the single-lepton final state in pr (arXiv:2611.14335)
 - decay top quark (word for word) — Search for heavy top quark partners with charge 5/3 in the single-lepton final state in pr (arXiv:2611.14335)
 - production top quark (word for word) — Charming Tops: Standard Model Measurement and Beyond the Standard Model Searches for a Sin (INSPIRE 3241907)
 - decay heavy neutral lepton (HNL) (word for word) — Search for heavy neutral leptons in top quark decays with same-sign, same-flavor dilepton  (arXiv:2611.04904)
 - decay W boson (word for word) — Search for heavy neutral leptons in top quark decays with same-sign, same-flavor dilepton  (arXiv:2611.04904)
+- production Higgs boson (word for word) — Search for Associated Production of a Higgs Boson with a Single Top Quark at $\sqrt s = 13 (doi:10.1134/S1547477126700391)
 - production top quark (word for word) — Search for top quark flavor-changing neutral currents in multilepton final states using an (arXiv:2608.19547)
 - production top quark pair (word for word) — Probing CP-violating top-quark dipole moments with tomographic observables (arXiv:2608.12463)
 - production top quark pair (word for word) — Search for Lorentz-boosted di-$τ$ resonances produced in association with top quark pairs  (arXiv:2607.28484)
 - decay top quark (word for word) — Search for pair-production of vector-like $T$ quarks decaying into a top quark and a spin- (arXiv:2607.28381)
+- production PbPb collisions (word for word) — Early EM fields in PbPb collisions via their effect on dimuon decays of Z bosons and top q (doi:10.1051/epjconf/202636407007)
+- decay W boson and b quark pair (word for word) — Early EM fields in PbPb collisions via their effect on dimuon decays of Z bosons and top q (doi:10.1051/epjconf/202636407007)
+- production four top quark events (word for word) — Search for resonances in four top quark events in the 2 lepton final state (arXiv:2604.14058)
+- decay heavy resonance → top quark + scalar boson (word for word) — Search for a new heavy resonance decaying to a top quark and a neutral scalar boson in pro (arXiv:2604.10729)
+- production vector‑like top quark T′ (word for word) — Search for a new heavy resonance decaying to a top quark and a neutral scalar boson in pro (arXiv:2604.10729)
+- production three top quarks (word for word) — Search for three-top-quark production in the single lepton, same-sign dilepton, and multil (INSPIRE 3142277)
 - top‑quark decay with jet emission additional jet (quote not found) — Two-loop QCD helicity amplitudes for jet radiation in top-quark decay (arXiv:2612.17092)
 - top‑quark mass extraction lepton–b‑jet invariant mass m_{\ell b} (quote not found) — Disentangling Colour Reconnection and Top-Quark Mass Using Charged-Particle Flow (arXiv:2611.40436)
-- production top quark (quote not found) — Measurement of top-quark production cross-sections and charge asymmetry at LHCb (doi:10.22323/1.541.0145)
-- production antitop quark (quote not found) — Measurement of top-quark production cross-sections and charge asymmetry at LHCb (doi:10.22323/1.541.0145)
-- asymmetry top quark (quote not found) — Measurement of top-quark production cross-sections and charge asymmetry at LHCb (doi:10.22323/1.541.0145)
-- production top quark pair (quote not found) — ATLAS measurements of top-quark pair production at the threshold (doi:10.22323/1.541.0147)
-- coupling top quark Yukawa coupling (quote not found) — ATLAS measurements of top-quark pair production at the threshold (doi:10.22323/1.541.0147)
-- production top quark pair (quote not found) — Top-Quark Pair Production and Decay in Extended Higgs Sectors (arXiv:2611.08388)
-- decay top quark (quote not found) — Top-Quark Pair Production and Decay in Extended Higgs Sectors (arXiv:2611.08388)
-- decay W boson (quote not found) — Measurement of the $\vert V_\text{cb}\vert$ element of the CKM matrix from top quark pair  (INSPIRE 3185625)
-- bound state top‑flavoured meson (quote not found) — Top-quark mass interpretation from simulation of top-flavoured mesons (arXiv:2607.24935)
+- top‑quark production in heavy‑ion collisions nuclear matter (Pb+Pb) (quote not found) — Top quark and UPC jet probes of nuclear matter with ATLAS (INSPIRE 3231643)
 
 ### Latest papers that name you
 
 - 2026-12-15 · Complete angular analysis of polarized top-quark decay at NNLO in QCD — Provides NNLO QCD corrections to polarized top‑quark decay distributions and notes that finite‑bottom‑mass effects modify the total width only at the per‑mille level.
 - 2026-12-15 · Study of four top quark production and search for vector-like leptons in final states with hadronically decaying tau lep — Measures the production cross section of four top quarks and sets a lower limit on vector‑like lepton mass, but gives no numerical values for top‑quark properties.
 - 2026-12-15 · Search for three top quark production in single-lepton, same-sign dilepton, and multilepton final states in proton-proto — Sets an upper limit on the triple‑top production cross section, with no numerical statements about top‑quark properties.
-- 2026-12-10 · Towards Foundation Models for HEP: Learning Universal Top-Quark Event Representations
+- 2026-12-10 · Towards Foundation Models for HEP: Learning Universal Top-Quark Event Representations — studies event representations for top‑quark production and classification
 - 2026-12-10 · Two-loop QCD helicity amplitudes for jet radiation in top-quark decay — Computes two‑loop helicity amplitudes for top‑quark decay with an additional jet, providing ingredients for NNLO QCD description of t\bar{t}j production; no numerical values for top‑quark properties are given.
 - 2026-11-30 · Disentangling Colour Reconnection and Top-Quark Mass Using Charged-Particle Flow — Studies the impact of colour reconnection on the extracted top‑quark mass from lepton–b‑jet invariant mass, noting mass shifts of order GeV, but does not report a new top‑quark mass measurement.
 - 2026-11-27 · Heavy Higgs effects on top-quark spin correlations and quantum entanglement at polarized photon colliders — Investigates heavy‑Higgs effects on t\bar{t} production at polarized photon colliders, noting modifications to spin‑correlation coefficients and entanglement observables, but provides no numerical values for top‑quark properties.
-- 2026-11-24 · Two-loop QCD amplitudes for $pp\toγγ$ with a top-quark loop
+- 2026-11-24 · Two-loop QCD amplitudes for $pp\toγγ$ with a top-quark loop — computes two‑loop QCD amplitudes for diphoton production with a closed top‑quark loop
 - 2026-11-17 · High precision theoretical predictions for the production of top-quark pairs associated with additional heavy particles 
-- 2026-11-17 · Top-Quark Physics after Evidence for Toponium
+- 2026-11-17 · Top-Quark Physics after Evidence for Toponium — reports evidence for toponium (tt̅ bound state) and discusses its cross‑sections
 
 ## What is not known
 
@@ -218,7 +228,7 @@ Not counted (mass, unspecified mass definition (Wikidata)): 172760 from wikidata
 
 ## How you were built
 
-207 recorded steps. First: 2026-12-22T04:24:48Z by layer0-builder.
+207 recorded steps. First: 2026-12-23T04:28:32Z by layer0-builder.
 
 - layer0-builder: 206 steps
 - watch: 1 steps

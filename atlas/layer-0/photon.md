@@ -50,33 +50,45 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## What you have been reading (literature watch)
 
-1299 papers that name you (INSPIRE-HEP, since 2026); 36 read so far, 252 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+1308 papers that name you (INSPIRE-HEP, since 2026); 66 read so far, 252 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
 
-### Values and limits reported about you (3)
+### Values and limits reported about you (6)
 
 - effective scale Λ (limit): "Λ/(C_1-C_2)^{1/4}\lesssim1.8\,\mathrm{MeV}" [word for word] — CMB Circular Polarization from Photon-Dark Photon Scattering (2026-11-26, arXiv:2611.35843)
 - pair generation rate (measurement): "spectral pair generation rate of $4.24 \times 10^6$ pairs s$^{-1}$ mW$^{-1}$ nm$^{-1}$" [word for word] — Compact and Long-Term Stable Polarization Entangled Photon-Pair Source (2026-11-21, arXiv:2611.29046)
+- photon mass (limit): "derive a photon mass bound of 1 eV" [word for word] — Cherenkov radiation constraint on the photon mass from a two-form gauge potential (2026-11-02, arXiv:2611.03488)
+- photon mass (limit): "1 eV ($ 10^ {- 36} $ kg)" [word for word] — Cherenkov radiation constraint on the photon mass from a two-form gauge potential (2026-11-02, arXiv:2611.03488)
+- localization (review): "single photons cannot be strictly localized" [word for word] — Photon localization: Local measurements, localized states, and causality (2026-10-21, arXiv:2610.30473)
 - photon gauge invariance (calculation): "photon gauge invariance ($q^\lambda V_{\dots\lambda\dots} = 0$)" [QUOTE NOT FOUND, unreliable] — General Formulation of Covariant Tensor Amplitudes for Purely Hadronic and Single-photon R (2026-11-16, arXiv:2611.20482)
 
-### Relationships reported (4)
+### Relationships reported (13)
 
 - photon polarization initial-state photon polarization configurations (word for word) — Heavy Higgs effects on top-quark spin correlations and quantum entanglement at polarized p (arXiv:2611.36763)
 - photon decay γ→e^- e^+ (word for word) — Electron and photon decays in dimension-six Lorentz-violating QED beyond the asymptotic re (arXiv:2611.36178)
 - photon decay e^-\to e^- γ (word for word) — Electron and photon decays in dimension-six Lorentz-violating QED beyond the asymptotic re (arXiv:2611.36178)
+- photon–ALP conversion axion-like particle (ALP) (word for word) — Axion-Photon Conversion in Variable-Domain Magnetic Fields and the Highest-Energy Photons  (arXiv:2611.11983)
+- conversion ordinary photon (word for word) — Search for Dark Photon Dark Matter at 74--159 $μ$eV/$c^2$ Using Broadband Cryogenic Receiv (arXiv:2611.12774)
+- conversion ordinary photon (word for word) — First broadband search for fixed-polarization dark photon dark matter with GigaBREAD (arXiv:2611.07426)
+- production two isolated photons (word for word) — Measurements of isolated photon pair production in association with jets in pp collisions  (arXiv:2611.06142)
+- propagation strong magnetic field (word for word) — On Photon Propagation in Strong Magnetic Fields: Time Delays from Pulsars (arXiv:2611.04965)
+- conversion ordinary photon (word for word) — Search for dark photon dark matter near $\mathbf{1\,meV}$ using a superconducting mixer (arXiv:2611.02734)
+- produced by axion-like particles (word for word) — Absorption of bound supernova axion-like particles by the neutron star weakens the heating (arXiv:2610.39402)
+- traced by null geodesics (word for word) — Photon Rings and Mass-Independent Observables of a Five-Dimensional Charged AdS Black Hole (arXiv:2610.40069)
+- photon-to-ALP conversion axion‑like particle (ALP) (word for word) — Polarization signatures of mixed scalar - pseudoscalar ALP - photon couplings in intense l (arXiv:2610.28144)
 - single‑photon radiative decay A(J_M) → γ + X(J_X) (quote not found) — General Formulation of Covariant Tensor Amplitudes for Purely Hadronic and Single-photon R (arXiv:2611.20482)
 
 ### Latest papers that name you
 
+- 2026-12-20 · Gravitational Faraday Rotation in Photon Rings: A Probe of Frame Dragging in General Axisymmetric Spacetimes
+- 2026-12-19 · Wavelength-selective Single-photon Quantum Sensing for Fast Plant Disease Detection
+- 2026-12-19 · Tunable single-photon scattering and reflection nonreciprocity in topological giant atom-waveguide coupled systems
+- 2026-12-19 · Two-Photon $W^+W^-$ Production from the LHC to CEPC
+- 2026-12-19 · Nonlocal quantum field theory approach to a blackbody-radiation crossover in a magnetized pair-photon plasma
+- 2026-12-19 · Deterministic model of radiation reaction with photon statistics
 - 2026-12-18 · Momentum-space decomposition of a refracted photon state and its Fermi-Dirac statistical constraints
 - 2026-12-18 · Thermodynamic Topology, Photon Spheres and Shadows of Schwarzschild Black Holes from a Generalized Uncertainty Principle
 - 2026-12-18 · One-loop corrections to photon velocity in scalar LIV QED
 - 2026-12-18 · Probing Photophobic Axion-Like Particles via Associated Photon-Jet Production and Digluon Decays at the High-Luminosity  — mentions photon as a tag in ALP searches but no intrinsic photon properties
-- 2026-12-18 · Tracing chaotic lensing in rotating boson star images with fundamental photon orbits
-- 2026-12-17 · Optical potential shaping and photon recoil suppression through coherent scattering
-- 2026-12-17 · Quantum jumps, excitation capacity, and the order of interference photon blockade
-- 2026-12-17 · A New System for Measurement of Absolute Photon Flux at the High Intensity $γ$-Ray Source — Describes a system for measuring absolute photon flux but does not state any intrinsic properties of the photon.
-- 2026-12-17 · Quantum strong Mpemba effect across Liouvillian exceptional points in the anisotropic Rabi model with two-photon relaxat
-- 2026-12-17 · Estimating the real part of thin-film Kerr susceptibility from cavity photon correlations
 
 ## What is not known
 
@@ -85,7 +97,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-15 recorded steps. First: 2026-12-22T04:24:48Z by layer0-builder.
+15 recorded steps. First: 2026-12-23T04:28:32Z by layer0-builder.
 
 - layer0-builder: 14 steps
 - watch: 1 steps

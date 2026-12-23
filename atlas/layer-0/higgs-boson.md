@@ -199,13 +199,28 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## What you have been reading (literature watch)
 
-230 papers that name you (INSPIRE-HEP, since 2026); 30 read so far, 160 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+230 papers that name you (INSPIRE-HEP, since 2026); 60 read so far, 160 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
 
-### Values and limits reported about you (10)
+### Values and limits reported about you (33)
 
 - H→b¯bZ contribution to total width (calculation): "The $b\bar{b}Z$ contribution amounts to about $0.5\%$ of the total width" [word for word] — Mixed QCD and electroweak corrections to Higgs boson decay to massive bottom quarks (2026-12-17, arXiv:2612.28973)
 - κλ (measurement): "la mesure du modificateur du couplage d’auto-interaction du boson de Higgs (kappa_lambda) dans le canal de désintégration H → ZZ* → 4l" [word for word] — Optimization of electron identification and measurement of the Higgs boson self-coupling v (2026-12-09, doi:10.17181/hzzck-8hj66)
 - mass (measurement): "The measured value, 125.04 ± 0.12 GeV" [word for word] — Higgs Boson Mass Measurement in h →zz →4ℓ Channel With the CMS Detector and Assessing the  (2026-10-27, doi:10.17181/c2g29-xn045)
+- width (limit): "Γ_H < 307 (258) MeV" [word for word] — Constraints on the Higgs boson total width from on-shell signal-background interference in (2026-09-17, arXiv:2609.19948)
+- signal strength μ (measurement): "μ = 1.10^{+0.52}_{-0.61}" [word for word] — Search for the rare Higgs boson decay H $\to$ Z$γ$ in proton-proton collisions at $\sqrt{s (2026-09-03, arXiv:2609.04402)
+- inclusive production rate relative to SM (measurement): "0.990 ± 0.027" [word for word] — Combination of Higgs boson measurements at $\sqrt{s} =$ 13 TeV and their interpretations b (2026-08-07, arXiv:2608.07332)
+- b‑quark running mass at Higgs scale (measurement): "m_b(m_H) = 2.73^{+0.27}_{-0.25} GeV" [word for word] — Combination of Higgs boson measurements at $\sqrt{s} =$ 13 TeV and their interpretations b (2026-08-07, arXiv:2608.07332)
+- total width Γ_H (measurement): "Γ_H = 3.6^{+2.1}_{-1.6} MeV" [word for word] — Combination of Higgs boson measurements at $\sqrt{s} =$ 13 TeV and their interpretations b (2026-08-07, arXiv:2608.07332)
+- signal strength μ (measurement): "μ= 0.64^{+0.44}_{-0.39}" [word for word] — Measurement of the Higgs boson decay to a low-mass dilepton system and a photon in $pp$ co (2026-08-04, arXiv:2608.03369)
+- signal strength μ (combined) (measurement): "μ= 1.03^{+0.35}_{-0.32}" [word for word] — Measurement of the Higgs boson decay to a low-mass dilepton system and a photon in $pp$ co (2026-08-04, arXiv:2608.03369)
+- κ3 at 3 TeV (limit): "0.80<κ_3<1.29 at 3 TeV" [word for word] — Measuring the trilinear Higgs self-coupling in Higgs boson pair production at multi-TeV mu (2026-08-03, arXiv:2608.01888)
+- κ3 at 10 TeV (limit): "0.96<κ_3<1.05 at 10 TeV" [word for word] — Measuring the trilinear Higgs self-coupling in Higgs boson pair production at multi-TeV mu (2026-08-03, arXiv:2608.01888)
+- mass (measurement): "The Higgs boson mass is measured to be $m_H$ = 125.13 ± 0.15 GeV" [word for word] — A measurement of the Higgs boson mass in the diphoton decay channel in proton-proton colli (2026-07-30, arXiv:2607.28396)
+- mass (measurement): "resulting in $m_H$ = 125.06 ± 0.14 GeV" [word for word] — A measurement of the Higgs boson mass in the diphoton decay channel in proton-proton colli (2026-07-30, arXiv:2607.28396)
+- total decay width to doubly heavy baryons (calculation): "We have provided accurate predictions for the total decay widths and branching ratios of Higgs boson into these baryons." [word for word] — Higgs boson decays to doubly heavy baryons via fragmentation approach (2026-07-30, doi:10.1140/epjp/s13360-026-08002-y)
+- width (measurement): "yielding $Γ_H$ = 5.1$^{+2.0}_{-1.8}$ MeV" [word for word] — Off-shell Higgs boson measurements: Yukawa couplings, self-coupling, compositeness, and wi (2026-07-25, arXiv:2607.23352)
+- H H H production cross‑section upper limit (limit): "observed (expected) 95% confidence level upper limits on the signal cross section are set at 44 (43) fb" [word for word] — Search for Nonresonant Triple Higgs Boson Production in the Final State with Six Bottom Qu (2026-07-06, arXiv:2607.05145)
+- H H H production cross‑section upper limit (expected) (limit): "observed (expected) 95% confidence level upper limits on the signal cross section are set at 44 (43) fb" [word for word] — Search for Nonresonant Triple Higgs Boson Production in the Final State with Six Bottom Qu (2026-07-06, arXiv:2607.05145)
 - B(H→SUEP) (limit): "expected 95% confidence level upper limits on $\mathcal{B}(H\to\mathrm{SUEP})$ between $2.8\times10^{-5}$ and $2.8\times10^{-3}$" [QUOTE NOT FOUND, unreliable] — Soft unclustered energy patterns from Higgs boson decays at the FCC-ee (2026-12-01, arXiv:2612.02682)
 - h→Zγ width (prediction): "the predicted h→Zγ width can reach about 7.5 keV" [QUOTE NOT FOUND, unreliable] — Higgs boson decays into gauge bosons: theoretical predictions in RNS (2026-11-01, arXiv:2611.02196)
 - h→γγ width (prediction): "the h→γγ and h→gg widths remain close to their Standard Model predictions" [QUOTE NOT FOUND, unreliable] — Higgs boson decays into gauge bosons: theoretical predictions in RNS (2026-11-01, arXiv:2611.02196)
@@ -214,11 +229,16 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - higgs-boson signal strength (measurement): "The Run 3 analysis measures a Higgs boson signal strength of μ=1.6±0.6" [QUOTE NOT FOUND, unreliable] — Evidence of the Dimuon Decay of the Higgs Boson and Search for the New Dimuon Resonance wi (2026-09-29, INSPIRE 3213962)
 - higgs-boson tH production cross section (measurement): "The measured signal strength is μtH = 8.1 ± 2.6" [QUOTE NOT FOUND, unreliable] — Search for Associated Production of a Higgs Boson with a Single Top Quark at $\sqrt s = 13 (2026-09-22, doi:10.1134/S1547477126700391)
 
-### Relationships reported (13)
+### Relationships reported (40)
 
 - decay displaced jets (word for word) — Using Upgrades to the ATLAS Hardware Trigger to Search for Rare Couplings of the Higgs Bos (INSPIRE 3226089)
 - decay diphoton (word for word) — Using Upgrades to the ATLAS Hardware Trigger to Search for Rare Couplings of the Higgs Bos (INSPIRE 3226089)
 - production VBF (word for word) — Search for CP Violation in the Vector-Boson-Fusion Production of the Higgs Boson in the $H (doi:10.17181/4zb49-k6p32)
+- production vector boson fusion (word for word) — Next-to-Leading-Order Multi-Jet Merging of Higgs Boson Production via Vector Boson Fusion  (arXiv:2609.02758)
+- production gluon-gluon fusion (word for word) — Constraint on the Higgs boson width in the diphoton final state using signal-background in (arXiv:2609.01385)
+- decay bbWW (word for word) — From Collisions to Predictions: Search for Non-Resonant Higgs Boson Pair Production in the (doi:10.17181/6yra5-d9w35)
+- production vector boson fusion Higgs pair production (word for word) — Measuring the trilinear Higgs self-coupling in Higgs boson pair production at multi-TeV mu (arXiv:2608.01888)
+- interactions with new high-mass scalar bosons new high-mass scalar bosons (word for word) — Playing the Higgs Field: Using the Higgs Boson to Search for New Physics with the ATLAS De (doi:10.6082/h4bdv-8qt08)
 - production b\bar{b} H (quote not found) — Anatomy of quark-mass power corrections in associated Higgs-boson production with heavy fl (arXiv:2612.30882)
 - production c\bar{c} H (quote not found) — Anatomy of quark-mass power corrections in associated Higgs-boson production with heavy fl (arXiv:2612.30882)
 - decay Zγ (quote not found) — Higgs boson decays into gauge bosons: theoretical predictions in RNS (arXiv:2611.02196)
@@ -229,6 +249,13 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - decay H→b\bar{b} (quote not found) — Search for doubly resonant beyond the Standard Model process with one Higgs boson and one  (doi:10.17181/jxg9y-n2t68)
 - decay H→γγ (quote not found) — Search for doubly resonant beyond the Standard Model process with one Higgs boson and one  (doi:10.17181/jxg9y-n2t68)
 - decay γγ (quote not found) — Search for CP Violation in the Vector-Boson-Fusion Production of the Higgs Boson in the $H (doi:10.17181/4zb49-k6p32)
+- decay γγ (quote not found) — Constraint on the Higgs boson width in the diphoton final state using signal-background in (arXiv:2609.01385)
+- decay Vγ (V = Z, γ) (quote not found) — Two-loop QCD corrections to CP-even Higgs boson decays into Vγ in the Type-I Two-Higgs-Dou (arXiv:2608.30436)
+- production gluon-gluon fusion (quote not found) — Two-loop QCD corrections to CP-even Higgs boson decays into Vγ in the Type-I Two-Higgs-Dou (arXiv:2608.30436)
+- production Higgs boson pair production (quote not found) — From Collisions to Predictions: Search for Non-Resonant Higgs Boson Pair Production in the (doi:10.17181/6yra5-d9w35)
+- self‑coupling trilinear (quote not found) — Impact of model-independent higher-order contributions to the Higgs-boson self-couplings (arXiv:2608.25705)
+- self‑coupling quartic (quote not found) — Impact of model-independent higher-order contributions to the Higgs-boson self-couplings (arXiv:2608.25705)
+- decay bs (quote not found) — The Higgs boson decay $h \to bs$ in the Generational Three-Higgs-Doublet Model (arXiv:2608.15162)
 
 ### Latest papers that name you
 
@@ -249,7 +276,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-339 recorded steps. First: 2026-12-22T04:24:48Z by layer0-builder.
+339 recorded steps. First: 2026-12-23T04:28:32Z by layer0-builder.
 
 - layer0-builder: 338 steps
 - watch: 1 steps

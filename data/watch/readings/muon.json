@@ -1,4 +1,81 @@
 {
+ "3195432": {
+  "claims": [],
+  "read_at": "2026-12-23T04:15:03Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the muon or antimuon properties are present in the abstract."
+ },
+ "3195759": {
+  "claims": [],
+  "read_at": "2026-12-23T04:15:03Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the muon or antimuon properties are present in the abstract."
+ },
+ "3197611": {
+  "claims": [],
+  "read_at": "2026-12-23T04:15:03Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the muon or antimuon properties are present in the abstract."
+ },
+ "3197681": {
+  "claims": [],
+  "read_at": "2026-12-23T04:15:03Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No numerical statements about the muon or antimuon properties are present in the abstract."
+ },
+ "3198216": {
+  "claims": [],
+  "read_at": "2026-12-23T04:15:03Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the muon or antimuon properties are present in the abstract."
+ },
+ "3198615": {
+  "claims": [],
+  "read_at": "2026-12-23T04:15:03Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the muon or antimuon properties are present in the abstract."
+ },
+ "3202729": {
+  "claims": [],
+  "read_at": "2026-12-23T04:05:24Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about muon properties."
+ },
+ "3202751": {
+  "claims": [],
+  "read_at": "2026-12-23T04:05:24Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about muon properties."
+ },
+ "3202901": {
+  "claims": [],
+  "read_at": "2026-12-23T04:05:24Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about muon properties."
+ },
+ "3203073": {
+  "claims": [],
+  "read_at": "2026-12-23T04:05:24Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about muon properties."
+ },
+ "3204004": {
+  "claims": [],
+  "read_at": "2026-12-23T04:05:24Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about muon properties."
+ },
  "3206141": {
   "claims": [
    {
@@ -14,6 +91,13 @@
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "Shows that maximal proper acceleration spacetimes reduce the muon mean lifetime."
+ },
+ "3207608": {
+  "claims": [],
+  "read_at": "2026-12-23T04:05:24Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about muon properties."
  },
  "3207726": {
   "claims": [],

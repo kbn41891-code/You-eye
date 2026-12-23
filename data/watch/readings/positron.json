@@ -116,12 +116,80 @@
   "relations": [],
   "relevance": "No mention of positrons."
  },
+ "3192646": {
+  "claims": [],
+  "read_at": "2026-12-23T04:23:59Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "nonlinear Breit‑Wheeler process",
+    "quote": "electron-positron pairs can be created in the strong-field environments formed by (i) a high-intensity laser field and a high-energy γ-photon (nonlinear Breit-Wheeler process)",
+    "relation": "electron‑positron pair production via nonlinear Breit‑Wheeler process"
+   }
+  ],
+  "relevance": "Compares positron production via nonlinear Breit‑Wheeler and Bethe‑Heitler processes."
+ },
+ "3193701": {
+  "claims": [],
+  "read_at": "2026-12-23T04:23:59Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "positron‑nucleon scattering",
+    "quote": "two-photon exchange effects in the target normal single-spin asymmetry and beam charge asymmetry in elastic and inclusive scattering",
+    "relation": "two‑photon exchange effects measured in positron‑nucleon scattering"
+   }
+  ],
+  "relevance": "Proposes positron–nucleon scattering experiments to study two‑photon exchange effects."
+ },
+ "3195207": {
+  "claims": [],
+  "read_at": "2026-12-23T04:23:59Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "X‑ray binaries",
+    "quote": "X‑ray binaries can produce positrons through the Blandford‑Znajek mechanism, two‑photon pair production in the corona, and/or one‑photon pair production for strongly‑magnetized compact objects",
+    "relation": "positrons produced in X‑ray binaries"
+   }
+  ],
+  "relevance": "Considers positrons produced by X‑ray binaries and their annihilation signature."
+ },
  "3195457": {
   "claims": [],
   "read_at": "2026-12-21T04:14:50Z",
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "No mention of positrons."
+ },
+ "3196226": {
+  "claims": [],
+  "read_at": "2026-12-23T04:23:59Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "electron-positron pairs",
+    "quote": "prolific electron-positron pair production that accompanies the interaction of the scattering laser with the multi-TeV lepton beam",
+    "relation": "electron-positron pair production accompanies laser–lepton interaction"
+   }
+  ],
+  "relevance": "Mentions electron‑positron pair production in a γγ‑collider context."
+ },
+ "3196694": {
+  "claims": [
+   {
+    "kind": "simulation",
+    "property": "positron production yield",
+    "quote": "to optimize the target thickness for maximizing positron production",
+    "uncertainty": "",
+    "unit": "",
+    "value": "maximized by optimizing target thickness"
+   }
+  ],
+  "read_at": "2026-12-23T04:23:59Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Discusses positron production yield from an electron beam on a target."
  },
  "3197867": {
   "claims": [],
@@ -130,6 +198,37 @@
   "relations": [],
   "relevance": "Describes a positron beam experiment searching for dark photons via missing-mass technique."
  },
+ "3198009": {
+  "claims": [
+   {
+    "kind": "simulation",
+    "property": "witness positron beam energy gain",
+    "quote": "a witness positron beam gains 100--150 MeV over 6 cm",
+    "uncertainty": "",
+    "unit": "MeV",
+    "value": "100--150 MeV"
+   },
+   {
+    "kind": "simulation",
+    "property": "witness positron beam energy gradient",
+    "quote": "(1.6--2.5~GeV/m)",
+    "uncertainty": "",
+    "unit": "GeV/m",
+    "value": "1.6--2.5"
+   }
+  ],
+  "read_at": "2026-12-23T04:23:59Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Describes positron acceleration in plasma wakefields."
+ },
+ "3198534": {
+  "claims": [],
+  "read_at": "2026-12-23T04:19:11Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract refers to positrons only as a particle type used in the identification algorithm; no property of the positron is stated."
+ },
  "3200834": {
   "claims": [],
   "read_at": "2026-12-21T04:14:50Z",
@@ -137,12 +236,254 @@
   "relations": [],
   "relevance": "Describes a positron beam experiment searching for dark photons."
  },
+ "3205144": {
+  "claims": [],
+  "read_at": "2026-12-23T04:19:11Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract discusses positrons only as a species in a plasma; no property of the positron is quantified."
+ },
+ "3205258": {
+  "claims": [],
+  "read_at": "2026-12-23T04:19:11Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract mentions positrons only as the fast positrons that are moderated; no property of the positron is given."
+ },
+ "3206033": {
+  "claims": [],
+  "read_at": "2026-12-23T04:19:11Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract refers to positrons only as part of the electron–positron pair that produces tau leptons; no property of the positron is quantified."
+ },
+ "3207596": {
+  "claims": [],
+  "read_at": "2026-12-23T04:19:11Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the positron itself are made in this abstract."
+ },
  "3207659": {
   "claims": [],
   "read_at": "2026-12-22T04:08:55Z",
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "Reports on electron‑positron collider data; no positron property values are extracted."
+ },
+ "3208294": {
+  "claims": [],
+  "read_at": "2026-12-23T04:19:11Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The abstract discusses positron production in heavy‑nucleus collisions but does not give any quantitative property of the positron itself."
+ },
+ "3208566": {
+  "claims": [],
+  "read_at": "2026-12-23T04:14:22Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "positron witness bunch",
+    "quote": "A positron witness bunch placed at the settled phase of this band achieves 92% capture",
+    "relation": "positron witness bunch accelerated in magnetized plasma wakefield"
+   }
+  ],
+  "relevance": "Investigates positron acceleration in magnetized plasma wakefields."
+ },
+ "3209115": {
+  "claims": [],
+  "read_at": "2026-12-23T04:14:22Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "tungsten foil",
+    "quote": "After being moderated by a tungsten foil, the initial time broadening of the pulsed slow positron beam is approximately 320 ps",
+    "relation": "moderated positron beam after tungsten foil"
+   }
+  ],
+  "relevance": "Calculates time broadening of pulsed slow positron beam from superconducting accelerator."
+ },
+ "3209243": {
+  "claims": [],
+  "read_at": "2026-12-23T04:14:22Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "muon-to-positron conversion",
+    "quote": "Coulomb-shifted spatial phase of the outgoing positron",
+    "relation": "outgoing positron in muon-to-positron conversion"
+   }
+  ],
+  "relevance": "Studies muon-to-positron conversion process and outgoing positron kinematics."
+ },
+ "3209734": {
+  "claims": [],
+  "read_at": "2026-12-23T04:14:22Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "liquid xenon (LXe) target",
+    "quote": "liquid xenon (LXe)-based positron targets",
+    "relation": "positron target made of liquid xenon"
+   }
+  ],
+  "relevance": "Optimizes liquid xenon positron target flow geometry."
+ },
+ "3212156": {
+  "claims": [],
+  "read_at": "2026-12-23T04:14:22Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "electron energy recovery beam",
+    "quote": "extract residual energy from the plasma wakefield",
+    "relation": "electron energy recovery beam extracting residual energy from plasma wakefield for positron acceleration"
+   }
+  ],
+  "relevance": "Describes positron acceleration efficiency limits in warm plasma column."
+ },
+ "3214527": {
+  "claims": [],
+  "read_at": "2026-12-23T04:09:32Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Summarizes results from e+e- heavy-flavor factories; no numerical statements about positron properties."
+ },
+ "3215891": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "average positron yield per shot",
+    "quote": "approximately 1000 positrons in the 0.8--1.7 MeV energy range were measured",
+    "uncertainty": "",
+    "unit": "",
+    "value": "approximately 1000"
+   },
+   {
+    "kind": "measurement",
+    "property": "positron energy range",
+    "quote": "0.8--1.7 MeV energy range",
+    "uncertainty": "",
+    "unit": "",
+    "value": "0.8--1.7 MeV"
+   },
+   {
+    "kind": "measurement",
+    "property": "laser repetition rate",
+    "quote": "At 10 Hz, approximately 1000 positrons",
+    "uncertainty": "",
+    "unit": "",
+    "value": "10 Hz"
+   },
+   {
+    "kind": "measurement",
+    "property": "laser repetition rates tested",
+    "quote": "Stable electron acceleration was demonstrated at 10 Hz, 100 Hz, and 1 kHz",
+    "uncertainty": "",
+    "unit": "",
+    "value": "10 Hz, 100 Hz, 1 kHz"
+   },
+   {
+    "kind": "measurement",
+    "property": "laser energy in focal spot",
+    "quote": "approximately 9 mJ of laser energy in the focal spot",
+    "uncertainty": "",
+    "unit": "",
+    "value": "9 mJ"
+   }
+  ],
+  "read_at": "2026-12-23T04:09:32Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "Bethe–Heitler process",
+    "quote": "generated via a two-step Bethe–Heitler process",
+    "relation": "production mechanism"
+   },
+   {
+    "other": "laser-wakefield-accelerated electron beams",
+    "quote": "driven by laser-wakefield-accelerated electron beams propagating through a mm-scale lead converter",
+    "relation": "production mechanism"
+   }
+  ],
+  "relevance": "Reports production and characterization of MeV-scale positron populations."
+ },
+ "3220382": {
+  "claims": [],
+  "read_at": "2026-12-23T04:09:32Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Studies muon-to-positron conversion; no numerical statements about positron intrinsic properties."
+ },
+ "3221639": {
+  "claims": [],
+  "read_at": "2026-12-23T04:09:32Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Describes a theoretical formalism separating electron and positron degrees of freedom; no numerical values for positron properties."
+ },
+ "3225716": {
+  "claims": [],
+  "read_at": "2026-12-23T04:09:32Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Reviews QED parton density functions for e+e- colliders; no direct numerical statements about positron properties."
+ },
+ "3228216": {
+  "claims": [],
+  "read_at": "2026-12-23T04:04:42Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the positron itself are made in this abstract."
+ },
+ "3230114": {
+  "claims": [],
+  "read_at": "2026-12-23T04:04:42Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the positron itself are made in this abstract."
+ },
+ "3230883": {
+  "claims": [],
+  "read_at": "2026-12-23T04:04:42Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the positron itself are made in this abstract."
+ },
+ "3232374": {
+  "claims": [],
+  "read_at": "2026-12-23T04:04:42Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the positron itself are made in this abstract."
+ },
+ "3232971": {
+  "claims": [],
+  "read_at": "2026-12-23T04:04:42Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the positron itself are made in this abstract."
+ },
+ "3233195": {
+  "claims": [],
+  "read_at": "2026-12-23T04:04:42Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the positron itself are made in this abstract."
+ },
+ "3233404": {
+  "claims": [],
+  "read_at": "2026-12-23T04:14:22Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "hydrogenlike ^{229}Th^{89+} ions",
+    "quote": "incident positron energies from 10^{2} to 10^{5} eV",
+    "relation": "incident positron scattering on hydrogenlike ^{229}Th^{89+} ions"
+   }
+  ],
+  "relevance": "Discusses positron scattering cross sections and energy dependence."
  },
  "3234460": {
   "claims": [],
@@ -234,6 +575,65 @@
    }
   ],
   "relevance": "Studies creation of electron‑positron pairs by strong fields and their spatial correlations."
+ },
+ "3243931": {
+  "claims": [
+   {
+    "kind": "simulation",
+    "property": "beam energy",
+    "quote": "accelerates the positron beams from about 200MeV to 2.86 GeV",
+    "uncertainty": "",
+    "unit": "",
+    "value": "200 MeV to 2.86 GeV"
+   },
+   {
+    "kind": "simulation",
+    "property": "bunch charge at end of linac",
+    "quote": "The required bunch charge at the end of the Positron Linac is 13.5 nC",
+    "uncertainty": "",
+    "unit": "",
+    "value": "13.5 nC"
+   },
+   {
+    "kind": "simulation",
+    "property": "RF accelerating structure length",
+    "quote": "A 3 m long RF accelerating structure working at 2 GHz is used",
+    "uncertainty": "",
+    "unit": "",
+    "value": "3 m"
+   },
+   {
+    "kind": "simulation",
+    "property": "RF accelerating structure frequency",
+    "quote": "A 3 m long RF accelerating structure working at 2 GHz is used",
+    "uncertainty": "",
+    "unit": "",
+    "value": "2 GHz"
+   },
+   {
+    "kind": "simulation",
+    "property": "magnetic field in solenoids",
+    "quote": "NC solenoids surrounding the accelerating structures with 0.5 T magnetic field",
+    "uncertainty": "",
+    "unit": "",
+    "value": "0.5 T"
+   }
+  ],
+  "read_at": "2026-12-23T04:09:32Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "damping ring",
+    "quote": "assuming a 50% loss in the damping ring",
+    "relation": "beam loss"
+   },
+   {
+    "other": "target exit to damping ring entrance",
+    "quote": "an additional loss of 20% positrons from the target exit to the damping ring entrance",
+    "relation": "beam loss"
+   }
+  ],
+  "relevance": "Describes the design and performance of a positron linac, including beam energy, charge, and yield."
  },
  "3244907": {
   "claims": [

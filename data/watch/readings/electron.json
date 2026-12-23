@@ -1,10 +1,205 @@
 {
+ "3184771": {
+  "claims": [],
+  "read_at": "2026-12-23T04:23:18Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the electron’s properties are made in the abstract."
+ },
+ "3186994": {
+  "claims": [],
+  "read_at": "2026-12-23T04:23:18Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the electron’s properties are made in the abstract."
+ },
+ "3187249": {
+  "claims": [],
+  "read_at": "2026-12-23T04:23:18Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the electron’s properties are made in the abstract."
+ },
+ "3188160": {
+  "claims": [],
+  "read_at": "2026-12-23T04:18:30Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Calculates spin rotation of a relativistic electron in a laser pulse; no electron properties are given."
+ },
+ "3188301": {
+  "claims": [],
+  "read_at": "2026-12-23T04:23:18Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the electron’s properties are made in the abstract."
+ },
+ "3188592": {
+  "claims": [],
+  "read_at": "2026-12-23T04:18:30Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Studies electron‑capture supernovae in binary systems; electron properties are not mentioned."
+ },
+ "3188598": {
+  "claims": [],
+  "read_at": "2026-12-23T04:18:30Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Measures electron capture of ^76As; no electron properties are quoted."
+ },
+ "3189132": {
+  "claims": [],
+  "read_at": "2026-12-23T04:18:30Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Describes low‑energy polarized electron beams in storage rings, but does not provide any numerical electron properties."
+ },
+ "3190089": {
+  "claims": [],
+  "read_at": "2026-12-23T04:18:30Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Discusses free electrons in a quantum information context, but no quantitative electron properties are stated."
+ },
+ "3190831": {
+  "claims": [],
+  "read_at": "2026-12-23T04:18:30Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Mentions electrons only as part of a relativistic electron beam used to accelerate ions, no numerical properties of the electron itself are given."
+ },
+ "3192892": {
+  "claims": [],
+  "read_at": "2026-12-23T04:23:18Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the electron’s properties are made in the abstract."
+ },
+ "3198234": {
+  "claims": [],
+  "read_at": "2026-12-23T04:08:50Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The paper reports a measurement of the electron recoil spectrum from neutrino-electron scattering, but does not state any intrinsic property of the electron."
+ },
+ "3198276": {
+  "claims": [],
+  "read_at": "2026-12-23T04:23:18Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the electron’s properties are made in the abstract."
+ },
+ "3198405": {
+  "claims": [
+   {
+    "kind": "measurement",
+    "property": "electron spin polarization",
+    "quote": "We report electron spin polarization of 95.0 +/- 0.8 (stat) +/- 2.4 (sys)%",
+    "uncertainty": "+/- 0.8 (stat) +/- 2.4 (sys)",
+    "unit": "%",
+    "value": "95.0"
+   }
+  ],
+  "read_at": "2026-12-23T04:08:50Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "The paper reports a measurement of the spin polarization of electrons emitted from a GaAs/GaAsP photocathode."
+ },
+ "3199184": {
+  "claims": [],
+  "read_at": "2026-12-23T04:08:50Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the electron itself are made in this paper."
+ },
+ "3199439": {
+  "claims": [],
+  "read_at": "2026-12-23T04:08:50Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the electron itself are made in this paper."
+ },
+ "3199512": {
+  "claims": [],
+  "read_at": "2026-12-23T04:08:50Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the electron itself are made in this paper."
+ },
+ "3199664": {
+  "claims": [],
+  "read_at": "2026-12-23T04:08:50Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "No statements about the electron itself are made in this paper."
+ },
+ "3201053": {
+  "claims": [],
+  "read_at": "2026-12-23T04:04:01Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "nucleus",
+    "quote": "parity-violating elastic electron scattering asymmetry",
+    "relation": "elastic scattering of electrons off nuclei"
+   }
+  ],
+  "relevance": "Measures parity‑violating asymmetry in elastic electron scattering to determine neutron skin thicknesses."
+ },
+ "3202192": {
+  "claims": [],
+  "read_at": "2026-12-23T04:04:01Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Constrains axion‑electron coupling using stellar observations, not a direct measurement of electron properties."
+ },
  "3202229": {
   "claims": [],
   "read_at": "2026-12-21T04:03:11Z",
   "reader": "gpt-oss-20b",
   "relations": [],
   "relevance": "Mentions electrons only in the context of detector performance and efficiency measurements, not intrinsic properties."
+ },
+ "3203046": {
+  "claims": [],
+  "read_at": "2026-12-23T04:04:01Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "dark matter fermion",
+    "quote": "interaction between a right-handed fermionic dark matter with an electron bound to a xenon atom",
+    "relation": "interaction between dark matter fermion and bound electron via effective electromagnetic channel"
+   }
+  ],
+  "relevance": "Theoretical study of interactions between right‑handed fermionic dark matter and bound electrons in xenon atoms."
+ },
+ "3205294": {
+  "claims": [],
+  "read_at": "2026-12-23T04:04:01Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Measures cross sections for electron neutrino interactions on argon, not directly about electron properties."
+ },
+ "3205440": {
+  "claims": [],
+  "read_at": "2026-12-23T04:04:01Z",
+  "reader": "gpt-oss-20b",
+  "relations": [],
+  "relevance": "Proposes a method using low‑momentum‑transfer elastic electron scattering to determine a nuclear property."
+ },
+ "3208315": {
+  "claims": [],
+  "read_at": "2026-12-23T04:04:01Z",
+  "reader": "gpt-oss-20b",
+  "relations": [
+   {
+    "other": "positron",
+    "quote": "electron-positron pairs tunnel out of the vacuum in a manner akin to the Schwinger process",
+    "relation": "electron-positron pair production via tunneling (Schwinger process) in strong electromagnetic fields"
+   }
+  ],
+  "relevance": "Describes an experiment that will use a 16.5 GeV electron beam to study QED in strong fields."
  },
  "3209728": {
   "claims": [],

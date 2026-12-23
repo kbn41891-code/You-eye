@@ -79,19 +79,44 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## What you have been reading (literature watch)
 
-132 papers that name you (INSPIRE-HEP, since 2026); 24 read so far, 22 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+132 papers that name you (INSPIRE-HEP, since 2026); 54 read so far, 22 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
 
-### Values and limits reported about you (6)
+### Values and limits reported about you (19)
 
 - transport distance of produced pairs (prediction): "transport the produced pairs over a distance more than an order of magnitude longer" [word for word] — Generation and transport of electron-positron beams using flying-focus pulses with orbital (2026-12-17, arXiv:2612.27863)
 - total escaping positrons per event (simulation): "about $3.7\times10^{52}$ escaping positrons per event" [word for word] — Finite-Domain Positron Transport in Type Ia Supernova Ejecta (2026-12-01, arXiv:2612.01563)
 - mean energy of escaping positrons (simulation): "mean energy 0.42 MeV" [word for word] — Finite-Domain Positron Transport in Type Ia Supernova Ejecta (2026-12-01, arXiv:2612.01563)
+- bunch charge at end of linac (simulation): "The required bunch charge at the end of the Positron Linac is 13.5 nC" [word for word] — Design of the Positron Linac for the FCC-ee Injector Complex (2026-11-09, doi:10.18429/JACoW-LINAC2026-MOPO076)
+- RF accelerating structure length (simulation): "A 3 m long RF accelerating structure working at 2 GHz is used" [word for word] — Design of the Positron Linac for the FCC-ee Injector Complex (2026-11-09, doi:10.18429/JACoW-LINAC2026-MOPO076)
+- RF accelerating structure frequency (simulation): "A 3 m long RF accelerating structure working at 2 GHz is used" [word for word] — Design of the Positron Linac for the FCC-ee Injector Complex (2026-11-09, doi:10.18429/JACoW-LINAC2026-MOPO076)
+- magnetic field in solenoids (simulation): "NC solenoids surrounding the accelerating structures with 0.5 T magnetic field" [word for word] — Design of the Positron Linac for the FCC-ee Injector Complex (2026-11-09, doi:10.18429/JACoW-LINAC2026-MOPO076)
+- average positron yield per shot (measurement): "approximately 1000 positrons in the 0.8--1.7 MeV energy range were measured" [word for word] — High average flux positron sources driven by a mJ-class laser (2026-10-16, arXiv:2610.23243)
+- positron energy range (measurement): "0.8--1.7 MeV energy range" [word for word] — High average flux positron sources driven by a mJ-class laser (2026-10-16, arXiv:2610.23243)
+- laser repetition rate (measurement): "At 10 Hz, approximately 1000 positrons" [word for word] — High average flux positron sources driven by a mJ-class laser (2026-10-16, arXiv:2610.23243)
+- laser energy in focal spot (measurement): "approximately 9 mJ of laser energy in the focal spot" [word for word] — High average flux positron sources driven by a mJ-class laser (2026-10-16, arXiv:2610.23243)
+- witness positron beam energy gain (simulation): "a witness positron beam gains 100--150 MeV over 6 cm" [word for word] — Magnetizing nonlinear plasma wakefields for positron acceleration (2026-08-31, arXiv:2608.30455)
+- witness positron beam energy gradient (simulation): "(1.6--2.5~GeV/m)" [word for word] — Magnetizing nonlinear plasma wakefields for positron acceleration (2026-08-31, arXiv:2608.30455)
 - branching ratio of positron emission from Xe-125 (measurement): "total branching ratio of $0.29\pm0.08_{\text{stat.}}\pm0.04_{\text{sys.}}$%" [word for word] — Precision measurement of positron decay modes of Xe-125 in the LUX-ZEPLIN experiment (2026-04-23, arXiv:2604.21503)
 - number of produced electron‑positron pairs (simulation): "producing a comparable number of electron‑positron pairs" [QUOTE NOT FOUND, unreliable] — Generation and transport of electron-positron beams using flying-focus pulses with orbital (2026-12-17, arXiv:2612.27863)
 - mean residual energy of escaping positrons (500‑day cohort) (simulation): "mean residual energy 0.46 MeV for the 500‑day cohort" [QUOTE NOT FOUND, unreliable] — Finite-Domain Positron Transport in Type Ia Supernova Ejecta (2026-12-01, arXiv:2612.01563)
+- beam energy (simulation): "accelerates the positron beams from about 200MeV to 2.86 GeV" [QUOTE NOT FOUND, unreliable] — Design of the Positron Linac for the FCC-ee Injector Complex (2026-11-09, doi:10.18429/JACoW-LINAC2026-MOPO076)
+- laser repetition rates tested (measurement): "Stable electron acceleration was demonstrated at 10 Hz, 100 Hz, and 1 kHz" [QUOTE NOT FOUND, unreliable] — High average flux positron sources driven by a mJ-class laser (2026-10-16, arXiv:2610.23243)
+- positron production yield (simulation): "to optimize the target thickness for maximizing positron production" [QUOTE NOT FOUND, unreliable] — Structural design and thermal stress analysis of multi-layer target for high-power acceler (2026-08-25, doi:10.1016/j.radphyschem.2026.114420)
 
-### Relationships reported (9)
+### Relationships reported (23)
 
+- beam loss damping ring (word for word) — Design of the Positron Linac for the FCC-ee Injector Complex (doi:10.18429/JACoW-LINAC2026-MOPO076)
+- beam loss target exit to damping ring entrance (word for word) — Design of the Positron Linac for the FCC-ee Injector Complex (doi:10.18429/JACoW-LINAC2026-MOPO076)
+- production mechanism laser-wakefield-accelerated electron beams (word for word) — High average flux positron sources driven by a mJ-class laser (arXiv:2610.23243)
+- incident positron scattering on hydrogenlike ^{229}Th^{89+} ions hydrogenlike ^{229}Th^{89+} ions (word for word) — Nuclear Excitation by Inelastic Positron Scattering in Hydrogenlike $^{229}\mathrm{Th}^{89 (arXiv:2611.31250)
+- electron energy recovery beam extracting residual energy from plasma wakefield for positron acceleration electron energy recovery beam (word for word) — Limits on energy recovery for positron acceleration in a warm plasma column (arXiv:2610.07322)
+- moderated positron beam after tungsten foil tungsten foil (word for word) — Calculation of the temporal structure for a pulsed slow positron beam based on superconduc (arXiv:2609.36533)
+- outgoing positron in muon-to-positron conversion muon-to-positron conversion (word for word) — Muon-to-positron conversion from local dimension-nine operators: pion-pole-improved nuclea (arXiv:2609.37727)
+- positron target made of liquid xenon liquid xenon (LXe) target (word for word) — Liquid xenon positron target flow optimizations (arXiv:2609.38614)
+- positron witness bunch accelerated in magnetized plasma wakefield positron witness bunch (word for word) — Magnetizing nonlinear plasma wakefields for positron acceleration: mechanism and operating (arXiv:2609.33175)
+- electron-positron pair production accompanies laser–lepton interaction electron-positron pairs (word for word) — Enhancing 10 TeV $γγ$-collider luminosity through scattering-laser wavelength selection in (arXiv:2608.25137)
+- two‑photon exchange effects measured in positron‑nucleon scattering positron‑nucleon scattering (word for word) — Exploring chiral dynamics with low-energy electron- and positron-nucleon scattering (arXiv:2608.20146)
+- electron‑positron pair production via nonlinear Breit‑Wheeler process nonlinear Breit‑Wheeler process (word for word) — Comparative study of nonperturbative electron-positron pair production by intense laser fi (arXiv:2608.18718)
 - positron emission is a decay mode of Xe-125 Xe-125 (word for word) — Precision measurement of positron decay modes of Xe-125 in the LUX-ZEPLIN experiment (arXiv:2604.21503)
 - positrons are part of the final state in simulated e⁺e⁻ collisions e⁺e⁻ collisions at FCC‑ee (word for word) — Search for the production of dark Higgs in the framework of Mono-Z$^{\prime}$ portal at th (arXiv:2602.03235)
 - positrons are produced by photon decay in a flying‑focus laser pulse photon decay (quote not found) — Generation and transport of electron-positron beams using flying-focus pulses with orbital (arXiv:2612.27863)
@@ -99,6 +124,8 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - positrons emerge at a finite distance corresponding to the tunneling length in the Sauter‑Schwinger regime Sauter‑Schwinger regime (quote not found) — Space-time dependent correlations in electron-positron pair creation (arXiv:2612.16853)
 - positrons originate from the same position in the dynamical Breit‑Wheeler regime Breit‑Wheeler regime (quote not found) — Space-time dependent correlations in electron-positron pair creation (arXiv:2612.16853)
 - escape from supernova ejecta cobalt‑56 decay (quote not found) — Finite-Domain Positron Transport in Type Ia Supernova Ejecta (arXiv:2612.01563)
+- production mechanism Bethe–Heitler process (quote not found) — High average flux positron sources driven by a mJ-class laser (arXiv:2610.23243)
+- positrons produced in X‑ray binaries X‑ray binaries (quote not found) — Galactic Electron-Positron Annihilation Emission from X-Ray Binaries with Transient and Pe (arXiv:2608.21687)
 - positrons are produced in electron‑positron annihilation electron‑positron annihilation (quote not found) — Spin polarization and quantum entanglement of baryon-antibaryon pairs produced in electron (arXiv:2603.24011)
 - positrons appear in semi‑leptonic decays of top quarks top‑antitop pair (quote not found) — Resonance-aware parton-shower matching for off-shell top-antitop production with semi-lept (arXiv:2602.22046)
 
@@ -113,7 +140,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - 2026-11-30 · $\Xi ^{-}\bar{\Xi }^{+}$ hyperon pair production in the electron-positron annihilation process — Describes positron‑antihyperon production in electron‑positron annihilation, but no quantitative positron properties are given.
 - 2026-11-27 · Rigorously certifying entanglement in two-photon electron--positron annihilation — Examines entanglement of photons from positron‑electron annihilation, but does not state positron properties.
 - 2026-11-26 · Dihadron Production in Electron-Positron Annihilation at Next-to-Next-to-Leading Order in QCD — Studies hadron production in electron‑positron annihilation; no positron‑specific claims.
-- 2026-11-23 · Positron spectral dips observed near 8 and 20 GV in public AMS-02 data
+- 2026-11-23 · Positron spectral dips observed near 8 and 20 GV in public AMS-02 data — No statements about the positron itself are made in this abstract.
 
 ## What is not known
 
@@ -122,7 +149,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-66 recorded steps. First: 2026-12-22T04:24:48Z by layer0-builder.
+66 recorded steps. First: 2026-12-23T04:28:32Z by layer0-builder.
 
 - layer0-builder: 65 steps
 - watch: 1 steps

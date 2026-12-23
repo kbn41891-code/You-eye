@@ -88,9 +88,9 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## What you have been reading (literature watch)
 
-956 papers that name you (INSPIRE-HEP, since 2026); 48 read so far, 209 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
+958 papers that name you (INSPIRE-HEP, since 2026); 78 read so far, 210 about your properties by title. Notes below are leads to verify, not facts; "word for word" means the quoted words were found in the abstract.
 
-### Values and limits reported about you (9)
+### Values and limits reported about you (10)
 
 - electron momentum (measurement): "transverse momenta of up to 152 times the free-space photon momentum" [word for word] — Polarization-controlled transverse electron scattering in optical near fields (2026-12-17, arXiv:2612.28810)
 - electron mass at recombination (prediction): "the joint fit gives an electron mass at recombination above its present laboratory value" [word for word] — A Varying Electron-Mass Solution to the $H_0$ and Neutrino-Mass Tensions (2026-12-15, arXiv:2612.25042)
@@ -98,11 +98,12 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - electron localization (simulation): "the electron spreads uniformly over the closed surface in its lowest energy state" [word for word] — Electron localization on open and capped conical frusta in an axial magnetic field (2026-12-10, arXiv:2612.29178)
 - electron localization (simulation): "the electron concentrates more strongly near the narrow end of a sharply tapered cone" [word for word] — Electron localization on open and capped conical frusta in an axial magnetic field (2026-12-10, arXiv:2612.29178)
 - polarization (measurement): "81.66% of polarization" [word for word] — Electron spin depolarization during phase-locked acceleration triggered by laser–solid int (2026-12-01, doi:10.1063/5.0342299)
+- electron spin polarization (measurement): "We report electron spin polarization of 95.0 +/- 0.8 (stat) +/- 2.4 (sys)%" [word for word] — Cryogenic Enhancement of Electron Spin Polarization from a Strained GaAs/GaAsP Superlattic (2026-08-31, arXiv:2609.00212)
 - electron localization (simulation): "the electron concentrates near the narrow end as that end approaches a sharp tip" [QUOTE NOT FOUND, unreliable] — Electron localization on open and capped conical frusta in an axial magnetic field (2026-12-10, arXiv:2612.29178)
 - electron localization (simulation): "shifts toward the wider region" [QUOTE NOT FOUND, unreliable] — Electron localization on open and capped conical frusta in an axial magnetic field (2026-12-10, arXiv:2612.29178)
 - electron electric dipole moment (limit): "Without a local electron dipole, exact electron-EDM cancellation still leaves a timelike τ signal proportional to the four-τ coefficient." [QUOTE NOT FOUND, unreliable] — Four-loop electron EDM matching and timelike $τ$ electric dipole form factor (2026-10-20, arXiv:2610.28400)
 
-### Relationships reported (12)
+### Relationships reported (15)
 
 - effect on sound horizon (word for word) — A Varying Electron-Mass Solution to the $H_0$ and Neutrino-Mass Tensions (arXiv:2612.25042)
 - affects dispersion and scattering of radio waves (word for word) — Extragalactic Probes for a Galactic Model: Validating the NE2025 Galactic Electron Density (arXiv:2612.20416)
@@ -111,6 +112,9 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 - electron spin qubit interacts with hole spin qubit via dipole-dipole coupling hole spin qubit (word for word) — Dipolar Ising coupling between electron and hole spin qubits in ambipolar SiMOS quantum do (arXiv:2612.14119)
 - interaction vacuum chamber walls (word for word) — Electron cloud energy distribution measurement and model in the LHC with the Vacuum Pilot  (doi:10.1103/fbwj-r3gx)
 - mediated coupling high-spin nuclear qudits (word for word) — Electron-mediated coupling schemes between nuclear-spin qudits in silicon (doi:10.1103/mr2x-jt6m)
+- electron-positron pair production via tunneling (Schwinger process) in strong electromagnetic fields positron (word for word) — LUXE: a high-precision experiment to study non-perturbative QED in electron-laser and phot (doi:10.1140/epjp/s13360-026-08312-1)
+- interaction between dark matter fermion and bound electron via effective electromagnetic channel dark matter fermion (word for word) — Direct detection of right-handed fermionic dark matter: electron-recoil measurements in Xe (arXiv:2609.13562)
+- elastic scattering of electrons off nuclei nucleus (word for word) — Precision Neutron Skins of $^{208}$Pb and $^{48}$Ca from Parity-Violating Electron Scatter (arXiv:2609.07518)
 - interaction plasmonic near fields of a silver nanowire (quote not found) — Polarization-controlled transverse electron scattering in optical near fields (arXiv:2612.28810)
 - process ΔL = –2 (e⁻, e⁺) reactions on nuclear targets (quote not found) — From Nuclear Double Charge Exchange Reactions to Lepton Number Violating Electron Scatteri (arXiv:2612.19890)
 - correlation quark–antiquark spin (quote not found) — A Universal Spin-Correlation Node in Quark Entanglement at the Electron-Ion Collider (arXiv:2612.20179)
@@ -119,16 +123,16 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ### Latest papers that name you
 
+- 2026-12-19 · Spatial Offsets between X-ray and TeV Emission from a Single Pulsar-Injected Electron Population in Magnetic-Mirage Halo — No statements about the electron’s intrinsic properties or relations are made in this abstract.
 - 2026-12-18 · Discriminating photophobic axion-like particles through electron kinematics at FCC-ee
 - 2026-12-18 · Electron Double-Slit Interference in a Single Transit
+- 2026-12-18 · New Probe of Dark Matter-Nucleon Scattering with the Xenon Dark-Electron Rate
 - 2026-12-17 · Polarization-controlled transverse electron scattering in optical near fields — Describes how free electrons are scattered by plasmonic near fields in an ultrafast scanning electron microscope.
 - 2026-12-17 · Generation and transport of electron-positron beams using flying-focus pulses with orbital angular momentum
 - 2026-12-16 · Strong Matter--Matter Interaction Driven by Attosecond Relativistic Electron Beams
 - 2026-12-16 · Recoil Reshapes Coherent Free-Electron--Light Interactions
 - 2026-12-16 · A pulsed electron paramagnetic resonance and dynamic nuclear polarization spectrometer with shaped microwave and radiofr — Describes a spectrometer that manipulates electron spins but does not give numerical properties of the electron.
 - 2026-12-15 · A Varying Electron-Mass Solution to the $H_0$ and Neutrino-Mass Tensions — Considers a larger electron mass at recombination as a solution to cosmological tensions.
-- 2026-12-15 · Magnon-assisted high-fidelity quantum memory for superconducting qubits using trapped-electron spins
-- 2026-12-14 · Fast, CPU-based Electron Event Clustering of TPX3 Files for Electron Microscopy
 
 ## What is not known
 
@@ -137,7 +141,7 @@ Verified = 3+ independent roots agree; Partly verified = 2; Single source = 1; D
 
 ## How you were built
 
-69 recorded steps. First: 2026-12-22T04:24:48Z by layer0-builder.
+69 recorded steps. First: 2026-12-23T04:28:32Z by layer0-builder.
 
 - layer0-builder: 68 steps
 - watch: 1 steps
