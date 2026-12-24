@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conversation recorder</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--panel:light-dark(#fff,#22272b);--ink:light-dark(#111,#f2f4f5);--muted:light-dark(#4a5258,#a9b1b7);--red:#e8251a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:32px 16px}
+h1{font-size:40px;line-height:1.05;margin:0 0 8px}
+p{margin:0 0 12px;color:var(--muted)}
+.card{background:var(--panel);border-radius:14px;padding:24px;margin-top:20px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+button{font:600 18px/1 inherit;font-family:inherit;min-height:52px;padding:0 26px;border-radius:999px;border:0;cursor:pointer}
+#start{background:var(--red);color:#fff}
+#stop{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.35;cursor:default}
+button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+#time{font:700 32px/1 ui-monospace,Consolas,monospace;margin-left:auto}
+#dot{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--red);margin-right:8px;visibility:hidden}
+.rec #dot{visibility:visible;animation:b 1s steps(2) infinite}
+@keyframes b{50%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.rec #dot{animation:none}}
+label{display:flex;gap:10px;align-items:center;margin-top:16px}
+input[type=checkbox]{width:22px;height:22px}
+#msg{margin-top:14px;font-weight:600;color:var(--ink)}
+video{width:100%;border-radius:10px;background:#000;margin-top:16px;display:none}
+#save{display:none;margin-top:14px;background:var(--red);color:#fff;text-decoration:none;font-weight:600;padding:15px 26px;border-radius:999px}
+ol{margin:0;padding-left:22px;color:var(--muted)}
+li{margin:6px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Conversation recorder</h1>
+<p>Records your screen, Nora's voice and your microphone together, in one video.</p>
+
+<div class="card" id="panel">
+  <div class="row">
+    <button id="start">Start recording</button>
+    <button id="stop" disabled>Stop</button>
+    <span id="time"><span id="dot"></span>0:00</span>
+  </div>
+  <label><input type="checkbox" id="mic" checked> Record my microphone too</label>
+  <div id="msg"></div>
+  <video id="play" controls></video>
+  <a id="save" download>Save the recording</a>
+</div>
+
+<div class="card">
+  <ol>
+    <li>Open Nora in another tab or window first.</li>
+    <li>Press <b>Start recording</b>. Chrome asks what to share: pick <b>Nora's tab</b> (or the whole screen) and turn on <b>Also share tab audio</b> (or <b>Share system audio</b>). Without that, Nora's voice is not recorded.</li>
+    <li>Allow the microphone when asked, then talk to Nora as usual.</li>
+    <li>Press <b>Stop</b> (or Chrome's <b>Stop sharing</b>), then <b>Save the recording</b>.</li>
+    <li>Use headphones if you can, so Nora's voice isn't recorded twice through your microphone.</li>
+  </ol>
+</div>
+</main>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  let rec, chunks = [], streams = [], ctx, t0, tick, url;
+
+  const say = s => { $('msg').textContent = s; };
+  const fmt = ms => { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  const type = ['video/mp4;codecs=avc1,opus', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm']
+    .find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || '';
+
+  async function start() {
+    if (!navigator.mediaDevices?.getDisplayMedia) { say('This browser cannot record the screen. Open this file in Chrome or Edge on a computer.'); return; }
+    let screen;
+    try {
+      screen = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 30 }, audio: true, systemAudio: 'include' });
+    } catch (e) { say('Screen sharing was cancelled.'); return; }
+    streams = [screen];
+    ctx = new AudioContext();
+    const mix = ctx.createMediaStreamDestination();
+    const hasScreenAudio = screen.getAudioTracks().length > 0;
+    if (hasScreenAudio) ctx.createMediaStreamSource(screen).connect(mix);
+    let hasMic = false;
+    if ($('mic').checked) {
+      try {
+        const mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+        streams.push(mic); ctx.createMediaStreamSource(mic).connect(mix); hasMic = true;
+      } catch (e) { /* recording continues without the microphone */ }
+    }
+    const out = new MediaStream([...screen.getVideoTracks(), ...(hasScreenAudio || hasMic ? mix.stream.getAudioTracks() : [])]);
+    chunks = [];
+    rec = new MediaRecorder(out, type ? { mimeType: type } : {});
+    rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+    rec.onstop = finish;
+    rec.start(1000);
+    screen.getVideoTracks()[0].addEventListener('ended', stop);
+    t0 = Date.now();
+    tick = setInterval(() => { $('time').lastChild.textContent = fmt(Date.now() - t0); }, 250);
+    document.body.classList.add('rec');
+    $('start').disabled = true; $('stop').disabled = false;
+    $('play').style.display = $('save').style.display = 'none';
+    say('Recording' + (hasScreenAudio ? '' : ' (no audio from the screen: turn on "Share tab audio" next time to get Nora\'s voice)') + (hasMic ? ', with your microphone.' : ', without your microphone.'));
+  }
+
+  function stop() { if (rec && rec.state !== 'inactive') rec.stop(); }
+
+  function finish() {
+    clearInterval(tick);
+    streams.forEach(s => s.getTracks().forEach(t => t.stop()));
+    ctx?.close();
+    document.body.classList.remove('rec');
+    $('start').disabled = false; $('stop').disabled = true;
+    const blob = new Blob(chunks, { type: rec.mimeType || 'video/webm' });
+    if (url) URL.revokeObjectURL(url);
+    url = URL.createObjectURL(blob);
+    const ext = (rec.mimeType || '').includes('mp4') ? 'mp4' : 'webm';
+    const d = new Date(), p = n => String(n).padStart(2, '0');
+    $('save').href = url;
+    $('save').download = `nora-conversation-${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}.${ext}`;
+    $('play').src = url;
+    $('play').style.display = 'block'; $('save').style.display = 'inline-block';
+    say('Done: ' + fmt(Date.now() - t0) + ' recorded. Watch it below, then save it.');
+  }
+
+  $('start').addEventListener('click', start);
+  $('stop').addEventListener('click', stop);
+}
+</script>
+</body>
+</html>
