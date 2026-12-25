@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Home designer</title>
-<meta name="claude:search" content="A phone-friendly 3D home designer and construction calculator. Describe a home in words, pick from 21 architectural styles, change walls, roof and colours, edit the floor plan, furnish rooms and walk through in first person. It works out materials, labour, cost and a build timeline from the design, and has jobsite calculators for concrete, framing, roofing, stairs, drywall and feet-and-inches. Also: house builder, floor planner, takeoff, cost estimator.">
+<title>Home builder</title>
+<meta name="claude:search" content="A phone-friendly 3D house building app. Lay a foundation, frame floors and walls, raise a roof and place single boards by dragging and stretching, while it counts every board, sheet and nail and works out the build cost. Type instructions and Claude builds it step by step and explains why. Also has a home style designer, cut lists and jobsite calculators. Also: house framing simulator, construction calculator, lumber takeoff, cost estimator, home builder.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#1f1926);--ink:light-dark(#221a2b,#f4eff7);--soft:light-dark(#655c6e,#b6abc0);--line:light-dark(#ddd7e2,#43394d);--fill:light-dark(#f1edf4,#2e2637);--bar:light-dark(#2f1f3d,#150f1b);--acc:light-dark(#c63f17,#ff8a5e);--on:light-dark(#ffffff,#25100a)}
@@ -15,17 +15,17 @@ body{background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans
 button,input,select,textarea{font:inherit;color:inherit}
 button{border:0;background:none;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-#app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-columns:minmax(0,1fr)}
+.app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-columns:minmax(0,1fr)}
 header{background:var(--bar);color:#fff;display:flex;align-items:center;gap:2px;padding:4px 6px 4px 14px;--claude-color:#fff;--claude-background:transparent}
-#homes{flex:1;text-align:left;padding:4px 0;min-height:48px;line-height:1.2}
-#homes b{display:block;font-size:18px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#homes span{font-size:13px;color:#d3c6dd;white-space:nowrap}
+.title{flex:1;text-align:left;padding:4px 0;min-height:48px;line-height:1.2}
+.title b{display:block;font-size:18px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.title span{font-size:13px;color:#d3c6dd;white-space:nowrap}
 .ic{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;flex:none}.ic:disabled{opacity:.35}
 svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#stage{position:relative;overflow:hidden;background:#cfe3ea;touch-action:none;user-select:none;-webkit-user-select:none}
-#stage canvas,#plan{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage{position:relative;overflow:hidden;background:#cfe3ea;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage canvas,#plan{position:absolute;inset:0;width:100%;height:100%;display:block}
 #plan{background:light-dark(#faf8f3,#26202c)}
-#boot{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;background:#cfe3ea;color:#221a2b;font-weight:600}
+.boot{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;background:#cfe3ea;color:#221a2b;font-weight:600}
 .pill{position:absolute;display:flex;background:var(--bar);color:#fff;border-radius:14px;padding:3px;box-shadow:0 3px 14px #0004}
 .pill button{min-height:44px;padding:0 13px;border-radius:11px;font-weight:600;font-size:15px}
 .pill button[aria-pressed=true]{background:#fff;color:#2f1f3d}
@@ -33,12 +33,12 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 #floors button{padding:0 11px;font-size:14px}
 #stick{position:absolute;left:18px;bottom:72px;width:112px;height:112px;border-radius:50%;background:#2f1f3d66;border:2px solid #ffffffb0;touch-action:none}
 #knob{position:absolute;left:32px;top:32px;width:44px;height:44px;border-radius:50%;background:#fff}
-#toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:var(--bar);color:#fff;padding:9px 15px;border-radius:12px;font-size:15px;width:max-content;max-width:88%;text-align:center;pointer-events:none}
-#sheet{height:42vh;height:42dvh;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px 24px;background:var(--bg)}
-#sheet.tall{height:62vh;height:62dvh}#sheet.shut{display:none}
-#tabs{background:var(--bar);color:#d3c6dd;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom,0px)}
-#tabs button{padding:7px 0 8px;display:grid;justify-items:center;gap:2px;font-size:13px;font-weight:600;min-height:56px}
-#tabs button[aria-selected=true]{color:#fff;box-shadow:inset 0 3px var(--acc)}
+.toast{position:absolute;left:50%;top:12px;transform:translateX(-50%);background:var(--bar);color:#fff;padding:9px 15px;border-radius:12px;font-size:15px;width:max-content;max-width:88%;text-align:center;pointer-events:none}
+.sheet{height:42vh;height:42dvh;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px 24px;background:var(--bg)}
+.sheet.tall{height:62vh;height:62dvh}.sheet.shut{display:none}
+.tabs{background:var(--bar);color:#d3c6dd;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs button{padding:7px 0 8px;display:grid;justify-items:center;gap:2px;font-size:13px;font-weight:600;min-height:56px}
+.tabs button[aria-selected=true]{color:#fff;box-shadow:inset 0 3px var(--acc)}
 h2{font-size:20px;line-height:1.2;margin:0 0 10px}h3{font-size:16px;margin:20px 0 8px}h3:first-child{margin-top:0}p{margin:0 0 10px}.soft{color:var(--soft);font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:8px}.side{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}.side>*{flex:none}
 .chip{min-height:44px;padding:0 14px;border-radius:12px;background:var(--fill);font-weight:500}
@@ -64,36 +64,67 @@ textarea{resize:none;display:block}
 .keys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}.keys button{min-height:46px;border-radius:10px;background:var(--fill);font-weight:600;font-size:18px}
 dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);padding:18px;width:min(440px,92vw);max-height:82vh;overflow-y:auto}dialog::backdrop{background:#150f1bb0}
 .home{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}.home>button:first-child{flex:1;display:flex;align-items:center;gap:12px;text-align:left;padding:8px 0;min-height:56px}.home svg.h{width:44px;height:38px;flex:none}
-@media(min-width:860px){#app{grid-template-columns:minmax(0,1fr) 420px;grid-template-rows:auto auto minmax(0,1fr)}header{grid-column:1/-1}#stage{grid-column:1;grid-row:2/4}#tabs{grid-column:2;grid-row:2}#sheet,#sheet.tall{grid-column:2;grid-row:3;height:auto}}
-@media(max-height:560px) and (max-width:859px){#sheet,#sheet.tall{height:46vh}}
+@media(min-width:860px){.app{grid-template-columns:minmax(0,1fr) 420px;grid-template-rows:auto auto minmax(0,1fr)}header{grid-column:1/-1}.stage{grid-column:1;grid-row:2/4}.tabs{grid-column:2;grid-row:2}.sheet,.sheet.tall,#yard .sheet,#yard .sheet.tall{grid-column:2;grid-row:3;height:auto}}
+@media(max-height:560px) and (max-width:859px){.sheet,.sheet.tall{height:46vh}}
+.tabs.seven{grid-template-columns:repeat(7,minmax(0,1fr))}.swap{flex:none;min-height:40px;padding:0 12px;border-radius:11px;background:#ffffff26;color:#fff;font-weight:600;font-size:15px}
+#yard .sheet{height:40vh;height:40dvh}#yard .sheet.tall{height:62vh;height:62dvh}
+.grip{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;touch-action:none;display:grid;place-items:center;cursor:grab}.grip::before{content:"";width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid #c63f17;box-shadow:0 1px 6px #0007}.grip.up::before{border-color:#1b6fb8}
+#size{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#fff;color:#221a2b;font-weight:700;padding:7px 14px;border-radius:12px;box-shadow:0 2px 10px #0003;pointer-events:none;white-space:nowrap}
+#views{right:10px;bottom:10px}#layer{left:10px;bottom:10px}
+#lesson{border-bottom:1px solid var(--line);margin-bottom:14px;padding-bottom:14px}#lesson b{display:block;font-size:17px;line-height:1.25;margin:2px 0}#lesson p{font-size:15px;margin:0 0 8px;line-height:1.4}#lesson .chip,#lesson .go{min-height:44px;padding:0 14px}
+@keyframes ping{50%{box-shadow:0 0 0 3px var(--bg),0 0 0 8px var(--acc)}}.ping{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--acc);animation:ping 1s 6}@media(prefers-reduced-motion:reduce){.ping{animation:none}}
+.edit{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(92px,120px) 44px;gap:6px;align-items:center;margin:0 0 8px;font-weight:500}.edit input{text-align:center;font-weight:700;padding:8px 4px}.edit button{height:48px;border-radius:12px;background:var(--fill);font-size:24px;font-weight:600}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}.big button{min-height:56px;border-radius:14px;background:var(--fill);font-weight:700;padding:8px 14px;text-align:left}.big button.first{background:var(--acc);color:var(--on)}
+.cut{display:flex;height:26px;border-radius:5px;overflow:hidden;background:repeating-linear-gradient(45deg,var(--line) 0 4px,transparent 4px 8px);margin:3px 0 10px}.cut i{background:light-dark(#e2c08d,#8c6a3d);border-right:2px solid var(--bg);font:600 13px/26px Figtree,sans-serif;text-align:center;overflow:hidden;white-space:nowrap;color:var(--ink)}
+@media(min-width:860px){#yard .sheet,#yard .sheet.tall{height:auto}}
 </style>
 </head>
 <body>
-<div id="app">
+<div id="yard" class="app">
   <header>
-    <button id="homes" aria-haspopup="dialog"><b id="hname">Home designer</b><span id="hstat">&nbsp;</span></button>
+    <button class="title" id="b-name" aria-haspopup="dialog"><b>My build</b><span>&nbsp;</span></button>
+    <button class="swap" id="b-swap">Design</button>
+    <button class="ic" id="b-undo" aria-label="Undo"><svg class="i" viewBox="0 0 24 24"><path d="M8 5 3.5 9.5 8 14M4 9.5h10a5.5 5.5 0 0 1 0 11h-3"/></svg></button>
+    <button class="ic" id="b-redo" aria-label="Redo"><svg class="i" viewBox="0 0 24 24"><path d="m16 5 4.5 4.5L16 14M20 9.5H10a5.5 5.5 0 0 0 0 11h3"/></svg></button>
+    <claude-share></claude-share>
+  </header>
+  <main class="stage" id="b-stage" aria-label="Building site">
+    <canvas id="b-gl"></canvas><div id="grips"></div><div id="size" hidden></div>
+    <div class="pill" id="layer" role="group" aria-label="Show"><button data-layer="frame">Frame</button><button data-layer="covered">Covered</button></div>
+    <div class="pill" id="views" role="group" aria-label="View"><button data-look="3d">3D</button><button data-look="top">Top</button><button data-look="front">Front</button></div>
+    <div id="b-boot" class="boot">Clearing the lot…</div><div id="b-toast" class="toast" role="status" hidden></div>
+  </main>
+  <section class="sheet" id="b-sheet"></section>
+  <nav class="tabs seven" id="b-tabs" role="tablist"></nav>
+</div>
+<div id="app" class="app" hidden>
+  <header>
+    <button class="title" id="homes" aria-haspopup="dialog"><b id="hname">Home designer</b><span id="hstat">&nbsp;</span></button>
+    <button class="swap" id="tobuild">Build</button>
     <button class="ic" id="undo" aria-label="Undo"><svg class="i" viewBox="0 0 24 24"><path d="M8 5 3.5 9.5 8 14M4 9.5h10a5.5 5.5 0 0 1 0 11h-3"/></svg></button>
     <button class="ic" id="redo" aria-label="Redo"><svg class="i" viewBox="0 0 24 24"><path d="m16 5 4.5 4.5L16 14M20 9.5H10a5.5 5.5 0 0 0 0 11h3"/></svg></button>
     <button class="ic" id="photo" aria-label="Save a picture"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3.5L9 5.5h6L16.5 8H20v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
     <claude-share></claude-share>
   </header>
-  <main id="stage" aria-label="Your home">
+  <main class="stage" id="stage" aria-label="Your home">
     <canvas id="gl"></canvas>
     <svg id="plan" hidden role="img" aria-label="Floor plan. Drag rooms to move them."></svg>
-    <div id="boot">Raising the walls…</div>
+    <div id="boot" class="boot">Raising the walls…</div>
     <div class="pill" id="floors" role="group" aria-label="Floor" hidden></div>
     <div id="stick" hidden aria-label="Walk"><div id="knob"></div></div>
     <div class="pill" id="modes" role="group" aria-label="View"><button data-mode="outside">Outside</button><button data-mode="inside">Inside</button><button data-mode="walk">Walk</button><button data-mode="plan">Plan</button></div>
-    <div id="toast" role="status" hidden></div>
+    <div id="toast" class="toast" role="status" hidden></div>
   </main>
-  <section id="sheet" aria-live="off"></section>
-  <nav id="tabs" role="tablist"></nav>
+  <section class="sheet" id="sheet" aria-live="off"></section>
+  <nav class="tabs" id="tabs" role="tablist"></nav>
 </div>
-<dialog id="dlg"></dialog>
+<dialog id="dlg"></dialog><dialog id="b-dlg"></dialog>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="plan.js"></script>
 <script src="world.js"></script>
 <script src="estimate.js"></script>
 <script src="app.js"></script>
+<script src="lumber.js"></script>
+<script src="builder.js"></script>
 </body>
 </html>

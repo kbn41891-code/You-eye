@@ -422,4 +422,4 @@ function readWords(text, cur) {
   }
   return { out, did };
 }
-if (typeof module !== 'undefined') module.exports = { PICK, STYLES, PLANS, layout, analyse, runsOf, cover, roofRects, furnishAll, fromStyle, cleanDesign, readWords, stats, program, porchSpan, floorsOf, bounds, gridOf, clamp, cleanEst, footprint, inRoom, TYPES };
+if (typeof module !== 'undefined') module.exports = { PICK, STYLES, PLANS, layout, analyse, runsOf, cover, roofRects, furnishAll, fromStyle, cleanDesign, readWords, stats, program, porchSpan, floorsOf, uid, bounds, gridOf, clamp, cleanEst, footprint, inRoom, TYPES };

@@ -140,4 +140,4 @@ const CALCS = {
   square: ['Diagonal and square-up', [['a', 'Side A', 12, 'ft'], ['b', 'Side B', 16, 'ft']], v => { const h = Math.hypot(v.a, v.b); return [[ftIn(h), 'diagonal; equal diagonals mean square corners'], [f2(v.a * v.b), 'square feet'], [ftIn(2 * (v.a + v.b)), 'perimeter'], [f1(Math.atan2(v.a, v.b) * 180 / Math.PI) + '°', 'angle opposite side A']]; }],
   loan: ['Loan payment', [['a', 'Total cost', 400000, '$'], ['d', 'Down payment', 20, '%'], ['r', 'Yearly interest', 6.5, '%'], ['y', 'Years', 30, '']], v => { const P = v.a * (1 - v.d / 100), r = v.r / 1200, n = v.y * 12, m = r ? P * r / (1 - (1 + r) ** -n) : P / n; return [[money(m), 'each month, before tax and insurance'], [money(P), 'borrowed'], [money(m * n - P), 'total interest'], [money(v.a - P), 'down payment']]; }],
 };
-if (typeof module !== 'undefined') module.exports = { takeoff, estimate, timeline, csv, calc, ftIn, describe, CALCS, BOOK };
+if (typeof module !== 'undefined') module.exports = { takeoff, estimate, timeline, csv, calc, ftIn, describe, CALCS, BOOK, CLAD, ROOFING };

@@ -20,7 +20,7 @@ function push(i) { const h = homes[i]; if (!db || !h) return; const { json, name
 async function connect() {
   if (!window.claude?.use) return; const [a, u] = await Promise.all([claude.use('db'), claude.use('user')]); if (!a || !u) return; uidv = await u.id(); if (!uidv) return; db = a;
   const snap = await db.collection('data/users/' + uidv).get(), there = new Set(), touched = hist.length;
-  for (const s of snap.docs) { const v = s.data(); there.add(s.id); if (typeof v.json === 'string' && !(homes[s.id]?.updated >= v.updated)) homes[s.id] = { ...v, synced: true }; }
+  for (const s of snap.docs) { const v = s.data(); if (v.kind === 'build') continue; there.add(s.id); if (typeof v.json === 'string' && !(homes[s.id]?.updated >= v.updated)) homes[s.id] = { ...v, synced: true }; }
   if (!snap.metadata?.fromCache) for (const i in homes) if (homes[i].synced && !there.has(i) && i !== id) delete homes[i];
   LS.set('hd.homes', homes); for (const i in homes) if (!there.has(i) && (i !== id || !fresh)) push(i);
   if (!touched && homes[id] && homes[id].json !== JSON.stringify(d)) open(id); else if (!touched && fresh && there.size) open(Object.keys(homes).filter(i => i !== id).sort((p, q) => homes[q].updated - homes[p].updated)[0] || id);
@@ -82,7 +82,7 @@ stage.addEventListener('pointermove', e => {
 const lift = e => { if (ptr.delete(e.pointerId) && e.type === 'pointerup' && moved < 8 && !ptr.size && mode !== 'plan') tap(e); pinch = null; };
 stage.addEventListener('pointerup', lift); stage.addEventListener('pointercancel', lift);
 stage.addEventListener('wheel', e => { if (mode === 'plan' || mode === 'walk') return; e.preventDefault(); orbit.r = clamp(orbit.r * Math.exp(e.deltaY * .001), 14, 420); dirty = true; }, { passive: false });
-addEventListener('keydown', e => { if (e.target.closest?.('input,textarea,select')) return; if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? step(fut, hist) : step(hist, fut); return; } keys[e.key.length === 1 ? e.key.toLowerCase() : e.key] = true; dirty = true; if (tab === 'rooms' && sel && (e.key === 'Delete' || e.key === 'Backspace')) act('del'); }); addEventListener('keyup', e => { delete keys[e.key.length === 1 ? e.key.toLowerCase() : e.key]; }); addEventListener('blur', () => { for (const k in keys) delete keys[k]; });
+addEventListener('keydown', e => { if ($('app').hidden || e.target.closest?.('input,textarea,select')) return; if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? step(fut, hist) : step(hist, fut); return; } keys[e.key.length === 1 ? e.key.toLowerCase() : e.key] = true; dirty = true; if (tab === 'rooms' && sel && (e.key === 'Delete' || e.key === 'Backspace')) act('del'); }); addEventListener('keyup', e => { delete keys[e.key.length === 1 ? e.key.toLowerCase() : e.key]; }); addEventListener('blur', () => { for (const k in keys) delete keys[k]; });
 const stick = $('stick'), knob = $('knob'), stickMove = e => { const r = stick.getBoundingClientRect(); let x = (e.clientX - r.left - 56) / 44, y = (e.clientY - r.top - 56) / 44; const l = Math.max(1, Math.hypot(x, y)); stickV.x = x / l; stickV.y = y / l; knob.style.transform = `translate(${stickV.x * 32}px,${stickV.y * 32}px)`; dirty = true; };
 stick.onpointerdown = e => { stick.setPointerCapture(e.pointerId); stickMove(e); }; stick.onpointermove = e => { if (stick.hasPointerCapture(e.pointerId)) stickMove(e); }; stick.onpointerup = stick.onpointercancel = () => { stickV.x = stickV.y = 0; knob.style.transform = ''; };
 function tap(e) {
@@ -138,7 +138,7 @@ function checks() {
 
 /* ---------- sheet building blocks ---------- */
 const ICON = { imagine: 'M5 19 15 9M14 4v3M18.500 5.500l-2 2M20 10h-3M9 4l.8 2.200L12 7l-2.200.8L9 10l-.8-2.200L6 7l2.200-.8z', style: 'M4 11 12 4l8 7M6 10v10h12V10M10 20v-5h4v5', outside: 'M4 5h13v5H4zM17 7h3v5h-8v3M10.500 15h3v5h-3z', rooms: 'M4 4h16v16H4zM4 12h7M11 4v4M11 12v8M15 12h5', scene: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M5 5l1.700 1.700M17.300 17.300 19 19M19 5l-1.700 1.700M6.700 17.300 5 19', build: 'M6 3h12v18H6zM9 6.500h6v3H9zM9 13h.01M12 13h.01M15 13h.01M9 17h.01M12 17h.01M15 17h.01' };
-const TABS = { imagine: 'Imagine', style: 'Style', outside: 'Outside', rooms: 'Rooms', scene: 'Scene', build: 'Build' };
+const TABS = { imagine: 'Imagine', style: 'Style', outside: 'Outside', rooms: 'Rooms', scene: 'Scene', build: 'Cost' };
 $('tabs').innerHTML = Object.keys(TABS).map(k => `<button role="tab" data-tab="${k}"><svg class="i" viewBox="0 0 24 24"><path d="${ICON[k]}"/></svg>${TABS[k]}</button>`).join('');
 $('tabs').onclick = e => { const t = e.target.closest('button')?.dataset.tab; if (t) t === tab && !shut && innerWidth < 860 ? (shut = true, draw()) : go(t); };
 function go(t, stay) { const same = t === tab; tab = t; shut = false; if (!stay) { if (t === 'rooms' && mode === 'outside') setMode('plan'); else if (['style', 'outside', 'scene'].includes(t) && mode !== 'outside') setMode('outside'); else if (t === 'build' && mode === 'walk') setMode('outside'); } draw(); if (!same) sheet.scrollTop = 0; }
@@ -343,7 +343,7 @@ function boot(s = {}) {
   if (!d) { d = fromStyle('craftsman', 'medium'); d.name = 'My first home'; id = 'h' + uid() + uid(); fresh = true; }
   try { if (!window.THREE) throw 0; world = new World($('gl')); window.hd = { world, orbit, walk, get d() { return d; } }; $('boot').hidden = true; } catch (e) { console.error(e); world = null; $('boot').textContent = 'This browser cannot show 3D. The plan, estimate and calculators still work.'; }
   head(); draw(); need = 3; setMode(world ? 'outside' : 'plan'); requestAnimationFrame(frame); connect().catch(() => { });
-  window.claude?.hot?.snapshot?.(() => ({ d, id, tab, prompt, build, calcKey, calcVals, feet }));
+  window.designState = () => ({ d, id, tab, prompt, build, calcKey, calcVals, feet });
 }
-window.claude?.hot?.ready ? claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+window.bootDesigner = boot; // builder.js opens this screen the first time it is wanted
 }
