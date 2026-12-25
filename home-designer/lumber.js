@@ -23,11 +23,13 @@ for (const k in CLAD) GOODS['c_' + k] = ['walls', CLAD[k][0], 'sq ft', CLAD[k][1
 for (const k in ROOFING) GOODS['r_' + k] = ['roof', ROOFING[k][0], 'square', ROOFING[k][1], ROOFING[k][2]];
 // fittings: [label, width, depth, height, material $, labour $, unit, drawing from the furniture set]
 const FIT = {
-  toilet: ['Toilet', 1.6, 2.4, 2.8, 320, 650, 'each', 'toilet'], vanity: ['Bathroom sink', 3, 1.8, 2.8, 600, 750, 'each', 'vanity'], tub: ['Bathtub', 5.2, 2.6, 1.8, 900, 1300, 'each', 'tub'], shower: ['Shower', 3, 3, 6.8, 1150, 1500, 'each', 'shower'],
+  toilet: ['Toilet', 1.6, 2.4, 2.8, 320, 650, 'each', 'toilet'], vanity: ['Bathroom sink', 2.5, 1.8, 2.8, 600, 750, 'each', 'vanity'], tub: ['Bathtub', 5, 2.5, 1.8, 900, 1300, 'each', 'tub'], shower: ['Shower', 3, 3, 6.8, 1150, 1500, 'each', 'shower'],
   cabinets: ['Kitchen cabinets and top', 6, 2.1, 3, 450, 120, 'ft'], ksink: ['Kitchen sink', 2.6, 2.1, 3, 700, 850, 'each', 0], stove: ['Stove', 2.6, 2.2, 3, 900, 150, 'each', 'stove'], fridge: ['Fridge', 3, 2.5, 6, 1400, 60, 'each', 'fridge'], washer: ['Washer and dryer', 4.8, 2.4, 3, 1500, 300, 'each', 'washer'],
   heater: ['Water heater', 1.8, 1.8, 5, 1100, 750, 'each'], hvac: ['Heating and cooling unit', 3, 2.5, 5, 6500, 4500, 'each'], panel: ['Electrical panel', 1.2, .4, 2.6, 950, 1500, 'each'], outlet: ['Outlet or switch', .3, .15, .4, 16, 85, 'each'], light: ['Light', 1, 1, .4, 70, 110, 'each'],
   wire: ['Electrical cable', 10, .1, .1, .75, .9, 'ft'], pipe: ['Water pipe', 10, .1, .1, 1.6, 6, 'ft'], drain: ['Drain pipe', 10, .3, .3, 3.2, 11, 'ft'], duct: ['Air duct', 10, 1, .7, 9, 13, 'ft'],
   fireplace: ['Fireplace', 5, 1.6, 4.5, 3200, 2200, 'each', 'fireplace'],
+  // furniture shows whether a room works; it is not counted in the cost
+  bed: ['Queen bed', 5.2, 6.8, 2, 0, 0, 'each', 'bed'], single: ['Single bed', 3.4, 6.6, 2, 0, 0, 'each', 'single'], dresser: ['Dresser', 4, 1.6, 2.9, 0, 0, 'each', 'dresser'], sofa: ['Sofa', 6.5, 3, 2.7, 0, 0, 'each', 'sofa'], roundtable: ['Table and chairs', 4.6, 4.6, 2.5, 0, 0, 'each', 'roundtable'],
 };
 for (const k in FIT) GOODS['f_' + k] = ['more', FIT[k][0], FIT[k][6], FIT[k][4], FIT[k][5]];
 const STRETCHY = new Set(['wire', 'pipe', 'drain', 'duct', 'cabinets']);
@@ -35,6 +37,7 @@ const KINDS = {
   slab: { stage: 'base', label: 'Concrete slab', make: { l: 32, w: 24, t: 4, edge: 12, y: .4 } }, crawl: { stage: 'base', label: 'Foundation walls', make: { l: 32, w: 24, h: 1.5, depth: 2, t: 8, y: 0 } }, cwall: { stage: 'base', label: 'Concrete wall', make: { l: 16, h: 8, t: 8, plate: true, proof: true, foam: true, berm: false, fur: false, op: [] } }, strip: { stage: 'base', label: 'Footing', make: { l: 16, w: 16 * IN, t: 8, y: -1 } }, pier: { stage: 'base', label: 'Concrete pier', make: { dia: 12, h: .5, depth: 3, y: 0 } },
   floor: { stage: 'floor', label: 'Floor frame', make: { l: 32, w: 24, s: '2x10', sp: 16, sub: true, block: true, ins: false, lap: true } }, beam: { stage: 'floor', label: 'Beam', make: { l: 16, s: '2x10', n: 3 } }, post: { stage: 'floor', label: 'Post', make: { h: 8, s: '6x6' } }, stairs: { stage: 'floor', label: 'Stairs', make: { h: 9, w: 3 } },
   wall: { stage: 'walls', label: 'Wall', make: { l: 16, h: 8, s: '2x6', sp: 16, pt: false, hd: '2x10', osb: true, clad: 'siding', ins: true, dry: 'one', op: [] } },
+  room: { stage: 'walls', label: 'Room', make: { l: 10, w: 10, use: 'other' } },
   gable: { stage: 'roof', label: 'Gable roof', make: { l: 32, w: 24, p: 6, oh: 1, s: '2x8', sp: 16, truss: false, cj: true, lap: true, ends: true, deck: true, cover: 'shingle', ins: true } }, hip: { stage: 'roof', label: 'Hip roof', make: { l: 32, w: 24, p: 6, oh: 1, s: '2x8', sp: 16, cj: true, lap: true, deck: true, cover: 'shingle', ins: true } }, earth: { stage: 'roof', label: 'Earth-covered roof', make: { l: 32, w: 24, t: 12, soil: 1.5, foam: true } }, shed: { stage: 'roof', label: 'Shed roof', make: { l: 16, w: 12, p: 3, oh: 1, s: '2x8', sp: 16, deck: true, cover: 'metal', ins: false } },
   board: { stage: 'more', label: 'Board', make: { l: 8, s: '2x4', lay: 'flat', tilt: 0 } }, sheet: { stage: 'more', label: 'Sheet', make: { l: 8, w: 4, m: 'ply', up: false } }, fit: { stage: 'more', label: 'Fitting', make: { f: 'toilet' } },
 };
@@ -115,14 +118,14 @@ function parts(p) {
     if (p.deck) add('deck', area / 32 * 1.1); if (p.cover !== 'none') { add('r_' + p.cover, area / 100 * 1.1); add('felt', area * 1.1); } if (p.ins) add('cins', L * W); if ((p.cj || p.truss) && p.ins) { add('cdry', L * W / 32 * 1.1); add('mud', L * W * .01); } out.area = area; out.L = L; out.W = W; out.H = H;
   } else if (p.k === 'board') { const t = thick(p.s), b = wide(p.s), a = p.tilt * Math.PI / 180; if (p.lay === 'upright') B(p.s, p.l, [0, p.l / 2, 0], [t, p.l, b]); else { const h = p.lay === 'flat' ? t : b, d = p.lay === 'flat' ? b : t; B(p.s, p.l, [0, h / 2 + Math.abs(Math.sin(a)) * p.l / 2, 0], [p.l, h, d], a ? { rz: a } : {}); } }
   else if (p.k === 'sheet') add({ ply: 'ply', osb: 'osbs', dry: 'drys' }[p.m], p.l * p.w / 32);
-  else if (p.k === 'fit') add('f_' + p.f, STRETCHY.has(p.f) ? p.l : 1);
+  else if (p.k === 'fit' && FIT[p.f][4]) add('f_' + p.f, STRETCHY.has(p.f) ? p.l : 1);
   return out;
 }
 /* Size of the box around a piece, before turning: length x, width z, bottom and top relative to its y */
 function box(p) {
   const s = p.s && LUMBER[p.s];
   switch (p.k) {
-    case 'slab': return [p.l, p.w, -Math.max(0, p.edge - p.t) * IN, p.t * IN]; case 'crawl': return [p.l, p.w, -p.depth - 8 * IN, p.h + thick('2x6t')]; case 'cwall': return [p.l, p.t * IN, 0, p.h + (p.plate ? thick('2x6t') : 0)]; case 'earth': return [p.l, p.w, 0, p.t * IN + p.soil]; case 'strip': return [p.l, p.w, 0, p.t * IN]; case 'pier': return [p.dia * IN, p.dia * IN, -p.depth, p.h];
+    case 'slab': return [p.l, p.w, -Math.max(0, p.edge - p.t) * IN, p.t * IN]; case 'crawl': return [p.l, p.w, -p.depth - 8 * IN, p.h + thick('2x6t')]; case 'cwall': return [p.l, p.t * IN, 0, p.h + (p.plate ? thick('2x6t') : 0)]; case 'room': return [p.l, p.w, 0, .05]; case 'earth': return [p.l, p.w, 0, p.t * IN + p.soil]; case 'strip': return [p.l, p.w, 0, p.t * IN]; case 'pier': return [p.dia * IN, p.dia * IN, -p.depth, p.h];
     case 'floor': return [p.l, p.w, 0, wide(p.s) + (p.sub ? .75 * IN : 0)]; case 'beam': return [p.l, p.n * thick(p.s), 0, wide(p.s)]; case 'post': return [thick(p.s), wide(p.s), 0, p.h]; case 'stairs': return [p.w, (Math.ceil(p.h * 12 / 7.75 - 1e-9) - 1) * 10 * IN, 0, p.h]; case 'wall': return [p.l, wide(p.s), 0, p.h];
     case 'gable': return [p.l, p.w, 0, p.w / 2 * p.p / 12 + 1]; case 'hip': return [p.l, p.w, 0, Math.min(p.l, p.w) / 2 * p.p / 12 + 1]; case 'shed': return [p.l, p.w, 0, p.w * p.p / 12 + 1];
     case 'board': return p.lay === 'upright' ? [s[1] * IN, s[2] * IN, 0, p.l] : [p.l * Math.cos(p.tilt * Math.PI / 180), (p.lay === 'flat' ? s[2] : s[1]) * IN, 0, (p.lay === 'flat' ? s[1] : s[2]) * IN + Math.abs(Math.sin(p.tilt * Math.PI / 180)) * p.l];
@@ -196,8 +199,8 @@ function addOpening(p, t) { // first clear spot, middle outwards
   const n = { id: uid(), t, ...OPEN_NEW[t] }, room = p.l - n.w - .6; if (room < 0) return null; if (p.k === 'cwall' && t === 'window' && p.y < -2) { n.w = 3; n.sill = 3.5; } n.h = Math.min(n.h, p.h - n.sill - .4); for (let i = 0; i <= room * 2; i++) { const x = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * .5; if (Math.abs(x) <= room / 2 && p.op.every(o => Math.abs(o.x - x) > (o.w + n.w) / 2 + .5)) { n.x = x; p.op.push(n); return n; } } return null;
 }
 /* Anything floating, or sticking out with nothing below */
-function floating(b) { return b.pieces.filter(p => { if (KINDS[p.k].stage === 'base' || p.k === 'fit' || p.k === 'board' || p.k === 'sheet') return false; if (Math.abs(p.y) < .05) return false; return !b.pieces.some(q => q !== p && Math.abs(topOf(q) - p.y) < .06 && over(p, q)); }); }
-function dropDown(b, p) { const t = b.pieces.filter(q => q !== p && !['gable', 'hip', 'shed'].includes(q.k) && KINDS[q.k].stage !== 'more' && over(p, q)).map(topOf); const lower = t.filter(v => v <= p.y + .01); return lower.length ? Math.max(...lower) : t.length ? Math.min(...t) : 0; }
+function floating(b) { return b.pieces.filter(p => { if (KINDS[p.k].stage === 'base' || ['fit', 'board', 'sheet', 'room'].includes(p.k)) return false; if (Math.abs(p.y) < .05) return false; return !b.pieces.some(q => q !== p && Math.abs(topOf(q) - p.y) < .06 && over(p, q)); }); }
+function dropDown(b, p) { const t = b.pieces.filter(q => q !== p && !['gable', 'hip', 'shed', 'room'].includes(q.k) && KINDS[q.k].stage !== 'more' && over(p, q)).map(topOf); const lower = t.filter(v => v <= p.y + .01); return lower.length ? Math.max(...lower) : t.length ? Math.min(...t) : 0; }
 /* Change how tall something is and carry everything standing on it */
 function lift(b, ps, was) { const now = Math.max(...ps.map(topOf)), dy = now - was; if (Math.abs(dy) < 1e-6) return; for (const q of b.pieces) if (!ps.includes(q) && q.y >= was - .05) q.y += dy; }
 
@@ -218,9 +221,9 @@ function cleanBuild(o) {
     const q = { id: String(p.id || uid()).replace(/\W/g, '').slice(0, 16) || uid(), k: p.k, x: 0, z: 0, y: 0, r: 0, ...JSON.parse(JSON.stringify(KINDS[p.k].make)), ...(p.k === 'fit' && { f: FIT[p.f] ? p.f : 'toilet', l: 10 }) };
     for (const f in R) if (f in q) q[f] = n(p[f], ...R[f], q[f]); for (const f in q) if (typeof q[f] === 'boolean' && typeof p[f] === 'boolean') q[f] = p[f]; for (const f of ['s', 'hd']) if (f in q && LUMBER[p[f]]) q[f] = p[f]; q.r = ((q.r % 360) + 360) % 360;
     if (q.k === 'wall' || q.k === 'cwall') { if (q.k === 'wall') { if (p.clad === 'none' || CLAD[p.clad]) q.clad = p.clad; if (['none', 'one', 'both'].includes(p.dry)) q.dry = p.dry; } q.op = (Array.isArray(p.op) ? p.op : []).slice(0, 30).filter(a => a && OPEN_NEW[a.t]).map(a => ({ id: String(a.id || uid()).replace(/\W/g, ''), t: a.t, x: n(a.x, -100, 100, 0), w: n(a.w, 1, 40, 3), h: n(a.h, .5, 20, 4), sill: n(a.sill, 0, 20, 0) })); }
-    if ('cover' in q && (p.cover === 'none' || ROOFING[p.cover])) q.cover = p.cover; if (['flat', 'edge', 'upright'].includes(p.lay) && 'lay' in q) q.lay = p.lay; if (['ply', 'osb', 'dry'].includes(p.m) && 'm' in q) q.m = p.m; return q;
+    if (q.k === 'room' && /^(bath|half|bed|kitchen|living|laundry|other)$/.test(p.use)) q.use = p.use; if ('cover' in q && (p.cover === 'none' || ROOFING[p.cover])) q.cover = p.cover; if (['flat', 'edge', 'upright'].includes(p.lay) && 'lay' in q) q.lay = p.lay; if (['ply', 'osb', 'dry'].includes(p.m) && 'm' in q) q.m = p.m; return q;
   });
   for (const s in LUMBER) if (STOCK.includes(o.stock?.[s])) b.stock[s] = o.stock[s]; for (const k in o.prices || {}) if ((LUMBER[k] || GOODS[k]) && Array.isArray(o.prices[k])) b.prices[k] = [n(o.prices[k][0], 0, 1e6, 0), n(o.prices[k][1], 0, 1e6, 0)];
   b.extra = (Array.isArray(o.extra) ? o.extra : []).slice(0, 200).filter(Boolean).map(x => ({ id: String(x.id || uid()).replace(/\W/g, ''), name: String(x.name || 'Item').slice(0, 60), qty: n(x.qty, 0, 1e6, 1), price: n(x.price, 0, 1e6, 0) })); b.labour = o.labour === true; b.tax = n(o.tax, 0, 30, 7); b.spare = n(o.spare, 0, 60, 10); return b;
 }
-if (typeof module !== 'undefined') module.exports = { LUMBER, GOODS, KINDS, STOCK, parts, box, topOf, area2, pack, bill, newPiece, wallsAround, addOpening, starter, cleanBuild, floating, dropDown, lift, EMPTY, levelFor, basement, IN };
+if (typeof module !== 'undefined') module.exports = { FIT, STRETCHY, wide, thick, LUMBER, GOODS, KINDS, STOCK, parts, box, topOf, area2, pack, bill, newPiece, wallsAround, addOpening, starter, cleanBuild, floating, dropDown, lift, EMPTY, levelFor, basement, IN };

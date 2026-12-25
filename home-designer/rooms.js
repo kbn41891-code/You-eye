@@ -1,0 +1,114 @@
+/* Rooms: areas you can stretch, with walls that move together and fixtures laid out so a person can use them.
+   Clear space follows common US practice: 15 in. from the middle of a toilet to anything beside it, 24 in. in front. */
+if (typeof module !== 'undefined') Object.assign(globalThis, require('./plan.js'), require('./estimate.js'), require('./lumber.js'));
+// [label, fixtures to try in order, builds its own walls, floor tint]
+const ROOMS = {
+  bath: ['Bathroom', [['tub', 'toilet', 'vanity'], ['shower', 'toilet', 'vanity']], true, '#a9d3e3'], half: ['Half bath', [['toilet', 'vanity']], true, '#b9dcdc'],
+  bed: ['Bedroom', [['bed', 'dresser'], ['bed'], ['single', 'dresser'], ['single']], true, '#d9c8ea'], kitchen: ['Kitchen', [['fridge', 'cabinets', 'ksink', 'stove'], ['fridge', 'ksink', 'stove']], false, '#f3d9a4'],
+  living: ['Living room', [['sofa', 'roundtable'], ['sofa']], false, '#cfe3bb'], laundry: ['Laundry', [['washer', 'heater'], ['washer']], true, '#d7d9dd'], other: ['Room', [[]], true, '#e6dccb'],
+};
+Object.setPrototypeOf(ROOMS, null);
+// clear space: [each side, in front]
+const NEED = { toilet: [.45, 2], vanity: [0, 2.5], tub: [0, 2], shower: [0, 2], bed: [1.5, 2], single: [0, 2], dresser: [0, 2.5], fridge: [0, 3], ksink: [0, 3], stove: [0, 3], cabinets: [0, 3], washer: [0, 3], heater: [0, 2], sofa: [0, 2], roundtable: [0, 0] };
+const LOOSE = ['roundtable', 'sofa'], PRIVATE = ['bath', 'half', 'bed', 'laundry'], hits = (a, b, e = .03) => a[0] < b[2] - e && b[0] < a[2] - e && a[1] < b[3] - e && b[1] < a[3] - e;
+const isInner = q => q.k === 'wall' ? !q.osb && q.clad === 'none' : q.k === 'cwall' && !q.proof, alongX = q => Math.abs(Math.cos(q.r * Math.PI / 180)) > .7;
+const wallsAt = (b, y) => b.pieces.filter(q => (q.k === 'wall' || q.k === 'cwall') && q.r % 90 === 0 && q.y < y + 1 && topOf(q) > y + 2);
+const span2 = q => { const a = area2(q), x = alongX(q); return x ? { x, c: q.z, lo: a.x0, hi: a.x1, h: (a.z1 - a.z0) / 2 } : { x, c: q.x, lo: a.z0, hi: a.z1, h: (a.x1 - a.x0) / 2 }; };
+const rectOf = q => { const a = area2(q); return [a.x0, a.z0, a.x1, a.z1]; };
+const spin = (x, z, r, x0, z0, x1, z1) => { const c = r === 0 ? 1 : r === 180 ? -1 : 0, s = r === 90 ? 1 : r === 270 ? -1 : 0, p = [x + x0 * c + z0 * s, z - x0 * s + z0 * c], q = [x + x1 * c + z1 * s, z - x1 * s + z1 * c]; return [Math.min(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[0], q[0]), Math.max(p[1], q[1])]; };
+const sizeOf = i => [i.f === 'cabinets' ? i.l || 4 : FIT[i.f][1], FIT[i.f][2]];
+/* The space a fixture needs. More than one entry means any one of them will do */
+function needs(i) { const [w, d] = sizeOf(i), [s, f] = NEED[i.f], R = (a, c) => spin(i.x, i.z, i.r, a, -d / 2, c, d / 2 + f); return i.f === 'tub' ? [R(-w / 2, -w / 2 + 2.2), R(w / 2 - 2.2, w / 2)] : i.f === 'bed' ? [R(-w / 2 - s, w / 2 + s), R(-w / 2, w / 2 + 2), R(-w / 2 - 2, w / 2)] : [R(-w / 2 - s, w / 2 + s)]; }
+const bodyOf = i => { const [w, d] = sizeOf(i); return spin(i.x, i.z, i.r, -w / 2, -d / 2, w / 2, d / 2); };
+/* Floor that must stay open at each doorway */
+const doorways = (b, y) => wallsAt(b, y).flatMap(q => q.op.filter(o => o.t === 'door').map(o => spin(q.x, q.z, q.r, o.x - o.w / 2, -2.5, o.x + o.w / 2, 2.5)));
+const fitsAt = (b, y) => b.pieces.filter(p => p.k === 'fit' && NEED[p.f] && p.r % 90 === 0 && Math.abs(p.y - y) < .3);
+/* Fixtures nobody could use as they stand */
+function crowded(b) {
+  return b.pieces.filter(p => p.k === 'fit' && NEED[p.f] && p.r % 90 === 0).filter(p => { const me = bodyOf(p), solid = [...wallsAt(b, p.y).map(rectOf), ...fitsAt(b, p.y).filter(q => q !== p).map(bodyOf)]; return solid.some(r => hits(me, r, .06)) || doorways(b, p.y).some(r => hits(me, r, .06)) || needs(p).every(n => solid.some(r => hits(n, r, .06))); });
+}
+const edgesOf = p => [p.x - p.l / 2, p.z - p.w / 2, p.x + p.l / 2, p.z + p.w / 2]; // left, back, right, front
+const setEdges = (p, e) => { p.l = e[2] - e[0]; p.w = e[3] - e[1]; p.x = (e[0] + e[2]) / 2; p.z = (e[1] + e[3]) / 2; };
+const within = (p, x, z) => { const e = edgesOf(p); return x > e[0] && x < e[2] && z > e[1] && z < e[3]; };
+const roomOf = (b, p) => b.pieces.find(q => q.k === 'room' && Math.abs(q.y - p.y) < .3 && within(q, p.x, p.z)), fitsIn = (b, m) => fitsAt(b, m.y).filter(p => within(m, p.x, p.z));
+/* Walls standing on one side of a room. i: 0 left, 1 back, 2 right, 3 front */
+function sideWalls(b, m, i, tol = .3) { const e = edgesOf(m), x = i % 2 === 1, lo = e[x ? 0 : 1], hi = e[x ? 2 : 3]; return wallsAt(b, m.y).filter(q => { const s = span2(q); return s.x === x && Math.abs(s.c - e[i]) < tol && Math.min(s.hi, hi) - Math.max(s.lo, lo) > .4; }); }
+/* Clear floor between the faces of the walls */
+function inner(b, m) { const e = edgesOf(m); return e.map((v, i) => sideWalls(b, m, i, .7).reduce((a, q) => { const s = span2(q); return i < 2 ? Math.max(a, s.c + s.h) : Math.min(a, s.c - s.h); }, v)); }
+/* Find a place for every fixture with its clear space. Returns [{f,x,z,r}] or null */
+function solve(b, m, items, cap = 2500) {
+  const R = inner(b, m), doors = doorways(b, m.y).filter(d => hits(d, R)), backs = wallsAt(b, m.y).map(rectOf), solid = backs.filter(r => hits(r, R)), out = []; let tries = 0; const B = [];
+  const go = n => {
+    if (n === items.length) return true; const it = items[n], [w, d] = sizeOf(it), cs = [];
+    for (const [r, L] of [[0, R[2] - R[0]], [90, R[3] - R[1]], [270, R[3] - R[1]], [180, R[2] - R[0]]]) for (let u = w / 2; u <= L - w / 2 + .001; u = u >= L - w / 2 - .001 ? 1e9 : Math.min(u + .25, L - w / 2)) {
+      const c = { ...it, r, x: r === 0 || r === 180 ? R[0] + u : r === 90 ? R[0] + d / 2 : R[2] - d / 2, z: r === 90 || r === 270 ? R[1] + u : r === 0 ? R[1] + d / 2 : R[3] - d / 2 }, me = bodyOf(c); if (++tries > cap) return false; if (!LOOSE.includes(c.f)) { const g = spin(c.x, c.z, c.r, -w / 2 + .1, -d / 2 - .3, w / 2 - .1, -d / 2); if (!backs.some(k => k[0] < g[0] + .05 && k[2] > g[2] - .05 && k[1] < g[1] + .3 && k[3] > g[3] - .3 && hits(g, k))) continue; }
+      if (me[0] < R[0] - .02 || me[1] < R[1] - .02 || me[2] > R[2] + .02 || me[3] > R[3] + .02 || doors.some(k => hits(me, k)) || solid.some(k => hits(me, k)) || B.some(o => hits(me, o))) continue;
+      const N = needs(c).filter(k => k[0] > R[0] - .02 && k[1] > R[1] - .02 && k[2] < R[2] + .02 && k[3] < R[3] + .02 && !B.some(o => hits(k, o)) && !solid.some(o => hits(k, o))); if (!N.length || !out.every((o, i) => o.N.some(k => !hits(k, me) && !B.some((q, j) => j !== i && hits(k, q))))) continue; c.N = N;
+      const near = Math.min(u - w / 2, L - w / 2 - u, ...out.map((o, i) => { const k = B[i]; if (o.r !== r) return 9; return r % 180 ? Math.max(me[1] - k[3], k[1] - me[3]) : Math.max(me[0] - k[2], k[0] - me[2]); })); c.B = me; cs.push([near + (out.length && out[out.length - 1].r !== r ? .6 : 0), c]);
+    }
+    cs.sort((a, c) => a[0] - c[0]); for (const [, c] of cs.slice(0, 16)) { out.push(c); B.push(c.B); if (go(n + 1)) return true; out.pop(); B.pop(); if (tries > cap) return false; } return false;
+  }; return go(0) ? out : null;
+}
+/* Places a door could go in this room's inside walls, best first, never opening into another private room */
+function doorSpots(b, m, side) {
+  const e = edgesOf(m), R = inner(b, m), out = [], floors = b.pieces.filter(q => (q.k === 'slab' || q.k === 'floor') && Math.abs(topOf(q) - m.y) < .3);
+  for (const i of side === undefined ? [3, 2, 0, 1] : [side]) for (const q of sideWalls(b, m, i)) { if (!isInner(q)) continue; const s = span2(q), lo = Math.max(s.lo, R[s.x ? 0 : 1]), hi = Math.min(s.hi, R[s.x ? 2 : 3]); for (const w of [32 / 12, 2.5, 28 / 12]) for (let u = lo + w / 2 + .3; u <= hi - w / 2 - .299; u += .25) {
+    const o = i < 2 ? -1.6 : 1.6, [x, z] = s.x ? [u, e[i] + o] : [e[i] + o, u]; if (!floors.some(f => { const a = area2(f); return x > a.x0 && x < a.x1 && z > a.z0 && z < a.z1; }) || b.pieces.some(r => r.k === 'room' && r !== m && PRIVATE.includes(r.use) && Math.abs(r.y - m.y) < .3 && within(r, x, z))) continue;
+    const a = q.r * Math.PI / 180, lx = s.x ? (u - q.x) * Math.cos(a) : -(u - q.z) * Math.sin(a); if (q.op.some(k => k.t !== 'door' && Math.abs(k.x - lx) < (k.w + w) / 2 + .3)) continue; out.push({ q, x: lx, w }); } }
+  return out;
+}
+const doorsOf = (b, m) => [0, 1, 2, 3].flatMap(i => sideWalls(b, m, i).flatMap(q => { const s = span2(q), e = edgesOf(m), a = q.r * Math.PI / 180; return q.op.filter(o => { const u = s.x ? q.x + o.x * Math.cos(a) : q.z - o.x * Math.sin(a); return o.t === 'door' && u > e[s.x ? 0 : 1] && u < e[s.x ? 2 : 3]; }).map(o => ({ q, o })); }));
+/* Lay the fixtures out again, sliding the door along if that is what it takes. True when everything fits */
+function setOut(b, m, items = fitsIn(b, m), side, quick) {
+  const list = items.slice().sort((p, q) => sizeOf(q)[0] * sizeOf(q)[1] - sizeOf(p)[0] * sizeOf(p)[1]), use = s => { s.forEach((c, i) => Object.assign(list[i], { x: c.x, z: c.z, r: c.r, y: m.y })); return true; }, plain = list.map(p => ({ f: p.f, l: p.l })); const cap = quick ? 700 : 2500; let s = solve(b, m, plain, cap); if (s) return use(s);
+  const ds = doorsOf(b, m).filter(d => isInner(d.q)); if (ds.length !== 1) return false; const { q, o } = ds[0], was = { ...o }; q.op = q.op.filter(k => k !== o); if (solve(b, m, plain, cap)) for (const d of doorSpots(b, m, side).filter((_, i) => i % (quick ? 5 : 2) === 0)) { d.q.op.push(o); o.x = d.x; o.w = d.w; if (s = solve(b, m, plain, cap)) return use(s); d.q.op.pop(); } Object.assign(o, was); q.op.push(o); return false;
+}
+/* Slide everything that lies on one line: walls on it, walls that end at it, and the rooms on both sides */
+function shiftEdge(b, x, e0, lo, hi, y, d) {
+  const ws = wallsAt(b, y), on = ws.filter(q => { const s = span2(q); return s.x === x && Math.abs(s.c - e0) < .3 && Math.min(s.hi, hi) - Math.max(s.lo, lo) > .4; }); if (on.some(q => !isInner(q))) return 0;
+  for (const q of on) { const s = span2(q); lo = Math.min(lo, s.lo); hi = Math.max(hi, s.hi); } const rooms = b.pieces.filter(m => m.k === 'room' && Math.abs(m.y - y) < .3).map(m => { const e = edgesOf(m), [j, k] = x ? [1, 3] : [0, 2], [u, v] = x ? [0, 2] : [1, 3], i = Math.abs(e[j] - e0) < .3 ? j : Math.abs(e[k] - e0) < .3 ? k : -1; return i >= 0 && Math.min(e[v], hi) - Math.max(e[u], lo) > .4 ? { m, i, e, fits: fitsIn(b, m) } : null; }).filter(Boolean);
+  const ends = ws.filter(q => !on.includes(q)).map(q => { const s = span2(q); if (s.x === x || s.c < lo - .3 || s.c > hi + .3) return null; const g = Math.abs(s.hi - e0) < .4 ? 1 : Math.abs(s.lo - e0) < .4 ? -1 : 0; return g ? { q, g, len: s.hi - s.lo } : null; }).filter(Boolean);
+  for (const r of rooms) { const size = x ? r.m.w : r.m.l; d = r.i > 1 ? Math.max(d, 2.5 - size) : Math.min(d, size - 2.5); } for (const n of ends) d = n.g > 0 ? Math.max(d, .5 - n.len) : Math.min(d, n.len - .5); if (Math.abs(d) < 1e-6) return 0;
+  for (const q of on) q[x ? 'z' : 'x'] += d; for (const { q, g } of ends) endMove(q, x ? 'z' : 'x', g, d * g);
+  for (const r of rooms) { const e = r.e.slice(); e[r.i] += d; for (const p of r.fits) { const k = bodyOf(p); if (Math.abs((r.i === 0 ? k[0] : r.i === 1 ? k[1] : r.i === 2 ? k[2] : k[3]) - e0) < .5) p[x ? 'z' : 'x'] += d; } setEdges(r.m, e); r.m.l = Math.max(r.m.l, .5); }
+  for (const r of rooms) if (r.fits.length) { const c = crowded(b); if (r.fits.some(p => c.includes(p))) setOut(b, r.m, r.fits); } return d;
+}
+/* Push one end of a wall out by dd; the other end and its openings stay put */
+function endMove(q, wx, g, dd) { q.l += dd; q[wx] += dd / 2 * g; const a = q.r * Math.PI / 180, dir = Math.sign((wx === 'x' ? Math.cos(a) : -Math.sin(a)) * g); for (const o of q.op) o.x -= dd / 2 * dir; }
+const sideOut = (b, m, i) => sideWalls(b, m, i, .7).some(q => !isInner(q));
+function moveSide(b, m, i, out) { const e = edgesOf(m), x = i % 2 === 1; return shiftEdge(b, x, e[i], e[x ? 0 : 1], e[x ? 2 : 3], m.y, i < 2 ? -out : out); }
+/* Grow a room as little as possible until its fixtures work. Changes b only when it succeeds */
+function makeRoom(b, m, swap = true) {
+  const items = fitsIn(b, m); if (setOut(b, m, items)) return true; const sx = [0, 2].filter(i => !sideOut(b, m, i)), sz = [1, 3].filter(i => !sideOut(b, m, i)), plans = [];
+  for (let dx = 0; dx <= 5; dx += .5) for (let dz = 0; dz <= 5; dz += .5) if ((dx || dz) && dx + dz <= 7.5) for (const i of dx ? sx : [0]) for (const j of dz ? sz : [1]) plans.push([dx, dz, i, j]); plans.sort((p, q) => p[0] * m.w + p[1] * m.l - q[0] * m.w - q[1] * m.l);
+  const I = inner(b, m), need = items.reduce((a, p) => a + sizeOf(p)[0] * sizeOf(p)[1], 0) * 1.6, before = crowded(b).filter(p => !items.includes(p)).length; for (const [dx, dz, i, j] of plans.filter(p => (I[2] - I[0] + p[0]) * (I[3] - I[1] + p[1]) > need).slice(0, 160)) { const c = JSON.parse(JSON.stringify(b)), n = c.pieces.find(p => p.id === m.id), its = c.pieces.filter(p => items.some(q => q.id === p.id)); if (dx) moveSide(c, n, i, dx); if (dz) moveSide(c, n, j, dz); if (setOut(c, n, its, undefined, true) && crowded(c).filter(p => !its.includes(p)).length <= before) { b.pieces = c.pieces; return true; } }
+  const tub = swap && items.find(p => p.f === 'tub'); if (tub) { tub.f = 'shower'; if (makeRoom(b, m, false)) return true; tub.f = 'tub'; } return false;
+}
+/* Add a room: missing inside walls, a door that leads somewhere sensible, and fixtures that fit */
+function addRoom(b, o) {
+  const use = ROOMS[o.use] ? o.use : 'other', y = o.y ?? levelFor(b, 'wall'), m = { id: uid(), k: 'room', use, r: 0, x: o.x || 0, z: o.z || 0, y, l: Math.max(3, o.l || 10), w: Math.max(3, o.w || 10) }, e = edgesOf(m), made = [], base = b.pieces.filter(q => (q.k === 'slab' || q.k === 'floor') && Math.abs(topOf(q) - y) < .3).map(area2);
+  if (base.length) { const B = [Math.min(...base.map(a => a.x0)), Math.min(...base.map(a => a.z0)), Math.max(...base.map(a => a.x1)), Math.max(...base.map(a => a.z1))]; for (const i of [0, 1]) { const len = Math.min(e[i + 2] - e[i], B[i + 2] - B[i]); if (e[i] < B[i]) { e[i] = B[i]; e[i + 2] = B[i] + len; } if (e[i + 2] > B[i + 2]) { e[i + 2] = B[i + 2]; e[i] = B[i + 2] - len; } } }
+  for (const i of [0, 1, 2, 3]) { const c = wallsAt(b, y).map(span2).filter(s => s.x === (i % 2 === 1) && Math.min(s.hi, e[s.x ? 2 : 3]) - Math.max(s.lo, e[s.x ? 0 : 1]) > .4).sort((p, q) => Math.abs(p.c - e[i]) - Math.abs(q.c - e[i]))[0]; if (c && Math.abs(c.c - e[i]) < 1) e[i] = c.c; } setEdges(m, e); b.pieces.push(m); made.push(m);
+  const h = wallsAt(b, y)[0]?.h || 8, t = wide('2x4') / 2; if (o.walls ?? ROOMS[use][2]) for (const i of [1, 3, 0, 2]) {
+    const x = i % 2 === 1, lo = e[x ? 0 : 1], hi = e[x ? 2 : 3], cover = wallsAt(b, y).map(span2).filter(s => s.x === x && Math.abs(s.c - e[i]) < .7).sort((p, q) => p.lo - q.lo); let at = lo; const gaps = []; for (const s of cover) { if (s.lo > at + 1) gaps.push([at, s.lo]); at = Math.max(at, s.hi); } if (hi > at + 1) gaps.push([at, hi]);
+    for (let [p, q] of gaps) { const cross = v => wallsAt(b, y).map(span2).find(s => s.x !== x && Math.abs(s.c - v) < .3 && s.lo < e[i] + .3 && s.hi > e[i] - .3); const a = cross(p), c = cross(q); p = a ? a.c + a.h : p === lo && x ? p - t : p; q = c ? c.c - c.h : q === hi && x ? q + t : q; if (q - p < .5) continue; const n = newPiece(b, 'wall', { x: 0, z: 0 }, { s: '2x4', osb: false, clad: 'none', ins: false, dry: 'both', h, y, l: q - p, r: x ? 0 : 90, x: x ? (p + q) / 2 : e[i], z: x ? e[i] : (p + q) / 2 }); b.pieces.push(n); made.push(n); }
+  }
+  const side = { left: 0, back: 1, right: 2, front: 3 }[o.door], items = f => f.map(k => ({ id: uid(), k: 'fit', f: k, r: 0, x: m.x, z: m.z, y, l: k === 'cabinets' ? 4 : 10 })); let door = null;
+  if (o.door !== 'none' && (o.walls ?? ROOMS[use][2]) && !doorsOf(b, m).length) { const ds = doorSpots(b, m, side); if (!ds.length && side !== undefined) ds.push(...doorSpots(b, m)); if (ds.length) { door = { id: uid(), t: 'door', x: ds[0].x, w: ds[0].w, h: Math.min(82 / 12, ds[0].q.h - .4), sill: 0 }; ds[0].q.op.push(door); } }
+  const sets = o.items ? [o.items.filter(f => NEED[f])] : ROOMS[use][1]; let ok = false, grew = false; for (const f of sets) { const its = items(f); if (setOut(b, m, its, door && side)) { b.pieces.push(...its); made.push(...its); ok = true; break; } }
+  if (!ok) { const its = items(sets[0]); b.pieces.push(...its); made.push(...its); ok = grew = makeRoom(b, m); } const live = made.map(p => b.pieces.find(q => q.id === p.id)).filter(Boolean); return { room: live[0], made: live, ok, grew };
+}
+/* The walled space around a point, as a room, for builds made before rooms existed */
+function roomAt(b, p) {
+  const e = [-1e9, -1e9, 1e9, 1e9]; for (const s of wallsAt(b, p.y).map(span2)) { const u = s.x ? p.x : p.z, v = s.x ? p.z : p.x; if (u < s.lo - .2 || u > s.hi + .2) continue; const i = s.x ? 1 : 0; if (s.c <= v) e[i] = Math.max(e[i], s.c); else e[i + 2] = Math.min(e[i + 2], s.c); } if (e.some(v => Math.abs(v) > 1e8) || (e[2] - e[0]) * (e[3] - e[1]) > 260) return null;
+  const m = { id: uid(), k: 'room', use: 'other', r: 0, y: p.y }; setEdges(m, e); const f = fitsIn(b, m).map(q => q.f); m.use = f.includes('tub') || f.includes('shower') ? 'bath' : f.includes('toilet') ? 'half' : f.includes('stove') || f.includes('ksink') ? 'kitchen' : f.includes('bed') || f.includes('single') ? 'bed' : 'other'; return m;
+}
+function fixLayout(b, p) { let m = p.k === 'room' ? p : roomOf(b, p); if (!m) { m = roomAt(b, p); if (!m) return false; b.pieces.push(m); } const id = m.id, ok = makeRoom(b, m); return ok ? b.pieces.find(q => q.id === id) : false; }
+/* Swap what a room is for: old fixtures out, new ones in */
+function outfit(b, m, use) { const gone = fitsIn(b, m); b.pieces = b.pieces.filter(p => !gone.includes(p)); m.use = use; const mk = f => f.map(k => ({ id: uid(), k: 'fit', f: k, r: 0, x: m.x, z: m.z, y: m.y, l: k === 'cabinets' ? 4 : 10 })); for (const f of ROOMS[use][1]) { const its = mk(f); if (setOut(b, m, its)) { b.pieces.push(...its); return true; } } b.pieces.push(...mk(ROOMS[use][1][0])); return makeRoom(b, m); }
+/* An empty part of the floor for a new room, corners first */
+function roomSpot(b, use, y) {
+  const S = { bath: [8.5, 5.7], half: [6, 5], bed: [11, 11], kitchen: [12, 9], living: [13, 11], laundry: [8.5, 6], other: [10, 10] }[use], bs = b.pieces.filter(q => (q.k === 'slab' || q.k === 'floor') && Math.abs(topOf(q) - y) < .3).sort((p, q) => q.l * q.w - p.l * p.w); if (!bs.length) return null; const B = area2(bs[0]), busy = [...b.pieces.filter(q => q.k === 'room' && Math.abs(q.y - y) < .3).map(edgesOf), ...wallsAt(b, y).filter(isInner).map(rectOf)];
+  for (const k of [1, .85, .7]) for (const [l, w] of [[S[0] * k, S[1] * k], [S[1] * k, S[0] * k]]) { const L = B.x1 - B.x0, W = B.z1 - B.z0; if (l > L || w > W) continue; const xs = [B.x0, B.x1 - l], zs = [B.z0, B.z1 - w]; for (let x = B.x0 + 1; x < B.x1 - l; x++) xs.push(x); for (let z = B.z0 + 1; z < B.z1 - w; z++) zs.push(z); for (const z of zs) for (const x of xs) if (!busy.some(r => hits(r, [x, z, x + l, z + w], .35))) return { x: x + l / 2, z: z + w / 2, l, w }; } return null;
+}
+if (typeof module !== 'undefined') module.exports = { outfit, roomSpot, ROOMS, crowded, addRoom, moveSide, makeRoom, fixLayout, setOut, fitsIn, inner, doorsOf, shiftEdge, roomOf, edgesOf, isInner, sideOut };
