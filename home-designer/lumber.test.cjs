@@ -27,4 +27,10 @@ for (const k of ['shed', 'garage', 'house']) { const b = L.starter(k), r = L.bil
 }
 for (const bad of [null, 5, {}, { pieces: [{ k: 'wall', l: 'x', op: [{ t: 'door', w: 1e9 }], s: 'zzz' }, { k: '__proto__' }, null], prices: { __proto__: 1, '2x4': ['a'] } }]) assert(isFinite(L.bill(L.cleanBuild(bad)).total));
 for (const k in L.KINDS) { const p = { id: 'a', x: 0, y: 0, z: 0, r: 0, k, ...JSON.parse(JSON.stringify(L.KINDS[k].make)) }; for (const [l, w, h] of [[.5, .5, .5], [60, 60, 20], [3, 40, 8]]) { for (const [f, v] of [['l', l], ['w', w], ['h', h]]) if (f in p) p[f] = v; for (const x of L.parts(p).m) assert([...x.c, ...x.d, x.l].every(isFinite) && x.d.every(v => v > 0), k + JSON.stringify(x)); assert(L.box(p).every(isFinite)); } }
+{ // basement and in-ground house
+  const b = L.starter('basement'), r = L.bill(b), c = L.bill(L.starter('house')); assert.equal(L.floating(b).length, 0, L.floating(b).map(p => p.k).join()); assert.deepEqual(r.warn, []); assert(!b.pieces.some(p => p.k === 'crawl' || p.k === 'pier')); near(L.topOf(b.pieces[0]), -7); for (const k of ['membrane', 'fdrain', 'fill', 'well']) assert(r.q[k] > 0, k); const v = 36 * 28 * (7 + 1 / 3) / 27; assert(r.q.dig > v && r.q.dig < v * 1.15, 'dig ' + r.q.dig); assert(r.total > c.total);
+  const w = b.pieces[1]; near(L.parts({ ...w, op: [], l: 27, h: 8, t: 12 }).q.concrete, 8 * 1.05); const f = b.pieces.find(p => p.k === 'floor'); near(L.topOf(w), f.y);
+  const e = L.starter('inground'), q = L.bill(e); assert.equal(L.floating(e).length, 0); assert.equal(q.warn.length, 1); assert(/engineer/.test(q.warn[0])); for (const k of ['soil', 'berm', 'rmem', 'shoring']) assert(q.q[k] > 0, k); near(q.q.soil, 44 * 28 * 1.5 / 27 * 1.15); assert(!q.q.areaway && !q.q.well); e.pieces = e.pieces.filter(p => !(p.k === 'cwall' && !p.proof)); assert.equal(L.bill(e).warn.length, 2);
+  for (const x of [b, e]) near(L.bill(L.cleanBuild(JSON.parse(JSON.stringify(x)))).total, L.bill(x).total, .5); console.log('basement', Math.round(r.total), 'without', Math.round(c.total), 'inground', Math.round(q.total));
+}
 console.log('ground-up building passed');

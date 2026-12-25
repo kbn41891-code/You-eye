@@ -15,6 +15,8 @@ const GOODS = {
   osb: ['walls', 'Wall sheathing, 4×8', 'sheet', 20, 22], wrap: ['walls', 'House wrap', 'sq ft', .18, .25], ins: ['walls', 'Wall insulation', 'sq ft', .85, .6], drywall: ['walls', 'Drywall, ½ in. 4×8', 'sheet', 15, 52], mud: ['walls', 'Joint compound', 'gallon', 14, 0],
   window: ['walls', 'Windows', 'sq ft', 38, 14], door: ['walls', 'Inside doors', 'each', 230, 170], extdoor: ['walls', 'Outside doors', 'each', 700, 350], garage: ['walls', 'Garage doors', 'sq ft', 15, 6],
   truss: ['roof', 'Factory roof trusses', 'ft of span', 7, 3], deck: ['roof', 'Roof sheathing, 4×8', 'sheet', 24, 30], felt: ['roof', 'Underlayment', 'sq ft', .28, .22], drip: ['roof', 'Drip edge', 'ft', 1.6, 2.2], ties: ['roof', 'Rafter ties', 'each', 1.2, 3], cins: ['roof', 'Ceiling insulation', 'sq ft', 1, .6], cdry: ['roof', 'Ceiling drywall, 4×8', 'sheet', 15, 58],
+  membrane: ['base', 'Waterproofing', 'sq ft', 1.6, 2.2], foam: ['base', 'Foam board insulation', 'sq ft', 1.3, .7], fdrain: ['base', 'Foundation drain and gravel', 'ft', 6, 7], fill: ['base', 'Putting earth back', 'cu yd', 0, 18], berm: ['base', 'Earth against the walls', 'cu yd', 12, 16], well: ['base', 'Window well with drain', 'each', 650, 900], areaway: ['base', 'Outside steps down to a door', 'each', 3500, 5000], furring: ['walls', 'Furring strips', 'ft', .6, .9],
+  shoring: ['roof', 'Forms and props for concrete roof', 'sq ft', 3, 7], rmem: ['roof', 'Roof waterproofing and drain mat', 'sq ft', 3.2, 3], rfoam: ['roof', 'Roof foam insulation, 4 in.', 'sq ft', 2.6, .8], soil: ['roof', 'Soil on the roof', 'cu yd', 28, 30], sod: ['roof', 'Grass', 'sq ft', .8, 1],
   nails: ['more', 'Framing nails', 'lb', 2.6, 0], snails: ['more', 'Sheathing nails', 'lb', 2.8, 0], screws: ['more', 'Drywall screws', 'lb', 6, 0], ply: ['more', 'Plywood, ¾ in. 4×8', 'sheet', 48, 20], osbs: ['more', 'OSB, 4×8', 'sheet', 20, 18], drys: ['more', 'Loose drywall, 4×8', 'sheet', 15, 45],
 };
 for (const k in CLAD) GOODS['c_' + k] = ['walls', CLAD[k][0], 'sq ft', CLAD[k][1], CLAD[k][2]];
@@ -30,10 +32,10 @@ const FIT = {
 for (const k in FIT) GOODS['f_' + k] = ['more', FIT[k][0], FIT[k][6], FIT[k][4], FIT[k][5]];
 const STRETCHY = new Set(['wire', 'pipe', 'drain', 'duct', 'cabinets']);
 const KINDS = {
-  slab: { stage: 'base', label: 'Concrete slab', make: { l: 32, w: 24, t: 4, edge: 12, y: .4 } }, crawl: { stage: 'base', label: 'Foundation walls', make: { l: 32, w: 24, h: 1.5, depth: 2, t: 8, y: 0 } }, strip: { stage: 'base', label: 'Footing', make: { l: 16, w: 16 * IN, t: 8, y: -1 } }, pier: { stage: 'base', label: 'Concrete pier', make: { dia: 12, h: .5, depth: 3, y: 0 } },
+  slab: { stage: 'base', label: 'Concrete slab', make: { l: 32, w: 24, t: 4, edge: 12, y: .4 } }, crawl: { stage: 'base', label: 'Foundation walls', make: { l: 32, w: 24, h: 1.5, depth: 2, t: 8, y: 0 } }, cwall: { stage: 'base', label: 'Concrete wall', make: { l: 16, h: 8, t: 8, plate: true, proof: true, foam: true, berm: false, fur: false, op: [] } }, strip: { stage: 'base', label: 'Footing', make: { l: 16, w: 16 * IN, t: 8, y: -1 } }, pier: { stage: 'base', label: 'Concrete pier', make: { dia: 12, h: .5, depth: 3, y: 0 } },
   floor: { stage: 'floor', label: 'Floor frame', make: { l: 32, w: 24, s: '2x10', sp: 16, sub: true, block: true, ins: false, lap: true } }, beam: { stage: 'floor', label: 'Beam', make: { l: 16, s: '2x10', n: 3 } }, post: { stage: 'floor', label: 'Post', make: { h: 8, s: '6x6' } }, stairs: { stage: 'floor', label: 'Stairs', make: { h: 9, w: 3 } },
   wall: { stage: 'walls', label: 'Wall', make: { l: 16, h: 8, s: '2x6', sp: 16, pt: false, hd: '2x10', osb: true, clad: 'siding', ins: true, dry: 'one', op: [] } },
-  gable: { stage: 'roof', label: 'Gable roof', make: { l: 32, w: 24, p: 6, oh: 1, s: '2x8', sp: 16, truss: false, cj: true, lap: true, ends: true, deck: true, cover: 'shingle', ins: true } }, hip: { stage: 'roof', label: 'Hip roof', make: { l: 32, w: 24, p: 6, oh: 1, s: '2x8', sp: 16, cj: true, lap: true, deck: true, cover: 'shingle', ins: true } }, shed: { stage: 'roof', label: 'Shed roof', make: { l: 16, w: 12, p: 3, oh: 1, s: '2x8', sp: 16, deck: true, cover: 'metal', ins: false } },
+  gable: { stage: 'roof', label: 'Gable roof', make: { l: 32, w: 24, p: 6, oh: 1, s: '2x8', sp: 16, truss: false, cj: true, lap: true, ends: true, deck: true, cover: 'shingle', ins: true } }, hip: { stage: 'roof', label: 'Hip roof', make: { l: 32, w: 24, p: 6, oh: 1, s: '2x8', sp: 16, cj: true, lap: true, deck: true, cover: 'shingle', ins: true } }, earth: { stage: 'roof', label: 'Earth-covered roof', make: { l: 32, w: 24, t: 12, soil: 1.5, foam: true } }, shed: { stage: 'roof', label: 'Shed roof', make: { l: 16, w: 12, p: 3, oh: 1, s: '2x8', sp: 16, deck: true, cover: 'metal', ins: false } },
   board: { stage: 'more', label: 'Board', make: { l: 8, s: '2x4', lay: 'flat', tilt: 0 } }, sheet: { stage: 'more', label: 'Sheet', make: { l: 8, w: 4, m: 'ply', up: false } }, fit: { stage: 'more', label: 'Fitting', make: { f: 'toilet' } },
 };
 const STAGES = { base: 'Foundation', floor: 'Floor', walls: 'Walls', roof: 'Roof', more: 'Boards and fittings' };
@@ -53,6 +55,14 @@ function parts(p) {
   if (p.k === 'slab') {
     const t = p.t * IN, e = p.edge * IN, v = p.l * p.w * t + (p.l * 2 + p.w * 2) * 1 * Math.max(0, e - t); add('concrete', v / 27 * 1.05); add('gravel', p.l * p.w * 4 * IN / 27 * 1.1); add('barrier', p.l * p.w * 1.1); add('dig', (p.l * p.w * .5 + (p.l + p.w) * 2 * Math.max(0, e - t)) / 27); add('forms', (p.l + p.w) * 2);
     add('rebar', (Math.ceil(p.l / 2) + 1) * p.w + (Math.ceil(p.w / 2) + 1) * p.l + (p.l + p.w) * 4);
+    if (p.y + t < -1) add('dig', (p.l + 4) * (p.w + 4) * -p.y / 27); // a hole with 2 ft of working room all round
+  } else if (p.k === 'cwall') {
+    const t = p.t * IN, op = p.op.filter(o => o.w < p.l - .5).map(o => ({ ...o, x: clamp(o.x, -p.l / 2 + o.w / 2 + .2, p.l / 2 - o.w / 2 - .2) })).sort((a, c) => a.x - c.x), net = Math.max(0, p.l * p.h - op.reduce((s, o) => s + o.w * o.h, 0)), deep = Math.max(0, Math.min(p.h, -p.y)), up = Math.max(0, p.y + p.h);
+    add('concrete', net * t / 27 * 1.05); add('rebar', net * 1.4 * (p.t > 9 ? 2 : 1)); add('forms', p.l * 2 * p.h / 4); if (p.proof) { add('membrane', net * 1.1); add('fdrain', p.l); add('fill', p.l * 2 * deep / 27); } if (p.foam) add('foam', net * 1.05); if (p.fur) { add('furring', net * .85); add('drywall', net / 32 * 1.1); add('mud', net * .01); }
+    if (p.berm) { const R = up * 1.5; add('berm', (p.l * up * R / 2 + R * R * up / 3 * 1.33) / 27); } for (const o of op) { add(o.t === 'window' ? 'window' : o.t === 'garage' ? 'garage' : 'extdoor', o.t === 'door' ? 1 : o.w * o.h); if (p.proof && p.y + o.sill < -.3) add(o.t === 'window' ? 'well' : 'areaway', 1); }
+    if (p.plate) { alongX('2x6t', -p.l / 2, p.l / 2, p.h, 0, true); add('bolts', Math.ceil(p.l / 6) + 1); } out.op = op;
+  } else if (p.k === 'earth') {
+    const A = p.l * p.w; add('concrete', A * p.t * IN / 27 * 1.05); add('rebar', A * 4); add('shoring', A); add('rmem', A * 1.15); if (p.foam) add('rfoam', A * 1.05); add('soil', A * p.soil / 27 * 1.15); if (p.soil) add('sod', A * 1.05);
   } else if (p.k === 'crawl') {
     const per = 2 * (p.l + p.w) - 4 * p.t * IN, H = p.h + p.depth; add('concrete', per * (p.t * IN * H + (p.t + 8) * IN * 8 * IN) / 27 * 1.05); add('dig', per * 2.5 * (p.depth + .67) / 27); add('rebar', per * 2 + per * Math.ceil(H / 2) + per / 4 * H); add('barrier', p.l * p.w * 1.1); add('forms', per * 2); add('bolts', Math.ceil(per / 6) + 4);
     const y = p.h, z = p.w / 2 - wide('2x6t') / 2, x = p.l / 2 - wide('2x6t') / 2; for (const a of [-1, 1]) { alongX('2x6t', -p.l / 2, p.l / 2, y, a * z, true); B('2x6t', p.w - 2 * wide('2x6t'), [a * x, y + thick('2x6t') / 2, 0], [wide('2x6t'), thick('2x6t'), p.w - 2 * wide('2x6t')], { sp: true }); }
@@ -112,7 +122,7 @@ function parts(p) {
 function box(p) {
   const s = p.s && LUMBER[p.s];
   switch (p.k) {
-    case 'slab': return [p.l, p.w, -Math.max(0, p.edge - p.t) * IN, p.t * IN]; case 'crawl': return [p.l, p.w, -p.depth - 8 * IN, p.h + thick('2x6t')]; case 'strip': return [p.l, p.w, 0, p.t * IN]; case 'pier': return [p.dia * IN, p.dia * IN, -p.depth, p.h];
+    case 'slab': return [p.l, p.w, -Math.max(0, p.edge - p.t) * IN, p.t * IN]; case 'crawl': return [p.l, p.w, -p.depth - 8 * IN, p.h + thick('2x6t')]; case 'cwall': return [p.l, p.t * IN, 0, p.h + (p.plate ? thick('2x6t') : 0)]; case 'earth': return [p.l, p.w, 0, p.t * IN + p.soil]; case 'strip': return [p.l, p.w, 0, p.t * IN]; case 'pier': return [p.dia * IN, p.dia * IN, -p.depth, p.h];
     case 'floor': return [p.l, p.w, 0, wide(p.s) + (p.sub ? .75 * IN : 0)]; case 'beam': return [p.l, p.n * thick(p.s), 0, wide(p.s)]; case 'post': return [thick(p.s), wide(p.s), 0, p.h]; case 'stairs': return [p.w, (Math.ceil(p.h * 12 / 7.75 - 1e-9) - 1) * 10 * IN, 0, p.h]; case 'wall': return [p.l, wide(p.s), 0, p.h];
     case 'gable': return [p.l, p.w, 0, p.w / 2 * p.p / 12 + 1]; case 'hip': return [p.l, p.w, 0, Math.min(p.l, p.w) / 2 * p.p / 12 + 1]; case 'shed': return [p.l, p.w, 0, p.w * p.p / 12 + 1];
     case 'board': return p.lay === 'upright' ? [s[1] * IN, s[2] * IN, 0, p.l] : [p.l * Math.cos(p.tilt * Math.PI / 180), (p.lay === 'flat' ? s[2] : s[1]) * IN, 0, (p.lay === 'flat' ? s[1] : s[2]) * IN + Math.abs(Math.sin(p.tilt * Math.PI / 180)) * p.l];
@@ -137,6 +147,10 @@ function bill(b) {
   }
   for (const k of ['osb', 'subfloor', 'deck']) sheets += q[k] || 0; dry = (q.drywall || 0) + (q.cdry || 0); if (boards) q.nails = boards * 7 / 46; if (sheets) q.snails = sheets * 60 / 100; if (dry) q.screws = dry * 32 / 280;
   for (const p of b.pieces) if (p.lap && (p.k === 'floor' || p.cj && !p.truss)) { const hip = p.k === 'hip' && p.l < p.w, w = hip ? p.l : p.w, l = hip ? p.w : p.l; if (w > 16 && !midSupport(b, p, l, w, hip)) warn.push(p.k === 'floor' ? 'The floor frame is wide, so its joists meet in the middle. Put a beam or wall under the middle to hold them.' : 'The ceiling joists meet in the middle. Put a wall or beam under the middle of the roof to hold them.'); }
+  for (const p of b.pieces) {
+    if (p.k === 'earth') { const s = Math.min(p.l, p.w), turn = p.l < p.w; warn.push('A roof covered in earth is extremely heavy. An engineer must design the roof, walls and footings before anyone builds it.'); if (s > 16 && !midSupport(b, p, Math.max(p.l, p.w), s, turn)) warn.push('The concrete roof spans too far. Put a concrete wall under the middle.'); }
+    if (p.k === 'cwall' && p.berm && p.op.length) warn.push('Earth is piled against a wall that has a door or window. Turn the earth off for that wall, or move the opening.');
+  }
   const lines = [], price = (k, m, l) => { const o = b.prices[k]; return o ? [o[0], o[1], true] : [m, l, false]; }, packs = {};
   for (const s in LUMBER) if (cuts[s]) { const bins = packs[s] = pack(cuts[s], b.stock[s] > 0 ? b.stock[s] : 'auto'), by = {}; for (const x of bins) by[x.len] = (by[x.len] || 0) + 1; const [mat, lab, own] = price(s, LUMBER[s][3], LUMBER[s][4]); for (const L of Object.keys(by).map(Number).sort((a, c) => a - c)) lines.push({ k: s, st: Object.keys(STAGES).find(k => where[s][k]), lumber: true, label: `${LUMBER[s][0]} × ${L} ft`, qty: by[L], unit: by[L] === 1 ? 'board' : 'boards', mat: mat * L, lab: lab * L, own }); }
   for (const k in GOODS) if (q[k]) { const [st, label, unit, m, l] = GOODS[k], [mat, lab, own] = price(k, m, l), n = ['sheet', 'each'].includes(unit) ? Math.ceil(q[k] - 1e-6) : Math.ceil(q[k] * 10 - 1e-6) / 10; lines.push({ k, st, label, qty: n, unit: unit === 'each' ? '' : ['sheet', 'square', 'gallon'].includes(unit) && n !== 1 ? unit + 's' : unit, mat, lab, own }); }
@@ -146,31 +160,40 @@ function bill(b) {
 }
 function midSupport(b, p, l, w, hip) {
   const along = Math.abs(Math.cos(((p.r || 0) + (hip ? 90 : 0)) * Math.PI / 180)) > .7, a = area2(p), mid = along ? (a.z0 + a.z1) / 2 : (a.x0 + a.x1) / 2; let got = 0;
-  for (const q of b.pieces) { if (q === p || !['beam', 'wall', 'crawl', 'strip'].includes(q.k) || Math.abs(topOf(q) - p.y) > .1) continue; const c = area2(q), [s, e, u, v] = along ? [c.z0, c.z1, c.x0, c.x1] : [c.x0, c.x1, c.z0, c.z1]; if (q.k !== 'crawl' && s < mid + .5 && e > mid - .5) got += v - u; }
+  for (const q of b.pieces) { if (q === p || !['beam', 'wall', 'cwall', 'crawl', 'strip'].includes(q.k) || Math.abs(topOf(q) - p.y) > .1) continue; const c = area2(q), [s, e, u, v] = along ? [c.z0, c.z1, c.x0, c.x1] : [c.x0, c.x1, c.z0, c.z1]; if (q.k !== 'crawl' && s < mid + .5 && e > mid - .5) got += v - u; }
   return got > l * .6;
 }
 /* Where a new piece belongs */
 function levelFor(b, k) {
-  const tops = f => b.pieces.filter(f).map(topOf), max = a => a.length ? Math.max(...a) : null, st = KINDS[k].stage, base = p => KINDS[p.k].stage === 'base', walls = p => p.k === 'wall', floors = p => p.k === 'floor' || p.k === 'slab';
+  const tops = f => b.pieces.filter(f).map(topOf), max = a => a.length ? Math.max(...a) : null, st = KINDS[k].stage, base = p => KINDS[p.k].stage === 'base', walls = p => p.k === 'wall' || p.k === 'cwall', floors = p => p.k === 'floor' || p.k === 'slab';
   if (st === 'base') return KINDS[k].make.y; if (st === 'roof') return max(tops(walls)) ?? max(tops(p => floors(p) || base(p))) ?? 0; const f = max(tops(floors)), w = max(tops(walls));
-  if (k === 'floor') return w ?? max(tops(p => base(p) || p.k === 'beam')) ?? 0; if (k === 'beam' || k === 'post') return max(tops(base)) ?? 0; return f ?? max(tops(base)) ?? 0;
+  if (k === 'floor') return w ?? max(tops(p => base(p) || p.k === 'beam')) ?? 0; if (k === 'beam') { const c = max(tops(p => p.k === 'cwall')); return c === null ? max(tops(base)) ?? 0 : c - wide('2x10'); } if (k === 'post') return max(tops(p => base(p) && p.k !== 'cwall')) ?? 0; return f ?? max(tops(base)) ?? 0;
 }
 const largest = a => a.slice().sort((p, q) => q.l * q.w - p.l * p.w)[0];
 function newPiece(b, k, at = { x: 0, z: 0 }, o = {}) {
   const mk = JSON.parse(JSON.stringify(KINDS[k].make)), p = { id: uid(), k, x: Math.round(at.x), z: Math.round(at.z), r: 0, ...mk, ...o }; if (!('y' in o)) p.y = levelFor(b, k);
   if (k === 'fit' && STRETCHY.has(p.f)) p.l = FIT[p.f][1]; const on = p => Math.abs(topOf(p) - y0) < .05, y0 = p.y;
-  if (k === 'floor' || ['gable', 'hip', 'shed'].includes(k)) { const under = b.pieces.filter(q => (q.k === 'wall' || q.k === 'crawl' || q.k === 'floor') && on(q)); if (under.length) { const a = under.map(area2), X0 = Math.min(...a.map(q => q.x0)), X1 = Math.max(...a.map(q => q.x1)), Z0 = Math.min(...a.map(q => q.z0)), Z1 = Math.max(...a.map(q => q.z1)); if (X1 - X0 > 3 && Z1 - Z0 > 3) { p.x = (X0 + X1) / 2; p.z = (Z0 + Z1) / 2; p.l = X1 - X0; p.w = Z1 - Z0; if (k === 'gable' && p.w > p.l) { [p.l, p.w] = [p.w, p.l]; p.r = 90; } } } }
+  if (k === 'floor' || ['gable', 'hip', 'shed', 'earth'].includes(k)) { const under = b.pieces.filter(q => (q.k === 'wall' || q.k === 'cwall' || q.k === 'crawl' || q.k === 'floor') && on(q)); if (under.length) { const a = under.map(area2), X0 = Math.min(...a.map(q => q.x0)), X1 = Math.max(...a.map(q => q.x1)), Z0 = Math.min(...a.map(q => q.z0)), Z1 = Math.max(...a.map(q => q.z1)); if (X1 - X0 > 3 && Z1 - Z0 > 3) { p.x = (X0 + X1) / 2; p.z = (Z0 + Z1) / 2; p.l = X1 - X0; p.w = Z1 - Z0; if (k === 'gable' && p.w > p.l) { [p.l, p.w] = [p.w, p.l]; p.r = 90; } } } }
+  if (k === 'earth' && !('y' in o)) { const c = b.pieces.filter(q => q.k === 'cwall' && q.plate && on(q)); if (c.length) { c.forEach(q => { q.plate = false; }); p.y = topOf(c[0]); } } // concrete sits straight on concrete
+  if (k === 'post' && !('h' in o)) { const a = b.pieces.filter(q => q.y > p.y + 1), y = [a.filter(q => q.k === 'beam'), a.filter(q => q.k === 'floor')].find(q => q.length); if (y) p.h = Math.min(...y.map(q => q.y)) - p.y; }
+  if (k === 'stairs' && !('h' in o)) { const a = b.pieces.filter(q => q.k === 'floor' && topOf(q) > p.y + 2).map(topOf); if (a.length) p.h = Math.min(...a) - p.y; }
   if (k === 'wall') p.pt = onConcrete(b, p);
   return p;
 }
-const onConcrete = (b, p) => b.pieces.some(q => ['slab', 'crawl', 'strip'].includes(q.k) && Math.abs(topOf(q) - p.y) < .05 && over(p, q));
+const onConcrete = (b, p) => b.pieces.some(q => ['slab', 'crawl', 'cwall', 'strip'].includes(q.k) && Math.abs(topOf(q) - p.y) < .05 && over(p, q));
 function wallsAround(b, base, o = {}) {
-  const y = topOf(base), s = o.s || '2x6', t = wide(s), out = [], a = area2(base), l = a.x1 - a.x0, w = a.z1 - a.z0, cx = (a.x0 + a.x1) / 2, cz = (a.z0 + a.z1) / 2, mk = (x, z, r, len, op) => out.push(newPiece(b, 'wall', { x: 0, z: 0 }, { x, z, r, y, l: len, s, op, ...o }));
+  const k = o.k || 'wall', y = topOf(base), s = o.s || '2x6', t = k === 'cwall' ? (o.t || 8) * IN : wide(s), out = [], a = area2(base), l = a.x1 - a.x0, w = a.z1 - a.z0, cx = (a.x0 + a.x1) / 2, cz = (a.z0 + a.z1) / 2, mk = (x, z, r, len, op) => out.push(newPiece(b, k, { x: 0, z: 0 }, { x, z, r, y, l: len, ...(k === 'wall' && { s }), op, ...o }));
   mk(cx, cz + w / 2 - t / 2, 0, l, []); mk(cx, cz - w / 2 + t / 2, 180, l, []); mk(cx + l / 2 - t / 2, cz, 90, w - 2 * t, []); mk(cx - l / 2 + t / 2, cz, 270, w - 2 * t, []); return out;
+}
+/* A dug-in slab with concrete walls. Takes the place of low foundation walls when the house already has them */
+function basement(b, o = {}, at = { x: 0, z: 0 }) {
+  const old = largest(b.pieces.filter(p => p.k === 'crawl')), top = old ? topOf(old) - thick('2x6t') : 1, down = -(o.depth || 7), g = old || { x: at.x, z: at.z, r: 0, l: o.l || 32, w: o.w || 24 }, out = [];
+  const slab = newPiece(b, 'slab', { x: 0, z: 0 }, { x: g.x, z: g.z, r: g.r, l: g.l, w: g.w, t: 4, edge: 14, y: down - 4 * IN }); out.push(slab, ...wallsAround(b, slab, { k: 'cwall', h: top - down }));
+  if (old) for (const p of b.pieces.filter(p => p.k === 'pier' && over(old, p))) out.push(newPiece(b, 'post', { x: 0, z: 0 }, { x: p.x, z: p.z, y: down, h: topOf(p) - down })); b.pieces = [...out, ...b.pieces.filter(p => p !== old && !(old && p.k === 'pier' && over(old, p)))]; return out;
 }
 const OPEN_NEW = { door: { w: 3, h: 82 / 12, sill: 0 }, window: { w: 4, h: 4, sill: 34 / 12 }, garage: { w: 9, h: 7, sill: 0 } };
 function addOpening(p, t) { // first clear spot, middle outwards
-  const n = { id: uid(), t, ...OPEN_NEW[t] }, room = p.l - n.w - .6; if (room < 0) return null; n.h = Math.min(n.h, p.h - n.sill - .4); for (let i = 0; i <= room * 2; i++) { const x = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * .5; if (Math.abs(x) <= room / 2 && p.op.every(o => Math.abs(o.x - x) > (o.w + n.w) / 2 + .5)) { n.x = x; p.op.push(n); return n; } } return null;
+  const n = { id: uid(), t, ...OPEN_NEW[t] }, room = p.l - n.w - .6; if (room < 0) return null; if (p.k === 'cwall' && t === 'window' && p.y < -2) { n.w = 3; n.sill = 3.5; } n.h = Math.min(n.h, p.h - n.sill - .4); for (let i = 0; i <= room * 2; i++) { const x = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * .5; if (Math.abs(x) <= room / 2 && p.op.every(o => Math.abs(o.x - x) > (o.w + n.w) / 2 + .5)) { n.x = x; p.op.push(n); return n; } } return null;
 }
 /* Anything floating, or sticking out with nothing below */
 function floating(b) { return b.pieces.filter(p => { if (KINDS[p.k].stage === 'base' || p.k === 'fit' || p.k === 'board' || p.k === 'sheet') return false; if (Math.abs(p.y) < .05) return false; return !b.pieces.some(q => q !== p && Math.abs(topOf(q) - p.y) < .06 && over(p, q)); }); }
@@ -184,18 +207,20 @@ function starter(kind) {
   if (kind === 'shed') { b.name = 'Garden shed'; const s = put('slab', { l: 12, w: 10, edge: 8 }); const w = wallsAround(b, s, { s: '2x4', ins: false, dry: 'none' }); b.pieces.push(...w); addOpening(w[0], 'door'); addOpening(w[2], 'window'); put('gable', { s: '2x6', cj: false, ins: false }); }
   if (kind === 'garage') { b.name = 'Two-car garage'; const s = put('slab', { l: 24, w: 24 }); const w = wallsAround(b, s, { h: 9, s: '2x4', ins: false, dry: 'none' }); b.pieces.push(...w); const g = addOpening(w[0], 'garage'); g.w = 16; g.x = 0; addOpening(w[2], 'door'); addOpening(w[1], 'window'); put('gable', { ins: false, p: 5, truss: true, sp: 24, s: '2x4' }); }
   if (kind === 'house') { b.name = 'Small house'; put('crawl', { l: 32, w: 24 }); const y = topOf(b.pieces[0]) - wide('2x10'); for (const x of [-8, 0, 8]) put('pier', { x, h: y }); put('beam', { l: 30.6, y }); const f = put('floor', { y: topOf(b.pieces[0]) }); const w = wallsAround(b, f); b.pieces.push(...w); const dr = addOpening(w[0], 'door'); dr.x = 0; for (const x of [-10, 10]) w[0].op.push({ id: uid(), t: 'window', x, w: 5, h: 4, sill: 34 / 12 }); for (const x of [-10, 0, 10]) w[1].op.push({ id: uid(), t: 'window', x, w: 3, h: 4, sill: 34 / 12 }); addOpening(w[2], 'window'); addOpening(w[3], 'window'); const i = { s: '2x4', osb: false, clad: 'none', ins: false, dry: 'both' }; const a = put('wall', { ...i, l: 31, x: 0, z: 0 }); addOpening(a, 'door'); const c = put('wall', { ...i, l: 11.3, x: 4, z: -5.85, r: 90 }); addOpening(c, 'door'); put('gable', {}); }
+  if (kind === 'basement') { const h = starter('house'); h.name = 'House with basement'; const [s, front, , right] = basement(h); addOpening(right, 'window'); const st = newPiece(h, 'stairs', { x: 0, z: 0 }, { x: -9, z: -6, y: topOf(s), r: 90 }); h.pieces.push(st); return h; }
+  if (kind === 'inground') { b.name = 'In-ground house'; const s = put('slab', { l: 44, w: 28, edge: 18 }), w = wallsAround(b, s, { k: 'cwall', h: 9, t: 10, fur: true }); b.pieces.push(...w); for (const i of [1, 2, 3]) w[i].berm = true; const op = w[0].op; op.push({ id: uid(), t: 'door', x: 0, w: 3, h: 82 / 12, sill: 0 }); for (const x of [-16, -7, 7, 16]) op.push({ id: uid(), t: 'window', x, w: 6, h: 5, sill: 22 / 12 }); const m = put('cwall', { y: topOf(s), l: 42, x: 0, z: 0, h: 9, proof: false, foam: false }); m.op.push(...[-14, 0, 14].map(x => ({ id: uid(), t: 'door', x, w: 3, h: 82 / 12, sill: 0 }))); put('earth', {}); }
   return b;
 }
 function cleanBuild(o) {
   const b = EMPTY(), n = (v, a, c, z) => typeof v !== 'boolean' && v !== null && v !== '' && isFinite(v) ? clamp(+v, a, c) : z; if (!o || typeof o !== 'object') return b; if (typeof o.name === 'string' && o.name.trim()) b.name = o.name.trim().slice(0, 40);
-  const R = { l: [.25, 200], w: [.1, 200], h: [.1, 40], t: [2, 48], edge: [0, 60], depth: [0, 12], dia: [4, 48], p: [0, 24], oh: [0, 6], sp: [8, 48], n: [1, 6], tilt: [-89, 89], x: [-300, 300], z: [-300, 300], y: [-20, 100], r: [-3600, 3600] };
+  const R = { l: [.25, 200], w: [.1, 200], h: [.1, 40], t: [2, 48], edge: [0, 60], depth: [0, 12], dia: [4, 48], p: [0, 24], oh: [0, 6], sp: [8, 48], n: [1, 6], tilt: [-89, 89], soil: [0, 6], x: [-300, 300], z: [-300, 300], y: [-20, 100], r: [-3600, 3600] };
   b.pieces = (Array.isArray(o.pieces) ? o.pieces : []).slice(0, 800).filter(p => p && KINDS[p.k]).map(p => {
     const q = { id: String(p.id || uid()).replace(/\W/g, '').slice(0, 16) || uid(), k: p.k, x: 0, z: 0, y: 0, r: 0, ...JSON.parse(JSON.stringify(KINDS[p.k].make)), ...(p.k === 'fit' && { f: FIT[p.f] ? p.f : 'toilet', l: 10 }) };
     for (const f in R) if (f in q) q[f] = n(p[f], ...R[f], q[f]); for (const f in q) if (typeof q[f] === 'boolean' && typeof p[f] === 'boolean') q[f] = p[f]; for (const f of ['s', 'hd']) if (f in q && LUMBER[p[f]]) q[f] = p[f]; q.r = ((q.r % 360) + 360) % 360;
-    if (q.k === 'wall') { if (p.clad === 'none' || CLAD[p.clad]) q.clad = p.clad; if (['none', 'one', 'both'].includes(p.dry)) q.dry = p.dry; q.op = (Array.isArray(p.op) ? p.op : []).slice(0, 30).filter(a => a && OPEN_NEW[a.t]).map(a => ({ id: String(a.id || uid()).replace(/\W/g, ''), t: a.t, x: n(a.x, -100, 100, 0), w: n(a.w, 1, 40, 3), h: n(a.h, .5, 20, 4), sill: n(a.sill, 0, 20, 0) })); }
+    if (q.k === 'wall' || q.k === 'cwall') { if (q.k === 'wall') { if (p.clad === 'none' || CLAD[p.clad]) q.clad = p.clad; if (['none', 'one', 'both'].includes(p.dry)) q.dry = p.dry; } q.op = (Array.isArray(p.op) ? p.op : []).slice(0, 30).filter(a => a && OPEN_NEW[a.t]).map(a => ({ id: String(a.id || uid()).replace(/\W/g, ''), t: a.t, x: n(a.x, -100, 100, 0), w: n(a.w, 1, 40, 3), h: n(a.h, .5, 20, 4), sill: n(a.sill, 0, 20, 0) })); }
     if ('cover' in q && (p.cover === 'none' || ROOFING[p.cover])) q.cover = p.cover; if (['flat', 'edge', 'upright'].includes(p.lay) && 'lay' in q) q.lay = p.lay; if (['ply', 'osb', 'dry'].includes(p.m) && 'm' in q) q.m = p.m; return q;
   });
   for (const s in LUMBER) if (STOCK.includes(o.stock?.[s])) b.stock[s] = o.stock[s]; for (const k in o.prices || {}) if ((LUMBER[k] || GOODS[k]) && Array.isArray(o.prices[k])) b.prices[k] = [n(o.prices[k][0], 0, 1e6, 0), n(o.prices[k][1], 0, 1e6, 0)];
   b.extra = (Array.isArray(o.extra) ? o.extra : []).slice(0, 200).filter(Boolean).map(x => ({ id: String(x.id || uid()).replace(/\W/g, ''), name: String(x.name || 'Item').slice(0, 60), qty: n(x.qty, 0, 1e6, 1), price: n(x.price, 0, 1e6, 0) })); b.labour = o.labour === true; b.tax = n(o.tax, 0, 30, 7); b.spare = n(o.spare, 0, 60, 10); return b;
 }
-if (typeof module !== 'undefined') module.exports = { LUMBER, GOODS, KINDS, STOCK, parts, box, topOf, area2, pack, bill, newPiece, wallsAround, addOpening, starter, cleanBuild, floating, dropDown, lift, EMPTY, levelFor, IN };
+if (typeof module !== 'undefined') module.exports = { LUMBER, GOODS, KINDS, STOCK, parts, box, topOf, area2, pack, bill, newPiece, wallsAround, addOpening, starter, cleanBuild, floating, dropDown, lift, EMPTY, levelFor, basement, IN };
