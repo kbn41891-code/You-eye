@@ -15,7 +15,7 @@ A phone app for building a house from the ground up in 3D while it counts every 
 
 ## Take apart
 
-The Take apart button spreads the selected part, building or appliance. Zooming in spreads it further. Tap a part for its name and part number. Switching the button off puts it back in assembly order, one step at a time. "Take apart anything" (Parts tab) has Claude search the web for the parts list of any model and lay the parts out from it.
+The Take apart button spreads the selected part, building or appliance. Zooming in spreads it further. Tap a part for its name and part number. Switching the button off puts it back in assembly order, one step at a time. "Take apart anything" (Parts tab) has Claude search the web for the parts list of any model and lay the parts out from it. Picking a product from a store does the same in the background, using the store photo, and the item in the house then takes on that look. Any part of an item can be looked up and taken apart further.
 
 ## Android test app
 `android/` wraps the same files as a phone app that works with no signal. It opens a store inside the app, and **Use this one** reads the product on screen (`grab.js`) and hands it to the builder. Store pages can never call the app. `ANDROID_HOME=... android/build.sh <folder outside the project>` makes `HomeBuilderTest.apk`. `android/test-signing.jks` is a throwaway key for test installs only (password `testing`). It is kept so a new test version installs over the old one without losing builds. A store release needs its own private key and app name.
@@ -30,6 +30,7 @@ Tests: `node android/grab.test.cjs`. The features that ask Claude are left out o
 | `blocks.js` | Whole buildings: ready-made list, placing, copying, turning, joining |
 | `shop.js` | Store links, checking what was read from a screenshot, the client estimate |
 | `explode.js` | Take apart: the house's own parts, typical appliances, and any product looked up by model. `explode.test.cjs` checks looked-up answers |
+| `typical.js` | A full set of parts for a typical one of each common item (TV, sofa, sink, furnace and so on) |
 | `builder.js` | Builder screen: 3D view, touch, editing, lessons, the Claude helper |
 | `plan.js` | Styles, room layout, input cleaning, plain-word reader |
 | `world.js` | Materials, textures and the finished home in three.js |
