@@ -68,6 +68,7 @@ dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);padding
 @media(max-height:560px) and (max-width:859px){.sheet,.sheet.tall{height:46vh}}
 .tabs.seven{grid-template-columns:repeat(7,minmax(0,1fr))}.swap{flex:none;min-height:40px;padding:0 12px;border-radius:11px;background:#ffffff26;color:#fff;font-weight:600;font-size:15px}
 #yard .sheet{height:40vh;height:40dvh}#yard .sheet.tall{height:62vh;height:62dvh}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.shots button{display:block;padding:0 0 10px;border-radius:14px;background:var(--fill);overflow:hidden;font-weight:600;text-align:left}.shots i{display:block;aspect-ratio:4/3;background:#d5e8ee center/cover;margin-bottom:8px}.shots span{display:block;padding:0 12px}.shots small{font-weight:400;font-size:13px}.sws{display:flex;gap:8px;overflow-x:auto;padding:4px}.sws .sw{flex:none}
 .tag{position:absolute;transform:translate(-50%,-50%);min-height:44px;padding:0 8px;background:none;display:grid;place-items:center}.tag span{background:#2f1f40e0;color:#fff;font-size:13px;font-weight:600;padding:4px 9px;border-radius:9px;white-space:nowrap}#b-note{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}.slim{position:sticky;top:-14px;background:var(--bg);z-index:2;padding-top:10px}
 .grip{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;touch-action:none;display:grid;place-items:center;cursor:grab}.grip::before{content:"";width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid #c63f17;box-shadow:0 1px 6px #0007}.grip.up::before{border-color:#1b6fb8}
 #size{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#fff;color:#221a2b;font-weight:700;padding:7px 14px;border-radius:12px;box-shadow:0 2px 10px #0003;pointer-events:none;white-space:nowrap}
@@ -127,6 +128,7 @@ dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);padding
 <script src="app.js"></script>
 <script src="lumber.js"></script>
 <script src="rooms.js"></script>
+<script src="blocks.js"></script>
 <script src="builder.js"></script>
 </body>
 </html>
