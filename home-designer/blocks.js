@@ -51,7 +51,17 @@ const baseOf = (b, g) => partsOf(b, g).filter(p => p.k === 'slab' || p.k === 'fl
 function blockRect(b, g) { const ps = partsOf(b, g), f = ps.filter(p => ['slab', 'floor', 'crawl'].includes(p.k)), a = (f.length ? f : ps).map(area2); return { x0: Math.min(...a.map(q => q.x0)), x1: Math.max(...a.map(q => q.x1)), z0: Math.min(...a.map(q => q.z0)), z1: Math.max(...a.map(q => q.z1)) }; }
 const clash = (p, q, e = .1) => p.x0 < q.x1 - e && q.x0 < p.x1 - e && p.z0 < q.z1 - e && q.z0 < p.z1 - e;
 function moveBlock(b, g, dx, dz) { for (const p of partsOf(b, g)) { p.x += dx; p.z += dz; } }
-function turnBlock(b, g) { const f = blockRect(b, g), cx = (f.x0 + f.x1) / 2, cz = (f.z0 + f.z1) / 2; for (const p of partsOf(b, g)) { const dx = p.x - cx, dz = p.z - cz; p.x = cx + dz; p.z = cz - dx; if (p.k === 'room') [p.l, p.w] = [p.w, p.l]; else p.r = (p.r + 90) % 360; } }
+function turnBlock(b, g) { turnBlocks(b, [g]); }
+/* Turn several buildings a quarter turn around their shared middle, so they stay joined */
+function turnBlocks(b, gs) { const fs = gs.map(g => blockRect(b, g)), cx = (Math.min(...fs.map(f => f.x0)) + Math.max(...fs.map(f => f.x1))) / 2, cz = (Math.min(...fs.map(f => f.z0)) + Math.max(...fs.map(f => f.z1))) / 2; for (const p of b.pieces) if (p.g && gs.includes(p.g)) { const dx = p.x - cx, dz = p.z - cz; p.x = cx + dz; p.z = cz - dx; if (p.k === 'room') [p.l, p.w] = [p.w, p.l]; else p.r = (p.r + 90) % 360; } }
+/* Every building standing against this one, and against those */
+function structureOf(b, g) { const ids = [g]; for (const i of ids) for (const t of touching(b, i)) if (!ids.includes(t.g)) ids.push(t.g); return ids; }
+/* Turn one building by itself: its doorways to the neighbours are closed, and it steps aside if it would overlap */
+function turnAlone(b, g) {
+  for (const t of touching(b, g)) if (joined(b, t)) for (const q of [t.p, t.q]) { const lo = Math.min(along(q, t.x, t.lo), along(q, t.x, t.hi)), hi = Math.max(along(q, t.x, t.lo), along(q, t.x, t.hi)); q.op = q.op.filter(o => o.t !== 'open' || o.x < lo || o.x > hi); if (q.clad === 'none' && !q.op.some(o => o.t === 'open')) q.clad = b.pieces.find(p => p.g === q.g && p.k === 'wall' && p.osb && p.clad !== 'none')?.clad || 'siding'; }
+  turnBlock(b, g); const others = blocksOf(b).filter(q => q !== g).map(q => blockRect(b, q)), f = blockRect(b, g), X = [0], Z = [0]; for (const o of others) { X.push(o.x1 - f.x0, o.x0 - f.x1); Z.push(o.z1 - f.z0, o.z0 - f.z1); }
+  let best = null; for (const x of X) for (const z of Z) { const m = { x0: f.x0 + x, x1: f.x1 + x, z0: f.z0 + z, z1: f.z1 + z }, d = Math.hypot(x, z); if ((!best || d < best[2]) && !others.some(o => clash(m, o, .02))) best = [x, z, d]; } if (best) moveBlock(b, g, best[0], best[1]);
+}
 /* A second one, touching the first on the side you choose (or further along if something is there) */
 function copyBlock(b, g, side = 'right') {
   const n = JSON.parse(JSON.stringify(partsOf(b, g))), id = 'g' + uid(), f = blockRect(b, g), dir = { right: [1, 0], left: [-1, 0], front: [0, 1], back: [0, -1] }[side] || [1, 0]; for (const p of n) { p.id = uid(); p.g = id; for (const o of p.op || []) o.id = uid(); } b.pieces.push(...n); moveBlock(b, id, dir[0] * (f.x1 - f.x0), dir[1] * (f.z1 - f.z0));
@@ -83,4 +93,4 @@ function settle(b) {
     const a = r.r * Math.PI / 180; for (const [k, d] of [['e0', -1], ['e1', 1]]) { const u = d * (r.l / 2 + .4), x = r.x + u * Math.cos(a), z = r.z - u * Math.sin(a); r[k] = gs.some(g => g !== r.g && x > f[g].x0 && x < f[g].x1 && z > f[g].z0 && z < f[g].z1); } } // no overhang into the building next door
 }
 const overlaps = b => { const gs = blocksOf(b), f = gs.map(g => blockRect(b, g)); return gs.some((g, i) => gs.some((h, j) => j > i && clash(f[i], f[j], .3))); };
-if (typeof module !== 'undefined') module.exports = { SHAPES, arrange, tidyOpenings, BLOCKS, block, addBlock, copyBlock, turnBlock, moveBlock, blockRect, touching, join, joined, settle, blocksOf, partsOf, baseOf, overlaps };
+if (typeof module !== 'undefined') module.exports = { turnBlocks, structureOf, turnAlone, SHAPES, arrange, tidyOpenings, BLOCKS, block, addBlock, copyBlock, turnBlock, moveBlock, blockRect, touching, join, joined, settle, blocksOf, partsOf, baseOf, overlaps };

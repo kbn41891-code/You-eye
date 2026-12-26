@@ -9,7 +9,7 @@ A phone app for building a house from the ground up in 3D while it counts every 
 
 **Ask** takes written instructions. Claude turns them into steps, and the app plays them one at a time with the reason for each and the button to press to do it yourself. Any piece can be moved or stretched between steps, and the remaining steps adapt. Five built-in lessons (12 × 24 house, shed, small house, basement, in-ground house) work without Claude.
 
-**Sheds** (the tab that opens first) places a finished shed, studio, garage or cabin as one piece, or rebuilds one from a photo with Claude's help. A building can be dragged, stretched, turned, recoloured and copied to any side with the green + buttons, set to a common size, or copied into a row, L, T, U or square with doorways already open. Buildings snap together, and one button opens a doorway through both walls. Tapping a building selects all of it; tapping again selects one part.
+**Sheds** (the tab that opens first) places a finished shed, studio, garage or cabin as one piece, or rebuilds one from a photo with Claude's help. A building can be dragged, stretched, turned, recoloured and copied to any side with the green + buttons, rotated a quarter turn alone or as a joined house, set to a common size, or copied into a row, L, T, U or square with doorways already open. Buildings snap together, and one button opens a doorway through both walls. Tapping a building selects all of it; tapping again selects one part.
 
 ## Files
 
