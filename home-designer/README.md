@@ -13,6 +13,10 @@ A phone app for building a house from the ground up in 3D while it counts every 
 
 **Shopping** (tap any fitting or buy list item): opens the store's site in a new tab, reads a screenshot of the product with Claude, and uses its price, size and color. Prices carry the store, link and date. Stores cannot be read automatically from the page. **For a client** (Cost tab) adds labor lines and a contractor fee and saves a stand-alone estimate file with a 3D picture.
 
+## Android test app
+`android/` wraps the same files as a phone app that works with no signal. It opens a store inside the app, and **Use this one** reads the product on screen (`grab.js`) and hands it to the builder. Store pages can never call the app. `ANDROID_HOME=... android/build.sh <folder outside the project>` makes `HomeBuilderTest.apk`. `android/test-signing.jks` is a throwaway key for test installs only (password `testing`). It is kept so a new test version installs over the old one without losing builds. A store release needs its own private key and app name.
+Tests: `node android/grab.test.cjs`. The features that ask Claude are left out of this app.
+
 ## Files
 
 | File | What it does |
