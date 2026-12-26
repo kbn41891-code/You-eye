@@ -66,7 +66,8 @@ dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);padding
 .home{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}.home>button:first-child{flex:1;display:flex;align-items:center;gap:12px;text-align:left;padding:8px 0;min-height:56px}.home svg.h{width:44px;height:38px;flex:none}
 @media(min-width:860px){.app{grid-template-columns:minmax(0,1fr) 420px;grid-template-rows:auto auto minmax(0,1fr)}header{grid-column:1/-1}.stage{grid-column:1;grid-row:2/4}.tabs{grid-column:2;grid-row:2}.sheet,.sheet.tall,#yard .sheet,#yard .sheet.tall{grid-column:2;grid-row:3;height:auto}}
 @media(max-height:560px) and (max-width:859px){.sheet,.sheet.tall{height:46vh}}
-.tabs.seven{grid-template-columns:repeat(7,minmax(0,1fr))}.swap{flex:none;min-height:40px;padding:0 12px;border-radius:11px;background:#ffffff26;color:#fff;font-weight:600;font-size:15px}
+.plus{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:14px;background:#1f7a4d;color:#fff;border:2px solid #fff;box-shadow:0 2px 8px #0006;display:grid;place-items:center}.plus svg{width:24px;height:24px;stroke:#fff;stroke-width:3;fill:none}.how{margin:0 0 14px;padding:0 0 0 22px;line-height:1.55}.shape{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.shape button{min-height:84px;border-radius:14px;background:var(--fill);font-weight:600;font-size:14px;display:grid;justify-items:center;align-content:center;gap:6px}.shape svg{width:46px;height:32px;fill:#1f7a4d}
+.tabs.seven{grid-template-columns:repeat(8,minmax(0,1fr))}.swap{flex:none;min-height:40px;padding:0 12px;border-radius:11px;background:#ffffff26;color:#fff;font-weight:600;font-size:15px}
 #yard .sheet{height:40vh;height:40dvh}#yard .sheet.tall{height:62vh;height:62dvh}
 .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.shots button{display:block;padding:0 0 10px;border-radius:14px;background:var(--fill);overflow:hidden;font-weight:600;text-align:left}.shots i{display:block;aspect-ratio:4/3;background:#d5e8ee center/cover;margin-bottom:8px}.shots span{display:block;padding:0 12px}.shots small{font-weight:400;font-size:13px}.sws{display:flex;gap:8px;overflow-x:auto;padding:4px}.sws .sw{flex:none}
 .tag{position:absolute;transform:translate(-50%,-50%);min-height:44px;padding:0 8px;background:none;display:grid;place-items:center}.tag span{background:#2f1f40e0;color:#fff;font-size:13px;font-weight:600;padding:4px 9px;border-radius:9px;white-space:nowrap}#b-note{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:10px}.slim{position:sticky;top:-14px;background:var(--bg);z-index:2;padding-top:10px}
@@ -91,7 +92,7 @@ dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);padding
     <claude-share></claude-share>
   </header>
   <main class="stage" id="b-stage" aria-label="Building site">
-    <canvas id="b-gl"></canvas><div id="tags"></div><div id="grips"></div><div id="size" hidden></div>
+    <canvas id="b-gl"></canvas><div id="tags"></div><div id="pluses"></div><div id="grips"></div><div id="size" hidden></div>
     <div class="pill" id="layer" role="group" aria-label="Show"><button data-layer="frame">Frame</button><button data-layer="covered">Covered</button></div>
     <div class="pill" id="views" role="group" aria-label="View"><button data-look="3d">3D</button><button data-look="top">Top</button><button data-look="front">Front</button></div>
     <div id="b-boot" class="boot">Clearing the lot…</div><div id="b-toast" class="toast" role="status" hidden></div>
