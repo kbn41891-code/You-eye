@@ -29,8 +29,7 @@ Tests: `node android/grab.test.cjs`. The features that ask Claude are left out o
 | `rooms.js` | Rooms, clear space around fixtures, automatic layout, moving shared walls |
 | `blocks.js` | Whole buildings: ready-made list, placing, copying, turning, joining |
 | `shop.js` | Store links, checking what was read from a screenshot, the client estimate |
-| `explode.js` | Take apart: the house's own parts, typical appliances, and any product looked up by model. `explode.test.cjs` checks looked-up answers |
-| `typical.js` | A full set of parts for a typical one of each common item (TV, sofa, sink, furnace and so on) |
+| `explode.js` | Take apart: the house's own parts, and any product. Nothing about products is stored in the app: Claude looks up the plan of one, then every part of each section, and the result is kept with the build that uses it. `explode.test.cjs` checks looked-up answers |
 | `builder.js` | Builder screen: 3D view, touch, editing, lessons, the Claude helper |
 | `plan.js` | Styles, room layout, input cleaning, plain-word reader |
 | `world.js` | Materials, textures and the finished home in three.js |
@@ -45,4 +44,6 @@ Prices are round US planning figures, not quotes. The app counts boards; it does
 
 Claude, account storage and file saving need the claude.ai artifact runtime. Elsewhere, builds are kept in the browser and Ask offers only the lessons.
 - Looked-up items use simple shapes placed by Claude from the published parts list and what is known about the item. They are not the maker's CAD. Each part says whether it was on a published list.
-- The lookup needs Claude, so it does not work in the offline Android test app. There, take apart covers the house and the built-in appliances.
+- The lookup needs Claude, so it does not work in the offline Android test app. There, take apart covers the house, plus any item already looked up in the Claude version and copied over with its build.
+- One item is looked up at a time, two sections at once. A section takes 1 to 3 minutes. Each is saved as it arrives, and an unfinished item can be finished later.
+- Guns are display shapes only. They do not come apart and are never looked up.
