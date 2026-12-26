@@ -46,4 +46,5 @@ Claude, account storage and file saving need the claude.ai artifact runtime. Els
 - Looked-up items use simple shapes placed by Claude from the published parts list and what is known about the item. They are not the maker's CAD. Each part says whether it was on a published list.
 - The lookup needs Claude, so it does not work in the offline Android test app. There, take apart covers the house, plus any item already looked up in the Claude version and copied over with its build.
 - One item is looked up at a time, two sections at once. A section takes 1 to 3 minutes. Each is saved as it arrives, and an unfinished item can be finished later.
-- Guns are display shapes only. They do not come apart and are never looked up.
+- Guns can be picked from any maker. Claude looks up the price, size and outside look only. They do not come apart.
+- `names.test.cjs` checks that no two page scripts define the same name.
