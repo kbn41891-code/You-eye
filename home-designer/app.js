@@ -315,8 +315,8 @@ function apply(o) {
     if (Array.isArray(o.removeExtras)) d.extras = d.extras.filter(x => !o.removeExtras.includes(x.name)); if (o.extras) { const add = cleanExtras(o.extras); d.extras = [...d.extras.filter(x => !add.some(a => a.name === x.name)), ...add].slice(-12); }
   }); pills();
 }
-window.shrinkPhoto = f => shrink(f);
-async function shrink(f) { const u = URL.createObjectURL(f), im = new Image(); try { await new Promise((y, n) => { im.onload = y; im.onerror = n; im.src = u; }); const k = Math.min(1, 1200 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * k; c.height = im.height * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); return await new Promise(y => c.toBlob(y, 'image/jpeg', .85)); } finally { URL.revokeObjectURL(u); } }
+window.shrinkPhoto = (f, max) => shrink(f, max);
+async function shrink(f, max = 1200) { const u = URL.createObjectURL(f), im = new Image(); try { await new Promise((y, n) => { im.onload = y; im.onerror = n; im.src = u; }); const k = Math.min(1, max / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * k; c.height = im.height * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); return await new Promise(y => c.toBlob(y, 'image/jpeg', .85)); } finally { URL.revokeObjectURL(u); } }
 async function ask() {
   const text = prompt.trim(); if (busy) return; if (!text) return toast('Describe the home first'); busy = new AbortController(); const at = id; tab = 'imagine'; reply = ''; draw(); if (mode === 'plan' || mode === 'walk') setMode('outside');
   try {

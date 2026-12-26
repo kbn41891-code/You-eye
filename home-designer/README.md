@@ -11,6 +11,8 @@ A phone app for building a house from the ground up in 3D while it counts every 
 
 **Sheds** (the tab that opens first) places a finished shed, studio, garage or cabin as one piece, or rebuilds one from a photo with Claude's help. A building can be dragged, stretched, turned, recoloured and copied to any side with the green + buttons, rotated a quarter turn alone or as a joined house, set to a common size, or copied into a row, L, T, U or square with doorways already open. Buildings snap together, and one button opens a doorway through both walls. Tapping a building selects all of it; tapping again selects one part.
 
+**Shopping** (tap any fitting or buy list item): opens the store's site in a new tab, reads a screenshot of the product with Claude, and uses its price, size and color. Prices carry the store, link and date. Stores cannot be read automatically from the page. **For a client** (Cost tab) adds labor lines and a contractor fee and saves a stand-alone estimate file with a 3D picture.
+
 ## Files
 
 | File | What it does |
@@ -18,13 +20,14 @@ A phone app for building a house from the ground up in 3D while it counts every 
 | `lumber.js` | Pieces, the boards inside each piece, board cutting, prices, checks for unsupported pieces |
 | `rooms.js` | Rooms, clear space around fixtures, automatic layout, moving shared walls |
 | `blocks.js` | Whole buildings: ready-made list, placing, copying, turning, joining |
+| `shop.js` | Store links, checking what was read from a screenshot, the client estimate |
 | `builder.js` | Builder screen: 3D view, touch, editing, lessons, the Claude helper |
 | `plan.js` | Styles, room layout, input cleaning, plain-word reader |
 | `world.js` | Materials, textures and the finished home in three.js |
 | `estimate.js` | Whole-home quantities, prices, timeline, calculators |
 | `app.js` | Design screen |
 
-Tests: `node lumber.test.cjs`, `node rooms.test.cjs`, `node blocks.test.cjs` and `node test.cjs`.
+Tests: `node lumber.test.cjs`, `node rooms.test.cjs`, `node blocks.test.cjs`, `node shop.test.cjs` and `node test.cjs`.
 
 ## Limits
 

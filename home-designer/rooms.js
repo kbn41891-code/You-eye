@@ -16,7 +16,7 @@ const wallsAt = (b, y) => b.pieces.filter(q => (q.k === 'wall' || q.k === 'cwall
 const span2 = q => { const a = area2(q), x = alongX(q); return x ? { x, c: q.z, lo: a.x0, hi: a.x1, h: (a.z1 - a.z0) / 2 } : { x, c: q.x, lo: a.z0, hi: a.z1, h: (a.x1 - a.x0) / 2 }; };
 const rectOf = q => { const a = area2(q); return [a.x0, a.z0, a.x1, a.z1]; };
 const spin = (x, z, r, x0, z0, x1, z1) => { const c = r === 0 ? 1 : r === 180 ? -1 : 0, s = r === 90 ? 1 : r === 270 ? -1 : 0, p = [x + x0 * c + z0 * s, z - x0 * s + z0 * c], q = [x + x1 * c + z1 * s, z - x1 * s + z1 * c]; return [Math.min(p[0], q[0]), Math.min(p[1], q[1]), Math.max(p[0], q[0]), Math.max(p[1], q[1])]; };
-const sizeOf = i => [i.f === 'cabinets' ? i.l || 4 : FIT[i.f][1], FIT[i.f][2]];
+const sizeOf = i => i.f === 'cabinets' ? [i.l || 4, FIT[i.f][2]] : fitSize(i).slice(0, 2);
 /* The space a fixture needs. More than one entry means any one of them will do */
 function needs(i) { const [w, d] = sizeOf(i), [s, f] = NEED[i.f], R = (a, c) => spin(i.x, i.z, i.r, a, -d / 2, c, d / 2 + f); return i.f === 'tub' ? [R(-w / 2, -w / 2 + 2.2), R(w / 2 - 2.2, w / 2)] : i.f === 'bed' ? [R(-w / 2 - s, w / 2 + s), R(-w / 2, w / 2 + 2), R(-w / 2 - 2, w / 2)] : [R(-w / 2 - s, w / 2 + s)]; }
 const bodyOf = i => { const [w, d] = sizeOf(i); return spin(i.x, i.z, i.r, -w / 2, -d / 2, w / 2, d / 2); };

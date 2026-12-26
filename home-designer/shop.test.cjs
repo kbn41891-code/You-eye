@@ -1,0 +1,19 @@
+// node shop.test.cjs
+const assert = require('assert'); const L = require('./lumber.js'), K = require('./blocks.js'), S = require('./shop.js'), near = (a, b, t = .02) => assert(Math.abs(a - b) <= t, a + ' vs ' + b), copy = o => JSON.parse(JSON.stringify(o));
+const b = L.EMPTY(); b.tax = b.spare = 0; const fit = (f, o) => { const p = L.newPiece(b, 'fit', { x: 0, z: 0 }, { f, ...o }); b.pieces.push(p); return p; };
+// a picked product replaces the planning price for that piece only, and takes its real size
+const a = fit('washer1'), c = fit('washer1'), was = L.bill(b).total; c.pr = { name: 'Brand <b>X</b> washer', store: "Lowe's", url: 'https://www.lowes.com/pd/1', price: 698, date: '2026-12-26', w: 27, d: 32, h: 39, col: '#444444' };
+let r = L.bill(b); near(r.total, was - L.GOODS.f_washer1[3] + 698); assert.equal(r.lines.length, 2); near(L.box(c)[0], 27 / 12); near(L.box(c)[1], 32 / 12); near(L.box(c)[3], 39 / 12);
+const s = fit('sofa'); assert(r.unpriced.length === 0); assert.deepEqual(L.bill(b).unpriced, ['Sofa']); s.pr = { name: 'Sofa', store: '', url: '', price: 500, date: '2026-12-26' }; near(L.bill(b).M, L.GOODS.f_washer1[3] + 1198);
+// a price for one board length changes only that length
+const d = L.EMPTY(); K.addBlock(d, K.BLOCKS.shed); d.tax = d.spare = 0; const one = L.bill(d), ln = one.lines.find(l => l.lumber); d.prices[ln.k + '@' + ln.len] = [9.5, .5]; d.src[ln.k + '@' + ln.len] = { name: 'Stud', store: 'Culver', url: 'javascript:alert(1)', date: '2026-12-26' }; const two = L.bill(d); near(two.M - one.M, ln.qty * (9.5 - ln.mat)); assert.equal(two.lines.find(l => l.k === ln.k && l.len === ln.len).src.store, 'Culver');
+// labor lines and the fee
+d.work = [{ id: 'q', name: 'Framing', hours: 40, rate: 55 }, { id: 'r', name: 'Permit help', hours: 0, rate: 300 }]; d.fee = 10; r = L.bill(d); near(r.L, 2500); near(r.fee, (two.M + 2500) * .1, .1); near(r.total, (two.M + 2500) * 1.1, .1);
+// inside finishes
+const f0 = L.bill(d).M; d.fin = { floor: 'vinyl', paint: true, trim: true }; r = L.bill(d); for (const k of ['fl_vinyl', 'paint', 'trim']) assert(r.lines.some(l => l.k === k && l.qty > 0), k); near(r.lines.find(l => l.k === 'fl_vinyl').qty, 96 * 1.1, 1); assert(r.M > f0);
+// saved builds keep it all, and bad data is dropped
+const q = L.cleanBuild(copy({ ...b, ...d, pieces: [...d.pieces, ...b.pieces], quote: { biz: 'Acme', show: 'full', client: 'Pat' } })); near(L.bill(q).M, L.bill({ ...d, pieces: [...d.pieces, ...b.pieces] }).M, .5); assert.equal(q.src[ln.k + '@' + ln.len].url, ''); assert.equal(q.quote.biz, 'Acme'); assert.equal(q.work.length, 2);
+for (const bad of [{ pieces: [{ k: 'fit', f: 'tv', pr: 5 }, { k: 'fit', f: 'tv', pr: { price: 'x', w: 1e9, col: 'red"' } }], src: 4, work: [null, { hours: 'x' }], fin: { floor: '__proto__' }, quote: [], fee: 'a', prices: { '2x4@999': [1, 1], 'x@8': [1, 1] } }]) { const t = L.cleanBuild(bad), u = L.bill(t); assert(isFinite(u.total)); assert(t.pieces.every(p => L.box(p).every(isFinite))); S.quotePage(t, u); }
+const page = S.quotePage(q, L.bill(q), ''); assert(!page.includes('<b>X</b>')); assert(!page.includes('javascript:')); assert(page.includes('Framing') && page.includes('lowes.com/pd/1') && page.includes('Acme')); assert(!S.quoteBody({ ...q, quote: { ...q.quote, show: 'total' } }, L.bill(q)).includes('Framing'));
+assert.deepEqual(S.cleanFind({ name: 'A', price: '$1,299.00', w: -4, h: '39', url: 'http://x', col: 'blue' }), { name: 'A', store: '', price: 1299, per: null, w: null, d: null, h: 39, col: '', url: '' }); assert.equal(S.shopOf('https://www.lowes.com/pd/1'), "Lowe's"); assert.equal(S.shopOf('https://homedepot.com.evil.io/'), ''); for (const k in S.SHOPS) assert(new URL(S.SHOPS[k]('a b&c')).protocol === 'https:'); for (const k in L.GOODS) assert(S.searchFor(k));
+console.log('shopping and quotes passed');
