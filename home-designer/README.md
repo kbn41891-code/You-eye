@@ -48,4 +48,6 @@ Claude, account storage and file saving need the claude.ai artifact runtime. Els
 - One item is looked up at a time, two sections at once. A section takes 1 to 3 minutes. Each is saved as it arrives, and an unfinished item can be finished later.
 - Guns can be picked from any maker, or typed in. Claude looks up the price, size, outside look and the pieces an owner takes off to clean it, then the replacement parts inside from the maker's parts list: trigger, springs, pins, extractor and so on. Standard parts only, with no machining sizes and nothing that changes how a gun fires.
 - Accessories and upgrades are found for the exact gun, priced, and drawn on it. Swapped pieces come off and finishes change the color.
+- Anything can be added by name (Add any item) and is drawn from what Claude finds, then checked by Claude against a picture of its own drawing and any pictures the person adds. Its breakdown follows, and any part or accessory can be opened again to see what is inside it.
+- What was picked last is looked up first. Only the build on screen looks things up, and nothing old starts by itself.
 - `names.test.cjs` checks that no two page scripts define the same name.
