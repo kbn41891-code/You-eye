@@ -13,6 +13,10 @@ A phone app for building a house from the ground up in 3D while it counts every 
 
 **Shopping** (tap any fitting or buy list item): opens the store's site in a new tab, reads a screenshot of the product with Claude, and uses its price, size and color. Prices carry the store, link and date. Stores cannot be read automatically from the page. **For a client** (Cost tab) adds labor lines and a contractor fee and saves a stand-alone estimate file with a 3D picture.
 
+## Take apart
+
+The Take apart button spreads the selected part, building or appliance. Zooming in spreads it further. Tap a part for its name and part number. Switching the button off puts it back in assembly order, one step at a time. "Take apart anything" (Parts tab) has Claude search the web for the parts list of any model and lay the parts out from it.
+
 ## Android test app
 `android/` wraps the same files as a phone app that works with no signal. It opens a store inside the app, and **Use this one** reads the product on screen (`grab.js`) and hands it to the builder. Store pages can never call the app. `ANDROID_HOME=... android/build.sh <folder outside the project>` makes `HomeBuilderTest.apk`. `android/test-signing.jks` is a throwaway key for test installs only (password `testing`). It is kept so a new test version installs over the old one without losing builds. A store release needs its own private key and app name.
 Tests: `node android/grab.test.cjs`. The features that ask Claude are left out of this app.
@@ -25,6 +29,7 @@ Tests: `node android/grab.test.cjs`. The features that ask Claude are left out o
 | `rooms.js` | Rooms, clear space around fixtures, automatic layout, moving shared walls |
 | `blocks.js` | Whole buildings: ready-made list, placing, copying, turning, joining |
 | `shop.js` | Store links, checking what was read from a screenshot, the client estimate |
+| `explode.js` | Take apart: the house's own parts, typical appliances, and any product looked up by model. `explode.test.cjs` checks looked-up answers |
 | `builder.js` | Builder screen: 3D view, touch, editing, lessons, the Claude helper |
 | `plan.js` | Styles, room layout, input cleaning, plain-word reader |
 | `world.js` | Materials, textures and the finished home in three.js |
@@ -38,3 +43,5 @@ Tests: `node lumber.test.cjs`, `node rooms.test.cjs`, `node blocks.test.cjs`, `n
 Prices are round US planning figures, not quotes. The app counts boards; it does not check strength or building code. Joists, beams, headers and foundations need span tables or an engineer. Joined buildings need flashing between roofs and one foundation that carries them all. Basement walls and earth-covered roofs need an engineer. Room layouts follow common clearances, not your local code. Floor frames do not yet leave a hole for stairs.
 
 Claude, account storage and file saving need the claude.ai artifact runtime. Elsewhere, builds are kept in the browser and Ask offers only the lessons.
+- Looked-up items use simple shapes placed by Claude from the published parts list and what is known about the item. They are not the maker's CAD. Each part says whether it was on a published list.
+- The lookup needs Claude, so it does not work in the offline Android test app. There, take apart covers the house and the built-in appliances.

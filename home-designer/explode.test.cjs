@@ -1,0 +1,8 @@
+// node explode.test.cjs: what comes back from a parts lookup is cleaned before it is drawn
+const fs = require('fs'), vm = require('vm'), assert = require('assert'), s = fs.readFileSync(__dirname + '/explode.js', 'utf8'), i = s.indexOf('const isObj'), j = s.indexOf('function drawShape');
+const c = { clamp: (v, a, b) => Math.min(b, Math.max(a, v)), isHex: c => typeof c === 'string' && /^#[0-9a-f]{6}$/i.test(c) }; vm.createContext(c); vm.runInContext(s.slice(i, j), c);
+const f = c.cleanFound({ found: true, item: 'Fan', exact: 'yes', size: [10, '20', 5], parts: [{ n: 'Blade', no: 'A-1<b>', seen: true }, { n: 'Motor', seen: 1 }, { n: '' }, null], sources: [{ url: 'javascript:alert(1)' }, { url: 'https://a.test/x', title: 'A' }] });
+assert.equal(f.exact, false); assert.equal(f.parts.length, 2); assert.equal(f.parts[0].no, 'A-1b'); assert.equal(f.parts[1].seen, false); assert.equal(f.sources.length, 1);
+for (const bad of [null, [], { found: false }, { size: [1, 2], parts: [] }, { size: [1, 2, 0], parts: [{ n: 'a' }, { n: 'b' }] }]) assert.equal(c.cleanFound(bad), null);
+const d = c.cleanDrawn(f, { parts: [{ i: 0, out: [99, 'x'], s: [['box', 'red', 0, 1e9, 0, -1, 1, 1], ['nope'], 5] }, { i: 0, s: [['box']] }, { i: 9, s: [['box']] }, { i: 1, s: [['wire', '#112233', 1, [0, 0, 0], [1, 1]], ['wire', '#112233', 1, [0, 0, 0], [1, 1, 1]]] }] });
+assert.equal(d.parts.length, 2); assert.equal(d.parts[0].s.length, 1); assert.equal(d.parts[0].out.join(), '2.5,0,0'); assert(d.parts[0].s[0].slice(2).every(Number.isFinite)); assert.equal(d.parts[0].s[0][1], '#9aa3a8'); assert.equal(d.parts[1].s.length, 1); assert.equal(c.cleanDrawn(f, {}), null); console.log('explode ok');
