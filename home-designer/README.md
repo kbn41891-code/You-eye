@@ -33,6 +33,10 @@ A phone app for building a house from the ground up in 3D while it counts every 
 
 **Shopping** (tap any fitting or buy list item): opens the store's site in a new tab, reads a screenshot of the product with Claude, and uses its price, size and color. Prices carry the store, link and date. Stores cannot be read automatically from the page. **For a client** (Cost tab) adds labor lines and a contractor fee and saves a stand-alone estimate file with a 3D picture.
 
+**Save**, next to the build's name, names the build or saves it as a separate copy. Everything also keeps saving by itself.
+
+On Medium and High, the picture sharpens while nothing moves: the view is drawn 32 or 72 times with the sun and sky light moved a little each time, and averaged (`light.js`). It stops on a device that is too slow for it.
+
 **Settings** (top left of the 3D picture, or Menu on a controller) has the tutorial, 3D quality, which way the right stick turns, the narrator, and messages between phone and Xbox. The version number is at the bottom.
 
 **Phone to Xbox:** text or a link sent from Settings on the phone pops up on the other screens signed in to the same account, and can be looked up, given to Claude, or put in the box being typed in. The last 12 are kept in the account (`notes` document).
@@ -66,6 +70,7 @@ Tests: `node android/grab.test.cjs`. The features that ask Claude are left out o
 | `shop.js` | Store links, checking what was read from a screenshot, the client estimate |
 | `explode.js` | Take apart: the house's own parts, and any product. Nothing about products is stored in the app: Claude looks up the plan of one, then every part of each section, and the result is kept with the build that uses it. `explode.test.cjs` checks looked-up answers |
 | `crew.js` | The finders and the checker, what the checker is asked, and putting its corrections in |
+| `light.js` | Sky, lawn, daylight, and the picture that sharpens itself while nothing moves |
 | `builder.js` | Builder screen: 3D view, touch, editing, lessons, the Claude helper |
 | `plan.js` | Styles, room layout, input cleaning, plain-word reader |
 | `detail.js` | Surfaces, rounded edges, nails, hinges, laps and lettering, and how fine to draw from how far away |

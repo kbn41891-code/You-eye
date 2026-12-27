@@ -69,7 +69,7 @@ dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);padding
 @media(max-height:560px) and (max-width:859px){.sheet,.sheet.tall{height:46vh}}
 #bin:not([hidden]){position:absolute;left:10px;top:114px;bottom:auto;right:auto;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:14px;background:#b3261e;color:#fff;border:2px solid #fff;box-shadow:0 2px 8px #0006;font-weight:600;font-size:15px}#bin svg{width:20px;height:20px}#spin:not([hidden]){position:absolute;right:10px;top:114px;bottom:auto;left:auto;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:14px;background:#1f7a4d;color:#fff;border:2px solid #fff;box-shadow:0 2px 8px #0006;font-weight:600;font-size:15px}#spin svg{width:20px;height:20px}
 .plus{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:14px;background:#1f7a4d;color:#fff;border:2px solid #fff;box-shadow:0 2px 8px #0006;display:grid;place-items:center}.plus svg{width:24px;height:24px;stroke:#fff;stroke-width:3;fill:none}.how{margin:0 0 14px;padding:0 0 0 22px;line-height:1.55}.shape{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.shape button{min-height:84px;border-radius:14px;background:var(--fill);font-weight:600;font-size:14px;display:grid;justify-items:center;align-content:center;gap:6px}.shape svg{width:46px;height:32px;fill:#1f7a4d}
-.tabs.seven{grid-template-columns:repeat(9,minmax(0,1fr))}.swap{flex:none;min-height:40px;padding:0 12px;border-radius:11px;background:#ffffff26;color:#fff;font-weight:600;font-size:15px}
+.tabs.seven{grid-template-columns:repeat(9,minmax(0,1fr))}.swap{flex:none;min-height:44px;padding:0 12px;border-radius:11px;background:#ffffff26;color:#fff;font-weight:600;font-size:15px}
 #yard .sheet{height:40vh;height:40dvh}#yard .sheet.tall{height:62vh;height:62dvh}
 .stores{display:flex;flex-wrap:wrap;gap:8px}.stores a,.bought a{display:inline-flex;align-items:center;text-decoration:none;color:inherit}.pick{display:inline-flex;align-items:center;cursor:pointer;background:#1f7a4d!important;color:#fff!important}.pick input{position:absolute;opacity:0;width:1px;height:1px}.pick:focus-within{outline:3px solid var(--acc);outline-offset:2px}.tick{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:6px}.tick input{width:22px;height:22px;min-height:0;flex:none}#b-pf>label:not(.tick),#b-wf>label,.stackf label{display:grid;gap:4px;font-size:14px;font-weight:500;margin-top:10px}#b-pf input[type=color]{width:100%;height:44px;padding:4px}.bought{border:2px solid #1f7a4d;border-radius:14px;padding:12px;margin-bottom:12px}.bought b,.bought span{display:block}.bought .row{margin-top:10px}
 .more{margin:10px 0}.more summary{min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer}.more summary::before{content:'+';width:20px}.more[open] summary::before{content:'\2212'}.more label{display:block;margin:12px 0 4px}#xpic img,.bought img{display:block;width:96px;height:96px;object-fit:contain;background:#fff;border-radius:10px;margin:6px 0}.bought img{float:right;width:64px;height:64px;margin:0 0 0 10px}
@@ -109,6 +109,7 @@ dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);padding
 <div id="yard" class="app">
   <header>
     <button class="title" id="b-name" aria-haspopup="dialog"><b>My build</b><span>&nbsp;</span></button>
+    <button class="swap" id="b-save" aria-label="Save the full build" aria-haspopup="dialog">Save</button>
     <button class="swap" id="b-swap">Design</button>
     <button class="ic" id="b-undo" aria-label="Undo"><svg class="i" viewBox="0 0 24 24"><path d="M8 5 3.5 9.5 8 14M4 9.5h10a5.5 5.5 0 0 1 0 11h-3"/></svg></button>
     <button class="ic" id="b-redo" aria-label="Redo"><svg class="i" viewBox="0 0 24 24"><path d="m16 5 4.5 4.5L16 14M20 9.5H10a5.5 5.5 0 0 0 0 11h3"/></svg></button>
@@ -158,6 +159,7 @@ dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);padding
 <script src="plan.js"></script>
 <script src="detail.js"></script>
 <script src="world.js"></script>
+<script src="light.js"></script>
 <script src="estimate.js"></script>
 <script src="app.js"></script>
 <script src="yard.js"></script>

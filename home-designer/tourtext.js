@@ -156,7 +156,7 @@ const TOUR = [
     { say: 'Your builds are saved to your account, so the phone and the Xbox both show the same ones.', go: async t => { await t.at(1); } },
   ] },
   { id: 'save', name: 'Saving and settings', what: 'Builds, starting over, 3D quality', put: 'shed', steps: [
-    { say: 'Everything saves by itself. Tap the name at the top to see your builds, change the name, or open another one.', go: async t => { await t.at(.3); await t.tap('#b-name'); } },
+    { say: 'Everything saves by itself. Tap Save to give your build a name, or to keep a copy. Tap the name at the top to see all your builds and open another one.', go: async t => { await t.point('#b-save', .45); await t.tap('#b-name'); } },
     { say: 'Start another gives you an empty lot or an example. Your other builds stay saved.', go: async t => { await t.point('#b-dlg [data-new=""]', 1); } },
     { say: 'To start over, open Sheds and scroll down to Start over on an empty lot. The old build is still in your list.', go: async t => { await t.shut(); await t.tap(TAB('blocks')); await t.point('[data-do=fresh]', 1); } },
     { say: 'Now Settings. 3D quality has Low, Medium and High. High shows the most detail. If it feels slow, choose Medium or Low.', go: async t => { await t.at(.1); await t.tap('#b-set'); await t.point('#set-dlg [data-detail="2"]', .5); await t.point('#set-dlg [data-detail="0"]', 1); } },

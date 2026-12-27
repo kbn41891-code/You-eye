@@ -31,7 +31,7 @@ class Materials {
   get(k) {
     if (this.m[k]) return this.m[k];
     let m;
-    if (k === 'glass') m = new THREE.MeshStandardMaterial({ color: 0x9fc0cc, roughness: .06, metalness: .35, transparent: true, opacity: .62, depthWrite: false, side: THREE.DoubleSide, emissive: 0xffb65c, emissiveIntensity: 0 });
+    if (k === 'glass') m = new THREE.MeshStandardMaterial({ color: 0x8fb0bc, roughness: .04, metalness: .5, envMapIntensity: 1.2, transparent: true, opacity: .52, depthWrite: false, side: THREE.DoubleSide, emissive: 0xffb65c, emissiveIntensity: 0 });
     else if (k === 'water') m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .08, metalness: .25 });
     else if (k === 'pool') m = new THREE.MeshStandardMaterial({ color: 0x2f9cc4, roughness: .07, metalness: .2, transparent: true, opacity: .55, depthWrite: false, side: THREE.DoubleSide });
     else if (k === 'mesh') m = new THREE.MeshLambertMaterial({ color: 0x3a4146, transparent: true, opacity: .2, depthWrite: false, side: THREE.DoubleSide });
