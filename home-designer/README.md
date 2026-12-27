@@ -43,7 +43,7 @@ On Medium and High, the picture sharpens while nothing moves: the view is drawn 
 
 **Tutorial:** 16 sections with a recorded voice, about 11 minutes in all. It works the real app on a practice lot, with nothing saved and nothing looked up, and puts the person's own build back afterwards.
 
-**Narrator:** steps are read out loud with a Claude voice (`tts`), or the device's own where that is not offered, when something goes back together, and in lessons. Back reads the step before again. If there is neither, the steps stay in words.
+**Narrator:** steps are read out loud when something goes back together, and in lessons. Back reads the step before again. There are three voices: Claude's (`tts`), the device's own, and one built into the app (`voice/reader.js`, plainer, loaded only when needed). A voice that does not start is swapped for the next. A browser cannot tell if a voice is silent, so the narrator asks once if it can be heard, and No tries another. Settings has Test the voice and Try another voice.
 
 ## Take apart
 
@@ -97,7 +97,7 @@ Claude, account storage and file saving need the claude.ai artifact runtime. Els
 - Nothing half done is shown. An empty frame stands where the item will go until Claude has checked its own drawing (up to three times). Take apart opens when every part is in and Claude has checked where each one goes and the order.
 - The Yard tab adds porches, patios, pools and landscaping. Pool walls, retaining walls over 4 feet and high decks need an engineer or a permit. Yard items found online go through the same lookup as anything else.
 - A web page cannot start screen mirroring, so only the Android app has a button for it. On an Xbox, open the page in Edge. Edge can move its own pointer with the stick: the page notices and leaves that part to it.
-- Whether Edge on an Xbox plays the narrator's voice has not been tried. The tutorial's voice is recorded, so it does not depend on that.
+- The narrator has not been tried on a real phone or Xbox. The built-in voice plays the same way as the tutorial's recordings.
 - The same build open on two screens stays in step through the account. The newest change wins.
 - Zoom goes down to about 2 inches from an item, and moves toward the fingers.
 - Every lookup has a second pass that adds small things to each piece and part: buttons, screws, vents, seams, names. It takes longer and uses more Claude usage. Items looked up before version 0.19 have an Add finer detail button.
