@@ -20,12 +20,19 @@ const sizeOf = i => i.f === 'cabinets' ? [i.l || 4, FIT[i.f][2]] : fitSize(i).sl
 /* The space a fixture needs. More than one entry means any one of them will do */
 function needs(i) { const [w, d] = sizeOf(i), [s, f] = NEED[i.f], R = (a, c) => spin(i.x, i.z, i.r, a, -d / 2, c, d / 2 + f); return i.f === 'tub' ? [R(-w / 2, -w / 2 + 2.2), R(w / 2 - 2.2, w / 2)] : i.f === 'bed' ? [R(-w / 2 - s, w / 2 + s), R(-w / 2, w / 2 + 2), R(-w / 2 - 2, w / 2)] : [R(-w / 2 - s, w / 2 + s)]; }
 const bodyOf = i => { const [w, d] = sizeOf(i); return spin(i.x, i.z, i.r, -w / 2, -d / 2, w / 2, d / 2); };
+/* Walls that stand at an angle, as small squares, with the floor cut off behind a corner wall. And the floor their doors need */
+const angled = (b, y) => b.pieces.filter(q => q.k === 'wall' && q.r % 90 !== 0 && q.y < y + 1 && topOf(q) > y + 2);
+function slants(b, y) {
+  const out = []; for (const q of angled(b, y)) { const a = q.r * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), n = Math.max(1, Math.ceil(q.l / .4)); for (let i = 0; i < n; i++) { const u = (i + .5) / n * q.l - q.l / 2, x = q.x + u * c, z = q.z - u * s; out.push([x - .22, z - .22, x + .22, z + .22]); }
+    if (q.cc) { const { cx, cz, sx, sz, n } = q.cc, k = Math.max(2, Math.ceil(n / .4)); for (let i = 0; i < k; i++) { const x0 = cx + sx * n * i / k, x1 = cx + sx * n * (i + 1) / k, z1 = cz + sz * n * (1 - i / k); out.push([Math.min(x0, x1), Math.min(cz, z1), Math.max(x0, x1), Math.max(cz, z1)]); } } } return out;
+}
+const slantDoors = (b, y) => angled(b, y).flatMap(q => q.op.filter(o => ['door', 'open', 'barn'].includes(o.t)).flatMap(o => { const a = q.r * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), h = o.w / 2 * .75, at = []; for (const d of [-1.7, -.6, .6, 1.7]) for (const u of o.w > 4 ? [-o.w / 4, 0, o.w / 4] : [0]) { const v = o.x + u, x = q.x + v * c + d * s, z = q.z - v * s + d * c; at.push([x - h, z - h, x + h, z + h]); } return at; }));
 /* Floor that must stay open at each doorway */
-const doorways = (b, y) => wallsAt(b, y).flatMap(q => q.op.filter(o => ['door', 'open', 'barn'].includes(o.t)).map(o => spin(q.x, q.z, q.r, o.x - o.w / 2, -2.5, o.x + o.w / 2, 2.5)));
+const doorways = (b, y) => [...slantDoors(b, y), ...wallsAt(b, y).flatMap(q => q.op.filter(o => ['door', 'open', 'barn'].includes(o.t)).map(o => spin(q.x, q.z, q.r, o.x - o.w / 2, -2.5, o.x + o.w / 2, 2.5)))];
 const fitsAt = (b, y) => b.pieces.filter(p => p.k === 'fit' && NEED[p.f] && p.r % 90 === 0 && Math.abs(baseY(p) - y) < .3);
 /* Fixtures nobody could use as they stand */
 function crowded(b) {
-  return b.pieces.filter(p => p.k === 'fit' && NEED[p.f] && p.r % 90 === 0).filter(p => { const y = baseY(p), me = bodyOf(p), solid = [...wallsAt(b, y).map(rectOf), ...fitsAt(b, y).filter(q => q !== p).map(bodyOf)]; return solid.some(r => hits(me, r, .06)) || doorways(b, y).some(r => hits(me, r, .06)) || needs(p).every(n => solid.some(r => hits(n, r, .06))); });
+  return b.pieces.filter(p => p.k === 'fit' && NEED[p.f] && p.r % 90 === 0).filter(p => { const y = baseY(p), me = bodyOf(p), solid = [...wallsAt(b, y).map(rectOf), ...slants(b, y), ...fitsAt(b, y).filter(q => q !== p).map(bodyOf)]; return solid.some(r => hits(me, r, .06)) || doorways(b, y).some(r => hits(me, r, .06)) || needs(p).every(n => solid.some(r => hits(n, r, .06))); });
 }
 const edgesOf = p => [p.x - p.l / 2, p.z - p.w / 2, p.x + p.l / 2, p.z + p.w / 2]; // left, back, right, front
 const setEdges = (p, e) => { p.l = e[2] - e[0]; p.w = e[3] - e[1]; p.x = (e[0] + e[2]) / 2; p.z = (e[1] + e[3]) / 2; };
@@ -37,7 +44,7 @@ function sideWalls(b, m, i, tol = .3) { const e = edgesOf(m), x = i % 2 === 1, l
 function inner(b, m) { const e = edgesOf(m); return e.map((v, i) => sideWalls(b, m, i, .7).reduce((a, q) => { const s = span2(q); return i < 2 ? Math.max(a, s.c + s.h) : Math.min(a, s.c - s.h); }, v)); }
 /* Find a place for every fixture with its clear space. Returns [{f,x,z,r}] or null */
 function solve(b, m, items, cap = 2500) {
-  const R = inner(b, m), doors = doorways(b, m.y).filter(d => hits(d, R)), backs = wallsAt(b, m.y).map(rectOf), solid = backs.filter(r => hits(r, R)), out = []; let tries = 0; const B = [];
+  const R = inner(b, m), doors = doorways(b, m.y).filter(d => hits(d, R)), backs = wallsAt(b, m.y).map(rectOf), solid = [...backs, ...slants(b, m.y)].filter(r => hits(r, R)), out = []; let tries = 0; const B = [];
   const go = n => {
     if (n === items.length) return true; const it = items[n], [w, d] = sizeOf(it), cs = [];
     for (const [r, L] of [[0, R[2] - R[0]], [90, R[3] - R[1]], [270, R[3] - R[1]], [180, R[2] - R[0]]]) for (let u = w / 2; u <= L - w / 2 + .001; u = u >= L - w / 2 - .001 ? 1e9 : Math.min(u + .25, L - w / 2)) {
@@ -71,7 +78,7 @@ function shiftEdge(b, x, e0, lo, hi, y, d) {
   for (const r of rooms) { const size = x ? r.m.w : r.m.l; d = r.i > 1 ? Math.max(d, 2.5 - size) : Math.min(d, size - 2.5); } for (const n of ends) d = n.g > 0 ? Math.max(d, .5 - n.len) : Math.min(d, n.len - .5); if (Math.abs(d) < 1e-6) return 0;
   for (const q of on) q[x ? 'z' : 'x'] += d; for (const { q, g } of ends) endMove(q, x ? 'z' : 'x', g, d * g);
   for (const r of rooms) { const e = r.e.slice(); e[r.i] += d; for (const p of r.fits) { const k = bodyOf(p); if (Math.abs((r.i === 0 ? k[0] : r.i === 1 ? k[1] : r.i === 2 ? k[2] : k[3]) - e0) < .5) p[x ? 'z' : 'x'] += d; } setEdges(r.m, e); r.m.l = Math.max(r.m.l, .5); }
-  for (const r of rooms) if (r.fits.length) { const c = crowded(b); if (r.fits.some(p => c.includes(p))) setOut(b, r.m, r.fits); } return d;
+  fixCorners(b); for (const r of rooms) if (r.fits.length) { const c = crowded(b); if (r.fits.some(p => c.includes(p))) setOut(b, r.m, r.fits); } return d;
 }
 /* Push one end of a wall out by dd; the other end and its openings stay put */
 function endMove(q, wx, g, dd) { q.l += dd; q[wx] += dd / 2 * g; const a = q.r * Math.PI / 180, dir = Math.sign((wx === 'x' ? Math.cos(a) : -Math.sin(a)) * g); for (const o of q.op) o.x -= dd / 2 * dir; }
@@ -113,4 +120,48 @@ function roomSpot(b, use, y) {
   const S = { bath: [8.5, 5.7], half: [6, 5], bed: [11, 11], kitchen: [12, 9], living: [13, 11], laundry: [8.5, 6], gun: [10, 8], panic: [10, 9], other: [10, 10] }[use], bs = b.pieces.filter(q => (q.k === 'slab' || q.k === 'floor') && Math.abs(topOf(q) - y) < .3).sort((p, q) => q.l * q.w - p.l * p.w); if (!bs.length) return null; const busy = [...b.pieces.filter(q => q.k === 'room' && Math.abs(q.y - y) < .3).map(edgesOf), ...wallsAt(b, y).filter(isInner).map(rectOf)];
   for (const k of [1, .85, .7]) for (const B of bs.map(area2)) for (const [l, w] of [[S[0] * k, S[1] * k], [S[1] * k, S[0] * k]]) { const L = B.x1 - B.x0, W = B.z1 - B.z0; if (l > L || w > W) continue; const xs = [B.x0, B.x1 - l], zs = [B.z0, B.z1 - w]; for (let x = B.x0 + 1; x < B.x1 - l; x++) xs.push(x); for (let z = B.z0 + 1; z < B.z1 - w; z++) zs.push(z); for (const z of zs) for (const x of xs) if (!busy.some(r => hits(r, [x, z, x + l, z + w], .35))) return { x: x + l / 2, z: z + w / 2, l, w }; } return null;
 }
-if (typeof module !== 'undefined') module.exports = { outfit, roomSpot, ROOMS, crowded, addRoom, moveSide, makeRoom, fixLayout, setOut, fitsIn, inner, doorsOf, shiftEdge, roomOf, edgesOf, isInner, sideOut };
+/* ---------- cutting a corner off ----------
+   A corner wall runs slantwise between two walls that met at a corner. It remembers both (cc: their ids, the old corner, which way each one runs, how much was cut),
+   so it stays joined when either of them moves */
+const nearC = (s, v) => Math.abs(s.lo - v) < .8 ? 1 : Math.abs(s.hi - v) < .8 ? -1 : 0;
+/* The corners at the ends of a wall: { a, b, cx, cz, sx, sz, name } or { why } */
+function cornersOf(b, p) {
+  if (p.k !== 'wall' || p.pony || p.r % 90) return []; const s = span2(p), ws = wallsAt(b, p.y).filter(q => q.k === 'wall' && !q.pony && q !== p && Math.abs(q.y - p.y) < .3), out = [];
+  for (const g of [1, -1]) { const end = g > 0 ? s.lo : s.hi, q = ws.find(q => { const t = span2(q); return t.x !== s.x && Math.abs(t.c - end) < .8 && t.lo < s.c + .8 && t.hi > s.c - .8; }); if (!q) continue; const t = span2(q), d = nearC(t, s.c), C = s.x ? [t.c, s.c] : [s.c, t.c], S = s.x ? [g, d] : [d, g], name = s.x ? (g > 0 ? 'left' : 'right') : g > 0 ? 'back' : 'front', third = ws.some(w => w !== q && hits(rectOf(w), [C[0] - .5, C[1] - .5, C[0] + .5, C[1] + .5]));
+    out.push(!d ? { name, why: 'through' } : third ? { name, why: 'third' } : isInner(p) !== isInner(q) ? { name, why: 'through' } : { name, a: s.x ? p.id : q.id, b: s.x ? q.id : p.id, cx: C[0], cz: C[1], sx: S[0], sz: S[1] }); }
+  return out;
+}
+/* The corners of a room that can be cut */
+function roomCorners(b, m) { const e = edgesOf(m), out = []; for (const i of [1, 3]) for (const q of sideWalls(b, m, i, .7)) for (const c of cornersOf(b, q)) if (!c.why) { const l = Math.abs(c.cx - e[0]) < .8 && c.sx > 0, r1 = Math.abs(c.cx - e[2]) < .8 && c.sx < 0; if ((l || r1) && Math.abs(c.cz - e[i]) < .8 && c.sz === (i === 1 ? 1 : -1)) out.push({ ...c, name: (i === 1 ? 'Back' : 'Front') + (l ? ' left' : ' right'), out: !isInner(q) }); } return out.sort((p, q) => p.out - q.out); }
+/* Put one end of a wall at v without moving what is in it. dir: which way the wall runs from that end */
+function setEnd(q, dir, v) { const s = span2(q), d = dir > 0 ? s.lo - v : v - s.hi; if (Math.abs(d) > 1e-6) endMove(q, s.x ? 'x' : 'z', -dir, d); }
+const slantAt = (c, n) => ({ x: c.cx + c.sx * n / 2, z: c.cz + c.sz * n / 2, r: (Math.atan2(-c.sx, -c.sz) * 180 / Math.PI + 360) % 360, l: n * Math.SQRT2 });
+/* Cut a corner off and put a wall across it, with a door unless door is false. Returns { wall } or { why } */
+function cutCorner(b, c, o = {}) {
+  const was = JSON.stringify(b.pieces), n0 = crowded(b).length; let first = null; for (const n of o.n ? [o.n] : [3, 2.75, 2.5, 2.25]) { b.pieces = JSON.parse(was); const g = cutAt1(b, c, { ...o, n }); if (!g.wall) return first || (b.pieces = JSON.parse(was), g); g.tight = crowded(b).length > n0; if (!g.tight) return g; first ||= { ...g, pieces: b.pieces }; }
+  b.pieces = first.pieces; return first;
+}
+function cutAt1(b, c, { door = true, n: want = 3 } = {}) {
+  const A = b.pieces.find(q => q.id === c.a), B = b.pieces.find(q => q.id === c.b), ends = [[A, c.sx, c.cx], [B, c.sz, c.cz]]; if (!A || !B) return { why: 'gone' }; let n = Math.min(want, ...ends.map(([q]) => q.l - 1)), moved = null; const less = door ? 2 : 1;
+  for (const [q, dir, at] of ends) { const s = span2(q), a = q.r * Math.PI / 180, k = s.x ? Math.cos(a) : -Math.sin(a), mid = s.x ? q.x : q.z; for (const o of q.op.slice().sort((o, r) => Math.abs(mid + o.x * k - at) - Math.abs(mid + r.x * k - at))) { const free = Math.abs(mid + o.x * k - at) - frameHole(o).w / 2 - .4; if (free >= n) continue; if (door && !moved && (o.t === 'door' || o.t === 'open') && o.w < 4) { moved = { q, o }; continue; } n = Math.min(n, free); } }
+  if (n < less) return { why: 'small' }; n = Math.floor(n * 4) / 4; if (moved) moved.q.op = moved.q.op.filter(o => o !== moved.o); const { op, id, cc, ...mk } = JSON.parse(JSON.stringify(A)), w = { ...mk, id: uid(), op: [], ...slantAt(c, n), cc: { a: c.a, b: c.b, cx: c.cx, cz: c.cz, sx: c.sx, sz: c.sz, n } }; for (const [q, dir, at] of ends) setEnd(q, dir, at + dir * n); b.pieces.push(w);
+  if (door) { const room = w.l - .75, kd = isInner(w) ? 'panel' : 'front', o = moved ? { ...moved.o, x: 0 } : { id: uid(), t: 'door', x: 0, w: 0, h: 0, sill: 0, kd }; if (!moved) { const [dw, dh] = OPENKINDS[kd][5].map(s => holeFor(kd, s)).find(s => s[0] <= room) || [Math.max(1.8, room), 82.5 / 12]; o.w = dw; o.h = Math.min(dh, w.h - .4); } else o.w = Math.min(o.w, room); w.op.push(o); }
+  for (const m of b.pieces.filter(m => m.k === 'room' && Math.abs(m.y - w.y) < .3 && within(m, w.x, w.z))) { const bad = crowded(b), f = fitsIn(b, m); if (f.some(q => bad.includes(q))) setOut(b, m, f); } return { wall: w };
+}
+/* Take a corner wall out and bring the two walls back together */
+function uncut(b, w) { const c = w.cc, A = b.pieces.find(q => q.id === c?.a), B = b.pieces.find(q => q.id === c?.b); b.pieces = b.pieces.filter(q => q !== w); if (!A || !B || A.r % 90 || B.r % 90) return; const h = span2(B).h, k = span2(A).h; setEnd(A, c.sx, c.cx - c.sx * h); setEnd(B, c.sz, c.cz + c.sz * k); }
+/* Keep corner walls joined after anything moves */
+function fixCorners(b) {
+  for (const w of b.pieces) if (w.cc) {
+    const c = w.cc, A = b.pieces.find(q => q.id === c.a), B = b.pieces.find(q => q.id === c.b), was = slantAt(c, c.n); if (!A || !B || A.r % 90 || B.r % 90 || !span2(A).x || span2(B).x || Math.abs(A.y - B.y) > .3 || Math.abs(((w.r - was.r + 540) % 360) - 180) > .5) { delete w.cc; continue; }
+    const cx = span2(B).c, cz = span2(A).c, dx = cx - c.cx, dz = cz - c.cz; let n = c.n; if (Math.abs(dx) + Math.abs(dz) > .001) { const same = Math.hypot(w.x - was.x - dx, w.z - was.z - dz) < .02; if (!same && Math.hypot(w.x - was.x, w.z - was.z) > .02) { delete w.cc; continue; } c.cx = cx; c.cz = cz; }
+    else if (Math.abs(w.l - was.l) > .01) n = w.l / Math.SQRT2; else n = Math.round((c.sx * (w.x - cx) + c.sz * (w.z - cz)) * 4) / 4;
+    const s = [[A, c.sx, cx], [B, c.sz, cz]], most = Math.min(...s.map(([q, d, v]) => { const t = span2(q), far = d > 0 ? t.hi - v : v - t.lo, a = q.r * Math.PI / 180, k = t.x ? Math.cos(a) : -Math.sin(a), mid = t.x ? q.x : q.z; return Math.min(far - .6, ...q.op.map(o => Math.abs(mid + o.x * k - v) - o.w / 2 - .3)); })), least = Math.max(1, ...w.op.map(o => (o.w + .75) / Math.SQRT2)); if (most < .5) { delete w.cc; continue; }
+    c.n = n = clamp(n, Math.min(least, most), most); Object.assign(w, slantAt(c, n)); for (const [q, d, v] of s) setEnd(q, d, v + d * n); for (const o of w.op) { const lim = Math.max(0, w.l / 2 - o.w / 2 - .3); o.x = clamp(o.x, -lim, lim); }
+  }
+}
+globalThis.keepCorners = fixCorners;
+/* Turn a wall. When one end touches another wall it swings on that end, like a door */
+function turnWall(b, p, r, pivot = 0) { const a = p.r * Math.PI / 180, x = p.x + pivot * p.l / 2 * Math.cos(a), z = p.z - pivot * p.l / 2 * Math.sin(a), n = ((Math.round(r * 10) / 10 % 360) + 360) % 360, c = n * Math.PI / 180; p.r = n; if (pivot) { p.x = x - pivot * p.l / 2 * Math.cos(c); p.z = z + pivot * p.l / 2 * Math.sin(c); } }
+const endTouches = (b, p, side) => { const a = p.r * Math.PI / 180, x = p.x + side * p.l / 2 * Math.cos(a), z = p.z - side * p.l / 2 * Math.sin(a); return b.pieces.some(q => { if (q === p || q.k !== 'wall' && q.k !== 'cwall' || Math.abs(q.y - p.y) > .5) return false; const t = q.r * Math.PI / 180, dx = x - q.x, dz = z - q.z, u = dx * Math.cos(t) - dz * Math.sin(t), v = dx * Math.sin(t) + dz * Math.cos(t); return Math.abs(u) < q.l / 2 + .5 && Math.abs(v) < .6; }); };
+if (typeof module !== 'undefined') module.exports = { cornersOf, roomCorners, cutCorner, uncut, fixCorners, turnWall, endTouches, slants, wallsAt, span2, outfit, roomSpot, ROOMS, crowded, addRoom, moveSide, makeRoom, fixLayout, setOut, fitsIn, inner, doorsOf, shiftEdge, roomOf, edgesOf, isInner, sideOut };

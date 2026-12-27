@@ -9,6 +9,8 @@ A phone app for building a house from the ground up in 3D while it counts every 
 
 **Ask** takes written instructions. Claude turns them into steps, and the app plays them one at a time with the reason for each and the button to press to do it yourself. Any piece can be moved or stretched between steps, and the remaining steps adapt. Five built-in lessons (12 × 24 house, shed, small house, basement, in-ground house) work without Claude.
 
+**Highlight** marks pieces, doors, windows, rooms or whole buildings by tapping or circling them, then takes an instruction about them. Claude gets the marked pieces and a picture of the view, and its changes are made at once as one undo step.
+
 **Sheds** (the tab that opens first) places a finished shed, studio, garage or cabin as one piece, or rebuilds one from a photo with Claude's help. A building can be dragged, stretched, turned, recoloured and copied to any side with the green + buttons, rotated a quarter turn alone or as a joined house, set to a common size, or copied into a row, L, T, U or square with doorways already open. Buildings snap together, and one button opens a doorway through both walls. Tapping a building selects all of it; tapping again selects one part.
 
 **Shopping** (tap any fitting or buy list item): opens the store's site in a new tab, reads a screenshot of the product with Claude, and uses its price, size and color. Prices carry the store, link and date. Stores cannot be read automatically from the page. **For a client** (Cost tab) adds labor lines and a contractor fee and saves a stand-alone estimate file with a 3D picture.
@@ -28,7 +30,8 @@ Tests: `node android/grab.test.cjs`. The features that ask Claude are left out o
 | `yard.js` | Porches, decks, patios, pools, fences, retaining walls, plants and outdoor furniture: their boards, drawings, prices and building order |
 | `tv.js` | TV and controller: game pad control with its own pointer and keyboard, big letters, one screen following another through the account, and the phone's cast menu in the Android app |
 | `lumber.js` | Pieces, the boards inside each piece, board cutting, prices, checks for unsupported pieces |
-| `rooms.js` | Rooms, clear space around fixtures, automatic layout, moving shared walls |
+| `openings.js` | Kinds of windows, doors and garage doors: how each looks, common sizes, planning prices, header table, safety glass and escape checks |
+| `rooms.js` | Rooms, clear space around fixtures, automatic layout, moving shared walls, turning walls, slanted walls that cut a corner off |
 | `blocks.js` | Whole buildings: ready-made list, placing, copying, turning, joining |
 | `shop.js` | Store links, checking what was read from a screenshot, the client estimate |
 | `explode.js` | Take apart: the house's own parts, and any product. Nothing about products is stored in the app: Claude looks up the plan of one, then every part of each section, and the result is kept with the build that uses it. `explode.test.cjs` checks looked-up answers |
@@ -38,11 +41,11 @@ Tests: `node android/grab.test.cjs`. The features that ask Claude are left out o
 | `estimate.js` | Whole-home quantities, prices, timeline, calculators |
 | `app.js` | Design screen |
 
-Tests: `node lumber.test.cjs`, `node rooms.test.cjs`, `node blocks.test.cjs`, `node shop.test.cjs`, `node yard.test.cjs`, `node tv.test.cjs`, `node explode.test.cjs`, `node names.test.cjs` and `node test.cjs`.
+Tests: `node lumber.test.cjs`, `node openings.test.cjs`, `node rooms.test.cjs`, `node corners.test.cjs`, `node blocks.test.cjs`, `node shop.test.cjs`, `node yard.test.cjs`, `node tv.test.cjs`, `node explode.test.cjs`, `node names.test.cjs` and `node test.cjs`.
 
 ## Limits
 
-Prices are round US planning figures, not quotes. The app counts boards; it does not check strength or building code. Joists, beams, headers and foundations need span tables or an engineer. Joined buildings need flashing between roofs and one foundation that carries them all. Basement walls and earth-covered roofs need an engineer. Room layouts follow common clearances, not your local code. Floor frames do not yet leave a hole for stairs.
+Prices are round US planning figures, not quotes. The app counts boards; it does not check strength or building code. Joists, beams and foundations need span tables or an engineer. Headers over windows and doors in stud walls are picked from the 2018 IRC tables (R602.7) for common No. 2 lumber, by width, roof, floors above and snow; that is a starting point for the building department to check, and openings past the tables need an engineered beam. Joined buildings need flashing between roofs and one foundation that carries them all. Basement walls and earth-covered roofs need an engineer. Room layouts follow common clearances, not your local code. Floor frames do not yet leave a hole for stairs.
 
 Claude, account storage and file saving need the claude.ai artifact runtime. Elsewhere, builds are kept in the browser and Ask offers only the lessons.
 - Looked-up items use simple shapes placed by Claude from the published parts list and what is known about the item. They are not the maker's CAD. Each part says whether it was on a published list.

@@ -1,0 +1,31 @@
+// node openings.test.cjs: windows, doors, header sizes and the framing round them
+const L = require('./lumber.js'), O = require('./openings.js'), assert = require('assert'), near = (a, b, t = .01, m = '') => assert(Math.abs(a - b) <= t, `${m} ${a} is not ${b}`);
+const house = (w = 24, o = {}) => { const b = L.EMPTY(); b.pieces.push(L.newPiece(b, 'slab', { x: 0, z: 0 }, { l: 32, w })); b.pieces.push(...L.wallsAround(b, b.pieces[0], o)); b.pieces.push(L.newPiece(b, 'gable')); return b; }, ws = b => b.pieces.filter(p => p.k === 'wall');
+{ // the table: 2018 IRC R602.7(1), roof only, 30 lb snow, 24 ft wide. 2-2x6 4'7", 2-2x8 5'9", 2-2x10 6'10" with 2 jacks
+  const need = { row: 0, W: 24 }, pick = (w, gap = .95, site) => O.pickHeader(w, need, gap, '2x6', site); assert.deepEqual([pick(4.5).s, pick(4.5).n, pick(4.5).j], ['2x6', 2, 1]); assert.deepEqual([pick(6.8, .8).s, pick(6.8, .8).j], ['2x10', 2]);
+  assert.equal(pick(5.5, .7).s, '2x8'); assert.notEqual(pick(5.5, .95).s, '2x8', 'short studs on top cut a 2x8 down to 70%'); assert.equal(pick(4.5, .95, { snow: 50 }).s !== '2x6', true, 'more snow needs more'); assert.equal(pick(16, 1.7).eng, 'span'); assert.equal(pick(7, 1.7, { wind: true }).k, 2);
+  near(O.pickHeader(3, { row: 0, W: 18 }, .6, '2x4').max, (72 + 55) / 2 / 12, .09, 'widths in between are worked out'); for (const T of [...O.HEADERS, ...O.INHEADERS]) for (const k in T) { const r = T[k]; assert(r.every(v => v > 0)); for (let i = 0; i < r.length; i += 6) assert(r[i] > r[i + 2] && r[i + 2] > r[i + 4], k); }
+  for (let w = 1; w < 12; w += .25) for (const stud of ['2x4', '2x6', '2x8']) for (const row of [0, 1, 2, 3, 4, 'in0', 'in1', null]) { const f = O.pickHeader(w, { row, W: 30 }, .92, stud); assert(f.s && f.n >= 1 && f.j >= 1 && f.k >= 1); assert(f.n * L.thick(f.s) <= L.wide(stud) + .001, 'too thick for the wall'); }
+}
+{ // front and back walls hold the roof, the ends do not; an inside wall under the middle does
+  const b = house(), [f, k, r, l] = ws(b); assert.equal(L.wallLoad(b, f).row, 0); near(L.wallLoad(b, f).W, 24); assert.equal(L.wallLoad(b, r).row, null); const n = L.addOpening(f, 'window', 'slider'), e = L.addOpening(r, 'window', 'double'); L.sizeHeaders(b); assert(!n.fr.flat && n.fr.n === 2); assert.equal(e.fr.flat, 1); assert.match(L.headerSay(b, f, n), /holds the roof/); assert.match(L.headerSay(b, r, e), /does not hold/);
+  const up = L.newPiece(b, 'floor', {}, { y: L.topOf(f), l: 32, w: 24 }); b.pieces.push(up); assert.equal(L.wallLoad(b, f).row, 2); b.pieces.at(-2).y += 9; assert.equal(L.wallLoad(b, f).row, 2);
+}
+{ // boards: jacks, kings and header boards come out as sized, nothing crosses the hole, every kind
+  for (const kd in O.OPENKINDS) { const t = O.OPENKINDS[kd][0], b = house(24, { h: 10 }), w = ws(b)[0], o = L.addOpening(w, t, kd); assert(o, kd); L.sizeHeaders(b); const { m, q } = L.parts(w), H = O.frameHole(o), T = L.thick(w.s), f = o.fr, tall = m.filter(x => x.d[1] === x.l && Math.abs(x.l - (w.h - 3 * T)) < .001 && Math.abs(Math.abs(x.c[0] - H.x) - H.w / 2) < (f.j + f.k) * T), jack = m.filter(x => x.d[1] === x.l && Math.abs(x.l - (o.sill + o.h - T)) < .001);
+    assert.equal(tall.length, 2 * f.k, kd + ' kings'); assert.equal(jack.length, 2 * f.j, kd + ' jacks'); assert.equal(m.filter(x => x.s === f.s && Math.abs(x.l - (H.w + 2 * f.j * T)) < .001 && x.c[1] > o.sill + o.h).length, f.n, kd + ' header');
+    for (const x of m) assert(!(x.c[0] - x.d[0] / 2 < H.x + H.w / 2 - .01 && x.c[0] + x.d[0] / 2 > H.x - H.w / 2 + .01 && x.c[1] - x.d[1] / 2 < o.sill + o.h - .01 && x.c[1] + x.d[1] / 2 > o.sill + .01), kd + ': a board crosses the hole'); assert(q['k_' + kd] > 0, kd + ' is counted'); const line = L.bill(b).lines.find(l => l.k === 'k_' + kd); assert(line.total > 50 && line.total < 9000, kd + ' costs ' + line.total);
+    const c = JSON.stringify(L.cleanBuild(JSON.parse(JSON.stringify(b)))); assert.equal(JSON.stringify(L.cleanBuild(JSON.parse(c))), c); assert.equal(JSON.parse(c).pieces.find(p => p.op?.length).op[0].kd, kd); }
+}
+{ // a real product replaces the planning price; standard labor stays
+  const b = house(), w = ws(b)[0], o = L.addOpening(w, 'window', 'double'), a = L.bill(b); o.pr = { name: 'Window', store: 'Store', url: 'https://example.com/w', date: '', price: 249, w: 36, h: 60 }; const r = L.bill(b), l = r.lines.find(l => l.op); assert.equal(l.mat, 249); assert.equal(l.qty, 1); assert(!r.lines.some(l => l.k === 'k_double' && !l.op)); near(r.M - 249, a.M - a.lines.find(l => l.k === 'k_double').M); assert.equal(L.cleanBuild(JSON.parse(JSON.stringify(b))).pieces.find(p => p.op?.length).op[0].pr.price, 249);
+}
+{ // builds saved before this keep their own framing, and a header that is too small is pointed out
+  const b = house(), w = ws(b)[0], o = L.addOpening(w, 'window'); o.w = 8; const j = JSON.parse(JSON.stringify(b)); j.pieces.forEach(p => { delete p.ah; (p.op || []).forEach(o => delete o.fr); }); const c = L.cleanBuild(j), q = c.pieces.find(p => p.op?.length); assert.equal(q.ah, false); assert.equal(q.op[0].fr, undefined); assert(L.bill(c).warn.some(t => /too small/.test(t))); q.ah = true; assert(!L.bill(c).warn.some(t => /too small/.test(t)));
+}
+{ // climbing out, and safety glass
+  const W = (kd, w, h, sill = 1.5) => O.canEscape({ t: 'window', kd, w: (w + .5) / 12, h: (h + .5) / 12, sill }, 9); assert(!W('double', 36, 48)); assert(W('double', 36, 72)); assert(W('egress', 36, 48)); assert(!W('picture', 60, 60)); assert(!W('egress', 36, 48, 4)); assert(!W('slider', 36, 36)); assert(W('slider', 60, 48));
+  const p = { y: 0, op: [{ t: 'door', x: 0, w: 3 }] }, o = { t: 'window', kd: 'picture', x: 3.5, w: 2, h: 3, sill: 2 }; assert.match(O.glassNotes(p, o)[0], /door/); o.x = 9; assert.equal(O.glassNotes(p, o).length, 0); Object.assign(o, { w: 5, h: 6, sill: 1 }); assert.match(O.glassNotes(p, o)[0], /big/); Object.assign(o, { kd: 'double', w: 2, h: 3 }); assert.match(O.glassNotes({ ...p, y: 10 }, o)[0], /child/);
+  const b = house(), m = { id: 'm', k: 'room', use: 'bed', x: -10, z: 6, y: L.topOf(b.pieces[0]), r: 0, l: 11, w: 11 }; b.pieces.push(m); assert.equal(L.trapped(b).length, 1); const w = ws(b)[0]; w.op.push({ id: 'e', t: 'window', kd: 'egress', x: -10, w: 3.04, h: 4.04, sill: 2.8 }); assert.equal(L.trapped(b).length, 0);
+}
+console.log('openings ok', Object.keys(O.OPENKINDS).length);
