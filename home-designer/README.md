@@ -19,6 +19,8 @@ A phone app for building a house from the ground up in 3D while it counts every 
 
 **Picking things inside:** with the roof off, a tap picks the item, wall or room under your finger, and an item can be dragged straight away. The building itself only moves from the Sheds tab.
 
+**Frame**, tapped a second time, makes the walls see-through. Taps, drags and zooming go past them to whatever is behind, even with the roof on. Tap it again, tap Covered, or open the Walls tab to bring them back.
+
 **Roof off** hides the roof on any tab so walls and items inside are easy to reach. The Walls tab turns it on, the Roof tab turns it off, and nothing is deleted.
 
 **Rotate** and **Delete** show on the picture for whatever is selected. Rotate turns pieces, fixtures and whole buildings 45° a tap. In a room it turns the fixtures, a window goes on its side, and a door swaps its hinges. A tilted building is straightened while it is changed and then set back, so resizing, rooms and joining work at any angle.
