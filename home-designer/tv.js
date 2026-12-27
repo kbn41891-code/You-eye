@@ -7,7 +7,7 @@ function nextSpot(from, spots, dir) { const [dx, dy] = dir; let best = null, low
 /* What one screen tells another, checked before use */
 function cleanView(v) {
   if (!v || typeof v !== 'object' || v.kind !== 'live' || typeof v.from !== 'string' || !v.on || typeof v.build !== 'string' || !v.cam || typeof v.cam !== 'object') return null; const n = (q, a, z) => typeof q === 'number' && Number.isFinite(q) ? Math.min(z, Math.max(a, q)) : null, c = { th: n(v.cam.th, -1e4, 1e4), ph: n(v.cam.ph, .01, 1.53), r: n(v.cam.r, .2, 280), x: n(v.cam.x, -300, 300), y: n(v.cam.y, -20, 60), z: n(v.cam.z, -300, 300) }, s = q => typeof q === 'string' && q.length < 60 ? q : null; if (Object.values(c).includes(null)) return null;
-  return { from: v.from, build: v.build, cam: c, sel: s(v.sel), opSel: s(v.opSel), grp: s(v.grp), layer: v.layer === 'frame' ? 'frame' : 'covered', tab: s(v.tab), ap: n(v.ap, 0, 1) };
+  return { from: v.from, build: v.build, cam: c, sel: s(v.sel), opSel: s(v.opSel), grp: s(v.grp), layer: v.layer === 'frame' ? 'frame' : 'covered', lid: v.lid === true, tab: s(v.tab), ap: n(v.ap, 0, 1) };
 }
 if (typeof module !== 'undefined') module.exports = { PADKEYS, stickOf, nextSpot, cleanView };
 if (typeof document !== 'undefined') (() => {
