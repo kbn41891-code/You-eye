@@ -35,21 +35,15 @@ class Materials {
     else if (k === 'water') m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .08, metalness: .25 });
     else if (k === 'pool') m = new THREE.MeshStandardMaterial({ color: 0x2f9cc4, roughness: .07, metalness: .2, transparent: true, opacity: .55, depthWrite: false, side: THREE.DoubleSide });
     else if (k === 'mesh') m = new THREE.MeshLambertMaterial({ color: 0x3a4146, transparent: true, opacity: .2, depthWrite: false, side: THREE.DoubleSide });
-    else if (k === 'gloss') m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .25, metalness: .3 });
-    else {
-      m = new THREE.MeshLambertMaterial({ vertexColors: true });
-      if (PAINTERS[k]) {
-        const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 256, 256); PAINTERS[k](g, rng(k.length * 977 + k.charCodeAt(0)));
-        const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; t.encoding = THREE.sRGBEncoding; m.map = t;
-      }
-    }
+    else if (k === 'lens') m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .05, metalness: .1, transparent: true, opacity: .42, depthWrite: false, side: THREE.DoubleSide });
+    else m = surface(k);
     return this.m[k] = m;
   }
 }
 
 /* ---------- collects boxes, quads and round shapes, then merges them ---------- */
 class Kit {
-  constructor() { this.m = {}; }
+  constructor(fine = 0) { this.m = {}; this.fine = fine; } // fine: 0 plain, 1 rounded edges, 2 every small thing
   buf(k) { return this.m[k] || (this.m[k] = { p: [], n: [], c: [], u: [], i: [] }); }
   quad(k, col, a, b, c, d, hint, uv) { // corners in order; hint = roughly which way it faces
     const o = this.buf(k), n = V().subVectors(b, a).cross(V().subVectors(d, a)); if (n.lengthSq() < 1e-9) n.crossVectors(V().subVectors(c, b), V().subVectors(d, b));
@@ -58,8 +52,12 @@ class Kit {
     [a, b, c, d].forEach((v, i) => { o.p.push(v.x, v.y, v.z); o.n.push(n.x, n.y, n.z); o.c.push(cl.r, cl.g, cl.b); if (uv) o.u.push(uv[i][0] / TILE, uv[i][1] / TILE); else if (ay > ax && ay > az) o.u.push(v.x / TILE, v.z / TILE); else if (ax > az) o.u.push(v.z / TILE, v.y / TILE); else o.u.push(v.x / TILE, v.y / TILE); });
     o.i.push(...(flip ? [s, s + 2, s + 1, s, s + 3, s + 2] : [s, s + 1, s + 2, s, s + 2, s + 3]));
   }
+  /* a box a by b by c placed by a matrix, edges eased */
+  block(k, col, a, b, c, M, r) { if (Math.min(a, b, c) < 1e-5) return; roundBox(this.buf(k), k.split('|')[1], col, 0, 0, 0, a / 2, b / 2, c / 2, r ?? this.ease(k, a, b, c), null, M); }
+  /* sheets that meet edge to edge stay square, so no groove shows where they join */
+  ease(k, a, b, c) { return !this.fine || /^([scrie]|glass|ground)\|/.test(k) ? 0 : k[0] === 'w' ? Math.min(.011, Math.min(a, b, c) * .2) : Math.min(.05, Math.min(a, b, c) * .16); }
   box(k, col, x0, y0, z0, x1, y1, z1, top) {
-    if (x1 - x0 < .001 || y1 - y0 < .001 || z1 - z0 < .001) return;
+    const thin = Math.min(x1 - x0, y1 - y0, z1 - z0), tex = k.slice(k.indexOf('|') + 1); if (thin < (this.fine ? 1e-4 : .001)) return; const ez = this.ease(k, x1 - x0, y1 - y0, z1 - z0); if (ez || LAID[tex]) return roundBox(this.buf(k), tex, col, (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, (x1 - x0) / 2, (y1 - y0) / 2, (z1 - z0) / 2, ez, top);
     const o = this.buf(k), cl = lin(col), tc = lin(top || col);
     const f = (n, pts, c) => { const s = o.p.length / 3; for (const [x, y, z] of pts) { o.p.push(x, y, z); o.n.push(...n); o.c.push(c.r, c.g, c.b); o.u.push((n[0] ? z : x) / TILE, (n[1] ? z : y) / TILE); } o.i.push(s, s + 1, s + 2, s, s + 2, s + 3); };
     f([0, 0, 1], [[x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], cl); f([0, 0, -1], [[x1, y0, z0], [x0, y0, z0], [x0, y1, z0], [x1, y1, z0]], cl);
@@ -68,7 +66,8 @@ class Kit {
   }
   geo(k, col, g, mtx, su = 1, sv = 1) {
     const o = this.buf(k), s = o.p.length / 3, cl = lin(col); if (mtx) g.applyMatrix4(mtx); const p = g.attributes.position, n = g.attributes.normal, u = g.attributes.uv;
-    for (let i = 0; i < p.count; i++) { o.p.push(p.getX(i), p.getY(i), p.getZ(i)); o.n.push(n.getX(i), n.getY(i), n.getZ(i)); o.c.push(cl.r, cl.g, cl.b); o.u.push(u ? u.getX(i) * su : 0, u ? u.getY(i) * sv : 0); }
+    const lay = LAID[k.slice(k.indexOf('|') + 1)]; let A = 0; if (lay) { g.computeBoundingBox(); const q = g.boundingBox.getSize(V()).toArray(); A = q.indexOf(Math.max(...q)); }
+    for (let i = 0; i < p.count; i++) { o.p.push(p.getX(i), p.getY(i), p.getZ(i)); o.n.push(n.getX(i), n.getY(i), n.getZ(i)); o.c.push(cl.r, cl.g, cl.b); if (lay) { const q = [p.getX(i), p.getY(i), p.getZ(i)], N = [n.getX(i), n.getY(i), n.getZ(i)].map(Math.abs), B = [(A + 1) % 3, (A + 2) % 3].sort((a, b) => N[a] - N[b])[0]; o.u.push(q[A] / lay[0], q[B] / lay[1]); } else o.u.push(u ? u.getX(i) * su : 0, u ? u.getY(i) * sv : 0); }
     if (g.index) for (let i = 0; i < g.index.count; i++) o.i.push(g.index.getX(i) + s); else for (let i = 0; i < p.count; i++) o.i.push(i + s);
     g.dispose();
   }
@@ -347,6 +346,7 @@ function buildPlace(d, h, mats) {
 
 class World {
   constructor(canvas, small) {
+    detail.on.push(() => { if (this.d) { this.mats = new Materials(); this.build(this.d); } });
     this.r = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' }); this.r.outputEncoding = THREE.sRGBEncoding; this.r.shadowMap.enabled = true; this.r.shadowMap.type = THREE.PCFSoftShadowMap;
     this.scene = new THREE.Scene(); this.mats = new Materials(); this.cam = new THREE.PerspectiveCamera(42, 1, .3, 1600); this.view = { mode: 'outside', floor: 0 };
     this.sun = new THREE.DirectionalLight(0xffffff, 1); this.sun.castShadow = true; this.sun.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048); this.sun.shadow.normalBias = .25; this.sun.shadow.bias = -.0004; this.hemi = new THREE.HemisphereLight(0xffffff, 0x888888, .5); this.lamp = new THREE.PointLight(0xffe2b8, 0, 45, 1.2); this.scene.add(this.sun, this.sun.target, this.hemi, this.lamp);

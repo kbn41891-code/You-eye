@@ -53,6 +53,7 @@ Tests: `node android/grab.test.cjs`. The features that ask Claude are left out o
 | `explode.js` | Take apart: the house's own parts, and any product. Nothing about products is stored in the app: Claude looks up the plan of one, then every part of each section, and the result is kept with the build that uses it. `explode.test.cjs` checks looked-up answers |
 | `builder.js` | Builder screen: 3D view, touch, editing, lessons, the Claude helper |
 | `plan.js` | Styles, room layout, input cleaning, plain-word reader |
+| `detail.js` | Surfaces, rounded edges, nails, hinges, laps and lettering, and how fine to draw from how far away |
 | `world.js` | Materials, textures and the finished home in three.js |
 | `estimate.js` | Whole-home quantities, prices, timeline, calculators |
 | `app.js` | Design screen |
@@ -76,4 +77,7 @@ Claude, account storage and file saving need the claude.ai artifact runtime. Els
 - A web page cannot start screen mirroring, so only the Android app has a button for it. On an Xbox, open the page in Edge. Edge can move its own pointer with the stick: the page notices and leaves that part to it.
 - The same build open on two screens stays in step through the account. The newest change wins.
 - Zoom goes down to about 2 inches from an item, and moves toward the fingers.
+- Every lookup has a second pass that adds small things to each piece and part: buttons, screws, vents, seams, names. It takes longer and uses more Claude usage. Items looked up before version 0.19 have an Add finer detail button.
+- Detail is Low, Medium or High (tap the build name). Medium is the start on an Xbox and weaker devices, High elsewhere. If it runs slowly and nobody has chosen, it goes down one by itself.
+- On a controller the right stick only turns the view, the triggers only zoom, and spreading parts is on the D-pad. Scrolls, arrow keys and fingers the browser makes up from a stick are ignored.
 - `names.test.cjs` checks that no two page scripts define the same name.
