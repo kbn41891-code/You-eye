@@ -105,13 +105,16 @@ public class MainActivity extends Activity {
   }
 
   private static WebResourceResponse none() { return new WebResourceResponse("text/plain", "utf-8", 404, "Not found", null, new ByteArrayInputStream(new byte[0])); }
-  private static String kind(String p) { return p.endsWith(".html") ? "text/html" : p.endsWith(".js") ? "text/javascript" : p.endsWith(".css") ? "text/css" : p.endsWith(".woff2") ? "font/woff2" : "application/octet-stream"; }
+  private static String kind(String p) { return p.endsWith(".html") ? "text/html" : p.endsWith(".js") ? "text/javascript" : p.endsWith(".css") ? "text/css" : p.endsWith(".woff2") ? "font/woff2" : p.endsWith(".mp3") ? "audio/mpeg" : "application/octet-stream"; }
   private int dp(float v) { return Math.round(v * getResources().getDisplayMetrics().density); }
   private void say(String t) { Toast.makeText(this, t, Toast.LENGTH_LONG).show(); }
 
   /** What the builder's own page may ask the app to do. */
   private class Bridge {
     @JavascriptInterface public void shop(String url) { runOnUiThread(() -> openStore(url)); }
+    @JavascriptInterface public void speak(String t) { runOnUiThread(() -> read(t)); }
+    @JavascriptInterface public void hush() { runOnUiThread(() -> { next = null; if (voice != null) voice.stop(); }); }
+    @JavascriptInterface public boolean speaking() { android.speech.tts.TextToSpeech v = voice; return next != null || v != null && v.isSpeaking(); }
     @JavascriptInterface public void cast() { runOnUiThread(() -> mirror()); }
     @JavascriptInterface public void copy(String t) { runOnUiThread(() -> clip().setPrimaryClip(ClipData.newPlainText("Home builder", t))); }
     @JavascriptInterface public String paste() { ClipData d = clip().getPrimaryClip(); return d == null || d.getItemCount() == 0 ? "" : String.valueOf(d.getItemAt(0).coerceToText(MainActivity.this)); }
@@ -130,6 +133,16 @@ public class MainActivity extends Activity {
     for (Intent i : ways) try { startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); return; } catch (ActivityNotFoundException | SecurityException e) { /* try the next */ }
     say("Swipe down from the top of the phone and tap Cast or Smart View");
   }
+  /** Reads a step out loud with the phone's own voice. It starts up the first time it is needed. */
+  private volatile android.speech.tts.TextToSpeech voice;
+  private volatile String next;
+  private boolean ready;
+  private void read(String t) {
+    next = t;
+    if (voice == null) voice = new android.speech.tts.TextToSpeech(this, s -> runOnUiThread(() -> { ready = s == android.speech.tts.TextToSpeech.SUCCESS; if (ready) { voice.setLanguage(java.util.Locale.US); talk(); } else { next = null; say("This phone has no reading voice. Turn one on in Settings, Text to speech"); } }));
+    else if (ready) talk(); else next = null;
+  }
+  private void talk() { String t = next; if (t != null) voice.speak(t.length() > 3900 ? t.substring(0, 3900) : t, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "step"); getWindow().getDecorView().postDelayed(() -> { if (t != null && t.equals(next)) next = null; }, 700); }
   private ClipboardManager clip() { return (ClipboardManager) getSystemService(CLIPBOARD_SERVICE); }
 
   /* ---------- the store ---------- */
@@ -263,7 +276,7 @@ public class MainActivity extends Activity {
     if (shop != null && shop.getVisibility() == View.VISIBLE) { if (store.canGoBack()) store.goBack(); else closeStore(); return; }
     app.evaluateJavascript("!!(window.appBack&&window.appBack())", r -> { if (!"true".equals(r)) moveTaskToBack(true); });
   }
-  @Override protected void onPause() { super.onPause(); app.onPause(); if (store != null) store.onPause(); CookieManager.getInstance().flush(); }
+  @Override protected void onPause() { super.onPause(); next = null; if (voice != null) voice.stop(); app.onPause(); if (store != null) store.onPause(); CookieManager.getInstance().flush(); }
   @Override protected void onResume() { super.onResume(); app.onResume(); if (store != null && shop.getVisibility() == View.VISIBLE) store.onResume(); }
-  @Override protected void onDestroy() { if (store != null) store.destroy(); app.destroy(); super.onDestroy(); }
+  @Override protected void onDestroy() { if (voice != null) voice.shutdown(); if (store != null) store.destroy(); app.destroy(); super.onDestroy(); }
 }

@@ -7,6 +7,7 @@ rm -rf "$X"; mkdir -p "$X"/{assets/www,classes,dex,gen}
 [ -s "$O/figtree.woff2" ] || curl -fsSL https://cdn.jsdelivr.net/npm/@fontsource-variable/figtree@5/files/figtree-latin-wght-normal.woff2 -o "$O/figtree.woff2"
 cp "$O/three.min.js" "$O/figtree.woff2" "$X/assets/www/"; cp "$A/grab.js" "$X/assets/"
 for f in $(grep -o '<script src="[a-z]*\.js"' "$W/index.html" | cut -d'"' -f2); do cp "$W/$f" "$X/assets/www/"; done
+cp -r "$W/voice" "$X/assets/www/"; rm -f "$X/assets/www/voice/"*.{md,py,cjs}
 echo "@font-face{font-family:Figtree;src:url(figtree.woff2) format('woff2');font-weight:300 900}" > "$X/assets/www/font.css"
 sed -e 's#https://fonts.googleapis.com/css2[^"]*#font.css#' -e '/rel="preconnect"/d' -e 's#https://cdnjs[^"]*three.min.js#three.min.js#' "$W/index.html" > "$X/assets/www/index.html"
 ! grep -nE '(src|href)="https?:' "$X/assets/www/index.html"

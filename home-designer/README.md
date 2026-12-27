@@ -31,6 +31,14 @@ A phone app for building a house from the ground up in 3D while it counts every 
 
 **Shopping** (tap any fitting or buy list item): opens the store's site in a new tab, reads a screenshot of the product with Claude, and uses its price, size and color. Prices carry the store, link and date. Stores cannot be read automatically from the page. **For a client** (Cost tab) adds labor lines and a contractor fee and saves a stand-alone estimate file with a 3D picture.
 
+**Settings** (top left of the 3D picture, or Menu on a controller) has the tutorial, 3D quality, which way the right stick turns, the narrator, and messages between phone and Xbox. The version number is at the bottom.
+
+**Phone to Xbox:** text or a link sent from Settings on the phone pops up on the other screens signed in to the same account, and can be looked up, given to Claude, or put in the box being typed in. The last 12 are kept in the account (`notes` document).
+
+**Tutorial:** 16 sections with a recorded voice, about 11 minutes in all. It works the real app on a practice lot, with nothing saved and nothing looked up, and puts the person's own build back afterwards.
+
+**Narrator:** steps are read out loud with a Claude voice (`tts`), or the device's own where that is not offered, when something goes back together, and in lessons. Back reads the step before again. If there is neither, the steps stay in words.
+
 ## Take apart
 
 The Take apart button spreads the selected part, building or appliance. Zooming in spreads it further. Tap a part for its name and part number. Switching the button off puts it back in assembly order, one step at a time. "Take apart anything" (Parts tab) has Claude search the web for the parts list of any model and lay the parts out from it. Picking a product from a store does the same in the background, using the store photo, and the item in the house then takes on that look. Any part of an item can be looked up and taken apart further.
@@ -45,6 +53,10 @@ Tests: `node android/grab.test.cjs`. The features that ask Claude are left out o
 |---|---|
 | `yard.js` | Porches, decks, patios, pools, fences, retaining walls, plants and outdoor furniture: their boards, drawings, prices and building order |
 | `tv.js` | TV and controller: game pad control with its own pointer and keyboard, big letters, one screen following another through the account, and the phone's cast menu in the Android app |
+| `narrate.js` | Reads steps out loud, with the mute setting |
+| `help.js` | Settings, phone to Xbox messages, the right stick card |
+| `tourtext.js`, `tour.js` | The tutorial: its words and actions, and the player |
+| `voice/` | The tutorial's recorded lines and how to make them again |
 | `lumber.js` | Pieces, the boards inside each piece, board cutting, prices, checks for unsupported pieces |
 | `openings.js` | Kinds of windows, doors, garage doors and skylights: how each looks, common sizes, planning prices, header table, safety glass and escape checks |
 | `rooms.js` | Rooms, clear space around fixtures, automatic layout, moving shared walls, turning walls, slanted walls that cut a corner off |
@@ -58,7 +70,7 @@ Tests: `node android/grab.test.cjs`. The features that ask Claude are left out o
 | `estimate.js` | Whole-home quantities, prices, timeline, calculators |
 | `app.js` | Design screen |
 
-Tests: `node lumber.test.cjs`, `node openings.test.cjs`, `node skylight.test.cjs`, `node tilt.test.cjs`, `node rooms.test.cjs`, `node corners.test.cjs`, `node blocks.test.cjs`, `node shop.test.cjs`, `node yard.test.cjs`, `node tv.test.cjs`, `node explode.test.cjs`, `node names.test.cjs` and `node test.cjs`.
+Tests: `node lumber.test.cjs`, `node openings.test.cjs`, `node skylight.test.cjs`, `node tilt.test.cjs`, `node rooms.test.cjs`, `node corners.test.cjs`, `node blocks.test.cjs`, `node shop.test.cjs`, `node yard.test.cjs`, `node tv.test.cjs`, `node explode.test.cjs`, `node names.test.cjs`, `node voice.test.cjs` and `node test.cjs`.
 
 ## Limits
 
@@ -75,9 +87,10 @@ Claude, account storage and file saving need the claude.ai artifact runtime. Els
 - Nothing half done is shown. An empty frame stands where the item will go until Claude has checked its own drawing (up to three times). Take apart opens when every part is in and Claude has checked where each one goes and the order.
 - The Yard tab adds porches, patios, pools and landscaping. Pool walls, retaining walls over 4 feet and high decks need an engineer or a permit. Yard items found online go through the same lookup as anything else.
 - A web page cannot start screen mirroring, so only the Android app has a button for it. On an Xbox, open the page in Edge. Edge can move its own pointer with the stick: the page notices and leaves that part to it.
+- Whether Edge on an Xbox plays the narrator's voice has not been tried. The tutorial's voice is recorded, so it does not depend on that.
 - The same build open on two screens stays in step through the account. The newest change wins.
 - Zoom goes down to about 2 inches from an item, and moves toward the fingers.
 - Every lookup has a second pass that adds small things to each piece and part: buttons, screws, vents, seams, names. It takes longer and uses more Claude usage. Items looked up before version 0.19 have an Add finer detail button.
-- Detail is Low, Medium or High (tap the build name). Medium is the start on an Xbox and weaker devices, High elsewhere. If it runs slowly and nobody has chosen, it goes down one by itself.
+- Detail is Low, Medium or High (in Settings). Medium is the start on an Xbox and weaker devices, High elsewhere. If it runs slowly and nobody has chosen, it goes down one by itself.
 - On a controller the right stick only turns the view, the triggers only zoom, and spreading parts is on the D-pad. Scrolls, arrow keys and fingers the browser makes up from a stick are ignored.
 - `names.test.cjs` checks that no two page scripts define the same name.
