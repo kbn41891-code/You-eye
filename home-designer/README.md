@@ -15,6 +15,8 @@ A phone app for building a house from the ground up in 3D while it counts every 
 
 **Full screen** (the corners button) drops the tabs and tools to one slim bar. Pull the bar up or tap it to get them back. Pulling down on the tabs does the same.
 
+**Controller:** only the A button picks up or moves things. The right stick only turns or slides the view, and anything the Xbox browser sends by itself for a stick is ignored.
+
 **Picking things inside:** with the roof off, a tap picks the item, wall or room under your finger, and an item can be dragged straight away. The building itself only moves from the Sheds tab.
 
 **Roof off** hides the roof on any tab so walls and items inside are easy to reach. The Walls tab turns it on, the Roof tab turns it off, and nothing is deleted.
