@@ -1,5 +1,5 @@
 /* Settings, messages from the phone to the Xbox, and which way the right stick turns */
-const VERSION = '0.22', cleanNotes = v => (Array.isArray(v?.list) ? v.list : []).filter(n => n && typeof n.t === 'string' && n.t.trim() && typeof n.i === 'string' && /^[a-z0-9]{4,20}$/.test(n.i)).slice(0, 12).map(n => ({ i: n.i, t: n.t.trim().slice(0, 1500), at: +n.at || 0, from: String(n.from || '').slice(0, 20) }));
+const VERSION = '0.23', cleanNotes = v => (Array.isArray(v?.list) ? v.list : []).filter(n => n && typeof n.t === 'string' && n.t.trim() && typeof n.i === 'string' && /^[a-z0-9]{4,20}$/.test(n.i)).slice(0, 12).map(n => ({ i: n.i, t: n.t.trim().slice(0, 1500), at: +n.at || 0, from: String(n.from || '').slice(0, 20) }));
 if (typeof module !== 'undefined') module.exports = { cleanNotes, VERSION };
 if (typeof document !== 'undefined') (() => {
   const LSG = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, LSS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } }, safe = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

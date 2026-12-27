@@ -70,6 +70,7 @@ Tests: `node android/grab.test.cjs`. The features that ask Claude are left out o
 | `shop.js` | Store links, checking what was read from a screenshot, the client estimate |
 | `explode.js` | Take apart: the house's own parts, and any product. Nothing about products is stored in the app: Claude looks up the plan of one, then every part of each section, and the result is kept with the build that uses it. `explode.test.cjs` checks looked-up answers |
 | `crew.js` | The finders and the checker, what the checker is asked, and putting its corrections in |
+| `things.js` | Furniture, appliances and fixtures, drawn with soft and curved shapes |
 | `light.js` | Sky, lawn, daylight, and the picture that sharpens itself while nothing moves |
 | `builder.js` | Builder screen: 3D view, touch, editing, lessons, the Claude helper |
 | `plan.js` | Styles, room layout, input cleaning, plain-word reader |
