@@ -1,0 +1,13 @@
+// node tilt.test.cjs: buildings set at 45 degrees behave exactly like straight ones
+const assert = require('assert'), L = require('./lumber.js'), B = require('./blocks.js'), R = require('./rooms.js'), copy = o => JSON.parse(JSON.stringify(o)); globalThis.keepCorners = R.fixCorners;
+const pos = b => b.pieces.map(p => [p.x, p.z, p.l || 0, p.w || 0, p.h || 0, (p.op || []).length, p.op?.reduce((s, o) => s + o.x + o.w + (o.fr?.n || 0) + (o.fr?.j || 0), 0) || 0]), same = (a, c, m, e = 1e-4) => { assert.equal(a.length, c.length, m); a.forEach((r, i) => r.forEach((v, j) => assert(Math.abs(v - c[i][j]) < e, `${m}: piece ${i} value ${j}: ${v} not ${c[i][j]}`))); };
+for (const k in B.BLOCKS) {
+  const b = L.EMPTY(), g = B.addBlock(b, B.BLOCKS[k]); B.settle(b); const was = copy(b), money = L.bill(b).total ?? L.bill(b).M;
+  for (let i = 1; i <= 8; i++) { B.turnBy(b, [g], 45); B.settle(b); assert.equal(B.tiltOf(b, g), i % 2 ? 45 : 0, k); if (i % 2) assert(Math.abs((L.bill(b).total ?? L.bill(b).M) - money) < money * .002, `${k} costs a different amount at an angle`); } same(pos(b), pos(was), k + ' after eight turns'); b.pieces.forEach((p, i) => assert.equal(p.r, was.pieces[i].r % 360));
+  /* the same change made straight and at an angle ends up the same */
+  const work = b => { const y = L.topOf(B.baseOf(b, g)); const m = R.addRoom(b, { use: 'other', y, x: b.pieces[0].x, z: b.pieces[0].z, l: 6, w: 6 }).room; R.moveSide(b, m, 2, 1); const h = B.copyBlock(b, g, 'right'); const t = B.touching(b, g)[0]; if (t) B.join(b, t); return h; };
+  const s = copy(was), t = copy(was); work(s); B.settle(s); B.inFrame(t, 315, () => {}); const f = B.spinner(45); for (const p of t.pieces) { [p.x, p.z] = f(p.x, p.z); p.r = (p.r + 45) % 360; } assert.equal(B.tiltOf(t, g), 45); B.settle(t); B.inFrame(t, 45, () => work(t)); B.settle(t); B.inFrame(t, 45, () => same(pos(t), pos(s), k + ' worked on at an angle')); assert(!B.overlaps(t), k);
+  const c = L.cleanBuild(copy(t)); assert.equal(JSON.stringify(L.cleanBuild(copy(c))), JSON.stringify(c)); const before = JSON.stringify(t); B.settle(t); assert.equal(JSON.stringify(t), before, k + ': settling again changes nothing'); }
+{ // a corner cut off stays cut and joined through every turn
+  const b = L.EMPTY(), g = B.addBlock(b, B.BLOCKS.studio); B.settle(b); const c = b.pieces.filter(p => p.k === 'wall' && !p.pony).flatMap(p => R.cornersOf(b, p)).find(c => !c.why); if (c) { const { wall } = R.cutCorner(b, c, { door: false }); assert(wall); B.settle(b); wall.g = g; for (let i = 0; i < 8; i++) { B.turnBy(b, [g], 45); B.settle(b); assert(wall.cc, 'corner let go after turn ' + (i + 1)); } } else console.log('no corner to cut'); }
+console.log('tilt ok');

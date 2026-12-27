@@ -54,12 +54,28 @@ function moveBlock(b, g, dx, dz) { for (const p of partsOf(b, g)) { p.x += dx; p
 function turnBlock(b, g) { turnBlocks(b, [g]); }
 /* Turn several buildings a quarter turn around their shared middle, so they stay joined */
 function turnBlocks(b, gs) { const fs = gs.map(g => blockRect(b, g)), cx = (Math.min(...fs.map(f => f.x0)) + Math.max(...fs.map(f => f.x1))) / 2, cz = (Math.min(...fs.map(f => f.z0)) + Math.max(...fs.map(f => f.z1))) / 2; for (const p of b.pieces) if (p.g && gs.includes(p.g)) { const dx = p.x - cx, dz = p.z - cz; p.x = cx + dz; p.z = cz - dx; if (p.k === 'room') [p.l, p.w] = [p.w, p.l]; else p.r = (p.r + 90) % 360; } }
+/* ---------- buildings at any angle ----------
+   A building set at 45 degrees is straightened for a moment while it is changed, then set back exactly as it was, so everything that works on a straight one works on it */
+const tidyR = r => { const v = Math.round((((r % 360) + 360) % 360) * 1e6) / 1e6; return v >= 360 ? 0 : v; }, tiltOf = (b, g) => { const sum = {}; let best = 0, ps = partsOf(b, g), ws = ps.filter(p => p.k === 'wall' && !p.pony && (p.osb || p.clad !== 'none')); for (const p of ws.length ? ws : ps.filter(p => ['slab', 'floor', 'crawl', 'gable', 'hip', 'shed'].includes(p.k))) { const a = tidyR(p.r) % 90; sum[a] = (sum[a] || 0) + p.l; if (sum[a] > (sum[best] || 0)) best = a; } return best; };
+const spinner = deg => { const q = ((deg % 360) + 360) % 360, a = q * Math.PI / 180, c = q % 90 ? Math.cos(a) : [1, 0, -1, 0][q / 90], s = q % 90 ? Math.sin(a) : [0, 1, 0, -1][q / 90]; return (x, z) => [x * c + z * s, z * c - x * s]; };
+const swing = (p, deg, f) => { [p.x, p.z] = f(p.x, p.z); p.r = tidyR(p.r + deg); if (p.cc) [p.cc.cx, p.cc.cz] = f(p.cc.cx, p.cc.cz); };
+/* Do something with the whole site turned so that anything tilted by t stands square */
+function inFrame(b, t, fn) {
+  if (!t) return fn(b); const key = p => [p.x, p.z, p.r, p.cc?.cx, p.cc?.cz].join(), back = new Map(), f = spinner(-t), g = spinner(t); for (const p of b.pieces) { const o = { x: p.x, z: p.z, r: p.r, cx: p.cc?.cx, cz: p.cc?.cz }; swing(p, -t, f); back.set(p.id, [key(p), o]); }
+  try { return fn(b); } finally { for (const p of b.pieces) { const w = back.get(p.id); if (w && w[0] === key(p)) { p.x = w[1].x; p.z = w[1].z; p.r = w[1].r; if (p.cc) { p.cc.cx = w[1].cx; p.cc.cz = w[1].cz; } } else swing(p, t, g); } }
+}
+/* Turn buildings by any angle about their shared middle. Eight turns of 45 come back to the start */
+function turnBy(b, gs, deg) {
+  const f = b.pieces.filter(p => gs.includes(p.g) && ['slab', 'floor', 'crawl'].includes(p.k)), ps = f.length ? f : b.pieces.filter(p => gs.includes(p.g)), A = ps.reduce((s, p) => s + p.l * (p.w || 1), 0) || 1, cx = ps.reduce((s, p) => s + p.x * p.l * (p.w || 1), 0) / A || 0, cz = ps.reduce((s, p) => s + p.z * p.l * (p.w || 1), 0) / A || 0, go = spinner(deg), at = (x, z) => { const [u, v] = go(x - cx, z - cz); return [cx + u, cz + v]; };
+  for (const p of b.pieces) if (gs.includes(p.g)) { swing(p, deg, at); if (p.k === 'room') while (p.r >= 90) { p.r = tidyR(p.r - 90); [p.l, p.w] = [p.w, p.l]; } }
+  for (const w of b.pieces) if (w.cc && gs.includes(w.g)) { const c = w.cc, t = tiltOf(b, w.g), A = b.pieces.find(q => q.id === c.a); if (!A) continue; const a = tidyR(A.r - t); if (a % 180) { [c.a, c.b] = [c.b, c.a]; } const s = tidyR(w.r - t); [c.sx, c.sz] = ({ 225: [1, 1], 45: [-1, -1], 135: [-1, 1], 315: [1, -1] })[s] || [c.sx, c.sz]; }
+}
 /* Every building standing against this one, and against those */
 function structureOf(b, g) { const ids = [g]; for (const i of ids) for (const t of touching(b, i)) if (!ids.includes(t.g)) ids.push(t.g); return ids; }
 /* Turn one building by itself: its doorways to the neighbours are closed, and it steps aside if it would overlap */
-function turnAlone(b, g) {
+function turnAlone(b, g, deg = 90) {
   for (const t of touching(b, g)) if (joined(b, t)) for (const q of [t.p, t.q]) { const lo = Math.min(along(q, t.x, t.lo), along(q, t.x, t.hi)), hi = Math.max(along(q, t.x, t.lo), along(q, t.x, t.hi)); q.op = q.op.filter(o => o.t !== 'open' || o.x < lo || o.x > hi); if (q.clad === 'none' && !q.op.some(o => o.t === 'open')) q.clad = b.pieces.find(p => p.g === q.g && p.k === 'wall' && p.osb && p.clad !== 'none')?.clad || 'siding'; }
-  turnBlock(b, g); const others = blocksOf(b).filter(q => q !== g).map(q => blockRect(b, q)), f = blockRect(b, g), X = [0], Z = [0]; for (const o of others) { X.push(o.x1 - f.x0, o.x0 - f.x1); Z.push(o.z1 - f.z0, o.z0 - f.z1); }
+  turnBy(b, [g], deg); const others = blocksOf(b).filter(q => q !== g).map(q => blockRect(b, q)), f = blockRect(b, g), X = [0], Z = [0]; for (const o of others) { X.push(o.x1 - f.x0, o.x0 - f.x1); Z.push(o.z1 - f.z0, o.z0 - f.z1); }
   let best = null; for (const x of X) for (const z of Z) { const m = { x0: f.x0 + x, x1: f.x1 + x, z0: f.z0 + z, z1: f.z1 + z }, d = Math.hypot(x, z); if ((!best || d < best[2]) && !others.some(o => clash(m, o, .02))) best = [x, z, d]; } if (best) moveBlock(b, g, best[0], best[1]);
 }
 /* A second one, touching the first on the side you choose (or further along if something is there) */
@@ -84,14 +100,15 @@ function join(b, t, width = 5) {
   const mid = (t.lo + t.hi) / 2, w = clamp(width, 2.5, t.hi - t.lo - 1.2); for (const q of [t.p, t.q]) { const a = along(q, t.x, t.lo), c = along(q, t.x, t.hi), lo = Math.min(a, c), hi = Math.max(a, c); q.op = q.op.filter(o => o.x + o.w / 2 < lo || o.x - o.w / 2 > hi); q.op.push({ id: uid(), t: 'open', x: along(q, t.x, mid), w, h: Math.min(82 / 12, q.h - .75), sill: 0 }); if (t.hi - t.lo > q.l * .9) q.clad = 'none'; }
 }
 /* Keep things that belong together matched after any change */
-function settle(b) { globalThis.keepCorners?.(b); settleBlocks(b); settleSkies(b); sizeHeaders(b); }
+function settle(b) { for (const t of tiltsOf(b)) inFrame(b, t, () => { globalThis.keepCorners?.(b); settleBlocks(b); if (!t) settleSkies(b); sizeHeaders(b, p => !p.g || tiltOf(b, p.g) === 0); }); return b; }
+const tiltsOf = b => [0, ...new Set(blocksOf(b).map(g => tiltOf(b, g)).filter(Boolean))]; globalThis.sizeAll = b => { for (const t of tiltsOf(b)) inFrame(b, t, () => sizeHeaders(b, p => !p.g || tiltOf(b, p.g) === 0)); return b; };
 function settleBlocks(b) {
-  const gs = blocksOf(b); if (!gs.length) return; const f = Object.fromEntries(gs.map(g => [g, blockRect(b, g)]));
+  const gs = blocksOf(b).filter(g => !tiltOf(b, g)); if (!gs.length) return; const f = Object.fromEntries(gs.map(g => [g, blockRect(b, g)]));
   for (const p of b.pieces) if (!p.g && KINDS[p.k].stage !== 'base') { const a = area2(p), g = gs.find(g => a.x0 > f[g].x0 - .7 && a.x1 < f[g].x1 + .7 && a.z0 > f[g].z0 - .7 && a.z1 < f[g].z1 + .7); if (g) p.g = g; } // rooms and fittings added inside go with it
   for (const g of gs) barnRoof(b, g);
-  for (const r of b.pieces) if (r.g && (r.k === 'shed' || r.k === 'gable')) {
+  for (const r of b.pieces) if (gs.includes(r.g) && (r.k === 'shed' || r.k === 'gable')) {
     if (r.k === 'shed') for (const q of b.pieces) if (q.pony && !q.gam && q.g === r.g && Math.abs(q.y - r.y) < .1) { q.h = Math.max(.5, (r.w - wide(q.s)) * r.p / 12); for (const o of q.op) { o.sill = Math.min(o.sill, Math.max(.2, q.h - .9)); o.h = clamp(o.h, .2, Math.max(.2, q.h - o.sill - .3)); } }
     const a = r.r * Math.PI / 180; for (const [k, d] of [['e0', -1], ['e1', 1]]) { const u = d * (r.l / 2 + .4), x = r.x + u * Math.cos(a), z = r.z - u * Math.sin(a); r[k] = gs.some(g => g !== r.g && x > f[g].x0 && x < f[g].x1 && z > f[g].z0 && z < f[g].z1); } } // no overhang into the building next door
 }
-const overlaps = b => { const gs = blocksOf(b), f = gs.map(g => blockRect(b, g)); return gs.some((g, i) => gs.some((h, j) => j > i && clash(f[i], f[j], .3))); };
-if (typeof module !== 'undefined') module.exports = { turnBlocks, structureOf, turnAlone, SHAPES, arrange, tidyOpenings, BLOCKS, block, addBlock, copyBlock, turnBlock, moveBlock, blockRect, touching, join, joined, settle, blocksOf, partsOf, baseOf, overlaps };
+const overlaps = b => { const gs = blocksOf(b), f = gs.map(g => blockRect(b, g)), T = gs.map(g => tiltOf(b, g)); return gs.some((g, i) => gs.some((h, j) => j > i && clash(f[i], f[j], .3) && (!T[i] && !T[j] || [T[i], T[j]].every(t => inFrame(b, t, () => clash(blockRect(b, g), blockRect(b, h), .3)))))); };
+if (typeof module !== 'undefined') module.exports = { tiltOf, inFrame, turnBy, spinner, turnBlocks, structureOf, turnAlone, SHAPES, arrange, tidyOpenings, BLOCKS, block, addBlock, copyBlock, turnBlock, moveBlock, blockRect, touching, join, joined, settle, blocksOf, partsOf, baseOf, overlaps };
