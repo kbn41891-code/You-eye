@@ -37,7 +37,7 @@ function barnRoof(b, g) {
 }
 /* After a building gets smaller, keep doors and windows inside their walls. Doors win over windows */
 function tidyOpenings(b, g) {
-  for (const p of partsOf(b, g)) if (p.op?.length) { const keep = []; for (const o of [...p.op].sort((q, r) => (q.t === 'window') - (r.t === 'window'))) { const w = Math.min(o.w, p.l - 1); if (w < 1) continue; const x = clamp(o.x, -p.l / 2 + w / 2 + .3, p.l / 2 - w / 2 - .3); if (keep.every(q => Math.abs(q.x - x) >= (q.w + w) / 2 + .15)) { o.w = w; o.x = x; keep.push(o); } } p.op = keep; }
+  for (const p of partsOf(b, g)) if (p.op?.length && !isRoof(p)) { const keep = []; for (const o of [...p.op].sort((q, r) => (q.t === 'window') - (r.t === 'window'))) { const w = Math.min(o.w, p.l - 1); if (w < 1) continue; const x = clamp(o.x, -p.l / 2 + w / 2 + .3, p.l / 2 - w / 2 - .3); if (keep.every(q => Math.abs(q.x - x) >= (q.w + w) / 2 + .15)) { o.w = w; o.x = x; keep.push(o); } } p.op = keep; }
 }
 /* Copy one building into a house shape and open the walls between the copies */
 const SHAPES = { two: ['Two in a row', ['right']], three: ['Three in a row', ['right', 'right']], L: ['L shape', ['right', 'back']], T: ['T shape', ['right', 'right', '1back']], U: ['U shape', ['right', 'right', '2back', '0back']], square: ['Square', ['right', 'back', '0back']] };
@@ -84,7 +84,7 @@ function join(b, t, width = 5) {
   const mid = (t.lo + t.hi) / 2, w = clamp(width, 2.5, t.hi - t.lo - 1.2); for (const q of [t.p, t.q]) { const a = along(q, t.x, t.lo), c = along(q, t.x, t.hi), lo = Math.min(a, c), hi = Math.max(a, c); q.op = q.op.filter(o => o.x + o.w / 2 < lo || o.x - o.w / 2 > hi); q.op.push({ id: uid(), t: 'open', x: along(q, t.x, mid), w, h: Math.min(82 / 12, q.h - .75), sill: 0 }); if (t.hi - t.lo > q.l * .9) q.clad = 'none'; }
 }
 /* Keep things that belong together matched after any change */
-function settle(b) { globalThis.keepCorners?.(b); settleBlocks(b); sizeHeaders(b); }
+function settle(b) { globalThis.keepCorners?.(b); settleBlocks(b); settleSkies(b); sizeHeaders(b); }
 function settleBlocks(b) {
   const gs = blocksOf(b); if (!gs.length) return; const f = Object.fromEntries(gs.map(g => [g, blockRect(b, g)]));
   for (const p of b.pieces) if (!p.g && KINDS[p.k].stage !== 'base') { const a = area2(p), g = gs.find(g => a.x0 > f[g].x0 - .7 && a.x1 < f[g].x1 + .7 && a.z0 > f[g].z0 - .7 && a.z1 < f[g].z1 + .7); if (g) p.g = g; } // rooms and fittings added inside go with it
