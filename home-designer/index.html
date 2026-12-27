@@ -86,6 +86,10 @@ dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);padding
 .edit{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(92px,120px) 44px;gap:6px;align-items:center;margin:0 0 8px;font-weight:500}.edit input{text-align:center;font-weight:700;padding:8px 4px}.edit button{height:48px;border-radius:12px;background:var(--fill);font-size:24px;font-weight:600}
 .big{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}.big button{min-height:56px;border-radius:14px;background:var(--fill);font-weight:700;padding:8px 14px;text-align:left}.big button.first{background:var(--acc);color:var(--on)}
 .cut{display:flex;height:26px;border-radius:5px;overflow:hidden;background:repeating-linear-gradient(45deg,var(--line) 0 4px,transparent 4px 8px);margin:3px 0 10px}.cut i{background:light-dark(#e2c08d,#8c6a3d);border-right:2px solid var(--bg);font:600 13px/26px Figtree,sans-serif;text-align:center;overflow:hidden;white-space:nowrap;color:var(--ink)}
+#b-tv{position:absolute;right:10px;top:10px;width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:var(--bar);color:#fff;box-shadow:0 2px 8px #0006}#size{max-width:calc(100% - 124px);overflow:hidden;text-overflow:ellipsis}
+#tv-dot{position:fixed;inset:0 auto auto 0;margin:0;border:0;padding:0;background:none;width:38px;height:38px;overflow:visible;pointer-events:none;z-index:99}#tv-dot svg{width:38px;height:38px;fill:#fff;stroke:#2f1f3d;stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 2px 3px #0008)}#tv-dot.held svg{fill:#ff8a5e}
+.tvk{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}.tvt{min-height:48px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);font-size:20px;overflow-wrap:anywhere;white-space:pre-wrap;margin-bottom:10px}.tvrows{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px}.tvrows button,.tvlast button{min-height:46px;border-radius:10px;background:var(--fill);font-weight:600;font-size:18px;padding:0}.tvlast{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:5px}.tvlast button{font-size:14px}.tvlast .go{background:var(--acc)}.tvlast [aria-pressed=true]{background:var(--ink);color:var(--bg)}#tv-keys{width:min(620px,96vw)}:is(.tvrows,.tvlast) button:hover{outline:2px solid var(--acc)}
+@media(min-width:860px){.tv .app{grid-template-columns:minmax(0,1fr) 560px}.tv :is(header,.tabs,.sheet,dialog,.pill){zoom:1.3}.tv dialog{max-height:66vh}}
 @media(min-width:860px){#yard .sheet,#yard .sheet.tall{height:auto}}
 </style>
 </head>
@@ -101,6 +105,7 @@ dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);padding
   <main class="stage" id="b-stage" aria-label="Building site">
     <canvas id="b-gl"></canvas><div id="tags"></div><div id="pluses"></div><div id="grips"></div><div id="size" hidden></div><button id="spin" class="pill" hidden><svg class="i" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5"/></svg>Rotate</button>
     <button id="b-apart" class="apartbtn" hidden><svg class="i" viewBox="0 0 24 24"><path d="M9 9h6v6H9zM4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>Take apart</span></button>
+    <button id="b-tv" aria-label="TV and controller"><svg class="i" viewBox="0 0 24 24"><path d="M3 5h18v12H3zM8 21h8M12 17v4"/></svg></button>
     <div class="pill" id="layer" role="group" aria-label="Show"><button data-layer="frame">Frame</button><button data-layer="covered">Covered</button></div>
     <div class="pill" id="views" role="group" aria-label="View"><button data-look="3d">3D</button><button data-look="top">Top</button><button data-look="front">Front</button></div>
     <div id="b-boot" class="boot">Clearing the lot…</div><button id="b-job" class="job" hidden></button><div id="b-toast" class="toast" role="status" hidden></div>
@@ -142,5 +147,6 @@ dialog{border:0;border-radius:18px;background:var(--bg);color:var(--ink);padding
 <script src="shop.js"></script>
 <script src="explode.js"></script>
 <script src="builder.js"></script>
+<script src="tv.js"></script>
 </body>
 </html>

@@ -112,6 +112,7 @@ public class MainActivity extends Activity {
   /** What the builder's own page may ask the app to do. */
   private class Bridge {
     @JavascriptInterface public void shop(String url) { runOnUiThread(() -> openStore(url)); }
+    @JavascriptInterface public void cast() { runOnUiThread(() -> mirror()); }
     @JavascriptInterface public void copy(String t) { runOnUiThread(() -> clip().setPrimaryClip(ClipData.newPlainText("Home builder", t))); }
     @JavascriptInterface public String paste() { ClipData d = clip().getPrimaryClip(); return d == null || d.getItemCount() == 0 ? "" : String.valueOf(d.getItemAt(0).coerceToText(MainActivity.this)); }
     @JavascriptInterface public void share(String name, String type, String data) {
@@ -122,6 +123,12 @@ public class MainActivity extends Activity {
       i.setClipData(ClipData.newRawUri(file, u));
       runOnUiThread(() -> { try { startActivity(Intent.createChooser(i, "Send " + file)); } catch (ActivityNotFoundException e) { say("No app here can send files"); } });
     }
+  }
+  /** Opens the phone's own screen mirroring menu. Phone makers put it in different places, so try each. */
+  private void mirror() {
+    Intent[] ways = {new Intent("com.samsung.wfd.LAUNCH_WFD_PICKER_DLG"), new Intent("android.settings.CAST_SETTINGS"), new Intent("android.settings.WIFI_DISPLAY_SETTINGS"), new Intent(android.provider.Settings.ACTION_DISPLAY_SETTINGS)};
+    for (Intent i : ways) try { startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); return; } catch (ActivityNotFoundException | SecurityException e) { /* try the next */ }
+    say("Swipe down from the top of the phone and tap Cast or Smart View");
   }
   private ClipboardManager clip() { return (ClipboardManager) getSystemService(CLIPBOARD_SERVICE); }
 

@@ -26,6 +26,7 @@ Tests: `node android/grab.test.cjs`. The features that ask Claude are left out o
 | File | What it does |
 |---|---|
 | `yard.js` | Porches, decks, patios, pools, fences, retaining walls, plants and outdoor furniture: their boards, drawings, prices and building order |
+| `tv.js` | TV and controller: game pad control with its own pointer and keyboard, big letters, one screen following another through the account, and the phone's cast menu in the Android app |
 | `lumber.js` | Pieces, the boards inside each piece, board cutting, prices, checks for unsupported pieces |
 | `rooms.js` | Rooms, clear space around fixtures, automatic layout, moving shared walls |
 | `blocks.js` | Whole buildings: ready-made list, placing, copying, turning, joining |
@@ -37,7 +38,7 @@ Tests: `node android/grab.test.cjs`. The features that ask Claude are left out o
 | `estimate.js` | Whole-home quantities, prices, timeline, calculators |
 | `app.js` | Design screen |
 
-Tests: `node lumber.test.cjs`, `node rooms.test.cjs`, `node blocks.test.cjs`, `node shop.test.cjs`, `node yard.test.cjs`, `node explode.test.cjs`, `node names.test.cjs` and `node test.cjs`.
+Tests: `node lumber.test.cjs`, `node rooms.test.cjs`, `node blocks.test.cjs`, `node shop.test.cjs`, `node yard.test.cjs`, `node tv.test.cjs`, `node explode.test.cjs`, `node names.test.cjs` and `node test.cjs`.
 
 ## Limits
 
@@ -53,5 +54,7 @@ Claude, account storage and file saving need the claude.ai artifact runtime. Els
 - What was picked last is looked up first. Only the build on screen looks things up. Something cut off when the app closed goes on by itself behind anything new.
 - Nothing half done is shown. An empty frame stands where the item will go until Claude has checked its own drawing (up to three times). Take apart opens when every part is in and Claude has checked where each one goes and the order.
 - The Yard tab adds porches, patios, pools and landscaping. Pool walls, retaining walls over 4 feet and high decks need an engineer or a permit. Yard items found online go through the same lookup as anything else.
+- A web page cannot start screen mirroring, so only the Android app has a button for it. On an Xbox, open the page in Edge. Edge can move its own pointer with the stick: the page notices and leaves that part to it.
+- The same build open on two screens stays in step through the account. The newest change wins.
 - Zoom goes down to about 2 inches from an item, and moves toward the fingers.
 - `names.test.cjs` checks that no two page scripts define the same name.
