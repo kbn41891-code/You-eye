@@ -43,7 +43,7 @@ On Medium and High, the picture sharpens while nothing moves: the view is drawn 
 
 **Tutorial:** 16 sections with a recorded voice, about 11 minutes in all. It works the real app on a practice lot, with nothing saved and nothing looked up, and puts the person's own build back afterwards.
 
-**Narrator:** steps are read out loud when something goes back together, and in lessons. Back reads the step before again. There are three voices: Claude's (`tts`), the device's own, and one built into the app (`voice/reader.js`, plainer, loaded only when needed). A voice that does not start is swapped for the next. A browser cannot tell if a voice is silent, so the narrator asks once if it can be heard, and No tries another. Settings has Test the voice and Try another voice.
+**Narrator:** reads out what the app tells you: search results, what is being looked up, how an item works, any part you tap, each step, lessons, and Claude's replies. Settings can cut it back to steps only, or mute it. There are three voices: Claude's (`tts`), a natural one that runs on the device (`voice/talk`, about 80 MB, fetched once and kept), and the device's own. A voice that does not start is swapped for the next.
 
 ## Take apart
 
@@ -59,7 +59,8 @@ Tests: `node android/grab.test.cjs`. The features that ask Claude are left out o
 |---|---|
 | `yard.js` | Porches, decks, patios, pools, fences, retaining walls, plants and outdoor furniture: their boards, drawings, prices and building order |
 | `tv.js` | TV and controller: game pad control with its own pointer and keyboard, big letters, one screen following another through the account, and the phone's cast menu in the Android app |
-| `narrate.js` | Reads steps out loud, with the mute setting |
+| `narrate.js` | Reads what the app says out loud, with the voice settings |
+| `meter.js` | The Claude use ring. Claude gives apps no real number, so it starts from what the person matches it to and climbs with each answer |
 | `help.js` | Settings, phone to Xbox messages, the right stick card |
 | `tourtext.js`, `tour.js` | The tutorial: its words and actions, and the player |
 | `voice/` | The tutorial's recorded lines and how to make them again |
@@ -97,7 +98,7 @@ Claude, account storage and file saving need the claude.ai artifact runtime. Els
 - Nothing half done is shown. An empty frame stands where the item will go until Claude has checked its own drawing (up to three times). Take apart opens when every part is in and Claude has checked where each one goes and the order.
 - The Yard tab adds porches, patios, pools and landscaping. Pool walls, retaining walls over 4 feet and high decks need an engineer or a permit. Yard items found online go through the same lookup as anything else.
 - A web page cannot start screen mirroring, so only the Android app has a button for it. On an Xbox, open the page in Edge. Edge can move its own pointer with the stick: the page notices and leaves that part to it.
-- The narrator has not been tried on a real phone or Xbox. The built-in voice plays the same way as the tutorial's recordings.
+- The narrator has not been tried on a real phone or Xbox. The built-in voice made a sentence in under half its own length on the test computer; a slow phone drops to fewer passes by itself.
 - The same build open on two screens stays in step through the account. The newest change wins.
 - Zoom goes down to about 2 inches from an item, and moves toward the fingers.
 - Every lookup has a second pass that adds small things to each piece and part: buttons, screws, vents, seams, names. It takes longer and uses more Claude usage. Items looked up before version 0.19 have an Add finer detail button.

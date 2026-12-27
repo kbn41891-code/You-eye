@@ -1,5 +1,5 @@
 /* Settings, messages from the phone to the Xbox, and which way the right stick turns */
-const VERSION = '0.25', cleanNotes = v => (Array.isArray(v?.list) ? v.list : []).filter(n => n && typeof n.t === 'string' && n.t.trim() && typeof n.i === 'string' && /^[a-z0-9]{4,20}$/.test(n.i)).slice(0, 12).map(n => ({ i: n.i, t: n.t.trim().slice(0, 1500), at: +n.at || 0, from: String(n.from || '').slice(0, 20) }));
+const VERSION = '0.26', cleanNotes = v => (Array.isArray(v?.list) ? v.list : []).filter(n => n && typeof n.t === 'string' && n.t.trim() && typeof n.i === 'string' && /^[a-z0-9]{4,20}$/.test(n.i)).slice(0, 12).map(n => ({ i: n.i, t: n.t.trim().slice(0, 1500), at: +n.at || 0, from: String(n.from || '').slice(0, 20) }));
 if (typeof module !== 'undefined') module.exports = { cleanNotes, VERSION };
 if (typeof document !== 'undefined') (() => {
   const LSG = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, LSS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { } }, safe = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -43,7 +43,7 @@ if (typeof document !== 'undefined') (() => {
       ${on ? XB ? `<h3>From your phone</h3>${list || '<p class="soft">Nothing yet. On your phone, open Home builder, tap Settings, and send a link or some words. It pops up here.</p>'}` : `<h3>Send to my Xbox</h3><p class="soft">Paste a link, or type an item or what you want built. It pops up on the Xbox when Home builder is open there.</p><textarea id="note-t" rows="3" maxlength="1500" aria-label="Link or words to send" placeholder="Paste a link or type here">${safe(draft)}</textarea><div class="row" style="margin-top:8px"><button class="go" data-set="send" ${sending ? 'disabled' : ''}>${sending ? 'Sending…' : 'Send'}</button></div>${list}` : PH ? '' : '<h3>Send to my Xbox</h3><p class="soft">This needs your Claude account. It shows up here once you are connected.</p>'}
       ${window.hb?.tv?.detailRow() || ''}
       <h3>Right stick on the controller</h3><div class="row">${flips()}</div><p class="soft" style="margin-top:8px">Changes right away. Close this and try it.</p>
-      <h3>Narrator</h3>${narrate.setRow()}<p class="soft" style="margin-top:8px">Reads the steps when something goes back together, and in lessons.</p>
+      <h3>Narrator</h3>${narrate.setRow()}<p class="soft" style="margin-top:8px">Read everything also reads what you look up, what you tap, and messages.</p>
       <h3>TV and controller</h3><div class="row"><button class="chip" data-set="tv">Button list and TV help</button>${innerWidth >= 860 ? `<button class="chip" data-set="big" aria-pressed="${window.tvBig()}">Big letters</button>` : ''}</div>
       <div class="row" style="margin-top:20px"><button class="go" data-set="close">Close</button></div><p class="soft" style="margin:14px 0 0">Version ${VERSION}</p>`; box.scrollTop = y;
   }
