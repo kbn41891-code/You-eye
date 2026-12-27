@@ -43,6 +43,8 @@ On Medium and High, the picture sharpens while nothing moves: the view is drawn 
 
 **Tutorial:** 16 sections with a recorded voice, about 11 minutes in all. It works the real app on a practice lot, with nothing saved and nothing looked up, and puts the person's own build back afterwards.
 
+**Look first, dig later:** picking an item only finds the exact one (up to three different searches, then it asks for the store link or a picture) and draws it. Tapping Take it apart starts the deep work: one search for manuals, exploded diagrams and schematics, one for teardowns, repair guides and videos, and then every section and part, with how each goes on, comes off and is fixed.
+
 **Exact items only:** before anything is drawn or broken down, Claude has to show a real page that names the exact brand and model. `exact.js` checks that. If it does not match, the lookup stops, says why, and offers other names to pick from. A part with no source is left out. A section nothing is published for is named, not guessed. A section with no published order says so. Lookups saved by older versions that were not about the exact item are no longer shown.
 
 **Narrator:** reads out what the app tells you: search results, what is being looked up, how an item works, any part you tap, each step, lessons, and Claude's replies. Settings can cut it back to steps only, or mute it. There are three voices: Claude's (`tts`), a natural one that runs on the device (`voice/talk`, about 80 MB, fetched once and kept), and the device's own. A voice that does not start is swapped for the next.
