@@ -63,6 +63,7 @@ Tests: `node android/grab.test.cjs`. The features that ask Claude are left out o
 | `blocks.js` | Whole buildings: ready-made list, placing, copying, turning, joining |
 | `shop.js` | Store links, checking what was read from a screenshot, the client estimate |
 | `explode.js` | Take apart: the house's own parts, and any product. Nothing about products is stored in the app: Claude looks up the plan of one, then every part of each section, and the result is kept with the build that uses it. `explode.test.cjs` checks looked-up answers |
+| `crew.js` | The finders and the checker, what the checker is asked, and putting its corrections in |
 | `builder.js` | Builder screen: 3D view, touch, editing, lessons, the Claude helper |
 | `plan.js` | Styles, room layout, input cleaning, plain-word reader |
 | `detail.js` | Surfaces, rounded edges, nails, hinges, laps and lettering, and how fine to draw from how far away |
@@ -70,7 +71,7 @@ Tests: `node android/grab.test.cjs`. The features that ask Claude are left out o
 | `estimate.js` | Whole-home quantities, prices, timeline, calculators |
 | `app.js` | Design screen |
 
-Tests: `node lumber.test.cjs`, `node openings.test.cjs`, `node skylight.test.cjs`, `node tilt.test.cjs`, `node rooms.test.cjs`, `node corners.test.cjs`, `node blocks.test.cjs`, `node shop.test.cjs`, `node yard.test.cjs`, `node tv.test.cjs`, `node explode.test.cjs`, `node names.test.cjs`, `node voice.test.cjs` and `node test.cjs`.
+Tests: `node lumber.test.cjs`, `node openings.test.cjs`, `node skylight.test.cjs`, `node tilt.test.cjs`, `node rooms.test.cjs`, `node corners.test.cjs`, `node blocks.test.cjs`, `node shop.test.cjs`, `node yard.test.cjs`, `node tv.test.cjs`, `node explode.test.cjs`, `node crew.test.cjs`, `node names.test.cjs`, `node voice.test.cjs` and `node test.cjs`.
 
 ## Limits
 
@@ -79,7 +80,8 @@ Prices are round US planning figures, not quotes. The app counts boards; it does
 Claude, account storage and file saving need the claude.ai artifact runtime. Elsewhere, builds are kept in the browser and Ask offers only the lessons.
 - Looked-up items use simple shapes placed by Claude from the published parts list and what is known about the item. They are not the maker's CAD. Each part says whether it was on a published list.
 - The lookup needs Claude, so it does not work in the offline Android test app. There, take apart covers the house, plus any item already looked up in the Claude version and copied over with its build.
-- One item is looked up at a time, two sections at once. A section takes 1 to 3 minutes. Each is saved as it arrives, and an unfinished item can be finished later.
+- One item is looked up at a time, by three finders that each take a section and one checker (`crew.js`). The checker compares each finished section with the sources and sends back what does not match, once; only the wrong parts are done again. A gun has two halves, so two finders. Claude runs only a few questions at once for one person and the rest wait their turn; if it is busy the crew gets smaller by itself.
+- Research from another helper, such as Manus, can be pasted in under Take apart anything. The page cannot call Manus itself. The research is treated as data and checked against sources. A section takes 1 to 3 minutes. Each is saved as it arrives, and an unfinished item can be finished later.
 - Guns can be picked from any maker, or typed in. Claude looks up the price, size, outside look and the pieces an owner takes off to clean it, then the replacement parts inside from the maker's parts list: trigger, springs, pins, extractor and so on. Standard parts only, with no machining sizes and nothing that changes how a gun fires.
 - Accessories and upgrades are found for the exact gun, priced, and drawn on it. Swapped pieces come off and finishes change the color.
 - Anything can be added by name (Add any item) and is drawn from what Claude finds, then checked by Claude against a picture of its own drawing and any pictures the person adds. Its breakdown follows, and any part or accessory can be opened again to see what is inside it.
