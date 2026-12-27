@@ -43,6 +43,8 @@ On Medium and High, the picture sharpens while nothing moves: the view is drawn 
 
 **Tutorial:** 16 sections with a recorded voice, about 11 minutes in all. It works the real app on a practice lot, with nothing saved and nothing looked up, and puts the person's own build back afterwards.
 
+**Exact items only:** before anything is drawn or broken down, Claude has to show a real page that names the exact brand and model. `exact.js` checks that. If it does not match, the lookup stops, says why, and offers other names to pick from. A part with no source is left out. A section nothing is published for is named, not guessed. A section with no published order says so. Lookups saved by older versions that were not about the exact item are no longer shown.
+
 **Narrator:** reads out what the app tells you: search results, what is being looked up, how an item works, any part you tap, each step, lessons, and Claude's replies. Settings can cut it back to steps only, or mute it. There are three voices: Claude's (`tts`), a natural one that runs on the device (`voice/talk`, about 80 MB, fetched once and kept), and the device's own. A voice that does not start is swapped for the next.
 
 ## Take apart
@@ -70,6 +72,7 @@ Tests: `node android/grab.test.cjs`. The features that ask Claude are left out o
 | `blocks.js` | Whole buildings: ready-made list, placing, copying, turning, joining |
 | `shop.js` | Store links, checking what was read from a screenshot, the client estimate |
 | `explode.js` | Take apart: the house's own parts, and any product. Nothing about products is stored in the app: Claude looks up the plan of one, then every part of each section, and the result is kept with the build that uses it. `explode.test.cjs` checks looked-up answers |
+| `exact.js` | The exact-item rule: a lookup must prove its sources name the brand and model that was asked for, or it stops |
 | `crew.js` | The finders and the checker, what the checker is asked, and putting its corrections in |
 | `things.js` | Furniture, appliances and fixtures, drawn with soft and curved shapes |
 | `light.js` | Sky, lawn, daylight, and the picture that sharpens itself while nothing moves |

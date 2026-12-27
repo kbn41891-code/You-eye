@@ -1,5 +1,5 @@
 // node shop.test.cjs
-const assert = require('assert'); const L = require('./lumber.js'), K = require('./blocks.js'), S = require('./shop.js'), near = (a, b, t = .02) => assert(Math.abs(a - b) <= t, a + ' vs ' + b), copy = o => JSON.parse(JSON.stringify(o));
+const assert = require('assert'); Object.assign(global, require('./exact.js')); const L = require('./lumber.js'), K = require('./blocks.js'), S = require('./shop.js'), near = (a, b, t = .02) => assert(Math.abs(a - b) <= t, a + ' vs ' + b), copy = o => JSON.parse(JSON.stringify(o));
 const b = L.EMPTY(); b.tax = b.spare = 0; const fit = (f, o) => { const p = L.newPiece(b, 'fit', { x: 0, z: 0 }, { f, ...o }); b.pieces.push(p); return p; };
 // a picked product replaces the planning price for that piece only, and takes its real size
 const a = fit('washer1'), c = fit('washer1'), was = L.bill(b).total; c.pr = { name: 'Brand <b>X</b> washer', store: "Lowe's", url: 'https://www.lowes.com/pd/1', price: 698, date: '2026-12-26', w: 27, d: 32, h: 39, col: '#444444' };
