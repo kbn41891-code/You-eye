@@ -87,7 +87,7 @@ Tests: `node android/grab.test.cjs`. The features that ask Claude are left out o
 | `estimate.js` | Whole-home quantities, prices, timeline, calculators |
 | `app.js` | Design screen |
 
-Tests: `node lumber.test.cjs`, `node openings.test.cjs`, `node skylight.test.cjs`, `node tilt.test.cjs`, `node rooms.test.cjs`, `node corners.test.cjs`, `node blocks.test.cjs`, `node shop.test.cjs`, `node yard.test.cjs`, `node tv.test.cjs`, `node explode.test.cjs`, `node crew.test.cjs`, `node names.test.cjs`, `node voice.test.cjs` and `node test.cjs`.
+Tests: `node lumber.test.cjs`, `node openings.test.cjs`, `node skylight.test.cjs`, `node tilt.test.cjs`, `node rooms.test.cjs`, `node nestle.test.cjs`, `node corners.test.cjs`, `node blocks.test.cjs`, `node shop.test.cjs`, `node yard.test.cjs`, `node tv.test.cjs`, `node explode.test.cjs`, `node crew.test.cjs`, `node names.test.cjs`, `node voice.test.cjs` and `node test.cjs`.
 
 ## Limits
 
@@ -100,7 +100,7 @@ Claude, account storage and file saving need the claude.ai artifact runtime. Els
 - Research from another helper, such as Manus, can be pasted in under Take apart anything. The page cannot call Manus itself. The research is treated as data and checked against sources. A section takes 1 to 3 minutes. Each is saved as it arrives, and an unfinished item can be finished later.
 - Guns can be picked from any maker, or typed in. Claude looks up the price, size, outside look and the pieces an owner takes off to clean it. When Take apart is tapped it finds the replacement parts inside from the maker's parts list: trigger, springs, pins, extractor and so on. Standard parts only, with no machining sizes and nothing that changes how a gun fires.
 - Accessories and upgrades are found for the exact gun, priced, and drawn on it. Swapped pieces come off and finishes change the color.
-- Anything can be added by name (Add any item) and is drawn from what Claude finds, then checked by Claude against a picture of its own drawing and any pictures the person adds. Its breakdown waits for Take apart, and any part or accessory can be opened again to see what is inside it.
+- Anything can be added by name (Find any item, by name or link, whichever store has it) and is drawn from what Claude finds, then checked by Claude against a picture of its own drawing and any pictures the person adds. Its breakdown waits for Take apart, and any part or accessory can be opened again to see what is inside it.
 - What was picked last is looked up first. Only the build on screen looks things up. A drawing cut off when the app closed goes on by itself behind anything new. A parts lookup goes on when Take apart is tapped again.
 - Nothing half done is shown. An empty frame stands where the item will go until Claude has checked its own drawing (up to three times). Take apart opens when every part is in and Claude has checked where each one goes and the order.
 - The Yard tab adds porches, patios, pools and landscaping. Pool walls, retaining walls over 4 feet and high decks need an engineer or a permit. Yard items found online go through the same lookup as anything else.
@@ -112,3 +112,7 @@ Claude, account storage and file saving need the claude.ai artifact runtime. Els
 - Detail is Low, Medium or High (in Settings). Medium is the start on an Xbox and weaker devices, High elsewhere. If it runs slowly and nobody has chosen, it goes down one by itself.
 - On a controller the right stick only turns the view, the triggers only zoom, and spreading parts is on the D-pad. Scrolls, arrow keys and fingers the browser makes up from a stick are ignored.
 - `names.test.cjs` checks that no two page scripts define the same name.
+- Real pictures of an item, gathered from its own pages (`finder/`), are kept in the person's private data under `lists/finds`. An item with pictures waiting shows Draw it from its real pictures. All of them go to Claude, the first ones whole and the rest on sheets.
+- More pictures never start a drawing over. They are compared with it piece by piece, and what is missing is added. It is only started again when it turns out to be of the wrong thing.
+- Simple shapes (`STANDINS`) are free stand-ins for laying out a room. They never call Claude.
+- An item that is let go of somewhere it cannot work goes to the closest spot that does (`nestle` in `rooms.js`): clear of walls, doorways and other things, on the same side of the wall, with room to use it. It is turned round only when that is what makes it work close by. Zoomed right in, small gaps to a wall are left alone.

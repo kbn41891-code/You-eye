@@ -31,6 +31,11 @@ const FIT = {
   wire: ['Electrical cable', 10, .1, .1, .75, .9, 'ft'], pipe: ['Water pipe', 10, .1, .1, 1.6, 6, 'ft'], drain: ['Drain pipe', 10, .3, .3, 3.2, 11, 'ft'], duct: ['Air duct', 10, 1, .7, 9, 13, 'ft'],
   fireplace: ['Fireplace', 5, 1.6, 4.5, 3200, 2200, 'each', 'fireplace'],
   // gun storage, furniture with a hidden compartment, and what goes in a panic room
+  // more shapes for laying a room out. Each is only a stand-in until the real one is looked up
+  tubcorner: ['Corner tub', 5, 5, 2, 1600, 1500, 'each'], tubfree: ['Freestanding tub', 5.6, 2.7, 2, 1500, 1300, 'each'], jettub: ['Two-person jetted tub', 6, 4, 2.1, 2600, 1600, 'each'], showcorner: ['Corner shower', 3.2, 3.2, 6.6, 1200, 1500, 'each'], twosink: ['Double bathroom sink', 5, 1.8, 2.8, 1300, 1000, 'each'],
+  island: ['Kitchen island', 6, 3, 3, 1800, 500, 'each'], sidefridge: ['Two-door fridge', 3, 2.6, 5.9, 1900, 60, 'each'],
+  king: ['King bed', 6.6, 6.9, 2, 0, 0, 'each'], full: ['Full bed', 4.7, 6.5, 2, 0, 0, 'each'], bunk: ['Bunk bed', 3.6, 6.7, 5.4, 0, 0, 'each'], crib: ['Crib', 4.5, 2.4, 3.3, 0, 0, 'each'],
+  corner: ['Corner sofa', 9, 7, 2.8, 0, 0, 'each'], loveseat: ['Loveseat', 5, 3, 2.8, 0, 0, 'each'], dining: ['Long dining table', 6.5, 4.8, 2.5, 0, 0, 'each'],
   thing: ['Item', 2, 2, 2, 0, 0, 'each'],
   tvflat: ['Flat TV wall mount', 2, .1, 1.3, 35, 120, 'each'], tvtilt: ['Tilting TV wall mount', 2, .22, 1.3, 45, 120, 'each'], tvarm: ['Swing arm TV wall mount', 1.5, .4, 1.3, 90, 150, 'each'], tvceil: ['TV ceiling mount', 1.3, .36, 2.5, 95, 190, 'each'],
   gunsafe: ['Gun safe', 2.5, 2.2, 5, 900, 200, 'each'], guncab: ['Gun cabinet', 2.7, 1.2, 6.2, 700, 50, 'each'], gunrack: ['Gun rack wall', 4, .6, 5, 450, 120, 'each'], ammo: ['Ammo cabinet', 1.5, 1.2, 3, 250, 40, 'each'], bench: ['Workbench', 5, 2.2, 5, 450, 80, 'each'], rifle: ['Rifle', 3.4, .2, .65, 800, 0, 'each'], shotgun: ['Shotgun', 3.9, .2, .5, 500, 0, 'each'], pistol: ['Handgun', .65, .12, .45, 550, 0, 'each'],
@@ -49,6 +54,7 @@ function seatGun(b, p) { for (const r of b.pieces.filter(q => q.k === 'fit' && q
 const fitSize = p => { const f = FIT[p.f], r = p.pr || {}; if (p.sz) return p.sz; /* a TV off its stand is just the screen */ if (p.mt) { const w = r.w ? r.w / 12 : 4.8; return [w, r.d && r.d <= 5 ? r.d / 12 : .25, r.h && r.h < 40 ? r.h / 12 : w * .58]; } return [STRETCHY.has(p.f) ? p.l : r.w ? r.w / 12 : f[1], r.d ? r.d / 12 : f[2], r.h ? r.h / 12 : f[3]]; };
 Object.assign(FIT, YARDFIT); Object.assign(GOODS, YARDGOODS, OPENGOODS);
 for (const k in FIT) GOODS['f_' + k] = [YARD.has(k) ? 'yard' : 'more', FIT[k][0], FIT[k][6], FIT[k][4], FIT[k][5]];
+const STANDINS = { Bathroom: ['toilet', 'vanity', 'twosink', 'tub', 'tubcorner', 'tubfree', 'jettub', 'shower', 'showcorner'], Kitchen: ['cabinets', 'island', 'ksink', 'stove', 'fridge', 'sidefridge', 'dining', 'roundtable'], Bedroom: ['single', 'full', 'bed', 'king', 'bunk', 'crib', 'dresser'], 'Living room': ['sofa', 'loveseat', 'corner', 'armchair', 'coffee', 'tv', 'desk', 'rug', 'fireplace'] };
 const STRETCHY = new Set(['wire', 'pipe', 'drain', 'duct', 'cabinets']);
 const KINDS = {
   slab: { stage: 'base', label: 'Concrete slab', make: { l: 32, w: 24, t: 4, edge: 12, y: .4 } }, crawl: { stage: 'base', label: 'Foundation walls', make: { l: 32, w: 24, h: 1.5, depth: 2, t: 8, y: 0 } }, cwall: { stage: 'base', label: 'Concrete wall', make: { l: 16, h: 8, t: 8, plate: true, proof: true, foam: true, berm: false, fur: false, op: [] } }, strip: { stage: 'base', label: 'Footing', make: { l: 16, w: 16 * IN, t: 8, y: -1 } }, pier: { stage: 'base', label: 'Concrete pier', make: { dia: 12, h: .5, depth: 3, y: 0 } },
