@@ -11,6 +11,10 @@ A phone app for building a house from the ground up in 3D while it counts every 
 
 **Walls** lifts the roof off and looks down into the building being worked on, with the studs showing. Drag from any stud to pull out a wall: 2×4 studs every 16 inches, snapping square, straight, to 45° and onto other walls. Other angles go in steps of 5°.
 
+**TV mounts:** a TV can stand on the floor, bolt flat to a wall, tilt, ride a swing arm or hang from the ceiling. It slides along the wall and skips doors and windows, and the mount follows it. The mount is its own item with a price, and can be swapped for a real one from a store.
+
+**Full screen** (the corners button) drops the tabs and tools to one slim bar. Pull the bar up or tap it to get them back. Pulling down on the tabs does the same.
+
 **Roof off** hides the roof on any tab so walls and items inside are easy to reach. The Walls tab turns it on, the Roof tab turns it off, and nothing is deleted.
 
 **Rotate** and **Delete** show on the picture for whatever is selected. Rotate turns pieces, fixtures and whole buildings 45° a tap. In a room it turns the fixtures, a window goes on its side, and a door swaps its hinges. A tilted building is straightened while it is changed and then set back, so resizing, rooms and joining work at any angle.

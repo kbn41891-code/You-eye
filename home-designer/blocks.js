@@ -100,7 +100,7 @@ function join(b, t, width = 5) {
   const mid = (t.lo + t.hi) / 2, w = clamp(width, 2.5, t.hi - t.lo - 1.2); for (const q of [t.p, t.q]) { const a = along(q, t.x, t.lo), c = along(q, t.x, t.hi), lo = Math.min(a, c), hi = Math.max(a, c); q.op = q.op.filter(o => o.x + o.w / 2 < lo || o.x - o.w / 2 > hi); q.op.push({ id: uid(), t: 'open', x: along(q, t.x, mid), w, h: Math.min(82 / 12, q.h - .75), sill: 0 }); if (t.hi - t.lo > q.l * .9) q.clad = 'none'; }
 }
 /* Keep things that belong together matched after any change */
-function settle(b) { for (const t of tiltsOf(b)) inFrame(b, t, () => { globalThis.keepCorners?.(b); settleBlocks(b); if (!t) settleSkies(b); sizeHeaders(b, p => !p.g || tiltOf(b, p.g) === 0); }); return b; }
+function settle(b) { for (const t of tiltsOf(b)) inFrame(b, t, () => { globalThis.keepCorners?.(b); settleBlocks(b); if (!t) settleSkies(b); sizeHeaders(b, p => !p.g || tiltOf(b, p.g) === 0); }); globalThis.holdTvs?.(b); return b; }
 const tiltsOf = b => [0, ...new Set(blocksOf(b).map(g => tiltOf(b, g)).filter(Boolean))]; globalThis.sizeAll = b => { for (const t of tiltsOf(b)) inFrame(b, t, () => sizeHeaders(b, p => !p.g || tiltOf(b, p.g) === 0)); return b; };
 function settleBlocks(b) {
   const gs = blocksOf(b).filter(g => !tiltOf(b, g)); if (!gs.length) return; const f = Object.fromEntries(gs.map(g => [g, blockRect(b, g)]));

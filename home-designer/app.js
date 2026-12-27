@@ -71,7 +71,7 @@ function moveWalk(dt) {
 
 /* ---------- touch: one finger turns, two fingers zoom and slide, a tap picks ---------- */
 const ptr = new Map(), keys = {}, stickV = { x: 0, y: 0 }; let pinch = null, moved = 0;
-stage.addEventListener('pointerdown', e => { if (e.target.closest('.pill,#stick') || mode === 'plan') return; stage.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); if (ptr.size === 1) moved = 0; pinch = null; });
+stage.addEventListener('pointerdown', e => { if (e.target.closest('.pill,.fullbtn,#stick') || mode === 'plan') return; stage.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY]); if (ptr.size === 1) moved = 0; pinch = null; });
 stage.addEventListener('pointermove', e => {
   const p = ptr.get(e.pointerId); if (!p || !world) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; p[0] = e.clientX; p[1] = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
   if (mode === 'walk') { walk.yaw += dx * .006; walk.pitch = clamp(walk.pitch + dy * .005, -1.1, 1.1); }
