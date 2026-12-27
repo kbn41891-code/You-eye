@@ -49,5 +49,5 @@ const dug = d => d && (d.papers.length || d.parts.length) ? `\nA search for its 
 /* Parts with a source for this item. The rest is left out, never guessed */
 const withSource = (parts, own = false) => (parts || []).filter(p => p.seen === true && (own || p.src));
 /* A store's search or category page is not the item's page, and a price from one is not its price */
-const itemPage = u => { try { const x = new URL(u), p = x.pathname.toLowerCase(); return x.protocol === 'https:' && p.length > 1 && !/\/(sb\d+|search|s|b|c|cat|category|categories|collections|browse|shop)(\/|$)/.test(p.replace(/\/(collections\/[^/]+\/)?products?\/.+$/, '/item')) && !/(^|&)(q|k|query|keyword|search|searchterm|ntt)=/i.test(x.search.slice(1)); } catch { return false; } };
+const itemPage = u => { try { const x = new URL(u), p = x.pathname.toLowerCase(); return x.protocol === 'https:' && p.length > 1 && !/\/(sb\d+|search|s|b|c|cat|category|categories|collections|browse)(\/|$)|^\/shop\/?$/.test(p.replace(/\/(collections\/[^/]+\/)?products?\/.+$/, '/item')) && !/(^|&)(q|k|query|keyword|search|searchterm|ntt)=/i.test(x.search.slice(1)); } catch { return false; } };
 if (typeof module !== 'undefined') module.exports = { modelsIn, notSame, cleanNear, cleanProof, withSource, itemPage, fits, FINDIT, cleanPlace, placed, DIG, cleanDig, dug };
