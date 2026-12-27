@@ -33,6 +33,8 @@ class Materials {
     let m;
     if (k === 'glass') m = new THREE.MeshStandardMaterial({ color: 0x9fc0cc, roughness: .06, metalness: .35, transparent: true, opacity: .62, depthWrite: false, side: THREE.DoubleSide, emissive: 0xffb65c, emissiveIntensity: 0 });
     else if (k === 'water') m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .08, metalness: .25 });
+    else if (k === 'pool') m = new THREE.MeshStandardMaterial({ color: 0x2f9cc4, roughness: .07, metalness: .2, transparent: true, opacity: .55, depthWrite: false, side: THREE.DoubleSide });
+    else if (k === 'mesh') m = new THREE.MeshLambertMaterial({ color: 0x3a4146, transparent: true, opacity: .2, depthWrite: false, side: THREE.DoubleSide });
     else if (k === 'gloss') m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .25, metalness: .3 });
     else {
       m = new THREE.MeshLambertMaterial({ vertexColors: true });
@@ -77,7 +79,7 @@ class Kit {
     for (const k in this.m) {
       const o = this.m[k]; if (!o.i.length) continue; const [part, tex] = k.split('|'), b = new THREE.BufferGeometry();
       b.setAttribute('position', new THREE.Float32BufferAttribute(o.p, 3)); b.setAttribute('normal', new THREE.Float32BufferAttribute(o.n, 3)); b.setAttribute('color', new THREE.Float32BufferAttribute(o.c, 3)); b.setAttribute('uv', new THREE.Float32BufferAttribute(o.u, 2)); b.setIndex(o.i);
-      const m = new THREE.Mesh(b, mats.get(tex)); m.userData.part = part; m.castShadow = part !== 'glass' && part !== 'ground' && part !== 'far'; m.receiveShadow = part !== 'far' && part !== 'glass'; g.add(m);
+      const m = new THREE.Mesh(b, mats.get(tex)); m.userData.part = part; m.castShadow = !/^(glass|pool|mesh)$/.test(tex) && part !== 'glass' && part !== 'ground' && part !== 'far'; m.receiveShadow = part !== 'far' && part !== 'glass'; g.add(m);
     }
     return g;
   }

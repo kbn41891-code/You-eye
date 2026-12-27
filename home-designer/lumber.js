@@ -1,11 +1,11 @@
 /* Ground-up building: each piece is worked out as real boards, sheets and pours.
    The 3D view draws these same boards, so what you see is what gets counted. Feet everywhere; y = 0 is the ground. */
-if (typeof module !== 'undefined') Object.assign(globalThis, require('./plan.js'), require('./estimate.js'));
+if (typeof module !== 'undefined') Object.assign(globalThis, require('./plan.js'), require('./estimate.js'), require('./yard.js'));
 const IN = 1 / 12;
 // size: [label, thickness in, width in, $ per foot, labour $ per foot]
 const LUMBER = {
   '1x4': ['1×4', .75, 3.5, .9, 1.5], '1x6': ['1×6', .75, 5.5, 1.3, 1.5], '2x4': ['2×4', 1.5, 3.5, .55, 1], '2x6': ['2×6', 1.5, 5.5, .85, 1.1], '2x8': ['2×8', 1.5, 7.25, 1.15, 1.3], '2x10': ['2×10', 1.5, 9.25, 1.6, 1.5], '2x12': ['2×12', 1.5, 11.25, 2.1, 1.7],
-  '2x4t': ['2×4 treated', 1.5, 3.5, .8, 1], '2x6t': ['2×6 treated', 1.5, 5.5, 1.2, 1.1], '2x8t': ['2×8 treated', 1.5, 7.25, 1.6, 1.3], '2x10t': ['2×10 treated', 1.5, 9.25, 2.2, 1.5], '4x4': ['4×4 treated', 3.5, 3.5, 1.9, 2], '4x6': ['4×6 treated', 3.5, 5.5, 2.9, 2.2], '6x6': ['6×6 treated', 5.5, 5.5, 4.5, 2.6], lvl: ['LVL 1¾×11⅞', 1.75, 11.875, 7.5, 2.5], ij: ['I-joist 11⅞', 2.3, 11.875, 3.6, 1.3],
+  '2x4t': ['2×4 treated', 1.5, 3.5, .8, 1], '2x6t': ['2×6 treated', 1.5, 5.5, 1.2, 1.1], '2x8t': ['2×8 treated', 1.5, 7.25, 1.6, 1.3], '2x10t': ['2×10 treated', 1.5, 9.25, 2.2, 1.5], '2x12t': ['2×12 treated', 1.5, 11.25, 2.9, 1.7], '4x4': ['4×4 treated', 3.5, 3.5, 1.9, 2], '4x6': ['4×6 treated', 3.5, 5.5, 2.9, 2.2], '6x6': ['6×6 treated', 5.5, 5.5, 4.5, 2.6], lvl: ['LVL 1¾×11⅞', 1.75, 11.875, 7.5, 2.5], ij: ['I-joist 11⅞', 2.3, 11.875, 3.6, 1.3],
 };
 const STOCK = [8, 10, 12, 14, 16, 20], KERF = .125 * IN;
 // everything that is not a board: [stage, label, unit, material $, labour $]
@@ -45,7 +45,8 @@ const baseY = p => p.y - (p.k === 'fit' && HANG[p.f] || 0);
 /* A new gun goes on the next free row of a gun rack, if there is one */
 function seatGun(b, p) { for (const r of b.pieces.filter(q => q.k === 'fit' && q.f === 'gunrack')) for (let i = 4; i >= 0; i--) { const y = r.y + .5 + i * .85; if (b.pieces.some(q => q.k === 'fit' && GUNS.has(q.f) && Math.abs(q.y - y) < .3 && Math.hypot(q.x - r.x, q.z - r.z) < 1.2)) continue; const a = r.r * Math.PI / 180, d = fitSize(r)[1] / 2 + .08; return Object.assign(p, { x: r.x + Math.sin(a) * d, z: r.z + Math.cos(a) * d, y, r: r.r }); } while (b.pieces.some(q => q.k === 'fit' && GUNS.has(q.f) && Math.abs(q.y - p.y) < .3 && Math.abs(q.x - p.x) < 3 && Math.abs(q.z - p.z) < .8)) p.z += 1; return p; }
 const fitSize = p => { const f = FIT[p.f], r = p.pr || {}; return [STRETCHY.has(p.f) ? p.l : r.w ? r.w / 12 : f[1], r.d ? r.d / 12 : f[2], r.h ? r.h / 12 : f[3]]; };
-for (const k in FIT) GOODS['f_' + k] = ['more', FIT[k][0], FIT[k][6], FIT[k][4], FIT[k][5]];
+Object.assign(FIT, YARDFIT); Object.assign(GOODS, YARDGOODS);
+for (const k in FIT) GOODS['f_' + k] = [YARD.has(k) ? 'yard' : 'more', FIT[k][0], FIT[k][6], FIT[k][4], FIT[k][5]];
 const STRETCHY = new Set(['wire', 'pipe', 'drain', 'duct', 'cabinets']);
 const KINDS = {
   slab: { stage: 'base', label: 'Concrete slab', make: { l: 32, w: 24, t: 4, edge: 12, y: .4 } }, crawl: { stage: 'base', label: 'Foundation walls', make: { l: 32, w: 24, h: 1.5, depth: 2, t: 8, y: 0 } }, cwall: { stage: 'base', label: 'Concrete wall', make: { l: 16, h: 8, t: 8, plate: true, proof: true, foam: true, berm: false, fur: false, op: [] } }, strip: { stage: 'base', label: 'Footing', make: { l: 16, w: 16 * IN, t: 8, y: -1 } }, pier: { stage: 'base', label: 'Concrete pier', make: { dia: 12, h: .5, depth: 3, y: 0 } },
@@ -54,8 +55,9 @@ const KINDS = {
   room: { stage: 'walls', label: 'Room', make: { l: 10, w: 10, use: 'other' } },
   gable: { stage: 'roof', label: 'Gable roof', make: { l: 32, w: 24, p: 6, oh: 1, s: '2x8', sp: 16, truss: false, cj: true, lap: true, ends: true, e0: false, e1: false, deck: true, cover: 'shingle', ins: true } }, hip: { stage: 'roof', label: 'Hip roof', make: { l: 32, w: 24, p: 6, oh: 1, s: '2x8', sp: 16, cj: true, lap: true, deck: true, cover: 'shingle', ins: true } }, earth: { stage: 'roof', label: 'Earth-covered roof', make: { l: 32, w: 24, t: 12, soil: 1.5, foam: true } }, shed: { stage: 'roof', label: 'Shed roof', make: { l: 16, w: 12, p: 3, oh: 1, s: '2x8', sp: 16, ends: false, e0: false, e1: false, deck: true, cover: 'metal', ins: false } },
   board: { stage: 'more', label: 'Board', make: { l: 8, s: '2x4', lay: 'flat', tilt: 0 } }, sheet: { stage: 'more', label: 'Sheet', make: { l: 8, w: 4, m: 'ply', up: false } }, fit: { stage: 'more', label: 'Fitting', make: { f: 'toilet' } },
+  ...YARDKINDS,
 };
-const STAGES = { base: 'Foundation', floor: 'Floor', walls: 'Walls', roof: 'Roof', finish: 'Inside finishes', more: 'Boards and fittings' };
+const STAGES = { base: 'Foundation', floor: 'Floor', walls: 'Walls', roof: 'Roof', yard: 'Porch, pool and yard', finish: 'Inside finishes', more: 'Boards and fittings' };
 for (const t of [LUMBER, GOODS, FIT, KINDS, CLAD, ROOFING]) Object.setPrototypeOf(t, null); // so odd names in saved data never match
 const thick = s => LUMBER[s][1] * IN, wide = s => LUMBER[s][2] * IN;
 const slope = p => Math.hypot(12, p) / 12;
@@ -69,6 +71,7 @@ function parts(p) {
   // boards laid along x: flat (wide side down) or on edge
   const alongX = (s, x0, x1, y, z, flat, o) => B(s, x1 - x0, [(x0 + x1) / 2, y + (flat ? thick(s) : wide(s)) / 2, z], [x1 - x0, flat ? thick(s) : wide(s), flat ? wide(s) : thick(s)], { sp: true, ...o });
   const at = (len, sp, t) => { const a = []; for (let x = -len / 2 + t / 2; x < len / 2 - t; x += sp * IN) a.push(x); a.push(len / 2 - t / 2); return a; };
+  if (KINDS[p.k].stage === 'yard') { yardParts(p, B, add, thick, wide); return out; }
   if (p.k === 'slab') {
     const t = p.t * IN, e = p.edge * IN, v = p.l * p.w * t + (p.l * 2 + p.w * 2) * 1 * Math.max(0, e - t); add('concrete', v / 27 * 1.05); add('gravel', p.l * p.w * 4 * IN / 27 * 1.1); add('barrier', p.l * p.w * 1.1); add('dig', (p.l * p.w * .5 + (p.l + p.w) * 2 * Math.max(0, e - t)) / 27); add('forms', (p.l + p.w) * 2);
     add('rebar', (Math.ceil(p.l / 2) + 1) * p.w + (Math.ceil(p.w / 2) + 1) * p.l + (p.l + p.w) * 4);
@@ -137,7 +140,7 @@ function parts(p) {
 }
 /* Size of the box around a piece, before turning: length x, width z, bottom and top relative to its y */
 function box(p) {
-  const s = p.s && LUMBER[p.s];
+  const s = p.s && LUMBER[p.s]; if (KINDS[p.k].stage === 'yard') return yardBox(p);
   switch (p.k) {
     case 'slab': return [p.l, p.w, -Math.max(0, p.edge - p.t) * IN, p.t * IN]; case 'crawl': return [p.l, p.w, -p.depth - 8 * IN, p.h + thick('2x6t')]; case 'cwall': return [p.l, p.t * IN, 0, p.h + (p.plate ? thick('2x6t') : 0)]; case 'room': return [p.l, p.w, 0, .05]; case 'earth': return [p.l, p.w, 0, p.t * IN + p.soil]; case 'strip': return [p.l, p.w, 0, p.t * IN]; case 'pier': return [p.dia * IN, p.dia * IN, -p.depth, p.h];
     case 'floor': return [p.l, p.w, 0, wide(p.s) + (p.sub ? .75 * IN : 0)]; case 'beam': return [p.l, p.n * thick(p.s), 0, wide(p.s)]; case 'post': return [thick(p.s), wide(p.s), 0, p.h]; case 'stairs': return [p.w, (Math.ceil(p.h * 12 / 7.75 - 1e-9) - 1) * 10 * IN, 0, p.h]; case 'wall': return [p.l, wide(p.s), 0, p.h];
@@ -168,6 +171,8 @@ function bill(b) {
     if (p.k === 'earth') { const s = Math.min(p.l, p.w), turn = p.l < p.w; warn.push('A roof covered in earth is extremely heavy. An engineer must design the roof, walls and footings before anyone builds it.'); if (s > 16 && !midSupport(b, p, Math.max(p.l, p.w), s, turn)) warn.push('The concrete roof spans too far. Put a concrete wall under the middle.'); }
     if (p.k === 'cwall' && p.berm && p.op.length) warn.push('Earth is piled against a wall that has a door or window. Turn the earth off for that wall, or move the opening.');
   }
+  for (const p of b.pieces) { if (p.k === 'rwall' && p.h > 4) warn.push('A retaining wall over 4 ft needs an engineer and a permit.'); if (p.k === 'porch' && p.h > 2.5 && !p.con && !p.rail) warn.push('A deck this high needs a railing. Turn the railing on.'); }
+  if (b.pieces.some(p => p.k === 'pool' || p.f === 'gpool' || p.f === 'abovepool' && !p.pr) && !b.pieces.some(p => p.k === 'fence')) warn.push('Most towns require a fence with a gate that closes and latches itself around a pool. Call 811 before you dig.');
   const F = b.fin || {}; if (F.floor || F.trim || F.paint) { // finishes follow the walls that have drywall
     const ws = b.pieces.filter(p => p.k === 'wall' && !p.pony && p.dry !== 'none'); let area = 0, ft = 0; for (const p of b.pieces) if ((p.k === 'slab' || p.k === 'floor' && p.sub) && ws.some(w => Math.abs(w.y - topOf(p)) < .3 && over(p, w))) area += p.l * p.w;
     for (const w of ws) { const n = w.dry === 'both' ? 2 : 1; ft += w.l * n; for (const o of w.op) ft += n * (o.t === 'window' ? 2 * (o.w + o.h) : (o.t === 'garage' ? 0 : 2 * o.h + o.w) - o.w); } if (F.floor && area) q['fl_' + F.floor] = area * 1.1; if (F.trim && ft > 0) q.trim = ft * 1.1; if (F.paint && dry) q.paint = dry * 32 / 1.1 * 2 / 350;
@@ -176,7 +181,7 @@ function bill(b) {
   for (const p of b.pieces) if (p.k === 'fit') { if (p.pr) { const k = p.f + JSON.stringify(p.pr); picked.has(k) ? picked.get(k).n++ : picked.set(k, { p, n: 1 }); } else if (!FIT[p.f][4]) unpriced.add(FIT[p.f][0]); }
   for (const s in LUMBER) if (cuts[s]) { const bins = packs[s] = pack(cuts[s], b.stock[s] > 0 ? b.stock[s] : 'auto'), by = {}; for (const x of bins) by[x.len] = (by[x.len] || 0) + 1; const [mat, lab, own] = price(s, LUMBER[s][3], LUMBER[s][4]); for (const L of Object.keys(by).map(Number).sort((a, c) => a - c)) { const one = b.prices[s + '@' + L]; lines.push({ k: s, len: L, src: src[s + '@' + L], st: Object.keys(STAGES).find(k => where[s][k]), lumber: true, label: `${LUMBER[s][0]} × ${L} ft`, qty: by[L], unit: by[L] === 1 ? 'board' : 'boards', mat: one ? one[0] : mat * L, lab: (one ? one[1] : lab) * L, own: own || !!one }); } }
   for (const k in GOODS) if (q[k]) { const [st, label, unit, m, l] = GOODS[k], [mat, lab, own] = price(k, m, l), n = ['sheet', 'each'].includes(unit) ? Math.ceil(q[k] - 1e-6) : Math.ceil(q[k] * 10 - 1e-6) / 10; lines.push({ k, st, label, qty: n, unit: unit === 'each' ? '' : ['sheet', 'square', 'gallon'].includes(unit) && n !== 1 ? unit + 's' : unit, mat, lab, own, src: own ? src[k] : undefined }); }
-  for (const { p, n } of picked.values()) lines.push({ k: 'f_' + p.f, pick: p.id, st: 'more', label: p.f === 'thing' ? p.pr.name : FIT[p.f][0], qty: n, unit: '', mat: p.pr.price, lab: b.prices['f_' + p.f]?.[1] ?? FIT[p.f][5], own: true, src: p.pr });
+  for (const { p, n } of picked.values()) lines.push({ k: 'f_' + p.f, pick: p.id, st: YARD.has(p.f) ? 'yard' : 'more', label: isAny(p) ? p.pr.name : FIT[p.f][0], qty: n, unit: '', mat: p.pr.price, lab: b.prices['f_' + p.f]?.[1] ?? FIT[p.f][5], own: true, src: p.pr });
   { const acc = new Map(); for (const p of b.pieces) for (const a of p.acc || []) { const k = a.name + a.price; acc.has(k) ? acc.get(k).n++ : acc.set(k, { p, a, n: 1 }); } let i = 0; for (const { p, a, n } of acc.values()) lines.push({ k: 'acc' + i++, pick: p.id, st: 'more', label: a.name, qty: n, unit: '', mat: a.price, lab: 0, own: a.price > 0, src: a }); }
   for (const x of b.extra) lines.push({ k: 'x_' + x.id, st: 'more', label: x.name, qty: x.qty, unit: '', mat: x.price, lab: 0, own: true, custom: x.id, src: x.store || x.url ? { store: x.store, url: x.url, date: x.date, ...(x.pic && { pic: x.pic }) } : undefined });
   for (const l of lines) { l.M = l.qty * l.mat; l.L = b.labour ? l.qty * l.lab : 0; l.total = l.M + l.L; }
@@ -187,6 +192,19 @@ function midSupport(b, p, l, w, hip) {
   for (const q of b.pieces) { if (q === p || !['beam', 'wall', 'cwall', 'crawl', 'strip'].includes(q.k) || Math.abs(topOf(q) - p.y) > .1) continue; const c = area2(q), [s, e, u, v] = along ? [c.z0, c.z1, c.x0, c.x1] : [c.x0, c.x1, c.z0, c.z1]; if (q.k !== 'crawl' && s < mid + .5 && e > mid - .5) got += v - u; }
   return got > l * .6;
 }
+/* A new thing for the yard: a porch goes against the house, the rest on free ground beside it unless a place was given */
+function newYard(b, k, at, o) {
+  const { side, ...q0 } = o, p = { id: uid(), k, x: 0, z: 0, y: 0, r: 0, ...JSON.parse(JSON.stringify(KINDS[k].make)), ...q0 }, given = 'x' in o && 'z' in o, bases = b.pieces.filter(q => (q.k === 'floor' || q.k === 'slab') && topOf(q) > -1), low = bases.filter(q => topOf(q) < Math.min(...bases.map(topOf)) + 1), clear = (m, list, e = .1) => !list.some(q => { const r = area2(q); return m.x0 < r.x1 - e && r.x0 < m.x1 - e && m.z0 < r.z1 - e && r.z0 < m.z1 - e; });
+  if (k === 'porch' && low.length && !given) {
+    const h = largest(low), f = area2(h), all = ['front', 'back', 'right', 'left'], first = all.includes(side) ? side : 'front', others = b.pieces.filter(q => q !== h && ['floor', 'slab', 'porch', 'pool'].includes(q.k) && !(q.k !== 'porch' && q.k !== 'pool' && topOf(q) < -1)); if (!('h' in o)) p.h = Math.max(p.con ? .35 : .6, Math.min(8, topOf(h) - (p.con ? .1 : .04))); if (topOf(h) > 2.6 && !p.con) p.rail = true;
+    for (const s of [first, ...all.filter(x => x !== first)]) { const X = s === 'right' || s === 'left', L = X ? f.z1 - f.z0 : f.x1 - f.x0, q = { ...p, l: 'l' in o ? p.l : Math.min(40, Math.max(6, L)), r: { front: 0, right: 90, back: 180, left: 270 }[s] }; q.x = X ? s === 'right' ? f.x1 + q.w / 2 : f.x0 - q.w / 2 : (f.x0 + f.x1) / 2; q.z = X ? (f.z0 + f.z1) / 2 : s === 'front' ? f.z1 + q.w / 2 : f.z0 - q.w / 2; if (clear(area2(q), others)) return q; }
+  }
+  if (k === 'porch' && !low.length && !('free' in o)) p.free = true; if (k === 'pool' && p.d2 < p.d1) p.d2 = p.d1; if (p.f === 'gpool') p.y = .1 - fitSize(p)[2]; if (given) return p;
+  const solid = b.pieces.filter(q => q.k !== 'room' && !(q.k === 'fit' && !YARD.has(q.f)) && !(p.k === 'fit' && q.k === 'area' && q.sf !== 'asphalt')), house = b.pieces.filter(q => KINDS[q.k].stage !== 'yard' && !(q.k === 'fit' && YARD.has(q.f)) || q.k === 'porch'), a = house.length ? house.map(area2) : [], f = a.length ? { x0: Math.min(...a.map(q => q.x0)), x1: Math.max(...a.map(q => q.x1)), z0: Math.min(...a.map(q => q.z0)), z1: Math.max(...a.map(q => q.z1)) } : { x0: 0, x1: 0, z0: 0, z1: 0 };
+  if (!solid.length) return p; const spun = k === 'fit' && !('r' in o), half = s => { if (spun) p.r = { front: 0, right: 90, back: 180, left: 270 }[s]; const m = area2(p); return [(m.x1 - m.x0) / 2, (m.z1 - m.z0) / 2]; }, cx = (f.x0 + f.x1) / 2, cz = (f.z0 + f.z1) / 2, g0 = k === 'pool' || /pool$/.test(p.f) ? 8 : k === 'area' ? 0 : 3, order = k === 'area' && !/asphalt|lawn/.test(p.sf) || /pool|hottub|fire|grill|kitchen|patio|lounge|umbrella/.test(p.f || k) ? ['back', 'right', 'left', 'front'] : ['front', 'right', 'back', 'left'];
+  for (let gap = g0; gap < 120; gap += 4) for (const s of order) for (const d of [0, 6, -6, 12, -12, 20, -20, 30, -30]) { const [X, Z] = half(s); p.x = s === 'right' ? f.x1 + gap + X : s === 'left' ? f.x0 - gap - X : cx + d; p.z = s === 'front' ? f.z1 + gap + Z : s === 'back' ? f.z0 - gap - Z : cz + d; if (clear(area2(p), solid, gap ? -.05 : .02)) return p; }
+  return p;
+}
 /* Where a new piece belongs */
 function levelFor(b, k) {
   const tops = f => b.pieces.filter(f).map(topOf), max = a => a.length ? Math.max(...a) : null, st = KINDS[k].stage, base = p => KINDS[p.k].stage === 'base', walls = p => p.k === 'wall' || p.k === 'cwall', floors = p => p.k === 'floor' || p.k === 'slab';
@@ -195,6 +213,7 @@ function levelFor(b, k) {
 }
 const largest = a => a.slice().sort((p, q) => q.l * q.w - p.l * p.w)[0];
 function newPiece(b, k, at = { x: 0, z: 0 }, o = {}) {
+  if (KINDS[k].stage === 'yard' || k === 'fit' && YARD.has(o.f)) return newYard(b, k, at, o);
   const mk = JSON.parse(JSON.stringify(KINDS[k].make)), p = { id: uid(), k, x: Math.round(at.x), z: Math.round(at.z), r: 0, ...mk, ...o }; if (!('y' in o)) p.y = levelFor(b, k);
   if (k === 'fit' && STRETCHY.has(p.f)) p.l = FIT[p.f][1]; if (k === 'fit' && !('y' in o)) { p.y += HANG[p.f] || 0; if (GUNS.has(p.f)) return seatGun(b, p); } const on = p => Math.abs(topOf(p) - y0) < .05, y0 = p.y;
   if (k === 'floor' || ['gable', 'hip', 'shed', 'earth'].includes(k)) { const under = b.pieces.filter(q => (q.k === 'wall' || q.k === 'cwall' || q.k === 'crawl' || q.k === 'floor') && on(q)); if (under.length) { const a = under.map(area2), X0 = Math.min(...a.map(q => q.x0)), X1 = Math.max(...a.map(q => q.x1)), Z0 = Math.min(...a.map(q => q.z0)), Z1 = Math.max(...a.map(q => q.z1)); if (X1 - X0 > 3 && Z1 - Z0 > 3) { p.x = (X0 + X1) / 2; p.z = (Z0 + Z1) / 2; p.l = X1 - X0; p.w = Z1 - Z0; if (k === 'gable' && p.w > p.l) { [p.l, p.w] = [p.w, p.l]; p.r = 90; } } } }
@@ -221,8 +240,8 @@ function addOpening(p, t) { // first clear spot, middle outwards
   const n = { id: uid(), t, ...OPEN_NEW[t] }, room = p.l - n.w - .6; if (room < 0) return null; if (p.k === 'cwall' && t === 'window' && p.y < -2) { n.w = 3; n.sill = 3.5; } n.h = Math.min(n.h, p.h - n.sill - .4); for (let i = 0; i <= room * 2; i++) { const x = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * .5; if (Math.abs(x) <= room / 2 && p.op.every(o => Math.abs(o.x - x) > (o.w + n.w) / 2 + .5)) { n.x = x; p.op.push(n); return n; } } return null;
 }
 /* Anything floating, or sticking out with nothing below */
-function floating(b) { return b.pieces.filter(p => { if (KINDS[p.k].stage === 'base' || ['fit', 'board', 'sheet', 'room'].includes(p.k)) return false; if (Math.abs(p.y) < .05) return false; return !b.pieces.some(q => q !== p && Math.abs(topOf(q) - p.y) < .06 && over(p, q)); }); }
-function dropDown(b, p) { const t = b.pieces.filter(q => q !== p && !['gable', 'hip', 'shed', 'room'].includes(q.k) && KINDS[q.k].stage !== 'more' && over(p, q)).map(topOf); const lower = t.filter(v => v <= p.y + .01); return lower.length ? Math.max(...lower) : t.length ? Math.min(...t) : 0; }
+function floating(b) { return b.pieces.filter(p => { if (/base|yard/.test(KINDS[p.k].stage) || ['fit', 'board', 'sheet', 'room'].includes(p.k)) return false; if (Math.abs(p.y) < .05) return false; return !b.pieces.some(q => q !== p && Math.abs(topOf(q) - p.y) < .06 && over(p, q)); }); }
+function dropDown(b, p) { const t = b.pieces.filter(q => q !== p && !['gable', 'hip', 'shed', 'room'].includes(q.k) && KINDS[q.k].stage !== 'more' && !['pool', 'fence', 'rwall'].includes(q.k) && over(p, q)).map(q => standOn(q) ?? topOf(q)); const lower = t.filter(v => v <= p.y + .01); return lower.length ? Math.max(...lower) : t.length ? Math.min(...t) : 0; }
 /* Change how tall something is and carry everything standing on it */
 function lift(b, ps, was) { const now = Math.max(...ps.map(topOf)), dy = now - was; if (Math.abs(dy) < 1e-6) return; for (const q of b.pieces) if (!ps.includes(q) && q.g === ps[0].g && q.y >= was - .05) q.y += dy; }
 
@@ -240,13 +259,13 @@ function starter(kind) {
 const source = r => ({ name: String(r.name ?? '').slice(0, 90), store: String(r.store ?? '').slice(0, 40), url: /^https:\/\/\S{1,500}$/.test(r.url) ? r.url : '', date: /^\d{4}-\d\d-\d\d$/.test(r.date) ? r.date : '', ...(typeof r.pic === 'string' && r.pic.length < 40000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(r.pic) && { pic: r.pic }) });
 function cleanBuild(o) {
   const b = EMPTY(), n = (v, a, c, z) => typeof v !== 'boolean' && v !== null && v !== '' && isFinite(v) ? clamp(+v, a, c) : z; if (!o || typeof o !== 'object') return b; if (typeof o.name === 'string' && o.name.trim()) b.name = o.name.trim().slice(0, 40);
-  const R = { l: [.25, 200], w: [.1, 200], h: [.1, 40], t: [2, 48], edge: [0, 60], depth: [0, 12], dia: [4, 48], p: [0, 24], oh: [0, 6], sp: [8, 48], n: [1, 6], tilt: [-89, 89], soil: [0, 6], x: [-300, 300], z: [-300, 300], y: [-20, 100], r: [-3600, 3600] };
+  const R = { l: [.25, 200], w: [.1, 200], h: [.1, 40], t: [2, 48], edge: [0, 60], depth: [0, 12], dia: [4, 48], p: [0, 24], oh: [0, 6], sp: [8, 48], n: [1, 6], tilt: [-89, 89], soil: [0, 6], hh: [6, 16], d1: [1, 12], d2: [1, 14], x: [-300, 300], z: [-300, 300], y: [-20, 100], r: [-3600, 3600] };
   b.pieces = (Array.isArray(o.pieces) ? o.pieces : []).slice(0, 800).filter(p => p && KINDS[p.k]).map(p => {
     const q = { id: String(p.id || uid()).replace(/\W/g, '').slice(0, 16) || uid(), k: p.k, x: 0, z: 0, y: 0, r: 0, ...JSON.parse(JSON.stringify(KINDS[p.k].make)), ...(p.k === 'fit' && { f: FIT[p.f] ? p.f : 'toilet', l: 10 }) };
-    for (const f in R) if (f in q) q[f] = n(p[f], ...R[f], q[f]); for (const f in q) if (typeof q[f] === 'boolean' && typeof p[f] === 'boolean') q[f] = p[f]; for (const f of ['s', 'hd']) if (f in q && LUMBER[p[f]]) q[f] = p[f]; q.r = ((q.r % 360) + 360) % 360;
+    for (const f in R) if (f in q) q[f] = n(p[f], ...R[f], q[f]); for (const f in q) if (typeof q[f] === 'boolean' && typeof p[f] === 'boolean') q[f] = p[f]; for (const f in YARDOPT) if (f in q && YARDOPT[f].includes(p[f])) q[f] = p[f]; for (const f of ['s', 'hd']) if (f in q && LUMBER[p[f]]) q[f] = p[f]; q.r = ((q.r % 360) + 360) % 360;
     if (q.k === 'wall' || q.k === 'cwall') { if (q.k === 'wall') { if (p.clad === 'none' || CLAD[p.clad]) q.clad = p.clad; if (['none', 'one', 'both'].includes(p.dry)) q.dry = p.dry; } q.op = (Array.isArray(p.op) ? p.op : []).slice(0, 30).filter(a => a && OPEN_NEW[a.t]).map(a => ({ id: String(a.id || uid()).replace(/\W/g, ''), t: a.t, x: n(a.x, -100, 100, 0), w: n(a.w, 1, 40, 3), h: n(a.h, .5, 20, 4), sill: n(a.sill, 0, 20, 0), ...(a.t === 'door' && DOORS[a.st] && { st: a.st, ...(a.fl === true && { fl: true }) }) })); }
     if (q.k === 'fit' && GUNS.has(q.f) && Array.isArray(p.acc)) { const a = p.acc.filter(x => x && typeof x === 'object' && x.name).slice(0, 24).map(x => ({ ...source(x), price: n(x.price, 0, 1e6, 0), slot: String(x.slot ?? '').slice(0, 40) })); if (a.length) q.acc = a; }
-    if (q.k === 'fit' && typeof p.lk === 'string' && p.lk.trim()) q.lk = p.lk.trim().slice(0, 160); if (q.k === 'room' && /^(bath|half|bed|kitchen|living|laundry|gun|panic|other)$/.test(p.use)) q.use = p.use; if ('cover' in q && (p.cover === 'none' || ROOFING[p.cover])) q.cover = p.cover; if (['flat', 'edge', 'upright'].includes(p.lay) && 'lay' in q) q.lay = p.lay; if (['lo', 'hi', 'end', 'tie', 'leg'].includes(p.gam)) q.gam = p.gam; if (typeof p.g === 'string' && /^\w{1,16}$/.test(p.g)) q.g = p.g; for (const f of ['col', 'trim', 'wcol']) if (typeof p[f] === 'string' && isHex(p[f])) q[f] = p[f]; if ('ends' in q && CLAD[p.clad]) q.clad = p.clad; if (['ply', 'osb', 'dry'].includes(p.m) && 'm' in q) q.m = p.m; if (q.k === 'fit' && p.pr && typeof p.pr === 'object' && !STRETCHY.has(q.f) && isFinite(parseFloat(p.pr.price))) { q.pr = { ...source(p.pr), price: n(p.pr.price, 0, 1e6, 0) }; for (const f of ['w', 'd', 'h']) if (p.pr[f] > 0) q.pr[f] = n(p.pr[f], .3, 240, 24); if (isHex(p.pr.col)) q.pr.col = p.pr.col; } return q;
+    if (q.k === 'fit' && typeof p.lk === 'string' && p.lk.trim()) q.lk = p.lk.trim().slice(0, 160); if (q.k === 'room' && /^(bath|half|bed|kitchen|living|laundry|gun|panic|other)$/.test(p.use)) q.use = p.use; if ('cover' in q && (p.cover === 'none' || ROOFING[p.cover])) q.cover = p.cover; if (['flat', 'edge', 'upright'].includes(p.lay) && 'lay' in q) q.lay = p.lay; if (['lo', 'hi', 'end', 'tie', 'leg'].includes(p.gam)) q.gam = p.gam; if (typeof p.g === 'string' && /^\w{1,16}$/.test(p.g)) q.g = p.g; for (const f of ['col', 'trim', 'wcol']) if (typeof p[f] === 'string' && isHex(p[f])) q[f] = p[f]; if ('ends' in q && CLAD[p.clad]) q.clad = p.clad; if (['ply', 'osb', 'dry'].includes(p.m) && 'm' in q) q.m = p.m; if (q.k === 'fit' && p.pr && typeof p.pr === 'object' && !STRETCHY.has(q.f) && isFinite(parseFloat(p.pr.price))) { q.pr = { ...source(p.pr), price: n(p.pr.price, 0, 1e6, 0) }; for (const f of ['w', 'd', 'h']) if (p.pr[f] > 0) q.pr[f] = n(p.pr[f], .3, 900, 24); if (isHex(p.pr.col)) q.pr.col = p.pr.col; } return q;
   });
   for (const p of b.pieces) if (p.g && !Object.hasOwn(b.mods, p.g)) b.mods[p.g] = String(o.mods && Object.hasOwn(o.mods, p.g) ? o.mods[p.g] : 'Building').slice(0, 40);
   for (const s in LUMBER) if (STOCK.includes(o.stock?.[s])) b.stock[s] = o.stock[s]; const okKey = k => LUMBER[k] || GOODS[k] || (([s, l]) => LUMBER[s] && l > 0 && l <= 60)(k.split('@')); for (const k in o.src || {}) if (okKey(k) && o.src[k]) b.src[k] = source(o.src[k]); for (const k in o.prices || {}) if (okKey(k) && Array.isArray(o.prices[k])) b.prices[k] = [n(o.prices[k][0], 0, 1e6, 0), n(o.prices[k][1], 0, 1e6, 0)];
