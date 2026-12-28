@@ -95,7 +95,7 @@ export class Room extends DurableObject {
       case 'adult_request': {
         if (this.adultScene && this.adultScene.expires < Date.now()) this.stopAdultScene('The invitation expired.');
         if (this.adultScene) return no('An adult scene is already pending or active in this room.');
-        if (m.adultConfirmed !== true) return no('You must explicitly self-confirm that you are 18 or older.');
+        if (m.adultConfirmed !== true || m.consent !== true) return no('You must explicitly self-confirm that you are 18 or older and consent to this scene.');
         const ids = [...new Set([uid, ...(Array.isArray(m.participants) ? m.participants.slice(0, 9).map(x => text(x, 24)) : [])])];
         const host = this.person(uid); if (ids.some(id => !id || !this.person(id) || this.person(id).away || (id !== uid && this.hidden(host, this.person(id))))) return no('Every selected participant must be present and mutually visible in this room.');
         const cap = Math.round(num(m.intensityMax, 0, 5, 2)), sceneId = rid(8);
@@ -107,7 +107,7 @@ export class Room extends DurableObject {
       case 'adult_answer': {
         const scene = this.adultScene;
         if (!scene || scene.id !== text(m.sceneId, 24) || scene.active || scene.expires < Date.now() || !scene.participants.includes(uid)) return no('That adult-scene invitation has expired.');
-        if (m.yes !== true || m.adultConfirmed !== true) { this.stopAdultScene('A participant declined or withdrew consent.'); return; }
+        if (m.yes !== true || m.adultConfirmed !== true || m.consent !== true) { this.stopAdultScene('A participant declined or withdrew consent.'); return; }
         scene.consents[uid] = { adultConfirmed: true, intensityMax: Math.round(num(m.intensityMax, 0, 5, 0)) };
         const ready = scene.participants.filter(id => !!scene.consents[id]);
         for (const id of scene.participants) this.to(id, { t: 'adult_progress', sceneId: scene.id, host: scene.host, ready, total: scene.participants.length });
