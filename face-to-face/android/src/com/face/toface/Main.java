@@ -2,9 +2,9 @@ package com.face.toface;
 import android.Manifest;import android.app.Activity;import android.app.SearchManager;import android.content.*;import android.content.pm.PackageManager;import android.media.AudioManager;import android.net.Uri;import android.os.*;import android.provider.MediaStore;import android.util.Log;import android.view.*;import android.webkit.*;import java.io.*;import java.util.*;
 /** Holds the Face to face page, which is entirely inside the app, and gives it the music, the ear and the call speaker. */
 public class Main extends Activity{
- static final String HOST="appassets.androidplatform.net",YTM="com.google.android.apps.youtube.music",WEB="https://claude.ai/artifact/G4FYZyH7evAC42iWMn7zjd";
- WebView w;AudioManager am;final Handler h=new Handler(Looper.getMainLooper());Ear ear;Call call;Chrome chrome;Store store;boolean wants;Vault vault;Mind mind;Playing.Watch songs;volatile String server="";
- @Override public void onCreate(Bundle b){super.onCreate(b);am=(AudioManager)getSystemService(AUDIO_SERVICE);call=new Call(this,am);ear=new Ear(this,this::tell);vault=new Vault(this);mind=new Mind(vault,this::answered);songs=new Playing.Watch(this,this::song);server=vault.get("server");getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);setVolumeControlStream(AudioManager.STREAM_MUSIC);
+ static final String HOST="appassets.androidplatform.net",YTM="com.google.android.apps.youtube.music",YT="com.google.android.youtube",WEB="https://claude.ai/artifact/G4FYZyH7evAC42iWMn7zjd";
+ WebView w;AudioManager am;final Handler h=new Handler(Looper.getMainLooper());Ear ear;Call call;Chrome chrome;Store store;boolean wants;Vault vault;Mind mind;Playing.Watch songs;volatile String server="";boolean shown,auto;String lastTitle="",endAt;long sleepAt;final Runnable sleeper=()->{pauseNow();timer(0);};
+ @Override public void onCreate(Bundle b){super.onCreate(b);am=(AudioManager)getSystemService(AUDIO_SERVICE);call=new Call(this,am,s->js("window.APP&&APP.called("+q(s)+")"));Keep.off=()->h.post(()->{timer(0);if(call.on){call.stop();js("window.APP&&APP.called('off')");}});ear=new Ear(this,this::tell);vault=new Vault(this);mind=new Mind(vault,this::answered);songs=new Playing.Watch(this,this::song);server=vault.get("server");auto=vault.get("truck.auto").equals("1");am.registerAudioDeviceCallback(new android.media.AudioDeviceCallback(){@Override public void onAudioDevicesAdded(android.media.AudioDeviceInfo[] d){if(shown)h.postDelayed(()->truck(),1500);}},h);getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);setVolumeControlStream(AudioManager.STREAM_MUSIC);
   w=new WebView(this);w.setBackgroundColor(0xFF141A2C);WebSettings s=w.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setMediaPlaybackRequiresUserGesture(false);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setTextZoom(100);
   w.addJavascriptInterface(new Bridge(),"AND");store=new Store(this);w.addJavascriptInterface(store.new Bridge(),"HomeApp");
   w.setWebViewClient(new Files(this));w.setWebChromeClient(chrome=new Chrome(this));
@@ -14,11 +14,24 @@ public class Main extends Activity{
  /** A server on the home network has no https; every other address stays blocked by Files. */
  void mixed(){w.getSettings().setMixedContentMode(server.startsWith("http://")?WebSettings.MIXED_CONTENT_ALWAYS_ALLOW:WebSettings.MIXED_CONTENT_NEVER_ALLOW);}
  void answered(String id,int code,String body){js("window.MIND&&MIND("+q(id)+","+code+","+q(body)+")");}
- void song(String json){js("window.SONG&&SONG("+json+")");}
+ void song(String json){js("window.SONG&&SONG("+json+")");String t=songs.title();if(!t.isEmpty()){if(endAt!=null&&!t.equals(endAt)){pauseNow();timer(0);}lastTitle=t;}}
+ void pauseNow(){if(!songs.ctl("pause","").equals("ok"))key(KeyEvent.KEYCODE_MEDIA_PAUSE);}
+ /** Stops the music after so many minutes; 0 clears it, -1 means when this song ends. */
+ void timer(int min){h.removeCallbacks(sleeper);sleepAt=0;endAt=null;if(min>0){sleepAt=System.currentTimeMillis()+min*60000L;h.postDelayed(sleeper,min*60000L);}else if(min<0&&!songs.title().isEmpty())endAt=songs.title();Keep.hold(this,"sleep",sleepAt>0||endAt!=null);js("window.APP&&APP.slept&&APP.slept()");}
+ /** Opens the call line by itself when a car that only takes calls connects, if the owner chose that. A car that plays music normally is left alone. */
+ void truck(){if(!auto||!shown||call.on||call.find()==null)return;for(android.media.AudioDeviceInfo d:am.getDevices(AudioManager.GET_DEVICES_OUTPUTS))if(d.getType()==android.media.AudioDeviceInfo.TYPE_BLUETOOTH_A2DP)return;line(true,false);}
+ void line(boolean on,boolean other){if(on&&call.on&&call.other!=other)call.stop();String r=on?call.start(other):call.stop();if(wants){ear.stop();h.postDelayed(()->{if(wants)ear.start(call.on);},on?1200:300);}js("window.APP&&APP.called("+q(r)+")");}
+ int[] streams(){return call.on?new int[]{AudioManager.STREAM_VOICE_CALL,AudioManager.STREAM_MUSIC}:new int[]{AudioManager.STREAM_MUSIC};}
+ boolean go(Intent i){try{startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));return true;}catch(RuntimeException e){return false;}}
+ void show(String app,String url){if(!go(new Intent(Intent.ACTION_VIEW,Uri.parse(url)).setPackage(app)))open(url,0);}
+ /** Plays a song, artist, album or playlist. The player is asked quietly first; if nothing starts, its own search opens. */
+ void find(String kind,String s){Bundle b=new Bundle();String f=kind.equals("artist")?MediaStore.Audio.Artists.ENTRY_CONTENT_TYPE:kind.equals("album")?MediaStore.Audio.Albums.ENTRY_CONTENT_TYPE:kind.equals("playlist")?MediaStore.Audio.Playlists.ENTRY_CONTENT_TYPE:"vnd.android.cursor.item/*";b.putString(MediaStore.EXTRA_MEDIA_FOCUS,f);b.putString(SearchManager.QUERY,s);if(kind.equals("artist"))b.putString(MediaStore.EXTRA_MEDIA_ARTIST,s);if(kind.equals("album"))b.putString(MediaStore.EXTRA_MEDIA_ALBUM,s);if(kind.equals("playlist"))b.putString("android.intent.extra.playlist",s);
+  String was=songs.title();if(songs.search(s,b)){h.postDelayed(()->{if(shown&&(songs.title().equals(was)||!am.isMusicActive()))seek(s,b);},5000);}else seek(s,b);}
+ void seek(String s,Bundle b){try{startActivity(new Intent(MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH).setPackage(YTM).putExtras(b).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT));}catch(RuntimeException e){open("https://music.youtube.com/search?q="+Uri.encode(s),Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT);}}
  static String q(String s){return org.json.JSONObject.quote(s).replace("\u2028","\\u2028").replace("\u2029","\\u2029");}
  void js(String s){h.post(()->w.evaluateJavascript(s,null));}
  void key(int c){long t=SystemClock.uptimeMillis();am.dispatchMediaKeyEvent(new KeyEvent(t,t,KeyEvent.ACTION_DOWN,c,0));am.dispatchMediaKeyEvent(new KeyEvent(t,t,KeyEvent.ACTION_UP,c,0));}
- void vol(int d){int st=call.on?AudioManager.STREAM_VOICE_CALL:AudioManager.STREAM_MUSIC;am.adjustStreamVolume(st,d,AudioManager.FLAG_SHOW_UI);}
+ void vol(int d){int f=AudioManager.FLAG_SHOW_UI;for(int s:streams()){am.adjustStreamVolume(s,d,f);f=0;}}
  class Bridge{
   @JavascriptInterface public void mind(String id,String who,String path,String body){mind.ask(id,who,path,body);}
   @JavascriptInterface public boolean setKey(String who,String k){return who.matches("claude|openai|gemini|other")&&vault.put("key."+who,k.trim());}
@@ -33,22 +46,36 @@ public class Main extends Activity{
   @JavascriptInterface public long at(){return songs.at();}
   @JavascriptInterface public void seek(long ms){h.post(()->songs.seek(ms));}
   @JavascriptInterface public void cmd(String k){h.post(()->{switch(k){case"next":key(KeyEvent.KEYCODE_MEDIA_NEXT);break;case"back":key(KeyEvent.KEYCODE_MEDIA_PREVIOUS);break;case"rew":key(KeyEvent.KEYCODE_MEDIA_REWIND);break;case"fwd":key(KeyEvent.KEYCODE_MEDIA_FAST_FORWARD);break;case"play":key(KeyEvent.KEYCODE_MEDIA_PLAY);break;case"pause":key(KeyEvent.KEYCODE_MEDIA_PAUSE);break;case"toggle":key(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE);break;case"up":vol(AudioManager.ADJUST_RAISE);break;case"down":vol(AudioManager.ADJUST_LOWER);break;}});}
-  @JavascriptInterface public void find(String q){h.post(()->{
-   try{startActivity(new Intent(MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH).setPackage(YTM).putExtra(MediaStore.EXTRA_MEDIA_FOCUS,"vnd.android.cursor.item/*").putExtra(SearchManager.QUERY,q).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT));return;}catch(RuntimeException e){}
-   open("https://music.youtube.com/search?q="+Uri.encode(q),Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT);});}
+  @JavascriptInterface public String ctl(String k,String v){return songs.ctl(k,v);}
+  @JavascriptInterface public String musicMore(){return songs.more();}
+  @JavascriptInterface public void level(int p){for(int s:streams())try{int lo=s==AudioManager.STREAM_VOICE_CALL&&Build.VERSION.SDK_INT>=28?am.getStreamMinVolume(s):0;am.setStreamVolume(s,Math.max(lo,Math.round(am.getStreamMaxVolume(s)*Math.max(0,Math.min(100,p))/100f)),0);}catch(RuntimeException e){}}
+  @JavascriptInterface public int volume(){int s=streams()[0];return Math.round(100f*am.getStreamVolume(s)/am.getStreamMaxVolume(s));}
+  @JavascriptInterface public void sleep(int min){h.post(()->timer(Math.min(720,min)));}
+  @JavascriptInterface public String sleeping(){return endAt!=null?"song":sleepAt>0?String.valueOf(Math.max(1,Math.round((sleepAt-System.currentTimeMillis())/60000.))):"";}
+  @JavascriptInterface public void look(String kind,String q){h.post(()->Main.this.find(kind,q));}
+  @JavascriptInterface public void video(String q){h.post(()->{if(!go(new Intent(Intent.ACTION_SEARCH).setPackage(YT).putExtra("query",q)))open("https://www.youtube.com/results?search_query="+Uri.encode(q),0);});}
+  @JavascriptInterface public void page(String k){h.post(()->{String m="https://music.youtube.com/",y="https://www.youtube.com/";switch(k){case"home":show(YTM,m);break;case"charts":show(YTM,m+"charts");break;case"new":show(YTM,m+"new_releases");break;case"explore":show(YTM,m+"explore");break;case"library":show(YTM,m+"library");break;case"liked":show(YTM,m+"playlist?list=LM");break;case"history":show(YTM,m+"history");break;case"ythome":show(YT,y);break;case"subs":show(YT,y+"feed/subscriptions");break;case"ythistory":show(YT,y+"feed/history");break;case"later":show(YT,y+"playlist?list=WL");break;}});}
+  @JavascriptInterface public void appInfo(){h.post(()->go(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.parse("package:"+getPackageName()))));}
+  @JavascriptInterface public void bluetooth(){h.post(()->go(new Intent(android.provider.Settings.ACTION_BLUETOOTH_SETTINGS)));}
+  @JavascriptInterface public void callOther(){h.post(()->{if(Build.VERSION.SDK_INT>=31&&checkSelfPermission(Manifest.permission.BLUETOOTH_CONNECT)!=PackageManager.PERMISSION_GRANTED)requestPermissions(new String[]{Manifest.permission.BLUETOOTH_CONNECT},8);else line(true,true);});}
+  @JavascriptInterface public void callTest(){h.post(()->call.test());}
+  @JavascriptInterface public String callName(){return Call.name(call.find());}
+  @JavascriptInterface public boolean truckAuto(){return auto;}
+  @JavascriptInterface public void setTruckAuto(boolean on){auto=on;vault.put("truck.auto",on?"1":"");if(on)h.post(()->truck());}
+  @JavascriptInterface public void find(String q){h.post(()->Main.this.find("any",q));}
   @JavascriptInterface public void web(){h.post(()->{call.stop();open(WEB,0);});}
   @JavascriptInterface public boolean playing(){return am.isMusicActive();}
   @JavascriptInterface public void listen(){h.post(()->{wants=true;if(checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED)ear.start(call.on);else requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO},5);});}
   @JavascriptInterface public void quiet(){h.post(()->{wants=false;ear.stop();});}
-  @JavascriptInterface public void call(boolean on){h.post(()->{String r=on?call.start():call.stop();if(wants){ear.stop();h.postDelayed(()->{if(wants)ear.start(call.on);},on?1200:300);}w.evaluateJavascript("window.APP&&APP.called("+org.json.JSONObject.quote(r)+")",null);});}
+  @JavascriptInterface public void call(boolean on){h.post(()->line(on,false));}
  }
  void open(String u,int f){try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(u)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|f));}catch(RuntimeException e){}}
  @Override protected void onActivityResult(int r,int code,Intent d){if(r==7)chrome.picked(code,d);}
- @Override public void onRequestPermissionsResult(int r,String[] p,int[] g){if(r==6){boolean all=g.length>0;for(int x:g)all&=x==PackageManager.PERMISSION_GRANTED;chrome.camera(all);return;}if(r!=5)return;if(g.length>0&&g[0]==PackageManager.PERMISSION_GRANTED){if(wants)ear.start(call.on);}else{wants=false;tell("err","not-allowed");}}
- @Override protected void onStart(){super.onStart();if(songs!=null)songs.start();if(w!=null)w.onResume();if(wants&&checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED)ear.start(call.on);}
- @Override protected void onStop(){ear.stop();w.onPause();super.onStop();}
- @Override protected void onDestroy(){ear.stop();call.stop();songs.stop();w.destroy();super.onDestroy();}
- @Override public void onBackPressed(){if(store.back())return;w.evaluateJavascript("!!(window.Social&&Social.back()||window.House&&House.back())",v->{if(!"true".equals(v))moveTaskToBack(true);});}
+ @Override public void onRequestPermissionsResult(int r,String[] p,int[] g){if(r==6){boolean all=g.length>0;for(int x:g)all&=x==PackageManager.PERMISSION_GRANTED;chrome.camera(all);return;}if(r==8){if(g.length>0&&g[0]==PackageManager.PERMISSION_GRANTED)line(true,true);else js("window.APP&&APP.called('nearby')");return;}if(r!=5)return;if(g.length>0&&g[0]==PackageManager.PERMISSION_GRANTED){if(wants)ear.start(call.on);}else{wants=false;tell("err","not-allowed");}}
+ @Override protected void onStart(){super.onStart();shown=true;h.postDelayed(()->truck(),2500);if(songs!=null)songs.start();if(w!=null)w.onResume();if(wants&&checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED)ear.start(call.on);}
+ @Override protected void onStop(){shown=false;ear.stop();w.onPause();super.onStop();}
+ @Override protected void onDestroy(){timer(0);Keep.off=null;ear.stop();call.stop();songs.stop();w.destroy();super.onDestroy();}
+ @Override public void onBackPressed(){if(store.back())return;w.evaluateJavascript("!!(window.Social&&Social.back()||window.House&&House.back()||window.Pick&&Pick.close()||window.APP&&APP.shut&&APP.shut())",v->{if(!"true".equals(v))moveTaskToBack(true);});}
 }
 class Chrome extends WebChromeClient{final Main a;PermissionRequest want;ValueCallback<Uri[]> file;Chrome(Main x){a=x;}
  /** The camera (Snap, Be me) and the microphone (Be me), only for the app's own page and only when it asks. */

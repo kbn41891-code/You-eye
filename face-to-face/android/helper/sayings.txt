@@ -1,0 +1,70 @@
+play: play some rock music / put on a song by adele / I want to hear hotel california / play thunderstruck / throw some country music on / let's listen to jazz / can you play that song from titanic / start some hip hop / put on something relaxing / play me a love song / I feel like hearing some blues / give me some party music / play music for driving / play the beatles / got any willie nelson / how about some classic rock / I'm in the mood for reggae / play something upbeat
+playlist: play my road trip playlist / put on my gym playlist / start the playlist called summer / play a workout playlist / open my playlist of oldies and play it
+album: play the album thriller / put on the whole album dark side of the moon / play the record back in black start to finish
+artist: play everything by metallica / put on a mix of dolly parton songs
+pause: pause / pause the music / stop the music / stop playing / hold on a second / turn off the music / shut the music off / cut the music / hush for a minute / quit playing
+resume: keep playing / start it again / unpause / turn the music back on / continue the song / carry on with the music / press play
+next: next song / skip this one / skip / go to the next track / I don't like this one, change it / play a different song / not this song / something else please / move on to another song
+back: previous song / play the last one again / go back to the song before / go back one track
+restart: start the song over / play it from the top / begin this track again / take it back to the start / replay this song
+forward: skip ahead thirty seconds / fast forward a bit / jump forward two minutes / move it forward / get past this part of the song
+rewind: rewind ten seconds / go back a few seconds / back it up a little / I missed that part, play it again / jump back a minute
+seek: go to two minutes in / jump to the one minute mark / start from 1:30
+louder: turn it up / louder / make it louder / I can't hear it / raise the volume / pump it up / turn the sound up / more volume
+quieter: turn it down / quieter / lower the volume / not so loud / it's hurting my ears / soften the music / bring the volume down
+volume: volume fifty percent / set volume to 80 / put the volume at thirty / turn it all the way up / full volume / max volume / volume at a quarter
+mute: mute it / mute the sound / no sound please
+like: like this song / I love this song / thumbs up / save this song / heart this one / this is my favorite song, remember it / add it to my liked songs
+dislike: dislike this song / thumbs down / I can't stand this song, never play it again / this song is terrible / don't play this one anymore
+shuffle: shuffle / shuffle my music / play them in random order / turn shuffle on / turn shuffle off
+repeat: repeat this song / loop it / put it on repeat / play this one again and again / turn repeat off
+speed: play it faster / slow the song down / normal speed / double speed / play at 1.25 speed / speed it up
+sleep: sleep timer thirty minutes / stop playing in an hour / turn the music off in twenty minutes / play for ten more minutes then stop / shut it off after half an hour, I'm going to sleep
+unsleep: cancel the sleep timer / don't stop the music later
+lastsong: stop when this song ends / turn off after this track / let this one finish and then stop
+what: what song is this / who is singing / what's playing / who is this by / name of this song / what album is this from / which artist is this / how long is left
+queue: what's next in the queue / show the queue / which songs are coming / let me see the list of upcoming songs
+liked: show my liked songs / open the songs I liked / go to my favorites
+library: open my music library / show my playlists / go to my collection
+history: open my listening history / what did I play before / songs I played recently
+charts: show the music charts / most popular songs / what's the number one song
+new: show new music / any new albums out / new releases
+home: open youtube music / go to youtube music / bring up the music app
+video: search youtube for a recipe / find a video about engines / watch a video of a concert / play a video of funny dogs on youtube / show me how to tie a tie on youtube / look up fishing videos
+ythome: open youtube / go to the youtube app
+subs: open my youtube subscriptions / show new videos from channels I follow
+later: open my watch later list / videos I saved for later
+ythistory: open my youtube watch history / videos I watched before
+truckon: play it through my truck / I'm in my truck / connect to the truck / turn on call sound / use the car speakers / play through the car bluetooth / play it as a phone call / put the sound on the truck radio
+truckoff: disconnect from the truck / turn off call sound / stop playing through the car / use the phone speaker / put the sound back on my phone / I left the truck
+trucktest: test the truck sound / check the bluetooth / is it playing through the truck / the truck has no sound
+act: act out building a house / show me how you hammer a nail / pretend you're cooking dinner / mow the lawn / play the guitar for me / sweep the floor / do a backflip / do some jumping jacks / wash the car / act like you're driving / paint a picture / chop some wood / build a fire / fix the sink / drink some coffee / plant a tree / ride a bike / go fishing / jump up and down / dance / show me your dance moves / give me a wave / clap your hands / take a bow / read a book / make dinner / lift some weights / stretch
+hair: change your hair / make your hair black / give yourself long hair / I'd like curly red hair on you / go blonde / shorter hair
+eyes: change your eyes / make your eyes green / blue eyes please
+clothes: change your clothes / wear something else / put on a red shirt / switch your outfit / wear a black t-shirt / get dressed in something new
+nose: change your nose / smaller nose
+mouth: change your mouth / different lips
+older: look older / make yourself older / age up
+younger: look younger / be younger
+voice: change your voice / I don't like that voice / switch to another voice / sound different
+someone: be someone else / switch to another person / show me somebody new / change into a different person / give me a new character / random person
+pick: let me pick a character / choose who you are / show me all the people / I want to choose the person / pick a character from the list / can I see the characters
+stand: stand up / show your whole body / full body / step back so I can see all of you / let me see you head to toe
+closeup: come closer / close up / just show your face / zoom in on your face
+house: open the house / take me to the house / build a house plan / show the house builder / let's work on the house
+snap: snap / change in a snap / use my picture / look like me / take my photo
+hide: hide the text / hide the words / clear the screen / I don't want to see the writing
+show: show the text / put the words back / turn the writing back on
+smile: smile / look happy / give me a smile / cheer up
+sad: look sad / make a sad face / cry
+angry: look angry / get mad / make an angry face
+scared: look scared / act afraid
+surprise: look shocked / make a surprised face
+calm: relax your face / look calm
+love: look at me with love / look at me warmly
+time: what time is it / what's the time
+date: what day is it / what's today's date
+claude: talk to claude / ask claude / get claude for me / I want the real claude / open claude
+help: what can you do / help / how do I use this / what can I say
+stop: stop what you're doing / stop acting / never mind that, stop moving
+chat: how are you / tell me a story / tell me something funny / I'm feeling lonely / I had a bad day / what do you think about dogs / good morning / you look nice today / thanks / what is the biggest planet / how do I cook rice / my truck broke down / I love you / where are you from / do you have a name / what should I eat tonight / I'm tired / do you like music / that's cool / who is the president / my back hurts from work / it's raining outside / are you real / what is ten times five / I got a new job / why is the sky blue / tell me about yourself / I miss my dog / work was hard today / that was a good song / yes / no / okay

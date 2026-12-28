@@ -1,0 +1,60 @@
+could you put some patsy cline on|play,artist
+I'd love to hear hotel california|play
+start up my driving playlist|playlist
+play the album rumours|album
+skip ahead twenty seconds|forward
+go back ten seconds|rewind
+jump to two minutes thirty|seek
+what's this tune called|what
+who sings this|what
+this one's great, save it|like
+I can't stand this one|dislike
+make it a bit louder|louder
+too loud|quieter
+volume at seventy percent|volume
+kill the sound|mute
+hold the music a sec|pause
+okay keep going|resume
+that last one again|back
+start this song over|restart
+put it on shuffle|shuffle
+keep looping this song|repeat
+shut the music off in half an hour|sleep
+cancel the sleep timer|unsleep
+stop after this song finishes|lastsong
+what's coming up next|queue
+show me the songs I liked|liked
+open my library|library
+what did I listen to earlier|history
+find a video on changing brake pads|video
+pull up youtube|ythome
+connect to my truck|truckon
+play it through the truck|truckon
+turn off the truck sound|truckoff
+see if the truck sound works|trucktest
+go bake some bread|act
+do a little dance for me|act
+mow the lawn|act
+give yourself red hair|hair
+try green eyes|eyes
+wear something blue|clothes
+look a bit older|older
+use a different voice|voice
+let me choose a character|pick
+I want to pick who you are|pick
+be a different person|someone
+stand up so I can see all of you|stand
+come closer|closeup
+take me to the house|house
+hide the words|hide
+give me a smile|smile
+look sad|sad
+what time have you got|time
+what's today's date|date
+let me talk to claude|claude
+what can you do|help
+I had a rough day at work|chat
+do you like dogs|chat
+why is the sky blue|chat
+tell me a joke|chat
+my brother is visiting tomorrow|chat

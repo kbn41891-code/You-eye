@@ -1,0 +1,58 @@
+throw on some johnny cash|play,artist
+I wanna hear free bird|play
+play me something to wake me up|play
+next please, not feeling it|next
+I hate this song|dislike
+crank this up|louder
+that's too loud|quieter
+set the volume to about half|volume
+go back thirty seconds|rewind
+jump ahead a minute|forward
+start this song from the beginning|restart
+add this to my favorites|like
+keep playing this same song over and over|repeat
+mix up the order of the songs|shuffle
+turn the music off in 45 minutes|sleep
+stop after this song|lastsong
+what's this called|what
+who sings this|what
+what's coming up next|queue
+open my library|library
+what are the top songs right now|charts
+show me what I listened to yesterday|history
+find a video on how to change brake pads|video
+search youtube for cat videos|video
+I just got in my truck|truckon
+send the sound to my truck|truckon
+I'm out of the truck now|truckoff
+stop using the truck speakers|truckoff
+play my workout playlist|playlist
+put on the album rumours|album
+act like you're painting a wall|act
+pretend to fix a sink|act
+do a cartwheel|act
+bake me a cake|act
+dance for me|act
+let me see you wave|act
+change into a blue shirt|clothes
+I want you to have blonde hair|hair
+use a different voice|voice
+be a different person|someone
+let me see your whole body|stand
+come closer so I can see your face|closeup
+look surprised|surprise
+be happy|smile
+show me the house|house
+take a picture of me and turn into me|snap
+get rid of the words on the screen|hide
+bring the words back|show
+pause that for a second|pause
+okay keep going with the music|resume
+I'm bored|chat,play
+tell me a joke|chat
+how are you doing today|chat
+what's two plus two|chat
+I miss my mom|chat
+thank you|chat
+play it at one and a half speed|speed
+let me choose who I'm looking at|pick

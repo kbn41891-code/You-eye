@@ -2,9 +2,9 @@
 set -e; cd "$(dirname "$0")"; B=${BUILD_TOOLS:?folder with aapt2, zipalign, apksigner}/; J=${ANDROID_JAR:?path to android.jar}; q(){ grep -v "Picked up\|^warning\|^Note" || true; }
 [ -d lib/vosk ] || { mkdir -p lib/vosk lib/jna; unzip -qo dl/vosk.aar -d lib/vosk; unzip -qo dl/jna.aar -d lib/jna; }
 [ -d a/ear ] || { mkdir -p a; unzip -qo dl/model.zip -d a; mv a/vosk-model* a/ear; }
-rm -rf out a/www; cp -r ${WWW:-www} a/www; mkdir -p out/c out/z
-$B/aapt2 compile --dir res -o out/res.zip; $B/aapt2 link -o out/u.apk -I $J --manifest AndroidManifest.xml -A a -0 mp4 out/res.zip
-javac -nowarn -source 8 -target 8 -cp $J:lib/vosk/classes.jar:lib/jna/classes.jar -d out/c $(find src -name '*.java') 2>&1 | q
+rm -rf out a/www; cp -r ${WWW:-www} a/www; mkdir -p out/c out/z out/r
+$B/aapt2 compile --dir res -o out/res.zip; $B/aapt2 link -o out/u.apk -I $J --manifest AndroidManifest.xml -A a --java out/r -0 mp4 out/res.zip
+javac -nowarn -source 8 -target 8 -cp $J:lib/vosk/classes.jar:lib/jna/classes.jar -d out/c $(find src out/r -name '*.java') 2>&1 | q
 rm -f out/z/classes.dex; java -cp dl/r8.jar com.android.tools.r8.D8 --release --min-api 26 --lib $J --output out/z $(find out/c -name '*.class') lib/vosk/classes.jar lib/jna/classes.jar 2>&1 | q
 [ -s out/z/classes.dex ] || { echo NO DEX; exit 1; }
 for x in $1; do mkdir -p out/z/lib/$x; cp lib/vosk/jni/$x/libvosk.so lib/jna/jni/$x/libjnidispatch.so out/z/lib/$x/; done

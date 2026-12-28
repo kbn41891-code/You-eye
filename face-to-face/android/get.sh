@@ -4,3 +4,6 @@ g vosk.aar https://repo.maven.apache.org/maven2/com/alphacephei/vosk-android/0.3
 g jna.aar https://repo.maven.apache.org/maven2/net/java/dev/jna/jna/5.13.0/jna-5.13.0.aar
 g model.zip https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip
 g r8.jar https://dl.google.com/android/maven2/com/android/tools/r8/8.5.35/r8-8.5.35.jar
+# the helper's sentence model (all-MiniLM-L6-v2, Apache 2.0); then: python3 mkapp.py, node helper/pack.js www, cp www/helper/sayings.bin dl/, and mkapp.py again
+g wits.onnx https://huggingface.co/Xenova/all-MiniLM-L6-v2/resolve/main/onnx/model_quantized.onnx
+g vocab.txt https://huggingface.co/Xenova/all-MiniLM-L6-v2/resolve/main/vocab.txt
