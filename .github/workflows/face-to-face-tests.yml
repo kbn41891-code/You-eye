@@ -15,6 +15,8 @@ on:
       - "face-to-face/social/mksocial.py"
       - "face-to-face/page/site/body/whole.js"
       - "face-to-face/page/site/body/fig.js"
+      - "face-to-face/page/figure/**"
+      - "face-to-face/home/**"
       - ".github/workflows/face-to-face-tests.yml"
   pull_request:
     paths:
@@ -24,6 +26,12 @@ on:
       - "face-to-face/social/adult-props.js"
       - "face-to-face/social/adult-props.test.js"
       - "face-to-face/social/room.js"
+      - "face-to-face/social/adult-props.js"
+      - "face-to-face/social/adult-props.test.js"
+      - "face-to-face/page/site/body/whole.js"
+      - "face-to-face/page/site/body/fig.js"
+      - "face-to-face/page/figure/**"
+      - "face-to-face/home/**"
       - ".github/workflows/face-to-face-tests.yml"
   workflow_dispatch:
 
@@ -31,6 +39,21 @@ permissions:
   contents: read
 
 jobs:
+  source-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Parse every JavaScript source file
+        run: |
+          while IFS= read -r -d '' file; do
+            node --check "$file"
+          done < <(find face-to-face -type f -name '*.js' -not -path '*/node_modules/*' -print0)
+
   server-tests:
     runs-on: ubuntu-latest
     defaults:
