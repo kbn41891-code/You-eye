@@ -50,7 +50,8 @@
     consent: Object.create(null),
     sceneId: null,
     stopped: true,
-    lastError: null
+    lastError: null,
+    equipped: null
   };
   const own = v => Object.prototype.hasOwnProperty.call(v || {}, 'id');
   const adult = actor => !!actor && actor.adult === true && Number(actor.age) >= 18;
@@ -94,12 +95,32 @@
     equip_toy(args = {}, ctx = {}) {
       if (!state.enabled || !participantsReady(ctx.actors)) return result(false, 'CONSENT_REQUIRED', 'Adult mode and current scene consent are required.');
       if (!args.toy_id || !TOOLS.equip_toy.attachments.includes(args.attachment)) return result(false, 'INVALID_PROP', 'A known toy asset and supported attachment slot are required.');
-      return result(false, 'ASSET_NOT_IMPLEMENTED', 'No approved adult prop catalogue or attachment rig is registered yet. Nothing was equipped.');
+      const catalogue = window.AdultPropAssets, whole = window.Whole, actor = whole && whole.me;
+      if (!catalogue || !catalogue.has(args.toy_id)) return result(false, 'ASSET_NOT_IMPLEMENTED', 'That accessory sprite is not registered.');
+      if (!whole || !whole.on || !actor || !actor.pu || !actor.pu.three) return result(false, 'RENDERER_UNAVAILABLE', 'Open the 3D whole-body renderer before attaching an accessory.');
+      const slot = catalogue.slots[args.attachment]; if (!slot) return result(false, 'INVALID_ATTACHMENT', 'The attachment slot is not registered.');
+      actor.stand = actor.stand || { yaw: 0, ox: 0, oz: 0, hold: null };
+      actor.stand.hold = { k: args.toy_id, joint: slot.joint, jointOffset: slot.offset, s: .82, top: 1 };
+      state.equipped = { id: args.toy_id, attachment: args.attachment };
+      return result(true, 'PROP_ATTACHED', catalogue.assets[args.toy_id].label + ' attached at ' + args.attachment + '. This is a 2D accessory sprite anchored to the 3D skeleton, not a separate deforming 3D mesh.');
     },
     start_act(args = {}, ctx = {}) {
       if (!state.enabled || !participantsReady(ctx.actors)) return result(false, 'CONSENT_REQUIRED', 'Adult mode and current scene consent are required.');
       if (!args.act_id || !Array.isArray(args.participants) || args.participants.length < 1 || args.participants.length > 2) return result(false, 'INVALID_ACT', 'A registered act and one or two participants are required.');
-      return result(false, 'ANIMATION_NOT_IMPLEMENTED', 'No adult act library is registered yet. No animation was started.');
+      const whole = window.Whole, actor = whole && whole.me;
+      const solo = { solo_dance: 'dance', solo_stretch: 'stretch', solo_yoga: 'yoga', solo_wave: 'wave' };
+      const partner = { partner_kiss: 'kiss', partner_cuddle: 'cuddle', partner_slow_dance: 'slow dance', partner_cheek_kiss: 'kiss on the cheek', partner_forehead_touch: 'foreheads together' };
+      if (solo[args.act_id]) {
+        if (args.participants.length !== 1 || !whole || !whole.on || !actor || !actor.has(solo[args.act_id])) return result(false, 'ANIMATION_UNAVAILABLE', 'The selected solo movement is not available on the current 3D actor.');
+        if (!actor.go(solo[args.act_id])) return result(false, 'ANIMATION_FAILED', 'The solo movement could not be queued.');
+        return result(true, 'ACT_STARTED', 'Started the existing solo ' + args.act_id.replace('solo_', '') + ' movement clip.');
+      }
+      if (partner[args.act_id]) {
+        if (args.participants.length !== 2 || !window.Duet || !Duet.on || !whole || !whole.on) return result(false, 'ANIMATION_UNAVAILABLE', 'Open the existing two-character Duet view and select both consenting participants first.');
+        if (!Duet.go(partner[args.act_id])) return result(false, 'ANIMATION_FAILED', 'The existing partner choreography could not start.');
+        return result(true, 'ACT_STARTED', 'Started existing non-explicit partner choreography: ' + args.act_id.replace('partner_', '').replaceAll('_', ' ') + '.');
+      }
+      return result(false, 'ANIMATION_NOT_IMPLEMENTED', 'That explicit adult act has no authored and tested animation sequence. No animation was started.');
     },
     change_intensity(args = {}, ctx = {}) {
       if (!state.enabled || !participantsReady(ctx.actors)) return result(false, 'CONSENT_REQUIRED', 'Adult mode and current scene consent are required.');
@@ -110,7 +131,7 @@
       state.intensity = n;
       return result(true, 'INTENSITY_SET', 'Intensity updated within all participant limits.');
     },
-    stop_scene() { state.stopped = true; state.sceneId = null; state.intensity = 0; return result(true, 'SCENE_STOPPED', 'Scene stopped.'); }
+    stop_scene() { state.stopped = true; state.sceneId = null; state.intensity = 0; const actor = window.Whole && Whole.me; if (actor && actor.stand) actor.stand.hold = null; state.equipped = null; if (window.Duet && Duet.stop) Duet.stop(); if (window.Whole) Whole.stop(); return result(true, 'SCENE_STOPPED', 'Scene stopped and attached accessory cleared.'); }
   };
   const promptFor = role => {
     const r = ROLES[role];
@@ -139,7 +160,7 @@
     version: VERSION, roles: ROLES, toolDefinitions: TOOLS, state,
     promptFor, ask, plan, tools, beginScene,
     enable: setEnabled, consent: grantConsent, revokeConsent,
-    status: () => ({ enabled: state.enabled, bodyState: state.bodyState, intensity: state.intensity, stopped: state.stopped, consentedParticipants: Object.keys(state.consent) }),
+    status: () => ({ enabled: state.enabled, bodyState: state.bodyState, intensity: state.intensity, stopped: state.stopped, equipped: state.equipped, consentedParticipants: Object.keys(state.consent) }),
     execute(name, args, context) {
       const fn = tools[name];
       if (!fn) return result(false, 'UNKNOWN_TOOL', 'Tool is not registered.');
