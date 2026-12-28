@@ -38,7 +38,7 @@ To look at the page: `cd page/site && python3 -m http.server`, then open the add
 - 43 of about 124 object pictures are in. The others show as labelled boxes.
 - Some helper scripts (`page/body-tools/pick.py`, `mkset.py`, `prep.py`, `page/snap-tools/join3.py`, `home/mkhome.py`) contain folder paths from the machine they were written on. Change those before running them.
 - Shared rooms still use older movements for two people.
-- Turned faces look patchy, and a tall and a short person bend a lot to reach each other.
+- Hair on a turned head is a simple shape and may not match the photo. A tall and a short person bend a lot to reach each other.
 - Not tried on real phones: Bluetooth call sound, two phones in one room, keeping YouTube Music in step.
 
 ## Design choices worth knowing
