@@ -93,9 +93,16 @@
         if (!age.checked || !consent.checked) return this.tell('Confirm adult status and your own consent first.');
         const participants = picks.filter(x => x.checked).map(x => x.value);
         if (!R.line.send({ t: 'adult_request', participants, adultConfirmed: true, intensityMax: Number(cap.value) })) return this.tell('Could not send the request. Check the room connection.');
-        card.remove(); this.tell('Adult-scene consent requests sent. No scene is active yet.');
+        card.remove(); this.adultStopButton(R, 'Cancel adult-scene request'); this.tell('Adult-scene consent requests sent. No scene is active yet.');
       };
       cancel.onclick = () => card.remove(); card.append(ageLabel, consentLabel, level, send, cancel); R.root.append(card);
+    },
+    adultStopButton(R, label = 'Withdraw / stop adult scene') {
+      if (!R || !R.root) return;
+      if (R.adultStopBtn) R.adultStopBtn.remove();
+      const b = $('button', '', label); b.type = 'button';
+      b.onclick = () => { if (R.line) R.line.send({ t: 'adult_revoke' }); };
+      R.adultStopBtn = b; const h = R.root.querySelector('header'); if (h) h.append(b);
     },
     answerAdultInvite(m) {
       const R = this.now; if (!R || !R.line) return;
@@ -104,7 +111,7 @@
       const consent = $('input'); consent.type = 'checkbox'; const consentLabel = $('label'); consentLabel.append(consent, document.createTextNode(' I explicitly consent to this scene.'));
       const cap = $('select'); for (let n = 0; n <= 5; n++) { const o = $('option', '', String(n)); o.value = String(n); cap.append(o); } cap.value = '2';
       const level = $('label'); level.append(document.createTextNode('My maximum intensity: '), cap);
-      const answer = yes => { if (yes && (!age.checked || !consent.checked)) return this.tell('To accept, confirm adult status and scene consent.'); R.line.send({ t: 'adult_answer', sceneId: m.sceneId, yes, adultConfirmed: !!(yes && age.checked), intensityMax: Number(cap.value) }); card.remove(); };
+      const answer = yes => { if (yes && (!age.checked || !consent.checked)) return this.tell('To accept, confirm adult status and scene consent.'); R.line.send({ t: 'adult_answer', sceneId: m.sceneId, yes, adultConfirmed: !!(yes && age.checked), intensityMax: Number(cap.value) }); card.remove(); if (yes) this.adultStopButton(R); };
       const yes = $('button', '', 'Accept'), no = $('button', '', 'Decline'); yes.type = no.type = 'button'; yes.onclick = () => answer(true); no.onclick = () => answer(false);
       card.append(ageLabel, consentLabel, level, yes, no); R.root.append(card);
     },
@@ -148,7 +155,7 @@
         case 'join': case 'back': this.add(R, m.person); if (m.t === 'join') { this.meet(m.person); this.tell(R.av.get(m.person.id).name + ' came in.'); this.plan(R, 'join', 1500 + Math.random() * 2500, m.person.id); } return;
         case 'person': { const v = R.av.get(m.person.id), was = v && v.p.music; this.add(R, m.person); const s = m.person.music; if (s && s.playing && m.person.id !== R.you && (!was || was.title !== s.title)) this.plan(R, 'song', 2500 + Math.random() * 6000, m.person.id, .45); return; }
         case 'adult_invite': return this.answerAdultInvite(m);
-        case 'adult_pending': R.adultScene = { id: m.sceneId, host: R.you, ready: 1, total: m.participants.length }; this.tell('Waiting for every selected participant to accept the adult-scene request.'); return;
+        case 'adult_pending': R.adultScene = { id: m.sceneId, host: R.you, ready: 1, total: m.participants.length }; this.adultStopButton(R, 'Cancel adult-scene request'); this.tell('Waiting for every selected participant to accept the adult-scene request.'); return;
         case 'adult_progress': {
           R.adultScene = { id: m.sceneId, host: m.host, ready: m.ready.length, total: m.total };
           if (m.ready.length === m.total && R.you === m.host) {
@@ -159,7 +166,7 @@
           return;
         }
         case 'adult_active': {
-          R.adultScene = { id: m.sceneId, active: true, participants: m.participants, intensityMax: m.intensityMax };
+          R.adultScene = { id: m.sceneId, active: true, participants: m.participants, intensityMax: m.intensityMax }; this.adultStopButton(R);
           const AA = window.AdultAgents, actors = m.participants.map(id => ({ id, age: 18, adult: true }));
           if (AA) {
             AA.enable(true, actors);
@@ -170,7 +177,7 @@
           return;
         }
         case 'adult_stopped': {
-          R.adultScene = null; if (window.AdultAgents) { AdultAgents.revokeConsent(); AdultAgents.enable(false); }
+          R.adultScene = null; if (R.adultStopBtn) { R.adultStopBtn.remove(); R.adultStopBtn = null; } if (window.AdultAgents) { AdultAgents.revokeConsent(); AdultAgents.enable(false); }
           if (window.Whole) Whole.stop(); this.tell(m.reason || 'The shared adult scene stopped.'); return;
         }
         case 'leave': if (a) { this.tell(a.name + ' left.'); this.drop(R, m.id); } return;
@@ -193,7 +200,7 @@
         case 'no': if (m.why) { R.asking = false; R.plan = null; } else if (m.error && !m.n) this.tell(m.error); return;
         case 'moved': this.tell('This room is open on another device.'); return this.leave(true);
         case 'out': R.ui.note(m.why || 'You’ve left the room.'); return this.leave(true);
-        case 'down': R.turn = null; R.asking = false; if (R.adultScene) { R.adultScene = null; if (window.AdultAgents) { AdultAgents.revokeConsent(); AdultAgents.enable(false); } if (window.Whole) Whole.stop(); this.tell('The room connection was lost. The adult scene stopped locally; consent must be requested again.'); } if (m.never && m.fails > 2 && !R.was) { R.ui.note('I couldn’t join that room. It may be full, closed, or not open to you.'); return this.leave(true); } if (!R.dropped && R.was) { R.dropped = true; this.tell('The connection dropped. Reconnecting…'); } return;
+        case 'down': R.turn = null; R.asking = false; if (R.adultScene) { R.adultScene = null; if (R.adultStopBtn) { R.adultStopBtn.remove(); R.adultStopBtn = null; } if (window.AdultAgents) { AdultAgents.revokeConsent(); AdultAgents.enable(false); } if (window.Whole) Whole.stop(); this.tell('The room connection was lost. The adult scene stopped locally; consent must be requested again.'); } if (m.never && m.fails > 2 && !R.was) { R.ui.note('I couldn’t join that room. It may be full, closed, or not open to you.'); return this.leave(true); } if (!R.dropped && R.was) { R.dropped = true; this.tell('The connection dropped. Reconnecting…'); } return;
       }
     },
     meet(p) { Mind.memory.met(p); },
