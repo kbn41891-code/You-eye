@@ -161,13 +161,13 @@
           R.adultScene = { id: m.sceneId, host: m.host, ready: m.ready.length, total: m.total };
           if (m.ready.length === m.total && R.you === m.host) {
             const p = $('p', 'sys', 'Every selected participant has consented. The host can now start the scene.');
-            const start = $('button', '', 'Start consented scene'); start.type = 'button'; start.onclick = () => { if (R.line.send({ t: 'adult_start', sceneId: m.sceneId })) start.disabled = true; };
+            const start = R.adultStartBtn = $('button', '', 'Start consented scene'); start.type = 'button'; start.onclick = () => { if (R.line.send({ t: 'adult_start', sceneId: m.sceneId })) start.disabled = true; };
             p.append(start); R.feed.append(p); R.feed.scrollTop = 1e6;
           } else this.tell('Adult-scene consent: ' + m.ready.length + ' of ' + m.total + ' participants.');
           return;
         }
         case 'adult_active': {
-          R.adultScene = { id: m.sceneId, active: true, participants: m.participants, intensityMax: m.intensityMax }; this.adultStopButton(R);
+          R.adultScene = { id: m.sceneId, active: true, participants: m.participants, intensityMax: m.intensityMax }; if (R.adultStartBtn) { R.adultStartBtn.remove(); R.adultStartBtn = null; } this.adultStopButton(R);
           const AA = window.AdultAgents, actors = m.participants.map(id => ({ id, age: 18, adult: true }));
           if (AA) {
             AA.enable(true, actors);
@@ -178,7 +178,7 @@
           return;
         }
         case 'adult_stopped': {
-          R.adultScene = null; if (R.adultStopBtn) { R.adultStopBtn.remove(); R.adultStopBtn = null; } if (window.AdultAgents) { AdultAgents.revokeConsent(); AdultAgents.enable(false); }
+          R.adultScene = null; if (R.adultStartBtn) { R.adultStartBtn.remove(); R.adultStartBtn = null; } if (R.adultStopBtn) { R.adultStopBtn.remove(); R.adultStopBtn = null; } if (window.AdultAgents) { AdultAgents.revokeConsent(); AdultAgents.enable(false); }
           if (window.Whole) Whole.stop(); this.tell(m.reason || 'The shared adult scene stopped.'); return;
         }
         case 'leave': if (a) { this.tell(a.name + ' left.'); this.drop(R, m.id); } return;
@@ -201,7 +201,7 @@
         case 'no': if (m.why) { R.asking = false; R.plan = null; } else if (m.error && !m.n) this.tell(m.error); return;
         case 'moved': this.tell('This room is open on another device.'); return this.leave(true);
         case 'out': R.ui.note(m.why || 'You’ve left the room.'); return this.leave(true);
-        case 'down': R.turn = null; R.asking = false; if (R.adultScene) { R.adultScene = null; if (R.adultStopBtn) { R.adultStopBtn.remove(); R.adultStopBtn = null; } if (window.AdultAgents) { AdultAgents.revokeConsent(); AdultAgents.enable(false); } if (window.Whole) Whole.stop(); this.tell('The room connection was lost. The adult scene stopped locally; consent must be requested again.'); } if (m.never && m.fails > 2 && !R.was) { R.ui.note('I couldn’t join that room. It may be full, closed, or not open to you.'); return this.leave(true); } if (!R.dropped && R.was) { R.dropped = true; this.tell('The connection dropped. Reconnecting…'); } return;
+        case 'down': R.turn = null; R.asking = false; if (R.adultScene) { R.adultScene = null; if (R.adultStartBtn) { R.adultStartBtn.remove(); R.adultStartBtn = null; } if (R.adultStopBtn) { R.adultStopBtn.remove(); R.adultStopBtn = null; } if (window.AdultAgents) { AdultAgents.revokeConsent(); AdultAgents.enable(false); } if (window.Whole) Whole.stop(); this.tell('The room connection was lost. The adult scene stopped locally; consent must be requested again.'); } if (m.never && m.fails > 2 && !R.was) { R.ui.note('I couldn’t join that room. It may be full, closed, or not open to you.'); return this.leave(true); } if (!R.dropped && R.was) { R.dropped = true; this.tell('The connection dropped. Reconnecting…'); } return;
       }
     },
     meet(p) { Mind.memory.met(p); },
