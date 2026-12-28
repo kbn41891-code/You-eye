@@ -132,11 +132,11 @@
         const ids = catalogue.list(), toy = choose('Accessory sprite', ids.map(id => [id, catalogue.assets[id].label]), ids[0] || '', x => { b.dataset.toy = x; });
         const slot = choose('Attach at', [['hand_left','Left hand'],['hand_right','Right hand'],['mouth','Mouth'],['genital','Pelvis / genital attachment point']], 'hand_right', x => { b.dataset.slot = x; });
         b.append(el('h3', { textContent: 'Adult accessory attachment' }), el('p', { className: 'dim', textContent: 'These are original 2D accessory sprites attached to named joints on the existing 3D skeleton. They are not separate deforming 3D toy meshes.' }), toy, slot,
-          btn('Attach accessory', () => { const r = AA.execute('equip_toy', { toy_id: b.dataset.toy || ids[0], attachment: b.dataset.slot || 'hand_right' }, { actors: [actor()] }); say(r.detail); }, 'wide'));
+          btn('Attach accessory', async () => { if (window.Whole && !Whole.on && !(await Whole.open())) return say('The 3D body renderer could not be opened.'); const r = AA.execute('equip_toy', { toy_id: b.dataset.toy || ids[0], attachment: b.dataset.slot || 'hand_right' }, { actors: [actor()] }); say(r.detail); }, 'wide'));
       }
       const soloAct = choose('Solo movement sequence', [['solo_dance','Dance'],['solo_stretch','Stretch'],['solo_yoga','Yoga'],['solo_wave','Wave']], 'solo_dance', x => { b.dataset.soloAct = x; });
       b.append(el('h3', { textContent: 'Available solo choreography' }), soloAct,
-        btn('Start solo sequence', () => { const r = AA.execute('start_act', { act_id: b.dataset.soloAct || 'solo_dance', participants: [me.id] }, { actors: [actor()] }); say(r.detail); }, 'wide'));
+        btn('Start solo sequence', async () => { if (window.Whole && !Whole.on && !(await Whole.open())) return say('The 3D body renderer could not be opened.'); const r = AA.execute('start_act', { act_id: b.dataset.soloAct || 'solo_dance', participants: [me.id] }, { actors: [actor()] }); say(r.detail); }, 'wide'));
       b.append(el('h3', { textContent: 'Current implementation limits' }), el('p', { textContent: 'Shared-room invitations, individual consent, intensity ceilings, withdrawal, and disconnect shutdown are implemented. Four original accessory sprites and named skeletal attachment slots are registered. Existing non-explicit solo and partner choreography can be called where its renderer is available. Nude anatomical meshes and explicit sexual animation sequences are not yet implemented; unsupported acts remain blocked.' }));
     },
     Privacy(b) {
