@@ -5,12 +5,12 @@
 | Test | What it covers | Result |
 |---|---|---|
 | `server`: `npm test` | accounts, recovery, friends, blocks, privacy, rooms, conversation turns and limits, shared queue, reconnecting, deletion, rough input, nothing private leaking | 11 of 11 pass |
-| `social/two.js` | two phones with separate storage, accounts, songs and AIs, through the real server | all 17 checks pass |
+| `social/two.js` | two phones with separate storage, accounts, songs and AIs, through the real server | all 20 checks pass |
 | `social/two.js ai` | the same, with a real language model behind each avatar | conversation checks pass; each avatar stayed in character |
 | `BODY=1 social/two.js` | the same, with whole-body avatars | all pass, using a stand-in body |
-| Android emulator with a browser phone | the installed app: sign-up, encrypted key storage, rooms, its own AI calls, song reading | EMURESULT |
+| Android emulator with a browser phone | the installed app: sign-up, encrypted key storage, rooms, its own AI calls, song reading | passes: joined a room, five or more AI replies with the right key, song shown to the room |
 | `android/t.js` | the single-person app: music buttons, trigger word, microphone refused or busy, split screen | passes |
-| Snap | thirteen generated faces that are not in the cast | a character each time in about 1.5 seconds; a file that isn't a photo is refused |
+| Snap | eleven generated faces that are not in the cast | a character each time in about 1.5 seconds; a file that isn't a photo is refused |
 
 Two physical Android phones were not available here. Before relying on it, do the checks at the end of this page on two real ones.
 

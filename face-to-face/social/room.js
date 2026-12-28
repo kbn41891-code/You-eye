@@ -71,7 +71,7 @@
     song(m) { const R = this.now; if (!R) return; const me = this.you(); if (me) me.put({ id: me.id, music: m }); if (m && m.playing && R.song && R.playing && m.title !== R.heardTitle) { const was = R.heardTitle; R.heardTitle = m.title; if (was && was !== m.title && like(was, R.song.title) && !like(m.title, R.song.title)) R.line.send({ t: 'next', after: R.song.id }); } else if (m) R.heardTitle = m.title; },
     tell(t) { const R = this.now; if (!R) return; const p = $('p', 'sys', t); R.feed.append(p); while (R.feed.children.length > 60) R.feed.firstChild.remove(); R.feed.scrollTop = 1e6; },
     place(a, x) { a.x = x; a.p.x = x; a.el.style.left = x * 100 + '%'; a.el.style.zIndex = 10 + Math.round(Math.abs(x - .5) * -8); },
-    layout(R) { const n = R.av.size; R.few = n < 3; R.root.dataset.n = n; R.root.style.setProperty('--w', (n < 2 ? 56 : n < 3 ? 46 : n < 4 ? 36 : 28) + '%'); R.root.style.setProperty('--ph', 'min(' + (n < 2 ? 106 : n < 3 ? 88 : n < 4 ? 69 : 54) + 'vw,40vh)'); },
+    layout(R) { const n = R.av.size; R.few = n < 3; R.root.dataset.n = n; R.root.style.setProperty('--w', (n < 2 ? 56 : n < 3 ? 46 : n < 4 ? 36 : 28) + '%'); R.root.style.setProperty('--ph', 'min(' + (n < 2 ? 106 : n < 3 ? 88 : n < 4 ? 69 : 54) + 'vw,34vh)'); },
     add(R, p) { let a = R.av.get(p.id); if (a) a.put(p); else { a = new Avatar(p, R); R.av.set(p.id, a); R.stage.append(a.el); } this.place(a, p.x); if (p.act === 'dance') a.act('dance', true); if (p.feel) a.feel(p.feel.name, p.feel.v); this.layout(R); return a; },
     drop(R, id) { const a = R.av.get(id); if (!a) return; a.free(); a.el.remove(); R.av.delete(id); if (R.toWho === id) R.toWho = ''; this.layout(R); },
 
