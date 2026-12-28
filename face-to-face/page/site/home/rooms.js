@@ -34,6 +34,31 @@ const fitsAt = (b, y) => b.pieces.filter(p => p.k === 'fit' && NEED[p.f] && p.r 
 function crowded(b) {
   return b.pieces.filter(p => p.k === 'fit' && NEED[p.f] && p.r % 90 === 0).filter(p => { const y = baseY(p), me = bodyOf(p), solid = [...wallsAt(b, y).map(rectOf), ...slants(b, y), ...fitsAt(b, y).filter(q => q !== p).map(bodyOf)]; return solid.some(r => hits(me, r, .06)) || doorways(b, y).some(r => hits(me, r, .06)) || needs(p).every(n => solid.some(r => hits(n, r, .06))); });
 }
+/* Where a thing let go of really goes: the closest spot to it that works. Clear of walls, doorways and other things, with room to use it.
+   hug: how near a wall counts as meaning the wall, in feet. Returns how far it moved, or -1 when nothing close by works */
+const FREE = new Set(['rug', 'curtains', 'light', 'outlet', 'panel', 'wire', 'pipe', 'drain', 'duct', 'camera', 'cams', 'airfilter', 'hideshelf', 'hidemirror', 'rifle', 'shotgun', 'pistol']);
+const nestles = p => p?.k === 'fit' && !FREE.has(p.f) && !p.mt && !YARD.has(p.f) && !/^tv(flat|tilt|arm|ceil)$/.test(p.f);
+function nestle(b, p, hug = .5, reach = 6) {
+  if (!nestles(p)) return 0; const y = baseY(p), tall = q => fitSize(q)[2] || 1, top = p.y + tall(p), ax = p.r % 90 === 0, room = p.f in NEED && ax, x0 = p.x, z0 = p.z, r0 = p.r;
+  const walls = wallsAt(b, y).map(rectOf), sl = slants(b, y), near = r => r[0] < x0 + 14 && r[2] > x0 - 14 && r[1] < z0 + 14 && r[3] > z0 - 14, doors = doorways(b, y).filter(near);
+  const rest = b.pieces.filter(q => q !== p && nestles(q) && q.y < top - .05 && q.y + tall(q) > p.y + .05), box4 = q => q.r % 90 === 0 ? bodyOf(q) : rectOf(q), others = rest.map(box4).filter(near), solid = [...walls, ...sl].filter(near).concat(others);
+  /* things that can be used now must stay that way */
+  const all = [...walls, ...sl, ...others], keep = rest.filter(q => q.f in NEED && q.r % 90 === 0 && near(bodyOf(q))).map(q => { const me = bodyOf(q); return needs(q).filter(n => !all.some(r => r.some((v, i) => Math.abs(v - me[i]) > .001) && hits(n, r, .06))); }).filter(l => l.length);
+  const spun = !ax && (() => { const a = p.r * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), [w, d] = sizeOf(p); return (r, x, z) => { const X = (r[0] + r[2]) / 2 - x, Z = (r[1] + r[3]) / 2 - z, hx = (r[2] - r[0]) / 2, hz = (r[3] - r[1]) / 2, C = Math.abs(c), S = Math.abs(s); return Math.abs(X * c - Z * s) < w / 2 + hx * C + hz * S - .06 && Math.abs(X * s + Z * c) < d / 2 + hx * S + hz * C - .06; }; })();
+  const body = () => ax ? bodyOf(p) : rectOf(p), clear = () => { const me = body(), hit = r => hits(me, r, .04) && (!spun || spun(r, p.x, p.z)); return !solid.some(hit) && !doors.some(hit) && (!room || needs(p).some(n => !solid.some(r => hits(n, r, .06)))) && keep.every(l => l.some(n => !hits(n, me, .06))); };
+  /* never through a wall to the other side of it */
+  const thru = (x, z) => walls.some(r => { if (x0 > r[0] && x0 < r[2] && z0 > r[1] && z0 < r[3]) return false; let a = 0, c = 1; for (const [o, d, lo, hi] of [[x0, x - x0, r[0], r[2]], [z0, z - z0, r[1], r[3]]]) { if (Math.abs(d) < 1e-9) { if (o < lo || o > hi) return false; continue; } const t = [(lo - o) / d, (hi - o) / d].sort((m, n) => m - n); a = Math.max(a, t[0]); c = Math.min(c, t[1]); } return a < c; });
+  const best = r => {
+    p.r = r; p.x = x0; p.z = z0; const me = body(), grow = room ? needs(p).concat([me]) : [me], X = new Set([x0]), Z = new Set([z0]); for (const s of solid.concat(doors)) for (const g of grow) { X.add(s[0] + x0 - g[2]); X.add(s[2] + x0 - g[0]); Z.add(s[1] + z0 - g[3]); Z.add(s[3] + z0 - g[1]); }
+    const xs = [...X].filter(v => Math.abs(v - x0) <= reach), zs = [...Z].filter(v => Math.abs(v - z0) <= reach); if (!ax) for (let i = 1; i < 12; i++) for (const s of [-1, 1]) { xs.push(x0 + s * i * .25); zs.push(z0 + s * i * .25); }
+    const at = []; for (const x of xs) for (const z of zs) { const d = Math.hypot(x - x0, z - z0); if (d <= reach) at.push([d, x, z]); } at.sort((m, n) => m[0] - n[0]); for (const [d, x, z] of at.slice(0, 6000)) { p.x = x; p.z = z; if (clear() && !thru(x, z)) return [d, x, z, r]; } return null;
+  };
+  let got = best(r0); /* let go of facing the wrong way: turned so its back is to the wall, when that is what makes it work close by */
+  if (room && !LOOSE.includes(p.f) && !(got && got[0] < 1.6)) for (const t of [180, 90, 270]) { const g = best((r0 + t) % 360); if (g && g[0] + 1.5 < (got ? got[0] : 99)) got = [g[0] + 1.5, ...g.slice(1)]; }
+  if (!got) { p.x = x0; p.z = z0; p.r = r0; return -1; } [, p.x, p.z, p.r] = got;
+  if (hug > 0 && ax) for (const k of ['x', 'z']) { const me = body(), i = k === 'x' ? 0 : 1, j = 1 - i; let g = null; for (const w of walls) if (w[j] < me[j + 2] - .1 && w[j + 2] > me[j] + .1) for (const v of [w[i + 2] - me[i], w[i] - me[i + 2]]) if (Math.abs(v) <= hug && (g === null || Math.abs(v) < Math.abs(g))) g = v; if (g) { const was = p[k]; p[k] += g; if (!clear()) p[k] = was; } }
+  return Math.hypot(p.x - x0, p.z - z0) + (p.r === r0 ? 0 : 1);
+}
 const edgesOf = p => [p.x - p.l / 2, p.z - p.w / 2, p.x + p.l / 2, p.z + p.w / 2]; // left, back, right, front
 const setEdges = (p, e) => { p.l = e[2] - e[0]; p.w = e[3] - e[1]; p.x = (e[0] + e[2]) / 2; p.z = (e[1] + e[3]) / 2; };
 const within = (p, x, z) => { const e = edgesOf(p); return x > e[0] && x < e[2] && z > e[1] && z < e[3]; };
@@ -169,4 +194,4 @@ globalThis.keepCorners = fixCorners;
 /* Turn a wall. When one end touches another wall it swings on that end, like a door */
 function turnWall(b, p, r, pivot = 0) { const a = p.r * Math.PI / 180, x = p.x + pivot * p.l / 2 * Math.cos(a), z = p.z - pivot * p.l / 2 * Math.sin(a), n = ((Math.round(r * 10) / 10 % 360) + 360) % 360, c = n * Math.PI / 180; p.r = n; if (pivot) { p.x = x - pivot * p.l / 2 * Math.cos(c); p.z = z + pivot * p.l / 2 * Math.sin(c); } }
 const endTouches = (b, p, side) => { const a = p.r * Math.PI / 180, x = p.x + side * p.l / 2 * Math.cos(a), z = p.z - side * p.l / 2 * Math.sin(a); return b.pieces.some(q => { if (q === p || q.k !== 'wall' && q.k !== 'cwall' || Math.abs(q.y - p.y) > .5) return false; const t = q.r * Math.PI / 180, dx = x - q.x, dz = z - q.z, u = dx * Math.cos(t) - dz * Math.sin(t), v = dx * Math.sin(t) + dz * Math.cos(t); return Math.abs(u) < q.l / 2 + .5 && Math.abs(v) < .6; }); };
-if (typeof module !== 'undefined') module.exports = { turnLayout, cornersOf, roomCorners, cutCorner, uncut, fixCorners, turnWall, endTouches, slants, wallsAt, span2, outfit, roomSpot, ROOMS, crowded, addRoom, moveSide, makeRoom, fixLayout, setOut, fitsIn, inner, doorsOf, shiftEdge, roomOf, edgesOf, isInner, sideOut };
+if (typeof module !== 'undefined') module.exports = { nestle, bodyOf, hits, turnLayout, cornersOf, roomCorners, cutCorner, uncut, fixCorners, turnWall, endTouches, slants, wallsAt, span2, outfit, roomSpot, ROOMS, crowded, addRoom, moveSide, makeRoom, fixLayout, setOut, fitsIn, inner, doorsOf, shiftEdge, roomOf, edgesOf, isInner, sideOut };

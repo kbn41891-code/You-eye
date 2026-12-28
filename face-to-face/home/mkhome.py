@@ -1,6 +1,6 @@
 # the user's Home Builder, unpacked from their own app -> site/home, with three small hooks added. Their files are otherwise unchanged.
 import shutil,os
-S='/tmp/claude-0/s/203006417670/scratchpad/';W=S+'human/site/home/';shutil.rmtree(W,ignore_errors=True);shutil.copytree(S+'hb/x/assets/www',W)
+S='/tmp/claude-0/s/203006417670/scratchpad/';W=S+'human/site/home/';shutil.rmtree(W,ignore_errors=True);shutil.copytree(S+'hb/web',W);assert os.path.getsize(S+'hb/web/builder.js')==374087,'the builder changed: check the line numbers below'
 def ed(p,L):
   s=open(W+p).read()
   for a,b in L:
@@ -12,9 +12,13 @@ ed('app.js',[("  if (window.claude?.use) { const dl = await claude.use('download
     tell: t => { const { out, did } = readWords(t, d), M = { brick: '#9c4b38', stone: '#a39a8c', log: '#8a5f3c', stucco: '#e8dcc4', concrete: '#a9aaa6', metal: '#8d979e' }; if (out.wallMat && !out.wallCol && M[out.wallMat] && !out.style) out.wallCol = out.wallCol2 = M[out.wallMat]; if (did.length) { apply({ set: out, rooms: out.roomList }); did.rooms = !!out.roomList; } return did; } };'''),
  ("  if (!world || !dirty && mode !== 'walk') return;","  if (window.HomeLink?.tick(dt)) dirty = true; if (!world || !dirty && mode !== 'walk') return;"),
  ("sample = null; words(text, 'Claude is not allowed here, so I matched the words I know. ');","words(text, '');")])
+ed('index.html',[('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">','<link rel="stylesheet" href="font.css">'),('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js','three.min.js')])
+# the narrator is the character you are with. The 80 MB voice file of the web page is left out
+ed('narrate.js',[("const PH = window.HomeApp?.speak ? window.HomeApp : null","const PH = window.HomeVoice || (window.HomeApp?.speak ? window.HomeApp : null)"),("device: PH ? 'this phone' : 'this device'","device: window.HomeVoice ? 'your character' : PH ? 'this phone' : 'this device'"),("lost = navigator.deviceMemory < 4 ||","lost = !!window.HomeVoice || navigator.deviceMemory < 4 ||")])
+shutil.rmtree(W+'voice/talk',ignore_errors=True)
 ed('index.html',[('<script src="tv.js"></script>','<script src="tv.js"></script>\n<script src="link.js"></script>')])
 import re
-b=open(W+'builder.js').read().split('\n');auto={28,611,612,647};native={9,12,581,601,617,639,640,837}
+b=open(W+'builder.js').read().split('\n');auto={28,631,632,673};native={9,12,600,620,637,665,666,973,980}
 for n in range(1,len(b)+1):
   if n in native:continue
   b[n-1]=re.sub(r'\bAPP\b','NOAUTO' if n in auto else 'NOAI',b[n-1])

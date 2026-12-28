@@ -284,7 +284,7 @@ function makeThumbs() {
 }
 
 /* ---------- Claude designs from words; a small word reader takes over when Claude is not there ---------- */
-let sample; const ready = window.claude?.use ? claude.use('sample').then(async s => { sample = s; try { canSee = !!(s && (await s.limits()).images); } catch { } if (canSee && tab === 'imagine' && !busy) draw(); return s; }) : Promise.resolve(null);
+let sample; const ready = window.claude?.use ? claude.use('sample').then(async s => { sample = s = meter.count(s); try { canSee = !!(s && (await s.limits()).images); } catch { } if (canSee && tab === 'imagine' && !busy) draw(); return s; }) : Promise.resolve(null);
 const brief = () => {
   const { rooms, items: _i, extras, est: _e, ...look } = d, e = estimate(d); 
   return `You are the architect inside a 3D home design app. Change the home below to match the request. Reply with one JSON object and nothing else.

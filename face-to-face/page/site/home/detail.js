@@ -1,6 +1,6 @@
 /* How finely everything is drawn: surfaces that catch the light, rounded edges, small hardware, and less of it far away.
    Low is plain and quick, Medium adds the surfaces and rounded edges, High adds every nail, lap and screw up close. */
-const DETAILS = ['Low', 'Medium', 'High'], DETAILNOTE = ['Fastest. For older phones and tablets.', 'Real-looking surfaces and rounded edges. Good for an Xbox.', 'Adds nails, brackets, laps and every small shape as you zoom in.'];
+const DETAILS = ['Low', 'Medium', 'High'], DETAILNOTE = ['Fastest. For older phones and tablets.', 'Real-looking surfaces, and soft shadows when you hold still. Good for an Xbox.', 'The most detail. Hold still for a second or two and the picture sharpens, with soft shadows.'];
 const detail = {
   picked: false, v: 2,
   start() { let s = null; try { s = JSON.parse(localStorage.getItem('hb.detail')); } catch { } const n = navigator, weak = (n.deviceMemory || 8) <= 3 || (n.hardwareConcurrency || 8) <= 3; this.picked = [0, 1, 2].includes(s); this.v = this.picked ? s : weak || /xbox/i.test(n.userAgent) ? 1 : 2; },

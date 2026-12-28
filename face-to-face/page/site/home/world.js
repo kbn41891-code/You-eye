@@ -31,7 +31,7 @@ class Materials {
   get(k) {
     if (this.m[k]) return this.m[k];
     let m;
-    if (k === 'glass') m = new THREE.MeshStandardMaterial({ color: 0x9fc0cc, roughness: .06, metalness: .35, transparent: true, opacity: .62, depthWrite: false, side: THREE.DoubleSide, emissive: 0xffb65c, emissiveIntensity: 0 });
+    if (k === 'glass') m = new THREE.MeshStandardMaterial({ color: 0x8fb0bc, roughness: .04, metalness: .5, envMapIntensity: 1.2, transparent: true, opacity: .52, depthWrite: false, side: THREE.DoubleSide, emissive: 0xffb65c, emissiveIntensity: 0 });
     else if (k === 'water') m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .08, metalness: .25 });
     else if (k === 'pool') m = new THREE.MeshStandardMaterial({ color: 0x2f9cc4, roughness: .07, metalness: .2, transparent: true, opacity: .55, depthWrite: false, side: THREE.DoubleSide });
     else if (k === 'mesh') m = new THREE.MeshLambertMaterial({ color: 0x3a4146, transparent: true, opacity: .2, depthWrite: false, side: THREE.DoubleSide });
@@ -85,6 +85,7 @@ class Kit {
 }
 
 /* ---------- furniture, drawn with its back at -z ---------- */
+const HIGH = { sofa: 2.8, armchair: 2.9, coffee: 1.4, tv: 4.4, fireplace: 4.5, fridge: 6, bed: 2, single: 2, dresser: 2.9, roundtable: 2.5, desk: 4.1, toilet: 2.8, vanity: 2.8, tub: 1.8, shower: 6.8 }; // how tall each one is
 function drawItem(kit, it, d, y, H, top) {
   const [, W, D] = ITEMS[it.k], cs = [1, 0, -1, 0][it.r], sn = [0, 1, 0, -1][it.r], w = W / 2, q = D / 2, wood = d.wood, dark = shade(wood, .7), fab = d.fabric, acc = d.accent, P = 'item|plain', white = '#f6f6f4', steel = '#b9bec3', ink = '#26282b';
   const at = (x, z) => [it.x + x * cs + z * sn, it.z - x * sn + z * cs];
@@ -96,6 +97,7 @@ function drawItem(kit, it, d, y, H, top) {
     b(x - .75, 1.35, z - .75, x + .75, 1.55, z + .75, wood); for (const a of [-.65, .65]) for (const e of [-.65, .65]) b(x + a - .07, 0, z + e - .07, x + a + .07, 1.4, z + e + .07, dark);
     axis === 'z' ? b(x - .75, 1.5, z + dir * .7 - .07, x + .75, 3, z + dir * .7 + .07, wood) : b(x + dir * .7 - .07, 1.5, z - .75, x + dir * .7 + .07, 3, z + .75, wood);
   };
+  if (NICE[it.k]) { const t = new Kit(kit.fine || (detail.v ? 1 : 0)); NICE[it.k](t, w, q, HIGH[it.k] || 3, { wood, fabric: fab, accent: acc, paint: d.paint, H }); return pour(kit, t, new THREE.Matrix4().makeRotationY(it.r * Math.PI / 2).setPosition(it.x, y, it.z), 'item'); }
   switch (it.k) {
     case 'sofa': b(-w, .3, -q, w, 1.3, q, fab); b(-w, 1.3, -q, w, 2.7, -q + .8, fab); for (const a of [-1, 1]) b(a > 0 ? w - .6 : -w, 1.3, -q, a > 0 ? w : -w + .6, 2, q, fab); for (const a of [-1, 1]) { b(a > 0 ? .04 : -w + .65, 1.3, -q + .8, a > 0 ? w - .65 : -.04, 1.65, q + .05, shade(fab, 1.12)); b(a * 2 - .55, 1.6, -q + .8, a * 2 + .55, 2.5, -q + 1.1, acc); } break;
     case 'armchair': b(-w, .4, -q, w, 1.4, q, acc); b(-w, 1.4, -q, w, 2.9, -q + .7, acc); b(-w, 1.4, -q, -w + .5, 2.1, q, acc); b(w - .5, 1.4, -q, w, 2.1, q, acc); break;
