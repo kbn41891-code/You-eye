@@ -93,6 +93,7 @@ export class Room extends DurableObject {
       case 'answer': { const a = this.asks.get(m.id); if (!a || a.to !== uid || a.till < Date.now()) return; this.asks.delete(m.id); if (!this.aim(me, a.from)) return; if (!m.yes) return this.to(a.from, { t: 'refused', by: uid }); if (a.kind === 'as') return this.cast(uid, { t: 'job', id: uid, steps: a.steps }, true);
         const both = [this.person(a.from), me]; for (const o of this.people()) if (both.every(p => !this.hidden(o, p))) this.to(o.uid, { t: 'pair', a: a.from, b: uid, how: a.how, p: a.p, at: Date.now() + 600 }); return; }
       case 'adult_request': {
+        if (this.adultScene && this.adultScene.expires < Date.now()) this.stopAdultScene('The invitation expired.');
         if (this.adultScene) return no('An adult scene is already pending or active in this room.');
         if (m.adultConfirmed !== true) return no('You must explicitly self-confirm that you are 18 or older.');
         const ids = [...new Set([uid, ...(Array.isArray(m.participants) ? m.participants.slice(0, 7).map(x => text(x, 24)) : [])])];
@@ -109,7 +110,7 @@ export class Room extends DurableObject {
         if (m.yes !== true || m.adultConfirmed !== true) { this.stopAdultScene('A participant declined or withdrew consent.'); return; }
         scene.consents[uid] = { adultConfirmed: true, intensityMax: Math.round(num(m.intensityMax, 0, 5, 0)) };
         const ready = scene.participants.filter(id => !!scene.consents[id]);
-        for (const id of scene.participants) this.to(id, { t: 'adult_progress', sceneId: scene.id, ready, total: scene.participants.length });
+        for (const id of scene.participants) this.to(id, { t: 'adult_progress', sceneId: scene.id, host: scene.host, ready, total: scene.participants.length });
         return;
       }
       case 'adult_start': {
