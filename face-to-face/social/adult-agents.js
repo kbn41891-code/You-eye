@@ -57,8 +57,8 @@
   const result = (ok, code, detail) => ({ ok, code, detail, version: VERSION });
   const clone = v => JSON.parse(JSON.stringify(v));
   const grantConsent = (participantId, opts = {}) => {
-    if (!participantId || opts.explicit !== true || opts.adultVerified !== true) return result(false, 'CONSENT_NOT_VERIFIED', 'Explicit opt-in and verified adult status are required.');
-    state.consent[participantId] = { explicit: true, adultVerified: true, intensityMax: Math.max(0, Math.min(5, Number(opts.intensityMax) || 0)), at: Date.now() };
+    if (!participantId || opts.explicit !== true || opts.adultConfirmed !== true) return result(false, 'CONSENT_NOT_VERIFIED', 'The participant must explicitly confirm they are 18 or older and opt in. This is self-attestation, not identity verification.');
+    state.consent[participantId] = { explicit: true, adultConfirmed: true, intensityMax: Math.max(0, Math.min(5, Number(opts.intensityMax) || 0)), at: Date.now() };
     return result(true, 'CONSENT_GRANTED', 'Consent applies only to this scene and can be withdrawn at any time.');
   };
   const revokeConsent = participantId => {
@@ -69,7 +69,7 @@
     return result(true, 'CONSENT_REVOKED', 'Scene stopped and consent withdrawn.');
   };
   const participantsReady = actors => Array.isArray(actors) && actors.length >= 1 && actors.length <= 2 && actors.every(a => adult(a) && state.consent[a.id] && state.consent[a.id].explicit);
-  const setEnabled = (on, actors) => {
+  const beginScene = (sceneId, actors) => {\n    if (!state.enabled || !sceneId || !participantsReady(actors)) return result(false, 'CONSENT_REQUIRED', 'Every participant must confirm adult status and consent to this scene.');\n    state.sceneId = String(sceneId).slice(0, 80); state.stopped = false; state.intensity = 0;\n    return result(true, 'SCENE_READY', 'Scene started with current participant consent.');\n  };\n  const setEnabled = (on, actors) => {
     if (!on) { state.enabled = false; revokeConsent(); return result(true, 'ADULT_MODE_OFF', 'Adult scene mode is off.'); }
     if (!Array.isArray(actors) || !actors.length || actors.some(a => !adult(a))) return result(false, 'ADULT_ONLY', 'Every participant must be explicitly verified as an adult.');
     state.enabled = true;
