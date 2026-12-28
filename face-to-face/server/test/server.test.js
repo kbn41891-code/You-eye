@@ -126,3 +126,20 @@ test('rough input is refused and nothing breaks; deleting an account removes it'
   let refused = 0; for (let i = 0; i < 70; i++) A.hub.send({ t: 'state', n: 9000 + i }); await wait(600); refused = A.hub.got.filter(m => m.t === 'no' && /Slow/.test(m.error)).length; assert.ok(refused > 10);
   let limited = false; for (let i = 0; i < 14 && !limited; i++) limited = (await post('/v1/signup', { name: 'zz' })).status === 429; assert.ok(limited);
 });
+
+test('adult shared scenes require every participant, cap intensity, and stop on withdrawal', async () => {
+  const r = await room(A), a = await A.join(r.id), b = await B.join(r.id);
+  a.send({ t: 'adult_request', participants: [B.id], adultConfirmed: true, intensityMax: 4 });
+  const pending = await a.type('adult_pending'), invite = await b.type('adult_invite');
+  assert.equal(invite.sceneId, pending.sceneId);
+  b.send({ t: 'adult_answer', sceneId: invite.sceneId, yes: true, adultConfirmed: true, intensityMax: 2 });
+  const progress = await a.type('adult_progress');
+  assert.equal(progress.ready.length, 2); assert.equal(progress.total, 2);
+  a.send({ t: 'adult_start', sceneId: invite.sceneId });
+  const activeA = await a.type('adult_active'), activeB = await b.type('adult_active');
+  assert.equal(activeA.intensityMax, 2); assert.equal(activeB.intensityMax, 2);
+  b.send({ t: 'adult_revoke' });
+  const stoppedA = await a.type('adult_stopped'), stoppedB = await b.type('adult_stopped');
+  assert.match(stoppedA.reason, /withdrew consent/); assert.equal(stoppedB.sceneId, invite.sceneId);
+  a.close(); b.close();
+});
