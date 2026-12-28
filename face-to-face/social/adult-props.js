@@ -1,6 +1,7 @@
 // Original, stylized adult-accessory sprites. These are 2D overlays attached to the existing 3D skeleton.
 (() => {
   'use strict';
+  const install = () => {
   if (!window.Work || typeof Work.draw !== 'function') return;
   const assets = {
     adult_wand: {
@@ -36,4 +37,7 @@
     has(id) { return !!assets[id] && ready[id] === true; },
     list() { return Object.keys(assets).filter(id => ready[id] === true); }
   });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install, { once: true });
+  else install();
 })();
