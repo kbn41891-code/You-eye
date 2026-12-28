@@ -46,9 +46,9 @@ Registered tools:
 
 ## Current implementation boundary — important
 
-The existing Face to face 3D body is documented in `docs/STATUS.md` and `page/site/body/fig.js` as always clothed. The current repository does **not** yet contain verified partial/nude anatomy meshes, an adult toy catalogue with attachment rigs, or a registered adult act animation library.
+The existing renderer now exposes `Whole.setBodyCoverage()` through its original `Dress.Act` transition system. `clothed` restores the baseline outfit; `partial` is limited to exposed arms, lower legs, and bare feet. This is a clothing-coverage change, not nude anatomy. The renderer still has no verified nude anatomy mesh, adult toy catalogue with attachment rigs, or registered adult act animation library.
 
-Accordingly, the tool layer deliberately returns `ASSET_NOT_IMPLEMENTED` or `ANIMATION_NOT_IMPLEMENTED` for those actions. It does not fake success, reveal hidden body geometry, or trigger unrelated existing animations. The existing acted-out clothing changes remain unchanged.
+Accordingly, `nude`, `equip_toy`, and `start_act` remain blocked with `ASSET_NOT_IMPLEMENTED` or `ANIMATION_NOT_IMPLEMENTED`. The implementation does not fake success or trigger unrelated existing animations. Existing acted-out clothing changes are preserved and reused for the supported coverage transitions.
 
 ## Tests
 
