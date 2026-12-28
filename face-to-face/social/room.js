@@ -74,7 +74,7 @@
       let last = 0; const tick = t => { if (!R.alive) return; requestAnimationFrame(tick); const dt = (t - last) / 1000; last = t; if (document.hidden) return; R.pace = (R.pace || .02) * .92 + Math.min(.5, dt) * .08; const all = [...R.av.values()], few = R.pace > .05 && all.length > 1; R.turn_ = (R.turn_ || 0) + 1; if (R.pace > .11 && R.turn_ % 3) return; all.forEach((a, i) => { if (!few || i === R.turn_ % all.length || !a.actor) a.draw(t, dt); }); }; requestAnimationFrame(tick);
       R.think = setInterval(() => this.idle(R), 5000); return R;
     },
-    leave(quiet) { const R = this.now; if (!R) return; air.off(); if (!quiet) R.line.send({ t: 'leave' }); R.alive = false; clearInterval(R.think); clearTimeout(R.tt); if (window.Kit) Kit.stop(); this.remember(R); R.line.close(); Net.lines.delete(R.line); for (const a of R.av.values()) a.free(); R.root.remove(); this.now = null; document.body.classList.remove('inroom'); if (window.APPX && APPX.rest) APPX.rest(false); R.ui.left(); },
+    leave(quiet) { const R = this.now; if (!R) return; air.off(); if (R.adultScene && !quiet) R.line.send({ t: 'adult_revoke' }); if (!quiet) R.line.send({ t: 'leave' }); R.alive = false; clearInterval(R.think); clearTimeout(R.tt); if (window.Kit) Kit.stop(); this.remember(R); R.line.close(); Net.lines.delete(R.line); for (const a of R.av.values()) a.free(); R.root.remove(); this.now = null; document.body.classList.remove('inroom'); if (window.APPX && APPX.rest) APPX.rest(false); R.ui.left(); },
     you() { const R = this.now; return R && R.av.get(R.you); },
     requestAdultScene() {
       const R = this.now; if (!R || !R.line) return;
@@ -193,7 +193,7 @@
         case 'no': if (m.why) { R.asking = false; R.plan = null; } else if (m.error && !m.n) this.tell(m.error); return;
         case 'moved': this.tell('This room is open on another device.'); return this.leave(true);
         case 'out': R.ui.note(m.why || 'You’ve left the room.'); return this.leave(true);
-        case 'down': R.turn = null; R.asking = false; if (m.never && m.fails > 2 && !R.was) { R.ui.note('I couldn’t join that room. It may be full, closed, or not open to you.'); return this.leave(true); } if (!R.dropped && R.was) { R.dropped = true; this.tell('The connection dropped. Reconnecting…'); } return;
+        case 'down': R.turn = null; R.asking = false; if (R.adultScene) { R.adultScene = null; if (window.AdultAgents) { AdultAgents.revokeConsent(); AdultAgents.enable(false); } if (window.Whole) Whole.stop(); this.tell('The room connection was lost. The adult scene stopped locally; consent must be requested again.'); } if (m.never && m.fails > 2 && !R.was) { R.ui.note('I couldn’t join that room. It may be full, closed, or not open to you.'); return this.leave(true); } if (!R.dropped && R.was) { R.dropped = true; this.tell('The connection dropped. Reconnecting…'); } return;
       }
     },
     meet(p) { Mind.memory.met(p); },
