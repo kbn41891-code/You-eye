@@ -64,5 +64,6 @@ test('withdrawal stops the scene and blocks subsequent actions', () => {
   a.revokeConsent('owner');
   assert.equal(a.status().stopped, true);
   assert.equal(a.status().equipped, null);
+  assert.equal(a.beginScene('scene-2', actors).code, 'CONSENT_REQUIRED');
   assert.equal(a.execute('change_intensity', { level: 1 }, { actors }).code, 'SCENE_STOPPED');
 });
