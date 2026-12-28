@@ -60,7 +60,9 @@ test('withdrawal stops the scene and blocks subsequent actions', () => {
   a.enable(true, actors);
   a.consent('owner', { explicit: true, adultConfirmed: true, intensityMax: 5 });
   a.beginScene('scene-1', actors);
+  a.execute('equip_toy', { toy_id: 'adult_wand', attachment: 'hand_right' }, { actors });
   a.revokeConsent('owner');
   assert.equal(a.status().stopped, true);
+  assert.equal(a.status().equipped, null);
   assert.equal(a.execute('change_intensity', { level: 1 }, { actors }).code, 'SCENE_STOPPED');
 });
