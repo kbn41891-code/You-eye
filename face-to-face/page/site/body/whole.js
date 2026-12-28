@@ -108,17 +108,20 @@
     outfit: v => fit && me && X.form() && (fit.of === X.form().a) ? fit : null,
     /** a picture of the house you built, to stand in front of */
     async house(cv) { const u = cv.toDataURL('image/jpeg', .82); try { localStorage.setItem('houseplace', u); localStorage.setItem('place', 'house'); } catch { } if (me) me.pu.room(await pic(u)); Whole.room = 'house'; },
-    /** Restore the existing fully clothed baseline through the original Dress animation. */
-    restoreClothing() {
-      if (!me || !me.pu.three || !window.Dress) return false;
-      WEAR = {};
-      try { localStorage.removeItem('wearing'); } catch { }
-      const target = { bare: 0, leg: 1.93, arm: 1.97 };
+    /** Apply only clothing coverage states supported by the original renderer. */
+    setBodyCoverage(state) {
+      if (!me || !me.pu.three || !window.Dress || !['clothed', 'partial'].includes(state)) return false;
+      const partial = state === 'partial';
+      WEAR = partial ? { shoe: 'bare', hem: .55, sleeve: .14 } : {};
+      try { if (partial) localStorage.setItem('wearing', JSON.stringify(WEAR)); else localStorage.removeItem('wearing'); } catch { }
+      const target = partial ? { bare: 1, leg: .55, arm: .14 } : { bare: 0, leg: 1.93, arm: 1.97 };
       const started = me.change(target, () => { me.worn(target); });
-      if (!started && JSON.stringify(me.now3()) !== JSON.stringify(target)) return false;
+      if (!started && (me.now3().bare !== target.bare || me.now3().leg !== target.leg || me.now3().arm !== target.arm)) return false;
       if (!started) me.worn(target);
       return true;
     },
+    /** Restore the existing fully clothed baseline through the original Dress animation. */
+    restoreClothing() { return this.setBodyCoverage('clothed'); },
     rewear(of) { if (fit) fit.of = of; },
     /** a photo of someone: their outfit goes on this character. false when there isn't enough of them in the picture */
     async wear(src, of) { try { O = O || await import(at + 'outfit.mjs'); const o = await O.outfit(src); if (!o) return false; fit = o; fit.of = of; fit.id = ++n_; return true; } catch (e) { console.log('outfit', e.message); return false; } }
