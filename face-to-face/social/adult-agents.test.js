@@ -1,0 +1,55 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import vm from 'node:vm';
+
+const source = await readFile(new URL('./adult-agents.js', import.meta.url), 'utf8');
+function setup() {
+  const window = {};
+  vm.runInNewContext(source, { window, Date, Math, JSON, Object, Number, String, Array, Error });
+  return window.AdultAgents;
+}
+const actors = [{ id: 'owner', age: 30, adult: true }];
+
+test('registers all six adult specialist roles and bounded tools', () => {
+  const a = setup();
+  assert.deepEqual(Object.keys(a.roles), ['BODY_SYSTEM_AGENT','OUTFIT_ASSET_AGENT','PROPS_INTERACTION_AGENT','ANIMATION_AGENT','AI_SCENE_AGENT','QA_RELEASE_AGENT']);
+  assert.deepEqual(Object.keys(a.toolDefinitions), ['set_body_state','equip_toy','start_act','change_intensity','stop_scene']);
+});
+
+test('does not enable adult mode for unknown or underage participants', () => {
+  const a = setup();
+  assert.equal(a.enable(true, [{ id: 'unknown' }]).code, 'ADULT_ONLY');
+  assert.equal(a.enable(true, [{ id: 'teen', age: 17, adult: false }]).code, 'ADULT_ONLY');
+});
+
+test('requires explicit adult self-attestation, consent, and a scene start', () => {
+  const a = setup();
+  assert.equal(a.enable(true, actors).code, 'ADULT_MODE_READY');
+  assert.equal(a.beginScene('scene-1', actors).code, 'CONSENT_REQUIRED');
+  assert.equal(a.consent('owner', { explicit: true, adultConfirmed: false, intensityMax: 3 }).code, 'CONSENT_NOT_VERIFIED');
+  assert.equal(a.consent('owner', { explicit: true, adultConfirmed: true, intensityMax: 3 }).code, 'CONSENT_GRANTED');
+  assert.equal(a.beginScene('scene-1', actors).code, 'SCENE_READY');
+});
+
+test('blocks unsupported anatomy, props, and acts without claiming they worked', () => {
+  const a = setup();
+  a.enable(true, actors);
+  a.consent('owner', { explicit: true, adultConfirmed: true, intensityMax: 3 });
+  a.beginScene('scene-1', actors);
+  assert.equal(a.execute('set_body_state', { state: 'nude' }, { actors }).code, 'ASSET_NOT_IMPLEMENTED');
+  assert.equal(a.execute('equip_toy', { toy_id: 'toy-1', attachment: 'hand_right' }, { actors }).code, 'ASSET_NOT_IMPLEMENTED');
+  assert.equal(a.execute('start_act', { act_id: 'act-1', participants: ['owner'] }, { actors }).code, 'ANIMATION_NOT_IMPLEMENTED');
+  assert.equal(a.execute('change_intensity', { level: 4 }, { actors }).code, 'INTENSITY_LIMIT');
+  assert.equal(a.execute('change_intensity', { level: 2 }, { actors }).code, 'INTENSITY_SET');
+});
+
+test('withdrawal stops the scene and blocks subsequent actions', () => {
+  const a = setup();
+  a.enable(true, actors);
+  a.consent('owner', { explicit: true, adultConfirmed: true, intensityMax: 5 });
+  a.beginScene('scene-1', actors);
+  a.revokeConsent('owner');
+  assert.equal(a.status().stopped, true);
+  assert.equal(a.execute('change_intensity', { level: 1 }, { actors }).code, 'SCENE_STOPPED');
+});
