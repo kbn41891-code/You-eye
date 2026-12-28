@@ -5,7 +5,7 @@ import vm from 'node:vm';
 
 const source = await readFile(new URL('./adult-agents.js', import.meta.url), 'utf8');
 function setup() {
-  const window = {};
+  const window = { Whole: { setBodyCoverage: state => state === 'clothed' || state === 'partial' } };
   vm.runInNewContext(source, { window, Date, Math, JSON, Object, Number, String, Array, Error });
   return window.AdultAgents;
 }
@@ -37,6 +37,10 @@ test('blocks unsupported anatomy, props, and acts without claiming they worked',
   a.enable(true, actors);
   a.consent('owner', { explicit: true, adultConfirmed: true, intensityMax: 3 });
   a.beginScene('scene-1', actors);
+  assert.equal(a.execute('set_body_state', { state: 'partial' }, { actors }).code, 'BODY_STATE_SET');
+  assert.equal(a.status().bodyState, 'partial');
+  assert.equal(a.execute('set_body_state', { state: 'clothed' }, { actors }).code, 'BODY_STATE_SET');
+  assert.equal(a.status().bodyState, 'clothed');
   assert.equal(a.execute('set_body_state', { state: 'nude' }, { actors }).code, 'ASSET_NOT_IMPLEMENTED');
   assert.equal(a.execute('equip_toy', { toy_id: 'toy-1', attachment: 'hand_right' }, { actors }).code, 'ASSET_NOT_IMPLEMENTED');
   assert.equal(a.execute('start_act', { act_id: 'act-1', participants: ['owner'] }, { actors }).code, 'ANIMATION_NOT_IMPLEMENTED');
