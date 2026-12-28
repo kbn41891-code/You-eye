@@ -92,6 +92,7 @@
       send.onclick = () => {
         if (!age.checked || !consent.checked) return this.tell('Confirm adult status and your own consent first.');
         const participants = picks.filter(x => x.checked).map(x => x.value);
+        if (participants.length > 9) return this.tell('A shared adult scene can include at most ten people, including you.');
         if (!R.line.send({ t: 'adult_request', participants, adultConfirmed: true, intensityMax: Number(cap.value) })) return this.tell('Could not send the request. Check the room connection.');
         card.remove(); this.adultStopButton(R, 'Cancel adult-scene request'); this.tell('Adult-scene consent requests sent. No scene is active yet.');
       };
