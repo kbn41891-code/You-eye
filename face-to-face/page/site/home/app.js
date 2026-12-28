@@ -270,6 +270,7 @@ dlg.addEventListener('click', e => {
 });
 async function file(name, data, type) {
   name = name.replace(/[^\w .-]/g, ''); const blob = data instanceof Blob ? data : new Blob([data], { type });
+  if (window.HomeApp?.picture) { const r = new FileReader(); r.onload = () => HomeApp.picture(name, blob.type || type || 'application/octet-stream', String(r.result).split(',')[1] || ''); r.readAsDataURL(blob); return; }
   if (window.claude?.use) { const dl = await claude.use('downloads'); if (!dl) return toast('Saving files is not available here'); try { await dl.save({ filename: name, data: blob }); } catch { toast('Not saved'); } return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
