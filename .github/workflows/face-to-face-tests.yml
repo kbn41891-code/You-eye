@@ -26,8 +26,6 @@ on:
       - "face-to-face/social/adult-props.js"
       - "face-to-face/social/adult-props.test.js"
       - "face-to-face/social/room.js"
-      - "face-to-face/social/adult-props.js"
-      - "face-to-face/social/adult-props.test.js"
       - "face-to-face/page/site/body/whole.js"
       - "face-to-face/page/site/body/fig.js"
       - "face-to-face/page/figure/**"
