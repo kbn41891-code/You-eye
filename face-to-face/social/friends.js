@@ -110,7 +110,7 @@
         const c = AA.consent(me.id, { explicit: true, adultConfirmed: true, intensityMax: Number(b.dataset.intensity || 2) }); if (!c.ok) return say(c.detail);
         const q = AA.beginScene('local-' + Date.now(), [actor()]); say(q.detail); draw();
       }, status.enabled ? 'wide' : 'go wide'));
-      b.append(el('p', { className: 'dim', textContent: status.enabled ? 'Adult mode is enabled on this device. This does not verify identity or the age of another participant.' : 'Adult mode is off. A separate consent check is required for every participant before a shared scene.' }));
+      b.append(el('p', { className: 'dim', textContent: status.enabled ? 'Adult mode is enabled locally. This self-attestation does not verify identity or age, and shared-room participant consent is not integrated yet.' : 'Adult mode is off. This currently starts a local-only scene; shared-room participant consent is not integrated yet.' }));
       const task = field('Scene-planning request', { rows: 3, maxLength: 1200, placeholder: 'Describe the adult scene you want the agents to plan.' });
       b.append(task, btn('Ask the specialist agents to plan', async button => {
         if (!AA.status().enabled || AA.state.stopped) return say('Enable adult mode and give scene consent first.');
@@ -125,7 +125,7 @@
         btn('Apply partial clothing state', () => { const r = AA.execute('set_body_state', { state: 'partial' }, { actors: [actor()] }); say(r.detail); }, 'wide'),
         btn('Restore fully clothed state', () => { const r = AA.execute('set_body_state', { state: 'clothed' }, { actors: [actor()] }); say(r.detail); }, 'wide'),
         btn('Request nude state (not available)', () => { const r = AA.execute('set_body_state', { state: 'nude' }, { actors: [actor()] }); say(r.detail); }, 'wide'));
-      b.append(el('h3', { textContent: 'Current implementation limits' }), el('p', { textContent: 'Nude anatomy meshes, an approved adult prop catalogue with attachment rigs, and adult act animation sequences are not implemented. Existing clothing transitions and general-purpose movement clips remain intact.' }));
+      b.append(el('h3', { textContent: 'Current implementation limits' }), el('p', { textContent: 'Shared-room participant consent, nude anatomy meshes, an approved adult prop catalogue with attachment rigs, and adult act animation sequences are not implemented. Existing clothing transitions and general-purpose movement clips remain intact.' }));
     },
     Privacy(b) {
       const p = S.me.privacy, put = async (k, v, s) => { const r = await hub.ask({ t: 'privacy', privacy: { ...p, [k]: v } }); if (ok(r)) { S.me.privacy = r.privacy; Mind.shareSong = r.privacy.music !== 'nobody'; if (k === 'music') sendSong(); } else draw(); };
