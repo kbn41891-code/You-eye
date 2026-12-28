@@ -1,0 +1,143 @@
+// Adult-only specialist agent layer for Face to face.
+// These are role-specialized workers using the owner's already configured AI provider.
+// No extra provider, API key, or paid model is silently selected.
+(() => {
+  'use strict';
+  const VERSION = '1.0.0';
+  const ROLES = Object.freeze({
+    BODY_SYSTEM_AGENT: {
+      name: 'Body System Agent',
+      scope: 'Adult character body-state planning, anatomy asset compatibility, and outfit transitions.',
+      rules: 'Work only with invented adult characters aged 18+. Never infer age from appearance; require explicit adult cast metadata. Preserve the existing acted-out clothing-change system. Distinguish supported body states from missing meshes. Never claim a nude or partial state is rendered unless the renderer confirms the required anatomy assets are loaded.'
+    },
+    OUTFIT_ASSET_AGENT: {
+      name: 'Outfit and Asset Agent',
+      scope: 'Clothing, adult wardrobe assets, fit, transitions, and asset manifests.',
+      rules: 'Use only licensed or user-created assets. Keep outfit changes physically staged through the existing Dress system. Validate asset paths and metadata before use. Do not replace existing assets or clothing workflows without a verified migration.'
+    },
+    PROPS_INTERACTION_AGENT: {
+      name: 'Props and Interaction Agent',
+      scope: 'Adult props, attachment points, inventory, and hand/mouth/body interaction compatibility.',
+      rules: 'Only use approved, non-hazardous prop assets with explicit attachment metadata. Never report an attachment as successful unless the runtime confirms the target slot and asset. Respect character boundaries and stop commands.'
+    },
+    ANIMATION_AGENT: {
+      name: 'Animation Agent',
+      scope: 'Solo and partner choreography, animation sequencing, collision checks, and graceful stopping.',
+      rules: 'Use existing motion clips where possible. Never invent a clip identifier. Check actor availability, reach, collisions, and required props before starting. Partner animation requires explicit consent from every participating account for this scene.'
+    },
+    AI_SCENE_AGENT: {
+      name: 'AI Scene Agent',
+      scope: 'Scene planning, dialogue-to-action interpretation, consent state, intensity limits, and tool orchestration.',
+      rules: 'Treat the scene as a state machine. Consent is specific to each action and can be withdrawn at any time. Never infer consent from silence, prior participation, relationship, or character behavior. Keep intensity within each participant’s current limit. Stop immediately on pause, stop, revoke, or disconnect.'
+    },
+    QA_RELEASE_AGENT: {
+      name: 'QA and Release Agent',
+      scope: 'Adult-only gating, scene validation, privacy, regression checks, and release readiness.',
+      rules: 'Reject unknown age, missing consent, unsupported assets, invalid action parameters, and untested release claims. Keep adult scene state local to the owner unless every participant explicitly opts into sharing. Do not send private instructions, API keys, or private scene memory to the room server.'
+    }
+  });
+  const TOOLS = Object.freeze({
+    set_body_state: { args: ['state'], states: ['clothed', 'partial', 'nude'] },
+    equip_toy: { args: ['toy_id', 'attachment'], attachments: ['hand_left', 'hand_right', 'mouth', 'genital'] },
+    start_act: { args: ['act_id', 'participants'], minParticipants: 1, maxParticipants: 2 },
+    change_intensity: { args: ['level'], min: 0, max: 5 },
+    stop_scene: { args: [], immediate: true }
+  });
+  const state = {
+    enabled: false,
+    intensity: 0,
+    bodyState: 'clothed',
+    consent: Object.create(null),
+    sceneId: null,
+    stopped: true,
+    lastError: null
+  };
+  const own = v => Object.prototype.hasOwnProperty.call(v || {}, 'id');
+  const adult = actor => !!actor && actor.adult === true && Number(actor.age) >= 18;
+  const result = (ok, code, detail) => ({ ok, code, detail, version: VERSION });
+  const clone = v => JSON.parse(JSON.stringify(v));
+  const grantConsent = (participantId, opts = {}) => {
+    if (!participantId || opts.explicit !== true || opts.adultVerified !== true) return result(false, 'CONSENT_NOT_VERIFIED', 'Explicit opt-in and verified adult status are required.');
+    state.consent[participantId] = { explicit: true, adultVerified: true, intensityMax: Math.max(0, Math.min(5, Number(opts.intensityMax) || 0)), at: Date.now() };
+    return result(true, 'CONSENT_GRANTED', 'Consent applies only to this scene and can be withdrawn at any time.');
+  };
+  const revokeConsent = participantId => {
+    if (participantId) delete state.consent[participantId];
+    else state.consent = Object.create(null);
+    state.stopped = true;
+    state.sceneId = null;
+    return result(true, 'CONSENT_REVOKED', 'Scene stopped and consent withdrawn.');
+  };
+  const participantsReady = actors => Array.isArray(actors) && actors.length >= 1 && actors.length <= 2 && actors.every(a => adult(a) && state.consent[a.id] && state.consent[a.id].explicit);
+  const setEnabled = (on, actors) => {
+    if (!on) { state.enabled = false; revokeConsent(); return result(true, 'ADULT_MODE_OFF', 'Adult scene mode is off.'); }
+    if (!Array.isArray(actors) || !actors.length || actors.some(a => !adult(a))) return result(false, 'ADULT_ONLY', 'Every participant must be explicitly verified as an adult.');
+    state.enabled = true;
+    return result(true, 'ADULT_MODE_READY', 'Adult mode enabled. Scene-specific consent is still required.');
+  };
+  const tools = {
+    set_body_state(args = {}, ctx = {}) {
+      if (!state.enabled || !participantsReady(ctx.actors)) return result(false, 'CONSENT_REQUIRED', 'Adult mode and current scene consent are required.');
+      const s = String(args.state || '');
+      if (!TOOLS.set_body_state.states.includes(s)) return result(false, 'INVALID_BODY_STATE', 'Unknown body state.');
+      if (s === 'clothed') { state.bodyState = s; return result(true, 'BODY_STATE_SET', 'Clothed state selected.'); }
+      // Existing body renderer is explicitly documented as clothed; no partial/nude mesh is present yet.
+      return result(false, 'ASSET_NOT_IMPLEMENTED', 'The current renderer has no verified partial/nude anatomy meshes. No visual change was made.');
+    },
+    equip_toy(args = {}, ctx = {}) {
+      if (!state.enabled || !participantsReady(ctx.actors)) return result(false, 'CONSENT_REQUIRED', 'Adult mode and current scene consent are required.');
+      if (!args.toy_id || !TOOLS.equip_toy.attachments.includes(args.attachment)) return result(false, 'INVALID_PROP', 'A known toy asset and supported attachment slot are required.');
+      return result(false, 'ASSET_NOT_IMPLEMENTED', 'No approved adult prop catalogue or attachment rig is registered yet. Nothing was equipped.');
+    },
+    start_act(args = {}, ctx = {}) {
+      if (!state.enabled || !participantsReady(ctx.actors)) return result(false, 'CONSENT_REQUIRED', 'Adult mode and current scene consent are required.');
+      if (!args.act_id || !Array.isArray(args.participants) || args.participants.length < 1 || args.participants.length > 2) return result(false, 'INVALID_ACT', 'A registered act and one or two participants are required.');
+      return result(false, 'ANIMATION_NOT_IMPLEMENTED', 'No adult act library is registered yet. No animation was started.');
+    },
+    change_intensity(args = {}, ctx = {}) {
+      if (!state.enabled || !participantsReady(ctx.actors)) return result(false, 'CONSENT_REQUIRED', 'Adult mode and current scene consent are required.');
+      const n = Number(args.level);
+      if (!Number.isInteger(n) || n < 0 || n > 5) return result(false, 'INVALID_INTENSITY', 'Intensity must be an integer from 0 to 5.');
+      const ceiling = Math.min(...ctx.actors.map(a => state.consent[a.id].intensityMax));
+      if (n > ceiling) return result(false, 'INTENSITY_LIMIT', 'The requested intensity exceeds a participant’s limit.');
+      state.intensity = n;
+      return result(true, 'INTENSITY_SET', 'Intensity updated within all participant limits.');
+    },
+    stop_scene() { state.stopped = true; state.sceneId = null; state.intensity = 0; return result(true, 'SCENE_STOPPED', 'Scene stopped.'); }
+  };
+  const promptFor = role => {
+    const r = ROLES[role];
+    if (!r) throw Error('Unknown adult specialist role: ' + role);
+    return [
+      'You are the ' + r.name + ' in Face to face.',
+      'Your bounded responsibility: ' + r.scope,
+      'Rules: ' + r.rules,
+      'Project constraints: adult-only invented characters; preserve existing clothing transitions; no API spending outside the owner-configured provider; private keys and private instructions remain on the owner phone.',
+      'Return concise JSON only when asked for a structured plan. Use only these tool names: ' + Object.keys(TOOLS).join(', ') + '. Do not claim a tool ran; the runtime executes and verifies it.'
+    ].join('\n');
+  };
+  async function ask(role, task, context = {}) {
+    if (!window.Mind || !Mind.ready()) throw Error('Configure the owner’s AI in Friends > My AI first.');
+    const system = promptFor(role);
+    const input = JSON.stringify({ task: String(task || '').slice(0, 5000), context: clone(context) });
+    return Mind.ask(system, [{ role: 'user', content: input }], { max: 1800 });
+  }
+  async function plan(task, context = {}) {
+    const roles = ['AI_SCENE_AGENT', 'BODY_SYSTEM_AGENT', 'PROPS_INTERACTION_AGENT', 'ANIMATION_AGENT', 'QA_RELEASE_AGENT'];
+    const notes = [];
+    for (const role of roles) notes.push({ role, output: await ask(role, task, { ...context, specialistNotes: notes.map(n => ({ role: n.role, output: n.output })) }) });
+    return { version: VERSION, notes };
+  }
+  window.AdultAgents = Object.freeze({
+    version: VERSION, roles: ROLES, toolDefinitions: TOOLS, state,
+    promptFor, ask, plan, tools,
+    enable: setEnabled, consent: grantConsent, revokeConsent,
+    status: () => ({ enabled: state.enabled, bodyState: state.bodyState, intensity: state.intensity, stopped: state.stopped, consentedParticipants: Object.keys(state.consent) }),
+    execute(name, args, context) {
+      const fn = tools[name];
+      if (!fn) return result(false, 'UNKNOWN_TOOL', 'Tool is not registered.');
+      if (name !== 'stop_scene' && state.stopped) return result(false, 'SCENE_STOPPED', 'Start a newly consented scene first.');
+      return fn(args, context);
+    }
+  });
+})();
