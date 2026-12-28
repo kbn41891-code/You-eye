@@ -75,7 +75,7 @@
     if (window.Whole && Whole.stop) Whole.stop();
     return result(true, 'CONSENT_REVOKED', 'Scene stopped, attached accessory cleared, and consent withdrawn.');
   };
-  const participantsReady = actors => Array.isArray(actors) && actors.length >= 1 && actors.length <= 2 && actors.every(a => adult(a) && state.consent[a.id] && state.consent[a.id].explicit);
+  const participantsReady = actors => Array.isArray(actors) && actors.length >= 1 && actors.length <= 10 && actors.every(a => adult(a) && state.consent[a.id] && state.consent[a.id].explicit);
   const beginScene = (sceneId, actors) => {
     if (!state.enabled || !sceneId || !participantsReady(actors)) return result(false, 'CONSENT_REQUIRED', 'Every participant must confirm adult status and consent to this scene.');
     state.sceneId = String(sceneId).slice(0, 80); state.stopped = false; state.intensity = 0;
@@ -112,7 +112,8 @@
     },
     start_act(args = {}, ctx = {}) {
       if (!state.enabled || !participantsReady(ctx.actors)) return result(false, 'CONSENT_REQUIRED', 'Adult mode and current scene consent are required.');
-      if (!args.act_id || !Array.isArray(args.participants) || args.participants.length < 1 || args.participants.length > 2) return result(false, 'INVALID_ACT', 'A registered act and one or two participants are required.');
+      if (!args.act_id || !Array.isArray(args.participants) || args.participants.length < 1 || args.participants.length > 2) return result(false, 'INVALID_ACT', 'A registered act and one or two choreography participants are required.');
+      if (args.participants.some(id => !state.consent[id])) return result(false, 'CONSENT_REQUIRED', 'Every choreography participant must be included in the active consent set.');
       const whole = window.Whole, actor = whole && whole.me;
       const solo = { solo_dance: 'dance', solo_stretch: 'stretch', solo_yoga: 'yoga', solo_wave: 'wave' };
       const partner = { partner_kiss: 'kiss', partner_cuddle: 'cuddle', partner_slow_dance: 'slow dance', partner_cheek_kiss: 'kiss on the cheek', partner_forehead_touch: 'foreheads together' };
