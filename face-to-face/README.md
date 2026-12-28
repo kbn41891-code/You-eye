@@ -8,7 +8,7 @@ An Android app: a realistic person you talk to face to face, who controls your Y
 | `android/` | the Android app: Java, resources, page changes for the phone (`mkapp.py`, `app.js`) and `build.sh` |
 | `social/` | friends, rooms and each person's own AI (`friends.js`, `room.js`, `minds.js`, `net.js`), added by `mksocial.py` |
 | `server/` | accounts, friends, presence and rooms: a Cloudflare Worker with two Durable Object classes |
-| `docs/` | [setup](docs/SETUP.md), [test results, what works, limits](docs/STATUS.md) |
+| `docs/` | [setup](docs/SETUP.md), [test results, what works, limits](docs/STATUS.md), [adult specialist agents](docs/ADULT_AGENTS.md) |
 
 ## How it fits together
 
