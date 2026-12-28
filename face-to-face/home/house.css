@@ -1,0 +1,5 @@
+#hframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:none}body.house #hframe{display:block}
+body.house #c,body.house #body{visibility:hidden}body.house #pup{inset:auto;left:-1200px;top:0;width:560px;height:560px;opacity:1}
+body.house #top,body.house:not(.building) #hbar[hidden]{display:none}#hbar{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:0;right:0;display:flex;gap:8px;padding:0 12px;overflow-x:auto;z-index:6;scrollbar-width:none}#hbar button{flex:none}
+body.building #hframe{z-index:40}body.building #hbar,body.building main{display:none}
+body.house main{pointer-events:none}body.house main>*{pointer-events:auto}body.house #log{pointer-events:none;max-height:22vh}

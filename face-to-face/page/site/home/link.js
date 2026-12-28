@@ -1,0 +1,43 @@
+/* Runs inside the house builder when it is part of Face to face: puts the character in the 3D house, and takes spoken changes. */
+(() => {
+  const P = parent !== window && parent.House; if (!P) return; document.documentElement.classList.add('in'); const css = document.createElement('style');
+  css.textContent = `html.in claude-share{display:none}html.visit :is(header,.sheet,.tabs,.pull,.fullbtn,#modes,#floors){display:none!important}html.visit .app{display:block}html.visit #app .stage{height:100%}html.visit #stick{left:auto;right:14px;bottom:calc(var(--up,300px) + 12px);width:96px;height:96px}#indone{flex:none;min-height:40px;padding:0 14px;border-radius:11px;background:#fff;color:#221a2b;font-weight:700;font-size:15px;border:0;margin-right:8px}`; document.head.append(css);
+  for (const h of document.querySelectorAll('header')) { const b = document.createElement('button'); b.id = 'indone'; b.textContent = 'Done'; b.onclick = () => P.visit(); h.prepend(b); }
+  const V = 6.7 / .672 / 1.0, FOOT = .045; // height of the picture in feet when the person in it is about 5 ft 7 in tall
+  let tex, body, blob, on = false, at = { x: 0, z: 0 }, want = null, stuck = 0, moving = false, where = 'yard';
+  const hd = () => window.hd, need = () => { if (!hd()) document.getElementById('b-swap').click(); return !!hd(); };
+  const front = () => { const an = hd().world.home.an, f = an.front; return f && f.a && f.ax === 'z' ? { x: f.holes.find(h => h.k === 'front').c, z: f.p } : { x: (an.b.x0 + an.b.x1) / 2, z: an.b.z1 }; };
+  const make = src => { tex = new THREE.CanvasTexture(src); tex.encoding = THREE.sRGBEncoding; tex.premultiplyAlpha = true; tex.minFilter = THREE.LinearFilter; tex.generateMipmaps = false; const g = new THREE.PlaneGeometry(V, V); g.translate(0, V * (.5 - FOOT), 0);
+    body = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: tex, transparent: true, premultipliedAlpha: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, alphaTest: .03, side: THREE.DoubleSide, fog: false })); body.castShadow = true; body.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: .5, side: THREE.DoubleSide }); body.renderOrder = 5;
+    const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), q = x.createRadialGradient(32, 32, 2, 32, 32, 32); q.addColorStop(0, 'rgba(0,0,0,.55)'); q.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = q; x.fillRect(0, 0, 64, 64); blob = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.5).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })); blob.renderOrder = 4; };
+  const ahead = (k = 6.6, side = 0) => { const w = hd().walk, s = Math.sin(w.yaw), c = Math.cos(w.yaw); return { x: w.x + s * k - c * side, z: w.z + c * k + s * side }; };
+  const clear = p => !hd().blocked(p.x, p.z), seen = (a, b) => { const n = Math.ceil(Math.hypot(a.x - b.x, a.z - b.z) / .7); for (let i = 1; i < n; i++) if (!clear({ x: a.x + (b.x - a.x) * i / n, z: a.z + (b.z - a.z) * i / n })) return false; return true; };
+  /** a free spot in view of the person walking, near arm's length and a half */
+  const spot = () => { const w = hd().walk; for (const k of [6.6, 5.6, 7.6, 4.6]) for (const s of [0, 1, -1, 2, -2]) { const p = ahead(k, s); if (clear(p) && seen(w, p)) return p; } return null; };
+  const put = () => { const p = spot(); if (p) at = p; want = null; };
+  // our own controls cover the lower part of the screen, so the view is centred in what's left
+  let lk = ''; const lens = y => { const H = hd(); if (!H || !H.world) return; const C = H.world.cam, c = H.world.r.domElement, w = c.clientWidth, h = c.clientHeight, k = y ? w + 'x' + h : ''; if (k === lk && !!C.view?.enabled === y) return; lk = k; if (y && h > w) C.setViewOffset(w, h, 0, h * .15, w, h); else C.clearViewOffset(); };
+  const HL = window.HomeLink = {
+    /** src: the canvas the character is drawn on */
+    start(src) { if (!need()) return false; const H = hd(); if (!H.world) return false; if (!H.world.home) H.world.build(H.d); if (!body) make(src); H.world.scene.add(body, blob); on = true; document.documentElement.classList.add('visit'); if (document.getElementById('app').hidden) document.getElementById('b-swap').click(); H.setMode('walk'); HL.go('yard'); return true; },
+    go(w) { const H = hd(), f = front(); where = w; if (w === 'yard') { H.setMode('walk'); H.toFloor(0); Object.assign(H.walk, { x: f.x + 5, z: f.z + 44, yaw: Math.PI + .1, pitch: .05, y: 5.4 }); at = { x: f.x + 3.2, z: f.z + 35.2 }; want = null; } else if (w === 'in') { H.setMode('walk'); H.toFloor(0); H.enter(); put(); } H.wake(); },
+    build() { document.documentElement.classList.remove('visit'); lens(false); if (hd()) hd().setMode('outside'); }, stop() { on = false; if (body) { hd().world.scene.remove(body, blob); } },
+    up(px) { document.documentElement.style.setProperty('--up', px + 'px'); },
+    paint() { if (!on || !tex) return; tex.needsUpdate = true; hd().world.r.initTexture(tex); },
+    /** every picture of the walk: keep the character near, on the floor, facing you */
+    tick(dt) { if (!on || !document.documentElement.classList.contains('visit')) return false; lens(true); const H = hd(), w = H.walk, d = Math.hypot(at.x - w.x, at.z - w.z), s = Math.sin(w.yaw), c = Math.cos(w.yaw), side = ((at.x - w.x) * s + (at.z - w.z) * c) / (d || 1);
+      const lost = d > 11.5 || d < 2.6 || side < .55 || !seen(w, at); HL.lost = lost ? (HL.lost || 0) + dt : 0; if (HL.lost > .7 && !want) want = spot(); if (HL.lost > 3.2) { put(); HL.lost = 0; }
+      moving = false; if (want) { const x = want.x - at.x, z = want.z - at.z, l = Math.hypot(x, z), v = 4.6 * dt; if (l < .25) want = null; else { const a = { x: at.x + x / l * Math.min(v, l), z: at.z }, b = { x: at.x, z: at.z + z / l * Math.min(v, l) }; const ox = clear(a), oz = clear(b); if (ox) at.x = a.x; if (oz) at.z = b.z; moving = ox || oz; if (!moving) put(); } }
+      const y = H.ground(at.x, at.z); body.position.set(at.x, y, at.z); body.rotation.y = Math.atan2(w.x - at.x, w.z - at.z); blob.position.set(at.x, y + .06, at.z); blob.rotation.y = body.rotation.y; const n = H.world.mats.night, out = where === 'yard' && w.z > front().z, k = 1 - n * (out ? .5 : .3); body.material.color.setRGB(k, k, k * (1 + n * .1)); return true; },
+    get moving() { return moving; },
+    /** words to a change. {say} or null when it isn't about the house */
+    tell(t) { const H = hd(); if (!H) return null; const q = t.toLowerCase(); if (/\b(undo|put it back|change it back)\b/.test(q)) { document.getElementById('undo').click(); return { say: 'Okay, I put it back.' }; }
+      if (/how much|cost|price|expensive/.test(q)) return { say: `As it stands, it comes to about ${H.cost()} to build. That's a planning figure, not a quote.` }; if (/how big|square f|how many (bed|bath|room)/.test(q)) { const s = H.stats(); return { say: `${s.beds} bedrooms, ${s.baths} baths, ${s.sq.toLocaleString('en-US')} square feet.` }; }
+      if (/\b(go|come|step|walk|take me|let'?s go|head) (back )?(in|inside|indoors)\b/.test(q)) { HL.go('in'); return { say: 'Come on in.' }; } if (/\b(go|come|step|walk|head|take me) (back )?(out|outside|outdoors)\b|front yard/.test(q)) { HL.go('yard'); return { say: 'Out front it is.' }; }
+      if (!/\b(house|home|wall|roof|door|window|porch|room|bed|bath|garage|floor|stor(y|ies)|pool|fence|deck|garden|tower|chimney|make (it|this)|add|build|paint|change|turn|style|move (it|us)|put|give|night|morning|sunset|snow|beach)/.test(q) || /^(how|what|why|do|did|are|is|can you tell|who)\b/.test(q)) return null;
+      const did = H.tell(t); if (!did.length) return null; if (did.rooms) HL.go(where); return { say: 'Done. ' + did.join(', ').replace(/^./, c => c.toUpperCase()) + '. What do you think?' }; },
+    /** the house as a picture, without the character, to stand in front of anywhere else */
+    shot() { const H = hd(), W = H.world, was = body.visible; body.visible = blob.visible = false; W.draw(); const g = W.r.domElement, c = document.createElement('canvas'), h = 1100, w = Math.min(720, Math.round(h * g.width / g.height)); c.width = w; c.height = h; const k = Math.max(w / g.width, h / g.height); c.getContext('2d').drawImage(g, (w - g.width * k) / 2, (h - g.height * k) / 2, g.width * k, g.height * k); body.visible = blob.visible = was; return c; },
+    check: () => ({ at: { ...at }, walk: { ...hd().walk }, moving, name: hd().d.name, wall: hd().d.wallMat, roof: hd().d.roofCol, rooms: hd().d.rooms.length })
+  };
+})();

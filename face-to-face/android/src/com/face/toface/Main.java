@@ -3,10 +3,10 @@ import android.Manifest;import android.app.Activity;import android.app.SearchMan
 /** Holds the Face to face page, which is entirely inside the app, and gives it the music, the ear and the call speaker. */
 public class Main extends Activity{
  static final String HOST="appassets.androidplatform.net",YTM="com.google.android.apps.youtube.music",WEB="https://claude.ai/artifact/G4FYZyH7evAC42iWMn7zjd";
- WebView w;AudioManager am;final Handler h=new Handler(Looper.getMainLooper());Ear ear;Call call;Chrome chrome;boolean wants;Vault vault;Mind mind;Playing.Watch songs;volatile String server="";
+ WebView w;AudioManager am;final Handler h=new Handler(Looper.getMainLooper());Ear ear;Call call;Chrome chrome;Store store;boolean wants;Vault vault;Mind mind;Playing.Watch songs;volatile String server="";
  @Override public void onCreate(Bundle b){super.onCreate(b);am=(AudioManager)getSystemService(AUDIO_SERVICE);call=new Call(this,am);ear=new Ear(this,this::tell);vault=new Vault(this);mind=new Mind(vault,this::answered);songs=new Playing.Watch(this,this::song);server=vault.get("server");getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);setVolumeControlStream(AudioManager.STREAM_MUSIC);
   w=new WebView(this);w.setBackgroundColor(0xFF141A2C);WebSettings s=w.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setMediaPlaybackRequiresUserGesture(false);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setTextZoom(100);
-  w.addJavascriptInterface(new Bridge(),"AND");
+  w.addJavascriptInterface(new Bridge(),"AND");store=new Store(this);w.addJavascriptInterface(store.new Bridge(),"HomeApp");
   w.setWebViewClient(new Files(this));w.setWebChromeClient(chrome=new Chrome(this));
   w.setFitsSystemWindows(true);setContentView(w);ear.warm();mixed();w.loadUrl("https://"+HOST+"/index.html");}
  /** Passes what the ear heard to the page. */
@@ -48,7 +48,7 @@ public class Main extends Activity{
  @Override protected void onStart(){super.onStart();if(songs!=null)songs.start();if(w!=null)w.onResume();if(wants&&checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED)ear.start(call.on);}
  @Override protected void onStop(){ear.stop();w.onPause();super.onStop();}
  @Override protected void onDestroy(){ear.stop();call.stop();songs.stop();w.destroy();super.onDestroy();}
- @Override public void onBackPressed(){w.evaluateJavascript("!!(window.Social&&Social.back())",v->{if(!"true".equals(v))moveTaskToBack(true);});}
+ @Override public void onBackPressed(){if(store.back())return;w.evaluateJavascript("!!(window.Social&&Social.back()||window.House&&House.back())",v->{if(!"true".equals(v))moveTaskToBack(true);});}
 }
 class Chrome extends WebChromeClient{final Main a;PermissionRequest want;ValueCallback<Uri[]> file;Chrome(Main x){a=x;}
  /** The camera (Snap, Be me) and the microphone (Be me), only for the app's own page and only when it asks. */
