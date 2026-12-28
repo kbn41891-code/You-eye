@@ -1,0 +1,12 @@
+node_modules/
+.wrangler/
+android/dl/
+android/lib/
+android/a/
+android/out/
+android/www/
+*.apk
+*.idsig
+*.jks
+social/shot_*
+social/server.log

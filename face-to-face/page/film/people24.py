@@ -1,0 +1,27 @@
+# invented adults with a wide spread of age, build, height, colouring and dress
+P={
+'w1':'a 34 year old woman with light brown skin and shoulder-length dark wavy hair behind her ears, average build, rust knit jumper and blue jeans',
+'m1':'a 38 year old man with olive skin, short dark hair, clean-shaven, average build, plain navy crew-neck jumper and grey trousers',
+'w2':'a 58 year old woman with fair skin and short silver hair, slim build, forest green blouse and dark trousers',
+'m2':'a 30 year old man with very dark skin and close-cropped hair, clean-shaven, athletic build, cream overshirt over a white t-shirt and brown trousers',
+'w3':'a 41 year old plus-size woman with fair freckled skin and long auburn hair tied back, full soft build, teal wrap dress with sleeves',
+'m3':'a 52 year old heavy-set man with light skin, balding grey hair, clean-shaven, big belly, blue checked shirt and jeans',
+'w4':'a 27 year old tall slender woman with very dark skin and short natural hair, mustard polo-neck top and black trousers',
+'m4':'a 27 year old slim man with East Asian features and black hair with a side parting, clean-shaven, white shirt with rolled sleeves and dark trousers',
+'w5':'a 45 year old woman with South Asian features and long straight black hair behind her shoulders, medium curvy build, burgundy blazer over a black top and black trousers',
+'m5':'a 66 year old man with brown skin and white short hair, clean-shaven, lean build, grey cardigan over a pale blue shirt and beige trousers',
+'w6':'a 31 year old muscular woman with tan skin and blonde hair in a high ponytail, charcoal short-sleeved sports t-shirt and navy joggers',
+'m6':'a 35 year old very muscular broad man with light brown skin and a shaved head, clean-shaven, olive green t-shirt and black jeans',
+'w7':'a 72 year old short woman with East Asian features and grey bobbed hair, small build, lilac cardigan over a white blouse and grey trousers',
+'m7':'a 44 year old man with South Asian features and thick wavy black hair, clean-shaven, stocky build, maroon jumper and dark jeans',
+'w8':'a 38 year old woman with East Asian features and shoulder-length black hair behind her ears, slim build, light blue denim shirt and white trousers',
+'m8':'a 29 year old man with pale skin and curly ginger hair, clean-shaven, lanky build, bottle-green hoodie and jeans',
+'w9':'a 50 year old Black woman with long braids tied back, full-figured build, bright orange blouse and dark green skirt',
+'m9':'a 48 year old Latino man with silver-streaked dark hair, clean-shaven, average build, charcoal suit jacket over an open white shirt',
+'w10':'a 29 year old woman with Middle Eastern features and thick dark curly hair pinned back, average build, pink sweatshirt and light jeans',
+'m10':'a 33 year old big-framed Pacific Islander man with short black curls, clean-shaven, heavy strong build, black polo shirt and khaki trousers',
+'w11':'a 36 year old woman with pale skin, dark pixie-cut hair, petite build, black and white striped long-sleeved top and red trousers',
+'m11':'a 75 year old man with fair wrinkled skin and thin white hair, clean-shaven, slightly stooped slim build, brown tweed jacket and tie',
+'w12':'a 33 year old woman with light brown skin and long straight honey-brown hair behind her shoulders, tall build, white shirt and high-waisted tan trousers',
+'m12':'a 40 year old man with fair skin and shoulder-length dark blond hair tied back, clean-shaven, lean build, denim shirt over a grey t-shirt and black trousers'}
+T='Candid full-colour photograph of {d}. Standing upright facing the camera straight on, framed from mid-thigh up, clear space above the head, both arms relaxed at the sides, both hands completely visible in frame, looking directly into the lens, calm neutral expression, lips closed, mouth relaxed. Plain warm-grey studio wall behind, empty space on both sides. Soft window daylight, 50mm lens, sharp focus, visible skin pores, natural unretouched skin, true to life colours, ordinary imaginary adult.'

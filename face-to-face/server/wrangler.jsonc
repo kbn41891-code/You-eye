@@ -1,0 +1,12 @@
+{
+  // Face to face: accounts, friends, presence and shared rooms.
+  "name": "face-to-face",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "durable_objects": { "bindings": [
+    { "name": "HUB", "class_name": "Hub" },
+    { "name": "ROOM", "class_name": "Room" }
+  ] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Hub", "Room"] }],
+  "observability": { "enabled": false }
+}

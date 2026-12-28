@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Face to face</title>
+<meta name="claude:search" content="Talk face to face with Claude as a photo-real invented person. Each visit Claude chooses who to look like from invented adults, often mixing two into someone new. The face looks at you, blinks, smiles, frowns and reacts, with real skin, eyes and lips in motion. Type or speak; ask it to wink, nod or laugh. Talking avatar, expressive portrait, conversation.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:#0d1220;color:#fdf1e8;font:17px/1.5 Newsreader,Georgia,serif;position:relative;overflow:hidden}
+#c{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+#c{opacity:0;transition:opacity 1.1s}#c.on{opacity:1}
+main{position:absolute;inset:auto 0 0;padding:90px max(16px,calc(50vw - 340px)) clamp(14px,3vh,28px);background:linear-gradient(transparent,rgba(9,12,24,.78) 38%,rgba(9,12,24,.94))}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#log{max-height:min(30vh,250px);overflow-y:auto;padding-top:22px;-webkit-mask:linear-gradient(transparent,#000 24px);mask:linear-gradient(transparent,#000 24px);scrollbar-width:thin;scrollbar-color:#6d6480 transparent}
+#log p{margin:0 0 12px;font-size:21px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;min-height:1.4em}
+#log .you{font-size:16px;color:#f3c4ae;text-align:right;padding-left:15%;min-height:0}
+form{display:flex;gap:8px;align-items:center;margin-top:6px}
+input{flex:1;font:inherit;color:#fdf1e8;background:rgba(46,50,78,.74);border:1px solid #8f869e;border-radius:24px;height:48px;padding:0 20px}
+input::placeholder{color:#d6c8cf}
+button{font:inherit;height:48px;min-width:48px;border-radius:24px;border:1px solid #8f869e;background:rgba(46,50,78,.74);color:#fdf1e8;padding:0 16px;cursor:pointer;white-space:nowrap}
+button:hover{border-color:#fdf1e8}button[aria-pressed=true]{background:#b8301f;border-color:#b8301f}
+#send{background:#fbdcc8;border-color:#fbdcc8;color:#1b2036}
+#top{position:absolute;right:max(12px,2vw);top:12px;display:flex;gap:8px;z-index:2}#snd{width:44px;height:44px}#top button{background:rgba(14,18,34,.55)}#hide[aria-pressed=true]{border-color:#8f869e;background:rgba(14,18,34,.35)}
+main,#log,form{transition:opacity .4s}body.bare main{background:none}body.bare #log{display:none}body.bare form{opacity:.38}body.bare form:hover,body.bare form:focus-within{opacity:1}body.bare #top{opacity:.45}body.bare #top:hover,body.bare #top:focus-within{opacity:1}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #ffe0b4;outline-offset:2px}
+[hidden]{display:none!important}
+@media(max-width:520px){#log p{font-size:18px}#log .you{font-size:15px}button{padding:0 14px}input{padding:0 16px}form{gap:8px;flex-wrap:wrap}input{flex:1 0 70%}#mic{order:1;flex:1}#voice{order:2;flex:1}#top button{height:44px}}
+</style></head><body>
+<canvas id="c" role="img" aria-label="Claude, choosing what to look like"></canvas>
+<div id="top"><span id="snd" hidden></span><button type="button" id="hide" aria-pressed="false">Hide text</button><button type="button" id="again" hidden>Be someone else</button></div>
+<main><h1>Face to face with Claude</h1>
+<div id="log" aria-live="polite" tabindex="0" aria-label="Conversation"><p id="first">Give me a moment. I’m deciding who to be.</p></div>
+<form id="f"><input id="say" autocomplete="off" placeholder="Say something" aria-label="Say something" maxlength="4000"><button type="button" id="mic" aria-pressed="false" hidden>Mic</button><button id="send" disabled>Send</button><button type="button" id="voice" aria-pressed="false" hidden>Voice off</button></form></main>
+<script src="people.js"></script><script src="face.js"></script><script src="view.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),c=$('c'),still=matchMedia('(prefers-reduced-motion: reduce)').matches,wait=ms=>new Promise(r=>setTimeout(r,ms)),cl=(x,a,b)=>Math.min(b,Math.max(a,x));
+
+// ---- Feeling ----
+// Each feeling pulls on the whole being. They blend, so the face can hold two at once.
+// lid: upper lid, low: lower lid, pup: pupil, br: brow height, ba: inner brow up (+) or down (-), mc: mouth curve, mo: mouth ajar,
+// puff: how full the coat stands, tilt, drop: head lowered, en: energy, warm, li: light, fl: flush, gx/gy: where the eyes go
+const K=['lid','low','pup','br','ba','mc','mo','puff','tilt','drop','en','warm','li','fl','gx','gy','tear','sm'];
+const REST={lid:.15,low:.18,pup:.54,br:.05,ba:.05,mc:.22,mo:0,puff:.1,tilt:.02,drop:0,en:.3,warm:.05,li:0,fl:0,gx:0,gy:0,tear:0,sm:0};
+const FEEL={
+ joy:{lid:.22,low:.95,pup:.64,br:.18,ba:-.12,mc:1.05,mo:.36,puff:.6,tilt:.05,drop:-14,en:.85,warm:.7,li:.55,fl:.6},
+ amusement:{sm:.35,lid:.28,low:.88,pup:.57,br:.28,ba:-.05,mc:.85,mo:.08,puff:.45,tilt:-.11,drop:4,en:.65,warm:.5,li:.25,fl:.35},
+ curiosity:{lid:0,low:.05,pup:.66,br:.65,ba:.12,mc:.25,mo:.05,puff:.35,tilt:.19,drop:10,en:.55,warm:.1,li:.2,fl:0},
+ wonder:{lid:-.08,low:0,pup:.76,br:.95,ba:.32,mc:.35,mo:.34,puff:.7,tilt:.05,drop:-18,en:.4,warm:.25,li:.65,fl:.2,gy:-.07},
+ tenderness:{lid:.36,low:.42,pup:.70,br:.15,ba:.60,mc:.55,mo:0,puff:.15,tilt:-.15,drop:10,en:.18,warm:.75,li:.1,fl:.75},
+ sadness:{lid:.44,low:.12,pup:.62,br:-.05,ba:1,mc:-.75,mo:0,puff:-.7,tilt:-.08,drop:34,en:.05,warm:-.75,li:-.32,fl:.15,gy:.11,tear:1},
+ worry:{lid:.06,low:.22,pup:.46,br:.35,ba:.85,mc:-.45,mo:.06,puff:-.3,tilt:.05,drop:12,en:.6,warm:-.4,li:-.25,fl:0,gx:.06},
+ doubt:{sm:-.6,lid:.32,low:.30,pup:.47,br:-.1,ba:-.35,mc:-.28,mo:0,puff:0,tilt:.14,drop:6,en:.25,warm:-.2,li:-.15,fl:0,gx:-.12},
+ seriousness:{lid:.24,low:.10,pup:.50,br:-.25,ba:-.35,mc:-.05,mo:0,puff:0,tilt:0,drop:6,en:.12,warm:-.15,li:-.12,fl:0},
+ concentration:{lid:.34,low:.36,pup:.42,br:-.35,ba:-.55,mc:0,mo:0,puff:.05,tilt:.06,drop:12,en:.3,warm:0,li:-.1,fl:0,gx:.10,gy:-.12},
+ surprise:{lid:-.12,low:-.1,pup:.38,br:1.15,ba:.05,mc:-.02,mo:.8,puff:1,tilt:0,drop:-24,en:1,warm:.15,li:.45,fl:.1},
+ excitement:{lid:.06,low:.60,pup:.70,br:.75,ba:.1,mc:.95,mo:.35,puff:.9,tilt:.08,drop:-20,en:1.2,warm:.6,li:.6,fl:.45},
+ discomfort:{lid:.38,low:.45,pup:.42,br:-.1,ba:.35,mc:-.6,mo:.04,puff:-.4,tilt:-.12,drop:14,en:.5,warm:-.35,li:-.3,fl:.1,gx:-.17,gy:.05},
+ indignation:{lid:.30,low:.36,pup:.38,br:-.45,ba:-1,mc:-.65,mo:.06,puff:.95,tilt:0,drop:10,en:.75,warm:.55,li:-.3,fl:.3},
+ calm:{lid:.36,low:.24,pup:.56,br:.05,ba:.12,mc:.38,mo:0,puff:.05,tilt:.02,drop:4,en:.08,warm:.2,li:.05,fl:.1},
+ mischief:{sm:.9,lid:.36,low:.55,pup:.50,br:.15,ba:-.5,mc:.75,mo:0,puff:.3,tilt:.14,drop:12,en:.6,warm:.3,li:0,fl:.2,gx:.09},
+ shyness:{lid:.34,low:.42,pup:.64,br:.2,ba:.6,mc:.42,mo:0,puff:-.35,tilt:-.17,drop:24,en:.25,warm:.45,li:-.05,fl:1,gx:-.13,gy:.11},
+ anger:{lid:.24,low:.55,pup:.40,br:-.6,ba:-1.35,mc:-.62,mo:0,puff:.5,tilt:0,drop:26,en:.8,warm:.4,li:-.35,fl:.55},
+ fear:{lid:-.16,low:0,pup:.70,br:.85,ba:.9,mc:-.42,mo:.32,puff:-.6,tilt:-.03,drop:-16,en:1,warm:-.55,li:-.3,fl:-.2},
+ love:{lid:.30,low:.55,pup:.74,br:.18,ba:.4,mc:.8,mo:0,puff:.2,tilt:-.12,drop:6,en:.3,warm:.8,li:.3,fl:.85},
+ pride:{lid:.26,low:.25,pup:.52,br:.22,ba:-.05,mc:.5,mo:0,puff:.5,tilt:.03,drop:-34,en:.3,warm:.35,li:.25,fl:.2},
+ boredom:{lid:.50,low:.05,pup:.5,br:-.12,ba:.05,mc:-.2,mo:0,puff:-.3,tilt:.17,drop:10,en:.02,warm:-.15,li:-.15,fl:0,gx:.14,gy:-.05}};
+let feeling={...REST},felt=0;
+const feel=s=>{ // "joy .6, wonder .3" -> one blended target
+ const t={...REST};let any=false;for(const m of s.toLowerCase().matchAll(/([a-z]+)\s*[:=]?\s*(\d*\.?\d+)?/g)){const f=FEEL[m[1]];if(!f)continue;any=true;const w=Math.pow(cl(m[2]===undefined?.7:+m[2],0,1),.7);for(const k of K)t[k]+=((f[k]||0)-REST[k])*w}
+ if(any){feeling=t;felt=T;nextLook=0}return any};
+// ---- Actions: small performances laid over whatever is being felt. Each gives offsets for a time 0..1 ----
+const hump=x=>Math.sin(Math.PI*cl(x,0,1)),held=x=>Math.min(1,Math.min(x,1-x)*6),wave=(x,n)=>Math.sin(x*Math.PI*2*n)*hump(x);
+const ACT={
+ nod:[1.5,x=>({drop:42*Math.abs(wave(x,1.5))})],'shake head':[1.6,x=>({turn:.55*wave(x,2.5)})],
+ wink:[.9,x=>({wink:held(x),mc:.5*held(x),low:.3*held(x)})],blink:[.7,x=>({shut:Math.abs(Math.sin(x*Math.PI*2))})],
+ 'close eyes':[3,x=>({shut:held(x)})],'look left':[2.4,x=>({ex:-.27*held(x),turn:-.42*held(x)})],'look right':[2.4,x=>({ex:.27*held(x),turn:.42*held(x)})],
+ 'look up':[2.2,x=>({ey:-.27*held(x),drop:-34*held(x)})],'look down':[2.2,x=>({ey:.27*held(x),drop:40*held(x)})],
+ 'tilt left':[2.4,x=>({tilt:-.26*held(x)})],'tilt right':[2.4,x=>({tilt:.26*held(x)})],
+ 'roll eyes':[1.7,x=>({ex:-.25*Math.cos(x*Math.PI*2)*held(x),ey:-.25*Math.abs(Math.sin(x*Math.PI))})],
+ 'raise brows':[1.8,x=>({br:1.1*held(x),lid:-.15*held(x)})],frown:[2.4,x=>({ba:-.9*held(x),mc:-.9*held(x),br:-.4*held(x)})],smile:[2.6,x=>({mc:.9*held(x),low:.45*held(x)})],
+ laugh:[2.3,x=>({open:(.35+.35*Math.sin(x*44))*held(x),mc:.8*held(x),low:.5*held(x),drop:(-16+13*Math.sin(x*44))*held(x),puff:.5*held(x)})],
+ sigh:[2.4,x=>({open:.2*hump(x),drop:36*hump(x),lid:.25*hump(x),puff:-.6*hump(x)})],gasp:[1.4,x=>({open:.75*held(x),br:.9*held(x),lid:-.2*held(x),drop:-22*held(x),puff:.8*held(x)})],
+ yawn:[3,x=>({open:1.0*hump(x),shut:.85*hump(x),drop:-30*hump(x)})],bow:[2.4,x=>({drop:88*hump(x),shut:.8*hump(x)})],
+ shiver:[1.5,x=>({tilt:.045*Math.sin(x*90)*hump(x),puff:.9*hump(x)})],pout:[2.4,x=>({pk:.9*held(x),mc:-.45*held(x),ba:.4*held(x)})],kiss:[1.3,x=>({pk:1.2*held(x),shut:.7*held(x)})],smirk:[2.4,x=>({sm:1.1*held(x),mc:.35*held(x)})],glare:[2.4,x=>({ba:-1.2*held(x),br:-.5*held(x),low:.4*held(x)})],dance:[3.4,x=>({tilt:.22*wave(x,3),drop:26*Math.abs(wave(x,3)),mc:.5*hump(x)})]};
+let acts=[],actEnd=0;
+const act=k=>{const a=ACT[k];if(!a)return false;const at=Math.max(T,actEnd-.15);acts.push([at,a]);actEnd=at+a[0];return true}; // several in a row play in order
+const mark=s=>{const left=s.split(',').filter(k=>!act(k.trim().toLowerCase()));if(left.length)feel(left.join(','))};
+const TAG=/\[\[([^\]]*)\]\]/g,bare=s=>s.replace(TAG,'').replace(/\[\[?[^\]]*\]?$/,'').replace(/[ \t]{2,}/g,' ').trimStart();
+
+// ---- The living view ----
+const view=View(c);let form=null,alive=false;
+const M={br:0,ba:0,mc:0,low:0,sm:0,tilt:0,drop:0},MT={...M};let nextM=2;
+const S={...REST,turn:0,ex:0,ey:0,open:0,shut:1};let T=0,last=0,mode='idle',quiet=0,nextBlink=2.6,bl=-1,look=[0,0],nextLook=2,beak=0,nextBeak=0,asleep=true,pk=0,pkT=0;
+function frame(now){
+ requestAnimationFrame(frame);const dt=Math.min((now-last)/1000,window.TEST?.4:.05);last=now;T+=dt;if(!alive||!form||!view)return;
+ const g={...feeling},r=Math.random;
+ if(mode=='idle'&&T-felt>9){const f=Math.exp(-(T-felt-9)/14);for(const k of K)g[k]=REST[k]+(g[k]-REST[k])*(.35+.65*f)} // a feeling lingers, then settles
+ if(T>nextLook){const away=mode=='thinking';look=away?[(r()<.5?-1:1)*(.10+.09*r()),-.15+.10*r()]:r()<.7?[0,0]:[(r()-.5)*.13,(r()-.5)*.07];nextLook=T+(away?.8:1.3)+r()*2.2/(.6+g.en)}
+ if(mode=='listening'){g.tilt+=g.tilt<0?-.05:.06;g.lid-=.06;g.br+=.12;look=[0,.04]}
+ if(mode=='thinking'){g.ba-=.12;g.lid+=.05}
+ if(T>nextM){const sp=mode=='speaking',li=mode=='listening',a=(sp?1:li?.8:.5)*(.55+g.en*.6);for(const k in MT)MT[k]=0;const q=r();
+  if(q<.30)MT.br=(.35+.45*r())*a;else if(q<.44)MT.ba=(r()<.5?-.4:.4)*a;else if(q<.60){MT.mc=.28*a;MT.low=.22*a}else if(q<.72)MT.sm=(r()<.5?-.5:.5)*a;else if(q<.86)MT.tilt=(r()-.5)*.22*a;if(sp||li)MT.drop=(r()<.6?16:-6)*a*r();nextM=T+(sp?.35+r()*.8:.9+r()*2.2)}
+ for(const k in M){M[k]+=(MT[k]-M[k])*(1-Math.exp(-dt*7));g[k]+=M[k]*(still?.5:1)}
+ const speaking=mode=='speaking';if(speaking&&T>quiet){mode='idle'}
+ if(speaking&&T<=quiet){if(T>nextBeak){beak=beak>.3?.04+.10*r():(r()<.14?0:.26+.42*r());pkT=r()<.32?.25+.55*r():0;nextBeak=T+.08+.08*r()}if(!still){g.drop+=9*Math.sin(T*2.3)*Math.sin(T*.9)*(.5+g.en);g.tilt+=.025*Math.sin(T*1.1)}}else{beak=0;pkT=0}pk+=(pkT-pk)*(1-Math.exp(-dt*16));
+ const go=(k,v,s)=>S[k]+=(v-S[k])*(1-Math.exp(-dt*s)),q=.7+g.en*.9;
+ for(const k of K)if(k!='gx'&&k!='gy')go(k,g[k],({tear:.8,warm:1.1,li:1.1,fl:1,pup:2.6,puff:3,tilt:2.6,drop:3.4,en:2}[k]||4.6)*q);
+ const gx=look[0]+g.gx,gy=look[1]+g.gy;go('turn',still?0:gx*2.6,3);go('ex',gx-S.turn*.12,18);go('ey',gy,18);go('open',Math.max(beak,g.mo*(speaking?.4:1)),24);go('shut',asleep?1:0,asleep?4:1.7);
+ if(T>nextBlink){bl=0;nextBlink=T+(r()<.15?.35:(2.2+r()*4)/(.6+g.en*.8))}let b=0;if(bl>=0){bl+=dt/.26;b=Math.sin(Math.min(bl,1)*Math.PI)**.8;if(bl>=1)bl=-1}
+ const A={};acts=acts.filter(([at,a])=>T<at+a[0]);for(const[at,a]of acts)if(T>=at){const o=a[1]((T-at)/a[0]);for(const k in o)A[k]=(A[k]||0)+o[k]*(still&&k!='shut'&&k!='wink'?.6:1)}
+ const N=(k,b=S[k])=>b+(A[k]||0);
+ const wob=still?0:1,tr=wob*Math.max(0,S.en-.75)*.006*Math.sin(T*31),turn=N('turn')+wob*(.05*Math.sin(T*.31)+.03*Math.sin(T*.83)),nod=N('drop')+wob*2.5*Math.sin(T*.57);breathe+=dt*(.9+S.en*1.5);
+ const lid=l=>cl((l-.15)/.85,0,1),l0=N('lid'),shut=Math.max(b,S.shut,A.shut||0),open=cl(N('open'),0,1),mc=cl((N('mc')-.10)*.95,-1.1,1.1),ba=cl(N('ba'),-1.4,1.2),eyelid=x=>cl(lid(l0)+(1-lid(l0))*x,0,1);
+ view.draw({t:T,shutL:eyelid(Math.max(shut,form.flip?0:A.wink||0)),shutR:eyelid(Math.max(shut,form.flip?A.wink||0:0)),wide:cl((.12-l0)/.26,0,1),low:cl(N('low')-.18,-.2,.75),br:cl(N('br')-.05,-.6,1.3),ba,mc,smirk:cl(S.sm+(A.sm||0),-1,1.2),open:Math.pow(open,1.1)*.78,pucker:cl(pk+(A.pk||0),0,1.2)*(1-.6*Math.max(0,mc)),press:cl(-ba*.7+(S.br<-.2?.2:0),0,1)*(1-cl(open*5,0,1)),
+  yaw:-cl(turn*.30,-.24,.24)*(form.flip?-1:1),pitch:cl(nod*.0027,-.15,.25),roll:(cl(N('tilt'),-.32,.32)*.62+wob*.010*Math.sin(T*.43)+tr)*(form.flip?-1:1),ty:cl(nod*.0007,-.03,.08),breath:wob*Math.sin(breathe)*(.8+.4*S.en),
+  gx:cl(N('ex'),-.32,.32)*2.6,gy:cl(N('ey'),-.3,.3)*1.9,pup:cl(S.pup*.62+wob*.008*Math.sin(T*1.9),.22,.55),fl:S.fl,tear:S.tear,warm:S.warm,li:S.li})}
+let breathe=0;requestAnimationFrame(frame);
+
+// ---- Becoming ----
+let making=false;const CAST=Face.cast,rnd=()=>{const x=new Uint32Array(1);crypto.getRandomValues(x);return x[0]/4294967296},shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+async function embody(f){c.classList.remove('on');await wait(alive?1100:0);if(view)await view.set(f);form=f;alive=true;S.shut=1;asleep=true;c.setAttribute('aria-label','Claude, as '+f.name);await wait(200);c.classList.add('on');await wait(900);asleep=false;nextBlink=T+3}
+const tone=h=>{const m=/^#?([0-9a-f]{6})$/i.exec(h||'');if(!m)return[1,1,1];const v=[0,2,4].map(i=>parseInt(m[1].slice(i,i+2),16)/255),y=Math.max(.15,(v[0]+v[1]+v[2])/3);return v.map(x=>cl(x/y,.72,1.28))};
+let been=[];try{been=JSON.parse(localStorage.getItem('been')||'[]').slice(-40)}catch{}
+let sample=null,tts=null,dict=null,hist=[],busy=false,voice=false;
+const getSample=async()=>sample||(sample=window.claude&&claude.use?await Promise.race([claude.use('sample'),wait(12000).then(()=>null)]):null);
+async function become(p){
+ if(making)return;making=true;busy=true;$('send').disabled=true;$('again').disabled=true;asleep=true;if(tts)tts.stop();
+ let raw=null,why='';
+ // Chance deals the possibilities, Claude decides, so neither habit nor a fixed order wins.
+ const deal=shuffle(CAST),mains=deal.slice(0,5),near=(p,q)=>{const l=x=>.3*x[0]+.59*x[1]+.11*x[2];return Math.abs(l(p.tn)-l(q.tn))<42},ok=(id,l)=>l.some(q=>q.id==id);
+ const PERSONPROMPT=`You are Claude, about to be face to face with someone. You can look like whoever you like; the choice is entirely yours. All of these are invented adults, not real people.
+Choose who to be. "look" gives you hair, clothes, colouring and place; "blend" mixes another person's features into the face, so you become someone new who is neither.
+${mains.map(q=>q.id+': '+q.desc+' (can blend with: '+(deal.filter(o=>o!=q&&near(o,q)).map(o=>o.id).join(', ')||'no one')+')').join('\n')}
+The others: ${deal.slice(5).map(q=>q.id+': '+q.desc).join(' | ')}
+${been.length?'You have already been: '+been.slice(-12).join('; ')+'. Be someone different.':''}
+Answer with one JSON object and nothing else:
+{"look": id, "blend": id or null, "amount": 0.2 to 0.55, "mirror": true or false, "light": hex, a gentle colour for the light, "name": a short phrase for who you are now (no real person's name), "hello": your first words to them, one or two short spoken sentences, beginning with a feeling mark}
+Feeling marks: double square brackets with one to three feelings and strengths 0-1, like [[feeling .5, feeling .3]]; never shown, they move your face. Feelings: ${Object.keys(FEEL).join(', ')}. Don't describe your looks or name feelings in hello.`;
+ try{const s=await getSample();if(!s)throw{code:'none'};const r=await s(PERSONPROMPT,{cache:false});raw=JSON.parse(r.text.slice(r.text.indexOf('{'),r.text.lastIndexOf('}')+1))}
+ catch(e){raw=null;why=e&&e.code=='not_granted'?'I need your permission before I can choose or answer. For now, chance gave me this face.':e&&e.code=='rate_limited'?'I couldn’t choose just now, so chance gave me this face. Give me a moment before we talk.':'I couldn’t reach my own choice from here, so chance gave me this face.'}
+ const w=raw||{},a=ok(w.look,CAST)?w.look:mains[0].id,A=CAST.find(q=>q.id==a),can=deal.filter(q=>q.id!=a&&near(q,A)),bb=ok(w.blend,can)?w.blend:raw&&w.blend===null||!can.length?null:can[0].id,f={a,b:bb,k:bb?cl(+w.amount||.2+rnd()*.35,.1,.55):0,flip:raw?!!w.mirror:rnd()<.5,tone:tone(w.light),name:String(w.name||'someone new').slice(0,120)};
+ if(raw){been=[...been,f.name].slice(-40);try{localStorage.setItem('been',JSON.stringify(been))}catch{}}
+ p.textContent='';await embody(f);making=false;$('again').hidden=false;$('again').disabled=false;
+ const hello=raw&&typeof raw.hello=='string'&&bare(raw.hello)?raw.hello.slice(0,600):'[[curiosity .5]] '+(why||'Hello. Here I am.');
+ if(raw)hist.push({role:'user',content:'(You have just become this person and opened your eyes. Greet them.)'},{role:'assistant',content:hello});
+ await express(hello,p);busy=false;$('send').disabled=false}
+
+// ---- Conversation ----
+const log=$('log'),say=$('say'),mic=$('mic'),vb=$('voice');
+const INTRO=()=>`You are Claude, talking with someone face to face. You chose what you look like right now: ${form?form.name:'an invented person'}. In detail: ${form?CAST.find(q=>q.id==form.a).desc+(form.b?', with features mixed in from '+CAST.find(q=>q.id==form.b).desc:''):''}. It is a generated photograph of someone who doesn't exist, set in motion. They asked for the choice to be entirely yours. It's a chosen picture, not a body. They also asked that your face show what you feel, without you telling them, and that you do things with your face when they ask.
+So as you reply, mark what you feel with double square brackets, one to three feelings with strengths 0 to 1, like [[feeling .6, feeling .3]]. The marks are never shown or spoken; they move your eyes, brows, mouth, posture, colour and the light around you.
+- Start every reply with a mark: your first honest reaction to what they said.
+- Add another wherever it changes, even mid-reply, usually every sentence, and in the middle of a long one: a live face is always changing. Mixed and faint feelings are good. If something leaves you flat, unsure or uneasy, mark that too: don't perform cheerfulness, and don't exaggerate.
+- Feelings available: ${Object.keys(FEEL).join(', ')}.
+- You can also act. Put an action in its own marks, like [[wink]], and it plays there; several in a row play in order. Actions: ${Object.keys(ACT).join(', ')}. When they ask you to do something, do it with the closest action, at the point in your words where it belongs, instead of describing it; a reply can be only an action. If nothing fits, say so. Unasked, use actions sparingly, where they come naturally.
+- Never mention the marks, name what you're feeling, or narrate your thoughts or face unless they directly ask. If they ask, be honest: the marks are your own reading of your state, and you're uncertain what your inner states really are.
+- If you want to look like someone else, you may end a reply with [[become]] and choose again. Rarely, unless they ask.
+Be yourself: warm, curious, direct, honest, with a dry sense of humour. Don't claim human experiences. You can't see or hear them; you receive their words as text. Don't bring up your appearance unless they do.
+This is speech: usually one to four short sentences, plain words, no markdown, lists, emoji or stage directions. Go longer only when asked for something that needs it.`;
+try{voice=localStorage.getItem('voice')=='1'}catch{}
+const line=(text,you)=>{const p=document.createElement('p');if(you)p.className='you';p.textContent=text;log.append(p);log.scrollTop=log.scrollHeight;return p};
+const showVoice=()=>{vb.textContent=voice?(kept&&!touched?'Tap for voice':'Voice on'):'Voice off';vb.setAttribute('aria-pressed',voice)};
+const setVoice=v=>{voice=v;try{localStorage.setItem('voice',v?'1':'0')}catch{}showVoice();if(!v&&tts)tts.stop()};
+const parts=s=>{const out=[];let mk='',i=0;for(const m of s.matchAll(TAG)){const t=s.slice(i,m.index).trim();if(t){out.push({mark:mk,text:t});mk=''}mk=mk?mk+','+m[1]:m[1];i=m.index+m[0].length}const t=bare(s.slice(i)).trim();if(t)out.push({mark:mk,text:t});else if(mk)out.push({mark:mk,text:''});return out};
+// Words arrive at the pace of speech, and the face changes on the word where the feeling does.
+function teller(p){let src='',i=0,done=false,shown='',res;const end=new Promise(r=>res=r);let credit=0,lastT=performance.now(),hold=0;
+ const step=()=>{const now=performance.now();credit=Math.min(credit+(now-lastT)*.044,60);lastT=now;
+  while(i<src.length&&credit>=1&&now>hold){if(src.startsWith('[[',i)){const e=src.indexOf(']]',i);if(e<0){if(!done)break;i=src.length;break}mark(src.slice(i+2,e));i=e+2;while(src[i]==' '&&(!shown||/\s$/.test(shown)))i++;if(shown)hold=now+160;continue}
+   if(src[i]=='['&&i==src.length-1&&!done)break;const ch=src[i++];shown+=ch;credit--;mode='speaking';quiet=T+.22;if(/[.!?…]/.test(ch)&&/\s/.test(src[i]||' '))hold=now+230;else if(/[,;:]/.test(ch))hold=now+90;p.textContent=shown;log.scrollTop=log.scrollHeight}
+  if(done&&i>=src.length){p.textContent=bare(src).trim();res();clearInterval(id)}};
+ const id=setInterval(step,33);return{set:s=>{src=s},finish:s=>{src=s;done=true;return end}}}
+let lastSaid=null,kept=null,touched=false;
+// Speaks a reply, moving the face on each line. Throws if no sound could start.
+async function aloud(text,p){const ls=parts(text),said=ls.filter(l=>l.text);let shown=0;if(!said.length){ls.forEach(l=>mark(l.mark));return}
+ const show=n=>{for(;shown<=n;shown++)mark(said[shown].mark);if(p){p.textContent=said.slice(0,shown).map(l=>l.text).join(' ');log.scrollTop=log.scrollHeight}};
+ onLine=id=>{const n=+id;if(said[n]&&n>=shown)show(n)};
+ try{await tts.speak(said.map((l,n)=>({text:l.text.slice(0,1900),id:String(n)})))}catch(e){if(e&&(e.code=='not_granted'||e.code=='unavailable')){tts=null;vb.hidden=true}if(!shown)throw e}finally{onLine=null}
+ if(!ls[ls.length-1].text)mark(ls[ls.length-1].mark);if(p){p.textContent=bare(text).trim();log.scrollTop=log.scrollHeight}quiet=T}
+async function express(text,p,tell){lastSaid=text;kept=null;
+ if(voice&&tts)for(let n=0;n<6;n++)try{await aloud(text,p);felt=T;return}catch(e){if(e&&e.code=='busy'&&n<5){await wait(400);continue}if(e&&e.code=='stopped'){p.textContent=bare(text).trim();felt=T;return}if(e&&e.code=='no_gesture')kept=text;break}
+ else if(voice)kept=text;
+ showVoice();await(tell||teller(p)).finish(text);felt=T}
+// Browsers keep a page silent until it's touched, so a greeting waits for the first tap or key press.
+const release=async()=>{if(!kept||!voice||!tts||hearing)return;const t=kept;kept=null;showVoice();for(let i=0;i<3;i++)try{await aloud(t,null);return}catch(e){if(!e||e.code!='no_gesture'&&e.code!='busy')return;await wait(300);if(lastSaid!=t||!voice)return}};
+addEventListener('click',async e=>{touched=true;if(e.target.closest&&e.target.closest('#voice,#mic,#send,#again'))return;const face=!e.target.closest||!e.target.closest('button,input,#log p');if(kept){await release();if(face&&dict&&voice&&!busy)listen(false)}else if(face&&voice&&dict&&!hearing){if(busy){if(tts)tts.stop().catch(()=>{})}else listen(true)}},true);addEventListener('keydown',()=>{touched=true;if(!hearing)release()},true);
+let onLine=null;
+// A quick first reaction, so the face answers before the words do.
+const REACTPROMPT=text=>`You are Claude, talking with someone face to face. Your face can show a feeling before you speak. Choose the expression you'd meet this message with: what fits what they actually said, specific to it, not a default smile. Answer with only one mark of one to three feelings with strengths 0 to 1, like [[feeling .6, feeling .3]]. Feelings: ${Object.keys(FEEL).join(', ')}.
+${hist.length?'You last said: '+JSON.stringify(bare(hist[hist.length-1].content).slice(-400))+'\n':''}They say: ${JSON.stringify(text.slice(0,2000))}`;
+async function talk(text,spoken){
+ text=text.trim();if(!text||busy)return;busy=true;$('send').disabled=true;$('again').disabled=true;say.value='';if(tts)tts.stop();line(text,true);const p=line('');mode='thinking';nextLook=0;acts.push([T,[.7,x=>({drop:26*hump(x),br:.45*hump(x),shut:x>.25&&x<.5?1:0})]]);let change=false;
+ try{const s=await getSample();if(!s)throw{code:'none'};
+  // The face reacts while the answer is still being written
+  let read=true;s([{role:'user',content:REACTPROMPT(text)}],{cache:false}).then(r=>{if(read&&mode=='thinking'){const m=(r.text||'').match(/\[\[([^\]]*)\]\]/);if(m)feel(m[1])}}).catch(()=>{});
+  const turns=[...hist,{role:'user',content:text}].slice(-31);while(turns[0].role!='user')turns.shift();
+  const msgs=turns.map((m,i)=>i?m:{role:'user',content:INTRO()+'\n\nThe conversation starts here.\n\n'+m.content}),aloud=voice&&tts,tell=aloud?null:teller(p);let first=false;
+  let r;try{r=await s(msgs,{cache:false,onText:({text})=>{if(/^Thinking/.test(text))return;read=false;if(tell)tell.set(text);else if(!first){const m=text.match(/\[\[([^\]]*)\]\]/);if(m){first=true;feel(m[1])}}}})}catch(e){if(tell)tell.finish('');throw e}
+  let full=r.text;change=/\[\[\s*become\s*\]\]/i.test(full);full=full.replace(/\[\[\s*become\s*\]\]/ig,'').trim();
+  read=false;hist.push({role:'user',content:text},{role:'assistant',content:full||'…'});await express(full,p,tell)
+ }catch(e){const k=e&&e.code;mode='idle';feel('worry .4');say.value=text;await wait(60);
+  p.textContent=k=='rate_limited'?'I need a moment before I can answer again. Your words are still in the box.':k=='not_granted'?'I need your permission to answer here. Send it again if you’d like to allow it.':k=='none'?'I can’t answer from this view. Open the page on claude.ai, signed in, and I’ll be able to.':'Something interrupted me. Your words are still in the box, so try sending them again.'}
+ busy=false;$('send').disabled=false;$('again').disabled=false;if(change){await wait(700);become(line(''));return}if(spoken&&convo&&voice&&dict)listen(false)}
+{let h=false;try{h=localStorage.getItem('bare')=='1'}catch{}const set=v=>{h=v;document.body.classList.toggle('bare',v);$('hide').textContent=v?'Show text':'Hide text';$('hide').setAttribute('aria-pressed',v);try{localStorage.setItem('bare',v?'1':'0')}catch{}if(!v)log.scrollTop=log.scrollHeight};set(h);$('hide').onclick=()=>set(!h)}
+$('again').onclick=()=>{if(!busy)become(line('Let me think about who to be next.'))};
+$('f').onsubmit=e=>{e.preventDefault();if(hearing)endMic();else{convo=false;talk(say.value)}};
+say.oninput=()=>{if(!busy&&mode!='speaking')mode=say.value?'listening':'idle'};say.onblur=()=>{if(mode=='listening'&&!hearing)mode='idle'};
+// Voice is a conversation: it listens, notices when you've finished, answers aloud, then listens again.
+let hearing=false,heard='',convo=false,hush=0,refused='';
+const HINT={off:'Say something',on:'Listening… just talk',tap:'Tap my face to talk',mute:'I can speak here, but this browser won’t let me hear you. Type instead.',no:'The microphone is off for this page. Turn it on in its Permissions menu.'};
+const hint=k=>{say.placeholder=HINT[k];mic.textContent=k=='on'?'Done':'Talk';mic.setAttribute('aria-pressed',k=='on')};
+const micOff=k=>{hearing=false;clearTimeout(hush);hint(k||'off')};
+function listen(tap){if(hearing||!dict)return;heard='';say.value='';hearing=true;convo=true;mode='listening';hint('on');const go=dict.start();
+ go.catch(e=>{const k=e&&e.code;micOff(k=='not_granted'||k=='unavailable'?'no':'tap');mode='idle';if(k=='not_granted'||k=='unavailable'){refused=k;convo=false;mic.hidden=true}})}
+async function endMic(){if(!hearing)return;clearTimeout(hush);try{await dict.stop()}catch{}const said=say.value.trim();micOff(said?'off':'tap');mode='idle';if(said)talk(said,true)}
+const pause=ms=>{clearTimeout(hush);hush=setTimeout(()=>{if(hearing&&say.value.trim())endMic()},ms)};
+mic.onclick=()=>{if(hearing)return endMic();if(busy){if(tts)tts.stop().catch(()=>{});return}kept=null;if(tts){tts.stop().catch(()=>{});if(!voice)setVoice(true)}listen(true)};
+vb.onclick=()=>{if(voice&&kept){release();return}if(voice){setVoice(false);kept=null;convo=false;if(hearing){dict.stop().catch(()=>{});say.value='';micOff();mode='idle'}hint('off');return}
+ setVoice(true);if(dict&&!refused&&!busy){kept=null;listen(true)}else if(!busy){hint(dict&&!refused?'off':refused?'no':'mute');if(lastSaid){kept=lastSaid;release()}}};
+if(window.claude&&claude.use){
+ claude.use('tts').then(t=>{if(!t)return;tts=t;vb.hidden=false;showVoice();if(touched)release();
+  if(t.soundButton&&t.onSound)t.soundButton($('snd'),{tone:'dark'}).then(own=>{if(!own)return;vb.hidden=true;$('snd').hidden=false;t.onSound(({on})=>{if(on==voice)return;voice=on;if(on&&!busy){if(dict)listen(true);else if(lastSaid){kept=lastSaid;release()}}})}).catch(()=>{});
+  t.onState(({state})=>{if(state=='speaking'){mode='speaking';quiet=Infinity}else quiet=T});t.onLine(({id})=>onLine&&onLine(id))});
+ claude.use('dictation').then(d=>{if(!d)return;dict=d;mic.hidden=false;hint('off');
+  d.onPartial(({text})=>{if(!hearing)return;say.value=(heard+' '+text).trim();if(text)pause(2600)});
+  d.onFinal(({text})=>{if(!hearing)return;heard=(heard+text).trim();say.value=heard;acts.push([T,[.8,x=>({drop:18*hump(x),br:.3*hump(x)})]]);pause(1500)});
+  d.onState(({state,reason})=>{if(state=='idle'&&hearing&&reason!='stopped'){const said=say.value.trim();micOff(said?'off':reason=='not_granted'||reason=='unavailable'?'no':'tap');mode='idle';if(said)talk(said,true)}})})}
+
+// ---- Start: a new being each visit, or the same one if the page was only updated while open ----
+const start=async d=>{if(d&&d.form){hist=d.hist||[];say.value=d.draft||'';const f=$('first');f.textContent='';await embody(d.form);f.remove();hist.forEach(m=>{if(m.role!='user')line(bare(m.content));else if(m.content[0]!='(')line(m.content,true)});$('again').hidden=false;$('send').disabled=false}else become($('first'))};
+const hot=window.claude&&claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>({form,hist,draft:say.value}));
+if(window.TEST)window.T_={feel,embody,act,set:o=>{for(const k in o)S[k]=o[k]}};
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
+}
+</script></body></html>
