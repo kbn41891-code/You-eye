@@ -70,7 +70,7 @@
     const whole = window.Whole, actor = whole && whole.me;
     if (actor && actor.stand) actor.stand.hold = null;
     state.equipped = null;
-    if (window.Duet && Duet.stop) Duet.stop();
+    if (window.Duet && typeof window.Duet.stop === 'function') window.Duet.stop();
     if (whole && whole.stop) whole.stop();
     return result(true, 'CONSENT_REVOKED', 'Scene stopped, attached accessory cleared, and consent withdrawn.');
   };
