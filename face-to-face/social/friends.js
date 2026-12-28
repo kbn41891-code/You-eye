@@ -93,17 +93,19 @@
       if (!AA) { b.append(el('p', { textContent: 'Adult agent module is not loaded. Rebuild the app package from the current branch.' })); return; }
       const actor = () => ({ id: me.id, age: 18, adult: true });
       const status = AA.status();
+      let consentGiven = false;
       b.append(el('p', { textContent: 'Six specialist roles coordinate adult-only scene planning. Nothing runs automatically. Agent planning uses the AI provider configured under My AI and may incur provider charges.' }));
       b.append(el('h3', { textContent: 'Specialist agents' }));
       const roles = el('ul');
       for (const r of Object.values(AA.roles)) roles.append(el('li', {}, el('b', { textContent: r.name }), el('div', { className: 'dim', textContent: r.scope })));
       b.append(roles);
       const adultCheck = tick('I confirm that I am 18 or older (self-attestation; not identity or age verification).', !!localStorage.getItem('adult_self_attested'), v => { if (v) localStorage.setItem('adult_self_attested', '1'); else { localStorage.removeItem('adult_self_attested'); AA.revokeConsent(me.id); AA.enable(false); draw(); } });
-      const consentCheck = tick('I explicitly consent to an adult scene with my own character. I can withdraw at any time.', !!(AA.state.consent[me.id] && AA.state.consent[me.id].explicit), () => {});
+      const consentCheck = tick('I explicitly consent to an adult scene with my own character. I can withdraw at any time.', false, v => { consentGiven = v; });
       const cap = choose('My maximum scene intensity', [[0,'0 – Off'],[1,'1 – Low'],[2,'2'],[3,'3'],[4,'4'],[5,'5 – Highest']], 2, x => { b.dataset.intensity = x; });
       b.append(el('h3', { textContent: 'Local adult-mode controls' }), adultCheck, consentCheck, cap);
       b.append(btn(status.enabled ? 'Adult mode is enabled' : 'Enable adult mode and consent', () => {
         if (!localStorage.getItem('adult_self_attested')) return say('Confirm the adult-only self-attestation first.');
+        if (!consentGiven) return say('Give explicit scene consent using the consent checkbox first.');
         const e = AA.enable(true, [actor()]); if (!e.ok) return say(e.detail);
         const c = AA.consent(me.id, { explicit: true, adultConfirmed: true, intensityMax: Number(b.dataset.intensity || 2) }); if (!c.ok) return say(c.detail);
         const q = AA.beginScene('local-' + Date.now(), [actor()]); say(q.detail); draw();
