@@ -67,11 +67,11 @@
     state.stopped = true;
     state.sceneId = null;
     state.intensity = 0;
-    const actor = window.Whole && Whole.me;
+    const whole = window.Whole, actor = whole && whole.me;
     if (actor && actor.stand) actor.stand.hold = null;
     state.equipped = null;
     if (window.Duet && Duet.stop) Duet.stop();
-    if (window.Whole && Whole.stop) Whole.stop();
+    if (whole && whole.stop) whole.stop();
     return result(true, 'CONSENT_REVOKED', 'Scene stopped, attached accessory cleared, and consent withdrawn.');
   };
   const participantsReady = actors => Array.isArray(actors) && actors.length >= 1 && actors.length <= 10 && actors.every(a => adult(a) && state.consent[a.id] && state.consent[a.id].explicit);
@@ -99,8 +99,8 @@
         state.bodyState = s;
         return result(true, 'BODY_STATE_SET', s === 'partial' ? 'Limited partial clothing state applied to your room character: exposed arms, lower legs, and bare feet. No nude anatomy is shown.' : 'The room character clothing baseline is being restored.');
       }
-      if (!window.Whole || typeof Whole.setBodyCoverage !== 'function') return result(false, 'RENDERER_UNAVAILABLE', 'Open the 3D whole-body view first; its clothing renderer is not ready.');
-      if (!Whole.setBodyCoverage(s)) return result(false, 'RENDER_FAILED', 'The existing clothing transition could not start. The selected state was not applied.');
+      if (!window.Whole || typeof window.Whole.setBodyCoverage !== 'function') return result(false, 'RENDERER_UNAVAILABLE', 'Open the 3D whole-body view first; its clothing renderer is not ready.');
+      if (!window.Whole.setBodyCoverage(s)) return result(false, 'RENDER_FAILED', 'The existing clothing transition could not start. The selected state was not applied.');
       state.bodyState = s;
       return result(true, 'BODY_STATE_SET', s === 'partial' ? 'Partial clothing state applied: exposed arms, lower legs, and bare feet. No genital or nude anatomy is shown.' : 'Fully clothed baseline restored through the existing clothing-change animation.');
     },
