@@ -72,3 +72,28 @@ node --test ../social/adult-agents.test.js ../social/adult-props.test.js
 ```
 
 The GitHub Actions workflow runs these checks alongside the server regression suite.
+
+## Shared-room character controls — current branch update
+
+After every selected participant accepts and the host starts the scene, each participant now receives a local control panel for their own room avatar. The controls use that phone's existing Whole.Actor instance rather than the separate page-level avatar instance.
+
+Currently wired in the shared room:
+
+- Apply the renderer's limited partial-clothing transition or restore the clothed baseline.
+- Start the existing solo dance clip when the local 3D actor reports that clip is available.
+- Attach one of the four registered 2D accessory sprites to a named skeleton point on the local room avatar.
+- Ask the owner's configured AI provider for a scene plan. The plan is displayed locally and is not automatically executed or sent to other participants.
+- Use the room's existing stop/withdraw control to stop the shared scene and clear consent.
+
+Important boundaries:
+
+- These controls operate only on the local participant's own avatar. They do not remotely control another participant's character.
+- Accessory sprites remain 2D overlays; they are not deforming 3D meshes.
+- The partial clothing state remains limited to the renderer's existing exposed arms, lower legs, and bare feet.
+- Nude anatomy and explicit sexual animation sequences remain unimplemented.
+- Partner choreography is not yet wired to the shared-room avatar instances. The existing page-level Duet renderer is separate from the room's per-avatar renderers.
+- Agent-generated plans are advisory text only. A plan does not imply that any animation or interaction was executed.
+
+## Validation status
+
+The adult-agent tests now include a room-avatar path for clothing state, accessory attachment, and solo movement. The test and Android workflows were triggered after this change, but GitHub failed both jobs before assigning a runner (runner_id: 0, zero steps). Therefore these changes have not yet been verified by CI or on a physical Android device.
