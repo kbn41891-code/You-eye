@@ -16,6 +16,20 @@ function setup() {
 }
 const actors = [{ id: 'owner', age: 30, adult: true }];
 
+function setupRoom() {
+  const window = {
+    Whole: { on: false, me: null, stop() {} },
+    AdultPropAssets: {
+      has: id => id === 'adult_wand',
+      slots: { hand_right: { joint: 'wrist.R', offset: [0, 0, 0] } },
+      assets: { adult_wand: { label: 'Wand massager' } }
+    },
+    Duet: { on: false, stop() {} }
+  };
+  vm.runInNewContext(source, { window, Date, Math, JSON, Object, Number, String, Array, Error });
+  return window.AdultAgents;
+}
+
 test('registers all six adult specialist roles and bounded tools', () => {
   const a = setup();
   assert.deepEqual(Object.keys(a.roles), ['BODY_SYSTEM_AGENT','OUTFIT_ASSET_AGENT','PROPS_INTERACTION_AGENT','ANIMATION_AGENT','AI_SCENE_AGENT','QA_RELEASE_AGENT']);
@@ -66,4 +80,25 @@ test('withdrawal stops the scene and blocks subsequent actions', () => {
   assert.equal(a.status().equipped, null);
   assert.equal(a.beginScene('scene-2', actors).code, 'CONSENT_REQUIRED');
   assert.equal(a.execute('change_intensity', { level: 1 }, { actors }).code, 'SCENE_STOPPED');
+});
+
+test('shared-room tools operate on the owner’s room avatar without requiring the page-level Whole view', () => {
+  const a = setupRoom();
+  const calls = [];
+  const roomActor = {
+    pu: { three: true },
+    stand: {},
+    has: name => name === 'dance',
+    go: name => { calls.push(name); return true; },
+    change: (target, done) => { calls.push(['change', target]); done(); return true; },
+    worn: target => { calls.push(['worn', target]); }
+  };
+  a.enable(true, actors);
+  a.consent('owner', { explicit: true, adultConfirmed: true, intensityMax: 3 });
+  a.beginScene('room-scene', actors);
+  assert.equal(a.execute('set_body_state', { state: 'partial' }, { actors, actor: roomActor }).code, 'BODY_STATE_SET');
+  assert.equal(a.execute('equip_toy', { toy_id: 'adult_wand', attachment: 'hand_right' }, { actors, actor: roomActor }).code, 'PROP_ATTACHED');
+  assert.equal(roomActor.stand.hold.k, 'adult_wand');
+  assert.equal(a.execute('start_act', { act_id: 'solo_dance', participants: ['owner'] }, { actors, actor: roomActor }).code, 'ACT_STARTED');
+  assert.deepEqual(calls.filter(x => typeof x === 'string'), ['dance']);
 });
