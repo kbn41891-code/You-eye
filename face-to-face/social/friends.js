@@ -120,7 +120,12 @@
         catch (e) { say('Agent planning failed: ' + e.message); }
       }, 'wide'));
       b.append(btn('Stop scene and withdraw my consent', () => { AA.revokeConsent(me.id); AA.enable(false); say('Scene stopped; local adult mode disabled and consent withdrawn.'); draw(); }, 'wide'));
-      b.append(el('h3', { textContent: 'Current implementation limits' }), el('p', { textContent: 'The current renderer has no verified partial/nude anatomy meshes, registered adult prop catalogue, or adult act animation library. Those actions remain blocked rather than pretending to render or animate them. Existing clothing-change animations are preserved.' }));
+      b.append(el('h3', { textContent: 'Character clothing controls' }),
+        el('p', { textContent: 'These controls use the existing 3D character and clothing-change animations. Partial means exposed arms, lower legs, and bare feet; it does not mean nude.' }),
+        btn('Apply partial clothing state', () => { const r = AA.execute('set_body_state', { state: 'partial' }, { actors: [actor()] }); say(r.detail); }, 'wide'),
+        btn('Restore fully clothed state', () => { const r = AA.execute('set_body_state', { state: 'clothed' }, { actors: [actor()] }); say(r.detail); }, 'wide'),
+        btn('Request nude state (not available)', () => { const r = AA.execute('set_body_state', { state: 'nude' }, { actors: [actor()] }); say(r.detail); }, 'wide'));
+      b.append(el('h3', { textContent: 'Current implementation limits' }), el('p', { textContent: 'Nude anatomy meshes, an approved adult prop catalogue with attachment rigs, and adult act animation sequences are not implemented. Existing clothing transitions and general-purpose movement clips remain intact.' }));
     },
     Privacy(b) {
       const p = S.me.privacy, put = async (k, v, s) => { const r = await hub.ask({ t: 'privacy', privacy: { ...p, [k]: v } }); if (ok(r)) { S.me.privacy = r.privacy; Mind.shareSong = r.privacy.music !== 'nobody'; if (k === 'music') sendSong(); } else draw(); };
