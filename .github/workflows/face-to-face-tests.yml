@@ -11,6 +11,7 @@ on:
       - "face-to-face/social/adult-props.js"
       - "face-to-face/social/adult-props.test.js"
       - "face-to-face/social/friends.js"
+      - "face-to-face/social/room.js"
       - "face-to-face/social/mksocial.py"
       - "face-to-face/page/site/body/whole.js"
       - "face-to-face/page/site/body/fig.js"
@@ -20,6 +21,9 @@ on:
       - "face-to-face/server/**"
       - "face-to-face/social/adult-agents.js"
       - "face-to-face/social/adult-agents.test.js"
+      - "face-to-face/social/adult-props.js"
+      - "face-to-face/social/adult-props.test.js"
+      - "face-to-face/social/room.js"
       - ".github/workflows/face-to-face-tests.yml"
   workflow_dispatch:
 
