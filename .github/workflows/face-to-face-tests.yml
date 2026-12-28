@@ -8,6 +8,8 @@ on:
       - "face-to-face/server/**"
       - "face-to-face/social/adult-agents.js"
       - "face-to-face/social/adult-agents.test.js"
+      - "face-to-face/social/friends.js"
+      - "face-to-face/social/mksocial.py"
       - ".github/workflows/face-to-face-tests.yml"
   pull_request:
     paths:
