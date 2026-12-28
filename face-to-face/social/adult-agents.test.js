@@ -51,6 +51,27 @@ test('requires explicit adult self-attestation, consent, and a scene start', () 
   assert.equal(a.beginScene('scene-1', actors).code, 'SCENE_READY');
 });
 
+test('requires fresh consent when switching directly to a different scene', () => {
+  const a = setup();
+  a.enable(true, actors);
+  a.consent('owner', { explicit: true, adultConfirmed: true, intensityMax: 3 });
+  assert.equal(a.beginScene('scene-1', actors).code, 'SCENE_READY');
+  assert.equal(a.beginScene('scene-2', actors).code, 'CONSENT_REQUIRED');
+  assert.equal(a.status().stopped, true);
+  assert.deepEqual(a.status().consentedParticipants, []);
+  a.consent('owner', { explicit: true, adultConfirmed: true, intensityMax: 3 });
+  assert.equal(a.beginScene('scene-2', actors).code, 'SCENE_READY');
+});
+
+test('rejects choreography participants who are not active in the current scene', () => {
+  const a = setup();
+  a.enable(true, actors);
+  a.consent('owner', { explicit: true, adultConfirmed: true, intensityMax: 3 });
+  a.consent('former-participant', { explicit: true, adultConfirmed: true, intensityMax: 3 });
+  a.beginScene('scene-1', actors);
+  assert.equal(a.execute('start_act', { act_id: 'solo_dance', participants: ['former-participant'] }, { actors }).code, 'CONSENT_REQUIRED');
+});
+
 test('blocks unsupported anatomy, props, and acts without claiming they worked', () => {
   const a = setup();
   a.enable(true, actors);
