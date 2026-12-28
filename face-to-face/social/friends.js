@@ -122,8 +122,8 @@
       b.append(btn('Stop scene and withdraw my consent', () => { AA.revokeConsent(me.id); AA.enable(false); say('Scene stopped; local adult mode disabled and consent withdrawn.'); draw(); }, 'wide'));
       b.append(el('h3', { textContent: 'Character clothing controls' }),
         el('p', { textContent: 'These controls use the existing 3D character and clothing-change animations. Partial means exposed arms, lower legs, and bare feet; it does not mean nude.' }),
-        btn('Apply partial clothing state', () => { const r = AA.execute('set_body_state', { state: 'partial' }, { actors: [actor()] }); say(r.detail); }, 'wide'),
-        btn('Restore fully clothed state', () => { const r = AA.execute('set_body_state', { state: 'clothed' }, { actors: [actor()] }); say(r.detail); }, 'wide'),
+        btn('Apply partial clothing state', async () => { if (window.Whole && !Whole.on && !(await Whole.open())) return say('The 3D body renderer could not be opened.'); const r = AA.execute('set_body_state', { state: 'partial' }, { actors: [actor()] }); say(r.detail); }, 'wide'),
+        btn('Restore fully clothed state', async () => { if (window.Whole && !Whole.on && !(await Whole.open())) return say('The 3D body renderer could not be opened.'); const r = AA.execute('set_body_state', { state: 'clothed' }, { actors: [actor()] }); say(r.detail); }, 'wide'),
         btn('Request nude state (not available)', () => { const r = AA.execute('set_body_state', { state: 'nude' }, { actors: [actor()] }); say(r.detail); }, 'wide'));
       b.append(el('h3', { textContent: 'Current implementation limits' }), el('p', { textContent: 'Shared-room participant consent, nude anatomy meshes, an approved adult prop catalogue with attachment rigs, and adult act animation sequences are not implemented. Existing clothing transitions and general-purpose movement clips remain intact.' }));
     },
