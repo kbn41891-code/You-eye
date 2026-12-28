@@ -69,6 +69,30 @@ test('blocks unsupported anatomy, props, and acts without claiming they worked',
   assert.equal(a.execute('change_intensity', { level: 2 }, { actors }).code, 'INTENSITY_SET');
 });
 
+test('starts synchronized room choreography on two consenting room actors', () => {
+  const a = setupRoom();
+  const started = [];
+  const makeActor = () => ({
+    pu: { three: true }, stand: {},
+    has: name => name === 'dance big',
+    startDanceAt: at => { started.push(at); return true; },
+    stop() { started.push('stopped'); }
+  });
+  const pair = [makeActor(), makeActor()];
+  const pairActors = [
+    { id: 'owner', age: 30, adult: true },
+    { id: 'partner', age: 28, adult: true }
+  ];
+  a.enable(true, pairActors);
+  for (const p of pairActors) a.consent(p.id, { explicit: true, adultConfirmed: true, intensityMax: 3 });
+  a.beginScene('pair-scene', pairActors);
+  const out = a.execute('start_act', { act_id: 'partner_slow_dance', participants: ['owner', 'partner'] }, { actors: pairActors, partnerActors: pair, startAt: 42.5 });
+  assert.equal(out.code, 'ACT_STARTED');
+  assert.deepEqual(started, [42.5, 42.5]);
+  assert.equal(pair[0].stand.yaw, 1.12);
+  assert.equal(pair[1].stand.yaw, -1.12);
+});
+
 test('withdrawal stops the scene and blocks subsequent actions', () => {
   const a = setup();
   a.enable(true, actors);
