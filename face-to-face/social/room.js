@@ -188,7 +188,12 @@
           const slot = $('select'); slot.setAttribute('aria-label', 'Attachment point');
           for (const [id, label] of [['hand_left', 'Left hand'], ['hand_right', 'Right hand'], ['mouth', 'Mouth'], ['genital', 'Pelvis attachment']]) { const o = $('option', '', label); o.value = id; slot.append(o); }
           const attach = $('button', '', 'Attach accessory'); attach.type = 'button'; attach.onclick = () => { const ctx = context(), actor = ownActor(); if (!actor || !actor.pu || !actor.pu.three) return this.tell('Your 3D whole-body character is not ready on this phone.'); const result = AA.execute('equip_toy', { toy_id: toy.value, attachment: slot.value }, ctx); this.tell(result.detail); }; panel.append(toy, slot, attach);
-          const note = $('p', 'dim', 'Accessories are currently 2D sprites attached to the 3D skeleton. Partner choreography and nude anatomy are not implemented.');
+          const partner = $('select'); partner.setAttribute('aria-label', 'Dance partner');
+          for (const id of m.participants.filter(id => id !== R.you)) { const person = R.av.get(id); if (!person) continue; const option = $('option', '', person.name); option.value = id; partner.append(option); }
+          const duetDance = $('button', '', 'Start synchronized slow dance'); duetDance.type = 'button'; duetDance.disabled = !partner.options.length;
+          duetDance.onclick = () => { if (!partner.value) return this.tell('Choose a consenting partner first.'); if (!R.line.send({ t: 'adult_choreo', sceneId: m.sceneId, actId: 'partner_slow_dance', participants: [R.you, partner.value], at: Date.now() - (R.skew || 0) + 1400 })) this.tell('The choreography request could not be sent.'); };
+          panel.append(partner, duetDance);
+          const note = $('p', 'dim', 'Accessories are currently 2D sprites attached to the 3D skeleton. Synchronized slow dance is available; other partner choreography and nude anatomy are not implemented.');
           panel.append(note);
           const prompt = $('textarea'); prompt.maxLength = 1200; prompt.rows = 2; prompt.placeholder = 'Ask your own AI agents to plan a scene for your character…'; prompt.setAttribute('aria-label', 'Scene planning request');
           const plan = $('button', '', 'Ask my agents to plan'); plan.type = 'button'; plan.onclick = async () => {
@@ -205,8 +210,18 @@
           panel.append(prompt, plan); R.root.append(panel);
           return;
         }
+        case 'adult_choreo': {
+          if (!R.adultScene || !R.adultScene.active || R.adultScene.id !== m.sceneId || !window.AdultAgents) return;
+          const actors = R.adultScene.participants.map(id => ({ id, age: 18, adult: true }));
+          const partnerActors = m.participants.map(id => { const avatar = R.av.get(id); return avatar && avatar.actor; });
+          const startAt = performance.now() / 1000 + ((m.at + (R.skew || 0) - Date.now()) / 1000);
+          const result = AdultAgents.execute('start_act', { act_id: m.actId, participants: m.participants }, { actors, partnerActors, startAt });
+          if (!result.ok) this.tell(result.detail || 'The synchronized movement could not start.');
+          return;
+        }
         case 'adult_stopped': {
           R.adultScene = null; if (R.adultPanel) { R.adultPanel.remove(); R.adultPanel = null; } if (R.adultStartBtn) { R.adultStartBtn.remove(); R.adultStartBtn = null; } if (R.adultStopBtn) { R.adultStopBtn.remove(); R.adultStopBtn = null; } if (window.AdultAgents) { AdultAgents.revokeConsent(); AdultAgents.enable(false); }
+          for (const avatar of R.av.values()) if (avatar.actor) { avatar.actor.stop(); avatar.actor.dancing = false; avatar.actor.danceAtTime = 0; avatar.actor.stand = null; }
           if (window.Whole) Whole.stop(); this.tell(m.reason || 'The shared adult scene stopped.'); return;
         }
         case 'leave': if (a) { this.tell(a.name + ' left.'); this.drop(R, m.id); } return;
