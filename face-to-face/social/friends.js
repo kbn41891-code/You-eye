@@ -88,6 +88,38 @@
       b.append(n, i, r, choose('How talkative', [['quiet', 'Only when spoken to'], ['friendly', 'Friendly'], ['chatty', 'Chatty']], c.mood, x => { c.mood = x; keep(); }), tick('It may start conversations', c.start, x => { c.start = x; keep(); }), tick('Join rooms I’m invited to without asking', c.auto, x => { c.auto = x; keep(); }), choose('Replies a day, at most', [50, 100, 200, 500, 1000].map(x => [x, x]), c.cap, x => { c.cap = +x; keep(); }, 'Used today: ' + Mind.used()), choose('What it may remember', [['notes', 'People and short notes'], ['names', 'Only who it has met'], ['nothing', 'Nothing']], c.keep, x => { c.keep = x; if (x === 'nothing') Mind.memory.forget(); keep(); }));
       const mem = Object.entries(Mind.memory.all); if (mem.length) b.append(el('h3', { textContent: 'What it remembers' }), el('ul', {}, ...mem.map(([id, m]) => el('li', {}, el('div', { className: 'who' }, el('b', { textContent: m.name }), el('span', { textContent: `Met ${m.times} time${m.times === 1 ? '' : 's'}. ${m.notes.join(' ')}` })), btn('Forget', () => { Mind.memory.forget(id); draw(); })))));
     },
+    'Adult Agents'(b) {
+      const AA = window.AdultAgents;
+      if (!AA) { b.append(el('p', { textContent: 'Adult agent module is not loaded. Rebuild the app package from the current branch.' })); return; }
+      const actor = () => ({ id: me.id, age: 18, adult: true });
+      const status = AA.status();
+      b.append(el('p', { textContent: 'Six specialist roles coordinate adult-only scene planning. Nothing runs automatically. Agent planning uses the AI provider configured under My AI and may incur provider charges.' }));
+      b.append(el('h3', { textContent: 'Specialist agents' }));
+      const roles = el('ul');
+      for (const r of Object.values(AA.roles)) roles.append(el('li', {}, el('b', { textContent: r.name }), el('div', { className: 'dim', textContent: r.scope })));
+      b.append(roles);
+      const adultCheck = tick('I confirm that I am 18 or older (self-attestation; not identity or age verification).', !!localStorage.getItem('adult_self_attested'), v => { if (v) localStorage.setItem('adult_self_attested', '1'); else { localStorage.removeItem('adult_self_attested'); AA.revokeConsent(me.id); AA.enable(false); draw(); } });
+      const consentCheck = tick('I explicitly consent to an adult scene with my own character. I can withdraw at any time.', !!(AA.state.consent[me.id] && AA.state.consent[me.id].explicit), () => {});
+      const cap = choose('My maximum scene intensity', [[0,'0 – Off'],[1,'1 – Low'],[2,'2'],[3,'3'],[4,'4'],[5,'5 – Highest']], 2, x => { b.dataset.intensity = x; });
+      b.append(el('h3', { textContent: 'Local adult-mode controls' }), adultCheck, consentCheck, cap);
+      b.append(btn(status.enabled ? 'Adult mode is enabled' : 'Enable adult mode and consent', () => {
+        if (!localStorage.getItem('adult_self_attested')) return say('Confirm the adult-only self-attestation first.');
+        const e = AA.enable(true, [actor()]); if (!e.ok) return say(e.detail);
+        const c = AA.consent(me.id, { explicit: true, adultConfirmed: true, intensityMax: Number(b.dataset.intensity || 2) }); if (!c.ok) return say(c.detail);
+        const q = AA.beginScene('local-' + Date.now(), [actor()]); say(q.detail); draw();
+      }, status.enabled ? 'wide' : 'go wide'));
+      b.append(el('p', { className: 'dim', textContent: status.enabled ? 'Adult mode is enabled on this device. This does not verify identity or the age of another participant.' : 'Adult mode is off. A separate consent check is required for every participant before a shared scene.' }));
+      const task = field('Scene-planning request', { rows: 3, maxLength: 1200, placeholder: 'Describe the adult scene you want the agents to plan.' });
+      b.append(task, btn('Ask the specialist agents to plan', async button => {
+        if (!AA.status().enabled || AA.state.stopped) return say('Enable adult mode and give scene consent first.');
+        if (!Mind.ready()) return say('Configure your AI provider under Friends > My AI first.');
+        button.textContent = 'Planning…';
+        try { const plan = await AA.plan(task.box.value.trim() || 'Propose a safe, consent-based adult scene plan. Identify missing assets and unsupported actions.', { participants: [actor()], sceneId: AA.state.sceneId }); const out = el('pre', { className: 'code' }); out.textContent = JSON.stringify(plan, null, 2); b.append(out); }
+        catch (e) { say('Agent planning failed: ' + e.message); }
+      }, 'wide'));
+      b.append(btn('Stop scene and withdraw my consent', () => { AA.revokeConsent(me.id); AA.enable(false); say('Scene stopped; local adult mode disabled and consent withdrawn.'); draw(); }, 'wide'));
+      b.append(el('h3', { textContent: 'Current implementation limits' }), el('p', { textContent: 'The current renderer has no verified partial/nude anatomy meshes, registered adult prop catalogue, or adult act animation library. Those actions remain blocked rather than pretending to render or animate them. Existing clothing-change animations are preserved.' }));
+    },
     Privacy(b) {
       const p = S.me.privacy, put = async (k, v, s) => { const r = await hub.ask({ t: 'privacy', privacy: { ...p, [k]: v } }); if (ok(r)) { S.me.privacy = r.privacy; Mind.shareSong = r.privacy.music !== 'nobody'; if (k === 'music') sendSong(); } else draw(); };
       b.append(choose('Who can see my avatar', [['everyone', 'Everyone'], ['room', 'Friends and people in my room'], ['friends', 'Only friends'], ['nobody', 'Nobody']], p.avatar, v => put('avatar', v)), choose('Who can see what I’m playing', [['room', 'Friends and people in my room'], ['friends', 'Only friends'], ['nobody', 'Nobody']], p.music, v => put('music', v)), choose('Whose words my AI may answer', [['everyone', 'Everyone in my room'], ['friends', 'Only friends'], ['nobody', 'Nobody']], p.talk, v => put('talk', v)), tick('People can find me by searching', p.find === 'yes', v => put('find', v ? 'yes' : 'no')));
