@@ -129,10 +129,10 @@ test('rough input is refused and nothing breaks; deleting an account removes it'
 
 test('adult shared scenes require every participant, cap intensity, and stop on withdrawal', async () => {
   const r = await room(A), a = await A.join(r.id), b = await B.join(r.id);
-  a.send({ t: 'adult_request', participants: [B.id], adultConfirmed: true, intensityMax: 4 });
+  a.send({ t: 'adult_request', participants: [B.id], adultConfirmed: true, consent: true, intensityMax: 4 });
   const pending = await a.type('adult_pending'), invite = await b.type('adult_invite');
   assert.equal(invite.sceneId, pending.sceneId);
-  b.send({ t: 'adult_answer', sceneId: invite.sceneId, yes: true, adultConfirmed: true, intensityMax: 2 });
+  b.send({ t: 'adult_answer', sceneId: invite.sceneId, yes: true, adultConfirmed: true, consent: true, intensityMax: 2 });
   const progress = await a.type('adult_progress');
   assert.equal(progress.ready.length, 2); assert.equal(progress.total, 2);
   a.send({ t: 'adult_start', sceneId: invite.sceneId });
