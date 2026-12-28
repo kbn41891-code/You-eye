@@ -97,8 +97,8 @@ export class Room extends DurableObject {
         if (this.adultScene) return no('An adult scene is already pending or active in this room.');
         if (m.adultConfirmed !== true) return no('You must explicitly self-confirm that you are 18 or older.');
         const ids = [...new Set([uid, ...(Array.isArray(m.participants) ? m.participants.slice(0, 7).map(x => text(x, 24)) : [])])];
-        if (ids.some(id => !id || !this.person(id) || this.person(id).away)) return no('Every selected participant must be present in this room.');
-        const cap = Math.round(num(m.intensityMax, 0, 5, 2)), sceneId = rid(8), host = this.person(uid);
+        const host = this.person(uid); if (ids.some(id => !id || !this.person(id) || this.person(id).away || (id !== uid && this.hidden(host, this.person(id))))) return no('Every selected participant must be present and mutually visible in this room.');
+        const cap = Math.round(num(m.intensityMax, 0, 5, 2)), sceneId = rid(8);
         this.adultScene = { id: sceneId, host: uid, participants: ids, consents: { [uid]: { adultConfirmed: true, intensityMax: cap } }, active: false, expires: Date.now() + 60000 };
         for (const id of ids) if (id !== uid) this.to(id, { t: 'adult_invite', sceneId, from: uid, hostName: host.info.name, intensityMax: cap, expires: this.adultScene.expires });
         this.to(uid, { t: 'adult_pending', sceneId, participants: ids });
