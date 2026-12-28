@@ -5,11 +5,15 @@ on:
     branches:
       - claude/hopeful-archimedes-1xkegq
     paths:
-      - "face-to-face/server/**"\n      - "face-to-face/social/adult-agents.js"\n      - "face-to-face/social/adult-agents.test.js"
+      - "face-to-face/server/**"
+      - "face-to-face/social/adult-agents.js"
+      - "face-to-face/social/adult-agents.test.js"
       - ".github/workflows/face-to-face-tests.yml"
   pull_request:
     paths:
       - "face-to-face/server/**"
+      - "face-to-face/social/adult-agents.js"
+      - "face-to-face/social/adult-agents.test.js"
       - ".github/workflows/face-to-face-tests.yml"
   workflow_dispatch:
 
@@ -34,4 +38,6 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
       - name: Run server regression tests
-        run: npm test\n      - name: Run adult agent consent and capability tests\n        run: node --test ../social/adult-agents.test.js
+        run: npm test
+      - name: Run adult agent consent and capability tests
+        run: node --test ../social/adult-agents.test.js
