@@ -1,6 +1,6 @@
 # object photos on a plain colour -> clean cut-outs. cut.py <folder> [pick.json]  -> site/act/p/*.webp and sheet.png
 import cv2,numpy as np,sys,os,json
-D=os.path.dirname(os.path.abspath(__file__))+'/';src=sys.argv[1];W=D+'../human/site/act/p/';os.makedirs(W,exist_ok=True)
+D=os.path.dirname(os.path.abspath(__file__))+'/';src=sys.argv[1];W=os.path.normpath(os.path.join(D,'..','page','site','act','p'))+os.sep;os.makedirs(W,exist_ok=True)
 pick=json.load(open(sys.argv[2])) if len(sys.argv)>2 else {}
 names=[l.split('|')[0] for l in open(D+'props.txt') if l.strip()];cells=[]
 def cut(p):
