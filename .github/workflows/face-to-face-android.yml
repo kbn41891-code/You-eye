@@ -1,0 +1,82 @@
+name: Face to face Android APK
+
+on:
+  push:
+    branches:
+      - claude/hopeful-archimedes-1xkegq
+    paths:
+      - "face-to-face/android/**"
+      - "face-to-face/page/site/**"
+      - "face-to-face/social/**"
+      - ".github/workflows/face-to-face-android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Android SDK components
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses >/dev/null
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Fetch speech runtime and D8
+        working-directory: face-to-face/android
+        run: bash get.sh
+
+      - name: Assemble app page and social modules
+        working-directory: face-to-face/android
+        run: |
+          python3 mkapp.py
+          python3 ../social/mksocial.py www
+
+      - name: Prepare signing key
+        env:
+          FACE2FACE_KEYSTORE_B64: ${{ secrets.FACE2FACE_KEYSTORE_B64 }}
+          FACE2FACE_KEY_PASSWORD: ${{ secrets.FACE2FACE_KEY_PASSWORD }}
+        run: |
+          if [ -n "$FACE2FACE_KEYSTORE_B64" ] && [ -n "$FACE2FACE_KEY_PASSWORD" ]; then
+            echo "$FACE2FACE_KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/face2face-release.jks"
+            echo "KEY_PATH=$RUNNER_TEMP/face2face-release.jks" >> "$GITHUB_ENV"
+            echo "KEY_PASS=$FACE2FACE_KEY_PASSWORD" >> "$GITHUB_ENV"
+            echo "SIGNING_MODE=existing-release-key" >> "$GITHUB_ENV"
+          else
+            keytool -genkeypair -v -keystore "$RUNNER_TEMP/face2face-debug.jks" -storepass android -keypass android -alias face2face -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Face to face Debug,O=Face to face,C=US"
+            echo "KEY_PATH=$RUNNER_TEMP/face2face-debug.jks" >> "$GITHUB_ENV"
+            echo "KEY_PASS=android" >> "$GITHUB_ENV"
+            echo "SIGNING_MODE=temporary-debug-key (uninstall old app before installing)" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build and verify APK
+        working-directory: face-to-face/android
+        env:
+          BUILD_TOOLS: ${{ env.ANDROID_HOME }}/build-tools/35.0.0
+          ANDROID_JAR: ${{ env.ANDROID_HOME }}/platforms/android-35/android.jar
+        run: |
+          KEY="$KEY_PATH" PASS="$KEY_PASS" bash build.sh "arm64-v8a armeabi-v7a" "$GITHUB_WORKSPACE/FaceToFace.apk"
+          echo "Signing mode: $SIGNING_MODE"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: FaceToFace-Android-APK
+          path: FaceToFace.apk
+          if-no-files-found: error
+          retention-days: 14
