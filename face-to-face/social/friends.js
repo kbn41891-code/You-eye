@@ -125,7 +125,19 @@
         btn('Apply partial clothing state', async () => { if (window.Whole && !Whole.on && !(await Whole.open())) return say('The 3D body renderer could not be opened.'); const r = AA.execute('set_body_state', { state: 'partial' }, { actors: [actor()] }); say(r.detail); }, 'wide'),
         btn('Restore fully clothed state', async () => { if (window.Whole && !Whole.on && !(await Whole.open())) return say('The 3D body renderer could not be opened.'); const r = AA.execute('set_body_state', { state: 'clothed' }, { actors: [actor()] }); say(r.detail); }, 'wide'),
         btn('Request nude state (not available)', () => { const r = AA.execute('set_body_state', { state: 'nude' }, { actors: [actor()] }); say(r.detail); }, 'wide'));
-      b.append(el('h3', { textContent: 'Current implementation limits' }), el('p', { textContent: 'Shared-room invitations, per-participant consent, intensity ceilings, withdrawal, and disconnect shutdown are implemented in the room protocol. Nude anatomy meshes, approved adult prop assets and attachment rigs, and adult act animation sequences are still unavailable. Existing clothing transitions and general-purpose movement clips remain intact.' }));
+      const currentIntensity = choose('Current scene intensity', [[0,'0 – Off'],[1,'1 – Low'],[2,'2'],[3,'3'],[4,'4'],[5,'5 – Highest']], 0, x => { b.dataset.currentIntensity = x; });
+      b.append(el('h3', { textContent: 'Scene intensity' }), currentIntensity, btn('Apply intensity', () => { const r = AA.execute('change_intensity', { level: Number(b.dataset.currentIntensity || 0) }, { actors: [actor()] }); say(r.detail); }, 'wide'));
+      const catalogue = window.AdultPropAssets;
+      if (catalogue) {
+        const ids = catalogue.list(), toy = choose('Accessory sprite', ids.map(id => [id, catalogue.assets[id].label]), ids[0] || '', x => { b.dataset.toy = x; });
+        const slot = choose('Attach at', [['hand_left','Left hand'],['hand_right','Right hand'],['mouth','Mouth'],['genital','Pelvis / genital attachment point']], 'hand_right', x => { b.dataset.slot = x; });
+        b.append(el('h3', { textContent: 'Adult accessory attachment' }), el('p', { className: 'dim', textContent: 'These are original 2D accessory sprites attached to named joints on the existing 3D skeleton. They are not separate deforming 3D toy meshes.' }), toy, slot,
+          btn('Attach accessory', () => { const r = AA.execute('equip_toy', { toy_id: b.dataset.toy || ids[0], attachment: b.dataset.slot || 'hand_right' }, { actors: [actor()] }); say(r.detail); }, 'wide'));
+      }
+      const soloAct = choose('Solo movement sequence', [['solo_dance','Dance'],['solo_stretch','Stretch'],['solo_yoga','Yoga'],['solo_wave','Wave']], 'solo_dance', x => { b.dataset.soloAct = x; });
+      b.append(el('h3', { textContent: 'Available solo choreography' }), soloAct,
+        btn('Start solo sequence', () => { const r = AA.execute('start_act', { act_id: b.dataset.soloAct || 'solo_dance', participants: [me.id] }, { actors: [actor()] }); say(r.detail); }, 'wide'));
+      b.append(el('h3', { textContent: 'Current implementation limits' }), el('p', { textContent: 'Shared-room invitations, individual consent, intensity ceilings, withdrawal, and disconnect shutdown are implemented. Four original accessory sprites and named skeletal attachment slots are registered. Existing non-explicit solo and partner choreography can be called where its renderer is available. Nude anatomical meshes and explicit sexual animation sequences are not yet implemented; unsupported acts remain blocked.' }));
     },
     Privacy(b) {
       const p = S.me.privacy, put = async (k, v, s) => { const r = await hub.ask({ t: 'privacy', privacy: { ...p, [k]: v } }); if (ok(r)) { S.me.privacy = r.privacy; Mind.shareSong = r.privacy.music !== 'nobody'; if (k === 'music') sendSong(); } else draw(); };
