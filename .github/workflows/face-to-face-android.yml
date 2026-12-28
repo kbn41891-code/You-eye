@@ -47,6 +47,8 @@ jobs:
           python3 mkapp.py
           python3 ../social/mksocial.py www
 
+      # No GitHub secrets are required for a first install. When release secrets are absent,
+      # generate a one-run key; this APK must be installed after uninstalling any differently signed copy.
       - name: Prepare signing key
         env:
           FACE2FACE_KEYSTORE_B64: ${{ secrets.FACE2FACE_KEYSTORE_B64 }}
@@ -71,6 +73,8 @@ jobs:
           export ANDROID_JAR="$ANDROID_HOME/platforms/android-35/android.jar"
           KEY="$KEY_PATH" PASS="$KEY_PASS" bash build.sh "arm64-v8a armeabi-v7a" "$GITHUB_WORKSPACE/FaceToFace.apk"
           echo "Signing mode: $SIGNING_MODE"
+          "$BUILD_TOOLS/apksigner" verify --verbose "$GITHUB_WORKSPACE/FaceToFace.apk"
+          "$BUILD_TOOLS/apksigner" verify --print-certs "$GITHUB_WORKSPACE/FaceToFace.apk"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
