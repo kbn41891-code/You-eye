@@ -20,6 +20,8 @@ These are six bounded specialist roles orchestrated through the AI provider the 
 - Adult mode requires explicit adult metadata on every participant; the runtime does not infer age from appearance.
 - Each participant must explicitly self-confirm that they are 18 or older and opt into the current scene.
 - Consent is scene-specific, can be withdrawn, and withdrawal stops the scene.
+- Shared rooms support host invitations, individual accept/decline, per-person intensity ceilings, host start only after all selected participants accept, and immediate shutdown on withdrawal, disconnect, or room exit.
+- The server checks that selected participants are present and mutually visible. It does not independently verify age; every participant's 18+ confirmation is self-attested.
 - The lowest participant intensity ceiling applies to the whole scene.
 - Private scene state and provider credentials stay on the owner's phone; the room server is not given scene prompts or keys.
 - This is a client-side self-attestation gate, not identity or age verification. It must not be represented as legally verified age assurance.
@@ -49,6 +51,15 @@ Registered tools:
 The existing renderer now exposes `Whole.setBodyCoverage()` through its original `Dress.Act` transition system. `clothed` restores the baseline outfit; `partial` is limited to exposed arms, lower legs, and bare feet. This is a clothing-coverage change, not nude anatomy. The renderer still has no verified nude anatomy mesh, adult toy catalogue with attachment rigs, or registered adult act animation library.
 
 Accordingly, `nude`, `equip_toy`, and `start_act` remain blocked with `ASSET_NOT_IMPLEMENTED` or `ANIMATION_NOT_IMPLEMENTED`. The implementation does not fake success or trigger unrelated existing animations. Existing acted-out clothing changes are preserved and reused for the supported coverage transitions.
+
+## Shared-room consent protocol
+
+- A participant starts a request from inside a room and selects the other participants.
+- The room server validates presence and mutual visibility, then sends a private invitation to each selected participant.
+- Each recipient must separately self-confirm 18+ and accept; declining stops the request.
+- The host can start only after every selected participant accepts. The lowest stated intensity ceiling applies.
+- Any participant can withdraw or stop; disconnect, room exit, and stale invitations fail closed.
+- Consent messages contain IDs and consent state only; scene prompts and private AI memory are not sent to the room server.
 
 ## Tests
 
