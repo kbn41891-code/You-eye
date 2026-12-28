@@ -175,10 +175,38 @@
             AA.beginScene(m.sceneId, actors);
           }
           this.tell('Shared adult scene active. Consent is required from every listed participant and can be withdrawn at any time.');
+          if (R.adultPanel) R.adultPanel.remove();
+          const panel = R.adultPanel = $('div', 'acts'), ownAvatar = () => R.av.get(R.you), ownActor = () => { const a = ownAvatar(); return a && a.actor; };
+          const context = () => ({ actors, actor: ownActor() });
+          const action = (label, run) => { const b = $('button', '', label); b.type = 'button'; b.onclick = () => { const actor = ownActor(); if (!actor || !actor.pu || !actor.pu.three) return this.tell('Your 3D whole-body character is not ready on this phone.'); const result = run(context()); this.tell(result && result.detail || 'Action could not be completed.'); }; panel.append(b); };
+          panel.append($('b', '', 'Your character controls'));
+          action('Partial clothing', ctx => AA ? AA.execute('set_body_state', { state: 'partial' }, ctx) : null);
+          action('Restore clothing', ctx => AA ? AA.execute('set_body_state', { state: 'clothed' }, ctx) : null);
+          action('Dance', ctx => AA ? AA.execute('start_act', { act_id: 'solo_dance', participants: [R.you] }, ctx) : null);
+          const toy = $('select'); toy.setAttribute('aria-label', 'Accessory');
+          for (const [id, label] of [['adult_wand', 'Wand accessory'], ['adult_bullet', 'Compact accessory'], ['adult_ring', 'Ring accessory'], ['adult_cuff', 'Cuff accessory']]) { const o = $('option', '', label); o.value = id; toy.append(o); }
+          const slot = $('select'); slot.setAttribute('aria-label', 'Attachment point');
+          for (const [id, label] of [['hand_left', 'Left hand'], ['hand_right', 'Right hand'], ['mouth', 'Mouth'], ['genital', 'Pelvis attachment']]) { const o = $('option', '', label); o.value = id; slot.append(o); }
+          const attach = $('button', '', 'Attach accessory'); attach.type = 'button'; attach.onclick = () => { const ctx = context(), actor = ownActor(); if (!actor || !actor.pu || !actor.pu.three) return this.tell('Your 3D whole-body character is not ready on this phone.'); const result = AA.execute('equip_toy', { toy_id: toy.value, attachment: slot.value }, ctx); this.tell(result.detail); }; panel.append(toy, slot, attach);
+          const note = $('p', 'dim', 'Accessories are currently 2D sprites attached to the 3D skeleton. Partner choreography and nude anatomy are not implemented.');
+          panel.append(note);
+          const prompt = $('textarea'); prompt.maxLength = 1200; prompt.rows = 2; prompt.placeholder = 'Ask your own AI agents to plan a scene for your character…'; prompt.setAttribute('aria-label', 'Scene planning request');
+          const plan = $('button', '', 'Ask my agents to plan'); plan.type = 'button'; plan.onclick = async () => {
+            if (!AA || !AA.status().enabled || AA.state.stopped) return this.tell('The shared adult scene is not active on this phone.');
+            if (!Mind || !Mind.ready()) return this.tell('Configure your AI provider under Friends > My AI first.');
+            plan.disabled = true; plan.textContent = 'Planning…';
+            try {
+              const output = await AA.plan(prompt.value.trim() || 'Plan a respectful adult-only scene using only currently supported character states, accessories, and animations. Clearly identify unsupported actions.', { participants: actors, sceneId: m.sceneId, localParticipant: R.you });
+              if (Room.now !== R || !R.alive) return;
+              const pre = $('pre', 'code'); pre.textContent = JSON.stringify(output, null, 2); R.feed.append(pre); R.feed.scrollTop = R.feed.scrollHeight;
+            } catch (e) { this.tell('Agent planning failed: ' + e.message); }
+            finally { plan.disabled = false; plan.textContent = 'Ask my agents to plan'; }
+          };
+          panel.append(prompt, plan); R.root.append(panel);
           return;
         }
         case 'adult_stopped': {
-          R.adultScene = null; if (R.adultStartBtn) { R.adultStartBtn.remove(); R.adultStartBtn = null; } if (R.adultStopBtn) { R.adultStopBtn.remove(); R.adultStopBtn = null; } if (window.AdultAgents) { AdultAgents.revokeConsent(); AdultAgents.enable(false); }
+          R.adultScene = null; if (R.adultPanel) { R.adultPanel.remove(); R.adultPanel = null; } if (R.adultStartBtn) { R.adultStartBtn.remove(); R.adultStartBtn = null; } if (R.adultStopBtn) { R.adultStopBtn.remove(); R.adultStopBtn = null; } if (window.AdultAgents) { AdultAgents.revokeConsent(); AdultAgents.enable(false); }
           if (window.Whole) Whole.stop(); this.tell(m.reason || 'The shared adult scene stopped.'); return;
         }
         case 'leave': if (a) { this.tell(a.name + ' left.'); this.drop(R, m.id); } return;
@@ -201,7 +229,7 @@
         case 'no': if (m.why) { R.asking = false; R.plan = null; } else if (m.error && !m.n) this.tell(m.error); return;
         case 'moved': this.tell('This room is open on another device.'); return this.leave(true);
         case 'out': R.ui.note(m.why || 'You’ve left the room.'); return this.leave(true);
-        case 'down': R.turn = null; R.asking = false; if (R.adultScene) { R.adultScene = null; if (R.adultStartBtn) { R.adultStartBtn.remove(); R.adultStartBtn = null; } if (R.adultStopBtn) { R.adultStopBtn.remove(); R.adultStopBtn = null; } if (window.AdultAgents) { AdultAgents.revokeConsent(); AdultAgents.enable(false); } if (window.Whole) Whole.stop(); this.tell('The room connection was lost. The adult scene stopped locally; consent must be requested again.'); } if (m.never && m.fails > 2 && !R.was) { R.ui.note('I couldn’t join that room. It may be full, closed, or not open to you.'); return this.leave(true); } if (!R.dropped && R.was) { R.dropped = true; this.tell('The connection dropped. Reconnecting…'); } return;
+        case 'down': R.turn = null; R.asking = false; if (R.adultScene) { R.adultScene = null; if (R.adultPanel) { R.adultPanel.remove(); R.adultPanel = null; } if (R.adultStartBtn) { R.adultStartBtn.remove(); R.adultStartBtn = null; } if (R.adultStopBtn) { R.adultStopBtn.remove(); R.adultStopBtn = null; } if (window.AdultAgents) { AdultAgents.revokeConsent(); AdultAgents.enable(false); } if (window.Whole) Whole.stop(); this.tell('The room connection was lost. The adult scene stopped locally; consent must be requested again.'); } if (m.never && m.fails > 2 && !R.was) { R.ui.note('I couldn’t join that room. It may be full, closed, or not open to you.'); return this.leave(true); } if (!R.dropped && R.was) { R.dropped = true; this.tell('The connection dropped. Reconnecting…'); } return;
       }
     },
     meet(p) { Mind.memory.met(p); },
