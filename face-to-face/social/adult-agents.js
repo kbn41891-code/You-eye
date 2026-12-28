@@ -92,6 +92,13 @@
       const s = String(args.state || '');
       if (!TOOLS.set_body_state.states.includes(s)) return result(false, 'INVALID_BODY_STATE', 'Unknown body state.');
       if (s === 'nude') return result(false, 'ASSET_NOT_IMPLEMENTED', 'No verified nude anatomy mesh is registered. No visual change was made.');
+      const roomActor = ctx.actor;
+      if (roomActor && roomActor.pu && roomActor.pu.three && typeof roomActor.change === 'function') {
+        const target = s === 'partial' ? { bare: 1, leg: .55, arm: .14 } : { bare: 0, leg: 1.93, arm: 1.97 };
+        if (!roomActor.change(target, () => roomActor.worn(target))) return result(false, 'RENDER_FAILED', 'The room character clothing transition could not start. The selected state was not applied.');
+        state.bodyState = s;
+        return result(true, 'BODY_STATE_SET', s === 'partial' ? 'Limited partial clothing state applied to your room character: exposed arms, lower legs, and bare feet. No nude anatomy is shown.' : 'The room character clothing baseline is being restored.');
+      }
       if (!window.Whole || typeof Whole.setBodyCoverage !== 'function') return result(false, 'RENDERER_UNAVAILABLE', 'Open the 3D whole-body view first; its clothing renderer is not ready.');
       if (!Whole.setBodyCoverage(s)) return result(false, 'RENDER_FAILED', 'The existing clothing transition could not start. The selected state was not applied.');
       state.bodyState = s;
@@ -100,9 +107,9 @@
     equip_toy(args = {}, ctx = {}) {
       if (!state.enabled || !participantsReady(ctx.actors)) return result(false, 'CONSENT_REQUIRED', 'Adult mode and current scene consent are required.');
       if (!args.toy_id || !TOOLS.equip_toy.attachments.includes(args.attachment)) return result(false, 'INVALID_PROP', 'A known toy asset and supported attachment slot are required.');
-      const catalogue = window.AdultPropAssets, whole = window.Whole, actor = whole && whole.me;
+      const catalogue = window.AdultPropAssets, whole = window.Whole, actor = ctx.actor || whole && whole.me;
       if (!catalogue || !catalogue.has(args.toy_id)) return result(false, 'ASSET_NOT_IMPLEMENTED', 'That accessory sprite is not registered.');
-      if (!whole || !whole.on || !actor || !actor.pu || !actor.pu.three) return result(false, 'RENDERER_UNAVAILABLE', 'Open the 3D whole-body renderer before attaching an accessory.');
+      if (!actor || !actor.pu || !actor.pu.three) return result(false, 'RENDERER_UNAVAILABLE', 'Open a 3D whole-body character before attaching an accessory.');
       const slot = catalogue.slots[args.attachment]; if (!slot) return result(false, 'INVALID_ATTACHMENT', 'The attachment slot is not registered.');
       actor.stand = actor.stand || { yaw: 0, ox: 0, oz: 0, hold: null };
       actor.stand.hold = { k: args.toy_id, joint: slot.joint, jointOffset: slot.offset, s: .82, top: 1 };
@@ -113,7 +120,7 @@
       if (!state.enabled || !participantsReady(ctx.actors)) return result(false, 'CONSENT_REQUIRED', 'Adult mode and current scene consent are required.');
       if (!args.act_id || !Array.isArray(args.participants) || args.participants.length < 1 || args.participants.length > 2) return result(false, 'INVALID_ACT', 'A registered act and one or two choreography participants are required.');
       if (args.participants.some(id => !state.consent[id])) return result(false, 'CONSENT_REQUIRED', 'Every choreography participant must be included in the active consent set.');
-      const whole = window.Whole, actor = whole && whole.me;
+      const whole = window.Whole, actor = ctx.actor || whole && whole.me, duet = ctx.duet || window.Duet;
       const solo = { solo_dance: 'dance', solo_stretch: 'stretch', solo_yoga: 'yoga', solo_wave: 'wave' };
       const partner = { partner_kiss: 'kiss', partner_cuddle: 'cuddle', partner_slow_dance: 'slow dance', partner_cheek_kiss: 'kiss on the cheek', partner_forehead_touch: 'foreheads together' };
       if (solo[args.act_id]) {
@@ -122,8 +129,8 @@
         return result(true, 'ACT_STARTED', 'Started the existing solo ' + args.act_id.replace('solo_', '') + ' movement clip.');
       }
       if (partner[args.act_id]) {
-        if (args.participants.length !== 2 || !window.Duet || !Duet.on || !whole || !whole.on) return result(false, 'ANIMATION_UNAVAILABLE', 'Open the existing two-character Duet view and select both consenting participants first.');
-        if (!Duet.go(partner[args.act_id])) return result(false, 'ANIMATION_FAILED', 'The existing partner choreography could not start.');
+        if (args.participants.length !== 2 || !duet || !duet.on || !whole || !whole.on) return result(false, 'ANIMATION_UNAVAILABLE', 'The existing two-character Duet view is not available in this room. Partner choreography remains unavailable here.');
+        if (!duet.go(partner[args.act_id])) return result(false, 'ANIMATION_FAILED', 'The existing partner choreography could not start.');
         return result(true, 'ACT_STARTED', 'Started existing non-explicit partner choreography: ' + args.act_id.replace('partner_', '').replaceAll('_', ' ') + '.');
       }
       return result(false, 'ANIMATION_NOT_IMPLEMENTED', 'That explicit adult act has no authored and tested animation sequence. No animation was started.');
