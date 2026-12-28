@@ -29,6 +29,6 @@
     return { len, at(t) { t = cl(t, 0, len - 1e-4); const p = P.find(p => t < p.t + p.d) || P[P.length - 1]; return p.f((t - p.t) / p.d); }, end: { wear: snap(), loose: loose.slice() } };
   };
   /** out of the picture and back: s from 0 (here) to 1 (gone) or 1 to 2 (back again) */
-  const OUT = 1.7, away = (t, len) => { const go = t < OUT, u = go ? t / OUT : (t - OUT) / OUT, k = go ? u : 1 - u, tk = cl(k / .16); return { ...Pup.idle(t), clip: 'walk', ct: t % len, sx: 1.05 * (k < .1 ? k * k * 5 : k - .05) / .95, yaw3: (go ? 1 : -1) * Math.PI / 2 * ez(tk) }; };
+  const OUT = 1.7, away = (t, len, dir = 1) => { const go = t < OUT, u = go ? t / OUT : (t - OUT) / OUT, k = go ? u : 1 - u, tk = cl(k / .16); return { ...Pup.idle(t), clip: 'walk', ct: t % len, sx: dir * 1.05 * (k < .1 ? k * k * 5 : k - .05) / .95, yaw3: dir * (go ? 1 : -1) * Math.PI / 2 * ez(tk) }; };
   window.Dress = { plan, away, OUT, Act };
 })();
