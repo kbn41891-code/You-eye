@@ -69,7 +69,8 @@
     return result(true, 'CONSENT_REVOKED', 'Scene stopped and consent withdrawn.');
   };
   const participantsReady = actors => Array.isArray(actors) && actors.length >= 1 && actors.length <= 2 && actors.every(a => adult(a) && state.consent[a.id] && state.consent[a.id].explicit);
-  const beginScene = (sceneId, actors) => {\n    if (!state.enabled || !sceneId || !participantsReady(actors)) return result(false, 'CONSENT_REQUIRED', 'Every participant must confirm adult status and consent to this scene.');\n    state.sceneId = String(sceneId).slice(0, 80); state.stopped = false; state.intensity = 0;\n    return result(true, 'SCENE_READY', 'Scene started with current participant consent.');\n  };\n  const setEnabled = (on, actors) => {
+  const beginScene = (sceneId, actors) => {
+    if (!state.enabled || !sceneId || !participantsReady(actors)) return result(false, 'CONSENT_REQUIRED', 'Every participant must confirm adult status and consent to this scene.');\n    state.sceneId = String(sceneId).slice(0, 80); state.stopped = false; state.intensity = 0;\n    return result(true, 'SCENE_READY', 'Scene started with current participant consent.');\n  };\n  const setEnabled = (on, actors) => {
     if (!on) { state.enabled = false; revokeConsent(); return result(true, 'ADULT_MODE_OFF', 'Adult scene mode is off.'); }
     if (!Array.isArray(actors) || !actors.length || actors.some(a => !adult(a))) return result(false, 'ADULT_ONLY', 'Every participant must be explicitly verified as an adult.');
     state.enabled = true;
@@ -130,7 +131,7 @@
   }
   window.AdultAgents = Object.freeze({
     version: VERSION, roles: ROLES, toolDefinitions: TOOLS, state,
-    promptFor, ask, plan, tools,
+    promptFor, ask, plan, tools, beginScene,
     enable: setEnabled, consent: grantConsent, revokeConsent,
     status: () => ({ enabled: state.enabled, bodyState: state.bodyState, intensity: state.intensity, stopped: state.stopped, consentedParticipants: Object.keys(state.consent) }),
     execute(name, args, context) {
