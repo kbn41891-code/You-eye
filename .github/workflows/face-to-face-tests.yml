@@ -10,6 +10,7 @@ on:
       - "face-to-face/social/adult-agents.test.js"
       - "face-to-face/social/friends.js"
       - "face-to-face/social/mksocial.py"
+      - "face-to-face/page/site/body/whole.js"
       - ".github/workflows/face-to-face-tests.yml"
   pull_request:
     paths:
