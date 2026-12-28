@@ -97,3 +97,23 @@ Important boundaries:
 ## Validation status
 
 The adult-agent tests now include a room-avatar path for clothing state, accessory attachment, and solo movement. The test and Android workflows were triggered after this change, but GitHub failed both jobs before assigning a runner (runner_id: 0, zero steps). Therefore these changes have not yet been verified by CI or on a physical Android device.
+
+
+## Shared-room synchronized movement update
+
+The shared-room actor path now supports a consent-checked **synchronized slow-dance** action:
+
+- The room server accepts only the registered `partner_slow_dance` action, only during an active scene, and only for two unique participants who are both in the scene's current consent set.
+- The server broadcasts one scheduled start time to the scene participants.
+- Each phone applies the same registered 3D `dance big` clip to the two selected room actors, with the actors oriented toward one another.
+- The room renderer now supports scheduled dance starts on its own `Whole.Actor` instances; this no longer depends on the separate page-level `Whole.on` view.
+- Stopping or withdrawing consent stops room-actor movement and clears the temporary facing state.
+
+This is a synchronized paired movement, not full contact choreography. The existing Duet pose engine is still page-level and has not been ported to the independent room canvases. Kissing, cuddling, hand contact, and other partner sequences remain unavailable in shared rooms.
+
+## Still not implemented
+
+- The four accessories remain 2D sprites anchored to 3D joints. No 3D accessory mesh library or verified 3D attachment renderer has replaced them.
+- The current body renderer still does not have a verified nude anatomy asset set. The `nude` body-state request is intentionally rejected.
+- No explicit animation sequences have been authored or tested.
+- GitHub Actions runs continue to be blocked before job execution when no runner is assigned. A queued retry is not a passing test or a completed APK build.
