@@ -5,7 +5,12 @@ import vm from 'node:vm';
 
 const source = await readFile(new URL('./adult-agents.js', import.meta.url), 'utf8');
 function setup() {
-  const window = { Whole: { setBodyCoverage: state => state === 'clothed' || state === 'partial' } };
+  const actor = { pu: { three: true }, stand: {}, has: () => true, go: () => true };
+  const window = {
+    Whole: { on: true, me: actor, setBodyCoverage: state => state === 'clothed' || state === 'partial', stop() {} },
+    AdultPropAssets: { has: id => id === 'adult_wand', slots: { hand_right: { joint: 'wrist.R', offset: [0,0,0] } }, assets: { adult_wand: { label: 'Wand massager' } } },
+    Duet: { on: false, go: () => true, stop() {} }
+  };
   vm.runInNewContext(source, { window, Date, Math, JSON, Object, Number, String, Array, Error });
   return window.AdultAgents;
 }
@@ -42,7 +47,9 @@ test('blocks unsupported anatomy, props, and acts without claiming they worked',
   assert.equal(a.execute('set_body_state', { state: 'clothed' }, { actors }).code, 'BODY_STATE_SET');
   assert.equal(a.status().bodyState, 'clothed');
   assert.equal(a.execute('set_body_state', { state: 'nude' }, { actors }).code, 'ASSET_NOT_IMPLEMENTED');
-  assert.equal(a.execute('equip_toy', { toy_id: 'toy-1', attachment: 'hand_right' }, { actors }).code, 'ASSET_NOT_IMPLEMENTED');
+  assert.equal(a.execute('equip_toy', { toy_id: 'adult_wand', attachment: 'hand_right' }, { actors }).code, 'PROP_ATTACHED');
+  assert.equal(a.status().equipped.id, 'adult_wand');
+  assert.equal(a.execute('start_act', { act_id: 'solo_dance', participants: ['owner'] }, { actors }).code, 'ACT_STARTED');
   assert.equal(a.execute('start_act', { act_id: 'act-1', participants: ['owner'] }, { actors }).code, 'ANIMATION_NOT_IMPLEMENTED');
   assert.equal(a.execute('change_intensity', { level: 4 }, { actors }).code, 'INTENSITY_LIMIT');
   assert.equal(a.execute('change_intensity', { level: 2 }, { actors }).code, 'INTENSITY_SET');
