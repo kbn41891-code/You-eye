@@ -124,12 +124,25 @@
       const solo = { solo_dance: 'dance', solo_stretch: 'stretch', solo_yoga: 'yoga', solo_wave: 'wave' };
       const partner = { partner_kiss: 'kiss', partner_cuddle: 'cuddle', partner_slow_dance: 'slow dance', partner_cheek_kiss: 'kiss on the cheek', partner_forehead_touch: 'foreheads together' };
       if (solo[args.act_id]) {
-        if (args.participants.length !== 1 || !whole || !whole.on || !actor || !actor.has(solo[args.act_id])) return result(false, 'ANIMATION_UNAVAILABLE', 'The selected solo movement is not available on the current 3D actor.');
-        if (!actor.go(solo[args.act_id])) return result(false, 'ANIMATION_FAILED', 'The solo movement could not be queued.');
+        if (args.participants.length !== 1 || !actor || !actor.pu || !actor.pu.three) return result(false, 'ANIMATION_UNAVAILABLE', 'A ready 3D room actor is required for this movement.');
+        if (args.act_id === 'solo_dance' && typeof actor.startDanceAt === 'function') {
+          if (!actor.startDanceAt(ctx.startAt)) return result(false, 'ANIMATION_UNAVAILABLE', 'The room actor does not have the registered dance clip.');
+        } else {
+          if (!actor.has(solo[args.act_id])) return result(false, 'ANIMATION_UNAVAILABLE', 'The selected solo movement is not available on this 3D actor.');
+          if (!actor.go(solo[args.act_id])) return result(false, 'ANIMATION_FAILED', 'The solo movement could not be queued.');
+        }
         return result(true, 'ACT_STARTED', 'Started the existing solo ' + args.act_id.replace('solo_', '') + ' movement clip.');
       }
       if (partner[args.act_id]) {
-        if (args.participants.length !== 2 || !duet || !duet.on || !whole || !whole.on) return result(false, 'ANIMATION_UNAVAILABLE', 'The existing two-character Duet view is not available in this room. Partner choreography remains unavailable here.');
+        if (args.participants.length !== 2) return result(false, 'INVALID_ACT', 'Partner choreography requires exactly two consenting participants.');
+        if (args.act_id === 'partner_slow_dance' && Array.isArray(ctx.partnerActors) && ctx.partnerActors.length === 2) {
+          const pair = ctx.partnerActors;
+          if (pair.some(a => !a || !a.pu || !a.pu.three || typeof a.startDanceAt !== 'function' || !a.has('dance big'))) return result(false, 'ANIMATION_UNAVAILABLE', 'Both room avatars must have the 3D dance clip loaded.');
+          pair.forEach((a, i) => { a.stand = { ...(a.stand || {}), yaw: i === 0 ? 1.12 : -1.12 }; });
+          if (!pair.every(a => a.startDanceAt(ctx.startAt))) { pair.forEach(a => a.stop()); return result(false, 'ANIMATION_FAILED', 'The synchronized dance could not start on both room avatars.'); }
+          return result(true, 'ACT_STARTED', 'Started synchronized slow-dance movement on both consenting room avatars.');
+        }
+        if (!duet || !duet.on || !whole || !whole.on) return result(false, 'ANIMATION_UNAVAILABLE', 'This partner movement is not connected to shared-room avatars yet.');
         if (!duet.go(partner[args.act_id])) return result(false, 'ANIMATION_FAILED', 'The existing partner choreography could not start.');
         return result(true, 'ACT_STARTED', 'Started existing non-explicit partner choreography: ' + args.act_id.replace('partner_', '').replaceAll('_', ' ') + '.');
       }
