@@ -122,6 +122,14 @@
     },
     /** Restore the existing fully clothed baseline through the original Dress animation. */
     restoreClothing() { return this.setBodyCoverage('clothed'); },
+    /** Stop queued and current character motion without closing the 3D view. */
+    stop() {
+      if (!me) return false;
+      me.moves = []; me.job = null; me.scene = null; me.cur = null;
+      me.from = me.now3(); me.at = performance.now() / 1000;
+      if (me.stand) me.stand.hold = null;
+      return true;
+    },
     rewear(of) { if (fit) fit.of = of; },
     /** a photo of someone: their outfit goes on this character. false when there isn't enough of them in the picture */
     async wear(src, of) { try { O = O || await import(at + 'outfit.mjs'); const o = await O.outfit(src); if (!o) return false; fit = o; fit.of = of; fit.id = ++n_; return true; } catch (e) { console.log('outfit', e.message); return false; } }
