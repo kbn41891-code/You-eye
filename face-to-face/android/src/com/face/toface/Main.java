@@ -42,7 +42,7 @@ public class Main extends Activity{
   @JavascriptInterface public void server(String u){if(Mind.fine(u)){server=u;vault.put("server",u);h.post(()->mixed());}}
   @JavascriptInterface public boolean songAllowed(){return songs.allowed();}
   @JavascriptInterface public void songAsk(){h.post(()->{try{startActivity(new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"));}catch(RuntimeException e){}});}
-  @JavascriptInterface public void songStart(){h.post(()->songs.start());}
+  @JavascriptInterface public void songStart(){h.post(()->{songs.start();songs.again();});}
   @JavascriptInterface public long at(){return songs.at();}
   @JavascriptInterface public void seek(long ms){h.post(()->songs.seek(ms));}
   @JavascriptInterface public void cmd(String k){h.post(()->{switch(k){case"next":key(KeyEvent.KEYCODE_MEDIA_NEXT);break;case"back":key(KeyEvent.KEYCODE_MEDIA_PREVIOUS);break;case"rew":key(KeyEvent.KEYCODE_MEDIA_REWIND);break;case"fwd":key(KeyEvent.KEYCODE_MEDIA_FAST_FORWARD);break;case"play":key(KeyEvent.KEYCODE_MEDIA_PLAY);break;case"pause":key(KeyEvent.KEYCODE_MEDIA_PAUSE);break;case"toggle":key(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE);break;case"up":vol(AudioManager.ADJUST_RAISE);break;case"down":vol(AudioManager.ADJUST_LOWER);break;}});}
