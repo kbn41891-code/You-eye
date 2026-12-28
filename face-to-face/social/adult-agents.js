@@ -82,9 +82,11 @@
       if (!state.enabled || !participantsReady(ctx.actors)) return result(false, 'CONSENT_REQUIRED', 'Adult mode and current scene consent are required.');
       const s = String(args.state || '');
       if (!TOOLS.set_body_state.states.includes(s)) return result(false, 'INVALID_BODY_STATE', 'Unknown body state.');
-      if (s === 'clothed') { state.bodyState = s; return result(true, 'BODY_STATE_SET', 'Clothed state selected.'); }
-      // Existing body renderer is explicitly documented as clothed; no partial/nude mesh is present yet.
-      return result(false, 'ASSET_NOT_IMPLEMENTED', 'The current renderer has no verified partial/nude anatomy meshes. No visual change was made.');
+      if (s === 'nude') return result(false, 'ASSET_NOT_IMPLEMENTED', 'No verified nude anatomy mesh is registered. No visual change was made.');
+      if (!window.Whole || typeof Whole.setBodyCoverage !== 'function') return result(false, 'RENDERER_UNAVAILABLE', 'Open the 3D whole-body view first; its clothing renderer is not ready.');
+      if (!Whole.setBodyCoverage(s)) return result(false, 'RENDER_FAILED', 'The existing clothing transition could not start. The selected state was not applied.');
+      state.bodyState = s;
+      return result(true, 'BODY_STATE_SET', s === 'partial' ? 'Partial clothing state applied: exposed arms, lower legs, and bare feet. No genital or nude anatomy is shown.' : 'Fully clothed baseline restored through the existing clothing-change animation.');
     },
     equip_toy(args = {}, ctx = {}) {
       if (!state.enabled || !participantsReady(ctx.actors)) return result(false, 'CONSENT_REQUIRED', 'Adult mode and current scene consent are required.');
