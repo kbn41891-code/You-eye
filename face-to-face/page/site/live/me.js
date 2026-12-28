@@ -16,7 +16,7 @@
     // jobs with things in the hands: acted out step by step
     if (!out && window.Whole && Whole.on && Whole.say && Whole.say(text)) return no;
     if (!out && window.Duet && Whole.on && Duet.go(text)) return no;
-    if (!out && window.Work && X.bodies() && !Work.bad(text) && !can().has(text.toLowerCase().trim())) { const all = list(text), known = all.every(find), q0 = Work.quick(text), q = q0 && Whole.rec && all.every(t => Whole.rec(t)) && !q0.some(s => s.p || s.q || s.on) ? null : q0; if (q || !known) { Whole.perform(text).then(n => { if (!n) { let bad = []; for (const t of all) { const k = find(t); k ? X.mark(k) : bad.push(t); } if (bad.length) X.note(sorry(bad)); } }); return no; } } for (const t of list(text)) { const k = find(t); if (!k) { no.push(t); continue; } if (out) out(k); else X.mark(k); } return no; };
+    if (!out && window.Work && X.bodies() && !Work.bad(text) && !can().has(text.toLowerCase().trim())) { const all = list(text), known = all.every(find), q0 = Work.quick(text), q = q0 && Whole.rec && all.every(t => Whole.rec(t)) && (!q0.some(s => s.p || s.q || s.on) || all.every(t => Fig.moves.clips[t.toLowerCase()])) ? null : q0; if (q || !known) { Whole.perform(text).then(n => { if (!n) { let bad = []; for (const t of all) { const k = find(t); k ? X.mark(k) : bad.push(t); } if (bad.length) X.note(sorry(bad)); } }); return no; } } for (const t of list(text)) { const k = find(t); if (!k) { no.push(t); continue; } if (out) out(k); else X.mark(k); } return no; };
   const sorry = no => 'I can’t do “' + no[0].slice(0, 40) + '” yet. ' + (X.bodies() ? 'Try dance, wave, spin, bow, clap or jump.' : 'I only have my face and shoulders so far. Try nod, wink, grin, laugh, sway or look around.');
 
   // ---- being them, live
