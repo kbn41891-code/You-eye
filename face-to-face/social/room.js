@@ -93,7 +93,7 @@
         if (!age.checked || !consent.checked) return this.tell('Confirm adult status and your own consent first.');
         const participants = picks.filter(x => x.checked).map(x => x.value);
         if (participants.length > 9) return this.tell('A shared adult scene can include at most ten people, including you.');
-        if (!R.line.send({ t: 'adult_request', participants, adultConfirmed: true, intensityMax: Number(cap.value) })) return this.tell('Could not send the request. Check the room connection.');
+        if (!R.line.send({ t: 'adult_request', participants, adultConfirmed: true, consent: true, intensityMax: Number(cap.value) })) return this.tell('Could not send the request. Check the room connection.');
         card.remove(); this.adultStopButton(R, 'Cancel adult-scene request'); this.tell('Adult-scene consent requests sent. No scene is active yet.');
       };
       cancel.onclick = () => card.remove(); card.append(ageLabel, consentLabel, level, send, cancel); R.root.append(card);
@@ -112,7 +112,7 @@
       const consent = $('input'); consent.type = 'checkbox'; const consentLabel = $('label'); consentLabel.append(consent, document.createTextNode(' I explicitly consent to this scene.'));
       const cap = $('select'); for (let n = 0; n <= 5; n++) { const o = $('option', '', String(n)); o.value = String(n); cap.append(o); } cap.value = '2';
       const level = $('label'); level.append(document.createTextNode('My maximum intensity: '), cap);
-      const answer = yes => { if (yes && (!age.checked || !consent.checked)) return this.tell('To accept, confirm adult status and scene consent.'); R.line.send({ t: 'adult_answer', sceneId: m.sceneId, yes, adultConfirmed: !!(yes && age.checked), intensityMax: Number(cap.value) }); card.remove(); if (yes) this.adultStopButton(R); };
+      const answer = yes => { if (yes && (!age.checked || !consent.checked)) return this.tell('To accept, confirm adult status and scene consent.'); R.line.send({ t: 'adult_answer', sceneId: m.sceneId, yes, adultConfirmed: !!(yes && age.checked), consent: !!(yes && consent.checked), intensityMax: Number(cap.value) }); card.remove(); if (yes) this.adultStopButton(R); };
       const yes = $('button', '', 'Accept'), no = $('button', '', 'Decline'); yes.type = no.type = 'button'; yes.onclick = () => answer(true); no.onclick = () => answer(false);
       card.append(ageLabel, consentLabel, level, yes, no); R.root.append(card);
     },
