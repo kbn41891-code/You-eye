@@ -63,8 +63,7 @@
     return result(true, 'CONSENT_GRANTED', 'Consent applies only to this scene and can be withdrawn at any time.');
   };
   const revokeConsent = participantId => {
-    if (participantId) delete state.consent[participantId];
-    else state.consent = Object.create(null);
+    state.consent = Object.create(null); // one withdrawal invalidates every consent in this scene
     state.stopped = true;
     state.sceneId = null;
     state.intensity = 0;
