@@ -86,7 +86,7 @@
     sit: (t, k, s) => { const d = ez(k * 3); return [{ ...S({ drop: .4 * d, wide: .06, neck: .98, l: undefined }, [-.42, mix(1.4, 1.22, d)], [.42, mix(1.4, 1.22, d)]), seat: d * .97 }, [GR(s.p || 'chair', 0, { back: 1 })]]; },
     sleep: t => [S({ head: 13, lean: 3 + W(t, .15) * 2 }, [.22, -.12, 165], [.34, -.2, 170]), []],
     comb: (t, k, s) => { const v = W(t, .7), d = s.p === 'hairdryer'; return [S({ head: -6 }, null, [.55 + (d ? 0 : v * .06), -.72 + v * (d ? .1 : .28), 160]), [H(s.p || 'comb', 1, d ? 0 : -40, { top: 1 })]]; },
-    ironing: (t, k, s) => { const v = W(t, .45); return [S({ lean: v * 4, neck: .88 }, [-.6, 1.05], [.12 + v * .4, .96]), [GR('table', 0, { fr: 1 }), { k: 'cloth', at: [0, 1.06], s: 2, fr: 1 }, H('iron', 1, 0, { top: 1 })]]; },
+    ironing: (t, k, s) => { const v = W(t, .45); return [S({ lean: v * 4, neck: .88 }, [-.6, 1.05], [.12 + v * .4, .96]), [GR('table', 0, { fr: 1 }), { k: 'baby_blanket', at: [0, 1.06], fr: 1 }, H('iron', 1, 0, { top: 1 })]]; },
     look: (t, k, s) => { const p = s.p || 'magnifier', st = meta(p)[3] === 's'; return st ? [S(crouch(.25, { lean: -8, neck: .92 }), null, [-.3, .1]), [GR(p, -.95)]] : [S({ lean: W(t, .25) * 6, ...crouch(.25) }, [-.6, 1.1], [.16, -.36, 160]), [H(p, 1, -14, { top: 1 })]]; },
     light: (t, k, s) => [S({ lean: W(t, .25) * 6 }, null, [.55 + W(t, .25) * .25, .5]), [H(s.p || 'flashlight', 1, -80)]],
     umbrella: (t, k, s) => [S(stroll(t), null, [.32, .3, 165]), [H(s.p || 'umbrella', 1, 6 + W(t, .9) * 3, { back: 1, s: 1.15 })]],

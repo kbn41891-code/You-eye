@@ -35,7 +35,7 @@ To look at the page: `cd page/site && python3 -m http.server`, then open the add
 ## Loose ends
 
 - The installed app is version 2.1 (code 4). The page source is ahead of it: bare feet, acted-out clothing changes, two people, photographed outfits and object pictures have never been built into an app or tried on a phone. The next build should be 2.2, code 5.
-- 43 of about 124 object pictures are in. The others show as labelled boxes.
+- All 124 object pictures are in. Glass, bottle, ice cream, fire and plywood are waiting for better ones.
 - Some helper scripts (`page/body-tools/pick.py`, `mkset.py`, `prep.py`, `page/snap-tools/join3.py`, `home/mkhome.py`) contain folder paths from the machine they were written on. Change those before running them.
 - Shared rooms still use older movements for two people.
 - Hair on a turned head is a simple shape and may not match the photo. A tall and a short person bend a lot to reach each other.
