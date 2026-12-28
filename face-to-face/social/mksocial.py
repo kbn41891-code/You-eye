@@ -1,7 +1,7 @@
 # adds friends, rooms and the owner's own AI to an app page folder made by mkapp.py:  mksocial.py <page folder>
 import sys,os,shutil
 W=sys.argv[1];D=os.path.dirname(os.path.abspath(__file__))+'/'
-for f in('minds.js','adult-agents.js','net.js','room.js','friends.js','social.css'):shutil.copy(D+f,W+'/'+f)
+for f in('minds.js','adult-props.js','adult-agents.js','net.js','room.js','friends.js','social.css'):shutil.copy(D+f,W+'/'+f)
 os.makedirs(W+'/place',exist_ok=True)
 for f in os.listdir(D+'place') if os.path.isdir(D+'place') else []:shutil.copy(D+'place/'+f,W+'/place/'+f)
 open(W+'/config.js','w').write('// The Friends server this app uses. Leave empty to let each person type it in.\nwindow.SERVER=%r;\n'%os.environ.get('SERVER',''))
@@ -11,7 +11,7 @@ def ed(p,*rs):
     assert s.count(a)==1,(p,s.count(a),a[:100]);s=s.replace(a,b)
   open(W+'/'+p,'w').write(s)
 ed('index.html',
- ('<script src="app.js"></script>','<link rel="stylesheet" href="social.css"><script src="config.js"></script><script src="app.js"></script><script src="minds.js"></script><script src="adult-agents.js"></script><script src="net.js"></script><script src="room.js"></script><script src="friends.js"></script>'),
+ ('<script src="app.js"></script>','<link rel="stylesheet" href="social.css"><script src="config.js"></script><script src="app.js"></script><script src="minds.js"></script><script src="adult-props.js"></script><script src="adult-agents.js"></script><script src="net.js"></script><script src="room.js"></script><script src="friends.js"></script>'),
  ('text=text.trim();if(!text||busy)return;',"text=text.trim();if(text&&window.Room&&Room.now){say.value='';heard=prefix='';spoke=false;const k=APP.cmd(text);if(k&&k[0]!='ask')APP.press(k.join(' '));else Room.speak(text);return}if(!text||busy)return;"),
  ('\nif(window.TEST)window.T_={',"""
 Object.assign(APPX,{tracks:trackOf,muted:()=>!voice,hush:()=>hushMe(),rest(on){if(on){hushMe();alive=false;if(bv&&bod)bv.pause()}else{alive=!!form;if(bv&&bod)bv.resume()}},
