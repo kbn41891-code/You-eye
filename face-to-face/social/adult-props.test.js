@@ -9,7 +9,7 @@ test('registers four original accessory sprites and four named attachment slots'
   const drawn = [];
   const window = { Work: { draw(id, svg, size) { drawn.push({ id, svg, size }); return true; } } };
   const document = { readyState: 'complete', addEventListener() {} };
-  vm.runInNewContext(source, { window, document, Object });
+  vm.runInNewContext(source, { window, document, Work: window.Work, Object });
   assert.deepEqual(drawn.map(x => x.id).sort(), ['adult_bullet','adult_cuff','adult_ring','adult_wand']);
   assert.ok(drawn.every(x => x.svg.startsWith('<svg') && x.svg.endsWith('</svg>') && x.svg.length < 6000));
   assert.deepEqual(Object.keys(window.AdultPropAssets.slots).sort(), ['genital','hand_left','hand_right','mouth']);
