@@ -1,1 +1,1 @@
-#pup{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .45s}body.pup #pup{opacity:1}body.pup #c{opacity:0!important}.puphead{position:fixed;left:-900px;top:0;pointer-events:none}
+#pup{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .45s}body.pup #pup{opacity:1;pointer-events:auto}body.pup #c{opacity:0!important}.puphead{position:fixed;left:-900px;top:0;pointer-events:none}

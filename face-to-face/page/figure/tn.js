@@ -1,0 +1,3 @@
+// how flat and how grounded the feet are
+global.window=global;global.document={currentScript:{src:'http://x/'}};const fs=require('fs');global.fetch=async u=>({arrayBuffer:async()=>{const b=fs.readFileSync(__dirname+'/site/'+String(u).split('/').pop());return b.buffer.slice(b.byteOffset,b.byteOffset+b.length)}});require('./site/fig.js');
+(async()=>{await Fig.load();const m=Fig.moves,Q=Fig.Q,ix=n=>m.bones.indexOf(n);for(const k of process.argv.slice(2)){const C=m.clips[k],o=[];for(const f of [.1,.3,.5,.7,.9]){const i=Math.floor(f*C.n);for(const s of 'LR'){const a=(i*m.n+ix('ft'+s))*4,q=[0,1,2,3].map(j=>C.q[a+j]/32767),u=Q.rot(q,[0,1,0]),z=Q.rot(q,[0,0,1]);o.push(`${s}up${u[1].toFixed(2)} fwdy${z[1].toFixed(2)}`)}}console.log(k,'|',o.join(' '))}})()

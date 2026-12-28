@@ -6,7 +6,7 @@
   const can = () => { const n = new Set(Object.keys(X.ACT)); if (X.bodies()) for (const v of Object.values(X.MOVE)) n.add(v[0]); return n; };
   const find = raw => {
     const s = raw.toLowerCase().replace(/[^\p{L}\p{N} '-]/gu, ' ').replace(/\s+/g, ' ').trim().replace(/^(please |now |you |i |and |then |quickly |slowly |happily )+/, ''), n = can(); if (!s) return null;
-    if (n.has(s)) return s; if (X.bodies()) { for (const v of Object.values(X.MOVE)) if (v[1].test(s) && !/roll|head/.test(s)) return v[0]; }
+    if (n.has(s)) return s; if (X.bodies()) { const r = Whole.rec && Whole.rec(s); if (r) return r; for (const v of Object.values(X.MOVE)) if (v[1].test(s) && !/roll|head/.test(s)) return v[0]; }
     const stem = w => w.replace(/(ing|es|s|e)$/, ''), words = s.split(' ').map(stem); let best = null; for (const k of n) { const q = k.split(' ').map(stem); if (q.every(w => words.includes(w)) && (!best || q.length > best.split(' ').length)) best = k; } if (best) return best;
     for (const [r, k] of SAME) if (r.test(s) && (n.has(k) || (X.bodies() && /body|close/.test(k)))) return k; const f = Object.keys(X.FEEL).find(k => new RegExp('\\b' + k.slice(0, 5)).test(s)); return f ? f + ' 1' : null;
   };
@@ -14,7 +14,7 @@
   const list = text => text.split(/,|;|\.|\bthen\b|\band\b|&/i).map(t => t.trim()).filter(Boolean).slice(0, 8);
   const run = (text, out) => { const no = []; if (/^\s*(stop|enough|that'?s enough|quit it)\W*$/i.test(text) && window.Whole && Whole.me && Whole.me.job) { Whole.stop(); return no; }
     // jobs with things in the hands: acted out step by step
-    if (!out && window.Work && X.bodies() && !Work.bad(text) && !can().has(text.toLowerCase().trim())) { const all = list(text), known = all.every(find), q = Work.quick(text); if (q || !known) { Whole.perform(text).then(n => { if (!n) { let bad = []; for (const t of all) { const k = find(t); k ? X.mark(k) : bad.push(t); } if (bad.length) X.note(sorry(bad)); } }); return no; } } for (const t of list(text)) { const k = find(t); if (!k) { no.push(t); continue; } if (out) out(k); else X.mark(k); } return no; };
+    if (!out && window.Work && X.bodies() && !Work.bad(text) && !can().has(text.toLowerCase().trim())) { const all = list(text), known = all.every(find), q0 = Work.quick(text), q = q0 && Whole.rec && all.every(t => Whole.rec(t)) && !q0.some(s => s.p || s.q || s.on) ? null : q0; if (q || !known) { Whole.perform(text).then(n => { if (!n) { let bad = []; for (const t of all) { const k = find(t); k ? X.mark(k) : bad.push(t); } if (bad.length) X.note(sorry(bad)); } }); return no; } } for (const t of list(text)) { const k = find(t); if (!k) { no.push(t); continue; } if (out) out(k); else X.mark(k); } return no; };
   const sorry = no => 'I can’t do “' + no[0].slice(0, 40) + '” yet. ' + (X.bodies() ? 'Try dance, wave, spin, bow, clap or jump.' : 'I only have my face and shoulders so far. Try nod, wink, grin, laugh, sway or look around.');
 
   // ---- being them, live

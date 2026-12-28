@@ -28,3 +28,4 @@
 #room[data-place=beach]{--pl:url(place/beach.jpg);--fb:linear-gradient(#d98a5a,#5f86a0 48%,#b0895c)}
 #room[data-place=rooftop]{--pl:url(place/rooftop.jpg);--fb:linear-gradient(#2a3560,#b0688a 50%,#2a2028)}
 #room .askme{position:absolute;left:12px;right:12px;bottom:calc(150px + env(safe-area-inset-bottom));z-index:60;background:#171d33;color:#fff4ea;border:1px solid #8a86a0;border-radius:20px;padding:14px;display:flex;flex-wrap:wrap;gap:8px}#room .askme p{flex:1 1 100%;margin:0 0 4px;font-size:18px}#room .askme button{flex:1 1 auto;min-height:48px;border-radius:24px;padding:0 16px;font:inherit;background:#262d4b;color:#fff4ea;border:1px solid #8a86a0}#room .askme button:nth-of-type(1){background:#ffdcc8;color:#141a2c;border:0;font-weight:600}#room .av{transition:left .45s ease}#room .speak .mode{flex:none}#room .speak .mode[aria-pressed=true]{background:#ffdcc8;color:#141a2c}
+#room .av.upper .tag{bottom:44px}

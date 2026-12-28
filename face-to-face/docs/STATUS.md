@@ -45,3 +45,16 @@ Two physical Android phones were not available here. Before relying on it, do th
 3. Open a room, invite the other, and listen to the avatars greet each other.
 4. Turn one phone to flight mode for a minute, then back. It should return to its place.
 5. Play a song together, then leave. Each phone's own music carries on.
+
+## 2.1: whole body in 3D, House, acting
+
+- The body is a real 3D figure: 79 bones with fingers, adult shapes only, always clothed. If the graphics can't start, it falls back to the older flat body. It is never shown unclothed.
+- 98 recorded human movements, seen from any side: swipe across the character to turn them, double tap to face front.
+- Clothes from a photo wrap round the body. The face is the live portrait from the front; when turned, a modelled head wears the same picture.
+- The character puts a hand on Back, Play and Skip. `android/pr.js` checks where the hand lands.
+- Jobs are acted out step by step, 81 ways, alone or with another person's character after its owner agrees.
+- The house builder runs inside the app, with the character as the worker.
+
+Known limits: tools and objects are labelled cartons until their pictures are made; small gaps can show at ankles and hems; hair seen from behind is simplified; `android/st.js` tests the older filmed body and no longer applies. Not tried on a real phone: Bluetooth call sound, YouTube Music timing, the camera, the Claude app hand-off.
+
+Credits: body shapes from MakeHuman (CC0); movement recordings from the CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu (created with funding from NSF EIA-0196217).
