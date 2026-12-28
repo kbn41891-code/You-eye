@@ -10,7 +10,9 @@ def cut(p):
   # keep the pieces that matter
   n,l,st,_=cv2.connectedComponentsWithStats((a>.4).astype(np.uint8));big=st[1:,4].max() if n>1 else 1;keep=np.isin(l,[i for i in range(1,n) if st[i,4]>big*.02]);mid=l[int(h*.12):int(h*.88),int(w*.36):int(w*.64)];core={i for i in np.unique(mid) if i and (mid==i).sum()>60};keep&=np.isin(l,list(core)) if core else True
   a*=cv2.dilate(keep.astype(np.uint8),np.ones((5,5)))
-  if '/pencil_' in p:a[:,:int(w*.42)]=0;a[:,int(w*.58):]=0
+  if '/pencil_' in p: # only the warm-coloured pencil itself, plus the lead at its point; not its teal shadow
+    a[:,:int(w*.42)]=0;a[:,int(w*.58):]=0;q=((im[...,2]>im[...,0]+25)&(a>.4)).astype(np.uint8);k0=cv2.connectedComponentsWithStats(q);q=(k0[1]==1+np.argmax(k0[2][1:,4])).astype(np.uint8)
+    q=cv2.morphologyEx(q,cv2.MORPH_CLOSE,np.ones((9,9),np.uint8));q=cv2.dilate(q,np.ones((13,1),np.uint8));a*=cv2.GaussianBlur(q.astype(np.float32),(3,3),0)
   # take the backdrop's colour back out of the soft edge and any glow on the object
   A=np.maximum(a,.05)[...,None];c=np.clip((im-bg*(1-A))/A,0,255);g=np.argmax(bg)
   if g==1:c[...,1]=np.minimum(c[...,1],np.maximum(c[...,0],c[...,2])*1.02+4)

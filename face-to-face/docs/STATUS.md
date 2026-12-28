@@ -64,6 +64,6 @@ Credits: body shapes from MakeHuman (CC0); movement recordings from the CMU Grap
 - Bare feet with every toe, shorts, sleeveless; close-ups by asking ("show your feet", "show your back", "zoom out"); drag up or down to tilt.
 - Nothing just appears: shoes, sleeves and trouser legs are changed by hand; tools are fetched, carried in and taken away; a new look or a new person walks off and back in. The close-up companion view does not do this yet.
 - Characters stay clothed. Private parts are not modelled.
-- 30 photographed outfits on the 3D body. All 124 objects have pictures.
+- 30 photographed outfits on the 3D body. Object pictures are still being made; missing ones show as labelled boxes.
 - Two people on the page ("invite a friend"): they share one floor and scale, hands really meet, and things are handed over. Giving, catch, cheers, carrying furniture together, jobs where one fetches each tool for the other, trading shoes and clothes, rolling each other's sleeves, handshake, high five, hug, cuddle, kiss, foreheads together, arm around, hand on cheek, kissing a hand, slow dance.
 - Tops and trousers are traded off screen; shoes on screen. Rooms in the app still use the older pair movements. Nothing sexual, always clothed.
