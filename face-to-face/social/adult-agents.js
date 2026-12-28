@@ -67,7 +67,13 @@
     else state.consent = Object.create(null);
     state.stopped = true;
     state.sceneId = null;
-    return result(true, 'CONSENT_REVOKED', 'Scene stopped and consent withdrawn.');
+    state.intensity = 0;
+    const actor = window.Whole && Whole.me;
+    if (actor && actor.stand) actor.stand.hold = null;
+    state.equipped = null;
+    if (window.Duet && Duet.stop) Duet.stop();
+    if (window.Whole && Whole.stop) Whole.stop();
+    return result(true, 'CONSENT_REVOKED', 'Scene stopped, attached accessory cleared, and consent withdrawn.');
   };
   const participantsReady = actors => Array.isArray(actors) && actors.length >= 1 && actors.length <= 2 && actors.every(a => adult(a) && state.consent[a.id] && state.consent[a.id].explicit);
   const beginScene = (sceneId, actors) => {
@@ -77,7 +83,7 @@
   };
   const setEnabled = (on, actors) => {
     if (!on) { state.enabled = false; revokeConsent(); return result(true, 'ADULT_MODE_OFF', 'Adult scene mode is off.'); }
-    if (!Array.isArray(actors) || !actors.length || actors.some(a => !adult(a))) return result(false, 'ADULT_ONLY', 'Every participant must be explicitly verified as an adult.');
+    if (!Array.isArray(actors) || !actors.length || actors.some(a => !adult(a))) return result(false, 'ADULT_ONLY', 'Every participant must explicitly self-confirm that they are 18 or older.');
     state.enabled = true;
     return result(true, 'ADULT_MODE_READY', 'Adult mode enabled. Scene-specific consent is still required.');
   };
@@ -131,7 +137,7 @@
       state.intensity = n;
       return result(true, 'INTENSITY_SET', 'Intensity updated within all participant limits.');
     },
-    stop_scene() { state.stopped = true; state.sceneId = null; state.intensity = 0; const actor = window.Whole && Whole.me; if (actor && actor.stand) actor.stand.hold = null; state.equipped = null; if (window.Duet && Duet.stop) Duet.stop(); if (window.Whole) Whole.stop(); return result(true, 'SCENE_STOPPED', 'Scene stopped and attached accessory cleared.'); }
+    stop_scene() { revokeConsent(); return result(true, 'SCENE_STOPPED', 'Scene stopped and attached accessory cleared.'); }
   };
   const promptFor = role => {
     const r = ROLES[role];
