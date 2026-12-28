@@ -63,7 +63,7 @@
   const Room = window.Room = {
     open(id, ui) {
       const R = this.now = { id, ui, av: new Map(), log: [], queue: [], song: null, left: false, turnAsked: 0 }; const root = R.root = $('section'); root.id = 'room'; root.setAttribute('aria-label', 'Shared room');
-      const top = $('header'), title = $('b', '', 'Joining…'), out = $('button', '', 'Leave'), more = $('button', '', 'Invite'); out.type = more.type = 'button'; out.onclick = () => this.leave(); more.onclick = () => ui.invite(id); top.append(title, more, out);
+      const top = $('header'), title = $('b', '', 'Joining…'), out = $('button', '', 'Leave'), more = $('button', '', 'Invite'), adult = $('button', '', 'Adult scene'); out.type = more.type = adult.type = 'button'; out.onclick = () => this.leave(); more.onclick = () => ui.invite(id); adult.onclick = () => this.requestAdultScene(); top.append(title, more, adult, out);
       const stage = R.stage = $('div', 'stage'), feed = R.feed = $('div', 'feed'); feed.setAttribute('role', 'log'); const now = R.nowEl = $('div', 'now'); now.hidden = true;
       const form = $('form', 'speak'), box = $('input'), send = $('button', '', 'Say'); box.placeholder = 'Say something to the room'; box.setAttribute('aria-label', 'Say something to the room'); box.maxLength = 400; const mode = $('button', 'mode', 'Act'); mode.type = 'button'; mode.setAttribute('aria-pressed', false); mode.onclick = () => { const on = mode.getAttribute('aria-pressed') !== 'true'; mode.setAttribute('aria-pressed', on); send.textContent = on ? 'Do' : 'Say'; box.placeholder = on ? 'Act out anything, or “high five” and a name' : 'Say something to the room'; box.focus(); }; form.append(mode, box, send); form.onsubmit = e => { e.preventDefault(); const t = box.value.trim(); if (!t) return; if (mode.getAttribute('aria-pressed') === 'true' || /^\*.+\*$/.test(t)) { box.value = ''; this.doIt(t.replace(/^\*|\*$/g, '')); return; } if (this.speak(t)) box.value = ''; };
       const acts = $('div', 'acts'); for (const [t, f] of [['Dance', () => this.toggleDance()], ['Everyone dance', () => R.line.send({ t: 'together', act: 'dance' })], ['Wave', () => this.act('wave')], ['Clap', () => this.act('clap')], ['Laugh', () => this.act('laugh')], ['Queue a song', () => ui.queue()], ['Pause my AI', b => { R.hush = !R.hush; b.textContent = R.hush ? 'Resume my AI' : 'Pause my AI'; b.setAttribute('aria-pressed', R.hush); if (R.hush) R.line.send({ t: 'done' }); }]]) { const b = $('button', '', t); b.type = 'button'; b.onclick = () => f(b); acts.append(b); } if (window.Live) { const b = R.airb = $('button', 'me', 'Be me'); b.type = 'button'; b.onclick = () => R.me ? air.off() : air.on(); acts.prepend(b); }
@@ -76,6 +76,38 @@
     },
     leave(quiet) { const R = this.now; if (!R) return; air.off(); if (!quiet) R.line.send({ t: 'leave' }); R.alive = false; clearInterval(R.think); clearTimeout(R.tt); if (window.Kit) Kit.stop(); this.remember(R); R.line.close(); Net.lines.delete(R.line); for (const a of R.av.values()) a.free(); R.root.remove(); this.now = null; document.body.classList.remove('inroom'); if (window.APPX && APPX.rest) APPX.rest(false); R.ui.left(); },
     you() { const R = this.now; return R && R.av.get(R.you); },
+    requestAdultScene() {
+      const R = this.now; if (!R || !R.line) return;
+      if (R.adultScene) return this.tell('An adult-scene request is already pending or active.');
+      const peers = [...R.av.values()].filter(a => a.id !== R.you && !a.p.away);
+      const card = $('div', 'askme'), title = $('b', '', 'Request an adult-only shared scene');
+      card.append(title, $('p', '', 'Select only people who should participate. Each person must separately confirm they are 18 or older and consent. This is self-attestation, not identity verification.'));
+      const picks = [];
+      for (const a of peers) { const i = $('input'); i.type = 'checkbox'; i.value = a.id; const l = $('label'); l.append(i, document.createTextNode(' ' + a.name)); card.append(l); picks.push(i); }
+      const age = $('input'); age.type = 'checkbox'; const ageLabel = $('label'); ageLabel.append(age, document.createTextNode(' I confirm that I am 18 or older.'));
+      const consent = $('input'); consent.type = 'checkbox'; const consentLabel = $('label'); consentLabel.append(consent, document.createTextNode(' I consent to this scene and understand I can withdraw at any time.'));
+      const cap = $('select'); for (let n = 0; n <= 5; n++) { const o = $('option', '', String(n)); o.value = String(n); cap.append(o); } cap.value = '2';
+      const level = $('label'); level.append(document.createTextNode('My maximum intensity: '), cap);
+      const send = $('button', '', 'Send consent requests'), cancel = $('button', '', 'Cancel'); send.type = cancel.type = 'button';
+      send.onclick = () => {
+        if (!age.checked || !consent.checked) return this.tell('Confirm adult status and your own consent first.');
+        const participants = picks.filter(x => x.checked).map(x => x.value);
+        if (!R.line.send({ t: 'adult_request', participants, adultConfirmed: true, intensityMax: Number(cap.value) })) return this.tell('Could not send the request. Check the room connection.');
+        card.remove(); this.tell('Adult-scene consent requests sent. No scene is active yet.');
+      };
+      cancel.onclick = () => card.remove(); card.append(ageLabel, consentLabel, level, send, cancel); R.root.append(card);
+    },
+    answerAdultInvite(m) {
+      const R = this.now; if (!R || !R.line) return;
+      const card = $('div', 'askme'); card.append($('b', '', m.hostName + ' invited you to an adult-only scene.'), $('p', '', 'You must be an adult and choose freely. Accepting is optional. This self-attestation is not identity verification.'));
+      const age = $('input'); age.type = 'checkbox'; const ageLabel = $('label'); ageLabel.append(age, document.createTextNode(' I confirm that I am 18 or older.'));
+      const consent = $('input'); consent.type = 'checkbox'; const consentLabel = $('label'); consentLabel.append(consent, document.createTextNode(' I explicitly consent to this scene.'));
+      const cap = $('select'); for (let n = 0; n <= 5; n++) { const o = $('option', '', String(n)); o.value = String(n); cap.append(o); } cap.value = '2';
+      const level = $('label'); level.append(document.createTextNode('My maximum intensity: '), cap);
+      const answer = yes => { if (yes && (!age.checked || !consent.checked)) return this.tell('To accept, confirm adult status and scene consent.'); R.line.send({ t: 'adult_answer', sceneId: m.sceneId, yes, adultConfirmed: !!(yes && age.checked), intensityMax: Number(cap.value) }); card.remove(); };
+      const yes = $('button', '', 'Accept'), no = $('button', '', 'Decline'); yes.type = no.type = 'button'; yes.onclick = () => answer(true); no.onclick = () => answer(false);
+      card.append(ageLabel, consentLabel, level, yes, no); R.root.append(card);
+    },
     act(k) { const R = this.now, me = this.you(); if (!me) return; me.act(k); R.line.send({ t: 'act', act: k }); },
     /** anything typed to act out: alone, with someone, or by asking someone else's character to do it */
     async doIt(raw) {
@@ -115,6 +147,32 @@
         }
         case 'join': case 'back': this.add(R, m.person); if (m.t === 'join') { this.meet(m.person); this.tell(R.av.get(m.person.id).name + ' came in.'); this.plan(R, 'join', 1500 + Math.random() * 2500, m.person.id); } return;
         case 'person': { const v = R.av.get(m.person.id), was = v && v.p.music; this.add(R, m.person); const s = m.person.music; if (s && s.playing && m.person.id !== R.you && (!was || was.title !== s.title)) this.plan(R, 'song', 2500 + Math.random() * 6000, m.person.id, .45); return; }
+        case 'adult_invite': return this.answerAdultInvite(m);
+        case 'adult_pending': R.adultScene = { id: m.sceneId, host: R.you, ready: 1, total: m.participants.length }; this.tell('Waiting for every selected participant to accept the adult-scene request.'); return;
+        case 'adult_progress': {
+          R.adultScene = { id: m.sceneId, host: m.host, ready: m.ready.length, total: m.total };
+          if (m.ready.length === m.total && R.you === m.host) {
+            const p = $('p', 'sys', 'Every selected participant has consented. The host can now start the scene.');
+            const start = $('button', '', 'Start consented scene'); start.type = 'button'; start.onclick = () => { if (R.line.send({ t: 'adult_start', sceneId: m.sceneId })) start.disabled = true; };
+            p.append(start); R.feed.append(p); R.feed.scrollTop = 1e6;
+          } else this.tell('Adult-scene consent: ' + m.ready.length + ' of ' + m.total + ' participants.');
+          return;
+        }
+        case 'adult_active': {
+          R.adultScene = { id: m.sceneId, active: true, participants: m.participants, intensityMax: m.intensityMax };
+          const AA = window.AdultAgents, actors = m.participants.map(id => ({ id, age: 18, adult: true }));
+          if (AA) {
+            AA.enable(true, actors);
+            for (const id of m.participants) AA.consent(id, { explicit: true, adultConfirmed: true, intensityMax: m.intensityMax });
+            AA.beginScene(m.sceneId, actors);
+          }
+          this.tell('Shared adult scene active. Consent is required from every listed participant and can be withdrawn at any time.');
+          return;
+        }
+        case 'adult_stopped': {
+          R.adultScene = null; if (window.AdultAgents) { AdultAgents.revokeConsent(); AdultAgents.enable(false); }
+          if (window.Whole) Whole.stop(); this.tell(m.reason || 'The shared adult scene stopped.'); return;
+        }
         case 'leave': if (a) { this.tell(a.name + ' left.'); this.drop(R, m.id); } return;
         case 'live': if (a) { if (!m.on) air.end(a); this.tell(a.name + (m.on ? ' is talking as themself now.' : ' has stopped talking live.')); } return;
         case 'away': if (a) a.put({ id: m.id, away: true }); return;
