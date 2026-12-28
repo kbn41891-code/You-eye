@@ -1,0 +1,37 @@
+name: Face to face checks
+
+on:
+  push:
+    branches:
+      - claude/hopeful-archimedes-1xkegq
+    paths:
+      - "face-to-face/server/**"
+      - ".github/workflows/face-to-face-tests.yml"
+  pull_request:
+    paths:
+      - "face-to-face/server/**"
+      - ".github/workflows/face-to-face-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  server-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: face-to-face/server
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: face-to-face/server/package-lock.json
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Run server regression tests
+        run: npm test
