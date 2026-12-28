@@ -12,7 +12,7 @@ export class Room extends DurableObject {
       CREATE TABLE IF NOT EXISTS kv(k TEXT PRIMARY KEY, v TEXT);`);
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
     // Turns live in memory: if the server restarts mid-sentence, the floor is simply free again.
-    this.floors = new Map(); this.waiting = []; this.spoken = []; this.run = 0;
+    this.floors = new Map(); this.waiting = []; this.spoken = []; this.run = 0; this.peers = new Map(); this.streams = new Map();
   }
   get(k, or) { const r = this.sql.exec('SELECT v FROM kv WHERE k=?', k).toArray()[0]; return r ? JSON.parse(r.v) : or; }
   put(k, v) { this.sql.exec('INSERT OR REPLACE INTO kv VALUES(?,?)', k, JSON.stringify(v)); }
@@ -46,7 +46,7 @@ export class Room extends DurableObject {
     if (was) this.sql.exec('UPDATE here SET info=?, away=NULL WHERE uid=?', info, uid);
     else this.sql.exec('INSERT INTO here VALUES(?,?,?,?,?,NULL,?)', uid, info, this.spot(all.map(p => p.x)), '', '', Date.now());
     server.send(JSON.stringify(this.snapshot(uid)));
-    const me = this.person(uid); this.cast(uid, p => ({ t: was ? 'back' : 'join', person: this.seen(me, p) }));
+    this.peers.clear(); const me = this.person(uid); this.cast(uid, p => ({ t: was ? 'back' : 'join', person: this.seen(me, p) }));
     this.run = 0; await this.hub().entered(uid, id); await this.arm();
     return new Response(null, { status: 101, webSocket: client, headers: { 'sec-websocket-protocol': 'f2f' } });
   }
@@ -55,7 +55,7 @@ export class Room extends DurableObject {
 
   // ---- called by the hub
   async refresh(uid, a) { // a privacy, avatar, song or friendship change; or no longer welcome
-    const p = this.person(uid); if (!p) return;
+    const p = this.person(uid); if (!p) return; this.peers.clear();
     if (a.error) { this.to(uid, { t: 'out', why: a.error }); for (const ws of this.ctx.getWebSockets(uid)) ws.close(4003, 'out'); return this.leave(uid); }
     const before = JSON.stringify(this.get('room')); this.put('room', a.room); this.sql.exec('UPDATE here SET info=? WHERE uid=?', JSON.stringify({ ...a.user, music: a.music }), uid);
     if (before !== JSON.stringify(a.room)) for (const o of this.people()) this.to(o.uid, this.snapshot(o.uid));
@@ -69,6 +69,7 @@ export class Room extends DurableObject {
   // ---- the live connection
   async webSocketMessage(ws, raw) {
     const { uid, gone } = ws.deserializeAttachment() || {}; if (!uid || gone) return;
+    if (raw instanceof ArrayBuffer) return this.relay(ws, uid, raw);
     if (typeof raw !== 'string' || raw.length > 4000) return ws.close(1009, 'too big');
     let m; try { m = JSON.parse(raw); } catch { return; } if (!m || typeof m !== 'object') return;
     let b = this.buckets.get(uid); if (!b) this.buckets.set(uid, b = { any: new Bucket(60, 12), say: new Bucket(6, .5) });
@@ -86,6 +87,7 @@ export class Room extends DurableObject {
         this.run = 0; this.quietTold = false; const to = this.aim(me, m.to), talk = this.talk(uid, to);
         return this.cast(uid, p => ({ t: 'say', from: uid, by: 'owner', to, talk, text: say, id: this.nextId(), heed: this.heeds(p, me) }), true);
       }
+      case 'live': this.run = 0; if (!m.on) this.streams.delete(uid); return this.cast(uid, { t: 'live', id: uid, on: !!m.on });
       case 'want': return this.want(me, this.aim(me, m.to), m.n, S);
       case 'say': { // an avatar's own line; only while it holds the turn
         const f = [...this.floors].find(([, v]) => v.uid === uid); if (!f) return no('Not your turn.');
@@ -102,6 +104,13 @@ export class Room extends DurableObject {
       case 'stop': if (!boss) return no('Only the room’s owner can change songs.'); this.put('now', null); return this.cast(null, { t: 'now', now: null, clock: Date.now() });
       case 'leave': ws.serializeAttachment({ uid, gone: true }); ws.close(1000, 'bye'); return this.leave(uid);
     }
+  }
+  /** Somebody's own voice and movements, live. Passed straight on, never kept. */
+  relay(ws, uid, raw) {
+    if (raw.byteLength > 4000 || raw.byteLength < 9) return ws.close(1009, 'too big'); const u = new Uint8Array(raw); if (u[0] !== 2) return;
+    let b = this.streams.get(uid); if (!b) this.streams.set(uid, b = new Bucket(25, 10)); if (!b.take()) return; // about 8 a second are sent
+    const now = Date.now(); let p = this.peers.get(uid); if (!p || now - p.at > 3000) { const all = this.people(), me = all.find(q => q.uid === uid); if (!me) return; const id = new TextEncoder().encode(uid); this.peers.set(uid, p = { at: now, id, to: all.filter(q => q.uid !== uid && !q.away && !this.hidden(me, q)).map(q => q.uid) }); }
+    const o = new Uint8Array(1 + p.id.length + u.length); o[0] = p.id.length; o.set(p.id, 1); o.set(u, 1 + p.id.length); for (const to of p.to) for (const w of this.ctx.getWebSockets(to)) try { w.send(o); } catch { }
   }
   nextId() { return this.lineId || (this.lineId = rid(6), queueMicrotask(() => { this.lineId = null; }), this.lineId); }
   aim(me, to) { const p = typeof to === 'string' && this.person(to); return p && p.uid !== me.uid && !this.hidden(me, p) ? p.uid : ''; }
@@ -138,7 +147,7 @@ export class Room extends DurableObject {
     await this.arm();
   }
   async leave(uid) {
-    const me = this.person(uid); if (!me) return; this.cast(uid, { t: 'leave', id: uid }); this.sql.exec('DELETE FROM here WHERE uid=?', uid); this.buckets.delete(uid); this.waiting = this.waiting.filter(w => w.uid !== uid);
+    const me = this.person(uid); if (!me) return; this.peers.clear(); this.streams.delete(uid); this.cast(uid, { t: 'leave', id: uid }); this.sql.exec('DELETE FROM here WHERE uid=?', uid); this.buckets.delete(uid); this.waiting = this.waiting.filter(w => w.uid !== uid);
     for (const [talk, f] of [...this.floors]) if (f.uid === uid) await this.free(talk, uid);
     const id = this.get('room', {}).id; await this.hub().left(uid, id);
     if (!this.people().length) { const gone = await this.hub().emptied(id); if (gone) await this.wipe(); else { this.floors.clear(); this.put('now', null); await this.ctx.storage.deleteAlarm(); } }

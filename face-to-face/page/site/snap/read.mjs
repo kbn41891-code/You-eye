@@ -1,6 +1,8 @@
 // Reads a photo on this device: hair, skin and clothes colours, hair length, face proportions. Nothing is sent anywhere and the photo isn't kept.
 let kit;const base=new URL('.',import.meta.url).href;
 export const ready=()=>kit||(kit=(async()=>{const{FilesetResolver,FaceLandmarker,ImageSegmenter}=await import('./vision_bundle.mjs');const f=await FilesetResolver.forVisionTasks(base.replace(/\/$/,''));const[face,seg]=await Promise.all([FaceLandmarker.createFromOptions(f,{baseOptions:{modelAssetPath:base+'face.task',delegate:'CPU'},runningMode:'IMAGE',numFaces:2,minFaceDetectionConfidence:.4}),ImageSegmenter.createFromOptions(f,{baseOptions:{modelAssetPath:base+'seg.tflite',delegate:'CPU'},runningMode:'IMAGE',outputCategoryMask:true,outputConfidenceMasks:false})]);return{face,seg}})().catch(e=>{kit=null;throw e}));
+let sg;/** the part finder, giving soft edges: only needed for dressing */
+export const segs=()=>sg||(sg=(async()=>{const{FilesetResolver,ImageSegmenter}=await import('./vision_bundle.mjs');const f=await FilesetResolver.forVisionTasks(base.replace(/\/$/,''));return ImageSegmenter.createFromOptions(f,{baseOptions:{modelAssetPath:base+'seg.tflite',delegate:'CPU'},runningMode:'IMAGE',outputCategoryMask:false,outputConfidenceMasks:true})})().catch(e=>{sg=null;throw e}));
 export const lab=([r,g,b])=>{const l=v=>(v/=255)>.04045?((v+.055)/1.055)**2.4:v/12.92,R=l(r),G=l(g),B=l(b),f=t=>t>.008856?Math.cbrt(t):7.787*t+16/116,x=f((.4124*R+.3576*G+.1805*B)/.9505),y=f(.2126*R+.7152*G+.0722*B),z=f((.0193*R+.1192*G+.9505*B)/1.089);return[116*y-16,500*(x-y),200*(y-z)]};
 const mid=a=>{a.sort((x,y)=>x-y);return a[a.length>>1]};
 export async function read(img){const{face,seg}=await ready(),w0=img.naturalWidth||img.videoWidth||img.width,h0=img.naturalHeight||img.videoHeight||img.height,cut=(x,y,w,h,W)=>{const c=document.createElement('canvas');c.width=W;c.height=Math.round(W*h/w);c.getContext('2d',{willReadFrequently:true}).drawImage(img,x,y,w,h,0,0,c.width,c.height);return c};
@@ -14,4 +16,7 @@ export async function read(img){const{face,seg}=await ready(),w0=img.naturalWidt
  const col=q=>cols[q].length<mw*mh*.002?null:[0,1,2].map(j=>mid(cols[q].map(i=>px[i+j])));
  // cheeks and forehead only for skin, away from beard and eyes
  const skin=[50,280,151,205,425].map(i=>{const p=P(i),x=Math.round((p[0]-(cx-s/2))/s*384),y=Math.round((p[1]-(cy-s*.46))/s*384),o=[];for(let a=-6;a<=6;a++)for(let b=-6;b<=6;b++){const i=((y+a)*384+x+b)*4;if(px[i+3])o.push([px[i],px[i+1],px[i+2]])}return o}).flat();
- return{m,skin:[0,1,2].map(j=>mid(skin.map(v=>v[j]))),hair:col(1),cloth:col(4),vol:n[1]/(mw*mh)/(face_*face_),long:below/Math.max(1,belowN),turn:Math.abs(P(1)[0]-cx)/wide,faces:found.length}}
+ // beard: how far the chin and jaw are from the cheeks in colour
+ const spot=i=>{const p=P(i),x=Math.round((p[0]-(cx-s/2))/s*384),y=Math.round((p[1]-(cy-s*.46))/s*384),o=[];for(let a=-4;a<=4;a++)for(let b=-4;b<=4;b++){const j=((y+a)*384+x+b)*4;if(px[j+3])o.push(lab([px[j],px[j+1],px[j+2]]))}return o.length?[0,1,2].map(k=>mid(o.map(v=>v[k]))):[50,0,0]};
+ const ck=[50,280,205,425].map(spot),cm=[0,1,2].map(k=>ck.reduce((s,v)=>s+v[k],0)/4),bd=[199,208,428,32,262,164].map(i=>{const v=spot(i);return Math.hypot(Math.max(0,cm[0]-v[0]),v[1]-cm[1],v[2]-cm[2])}).sort((a,b)=>a-b),beard=+(bd[2]).toFixed(1);
+ return{src:{img:all,P:L.map((_,i)=>P(i))},m,beard,skin:[0,1,2].map(j=>mid(skin.map(v=>v[j]))),hair:col(1),cloth:col(4),vol:n[1]/(mw*mh)/(face_*face_),long:below/Math.max(1,belowN),turn:Math.abs(P(1)[0]-cx)/wide,faces:found.length}}

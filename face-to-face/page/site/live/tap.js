@@ -1,0 +1,2 @@
+// hands the microphone over in pieces of 20 ms
+registerProcessor('tap', class extends AudioWorkletProcessor { constructor() { super(); this.b = new Float32Array(320); this.i = 0; } process(a) { const x = a[0][0]; if (x) for (let k = 0; k < x.length; k++) { this.b[this.i++] = x[k]; if (this.i === 320) { this.port.postMessage(this.b, [this.b.buffer]); this.b = new Float32Array(320); this.i = 0; } } return true; } });

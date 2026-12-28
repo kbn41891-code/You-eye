@@ -59,6 +59,7 @@ R='Wan-AI/Wan2.2-I2V-A14B-Diffusers';G={
  'press1':'raises the right arm out to the side with the hand at head height, taps an invisible button in the air once with the index finger while looking at the finger, then lowers the arm',
  'press2':'reaches the right arm out to the side with the hand at chest height, taps an invisible button in the air once with the index finger while looking at the finger, then lowers the arm',
  'press3':'reaches the right arm out to the side with the hand at waist height, taps an invisible button in the air once with the index finger while looking at the finger, then lowers the arm',
+ 'snap':'raises the right hand to shoulder height, snaps the fingers once with a confident smile, then lowers the arm back to the side',
  'swipe':'raises the right hand to chest height and swipes it sideways through the air in one quick flick, watching the hand, then lowers the arm',
  'palm':'covers the face with the right palm in embarrassment, shakes the head, then lowers the hand with a rueful smile'}
 TXT='Static locked-off camera, plain studio wall. The person {g}. Fluid realistic human motion with natural weight and timing, correct anatomy, five fingers on each hand, same face and clothes throughout, photorealistic.'
@@ -172,7 +173,7 @@ def psnr(a,b):return float(10*torch.log10(65025/((a-b)**2).mean((0,2,3)).max().c
 def warm():
   # time the decoder now, so the time budget rests on a real number; use fp16 only if it is visually identical
   V[1].to(1);z=cond(JOBS[0][0],81)[:,4:];r={}
-  for d in(f32,torch.float16):
+  for d in(f32,):
     t=time.time();r[d]=pixels(1,z,d).cpu();say('decoder test',d,round(time.time()-t),'s')
     if d==f32:s32=time.time()-t
     else:
@@ -183,9 +184,19 @@ def warm():
 def bail(*a):
   traceback.print_exception(*a);[p.shutdown(wait=False,cancel_futures=True) for p in(DP,CP)] # do not sit through queued work after a fatal error
 sys.excepthook=bail
-CP=ThreadPoolExecutor(1);WF=CP.submit(warm);CF={}
+class Now: # one thing at a time on the graphics cards until both models are loaded: side by side it crashed with an illegal memory access
+  def submit(s,f,*a):
+    r=concurrent.futures.Future()
+    try:r.set_result(f(*a))
+    except Exception as e:say('ERR',type(e).__name__,str(e)[:300]);r.set_exception(e)
+    return r
+  def shutdown(s,**k):pass
+import concurrent.futures
+CP=Now();WF=CP.submit(warm);say('warm');CF={}
 for w,g,F in JOBS:
   if (w,F) not in CF:CF[w,F]=CP.submit(cond,w,F)
+for i in(0,1):V[i].to('cpu')
+free();say('stills encoded')
 # ---- text: reused from an earlier job if its text.pt is attached and the wording is the same
 E={}
 for f in glob.glob('/kaggle/input/**/text.pt',recursive=True):

@@ -44,15 +44,16 @@ public class Main extends Activity{
  }
  void open(String u,int f){try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(u)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|f));}catch(RuntimeException e){}}
  @Override protected void onActivityResult(int r,int code,Intent d){if(r==7)chrome.picked(code,d);}
- @Override public void onRequestPermissionsResult(int r,String[] p,int[] g){if(r==6){chrome.camera(g.length>0&&g[0]==PackageManager.PERMISSION_GRANTED);return;}if(r!=5)return;if(g.length>0&&g[0]==PackageManager.PERMISSION_GRANTED){if(wants)ear.start(call.on);}else{wants=false;tell("err","not-allowed");}}
+ @Override public void onRequestPermissionsResult(int r,String[] p,int[] g){if(r==6){boolean all=g.length>0;for(int x:g)all&=x==PackageManager.PERMISSION_GRANTED;chrome.camera(all);return;}if(r!=5)return;if(g.length>0&&g[0]==PackageManager.PERMISSION_GRANTED){if(wants)ear.start(call.on);}else{wants=false;tell("err","not-allowed");}}
  @Override protected void onStart(){super.onStart();if(songs!=null)songs.start();if(w!=null)w.onResume();if(wants&&checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED)ear.start(call.on);}
  @Override protected void onStop(){ear.stop();w.onPause();super.onStop();}
  @Override protected void onDestroy(){ear.stop();call.stop();songs.stop();w.destroy();super.onDestroy();}
  @Override public void onBackPressed(){w.evaluateJavascript("!!(window.Social&&Social.back())",v->{if(!"true".equals(v))moveTaskToBack(true);});}
 }
 class Chrome extends WebChromeClient{final Main a;PermissionRequest want;ValueCallback<Uri[]> file;Chrome(Main x){a=x;}
- /** The camera, only for the app's own page and only while Snap is open. */
- @Override public void onPermissionRequest(PermissionRequest q){a.h.post(()->{boolean ok=Main.HOST.equals(q.getOrigin().getHost())&&q.getResources().length==1&&q.getResources()[0].equals(PermissionRequest.RESOURCE_VIDEO_CAPTURE);if(!ok){q.deny();return;}if(a.checkSelfPermission(android.Manifest.permission.CAMERA)==PackageManager.PERMISSION_GRANTED)q.grant(q.getResources());else{want=q;a.requestPermissions(new String[]{android.Manifest.permission.CAMERA},6);}});}
+ /** The camera (Snap, Be me) and the microphone (Be me), only for the app's own page and only when it asks. */
+ @Override public void onPermissionRequest(PermissionRequest q){a.h.post(()->{java.util.List<String> need=new java.util.ArrayList<>();boolean ok=Main.HOST.equals(q.getOrigin().getHost())&&q.getResources().length>0;if(ok)for(String r:q.getResources()){String p=r.equals(PermissionRequest.RESOURCE_VIDEO_CAPTURE)?android.Manifest.permission.CAMERA:r.equals(PermissionRequest.RESOURCE_AUDIO_CAPTURE)?android.Manifest.permission.RECORD_AUDIO:null;if(p==null){ok=false;break;}if(a.checkSelfPermission(p)!=PackageManager.PERMISSION_GRANTED)need.add(p);}if(!ok){q.deny();return;}if(need.isEmpty())q.grant(q.getResources());else{if(want!=null)want.deny();want=q;a.requestPermissions(need.toArray(new String[0]),6);}});}
+ @Override public void onPermissionRequestCanceled(PermissionRequest q){a.h.post(()->{if(want==q)want=null;});}
  void camera(boolean ok){PermissionRequest q=want;want=null;if(q!=null){if(ok)q.grant(q.getResources());else q.deny();}}
  @Override public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> cb,FileChooserParams p){if(file!=null)file.onReceiveValue(null);file=cb;try{a.startActivityForResult(p.createIntent(),7);return true;}catch(RuntimeException e){file=null;return false;}}
  void picked(int code,Intent d){ValueCallback<Uri[]> f=file;file=null;if(f!=null)f.onReceiveValue(FileChooserParams.parseResult(code,d));}
