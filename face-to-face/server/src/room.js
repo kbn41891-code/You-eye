@@ -122,6 +122,15 @@ export class Room extends DurableObject {
         for (const id of scene.participants) this.to(id, { t: 'adult_active', sceneId: scene.id, participants: scene.participants, intensityMax: scene.intensityMax });
         return;
       }
+      case 'adult_choreo': {
+        const scene = this.adultScene;
+        if (!scene || !scene.active || scene.id !== text(m.sceneId, 24) || !scene.participants.includes(uid)) return no('There is no active adult scene for this choreography request.');
+        const actId = text(m.actId, 40), ids = [...new Set(Array.isArray(m.participants) ? m.participants.slice(0, 2).map(x => text(x, 24)) : [])];
+        if (actId !== 'partner_slow_dance' || ids.length !== 2 || !ids.includes(uid) || ids.some(id => !scene.participants.includes(id) || !scene.consents[id])) return no('Synchronized choreography requires exactly two currently consenting scene participants.');
+        const at = Math.round(num(m.at, Date.now() + 300, Date.now() + 5000, Date.now() + 1200));
+        for (const id of scene.participants) this.to(id, { t: 'adult_choreo', sceneId: scene.id, actId, participants: ids, at });
+        return;
+      }
       case 'adult_revoke': case 'adult_stop': {
         const scene = this.adultScene;
         if (scene && scene.participants.includes(uid)) this.stopAdultScene(m.t === 'adult_revoke' ? 'A participant withdrew consent.' : 'A participant stopped the scene.');
