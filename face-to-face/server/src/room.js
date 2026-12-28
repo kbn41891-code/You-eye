@@ -5,9 +5,11 @@ import { rid, text, word, num, song, allows, Bucket } from './util.js';
 
 const AWAY = 30e3, TURN = 25e3, MAX_TALKS = 3;
 
+/** Steps of a job as other phones may show them: known shapes only, short, and nothing but plain words. */
+const jobSteps = L => (Array.isArray(L) ? L : []).slice(0, 16).map(s => { if (!s || typeof s !== 'object') return null; const how = word(s.how); if (!how) return null; const o = { how }; for (const k of ['p', 'q', 'on']) if (word(s[k])) o[k] = word(s[k]); const say = text(s.say, 70); if (say) o.say = say; if (Number.isFinite(s.n)) o.n = num(s.n, 1, 20, 4); return o; }).filter(Boolean);
 export class Room extends DurableObject {
   constructor(ctx, env) {
-    super(ctx, env); this.sql = ctx.storage.sql; this.buckets = new Map();
+    super(ctx, env); this.sql = ctx.storage.sql; this.buckets = new Map(); this.asks = new Map();
     this.sql.exec(`CREATE TABLE IF NOT EXISTS here(uid TEXT PRIMARY KEY, info TEXT, x REAL, act TEXT, feel TEXT, away INTEGER, since INTEGER);
       CREATE TABLE IF NOT EXISTS kv(k TEXT PRIMARY KEY, v TEXT);`);
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
@@ -80,6 +82,16 @@ export class Room extends DurableObject {
     switch (m.t) {
       case 'move': { const x = num(m.x, .03, .97, me.x); this.sql.exec('UPDATE here SET x=? WHERE uid=?', x, uid); return this.cast(uid, { t: 'move', id: uid, x }); }
       case 'act': { const act = word(m.act); if (act) { this.sql.exec('UPDATE here SET act=? WHERE uid=?', m.hold ? act : '', uid); this.cast(uid, { t: 'act', id: uid, act, with: word(m.with), hold: !!m.hold }); } return; }
+      case 'job': { // a whole job acted out, step by step. Only names of moves and things are passed on
+        const steps = jobSteps(m.steps); if (!steps.length) return; if (!b.say.take()) return no('One moment before the next action.'); return this.cast(uid, { t: 'job', id: uid, steps });
+      }
+      case 'ask': { // acting with, or as, someone else's character: its owner decides
+        const to = this.aim(me, m.to), how = word(m.how), kind = m.kind === 'as' ? 'as' : 'with', steps = kind === 'as' ? jobSteps(m.steps) : [], p = word(m.p); if (!to || (kind === 'with' ? !how : !steps.length)) return no('They can’t do that right now.'); if (!b.say.take()) return no('One moment before the next action.');
+        if (this.person(to).away) return no('They’re not here right now.'); const id = rid(8); for (const [k, v] of this.asks) if (v.till < Date.now() || v.from === uid && v.to === to) this.asks.delete(k); this.asks.set(id, { from: uid, to, how, p, kind, steps, till: Date.now() + 30000 });
+        return this.to(to, { t: 'ask', id, from: uid, kind, how, p, steps });
+      }
+      case 'answer': { const a = this.asks.get(m.id); if (!a || a.to !== uid || a.till < Date.now()) return; this.asks.delete(m.id); if (!this.aim(me, a.from)) return; if (!m.yes) return this.to(a.from, { t: 'refused', by: uid }); if (a.kind === 'as') return this.cast(uid, { t: 'job', id: uid, steps: a.steps }, true);
+        const both = [this.person(a.from), me]; for (const o of this.people()) if (both.every(p => !this.hidden(o, p))) this.to(o.uid, { t: 'pair', a: a.from, b: uid, how: a.how, p: a.p, at: Date.now() + 600 }); return; }
       case 'feel': { const feel = { name: word(m.name), v: num(m.v, 0, 1, .5) }; if (feel.name) { this.sql.exec('UPDATE here SET feel=? WHERE uid=?', JSON.stringify(feel), uid); this.cast(uid, { t: 'feel', id: uid, ...feel }); } return; }
       case 'together': { const act = word(m.act); if (act) { this.run = 0; this.cast(uid, { t: 'together', by: uid, act, at: Date.now() + 700 }, true); } return; } // everyone at once
       case 'owner': { // something the person themself says

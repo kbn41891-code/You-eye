@@ -31,6 +31,8 @@ class Store{
  class Bridge{
   @JavascriptInterface public void shop(String u){a.h.post(()->open(u));}
   @JavascriptInterface public void copy(String s){a.h.post(()->clip().setPrimaryClip(ClipData.newPlainText("My house",s)));}
+  /** Copies a question and opens the person's own Claude app, or claude.ai, for them to send it. */
+  @JavascriptInterface public void claude(String s){a.h.post(()->{clip().setPrimaryClip(ClipData.newPlainText("For Claude",s));say("Copied. Paste it into Claude and send it.");Intent i=a.getPackageManager().getLaunchIntentForPackage("com.anthropic.claude");try{if(i!=null){a.startActivity(i);return;}}catch(RuntimeException e){}a.open("https://claude.ai/new",0);});}
   @JavascriptInterface public String paste(){try{ClipData c=clip().getPrimaryClip();return c==null||c.getItemCount()<1?"":String.valueOf(c.getItemAt(0).coerceToText(a));}catch(RuntimeException e){return"";}}
   @JavascriptInterface public void cast(){a.h.post(()->{for(String s:new String[]{"com.samsung.wfd.LAUNCH_WFD_PICKER_DLG","android.settings.CAST_SETTINGS","android.settings.WIFI_DISPLAY_SETTINGS"})try{a.startActivity(new Intent(s));return;}catch(RuntimeException e){}say("Swipe down from the top of the phone and tap Cast or Smart View.");});}
   @JavascriptInterface public void share(String name,String mime,String text){String n=name.replaceAll("[^\\w .-]","").replaceFirst("^\\.+","").trim();if(n.isEmpty())n="house.html";final String f=n;try{File d=Shares.dir(a);d.mkdirs();try(FileOutputStream o=new FileOutputStream(new File(d,f))){o.write(text.getBytes(StandardCharsets.UTF_8));}}catch(IOException e){a.h.post(()->say("The file couldn’t be made."));return;}

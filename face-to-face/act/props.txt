@@ -1,0 +1,124 @@
+hammer|h|a claw hammer with a wooden handle, upright, handle at the bottom, steel head at the top
+sledge|h|a sledgehammer, upright, long handle at the bottom, steel head at the top
+handsaw|h|a carpenter's hand saw, vertical, wooden handle at the bottom, blade pointing straight up, flat side view
+circsaw|h|a cordless circular saw power tool, side view, handle on top
+drill|h|a yellow and black cordless drill driver, side view, bit pointing left, grip pointing straight down
+screwdriver|h|a screwdriver, vertical, handle at the bottom, tip pointing straight up
+wrench|h|a steel combination wrench, vertical
+pliers|h|a pair of pliers, vertical, red handles at the bottom, closed jaws at the top
+tape|h|a yellow retractable tape measure, side view
+level|t|a long yellow spirit level, horizontal, front view
+nailgun|h|a cordless framing nail gun tool, side view, nose pointing left
+crowbar|h|a blue steel crowbar, vertical
+trowel|h|a mason's trowel, vertical, wooden handle at the bottom, blade pointing up
+brush|h|a paint brush with white paint on the bristles, vertical, handle at the bottom, bristles at the top
+roller|h|a paint roller with a handle, vertical, handle at the bottom, roller at the top
+paintcan|t|an open tin of white paint with a wire handle, front view
+shovel|l|a digging shovel with a long wooden handle, vertical, handle grip at the top, steel blade at the bottom
+rake|l|a garden rake with a long wooden handle, vertical, handle at the top, tines at the bottom
+broom|l|a household broom, vertical, long handle at the top, bristles at the bottom
+mop|l|a string mop, vertical, long handle at the top, mop head at the bottom
+vacuum|s|an upright vacuum cleaner standing, side view
+ladder|s|an aluminium step ladder standing open, front view
+plank|t|one long pine two by four board, perfectly horizontal, side view
+planks|t|a stack of three long pine boards, perfectly horizontal, side view
+plywood|t|one large rectangular sheet of plywood, front view, landscape format
+beam|t|a long thick wooden beam, perfectly horizontal, side view
+bricks|t|a small neat stack of red bricks, front view
+cinder|t|one grey concrete block, front view
+shingles|t|a wrapped bundle of dark grey roof shingles, front view
+window|t|a new white framed house window unit, front view
+door|t|a white panelled interior door, front view, upright portrait
+wheelbarrow|s|a wheelbarrow full of wet concrete, side view, wheel on the left, handles on the right
+cementbag|t|a full paper sack of cement with no writing, front view
+sawhorse|s|a wooden workbench with a vice, front view
+toolbox|c|a red metal toolbox with a handle on top, front view
+hose|h|a garden hose spray nozzle, side view, pointing left, handle pointing down
+wateringcan|h|a green metal watering can, side view, spout pointing left, handle on the right
+plant|t|a leafy green plant in a terracotta pot, front view
+tree|s|a young leafy tree sapling with its root ball in burlap, front view
+flowers|h|a bouquet of mixed flowers wrapped in brown paper, vertical, stems at the bottom
+pipe|t|a long copper water pipe, perfectly horizontal
+wire|c|a coil of orange electrical cable, front view
+sink|t|a white ceramic bathroom sink, front view
+toilet|s|a white ceramic toilet, front view
+sofa|s|a grey two-seat sofa, front view
+chair|s|a simple wooden dining chair, front view
+table|s|a sturdy wooden table, straight front view at table height, completely empty top
+stove|s|a stainless steel kitchen stove with four burners, straight front view
+fridge|s|a white refrigerator, straight front view
+box|t|a closed plain cardboard moving box, front view
+gift|t|a wrapped gift box with a red ribbon bow, front view
+bag|c|a brown paper grocery bag full of groceries, front view
+suitcase|c|a blue travel suitcase with a handle on top, front view
+backpack|c|a dark green backpack, front view
+pan|h|a frying pan seen from the side, handle pointing right
+pot|t|a stainless steel cooking pot with two side handles, front view
+spoon|h|a wooden cooking spoon, vertical, handle at the bottom
+knife|h|a chef's kitchen knife, vertical, handle at the bottom, blade pointing up
+board|t|a wooden cutting board with chopped vegetables on it, front view at a low angle
+bowl|t|a ceramic mixing bowl with batter, front view
+plate|t|a white plate with a freshly cooked dinner on it, low front view
+sandwich|h|a big fresh sandwich, front view
+pizza|t|a whole baked pizza on a wooden peel, low front view
+cake|t|a birthday cake with lit candles, front view
+burger|h|a hamburger, front view
+apple|h|a red apple
+icecream|h|an ice cream cone, vertical, cone at the bottom
+mug|h|a white coffee mug with steam, side view, handle on the right
+glass|h|a glass of water, front view
+bottle|h|a clear water bottle, vertical
+teapot|h|a ceramic teapot, side view, spout pointing left, handle on the right
+cloth|h|a folded blue cleaning cloth
+sponge|h|a yellow washing sponge with soap foam
+spray|h|a household cleaning spray bottle with no writing, side view, nozzle pointing left
+iron|h|a clothes iron, side view, point facing left
+laundry|t|a laundry basket full of clothes, front view
+book|t|an open hardcover book standing up, seen from the cover side, blank cover
+paper|t|an unrolled architect's blueprint sheet with house plans, landscape format, front view
+clipboard|h|a clipboard with a checklist, vertical, front view
+pencil|h|a yellow pencil, vertical, tip pointing up
+phone|h|a modern black smartphone, vertical, front view, dark screen
+laptop|t|an open silver laptop seen from behind the lid, no logo
+camera|t|a black photo camera, front view
+mic|h|a stage microphone, vertical, handle at the bottom
+guitar|g|an acoustic guitar, front view, horizontal, neck pointing left, body on the right
+drum|s|a snare drum on a stand, front view
+violin|h|a violin, vertical, front view
+ball|t|a basketball
+football|h|a soccer ball
+racket|h|a tennis racket, vertical, handle at the bottom
+bat|h|a wooden baseball bat, vertical, handle at the bottom
+fishingrod|h|a fishing rod with reel, vertical, handle at the bottom
+dumbbell|h|a black hexagonal dumbbell, horizontal, side view
+barbell|t|a loaded barbell with weight plates, perfectly horizontal, front view
+bike|s|a city bicycle, side view, facing left
+wheel|t|a car wheel with tyre, front view
+car|s|a silver family car, side view, facing left
+umbrella|h|an open red umbrella, side view, handle at the bottom
+balloon|h|a red party balloon on a string, vertical
+candle|h|a lit white candle
+key|h|a brass house key, vertical
+ring|h|a diamond ring in an open small velvet box
+money|h|a small stack of banknotes in a fan, generic play money
+teddy|t|a brown teddy bear, front view
+dog|s|a friendly golden retriever dog sitting, front view
+cat|t|a relaxed tabby cat being upright, front view
+baby_blanket|t|a folded soft baby blanket, front view
+magnifier|h|a magnifying glass, vertical, handle at the bottom
+flashlight|h|a black flashlight, vertical, lens at the top
+telescope|s|a telescope on a tripod, side view
+easel|s|a painter's easel with a blank white canvas, front view
+palette|h|an artist's wooden paint palette with colours, front view
+needle|t|a half-finished knitted blue scarf on two knitting needles, front view
+hairdryer|h|a hair dryer, side view, nozzle pointing left, handle pointing down
+comb|h|a black hair comb, vertical
+scissors|h|a pair of scissors, vertical, handles at the bottom
+stethoscope|h|a stethoscope, front view
+bandage|h|a white roll of bandage
+trophy|t|a gold trophy cup, front view
+flag|h|a plain white flag on a short pole, vertical, pole at the bottom
+sign|t|a blank white cardboard sign, landscape format, front view
+fire|s|a small campfire with logs, front view
+axe|h|a wood splitting axe, vertical, handle at the bottom, head at the top
+logs|t|an armful bundle of split firewood logs, end view

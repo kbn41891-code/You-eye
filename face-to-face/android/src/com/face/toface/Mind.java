@@ -11,7 +11,7 @@ class Mind{
  void ask(String id,String who,String path,String body){run.execute(()->{int code=0;String out="";HttpURLConnection c=null;try{
    String b=base(who,v.get("base.other"));if(b==null||!fine(b)){back.done(id,0,"address");return;}if(!path.matches("/[A-Za-z0-9/_.:?=&-]{1,200}")||path.contains("..")){back.done(id,0,"path");return;}
    String k=v.get("key."+who);if(k.isEmpty()&&!who.equals("other")){back.done(id,401,"no key");return;}
-   c=(HttpURLConnection)new URL(b.replaceAll("/+$","")+path).openConnection();c.setInstanceFollowRedirects(false);c.setConnectTimeout(12000);c.setReadTimeout(60000);c.setRequestProperty("content-type","application/json");
+   c=(HttpURLConnection)new URL(b.replaceAll("/+$","")+path).openConnection();c.setInstanceFollowRedirects(false);c.setConnectTimeout(12000);c.setReadTimeout(id.startsWith("s")?300000:60000);c.setRequestProperty("content-type","application/json");
    if(who.equals("claude")){c.setRequestProperty("x-api-key",k);c.setRequestProperty("anthropic-version","2026-10-21");if(body!=null&&body.contains("\"fallbacks\""))c.setRequestProperty("anthropic-beta","server-side-fallback-2026-07-01");}
    else if(who.equals("gemini"))c.setRequestProperty("x-goog-api-key",k);else if(!k.isEmpty())c.setRequestProperty("authorization","Bearer "+k);
    if(body!=null&&!body.isEmpty()){c.setRequestMethod("POST");c.setDoOutput(true);try(OutputStream o=c.getOutputStream()){o.write(body.getBytes(StandardCharsets.UTF_8));}}

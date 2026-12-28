@@ -6,10 +6,28 @@ def ed(p,L):
   for a,b in L:
     assert s.count(a)==1,(p,s.count(a),a[:80]);s=s.replace(a,b)
   open(W+p,'w').write(s)
-ed('app.js',[('window.hd = { world, orbit, walk, get d() { return d; } };','''window.hd = { world, orbit, walk, get d() { return d; }, setMode, enter, blocked, toFloor: f => { floor = f; world.setView(mode, f); }, wake: () => { dirty = true; }, stats: () => stats(d), cost: () => money(estimate(d).total),
+ed('app.js',[('window.hd = { world, orbit, walk, get d() { return d; } };','''window.hd = { world, orbit, walk, get d() { return d; }, get mode() { return mode; }, knows: t => readWords(t, d).did.length > 0, say: t => toast(t), setMode, enter, blocked, toFloor: f => { floor = f; world.setView(mode, f); }, wake: () => { dirty = true; }, stats: () => stats(d), cost: () => money(estimate(d).total),
     ground: (x, z) => { const h = world.home, c = h.an.floors[floor] && cell(h.an.floors[floor].g, Math.floor(x), Math.floor(z)), sp = d.porch !== 'none' && porchSpan(d, h.an); return c || sp && x > sp.x0 && x < sp.x1 && z > sp.p - 1 && z < sp.p + sp.dp ? d.base + floor * h.LH : 0; },
     tell: t => { const { out, did } = readWords(t, d), M = { brick: '#9c4b38', stone: '#a39a8c', log: '#8a5f3c', stucco: '#e8dcc4', concrete: '#a9aaa6', metal: '#8d979e' }; if (out.wallMat && !out.wallCol && M[out.wallMat] && !out.style) out.wallCol = out.wallCol2 = M[out.wallMat]; if (did.length) { apply({ set: out, rooms: out.roomList }); did.rooms = !!out.roomList; } return did; } };'''),
  ("  if (!world || !dirty && mode !== 'walk') return;","  if (window.HomeLink?.tick(dt)) dirty = true; if (!world || !dirty && mode !== 'walk') return;"),
- ("if (mode !== 'plan' && (dirty || go2)) world.draw(); dirty = !!go2;","if (mode !== 'plan' && (dirty || go2)) world.draw(); dirty = !!go2;")])
+ ("sample = null; words(text, 'Claude is not allowed here, so I matched the words I know. ');","words(text, '');")])
 ed('index.html',[('<script src="tv.js"></script>','<script src="tv.js"></script>\n<script src="link.js"></script>')])
-for f in('link.js','house.js','house.css'):shutil.copy(S+'home/'+f,W)
+import re
+b=open(W+'builder.js').read().split('\n');auto={28,611,612,647};native={9,12,581,601,617,639,640,837}
+for n in range(1,len(b)+1):
+  if n in native:continue
+  b[n-1]=re.sub(r'\bAPP\b','NOAUTO' if n in auto else 'NOAI',b[n-1])
+assert b[8].startswith('const APP = window.HomeApp || null;');b[8]=b[8].replace('const APP = window.HomeApp || null;','const APP = window.HomeApp || null, NOAI = !!APP && !window.claude, NOAUTO = !!APP && !window.claude?.direct;')
+b='\n'.join(b);x="ask: [window.HomeApp ? 'Learn' : 'Ask'";assert b.count(x)==1;b=b.replace(x,"ask: [window.HomeApp && !window.claude ? 'Learn' : 'Ask'")
+x="window.hb = { site, cam,";assert b.count(x)==1;b=b.replace(x,"window.hb = { site, cam, wake: () => { dirty = true; }, get still() { return !act && !glide; }, get stage() { return stage; }, say: t => toast(t), ask: t => { prompt = t; return ask().then(() => reply); },")
+def one(x,y):
+  global b
+  assert b.count(x)==1,(b.count(x),x);b=b.replace(x,y)
+one("window.hb = { site, cam,","window.hb = { site, cam, rising: () => { const g = play ? play.grow : rise ? rise.grow : null, i = g && Object.keys(g).filter(k => g[k] < 1)[0]; return i ? b.pieces.find(p => p.id === i) || null : null; }, get step() { return play && play.steps[play.i] ? play.steps[play.i].op : null; }, get playing() { return !!play; },")
+one("play.span = clamp(got.reduce((n, p) => n + parts(p).m.length, 0) * 45, 1100, 6000);","play.span = clamp(Object.keys(play.grow).length * 1500, 5200, 26000);")
+one("function commit(was, key) {","/* Something added by hand goes up piece by piece too, while the character builds it */\nlet rise = null; function commit(was, key) { if (!play && window.HomeLink?.crew) { const had = new Set(JSON.parse(was).pieces.map(p => p.id)), f = b.pieces.filter(p => !had.has(p.id)); if (f.length && had.size + f.length === b.pieces.length) rise = { grow: Object.fromEntries(f.map(p => [p.id, 0])), t: 0, span: clamp(f.length * 1300, 4200, 14000) }; }")
+one("  if (play) { const ids = Object.keys(play.grow);","  if (rise && !play) { const ids = Object.keys(rise.grow).filter(i => b.pieces.some(p => p.id === i)); rise.t += dt; ids.forEach((i, n) => { rise.grow[i] = clamp(rise.t / rise.span * ids.length - n, 0, 1); }); if (!ids.length || rise.t >= rise.span || act) rise = null; site.sync(); dirty = true; }\n  if (play) { const ids = Object.keys(play.grow);")
+one("const upto = play?.grow?.[p.id],","const upto = (play || rise)?.grow?.[p.id],")
+open(W+'builder.js','w').write(b)
+ed('index.html',[('<script src="three.min.js"></script>','<script src="brain.js"></script>\n<script src="three.min.js"></script>')])
+for f in('brain.js','link.js','house.js','house.css'):shutil.copy(S+'home/'+f,W)
