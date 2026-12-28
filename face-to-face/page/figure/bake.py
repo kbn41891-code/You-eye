@@ -13,12 +13,11 @@ V=np.array(V);T=np.array(T);rig=json.load(open(M+'rigs/default.mhskel'));W=json.
 # ---- bones kept; the others hand their share to the nearest one kept
 B=rig['bones'];J=rig['joints'];keep=['root','spine05','spine04','spine03','spine02','spine01','neck01','neck02','neck03','head','jaw','eye.L','eye.R']
 for s in 'LR':
-  keep+=[f'{b}.{s}' for b in ['clavicle','shoulder01','upperarm01','upperarm02','lowerarm01','lowerarm02','wrist','metacarpal1','metacarpal2','metacarpal3','metacarpal4','pelvis','upperleg01','upperleg02','lowerleg01','lowerleg02','foot','toe2-1']]+[f'finger{i}-{k}.{s}' for i in range(1,6) for k in(1,2,3)]
+  keep+=[f'{b}.{s}' for b in ['clavicle','shoulder01','upperarm01','upperarm02','lowerarm01','lowerarm02','wrist','metacarpal1','metacarpal2','metacarpal3','metacarpal4','pelvis','upperleg01','upperleg02','lowerleg01','lowerleg02','foot']]+[f'toe{i}-{k}.{s}' for i in range(1,6) for k in(1,2,3) if (i,k)!=(1,3)]+[f'finger{i}-{k}.{s}' for i in range(1,6) for k in(1,2,3)]
 def up(b):
-  if re.match(r'toe\d',b):return 'toe2-1.'+b[-1]
   while b not in keep:b=B[b]['parent']
   return b
-par={b:None if b=='root' else (up(B[b]['parent']) if not b.startswith('toe') else 'foot.'+b[-1]) for b in keep}
+par={b:None if b=='root' else up(B[b]['parent']) for b in keep}
 order=[];
 def add(b):
   if b in order:return
@@ -39,9 +38,9 @@ print(order,len(order));print({k:J[k][:3] for k in list(J)[:2]})
 arms={ix[b] for b in order if re.match(r'(upperarm|lowerarm|wrist|meta|finger|shoulder01)',b)};cen=lambda q:V[[i for i,_ in q]].mean(0)
 def shown(q):
   c=cen(q);b=np.argmax(A[[i for i,_ in q]].sum(0))
-  if b in arms:return abs(c[0])>2.05
+  if b in arms:return abs(c[0])>1.55
   if c[1]>4.9:return True
-  return c[1]<-3.2   # knees and below; hips, thighs and trunk only exist as clothes
+  return c[1]<-1.55   # from the middle of the thigh down (shorts); hips, seat and trunk only exist as clothes
 bodyF=[q for q in body if shown(q)];eyes=G('helper-l-eye','helper-r-eye');lash=[q for g,q in F if 'eyelashes' in g];teeth=G('helper-upper-teeth','helper-lower-teeth');tongue=G('helper-tongue')
 sets=dict(skin=bodyF,cloth=tight,skirt=skirt,hair=hair,eyes=eyes,lash=lash,mouth=teeth+tongue)
 # the clothes shell carries no weights of its own in some spots: borrow from the nearest skin

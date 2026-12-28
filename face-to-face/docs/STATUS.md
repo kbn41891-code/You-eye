@@ -58,3 +58,10 @@ Two physical Android phones were not available here. Before relying on it, do th
 Known limits: tools and objects are labelled cartons until their pictures are made; small gaps can show at ankles and hems; hair seen from behind is simplified; `android/st.js` tests the older filmed body and no longer applies. Not tried on a real phone: Bluetooth call sound, YouTube Music timing, the camera, the Claude app hand-off.
 
 Credits: body shapes from MakeHuman (CC0); movement recordings from the CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu (created with funding from NSF EIA-0196217).
+
+## Next version (in the page source; not yet in the Android app or on the live page)
+
+- Bare feet with every toe, shorts, sleeveless; close-ups by asking ("show your feet", "show your back", "zoom out"); drag up or down to tilt.
+- Nothing just appears: shoes, sleeves and trouser legs are changed by hand; tools are fetched, carried in and taken away; a new look or a new person walks off and back in. Two-person scenes and the close-up companion view do not do this yet.
+- Characters stay clothed. Private parts are not modelled.
+- Object pictures and more outfits are still being made; missing ones show as labelled boxes.
