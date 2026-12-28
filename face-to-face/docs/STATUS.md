@@ -67,3 +67,12 @@ Credits: body shapes from MakeHuman (CC0); movement recordings from the CMU Grap
 - 30 photographed outfits on the 3D body. Object pictures are still being made; missing ones show as labelled boxes.
 - Two people on the page ("invite a friend"): they share one floor and scale, hands really meet, and things are handed over. Giving, catch, cheers, carrying furniture together, jobs where one fetches each tool for the other, trading shoes and clothes, rolling each other's sleeves, handshake, high five, hug, cuddle, kiss, foreheads together, arm around, hand on cheek, kissing a hand, slow dance.
 - Tops and trousers are traded off screen; shoes on screen. Rooms in the app still use the older pair movements. Nothing sexual, always clothed.
+## Adult Agents prototype — current branch state
+
+- Six specialist roles are registered and use the owner's configured provider only when explicitly called.
+- Shared-room adult-scene invitations are server-mediated: selected participants must be present and mutually visible; every participant must self-confirm 18+ and opt in; the lowest intensity ceiling applies; any withdrawal, disconnect, or room exit stops the scene. This is self-attestation, not identity verification.
+- Four original 2D accessory sprites are registered with named 3D skeleton attachment points (left hand, right hand, mouth, and pelvis). They are not deforming 3D toy meshes.
+- Existing solo clips and non-explicit partner choreography are exposed through the adult-agent tool interface when their renderer is available.
+- Clothing coverage can switch between fully clothed and a limited partial state. Nude anatomy is not modelled. Explicit sexual act animations are not authored.
+- Automated server and accessory tests have been added, but GitHub Actions currently fails before any job step starts (runner_id 0, no steps). No passing test result is claimed.
+- An Android APK workflow now assembles the app, downloads its speech dependencies, and signs a debug build if no release keystore is supplied. GitHub's runner currently fails before build steps, so no APK artifact has been produced. A debug key also cannot update an install signed with a different key; the existing release keystore is required for an in-place update.
