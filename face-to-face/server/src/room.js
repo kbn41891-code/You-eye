@@ -14,7 +14,7 @@ export class Room extends DurableObject {
       CREATE TABLE IF NOT EXISTS kv(k TEXT PRIMARY KEY, v TEXT);`);
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
     // Turns live in memory: if the server restarts mid-sentence, the floor is simply free again.
-    this.floors = new Map(); this.waiting = []; this.spoken = []; this.run = 0; this.peers = new Map(); this.streams = new Map();
+    this.floors = new Map(); this.waiting = []; this.spoken = []; this.run = 0; this.peers = new Map(); this.streams = new Map(); this.adultScene = null;
   }
   get(k, or) { const r = this.sql.exec('SELECT v FROM kv WHERE k=?', k).toArray()[0]; return r ? JSON.parse(r.v) : or; }
   put(k, v) { this.sql.exec('INSERT OR REPLACE INTO kv VALUES(?,?)', k, JSON.stringify(v)); }
@@ -92,6 +92,40 @@ export class Room extends DurableObject {
       }
       case 'answer': { const a = this.asks.get(m.id); if (!a || a.to !== uid || a.till < Date.now()) return; this.asks.delete(m.id); if (!this.aim(me, a.from)) return; if (!m.yes) return this.to(a.from, { t: 'refused', by: uid }); if (a.kind === 'as') return this.cast(uid, { t: 'job', id: uid, steps: a.steps }, true);
         const both = [this.person(a.from), me]; for (const o of this.people()) if (both.every(p => !this.hidden(o, p))) this.to(o.uid, { t: 'pair', a: a.from, b: uid, how: a.how, p: a.p, at: Date.now() + 600 }); return; }
+      case 'adult_request': {
+        if (this.adultScene) return no('An adult scene is already pending or active in this room.');
+        if (m.adultConfirmed !== true) return no('You must explicitly self-confirm that you are 18 or older.');
+        const ids = [...new Set([uid, ...(Array.isArray(m.participants) ? m.participants.slice(0, 7).map(x => text(x, 24)) : [])])];
+        if (ids.some(id => !id || !this.person(id) || this.person(id).away)) return no('Every selected participant must be present in this room.');
+        const cap = Math.round(num(m.intensityMax, 0, 5, 2)), sceneId = rid(8), host = this.person(uid);
+        this.adultScene = { id: sceneId, host: uid, participants: ids, consents: { [uid]: { adultConfirmed: true, intensityMax: cap } }, active: false, expires: Date.now() + 60000 };
+        for (const id of ids) if (id !== uid) this.to(id, { t: 'adult_invite', sceneId, from: uid, hostName: host.info.name, intensityMax: cap, expires: this.adultScene.expires });
+        this.to(uid, { t: 'adult_pending', sceneId, participants: ids });
+        return;
+      }
+      case 'adult_answer': {
+        const scene = this.adultScene;
+        if (!scene || scene.id !== text(m.sceneId, 24) || scene.active || scene.expires < Date.now() || !scene.participants.includes(uid)) return no('That adult-scene invitation has expired.');
+        if (m.yes !== true || m.adultConfirmed !== true) { this.stopAdultScene('A participant declined or withdrew consent.'); return; }
+        scene.consents[uid] = { adultConfirmed: true, intensityMax: Math.round(num(m.intensityMax, 0, 5, 0)) };
+        const ready = scene.participants.filter(id => !!scene.consents[id]);
+        for (const id of scene.participants) this.to(id, { t: 'adult_progress', sceneId: scene.id, ready, total: scene.participants.length });
+        return;
+      }
+      case 'adult_start': {
+        const scene = this.adultScene;
+        if (!scene || scene.id !== text(m.sceneId, 24) || scene.host !== uid || scene.expires < Date.now()) return no('The adult scene is not available to start.');
+        if (scene.participants.some(id => !scene.consents[id])) return no('Every participant must accept and self-confirm adult status first.');
+        scene.active = true;
+        scene.intensityMax = Math.min(...scene.participants.map(id => scene.consents[id].intensityMax));
+        for (const id of scene.participants) this.to(id, { t: 'adult_active', sceneId: scene.id, participants: scene.participants, intensityMax: scene.intensityMax });
+        return;
+      }
+      case 'adult_revoke': case 'adult_stop': {
+        const scene = this.adultScene;
+        if (scene && scene.participants.includes(uid)) this.stopAdultScene(m.t === 'adult_revoke' ? 'A participant withdrew consent.' : 'A participant stopped the scene.');
+        return;
+      }
       case 'feel': { const feel = { name: word(m.name), v: num(m.v, 0, 1, .5) }; if (feel.name) { this.sql.exec('UPDATE here SET feel=? WHERE uid=?', JSON.stringify(feel), uid); this.cast(uid, { t: 'feel', id: uid, ...feel }); } return; }
       case 'together': { const act = word(m.act); if (act) { this.run = 0; this.cast(uid, { t: 'together', by: uid, act, at: Date.now() + 700 }, true); } return; } // everyone at once
       case 'owner': { // something the person themself says
@@ -116,6 +150,11 @@ export class Room extends DurableObject {
       case 'stop': if (!boss) return no('Only the room’s owner can change songs.'); this.put('now', null); return this.cast(null, { t: 'now', now: null, clock: Date.now() });
       case 'leave': ws.serializeAttachment({ uid, gone: true }); ws.close(1000, 'bye'); return this.leave(uid);
     }
+  }
+  stopAdultScene(reason = 'The scene stopped.') {
+    const scene = this.adultScene; if (!scene) return;
+    this.adultScene = null;
+    for (const id of scene.participants) this.to(id, { t: 'adult_stopped', sceneId: scene.id, reason: text(reason, 120) });
   }
   /** Somebody's own voice and movements, live. Passed straight on, never kept. */
   relay(ws, uid, raw) {
@@ -153,12 +192,13 @@ export class Room extends DurableObject {
   async webSocketClose(ws) { await this.gap(ws); }
   async webSocketError(ws) { await this.gap(ws); }
   async gap(ws) { // a dropped connection keeps its place for a while, so a tunnel or a lift doesn't end the visit
-    const { uid, gone } = ws.deserializeAttachment() || {}; if (!uid || gone) return; ws.serializeAttachment({ uid, gone: true });
+    const { uid, gone } = ws.deserializeAttachment() || {}; if (!uid || gone) return; this.stopAdultScene('A participant disconnected; consent was withdrawn.'); ws.serializeAttachment({ uid, gone: true });
     if (!this.person(uid)) return; this.sql.exec('UPDATE here SET away=? WHERE uid=?', Date.now(), uid); this.cast(uid, { t: 'away', id: uid });
     for (const [talk, f] of [...this.floors]) if (f.uid === uid) await this.free(talk, uid);
     await this.arm();
   }
   async leave(uid) {
+    this.stopAdultScene('A participant left the room; consent was withdrawn.');
     const me = this.person(uid); if (!me) return; this.peers.clear(); this.streams.delete(uid); this.cast(uid, { t: 'leave', id: uid }); this.sql.exec('DELETE FROM here WHERE uid=?', uid); this.buckets.delete(uid); this.waiting = this.waiting.filter(w => w.uid !== uid);
     for (const [talk, f] of [...this.floors]) if (f.uid === uid) await this.free(talk, uid);
     const id = this.get('room', {}).id; await this.hub().left(uid, id);
