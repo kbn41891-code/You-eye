@@ -48,9 +48,11 @@ Registered tools:
 
 ## Current implementation boundary — important
 
-The existing renderer now exposes `Whole.setBodyCoverage()` through its original `Dress.Act` transition system. `clothed` restores the baseline outfit; `partial` is limited to exposed arms, lower legs, and bare feet. This is a clothing-coverage change, not nude anatomy. The renderer still has no verified nude anatomy mesh, adult toy catalogue with attachment rigs, or registered adult act animation library.
+The existing renderer exposes `Whole.setBodyCoverage()` through its original `Dress.Act` transition system. `clothed` restores the baseline outfit; `partial` is limited to exposed arms, lower legs, and bare feet. This is a clothing-coverage change, not nude anatomy.
 
-Accordingly, `nude`, `equip_toy`, and `start_act` remain blocked with `ASSET_NOT_IMPLEMENTED` or `ANIMATION_NOT_IMPLEMENTED`. The implementation does not fake success or trigger unrelated existing animations. Existing acted-out clothing changes are preserved and reused for the supported coverage transitions.
+Four original adult-accessory sprites are registered and can be attached to named 3D skeleton joints: left hand, right hand, mouth, and pelvis/genital attachment point. These are 2D sprites anchored to the existing 3D skeleton, not separate deforming 3D meshes. The renderer has no nude anatomical mesh.
+
+The existing renderer's solo movement clips and non-explicit partner choreography are wired through `start_act` where the relevant actor/Duet view is available. Explicit sexual act sequences are not authored or tested, and unsupported act IDs remain blocked.
 
 ## Shared-room consent protocol
 
@@ -66,7 +68,7 @@ Accordingly, `nude`, `equip_toy`, and `start_act` remain blocked with `ASSET_NOT
 Run from `face-to-face/server`:
 
 ```sh
-node --test ../social/adult-agents.test.js
+node --test ../social/adult-agents.test.js ../social/adult-props.test.js
 ```
 
 The GitHub Actions workflow runs these checks alongside the server regression suite.
