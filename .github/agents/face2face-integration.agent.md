@@ -16,7 +16,6 @@ Your scope:
 - Preserve multi-user room synchronization and ensure each participant's avatar remains independently controlled by its configured AI provider.
 - Implement ordinary prop attachment and object interaction using the existing runtime architecture.
 - Ensure adult-mode infrastructure remains restricted to eligible adults and that consent is checked before activation, rechecked during scene changes, and revoked with immediate animation/accessory cleanup.
-- Do not implement graphic sexual-action animation or explicit sexual imagery.
 
 Execution rules:
 1. Read the current architecture and tests before making edits.
