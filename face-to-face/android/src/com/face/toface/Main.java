@@ -58,6 +58,7 @@ public class Main extends Activity{
   @JavascriptInterface public void page(String k){h.post(()->{String m="https://music.youtube.com/",y="https://www.youtube.com/";switch(k){case"home":show(YTM,m);break;case"charts":show(YTM,m+"charts");break;case"new":show(YTM,m+"new_releases");break;case"explore":show(YTM,m+"explore");break;case"library":show(YTM,m+"library");break;case"liked":show(YTM,m+"playlist?list=LM");break;case"history":show(YTM,m+"history");break;case"ythome":show(YT,y);break;case"subs":show(YT,y+"feed/subscriptions");break;case"ythistory":show(YT,y+"feed/history");break;case"later":show(YT,y+"playlist?list=WL");break;}});}
   @JavascriptInterface public void pageOpen(String u){h.post(()->page.open(u));}
   @JavascriptInterface public void pageDo(String k){h.post(()->page.act(k));}
+  @JavascriptInterface public void pageTap(double x,double y){h.post(()->page.tap(x,y));}
   @JavascriptInterface public void pageRun(String id,String code){h.post(()->page.run(id,code));}
   @JavascriptInterface public void pageGrab(String id,double x,double y,double w,double t){h.post(()->page.grab(id,x,y,w,t));}
   @JavascriptInterface public String pageShared(){String u=page.shared;page.shared="";return u;}
