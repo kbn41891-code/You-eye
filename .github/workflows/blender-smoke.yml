@@ -1,0 +1,35 @@
+name: Face2Face Blender smoke test
+
+on:
+  push:
+    branches:
+      - "claude/hopeful-archimedes-1xkegq"
+    paths:
+      - ".devcontainer/**"
+      - ".github/workflows/blender-smoke.yml"
+  pull_request:
+    paths:
+      - ".devcontainer/**"
+      - ".github/workflows/blender-smoke.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blender-smoke-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  blender-headless:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Install Blender
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y blender
+      - name: Verify Blender and GLB export
+        run: bash .devcontainer/verify-blender.sh
