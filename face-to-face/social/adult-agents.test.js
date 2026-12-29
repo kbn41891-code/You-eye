@@ -125,6 +125,8 @@ test('starts synchronized room choreography on two consenting room actors', () =
   assert.deepEqual(started, [42.5, 42.5]);
   assert.equal(pair[0].stand.yaw, 1.12);
   assert.equal(pair[1].stand.yaw, -1.12);
+  a.revokeConsent('owner');
+  assert.deepEqual(started.slice(2), ['stopped', 'stopped']);
 });
 
 test('withdrawal clears accessories and restores partial clothing on the shared-room actor', () => {
