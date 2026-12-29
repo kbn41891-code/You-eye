@@ -127,6 +127,26 @@ test('starts synchronized room choreography on two consenting room actors', () =
   assert.equal(pair[1].stand.yaw, -1.12);
 });
 
+test('withdrawal clears accessories and restores partial clothing on the shared-room actor', () => {
+  const a = setupRoom();
+  const changes = [];
+  const roomActor = {
+    pu: { three: true }, stand: {},
+    change(target, done) { changes.push(target); done(); return true; },
+    worn(target) { changes.push(['worn', target]); }
+  };
+  a.enable(true, actors);
+  a.consent('owner', { explicit: true, adultConfirmed: true, intensityMax: 3 });
+  a.beginScene('room-cleanup', actors);
+  assert.equal(a.execute('set_body_state', { state: 'partial' }, { actors, actor: roomActor }).code, 'BODY_STATE_SET');
+  assert.equal(a.execute('equip_toy', { toy_id: 'adult_wand', attachment: 'hand_right' }, { actors, actor: roomActor }).code, 'PROP_ATTACHED');
+  assert.equal(roomActor.stand.hold.k, 'adult_wand');
+  a.revokeConsent('owner');
+  assert.equal(roomActor.stand.hold, null);
+  assert.equal(a.status().bodyState, 'clothed');
+  assert.equal(changes.length, 2);
+});
+
 test('withdrawal stops the scene and blocks subsequent actions', () => {
   const a = setup();
   a.enable(true, actors);
