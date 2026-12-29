@@ -130,7 +130,7 @@ class OpenAICompatibleProvider(Provider):
         self.key_env, self.timeout, self.retries, self.local = key_env, timeout, retries, local
 
     def _post(self, body: bytes) -> dict:
-        headers = {"Content-Type": "application/json"}
+        headers = {"Content-Type": "application/json", "User-Agent": "hive/1.0"}  # some hosts refuse Python's default name
         if not self.local:
             headers["Authorization"] = f"Bearer {os.environ.get(self.key_env or '', '') or 'injected-by-proxy'}"
         delay = 5.0
@@ -168,8 +168,8 @@ class OpenAICompatibleProvider(Provider):
 # are starting points; free model line-ups change, so every one can be overridden.
 FREE_PRESETS = {
     "gemini": ("https://generativelanguage.googleapis.com/v1beta/openai", "gemini-2.5-flash", "GEMINI_API_KEY"),
-    "groq": ("https://api.groq.com/openai/v1", "llama-3.3-70b-versatile", "GROQ_API_KEY"),
-    "openrouter": ("https://openrouter.ai/api/v1", "qwen/qwen3-coder:free", "OPENROUTER_API_KEY"),
+    "groq": ("https://api.groq.com/openai/v1", "openai/gpt-oss-120b", "GROQ_API_KEY"),
+    "openrouter": ("https://openrouter.ai/api/v1", "google/gemma-4-31b-it:free", "OPENROUTER_API_KEY"),
     "cerebras": ("https://api.cerebras.ai/v1", "qwen-3-coder-480b", "CEREBRAS_API_KEY"),
     "mistral": ("https://api.mistral.ai/v1", "codestral-latest", "MISTRAL_API_KEY"),
     "ollama": ("http://localhost:11434/v1", "qwen2.5-coder:7b", None),

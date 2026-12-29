@@ -1,0 +1,4 @@
+{
+  "sd15": {"file": "v1-5-pruned-emaonly-fp16.safetensors", "folder": "checkpoints", "licence": "CreativeML OpenRAIL-M (has rules on use)",
+           "url": "https://huggingface.co/Comfy-Org/stable-diffusion-v1-5-archive", "needs": "4 GB graphics memory, or a slow processor"}
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Starter room",
+  "enabled": true,
+  "items": [
+    {"id": "home", "name": "Room", "kind": "environment", "asset": "room"},
+    {"id": "player", "name": "You", "kind": "character", "asset": "ana", "place": [0, 0, -1.2], "player": true},
+    {"id": "leo", "name": "Leo", "kind": "character", "asset": "leo", "place": [1.6, 0, 1.2], "turn": 205, "actions": ["talk"], "move": "big wave", "text": "Hi! Pick up the crate if you like."},
+    {"id": "crate", "name": "Crate", "kind": "prop", "asset": "crate", "place": [-1.6, 0, 0.6], "turn": 12, "actions": ["pick_up", "look"], "text": "A small wooden crate."},
+    {"id": "table", "name": "Table", "kind": "prop", "asset": "table", "place": [-1.4, 0, 1.9], "actions": ["look"], "text": "A sturdy table."},
+    {"id": "stool", "name": "Stool", "kind": "prop", "asset": "stool", "place": [1.9, 0, -0.9], "actions": ["sit"]},
+    {"id": "lamp", "name": "Lantern", "kind": "prop", "asset": "lantern", "place": [2.6, 0, 2.1], "actions": ["look"], "text": "An old lantern."}
+  ]
+}

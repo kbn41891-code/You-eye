@@ -1,0 +1,56 @@
+{
+ "about": "a plain two-tone colour, made without any AI model: the fallback when no model is installed",
+ "models": [],
+ "defaults": {
+  "width": 256,
+  "height": 256,
+  "colour": 9069122,
+  "second": 7029550,
+  "mix": 0.35
+ },
+ "graph": {
+  "1": {
+   "class_type": "EmptyImage",
+   "inputs": {
+    "width": "{{width}}",
+    "height": "{{height}}",
+    "batch_size": 1,
+    "color": "{{colour}}"
+   }
+  },
+  "2": {
+   "class_type": "EmptyImage",
+   "inputs": {
+    "width": "{{width}}",
+    "height": "{{height}}",
+    "batch_size": 1,
+    "color": "{{second}}"
+   }
+  },
+  "3": {
+   "class_type": "ImageBlend",
+   "inputs": {
+    "image1": [
+     "1",
+     0
+    ],
+    "image2": [
+     "2",
+     0
+    ],
+    "blend_factor": "{{mix}}",
+    "blend_mode": "normal"
+   }
+  },
+  "4": {
+   "class_type": "SaveImage",
+   "inputs": {
+    "images": [
+     "3",
+     0
+    ],
+    "filename_prefix": "gdp"
+   }
+  }
+ }
+}

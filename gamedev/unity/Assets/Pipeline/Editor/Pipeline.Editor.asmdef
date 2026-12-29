@@ -1,0 +1,1 @@
+{"name":"Pipeline.Editor","rootNamespace":"Pipeline.EditorTools","references":["Pipeline.Runtime"],"includePlatforms":["Editor"]}

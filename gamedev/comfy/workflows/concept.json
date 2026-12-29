@@ -1,0 +1,110 @@
+{
+ "about": "a picture of an idea, for looking at or for turning into a model",
+ "models": [
+  "sd15"
+ ],
+ "defaults": {
+  "width": 512,
+  "height": 512,
+  "steps": 20,
+  "cfg": 7.0,
+  "negative": "text, watermark, cropped, blurry"
+ },
+ "graph": {
+  "1": {
+   "class_type": "CheckpointLoaderSimple",
+   "inputs": {
+    "ckpt_name": "{{model_sd15}}"
+   }
+  },
+  "2": {
+   "class_type": "StringConcatenate",
+   "inputs": {
+    "string_a": "{{prompt}}",
+    "string_b": "single object, centred, whole object in view, plain light grey background, soft studio light, concept art",
+    "delimiter": ", "
+   }
+  },
+  "3": {
+   "class_type": "CLIPTextEncode",
+   "inputs": {
+    "text": [
+     "2",
+     0
+    ],
+    "clip": [
+     "1",
+     1
+    ]
+   }
+  },
+  "4": {
+   "class_type": "CLIPTextEncode",
+   "inputs": {
+    "text": "{{negative}}",
+    "clip": [
+     "1",
+     1
+    ]
+   }
+  },
+  "5": {
+   "class_type": "EmptyLatentImage",
+   "inputs": {
+    "width": "{{width}}",
+    "height": "{{height}}",
+    "batch_size": 1
+   }
+  },
+  "6": {
+   "class_type": "KSampler",
+   "inputs": {
+    "seed": "{{seed}}",
+    "steps": "{{steps}}",
+    "cfg": "{{cfg}}",
+    "sampler_name": "dpmpp_2m",
+    "scheduler": "karras",
+    "denoise": 1.0,
+    "model": [
+     "1",
+     0
+    ],
+    "positive": [
+     "3",
+     0
+    ],
+    "negative": [
+     "4",
+     0
+    ],
+    "latent_image": [
+     "5",
+     0
+    ]
+   }
+  },
+  "7": {
+   "class_type": "VAEDecode",
+   "inputs": {
+    "samples": [
+     "6",
+     0
+    ],
+    "vae": [
+     "1",
+     2
+    ]
+   }
+  },
+  "8": {
+   "class_type": "SaveImage",
+   "inputs": {
+    "images": [
+     "7",
+     0
+    ],
+    "filename_prefix": "gdp"
+   }
+  }
+ }
+}
