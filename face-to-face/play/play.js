@@ -36,7 +36,7 @@
       box.hidden = false; if (X().rest) X().rest(true); return new Promise((ok, no) => { let n = 0; const i = setInterval(() => { if (play()) { clearInterval(i); ok(); } else if (++n > 400) { clearInterval(i); no(Error('slow')); } }, 150); });
     },
     close() { if (!Play.on) return; say_++; window.Kit && Kit.stop(); if (ui()) { ui().using(false); ui().off(); } live && live.close(); box.hidden = true; if (X().rest) X().rest(false); },
-    back() { if (window.Web && Web.back()) return true; if (!Play.on) return false; if (!(ui() && ui().back())) Play.close(); return true; },
+    back() { if (window.Menu && Menu.back()) return true; if (window.Web && Web.back()) return true; if (!Play.on) return false; if (!(ui() && ui().back())) Play.close(); return true; },
     /** What was typed or said. true: the room took it */
     take(t) { if (!Play.on) { if (window.Web && Web.take(t)) return true; if (/^\s*(let'?s )?(open|go to|enter|show me) (the |our )?(3 ?d |three d )room\b/i.test(t)) { Play.open(); return true; } return false; } if (/\b(leave|close) (the )?room\b/i.test(t)) { Play.close(); return true; } if (ui()) ui().hear(t); return true; }
   };
