@@ -1,5 +1,5 @@
 {
-  "name": "Face2Face Android and test environment",
+  "name": "Face2Face Android, Blender and 3D test environment",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
   "features": {
     "ghcr.io/devcontainers/features/java:1": {
