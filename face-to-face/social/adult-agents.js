@@ -54,11 +54,11 @@
     equipped: null
   };
   const own = v => Object.prototype.hasOwnProperty.call(v || {}, 'id');
-  const adult = actor => !!actor && actor.adult === true && Number(actor.age) >= 18;
+  const adult = actor => !!actor && actor.adult === true && Number.isFinite(Number(actor.age)) && Number.isInteger(Number(actor.age)) && Number(actor.age) >= 18;
   const result = (ok, code, detail) => ({ ok, code, detail, version: VERSION });
   const clone = v => JSON.parse(JSON.stringify(v));
   const grantConsent = (participantId, opts = {}) => {
-    if (!participantId || opts.explicit !== true || opts.adultConfirmed !== true) return result(false, 'CONSENT_NOT_VERIFIED', 'The participant must explicitly confirm they are 18 or older and opt in. This is self-attestation, not identity verification.');
+    if (typeof participantId !== 'string' || !participantId.trim() || opts.explicit !== true || opts.adultConfirmed !== true) return result(false, 'CONSENT_NOT_VERIFIED', 'A valid participant ID and explicit adult self-attestation and opt-in are required. This is self-attestation, not identity verification.');
     state.consent[participantId] = { explicit: true, adultConfirmed: true, intensityMax: Math.max(0, Math.min(5, Number(opts.intensityMax) || 0)), at: Date.now() };
     return result(true, 'CONSENT_GRANTED', 'Consent applies only to this scene and can be withdrawn at any time.');
   };
@@ -74,7 +74,7 @@
     if (whole && whole.stop) whole.stop();
     return result(true, 'CONSENT_REVOKED', 'Scene stopped, attached accessory cleared, and consent withdrawn.');
   };
-  const participantsReady = actors => Array.isArray(actors) && actors.length >= 1 && actors.length <= 10 && new Set(actors.map(a => a && a.id)).size === actors.length && actors.every(a => adult(a) && state.consent[a.id] && state.consent[a.id].explicit);
+  const participantsReady = actors => Array.isArray(actors) && actors.length >= 1 && actors.length <= 10 && actors.every(a => a && typeof a.id === 'string' && a.id.trim()) && new Set(actors.map(a => a.id)).size === actors.length && actors.every(a => adult(a) && state.consent[a.id] && state.consent[a.id].explicit);
   const beginScene = (sceneId, actors) => {
     const id = String(sceneId || '').trim().slice(0, 80);
     if (!state.enabled || !id) return result(false, 'CONSENT_REQUIRED', 'Adult mode and a valid scene identifier are required.');
