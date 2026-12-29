@@ -2,7 +2,7 @@
 set -euo pipefail
 
 sudo apt-get update
-sudo apt-get install -y curl unzip zip
+sudo DEBIAN_FRONTEND=noninteractive apt-get install -y curl unzip zip blender
 
 export ANDROID_HOME="${ANDROID_HOME:-$HOME/android-sdk}"
 export ANDROID_SDK_ROOT="$ANDROID_HOME"
@@ -29,4 +29,8 @@ EOF
 cd "$(dirname "$0")/../face-to-face/server"
 npm ci
 
-echo "Face2Face environment ready. Run: bash face-to-face/dev/verify.sh"
+echo "Checking Blender headless installation..."
+bash .devcontainer/verify-blender.sh
+
+echo "Face2Face environment ready. Blender is available for headless asset generation."
+echo "Run: bash face-to-face/dev/verify.sh"
