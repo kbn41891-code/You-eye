@@ -11,5 +11,5 @@ def r(a,b):
 r("if(window.House&&House.take(text))","if(window.Play&&Play.take(text)){say.value='';heard=prefix='';spoke=false;return}if(window.House&&House.take(text))")
 r("Object.assign(APPX,{tracks:trackOf,","Object.assign(APPX,{ears:on=>on?resumeEars():restEars(),tracks:trackOf,")
 r("'home/house.js',","'home/house.js','play.js','web.js','things.js','menu.js',")
-r("'Listening… just talk'):'Say something'","'Listening… just talk'):window.Web&&Web.on?'Tell me what to do with this page':'Say something'")
+r("'Listening… just talk'):'Say something'","'Listening… just talk'):window.Web&&Web.on?'Tell me what to do here':'Say something'")
 shutil.copy(D+'things.js',W+'/things.js');open(W+'/index.html','w').write(s)

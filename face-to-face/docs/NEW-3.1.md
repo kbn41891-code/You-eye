@@ -1,6 +1,6 @@
 # New in 3.1
 
-**A bar for telling them what to do with a web page.** With a page behind the characters, the box at the bottom says "Tell me what to do with this page". Type it or say it with Talk. Above it are ready-made buttons: All commands, Number everything, Search, Try, Buy, Press, Scroll, Read this page, What's here, Close the pop-up.
+**A bar for telling them what to do with a web page.** With a page behind the characters, the box at the bottom says "Tell me what to do here". Type it or say it with Talk. Above it are ready-made buttons: All commands, Number everything, Search, Try, Buy, Press, Scroll, Read this page, What's here, Close the pop-up.
 
 Things to say: "try on the black hat", "buy the red mug", "number everything" then "take number 3", "press Men", "open the first one", "search for boots", "find reviews", "type hello in the box", "play the video", "read the page", "what's here", "scroll down", "close the pop-up", "put it back", "go back".
 
@@ -13,3 +13,5 @@ How it is kept from being real (`play/page.js` `guard`, `Page.java` `till`): pre
 Signing in, sending, posting, deleting and agreeing to things are left to you.
 
 **Limits.** Some shops refuse browsers they don't know, or show a waiting page. Pictures inside a frame from another site come out as one card. A thing that was bought is a flat picture of itself in the house, not a solid model.
+
+**3.1.1** The characters stand clear of the bar on every screen shape.
