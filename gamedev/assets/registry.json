@@ -6,12 +6,15 @@
     "boxing": 7.95,
     "charleston": 2.65,
     "deep bow": 3.5,
+    "drink soda": 7.95,
     "freestyle dance": 7.7,
     "idle": 3.95,
     "jumping jacks": 3.1,
     "laughing": 7.95,
     "macarena": 7.95,
+    "phone": 4.3,
     "pick up": 4.65,
+    "put on a jacket": 6.05,
     "robot": 7.95,
     "run": 1.15,
     "salsa": 7.95,
@@ -33,36 +36,36 @@
   "files": {
    "blend": {
     "path": "out/starter/ana/character.blend",
-    "sha256": "1dd0c5c0c7ac0b53290eaba43d44fa123f33d795d283671d45fbec08c8348267"
+    "sha256": "85cf54c12f81ff62c6cafe5f3652278842ebe98312bce22f6376c7f4c4ecc2de"
    },
    "fbx": {
     "path": "out/starter/ana/character.fbx",
-    "sha256": "eb05c33b32aad247d9c997c83f35978a7d28b09a79747d1e81d2acec02c65f01"
+    "sha256": "c1124d42f9ae0520467773b4990a6bb26506f1dbd9fc53304662daf879775071"
    },
    "glb": {
     "path": "out/starter/ana/character.glb",
-    "sha256": "d0f611671c5c3d9083e25e153aa737961d84b1d30ca938c67b1faa6eca733e29"
+    "sha256": "a9259f090fe7a5e0f29b106024b5981a0ae9f9360cd71cac6fc5c9a0c711b88b"
    },
    "move0": {
     "path": "out/starter/ana/move0.png",
-    "sha256": "c39f3f3d44f8070fc34717b1ad5b141ca18f160a4b0ef6ae34acb5a6b94b0efe"
+    "sha256": "3348f9e9553b8e2e0c3c5d66a0809e78fee5e2e0e6ed1c1cab0ac73d84da96bf"
    },
    "move1": {
     "path": "out/starter/ana/move1.png",
-    "sha256": "576ebd38ddda93080779693cfd88fc0abd6e51ffe0ff7e7e3dcda1790b442367"
+    "sha256": "94915a13eb9aef23a6956ea2766f617d34a6e82534c65e3c8f077f627221cb9b"
    },
    "move2": {
     "path": "out/starter/ana/move2.png",
-    "sha256": "c26471a57c342b3160006a7fc38a91a0f0d5d7e6107dbfd913f9a2a9cb366703"
+    "sha256": "12ad4e6bb0bbace570a244cfa126ed557670af8a6b6b424c17257a14cee6aae6"
    },
    "standing": {
     "path": "out/starter/ana/standing.png",
-    "sha256": "d8911b2b71016fb549bf9696677ad9b59b77f529f947b260f63f96ed45bbbc20"
+    "sha256": "0df1dced234d660fe5c6641b1eea6dac0d84804ae9faa5623fab56f976e4e6e5"
    }
   },
   "kind": "character",
   "licence": "CC0-1.0 (MakeHuman body); CMU motion capture, free for any use",
-  "made": "2026-12-29T02:33:47Z",
+  "made": "2026-12-29T03:08:39Z",
   "parents": [],
   "recipe": {
    "age": 30,
@@ -85,13 +88,16 @@
     "macarena",
     "robot",
     "charleston",
-    "salsa"
+    "salsa",
+    "put on a jacket",
+    "drink soda",
+    "phone"
    ],
    "max_seconds": 8,
    "sex": 1
   },
   "tool": "blender.character",
-  "version": 7
+  "version": 8
  },
  "computer": {
   "facts": {

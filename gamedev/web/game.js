@@ -4,6 +4,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { Alive } from './alive.js';
 import { host, beat, speak } from './sound.js';
 import { menus } from './menus.js';
+import { shop } from './shop.js';
 const { items, assets, models } = window.GAME, $ = id => document.getElementById(id);
 const HAND_THERE = 1.6, HAND_REACH = .7, SIT_BACK = .33, BODY = .24, REACH = 1.4;
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), flat = v => (v.y = 0, v), wait = s => new Promise(r => timers.push({ s, r })), timers = [];
@@ -57,11 +58,12 @@ class Person {
     const p = this.pace || 0, w = this.speed.walk, r = this.speed.run, k = p < w ? p / w : 1, j = p > w ? Math.min(1, (p - w) / (r - w)) : 0;
     if (this.one) { this.left -= dt; this.oneW = Math.min(1, this.oneW + dt * 4); if (this.left < .25) this.oneW = Math.min(this.oneW, Math.max(0, this.left * 4)); this.one.setEffectiveWeight(this.oneW); { const c = this.clips[this.now], r = this.o.rotation.y, k = dt / c.duration, x = c.go[0] * k, z = c.go[1] * k; if (x || z) { this.o.position.x += x * Math.cos(r) + z * Math.sin(r); this.o.position.z += z * Math.cos(r) - x * Math.sin(r); keepOut(this); } } if (this.left <= 0) { this.one.stop(); this.one = null; this.oneW = 0; this.busy = false; this.done(true); } }
     const rest = 1 - this.oneW; for (const [n, x] of [['idle', 1 - k], ['walk', k * (1 - j)], ['run', j]]) this.act[n] && this.act[n].setEffectiveWeight(x * rest); this.mix.update(dt);
-    const other = behind ? cam.position : this === me ? near && near.person ? near.person.eyes : null : me.eyes; this.alive.tick(dt, this.look || other, this.front, this.voice ? this.voice.level() : 0, this.one && /dance|salsa|macarena|charleston|robot|laugh|wave/.test(this.now) ? .7 : this.smile, this.reach);
+    const other = behind ? cam.position : this === me ? near && near.person ? near.person.eyes : null : me.eyes; this.alive.tick(dt, (typeof this.look === 'function' ? this.look() : this.look) || other, this.front, this.voice ? this.voice.level() : 0, this.one && /dance|salsa|macarena|charleston|robot|laugh|wave/.test(this.now) ? .7 : this.smile, typeof this.reach === 'function' ? this.reach() : this.reach);
   }
 }
 const DANCES = ['freestyle dance', 'twist dance', 'macarena', 'robot', 'charleston', 'salsa'];
-const ui = menus({ host, beat, say, atRadio, party, be, things, use: () => use(), get me() { return me; }, get mine() { return mine; }, get held() { return held; }, get near() { return near; }, set near(t) { near = t; }, DANCES, music: () => music, screenOn, screenOff, get behind() { return behind; } });
+const buy = shop({ host, wait, frame: () => frame(), scene, cam, get behind() { return behind; } });
+const ui = menus({ buy, host, beat, say, atRadio, party, be, things, use: () => use(), get me() { return me; }, get mine() { return mine; }, get held() { return held; }, get near() { return near; }, set near(t) { near = t; }, DANCES, music: () => music, screenOn, screenOff, get behind() { return behind; } });
 const framers = [], frame = () => new Promise(r => framers.push(r));
 function keepOut(p) { // the body is a circle; walls and things are boxes, people are circles
   const q = p.o.position;
@@ -104,15 +106,15 @@ async function screenOn(then) {
   await wait(.5); for (let k = 0; k < 1;) { k = Math.min(1, k + await frame() / 1.1); const s = k * k * (3 - 2 * k); own = [p0.clone().lerp(p1, s), q0.clone().slerp(q1, s)]; }
   behind = true; for (const o of [room, ground, ...things.filter(t => !t.person).map(t => t.o)]) o.visible = false; for (const t of things) if (!t.person) t.solid = false; shade.visible = true; scene.background = null; document.body.classList.add('behind'); me.o.position.y = 0;
   const all = [me, ...things.map(t => t.person).filter(Boolean)]; yaw = Math.PI; pitch = .04; own = null; glide = { from: cam.position.clone(), q: cam.quaternion.clone(), t: 0 }; me.busy = false;
-  all.forEach((p, i) => { p.stop(); const go = () => p.busy ? setTimeout(go, 60) : p.goTo(V((i % 2 ? 1 : -1) * (.36 + .72 * (i >> 1)), 0, (i >> 1) * -.35), V(0, 0, 1)); go(); }); return true;
+  all.forEach((p, i) => { p.stop(); p.home = V((i % 2 ? 1 : -1) * (.36 + .72 * (i >> 1)), 0, (i >> 1) * -.35); const go = () => p.busy ? setTimeout(go, 60) : p.goTo(p.home, V(0, 0, 1)); go(); }); return true;
 }
 function screenOff() {
-  if (!behind) return; behind = false; const t = computer(); if (t.glass) t.glass.material = t.glass.plain; for (const o of [room, ground, ...things.map(t => t.o)]) o.visible = true; for (const t of things) if (!t.person) t.solid = true; shade.visible = false; scene.background = SKY; document.body.classList.remove('behind'); document.documentElement.classList.remove('see'); glide = { from: cam.position.clone(), q: cam.quaternion.clone(), t: 0 }; for (const p of [me, ...things.map(t => t.person)]) p && keepOut(p);
+  if (!behind) return; behind = false; buy.drop(); const t = computer(); if (t.glass) t.glass.material = t.glass.plain; for (const o of [room, ground, ...things.map(t => t.o)]) o.visible = true; for (const t of things) if (!t.person) t.solid = true; shade.visible = false; scene.background = SKY; document.body.classList.remove('behind'); document.documentElement.classList.remove('see'); glide = { from: cam.position.clone(), q: cam.quaternion.clone(), t: 0 }; for (const p of [me, ...things.map(t => t.person)]) p && keepOut(p);
 }
 let music = false, danced = {};
 function party(on) { music = on; for (const t of things) if (t.person && !on && DANCES.includes(t.person.now)) t.person.stop(); if (!on && me && DANCES.includes(me.now)) me.stop(); }
 function partyTick() { // whoever has nothing to do dances while the music plays
-  if (!music) return; for (const t of things) { const p = t.person; if (!p || p.busy || p.voice || near === t || p.o.position.distanceTo(me.o.position) > 7) continue; let d; do d = pick(DANCES); while (d === danced[t.item.id]); danced[t.item.id] = d; p.play(d); }
+  if (!music) return; for (const t of things) { const p = t.person; if (!p || p.busy || p.voice || p.prop || p.trying || near === t || p.o.position.distanceTo(me.o.position) > 7) continue; let d; do d = pick(DANCES); while (d === danced[t.item.id]); danced[t.item.id] = d; p.play(d); }
 }
 /** You go on as someone else in the room; the one you were stays, as a person of their own */
 function be(t) {
@@ -127,7 +129,7 @@ async function putDown() {
 // ---- hands on the glass, or keys and mouse
 const key = {}, touch = {}; let yaw = 0, pitch = .2, stick = null;
 addEventListener('keydown', e => { if (e.target.closest && e.target.closest('input,dialog')) return; key[e.key.toLowerCase()] = 1; if (e.key.toLowerCase() === 'e' && !e.repeat) use(); }); addEventListener('keyup', e => key[e.key.toLowerCase()] = 0); addEventListener('blur', () => { for (const k in key) key[k] = 0; });
-const c = $('c');
+const c = $('c'); let tap = null; c.addEventListener('pointerdown', e => { tap = { x: e.clientX, y: e.clientY, t: performance.now() }; }); c.addEventListener('pointerup', e => { if (tap && behind && performance.now() - tap.t < 350 && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 10) ui.tapped(e.clientX, e.clientY); tap = null; });
 c.addEventListener('pointerdown', e => { try { c.setPointerCapture(e.pointerId); } catch { } const left = e.pointerType !== 'mouse' && e.clientX < innerWidth / 2; touch[e.pointerId] = { x: e.clientX, y: e.clientY, left }; if (left) stick = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0 }; });
 c.addEventListener('pointermove', e => { const t = touch[e.pointerId]; if (!t) return; if (stick && stick.id === e.pointerId) { stick.dx = e.clientX - stick.x; stick.dy = e.clientY - stick.y; } else if (!t.left) { yaw -= (e.clientX - t.x) * .006; pitch = Math.max(-.15, Math.min(1, pitch + (e.clientY - t.y) * .005)); } t.x = e.clientX; t.y = e.clientY; });
 for (const n of ['pointerup', 'pointercancel']) c.addEventListener(n, e => { delete touch[e.pointerId]; if (stick && stick.id === e.pointerId) stick = null; });
@@ -152,7 +154,7 @@ function loop(ms) {
 }
 function tick(dt) {
   now += dt; for (const r of framers.splice(0)) r(dt); for (let i = timers.length; i--;) if ((timers[i].s -= dt) <= 0) timers.splice(i, 1)[0].r();
-  if (glide) glide.t = Math.min(1, glide.t + dt / .9); drive(dt); partyTick(); me.tick(dt); for (const t of things) t.person && t.person.tick(dt); if (held && held.carry !== undefined) { me.o.updateMatrixWorld(true); carry(held, dt); }
+  if (glide) glide.t = Math.min(1, glide.t + dt / .9); drive(dt); partyTick(); me.tick(dt); for (const t of things) t.person && t.person.tick(dt); buy.tick(dt); if (held && held.carry !== undefined) { me.o.updateMatrixWorld(true); carry(held, dt); }
   near = me.busy ? null : held || nearest(); const b = $('use'), label = !near ? '' : held ? 'Put down' : ({ pick_up: 'Pick up', sit: 'Sit', talk: 'Talk to ' + near.item.name, look: 'Look', music: 'Radio', browse: 'Computer' })[near.item.actions[0]] || near.item.name; b.hidden = !label; if (label && b.textContent !== label) b.textContent = label;
   if (now > sayTill) $('say').style.opacity = 0; const k = stick || { x: 84, y: innerHeight - (behind ? 136 : 96), dx: 0, dy: 0 }, l = Math.hypot(k.dx, k.dy) || 1, m = Math.min(1, 50 / l);
   $('ring').style.cssText = `left:${k.x}px;top:${k.y}px`; $('knob').style.cssText = `left:${k.x + k.dx * m}px;top:${k.y + k.dy * m}px`;
@@ -167,7 +169,7 @@ function tick(dt) {
     if (i.kind === 'character') { const p = new Person(o, g.animations, kit[i.asset], i); if (i.player) { me = p; mine = i; yaw = o.rotation.y; } else things.push({ item: i, o, person: p }); } else things.push({ item: i, o, box: boxOf(o), solid: true });
   }
   { const all = [me, ...things.map(t => t.person).filter(Boolean)], pool = {}; for (const p of all) for (const n in p.clips) pool[n] = pool[n] || [p.clips[n], p.hip]; for (const p of all) for (const n in pool) if (!p.clips[n]) { const c = pool[n][0].clone(), [x, z] = pool[n][0].go; p.add(c, p.hip / pool[n][1]); p.clips[n].go = [x, z]; } }
-  say('Left thumb walks, right thumb looks around. Or use W A S D, the mouse and E.'); window.PLAY = { get me() { return me; }, get music() { return music; }, get behind() { return behind; }, screenOn, screenOff, be, party, ui, hear: ui.hear, things, use, tick, view, shoot: (a, b) => { const c = cam.clone(); c.position.copy(a); c.lookAt(b); own = [a, c.quaternion.clone()]; }, walls, held: () => held, near: () => near, stick: s => stick = s }; requestAnimationFrame(loop);
+  say('Left thumb walks, right thumb looks around. Or use W A S D, the mouse and E.'); window.PLAY = { buy, cam, get me() { return me; }, get music() { return music; }, get behind() { return behind; }, screenOn, screenOff, be, party, ui, hear: ui.hear, things, use, tick, view, shoot: (a, b) => { if (!a) return void (own = null); const c = cam.clone(); c.position.copy(a); c.lookAt(b); own = [a, c.quaternion.clone()]; }, walls, held: () => held, near: () => near, stick: s => stick = s }; requestAnimationFrame(loop);
 })().catch(e => say('The room could not load: ' + e.message));
 function wallsOf(o) { // each upright face at body height, seen from above, is a line to stay away from
   const out = {}; o.traverse(m => { if (!m.isMesh) return; const p = m.geometry.attributes.position, ix = m.geometry.index, at = i => V().fromBufferAttribute(p, ix.getX(i)).applyMatrix4(m.matrixWorld);

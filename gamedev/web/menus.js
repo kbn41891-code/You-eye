@@ -33,7 +33,7 @@ export function menus(G) {
   };
   const paged = p => { page = p; $('where').textContent = p.title || p.url || 'Loading…'; $('w1').disabled = !p.back; };
   const computer = () => {
-    if (live) return open('computer', 'Computer', el('p', { textContent: G.behind ? 'Tap Use the page to scroll and tap it.' : 'Pick a page. It becomes the background, live.' }), line('Search or web address', 'Open', show), row(...[['YouTube', 'https://m.youtube.com/'], ['YouTube Music', 'https://music.youtube.com/'], ['Google', 'https://www.google.com/'], ['Wikipedia', 'https://en.m.wikipedia.org/']].map(([n, u]) => B(n, () => { show(u); sheet.close(); }))), el('p', { className: 'small', textContent: 'To bring a page from Chrome: tap Share there, then Face to face.' }), ...(G.behind ? [row(B('Turn it off', off))] : []));
+    if (live) return open('computer', 'Computer', el('p', { textContent: G.behind ? 'Tap anything on the page and someone will try it. Tap Use the page to scroll and tap it yourself.' : 'Pick a page. It becomes the background, live.' }), line('Search or web address', 'Open', show), row(...[['YouTube', 'https://m.youtube.com/'], ['YouTube Music', 'https://music.youtube.com/'], ['Google', 'https://www.google.com/'], ['Wikipedia', 'https://en.m.wikipedia.org/']].map(([n, u]) => B(n, () => { show(u); sheet.close(); }))), el('p', { className: 'small', textContent: 'To bring a page from Chrome: tap Share there, then Face to face.' }), ...(G.behind ? [row(B('Turn it off', off))] : []));
     if (share) return open('computer', 'Computer', el('p', { textContent: 'Choose your browser window or a tab. It shows live behind everyone, only on this page.' }), row(G.behind ? B('Turn it off', off) : B('Show my browser', () => show(), 'go')));
     open('computer', 'Computer', el('p', { textContent: 'A phone’s web browser can’t show its own screen here. In the Face to face app, this computer puts a live browser behind everyone.' }));
   };
@@ -44,11 +44,24 @@ export function menus(G) {
   const tick = () => { const s = state(); if (s.playing !== G.music()) G.party(s.playing); if (kind === 'music' && JSON.stringify(s) !== last && document.activeElement !== sheet.querySelector('input')) music(); };
   setInterval(tick, 1000);
 
+  // ---- things on the page behind them
+  const folk = () => [{ item: G.mine, person: G.me }, ...G.things.filter(t => t.person)], closest = i => { const x = G.buy.spot(i, 0).at.x; return folk().filter(t => !t.person.trying).sort((a, b) => Math.abs(a.person.o.position.x - x) - Math.abs(b.person.o.position.x - x))[0]; };
+  const pickItem = (i, who = closest(i)) => { if (!who) return; const p = who.person, name = who.item.name === 'You' ? 'you' : who.item.name;
+    open('item', G.buy.short(i.title), el('p', { textContent: i.price || '' }), el('h3', { textContent: 'Who tries it?' }), row(...folk().map(t => { const b = B(t.item.name, () => pickItem(i, t), t === who ? 'go' : ''); b.setAttribute('aria-pressed', String(t === who)); return b; })), row(B('Try it', () => { sheet.close(); G.buy.use(p, i); }, 'go'), B('Everyone try it', () => { sheet.close(); folk().forEach((t, n) => setTimeout(() => G.buy.use(t.person, i), n * 500)); }), ...(i.link ? [B('Open it', () => { sheet.close(); G.buy.open(p, i); })] : []), ...(p.prop ? [B('Put it back', () => { sheet.close(); G.buy.back(p); })] : []), B('Own clothes', () => { sheet.close(); G.buy.undress(p); }))); };
+  const tapped = async (x, y) => { if (!G.buy.live || y < 56) return; const L = await G.buy.list(x / innerWidth, (y - 56) / (innerHeight - 56)); if (L[0]) pickItem(L[0]); else if (sheet.open && kind === 'item') sheet.close(); };
+  const shopWords = async (s, who) => { // true: it was about the page
+    if (!G.behind || !G.buy.live) return false; const all = /\b(everyone|everybody|all of you)\b/.test(s), L = all ? folk() : [who || { person: G.me }];
+    const d = /\bscroll (up|down)\b/.exec(s) || (/^(next|more) (page|items|things)$/.test(s) ? [0, 'down'] : null); if (d) { G.buy.scroll(L[0].person, d[1] === 'up' ? -1 : 1); return true; }
+    if (/\b(put (it|that|them|everything) back|give it back)\b/.test(s)) { for (const t of all || !who ? folk() : L) G.buy.back(t.person); return true; } if (/\b(take (it|that|them|everything) off|own clothes)\b/.test(s)) { for (const t of all || !who ? folk() : L) G.buy.undress(t.person); return true; }
+    const m = /\b(?:try(?: on| out)?|wear|put on|grab|take|hold|pick up|get|show me|drink|use)\b(.*)$/.exec(s); if (!m) return false; const i = await G.buy.named(m[1]); if (!i) { if (!/\btry|wear|put on\b/.test(s)) return false; L[0].person.say('I can’t see that on this page.'); return true; } L.forEach((t, n) => setTimeout(() => G.buy.use(t.person, i), n * 500)); return true;
+  };
+
   // ---- what words mean
   const SMALL = [[/how are you|how's it going/, ['Doing well. You?', 'Good. I like this floor.']], [/your name|who are you/, null], [/\b(hi|hello|hey)\b/, ['Hello!', 'Hey there.']], [/thank/, ['Any time.']], [/bye|see you/, ['See you around.']], [/joke/, ['I would tell you the one about the roof, but it’s over your head.']]];
   async function hear(text) {
     const s = text.toLowerCase().replace(/[^\p{L}\p{N}' ]/gu, ' ').replace(/\s+/g, ' ').trim(), people = G.things.filter(t => t.person), named = people.find(t => new RegExp('\\b' + t.item.name.toLowerCase() + '\\b').test(s)), one = named || withWho || (G.near && G.near.person ? G.near : null) || people.sort((a, b) => a.o.position.distanceTo(G.me.o.position) - b.o.position.distanceTo(G.me.o.position))[0];
     if (/^(be|become|switch to|i want to be|let me be) /.test(s) && named) return void G.be(named);
+    if (await shopWords(s, named)) return;
     const all = MOVES.flatMap(m => m[1]), n = all.find(n => s.includes(n.replace(/ dance$/, ''))) || (/\bdance\b/.test(s) && !/\bstop\b/.test(s) ? G.DANCES[Math.random() * G.DANCES.length | 0] : /\bwave\b/.test(s) ? 'big wave' : /\bbow\b/.test(s) ? 'deep bow' : /\bstretch\b/.test(s) ? 'stretch out' : /\blaugh\b/.test(s) ? 'laughing' : '');
     if (n) { if (named) { named.person.stop(); const go = () => named.person.busy ? setTimeout(go, 60) : named.person.play(n); return go(); } return act(n); }
     if (/^stop( dancing| it)?$/.test(s) && G.me.one) return G.me.stop();
@@ -60,5 +73,5 @@ export function menus(G) {
   }
   $('b1').onclick = () => talk(G.near); $('b2').onclick = moves; $('b3').onclick = music; $('b4').onclick = computer; $('b5').hidden = !host;
   $('b5').onclick = () => open('more', 'More', row(...host.more.map(([n, f]) => B(n, () => { off(); f(); }))));
-  return { computer, using, off, back: () => { if (document.body.classList.contains('using')) { if (page.back) live.back(); else using(false); return true; } if (sheet.open) { sheet.close(); return true; } if (G.behind) { off(); return true; } return false; }, talk, moves, music, hear, close: () => sheet.open ? (sheet.close(), true) : false };
+  return { computer, tapped, using, off, back: () => { if (document.body.classList.contains('using')) { if (page.back) live.back(); else using(false); return true; } if (sheet.open) { sheet.close(); return true; } if (G.behind) { off(); return true; } return false; }, talk, moves, music, hear, close: () => sheet.open ? (sheet.close(), true) : false };
 }

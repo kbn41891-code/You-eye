@@ -5,8 +5,9 @@
   const play = () => frame && frame.contentWindow && frame.contentWindow.PLAY, ui = () => play() && play().ui;
   document.head.append(el('style', { textContent: '#play{position:fixed;top:0;right:0;bottom:0;left:0;z-index:40;background:#2b2f36}#play[hidden]{display:none}#play iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;background:transparent;color-scheme:normal}#play .x{position:absolute;left:12px;top:112px;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#1b1e23cc;color:#fff;font:600 16px system-ui,sans-serif}html.see,html.see body{background:transparent!important}html.see body>*:not(#play){visibility:hidden!important}html.see #play{background:transparent}html.see #play .x{display:none}' }));
   const see = on => { document.documentElement.classList.toggle('see', on); if (!on) document.documentElement.classList.remove('using'); };
+  const asked = {}; let n_ = 0; const ask = f => new Promise((ok, no) => { const id = String(++n_), t = setTimeout(() => { delete asked[id]; no(Error('slow')); }, 8000); asked[id] = v => { clearTimeout(t); ok(v); }; f(id); });
   const live = typeof A.pageOpen === 'function' ? {
-    open(u) { webOpen = true; see(true); A.pageOpen(u); }, close() { if (!webOpen) return; webOpen = false; see(false); A.pageDo('close'); }, back() { A.pageDo('back'); }, use(on) { document.documentElement.classList.toggle('using', on); A.pageDo(on ? 'use' : 'people'); }
+    open(u) { webOpen = true; see(true); A.pageOpen(u); }, close() { if (!webOpen) return; webOpen = false; see(false); A.pageDo('close'); }, back() { A.pageDo('back'); }, run: code => ask(id => A.pageRun(id, code)), grab: (x, y, w, h) => ask(id => A.pageGrab(id, x, y, w, h)).then(u => u || Promise.reject(Error('none'))), use(on) { document.documentElement.classList.toggle('using', on); A.pageDo(on ? 'use' : 'people'); }
   } : null;
   const HOST = window.PlayHost = {
     browser: live, paged() { }, shared() { },
@@ -29,7 +30,7 @@
   let say_ = 0;
   const shared = () => { const u = A.pageShared ? A.pageShared() : ''; if (u) Play.open().then(() => HOST.shared(u)); };
   const Play = window.Play = {
-    get on() { return !!box && !box.hidden; }, shared, paged(p) { HOST.paged(p); },
+    get on() { return !!box && !box.hidden; }, shared, got(id, v) { const f = asked[id]; delete asked[id]; if (f) f(v); }, paged(p) { HOST.paged(p); },
     open() {
       if (!box) { box = el('div', { id: 'play' }); frame = el('iframe', { title: 'The room', src: 'play/index.html' }); const x = el('button', { type: 'button', className: 'x', textContent: 'Leave', onclick: () => Play.close() }); box.append(frame, x); document.body.append(box); }
       box.hidden = false; if (X().rest) X().rest(true); return new Promise((ok, no) => { let n = 0; const i = setInterval(() => { if (play()) { clearInterval(i); ok(); } else if (++n > 400) { clearInterval(i); no(Error('slow')); } }, 150); });
