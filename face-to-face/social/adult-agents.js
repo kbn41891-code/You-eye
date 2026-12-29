@@ -72,6 +72,14 @@
     state.intensity = 0;
     const whole = window.Whole, actor = whole && whole.me;
     const equippedActor = state.equippedActor, bodyActor = state.bodyActor;
+    // Stop motion first so a later stop call cannot cancel the clothing restoration transition.
+    for (const active of new Set([...state.activeActors, equippedActor, actor, bodyActor].filter(Boolean))) {
+      if (typeof active.stop === 'function') active.stop();
+      if (active.dancing !== undefined) active.dancing = false;
+    }
+    state.activeActors = [];
+    if (window.Duet && typeof window.Duet.stop === 'function') window.Duet.stop();
+    if (whole && whole.stop) whole.stop();
     for (const attached of new Set([equippedActor, actor].filter(Boolean))) {
       if (attached.stand) attached.stand.hold = null;
     }
@@ -86,13 +94,6 @@
       }
     }
     state.bodyActor = null;
-    for (const active of new Set([...state.activeActors, equippedActor, actor, bodyActor].filter(Boolean))) {
-      if (typeof active.stop === 'function') active.stop();
-      if (active.dancing !== undefined) active.dancing = false;
-    }
-    state.activeActors = [];
-    if (window.Duet && typeof window.Duet.stop === 'function') window.Duet.stop();
-    if (whole && whole.stop) whole.stop();
     return result(true, 'CONSENT_REVOKED', 'Scene stopped, consent withdrawn, and attached accessories cleared. Clothing was restored where the renderer supported it.');
   };
   const participantsReady = actors => Array.isArray(actors) && actors.length >= 1 && actors.length <= 10 && actors.every(a => a && typeof a.id === 'string' && a.id.trim()) && new Set(actors.map(a => a.id)).size === actors.length && actors.every(a => adult(a) && state.consent[a.id] && state.consent[a.id].explicit);
