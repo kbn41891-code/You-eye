@@ -71,13 +71,13 @@
     state.sceneId = null;
     state.intensity = 0;
     const whole = window.Whole, actor = whole && whole.me;
-    for (const attached of new Set([state.equippedActor, actor].filter(Boolean))) {
+    const equippedActor = state.equippedActor, bodyActor = state.bodyActor;
+    for (const attached of new Set([equippedActor, actor].filter(Boolean))) {
       if (attached.stand) attached.stand.hold = null;
     }
     state.equipped = null;
     state.equippedActor = null;
     if (state.bodyState === 'partial') {
-      const bodyActor = state.bodyActor;
       const target = { bare: 0, leg: 1.93, arm: 1.97 };
       if (bodyActor && bodyActor.pu && bodyActor.pu.three && typeof bodyActor.change === 'function') {
         if (bodyActor.change(target, () => bodyActor.worn(target))) state.bodyState = 'clothed';
@@ -86,7 +86,7 @@
       }
     }
     state.bodyActor = null;
-    for (const active of new Set([...state.activeActors, state.equippedActor, actor, state.bodyActor].filter(Boolean))) {
+    for (const active of new Set([...state.activeActors, equippedActor, actor, bodyActor].filter(Boolean))) {
       if (typeof active.stop === 'function') active.stop();
       if (active.dancing !== undefined) active.dancing = false;
     }
