@@ -18,6 +18,20 @@ The app works by itself without any of this. Friends, shared rooms and avatars t
 
 From a computer instead: `cd face-to-face/server && npm install && npx wrangler login && npx wrangler deploy`.
 
+## 1A. Deploy from GitHub after the first setup
+
+A manual deployment workflow is now included at **Actions > Face to face server deployment**. It runs only when manually started and the confirmation input is checked.
+
+1. In Cloudflare, create an account API token for Workers deployment. For a first deployment that creates the Worker, grant Workers Admin at the account's Workers product scope. If the Worker already exists, Workers Editor scoped to that Worker is sufficient. See [Cloudflare Workers roles and permissions](https://developers.cloudflare.com/workers/authorization/workers/).
+2. In GitHub, open this repository's **Settings > Secrets and variables > Actions**.
+3. Add two repository secrets:
+   - `CLOUDFLARE_API_TOKEN`: the token you just created.
+   - `CLOUDFLARE_ACCOUNT_ID`: your Cloudflare account ID.
+4. Open **Actions > Face to face server deployment > Run workflow**, check the deployment confirmation, and start it.
+5. When the run succeeds, the Worker address is `https://face-to-face.<your-subdomain>.workers.dev` unless you configured a custom domain.
+
+The workflow does not deploy automatically on ordinary commits. It uses the checked-in Wrangler configuration and the locked server dependencies.
+
 ## 2. Each person's phone
 
 1. Install the APK over the old one. Nothing you set up before is lost.
