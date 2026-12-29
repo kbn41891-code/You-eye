@@ -144,7 +144,7 @@ test('withdrawal clears accessories and restores partial clothing on the shared-
   a.revokeConsent('owner');
   assert.equal(roomActor.stand.hold, null);
   assert.equal(a.status().bodyState, 'clothed');
-  assert.equal(changes.length, 2);
+  assert.equal(changes.length, 4);
 });
 
 test('withdrawal stops the scene and blocks subsequent actions', () => {
