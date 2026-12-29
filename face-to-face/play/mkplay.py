@@ -1,0 +1,11 @@
+# puts the 3D room (gamedev's finished page) into an app page folder made by mkapp.py and mksocial.py:  mkplay.py <page folder> [game.html]
+import sys,os,shutil
+W=sys.argv[1];D=os.path.dirname(os.path.abspath(__file__))+'/';G=sys.argv[2] if len(sys.argv)>2 else D+'../../gamedev/out/starter/page/game.html'
+os.makedirs(W+'/play',exist_ok=True);shutil.copy(G,W+'/play/index.html');shutil.copy(D+'play.js',W+'/play.js')
+s=open(W+'/index.html').read()
+def r(a,b):
+  global s;assert s.count(a)==1,(s.count(a),a[:90]);s=s.replace(a,b)
+r("if(window.House&&House.take(text))","if(window.Play&&Play.take(text)){say.value='';heard=prefix='';spoke=false;return}if(window.House&&House.take(text))")
+r("Object.assign(APPX,{tracks:trackOf,","Object.assign(APPX,{ears:on=>on?resumeEars():restEars(),tracks:trackOf,")
+r("'home/house.js',","'home/house.js','play.js',")
+open(W+'/index.html','w').write(s)

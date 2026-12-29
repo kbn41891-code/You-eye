@@ -77,7 +77,7 @@ def test_versions_and_changes(tmp_path):
 
 # ---- content packs
 def test_packs(place):
-    kinds = {"room": "environment", "ana": "character", "leo": "character", "crate": "prop", "table": "prop", "stool": "prop", "lantern": "prop"}
+    kinds = {"room": "environment", "ana": "character", "leo": "character", "crate": "prop", "table": "prop", "stool": "prop", "lantern": "prop", "mia": "character", "sam": "character", "radio": "prop", "computer": "prop"}
     c = catalogue(place / "content", kinds)
     assert c["packs"] == ["starter"] and sum(i["player"] for i in c["items"]) == 1
     extra = place / "content/extra"

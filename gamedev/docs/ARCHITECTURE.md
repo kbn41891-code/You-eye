@@ -52,7 +52,7 @@ Each run writes `out/<plan>/report.json`. Running again carries on where it stop
 Whole file, faces that point at real corners, triangle count, texture size and format, texture coordinates, bone count, at most 4 bones a corner, weights that add up, the bones a person needs, a sane height, and moves that only turn bones the body has. Limits are in `pipeline.json`.
 
 ## Content packs
-A folder in `content/` with a `pack.json` adds things to the game: which asset, where it stands, what you can do with it (look, pick_up, sit, open, talk, play_move). Delete the folder or set `enabled` to false and it is gone. Mistakes are listed all at once.
+A folder in `content/` with a `pack.json` adds things to the game: which asset, where it stands, what you can do with it (look, pick_up, sit, open, talk, play_move, music, browse; the last two work in the web and app versions, not yet in Unity). Delete the folder or set `enabled` to false and it is gone. Mistakes are listed all at once.
 
 ## Assets and git
 `assets/registry.json` holds each asset's fingerprint, recipe, licence and what it was made from. The files are in `out/`, which is not in git: the plan makes them again. `python -m gdp assets` says `missing` for those.

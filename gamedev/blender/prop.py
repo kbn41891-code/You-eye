@@ -102,6 +102,49 @@ def barrel():
     parts.append(o)
 
 
+def radio():
+    box(0, 0, 0, W, D, H * .82)
+    for s in (-1, 1):
+        for r, h, m in ((.30, .010, trim), (.24, .016, wood), (.08, .024, trim)):
+            disc(s * W * .29, H * .40, r * H, h, m)
+    box(0, -D / 2, H * .30, W * .13, .012, H * .24, trim, .002)
+    for s in (-1, 0, 1):
+        disc(s * W * .045, H * .18, H * .035, .022, trim)
+    for s in (-1, 1):
+        box(s * W * .36, 0, H * .82, W * .03, D * .18, H * .14, trim, .002)
+    box(0, 0, H * .95, W * .75, D * .18, H * .05, trim, .002)
+
+
+def computer():
+    screen = material("screen", "#10141c", .3, 0)
+    d = D * .10
+    box(0, D * .30, H * .22, W, d, H * .78, wood, .006)
+    box(0, D * .30 - d / 2 - .001, H * .27, W * .94, .003, H * .69, screen, 0)
+    box(0, D * .34, .012, W * .10, d * .7, H * .30, wood, .003)
+    box(0, D * .32, 0, W * .40, D * .34, .014, wood, .003)
+    box(0, -D * .30, 0, W * .74, D * .36, .016, wood, .003)
+    for r in range(4):
+        for c in range(12):
+            box((c - 5.5) * W * .058, -D * .30 + (1.5 - r) * D * .078, .016, W * .046, D * .058, .005, trim, 0)
+    box(W * .45, -D * .30, 0, W * .09, D * .26, .024, trim, .008)
+
+
+def disc(x, z, r, h, m):
+    """A flat round part on the front."""
+    me = bpy.data.meshes.new("part")
+    b = bmesh.new()
+    bmesh.ops.create_cone(b, cap_ends=True, segments=20, radius1=r, radius2=r * .92, depth=h)
+    for v in b.verts:
+        v.co = (x + v.co.x, -D / 2 - h / 2 - v.co.z + .001, z + v.co.y)
+    bmesh.ops.recalc_face_normals(b, faces=b.faces)
+    b.to_mesh(me)
+    b.free()
+    me.materials.append(m)
+    o = bpy.data.objects.new("part", me)
+    bpy.context.scene.collection.objects.link(o)
+    parts.append(o)
+
+
 def room():
     t = .1
     box(0, 0, -t, W + 2 * t, D + 2 * t, t, wood, 0)
@@ -116,7 +159,7 @@ def room():
         box(0, -(D + t) / 2, 2.05, door, t, H - 2.05, trim, 0)
 
 
-{"crate": crate, "table": table, "stool": lambda: table(.04), "shelf": shelf, "barrel": barrel, "room": room}[spec["kind"]]()
+{"crate": crate, "table": table, "stool": lambda: table(.04), "shelf": shelf, "barrel": barrel, "radio": radio, "computer": computer, "room": room}[spec["kind"]]()
 
 for o in parts:  # apply bevels
     bpy.context.view_layer.objects.active = o

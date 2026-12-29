@@ -90,7 +90,7 @@ def bounds():
 def save(name, moves=False):
     """GLB to check and share, FBX for Unity, .blend to keep working on."""
     bpy.ops.export_scene.gltf(filepath=path(name + ".glb"), export_format="GLB", export_yup=True, export_apply=not moves, export_animations=moves,
-                              export_skins=moves, export_def_bones=False, **({"export_animation_mode": "ACTIONS"} if moves else {}))
+                              export_skins=moves, export_morph_normal=False, export_def_bones=False, **({"export_animation_mode": "ACTIONS"} if moves else {}))
     for im in bpy.data.images:  # FBX keeps pictures as files, so give each one a file first
         if im.packed_file and im.size[0]:
             im.filepath_raw, im.file_format = path(im.name.split(".")[0] + ".png"), "PNG"

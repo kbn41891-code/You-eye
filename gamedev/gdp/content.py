@@ -7,7 +7,7 @@ from pathlib import Path
 from .errors import BadAsset
 
 ITEM_KINDS = {"prop", "character", "environment"}
-ACTIONS = {"look", "pick_up", "sit", "open", "talk", "play_move"}
+ACTIONS = {"look", "pick_up", "sit", "open", "talk", "play_move", "music", "browse"}
 
 
 def packs(folder: Path) -> list[dict]:

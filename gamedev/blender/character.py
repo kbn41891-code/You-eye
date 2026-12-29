@@ -157,7 +157,15 @@ def fold(f, uv, v, w, inside, deep):
     return np.concatenate([f, more]), np.concatenate([uv, mu]), np.concatenate([v, inside[ids] + way * deep]), np.concatenate([w, w[ids]])
 
 
-def surface(name, v, f, w, mat, uv=None):
+SHAPES = {}  # what a face can do: how far each corner goes
+for k_, d_ in json.load(open(os.path.join(os.path.dirname(__file__), "face.json"))).items():
+    if k_ != "about":
+        full = np.zeros((int(max(src.max(), max(d_["at"]))) + 1, 3))
+        full[d_["at"]] = np.array(d_["move"]).reshape(-1, 3) / 10000
+        SHAPES[k_] = full[src]
+
+
+def surface(name, v, f, w, mat, uv=None, face=False):
     """v: corners, f: triangles, w: pull of each bone, uv: one per triangle corner."""
     used, back = np.unique(f, return_inverse=True)
     f = back.reshape(f.shape)
@@ -170,6 +178,11 @@ def surface(name, v, f, w, mat, uv=None):
         me.uv_layers.new(name="UVMap").data.foreach_set("uv", uv[ok].reshape(-1, 2).astype(np.float32).ravel())
     me.materials.append(mat)
     o = bpy.data.objects.new(name, me)
+    if face:
+        o.shape_key_add(name="Basis", from_mix=False)
+        for k, d in SHAPES.items():
+            key = o.shape_key_add(name=k, from_mix=False)
+            key.data.foreach_set("co", out(v[used] + d[used]).astype(np.float32).ravel())
     bpy.context.scene.collection.objects.link(o)
     w = w[used].copy()
     order = np.argsort(-w, 1)
@@ -249,11 +262,11 @@ foot = is_("Foot", "Toes", "LowerLeg", "UpperLeg")[sf].any(1)
 hidden = is_("UpperArm", "LowerArm", "Shoulder")[sf].any(1) & (np.abs(Cs[:, 0]) < sleeve[0] - .02)
 hidden |= is_("Chest", "Spine", "Hips")[sf].any(1) & (Cs[:, 1] < neck[1] - .09)
 bare = ~foot & ~hidden
-surface("Skin", V, sf[bare], Wt, material("Skin", look["skin"], .55), UV[sraw[bare]])
+surface("Skin", V, sf[bare], Wt, material("Skin", look["skin"], .55), UV[sraw[bare]], True)
 for k, c, r in (("eyes", "#f1efec", .15), ("mouth", "#c9a79c", .4), ("lash", "#1c1512", .9)):
     f, raw = faces(k)
     m = material(k.title(), c, r)
-    o = surface(k.title(), V, f, Wt, m, UV[raw])
+    o = surface(k.title(), V, f, Wt, m, UV[raw], k != "eyes")
     if k == "eyes":  # coloured middle and pupil: the part that looks forward
         o.data.materials.append(material("Iris", look.get("iris", "#5a4632"), .1))
         o.data.materials.append(material("Pupil", "#050505", .05))

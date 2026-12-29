@@ -4,10 +4,15 @@
   "items": [
     {"id": "home", "name": "Room", "kind": "environment", "asset": "room"},
     {"id": "player", "name": "You", "kind": "character", "asset": "ana", "place": [0, 0, -1.2], "player": true},
-    {"id": "leo", "name": "Leo", "kind": "character", "asset": "leo", "place": [1.6, 0, 1.2], "turn": 205, "actions": ["talk"], "move": "big wave", "text": "Hi! Pick up the crate if you like."},
+    {"id": "leo", "name": "Leo", "kind": "character", "asset": "leo", "place": [1.6, 0, 0.7], "turn": 205, "actions": ["talk"], "move": "big wave", "text": "Hi! Pick up the crate if you like."},
     {"id": "crate", "name": "Crate", "kind": "prop", "asset": "crate", "place": [-1.6, 0, 0.6], "turn": 12, "actions": ["pick_up", "look"], "text": "A small wooden crate."},
-    {"id": "table", "name": "Table", "kind": "prop", "asset": "table", "place": [-1.4, 0, 1.9], "actions": ["look"], "text": "A sturdy table."},
+    {"id": "table", "name": "Table", "kind": "prop", "asset": "table", "place": [-1.4, 0, 1.9], "actions": []},
     {"id": "stool", "name": "Stool", "kind": "prop", "asset": "stool", "place": [1.9, 0, -0.9], "actions": ["sit"]},
-    {"id": "lamp", "name": "Lantern", "kind": "prop", "asset": "lantern", "place": [2.6, 0, 2.1], "actions": ["look"], "text": "An old lantern."}
+    {"id": "lamp", "name": "Lantern", "kind": "prop", "asset": "lantern", "place": [2.6, 0, 2.1], "actions": ["look"], "text": "An old lantern."},
+    {"id": "radio", "name": "Radio", "kind": "prop", "asset": "radio", "place": [-1.4, 0.75, 1.68], "turn": 180, "actions": ["music"]},
+    {"id": "desk", "name": "Desk", "kind": "prop", "asset": "table", "place": [1.75, 0, 2.45], "actions": []},
+    {"id": "computer", "name": "Computer", "kind": "prop", "asset": "computer", "place": [1.75, 0.75, 2.27], "turn": 180, "actions": ["browse"]},
+    {"id": "mia", "name": "Mia", "kind": "character", "asset": "mia", "place": [1.4, 0, 5.2], "turn": 200, "actions": ["talk"], "move": "big wave", "text": "Hey! Turn the radio on and we'll dance."},
+    {"id": "sam", "name": "Sam", "kind": "character", "asset": "sam", "place": [-2.7, 0, -1.6], "turn": 60, "actions": ["talk"], "move": "big wave", "text": "Hi, I'm Sam. Want to swap? Tap Be Sam."}
   ]
 }

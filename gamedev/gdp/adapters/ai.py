@@ -69,7 +69,7 @@ class AI(Adapter):
         return Result({"spec": f}, {"spec": spec, "provider": who}, "recipe", "written for this project")
 
 
-KINDS = ("crate", "table", "barrel", "shelf", "stool", "room")
+KINDS = ("crate", "table", "barrel", "computer", "shelf", "stool", "radio", "room")
 
 
 def clean_prop(d) -> dict:

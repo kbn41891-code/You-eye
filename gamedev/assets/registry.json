@@ -3,11 +3,24 @@
   "facts": {
    "clips": {
     "big wave": 2.45,
+    "boxing": 7.95,
+    "charleston": 2.65,
+    "deep bow": 3.5,
+    "freestyle dance": 7.7,
     "idle": 3.95,
+    "jumping jacks": 3.1,
+    "laughing": 7.95,
+    "macarena": 7.95,
     "pick up": 4.65,
+    "robot": 7.95,
     "run": 1.15,
+    "salsa": 7.95,
     "sit down": 5.95,
-    "walk": 2.6
+    "stretch out": 7.95,
+    "tai chi": 7.95,
+    "twist dance": 4.7,
+    "walk": 2.6,
+    "yoga": 7.95
    },
    "size": [
     0.9711,
@@ -20,36 +33,36 @@
   "files": {
    "blend": {
     "path": "out/starter/ana/character.blend",
-    "sha256": "d526458414f3a8098c69dac46bac2f92b70e1a77181e5b8e6230930a297c36eb"
+    "sha256": "1dd0c5c0c7ac0b53290eaba43d44fa123f33d795d283671d45fbec08c8348267"
    },
    "fbx": {
     "path": "out/starter/ana/character.fbx",
-    "sha256": "60653ac8a817ece757064d53244d270855d0b072f3855fa45fda4c976c35a471"
+    "sha256": "eb05c33b32aad247d9c997c83f35978a7d28b09a79747d1e81d2acec02c65f01"
    },
    "glb": {
     "path": "out/starter/ana/character.glb",
-    "sha256": "0eea31c2d0e1f0967186dba0b25873996cf70ea9ad59deb0e4deea59ac0090f7"
+    "sha256": "d0f611671c5c3d9083e25e153aa737961d84b1d30ca938c67b1faa6eca733e29"
    },
    "move0": {
     "path": "out/starter/ana/move0.png",
-    "sha256": "6766b95009a28378420a38a290e37a63554095f7a9b4838a264c3d01893479f5"
+    "sha256": "c39f3f3d44f8070fc34717b1ad5b141ca18f160a4b0ef6ae34acb5a6b94b0efe"
    },
    "move1": {
     "path": "out/starter/ana/move1.png",
-    "sha256": "a1bba89fd0c541e0b057de76a0a84dff8eb349ac951e736d72da3e318cce13aa"
+    "sha256": "576ebd38ddda93080779693cfd88fc0abd6e51ffe0ff7e7e3dcda1790b442367"
    },
    "move2": {
     "path": "out/starter/ana/move2.png",
-    "sha256": "2c10e283f14a0f5578608a761e066c5bd8256d512ac77ce30870fdaa948e9b7b"
+    "sha256": "c26471a57c342b3160006a7fc38a91a0f0d5d7e6107dbfd913f9a2a9cb366703"
    },
    "standing": {
     "path": "out/starter/ana/standing.png",
-    "sha256": "63435eb23c553c5daaada4e6b9786f731bb30626661d40db50fe70c7d03ab65f"
+    "sha256": "d8911b2b71016fb549bf9696677ad9b59b77f529f947b260f63f96ed45bbbc20"
    }
   },
   "kind": "character",
   "licence": "CC0-1.0 (MakeHuman body); CMU motion capture, free for any use",
-  "made": "2026-12-29T02:19:44Z",
+  "made": "2026-12-29T02:33:47Z",
   "parents": [],
   "recipe": {
    "age": 30,
@@ -59,12 +72,72 @@
     "run",
     "pick up",
     "sit down",
-    "big wave"
+    "big wave",
+    "laughing",
+    "deep bow",
+    "stretch out",
+    "yoga",
+    "jumping jacks",
+    "boxing",
+    "tai chi",
+    "freestyle dance",
+    "twist dance",
+    "macarena",
+    "robot",
+    "charleston",
+    "salsa"
    ],
+   "max_seconds": 8,
    "sex": 1
   },
   "tool": "blender.character",
-  "version": 5
+  "version": 7
+ },
+ "computer": {
+  "facts": {
+   "clips": {},
+   "size": [
+    0.62,
+    0.5,
+    0.4074
+   ],
+   "triangles": 1128,
+   "warnings": []
+  },
+  "files": {
+   "blend": {
+    "path": "out/starter/computer/computer.blend",
+    "sha256": "4bc4880c71a93044b830a75032471ff61d43811154e105a4b2da087e4d731131"
+   },
+   "fbx": {
+    "path": "out/starter/computer/computer.fbx",
+    "sha256": "a968ae53a9f6f0a9fda22b97bbebb683a4391925cccfb28b2f03156651d02147"
+   },
+   "glb": {
+    "path": "out/starter/computer/computer.glb",
+    "sha256": "e176a73bd698c2ed6fe7c194027b87724208f7a51d409941d9dd15b21665b22b"
+   },
+   "preview": {
+    "path": "out/starter/computer/preview.png",
+    "sha256": "df3811ee61c0885b71e3d778cc11923be625f730a7b7eb0350a1c53fff8a8b57"
+   }
+  },
+  "kind": "prop",
+  "licence": "CC0-1.0",
+  "made": "2026-12-29T02:34:11Z",
+  "parents": [],
+  "recipe": {
+   "colour": "#2a2d33",
+   "kind": "computer",
+   "size": [
+    0.62,
+    0.5,
+    0.42
+   ],
+   "trim": "#d9dce1"
+  },
+  "tool": "blender.prop",
+  "version": 1
  },
  "crate": {
   "facts": {
@@ -80,11 +153,11 @@
   "files": {
    "blend": {
     "path": "out/starter/crate/crate.blend",
-    "sha256": "e0edeab2520b12b6cb7bb78ffaf63a1ae4d9a83475ccd3723ca1d4a975dcab8b"
+    "sha256": "4594228c0466076a815a8ab7b12b672113f00c0084b1eadfad2b35ee004db571"
    },
    "fbx": {
     "path": "out/starter/crate/crate.fbx",
-    "sha256": "7fb5f51f170dbc7a52a403b204d3673295a88423e0ecbd20d91ee36b4ea4de65"
+    "sha256": "c39ace20a699e57a778d35f906d55a036c2c284dcbb6f9e1e312154a7a2dfe12"
    },
    "glb": {
     "path": "out/starter/crate/crate.glb",
@@ -92,12 +165,12 @@
    },
    "preview": {
     "path": "out/starter/crate/preview.png",
-    "sha256": "74b8483da9f3c6bd4477dabb49bfb26c8e1cae1b5f872679bfbcacb425771af8"
+    "sha256": "e16756e89ec18eb4449e6f7564e15e1281f1659d6bbc5ba43d60f11468368eb7"
    }
   },
   "kind": "prop",
   "licence": "CC0-1.0",
-  "made": "2026-12-29T02:19:30Z",
+  "made": "2026-12-29T02:33:24Z",
   "parents": [
    "wood"
   ],
@@ -113,7 +186,7 @@
    "trim": "#5b3d27"
   },
   "tool": "blender.prop",
-  "version": 5
+  "version": 7
  },
  "lantern": {
   "facts": {
@@ -129,11 +202,11 @@
   "files": {
    "blend": {
     "path": "out/starter/lantern/barrel.blend",
-    "sha256": "ce2e5b9a8c3f05dc66104433c147409e4914f61f5620902b3db08822e1b9f2e1"
+    "sha256": "487c3e18e24eee7e3f7f53a9826a671bc370063a2ae3ee3a2ddf19ca60fe4573"
    },
    "fbx": {
     "path": "out/starter/lantern/barrel.fbx",
-    "sha256": "5ba0e2b1df07fd7f9d6cc623325f47addfb142fae45871455c712d2b87254657"
+    "sha256": "ca9e876aa6d18af471acfd18a73226790edcb7dbe7fff64cd1c057edcf8d3d21"
    },
    "glb": {
     "path": "out/starter/lantern/barrel.glb",
@@ -141,12 +214,12 @@
    },
    "preview": {
     "path": "out/starter/lantern/preview.png",
-    "sha256": "b86e4716df43cd780def76cbf38e6e4eff22f299765e808192996865ca86cac9"
+    "sha256": "da249ec8802b9b5fa23b48e626d33bf1f6755ee58aa609b4a7f1f45b53708200"
    }
   },
   "kind": "prop",
   "licence": "CC0-1.0",
-  "made": "2026-12-29T02:19:36Z",
+  "made": "2026-12-29T02:33:30Z",
   "parents": [],
   "recipe": {
    "colour": "#d9b45a",
@@ -159,7 +232,7 @@
    "trim": "#4a4038"
   },
   "tool": "blender.prop",
-  "version": 5
+  "version": 7
  },
  "leo": {
   "facts": {
@@ -180,36 +253,36 @@
   "files": {
    "blend": {
     "path": "out/starter/leo/character.blend",
-    "sha256": "05fabe414ff1b597f4f35f7562f49763a4f3107be0a7acb4db2ea409d698c1a9"
+    "sha256": "38234ff418d42d6b7123f8bb59c4035712ea154cec90df68236225e376297933"
    },
    "fbx": {
     "path": "out/starter/leo/character.fbx",
-    "sha256": "a7d9a7602e7e3ed54c86bef1ea68e9a1973e628ff1d02cf67a715b559158a3ff"
+    "sha256": "767e5beedd641f9f4fe49287232da4bb0505bb60d4812cbdf8ae3f560e7fb6cd"
    },
    "glb": {
     "path": "out/starter/leo/character.glb",
-    "sha256": "f9ba3f3923add28a36ba2287a1e81d14ac06fe6a43f1ac1fb31162461ff34cf6"
+    "sha256": "1b825a3bd9e1a59ae25d25b0125de4280d095b07d4457d1ed1fa49298e5df843"
    },
    "move0": {
     "path": "out/starter/leo/move0.png",
-    "sha256": "e35220d4a9f0771d9fa44f3f14e0a828d1d3cf40f9f36fd1f939af7f97401fae"
+    "sha256": "f89835391f3bf4b5325964e2a72cb9271b3e58c85cbfb7aa7e5616afbde9a728"
    },
    "move1": {
     "path": "out/starter/leo/move1.png",
-    "sha256": "08944dc684cb69afaca8f2e8664b8295273948a4376e28317d1ba18aabdca76f"
+    "sha256": "847230a3e5cb481486376019554522f6fc1804e365760e51bacf94d6693ea610"
    },
    "move2": {
     "path": "out/starter/leo/move2.png",
-    "sha256": "8e9e99302dc7e7a3cae890162a5d7540f8e0234330c6d87d383f6e0a376f2176"
+    "sha256": "4729ac5e92e1124cde117d4665c439d48249cd8a8c658669b5d4964cfd66f4af"
    },
    "standing": {
     "path": "out/starter/leo/standing.png",
-    "sha256": "a55fc8f70229ed2e399390e37abdef8f22e4898f708eee12368b3db2013cc84d"
+    "sha256": "1145b7ac250d21789cb2cafe98dba9818b54fd4754927973b34387ec44dc32c8"
    }
   },
   "kind": "character",
   "licence": "CC0-1.0 (MakeHuman body); CMU motion capture, free for any use",
-  "made": "2026-12-29T02:19:50Z",
+  "made": "2026-12-29T02:33:54Z",
   "parents": [],
   "recipe": {
    "age": 38,
@@ -229,7 +302,124 @@
    "sex": 0
   },
   "tool": "blender.character",
-  "version": 5
+  "version": 7
+ },
+ "mia": {
+  "facts": {
+   "clips": {
+    "big wave": 2.45,
+    "idle": 3.95,
+    "run": 1.15,
+    "walk": 2.6
+   },
+   "size": [
+    1.0571,
+    1.7818,
+    0.4342
+   ],
+   "triangles": 24548,
+   "warnings": []
+  },
+  "files": {
+   "blend": {
+    "path": "out/starter/mia/character.blend",
+    "sha256": "eaf966412e6a4ac37d87c471b5d7cedf18e17e493ff176dcecf4c3379e6282e9"
+   },
+   "fbx": {
+    "path": "out/starter/mia/character.fbx",
+    "sha256": "7d2be9a63ab1c2df1f48c332d65b82fadbe3f635915b775084384757b28892b3"
+   },
+   "glb": {
+    "path": "out/starter/mia/character.glb",
+    "sha256": "8190adac798a67d97b02287998307800d3f07f726ae2cd5f7f7a23e37dd64e70"
+   },
+   "move0": {
+    "path": "out/starter/mia/move0.png",
+    "sha256": "341d5ea9955e02bbab625cf3fc1ad886a4145bce10d6c13fbecfb93e5a61b906"
+   },
+   "move1": {
+    "path": "out/starter/mia/move1.png",
+    "sha256": "7480fb7e09078e4c9127f30aa41abe73c16723d83beca754e31673d3271fdb24"
+   },
+   "move2": {
+    "path": "out/starter/mia/move2.png",
+    "sha256": "cc3ae45e57fdd999a1133b5695b0aa8e0ab8d15d59c3a5bb08fa1027c063c4e3"
+   },
+   "standing": {
+    "path": "out/starter/mia/standing.png",
+    "sha256": "2096ed10597a6c579a66307444409de87e4841bc21cd46f6625598ad2f34a9b8"
+   }
+  },
+  "kind": "character",
+  "licence": "CC0-1.0 (MakeHuman body); CMU motion capture, free for any use",
+  "made": "2026-12-29T02:34:00Z",
+  "parents": [],
+  "recipe": {
+   "age": 27,
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "big wave"
+   ],
+   "height": 0.5,
+   "look": {
+    "hair": "#0f0c0b",
+    "shoes": "#e8e4dc",
+    "skin": "#5f3b28",
+    "top": "#d8a031",
+    "trousers": "#2f4a5c"
+   },
+   "sex": 1
+  },
+  "tool": "blender.character",
+  "version": 2
+ },
+ "radio": {
+  "facts": {
+   "clips": {},
+   "size": [
+    0.42,
+    0.26,
+    0.153
+   ],
+   "triangles": 1224,
+   "warnings": []
+  },
+  "files": {
+   "blend": {
+    "path": "out/starter/radio/radio.blend",
+    "sha256": "f9eb051476ed65b02a918ca3afd607d9303950ef3bda6ee5ff661f40e1fd548c"
+   },
+   "fbx": {
+    "path": "out/starter/radio/radio.fbx",
+    "sha256": "803dbc37752e8b3cb35da3920ee6148c017f585a08d4f7a7ae491455900b70d9"
+   },
+   "glb": {
+    "path": "out/starter/radio/radio.glb",
+    "sha256": "ce8aa0441689aa0448393432c3c8d09bee2186fcd4d5891122e9aa4e81c6b22c"
+   },
+   "preview": {
+    "path": "out/starter/radio/preview.png",
+    "sha256": "ef2f807f3903445c33f7330ea69f5b69c942b1be3734a294adc8f4c75ec48379"
+   }
+  },
+  "kind": "prop",
+  "licence": "CC0-1.0",
+  "made": "2026-12-29T02:34:09Z",
+  "parents": [],
+  "recipe": {
+   "colour": "#a33b2b",
+   "kind": "radio",
+   "size": [
+    0.42,
+    0.26,
+    0.13
+   ],
+   "trim": "#22242a"
+  },
+  "tool": "blender.prop",
+  "version": 2
  },
  "room": {
   "facts": {
@@ -245,11 +435,11 @@
   "files": {
    "blend": {
     "path": "out/starter/room/room.blend",
-    "sha256": "7ebd77caec804cab4d1eeee7661a1bbcf93e897e9dbb0b7d8624ca6b8b37089b"
+    "sha256": "457dce9ea996baacb51cb26720b21790e47e388c8ec17db8a37f73524d8c74a0"
    },
    "fbx": {
     "path": "out/starter/room/room.fbx",
-    "sha256": "253f22532645f7d35db130b2303019cc9b7669334ca0764769194aca1aa3fb9f"
+    "sha256": "f58c16e88c8134cfb5c7f7df4058b8d12bac626a705cc364438c269bba335b30"
    },
    "glb": {
     "path": "out/starter/room/room.glb",
@@ -257,12 +447,12 @@
    },
    "preview": {
     "path": "out/starter/room/preview.png",
-    "sha256": "c99365905ec7c9e1c2bdb77e5cd1da7079a317a142bab63c2dc8662cdfa11d43"
+    "sha256": "81a99d86546e06d6f97c057778df8684c7adc7dc6510d290f45cb752b98b9f95"
    }
   },
   "kind": "environment",
   "licence": "CC0-1.0",
-  "made": "2026-12-29T02:19:34Z",
+  "made": "2026-12-29T02:33:28Z",
   "parents": [
    "wood"
   ],
@@ -278,7 +468,79 @@
    "trim": "#d8d2c4"
   },
   "tool": "blender.prop",
-  "version": 5
+  "version": 7
+ },
+ "sam": {
+  "facts": {
+   "clips": {
+    "big wave": 2.45,
+    "idle": 3.95,
+    "run": 1.15,
+    "walk": 2.6
+   },
+   "size": [
+    1.1174,
+    1.7395,
+    0.4863
+   ],
+   "triangles": 24804,
+   "warnings": []
+  },
+  "files": {
+   "blend": {
+    "path": "out/starter/sam/character.blend",
+    "sha256": "0f0085d018ce19db83b5dfa6c9af40076913034efeb5bcf795a20568b7528680"
+   },
+   "fbx": {
+    "path": "out/starter/sam/character.fbx",
+    "sha256": "a9b5cdcf91d71a27f8ca98bfef3c3ab8615595ab0211e92ac3636fc965e257cb"
+   },
+   "glb": {
+    "path": "out/starter/sam/character.glb",
+    "sha256": "e658667563f94c4985182441d0b3f59139ed6b98be7f1a1737069068ef0bab0d"
+   },
+   "move0": {
+    "path": "out/starter/sam/move0.png",
+    "sha256": "cc114b7cfde9ea83cc7cdc0fd56bcc0244a9cdf91b1980ddf9b6ae4125a8ab1b"
+   },
+   "move1": {
+    "path": "out/starter/sam/move1.png",
+    "sha256": "ce6c6335526aa6447b4dd2e024026fa477575074b8765f87f9433929b4742bf9"
+   },
+   "move2": {
+    "path": "out/starter/sam/move2.png",
+    "sha256": "35a3c5865db5929260d6069910d1bebdac5d555bbc53c7ff8b93194c542908b3"
+   },
+   "standing": {
+    "path": "out/starter/sam/standing.png",
+    "sha256": "75d528711b3873319591a44674f9ad8e19410e1cb3764d3d0868bf89a29df2df"
+   }
+  },
+  "kind": "character",
+  "licence": "CC0-1.0 (MakeHuman body); CMU motion capture, free for any use",
+  "made": "2026-12-29T02:34:07Z",
+  "parents": [],
+  "recipe": {
+   "age": 26,
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "big wave"
+   ],
+   "height": -0.2,
+   "look": {
+    "hair": "#6b3f22",
+    "shoes": "#2b2b2e",
+    "skin": "#e2b08f",
+    "top": "#4d6b4f",
+    "trousers": "#5a4a3a"
+   },
+   "sex": 0,
+   "weight": 0.35
+  },
+  "tool": "blender.character",
+  "version": 2
  },
  "stool": {
   "facts": {
@@ -294,11 +556,11 @@
   "files": {
    "blend": {
     "path": "out/starter/stool/stool.blend",
-    "sha256": "6c724bd6943c36bcaf09f51f76be57e457545af11f545aa10505ecf82f1f3d69"
+    "sha256": "a5a6eaa5d42954355abb9419a340e1125c9ef4c1636a79acca23c3f790aac13f"
    },
    "fbx": {
     "path": "out/starter/stool/stool.fbx",
-    "sha256": "e149922a71685edb94633589e30cec135b00e9b33911f7277abde59598834e5f"
+    "sha256": "d6671a04ca25d238ceb24bbc669d5c1c583ee524fb5d2c6aa480bb387da309d5"
    },
    "glb": {
     "path": "out/starter/stool/stool.glb",
@@ -306,12 +568,12 @@
    },
    "preview": {
     "path": "out/starter/stool/preview.png",
-    "sha256": "e0aeb7459da84ad244dcaf1b5870299d4807ac21764e793698a5b0c5734eecbd"
+    "sha256": "b57162e33465e5c60937e0d9536620e65a91e8121e4ae59da37ed6f544df8f59"
    }
   },
   "kind": "prop",
   "licence": "CC0-1.0",
-  "made": "2026-12-29T02:19:32Z",
+  "made": "2026-12-29T02:33:26Z",
   "parents": [],
   "recipe": {
    "colour": "#a87b4f",
@@ -324,7 +586,7 @@
    "trim": "#6d4a2e"
   },
   "tool": "blender.prop",
-  "version": 5
+  "version": 7
  },
  "table": {
   "facts": {
@@ -340,11 +602,11 @@
   "files": {
    "blend": {
     "path": "out/starter/table/table.blend",
-    "sha256": "04d0df29e166f5c4b8d5db291fa7a251187a85919450ea177c6858b5e4bb5232"
+    "sha256": "5ba0befead2cdc3fc6b74e515215e9e0eb9e01be295d2a6379667caa9d455692"
    },
    "fbx": {
     "path": "out/starter/table/table.fbx",
-    "sha256": "3a8935609e610beea7c57aeb0081c9f0e08859ddf45c75b7799aacd1b100e36b"
+    "sha256": "d24b92fbb7766150f39cbb48b7fc39db685dcc203e57cdca72adc457f25fcccb"
    },
    "glb": {
     "path": "out/starter/table/table.glb",
@@ -352,12 +614,12 @@
    },
    "preview": {
     "path": "out/starter/table/preview.png",
-    "sha256": "807efd1dfd8452e22c88ebdd3f660647fd513fb70ab6be4f441cac023b4cfb5a"
+    "sha256": "af3ad6b19309c07b9e508d60c3e0f53970de18d43a31265ca9589cad86362cd7"
    }
   },
   "kind": "prop",
   "licence": "CC0-1.0",
-  "made": "2026-12-29T02:19:27Z",
+  "made": "2026-12-29T02:33:21Z",
   "parents": [
    "idea",
    "wood"
@@ -376,7 +638,7 @@
    "texture": "out/starter/wood/image.png"
   },
   "tool": "blender.prop",
-  "version": 5
+  "version": 7
  },
  "wood": {
   "facts": {},
