@@ -19,7 +19,7 @@ These are six bounded specialist roles orchestrated through the AI provider the 
 
 - Adult mode requires explicit adult metadata on every participant; the runtime does not infer age from appearance.
 - Each participant must explicitly self-confirm that they are 18 or older and opt into the current scene.
-- Consent is scene-specific, can be withdrawn, and withdrawal stops the scene.
+- Consent is scene-specific, can be withdrawn, and withdrawal stops tracked room-avatar animations, clears attached accessory state, and restores the clothed baseline when the active renderer supports it. Age metadata and participant IDs are validated before a scene can start.
 - Shared rooms support host invitations, individual accept/decline, per-person intensity ceilings, host start only after all selected participants accept, and immediate shutdown on withdrawal, disconnect, or room exit.
 - The server checks that selected participants are present and mutually visible. It does not independently verify age; every participant's 18+ confirmation is self-attested.
 - The lowest participant intensity ceiling applies to the whole scene.
@@ -83,7 +83,7 @@ Currently wired in the shared room:
 - Start the existing solo dance clip when the local 3D actor reports that clip is available.
 - Attach one of the four registered 2D accessory sprites to a named skeleton point on the local room avatar.
 - Ask the owner's configured AI provider for a scene plan. The plan is displayed locally and is not automatically executed or sent to other participants.
-- Use the room's existing stop/withdraw control to stop the shared scene and clear consent.
+- Use the room's existing stop/withdraw control to stop the shared scene and clear consent. The client tracks room actors used for props and choreography so a disconnect or withdrawal can stop those actors, clear the accessory attachment, and attempt to restore the clothed baseline.
 
 Important boundaries:
 
@@ -96,7 +96,7 @@ Important boundaries:
 
 ## Validation status
 
-The adult-agent tests now include a room-avatar path for clothing state, accessory attachment, and solo movement. The test and Android workflows were triggered after this change, but GitHub failed both jobs before assigning a runner (runner_id: 0, zero steps). Therefore these changes have not yet been verified by CI or on a physical Android device.
+The adult-agent tests now cover malformed age metadata and participant IDs, room-avatar clothing/accessory cleanup after consent withdrawal, tracked room-actor stopping, synchronized partner-dance stopping, and the existing solo movement path. The test and Android workflows were triggered after this change, but GitHub failed both jobs before assigning a runner (runner_id: 0, zero steps). Therefore these changes have not yet been verified by CI or on a physical Android device.
 
 
 ## Shared-room synchronized movement update
