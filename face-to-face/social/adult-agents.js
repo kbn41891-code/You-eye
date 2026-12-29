@@ -51,7 +51,9 @@
     sceneId: null,
     stopped: true,
     lastError: null,
-    equipped: null
+    equipped: null,
+    equippedActor: null,
+    bodyActor: null
   };
   const own = v => Object.prototype.hasOwnProperty.call(v || {}, 'id');
   const adult = actor => !!actor && actor.adult === true && Number.isFinite(Number(actor.age)) && Number.isInteger(Number(actor.age)) && Number(actor.age) >= 18;
@@ -68,11 +70,24 @@
     state.sceneId = null;
     state.intensity = 0;
     const whole = window.Whole, actor = whole && whole.me;
-    if (actor && actor.stand) actor.stand.hold = null;
+    for (const attached of new Set([state.equippedActor, actor].filter(Boolean))) {
+      if (attached.stand) attached.stand.hold = null;
+    }
     state.equipped = null;
+    state.equippedActor = null;
+    if (state.bodyState === 'partial') {
+      const bodyActor = state.bodyActor;
+      const target = { bare: 0, leg: 1.93, arm: 1.97 };
+      if (bodyActor && bodyActor.pu && bodyActor.pu.three && typeof bodyActor.change === 'function') {
+        if (bodyActor.change(target, () => bodyActor.worn(target))) state.bodyState = 'clothed';
+      } else if (whole && typeof whole.setBodyCoverage === 'function' && whole.setBodyCoverage('clothed')) {
+        state.bodyState = 'clothed';
+      }
+    }
+    state.bodyActor = null;
     if (window.Duet && typeof window.Duet.stop === 'function') window.Duet.stop();
     if (whole && whole.stop) whole.stop();
-    return result(true, 'CONSENT_REVOKED', 'Scene stopped, attached accessory cleared, and consent withdrawn.');
+    return result(true, 'CONSENT_REVOKED', 'Scene stopped, consent withdrawn, and attached accessories cleared. Clothing was restored where the renderer supported it.');
   };
   const participantsReady = actors => Array.isArray(actors) && actors.length >= 1 && actors.length <= 10 && actors.every(a => a && typeof a.id === 'string' && a.id.trim()) && new Set(actors.map(a => a.id)).size === actors.length && actors.every(a => adult(a) && state.consent[a.id] && state.consent[a.id].explicit);
   const beginScene = (sceneId, actors) => {
@@ -104,11 +119,13 @@
         const target = s === 'partial' ? { bare: 1, leg: .55, arm: .14 } : { bare: 0, leg: 1.93, arm: 1.97 };
         if (!roomActor.change(target, () => roomActor.worn(target))) return result(false, 'RENDER_FAILED', 'The room character clothing transition could not start. The selected state was not applied.');
         state.bodyState = s;
+        state.bodyActor = s === 'partial' ? roomActor : null;
         return result(true, 'BODY_STATE_SET', s === 'partial' ? 'Limited partial clothing state applied to your room character: exposed arms, lower legs, and bare feet. No nude anatomy is shown.' : 'The room character clothing baseline is being restored.');
       }
       if (!window.Whole || typeof window.Whole.setBodyCoverage !== 'function') return result(false, 'RENDERER_UNAVAILABLE', 'Open the 3D whole-body view first; its clothing renderer is not ready.');
       if (!window.Whole.setBodyCoverage(s)) return result(false, 'RENDER_FAILED', 'The existing clothing transition could not start. The selected state was not applied.');
       state.bodyState = s;
+      state.bodyActor = null;
       return result(true, 'BODY_STATE_SET', s === 'partial' ? 'Partial clothing state applied: exposed arms, lower legs, and bare feet. No genital or nude anatomy is shown.' : 'Fully clothed baseline restored through the existing clothing-change animation.');
     },
     equip_toy(args = {}, ctx = {}) {
@@ -121,6 +138,7 @@
       actor.stand = actor.stand || { yaw: 0, ox: 0, oz: 0, hold: null };
       actor.stand.hold = { k: args.toy_id, joint: slot.joint, jointOffset: slot.offset, s: .82, top: 1 };
       state.equipped = { id: args.toy_id, attachment: args.attachment };
+      state.equippedActor = actor;
       return result(true, 'PROP_ATTACHED', catalogue.assets[args.toy_id].label + ' attached at ' + args.attachment + '. This is a 2D accessory sprite anchored to the 3D skeleton, not a separate deforming 3D mesh.');
     },
     start_act(args = {}, ctx = {}) {
