@@ -19,7 +19,9 @@
   const own = {}; const pic = k => pics[k] || (G[k] ? load(k) : own[k] ? load(k, own[k]) : (pics[k] = carton(k)));
   /** a drawing for something there is no picture of. Shown only as an image, so nothing in it can run */
   const draw = (name, svg, size) => { if (typeof svg !== 'string' || svg.length > 6000 || !/^\s*<svg[\s>][\s\S]*<\/svg>\s*$/i.test(svg)) return false; if (!/xmlns=/.test(svg)) svg = svg.replace(/<svg/i, '<svg xmlns="http://www.w3.org/2000/svg"'); own[name] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); delete pics[name]; G[name] = undefined; SIZE[name] = cl(+size || .4, .05, 1.8); return true; };
-  const SIZE = {}, meta = k => G[k] || [SIZE[k] || .4, .5, SIZE[k] > .9 ? .5 : .55, SIZE[k] > .9 ? 's' : 't'], M = 2.95; // one metre in shoulder widths
+  const SIZE = {}, MADE = {}, meta = k => G[k] || MADE[k] || [SIZE[k] || .4, .5, SIZE[k] > .9 ? .5 : .55, SIZE[k] > .9 ? 's' : 't'], M = 2.95; // one metre in shoulder widths
+  /** a thing taken from a picture. size: height in metres, held: h one hand, t two hands, s stands on the floor */
+  const make = (name, img, size, held = 'h', ax = .5, ay = .55) => { pics[name] = { img, w: img.width, h: img.height }; MADE[name] = [size, ax, ay, held]; };
   P.prop = k => { const m = meta(k), p = pic(k); return { img: p.img, w: p.w, h: p.h, size: min(m[0] * M, 3.0 / (p.w / p.h)), ax: m[1], ay: m[2] }; };
 
   // ---- a hand put somewhere: x across from the middle of the chest, y down from the shoulders, in shoulder widths
@@ -58,7 +60,7 @@
     eat: (t, k, s) => { const u = cl(abs(W(t, .32)) * 1.7), big = meta(s.p || 'sandwich')[3] === 't'; return big ? [S({ neck: .97 }, [-.26, .85], [mix(.2, .12, u), mix(.78, -.38, u), 165]), [H(s.p, 0), H('spoon', 1, -30, { top: 1 })]] : [S({}, null, [mix(.4, .1, u), mix(.72, -.38, u), 165]), [H(s.p || 'sandwich', 1, 0, { top: 1 })]]; },
     read: (t, k, s) => [S({ head: W(t, .15) * 5, neck: .88 }, [-half(s.p || 'book') * .9, .62], [half(s.p || 'book') * .9, .62]), [B2(s.p || 'book', W(t, .2) * 2)]],
     write: (t, k, s) => [S({ head: -5, neck: .88 }, [-.22, .86], [.02 + W(t, 1.7) * .06 + (t % 2) * .05, .62 + W(t, 2.6) * .02, 90]), [H(s.p || 'clipboard', 0), H(s.q || 'pencil', 1, 210, { top: 1 })]],
-    call: (t, k) => [S({ head: 5, lean: W(t, .25) * 2 }, [-.42 + W(t, .5) * .12, .62], [.36, -.4, 178]), [H('phone', 1, -12, { top: 1 })]],
+    call: (t, k) => [S({ head: 5, lean: W(t, .25) * 2 }, [-.42 + W(t, .5) * .12, .62], [.36, -.4, 178]), [H(s.p || 'phone', 1, -12, { top: 1 })]],
     text: (t, k, s) => [S({ neck: .87, head: W(t, .2) * 3 }, [-.1, .6, 130], [.13 + W(t, 3) * .015, .6, 130]), [{ k: s.p || 'phone', at: [0, .5] }]],
     type: (t, k, s) => [S({ neck: .9 }, [-.24 + W(t, 2.7) * .03, .92 + W(t, 5) * .02], [.24 + W(t, 3.1) * .03, .92 - W(t, 4.3) * .02]), [GR('table', 0, { fr: 1 }), { k: s.p || 'laptop', at: [0, 1.0], fr: 1, ay: 1 }]],
     snap: (t, k, s) => [S({ lean: W(t, .3) * 5, ...crouch(.2) }, [-.26, -.38, 150], [.26, -.38, 150]), [B2(s.p || 'camera', 0, { top: 1 }), t % 1.8 < .1 && { k: 'flash', at: [0, -.4] }]],
@@ -166,5 +168,5 @@
   class Job { constructor(steps, o = {}) { this.steps = steps; this.o = o; this.i = 0; this.t = null; this.k = o.pace || 1; for (const s of steps) for (const k of [s.p, s.q, s.on]) if (k) pic(k); } get step() { return this.steps[this.i]; }
     long(s) { return (s.n || LONG[s.how] || 4) * this.k; }
     at(now) { if (this.t === null) { this.t = now; this.o.step && this.o.step(this.step, 0); } let s = this.step, d = this.long(s); if (now - this.t > d) { if (this.o.hold && this.i === this.steps.length - 1) this.t = now - d * .5; else { this.i++; this.t = now; this.fresh = true; if (this.i >= this.steps.length) { this.over = true; this.o.end && this.o.end(); return null; } s = this.step; d = this.long(s); this.o.step && this.o.step(s, this.i); } } const u = now - this.t, [q, L] = HOW[s.how](u, cl(u / d), s); q.props = L.flat().filter(Boolean); q.zoomed = .84; return q; } }
-  window.Work = { find, HOW, PAIR, PROPS: G, SAME, prop, quick, plan, clean, draw, Job, reach, bad: t => BAD.test(String(t).toLowerCase()), pair: t => { t = t.toLowerCase(); for (const k in PAIR) if (PAIR[k].test(t)) return { how: k, p: find(t)[0] || (k === 'pass' ? thing(t) : '') || '' }; return null; }, long: s => LONG[s.how] || 4 };
+  window.Work = { make, find, HOW, PAIR, PROPS: G, SAME, prop, quick, plan, clean, draw, Job, reach, bad: t => BAD.test(String(t).toLowerCase()), pair: t => { t = t.toLowerCase(); for (const k in PAIR) if (PAIR[k].test(t)) return { how: k, p: find(t)[0] || (k === 'pass' ? thing(t) : '') || '' }; return null; }, long: s => LONG[s.how] || 4 };
 })();
