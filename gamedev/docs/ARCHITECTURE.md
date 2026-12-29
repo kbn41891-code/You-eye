@@ -27,6 +27,7 @@ Every tool has `ops` (what it can do), `status()` (ready or not, never costs mon
 | comfyui | image | ComfyUI's web API (`/api/prompt`, `/api/history`, `/api/view`) |
 | meshy | text_to_3d, image_to_3d | Meshy API v2 (v1 stops in March 2027) |
 | blender | prop, character, process, scene | Blender without its window; `job.json` in, `result.json` out |
+| web | build | Node; the same delivery as one page that plays on a phone |
 | unity | deliver, import, test, build | files in `Assets/Pipeline/Incoming`, Unity's batch mode |
 
 To add or replace a tool: write a class in `gdp/adapters/`, add it to `ADAPTERS`, give it a part in `pipeline.json`.

@@ -17,6 +17,7 @@
     {"id": "leo", "tool": "blender", "op": "character", "params": {"sex": 0, "age": 38, "muscle": 0.3, "height": 0.4, "look": {"skin": "#8d5a3c", "hair": "#171210", "top": "#8a3b32"}, "clips": ["idle", "walk", "run", "big wave"]}},
     {"id": "deliver", "tool": "unity", "op": "deliver", "params": {}},
     {"id": "look", "tool": "blender", "op": "scene", "optional": true, "params": {"catalogue": "${deliver.catalogue}", "files": {"room": "${room.glb}", "ana": "${ana.glb}", "leo": "${leo.glb}", "crate": "${crate.glb}", "table": "${table.glb}", "stool": "${stool.glb}", "lantern": "${lantern.glb}"}}},
+    {"id": "page", "tool": "web", "op": "build", "optional": true, "params": {"catalogue": "${deliver.catalogue}", "assets": "${deliver.assets}", "files": {"room": "${room.glb}", "ana": "${ana.glb}", "leo": "${leo.glb}", "crate": "${crate.glb}", "table": "${table.glb}", "stool": "${stool.glb}", "lantern": "${lantern.glb}"}}},
     {"id": "import", "tool": "unity", "op": "import", "optional": true, "params": {}},
     {"id": "test", "tool": "unity", "op": "test", "optional": true, "params": {}},
     {"id": "build", "tool": "unity", "op": "build", "optional": true, "params": {"target": "android"}}

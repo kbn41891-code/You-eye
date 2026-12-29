@@ -1,0 +1,25 @@
+// node play.test.cjs game.html [folder for pictures] : plays the page with touches and checks what happened
+const { chromium } = require('playwright'), path = require('path'), assert = require('assert');
+(async () => {
+  const [file, pics] = process.argv.slice(2), b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const p = await b.newPage({ viewport: { width: 412, height: 780 }, hasTouch: true, isMobile: true }), errors = [];
+  p.on('pageerror', e => errors.push(e.message)); p.on('console', m => m.type() === 'error' && errors.push(m.text())); p.on('request', r => /^https?:/.test(r.url()) && errors.push('network: ' + r.url()));
+  // the test moves time itself, so a slow computer gives the same result
+  await p.addInitScript(() => { let f; window.requestAnimationFrame = g => { f = g; return 1; }; let t = 0; window.go = async s => { for (let i = 0; i < s * 60; i++) { PLAY.tick(1 / 60); await null; await null; await null; await null; } f(t += 16); }; });
+  await p.goto('file://' + path.resolve(file)); await p.waitForFunction(() => window.PLAY, null, { timeout: 40000, polling: 200 });
+  const go = s => p.evaluate(s => go(s), s), shot = async n => { if (!pics) return; await go(.02); await p.screenshot({ path: `${pics}/${n}.png` }); };
+  const at = () => p.evaluate(() => [PLAY.me.o.position.x, PLAY.me.o.position.z]), put = (x, z, id) => p.evaluate(([x, z, id]) => { const t = PLAY.things.find(t => t.item.id === id), c = t.box ? t.box.getCenter(t.o.position.clone()) : t.o.position; PLAY.me.o.position.set(c.x + x, 0, c.z + z); PLAY.me.o.rotation.y = Math.atan2(-x, -z); }, [x, z, id]);
+  const button = () => p.evaluate(() => document.getElementById('use').hidden ? '' : document.getElementById('use').textContent), info = f => p.evaluate(f);
+  await go(.5); await shot('1-start');
+  // a real touch on the left half, pushed up, walks forward
+  const touch = await p.context().newCDPSession(p), T = (type, x, y) => touch.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
+  const a = await at(); await T('touchStart', 100, 600); await T('touchMove', 100, 552); await go(1); const c = await at(); await shot('2-walk'); assert(c[1] - a[1] > .8 && Math.abs(c[0] - a[0]) < .1, 'the stick walks forward ' + a + ' ' + c);
+  await go(12); await T('touchEnd'); await go(.5); const w = await at(); assert(w[1] > 11.9 && w[1] < 12.01, 'out of the door and to the edge of the yard ' + w); const pace = await info('PLAY.me.pace'); assert(pace < .05, 'stops when the thumb lifts');
+  for (const [x, z] of [[-3, 0], [3, 0], [0, -3]]) { await p.evaluate(([x, z]) => { PLAY.me.o.position.set(0, 0, 0); window.V3 = PLAY.me.o.position.clone().set(x / 3, 0, z / 3); }, [x, z]); await p.evaluate(async () => { for (let i = 0; i < 600; i++) PLAY.me.step(V3, true, 1 / 60); }); const q = await at(); assert(x ? Math.abs(q[0]) < 3.27 && Math.abs(q[0]) > 1 : q[1] > -2.77 && q[1] < -2.5, 'walls hold ' + q); }
+  // crate: up into the hand, along with it, and down on the floor again
+  await put(0, -1.1, 'crate'); await go(.1); assert.equal(await button(), 'Pick up'); await p.tap('#use'); await go(3); await shot('3-lifting'); await go(4); const h = await info(() => { const t = PLAY.held(); return t && [t.o.getWorldPosition(PLAY.me.o.position.clone()).y, t.item.id]; }); assert(h && h[1] === 'crate' && h[0] > .3, 'the crate is carried ' + h); await shot('4-carry');
+  assert.equal(await button(), 'Put down'); await p.tap('#use'); await go(7); const d = await info(() => { const t = PLAY.things.find(t => t.item.id === 'crate'); return [PLAY.held(), t.o.position.y, t.solid, t.box.min.y]; }); assert(!d[0] && Math.abs(d[1]) < .001 && d[2] && Math.abs(d[3]) < .02, 'the crate is down ' + d);
+  await put(0, 1.0, 'stool'); await go(.1); assert.equal(await button(), 'Sit'); await p.tap('#use'); let low = 9; for (let i = 0; i < 40; i++) { await go(.1); const y = await info(() => PLAY.me.o.getObjectByName('Hips').getWorldPosition(PLAY.me.o.position.clone()).y); if (y < low) { low = y; if (y < .55 && !global.sat) { global.sat = 1; } } if (i === 34) await shot('5-sit'); } assert(low < .56 && low > .44, 'sits at the height of the seat ' + low); await go(8); assert(await info(() => !PLAY.me.busy), 'gets up again');
+  await put(0, -1.0, 'leo'); await go(.1); assert.equal(await button(), 'Talk to Leo'); await p.tap('#use'); await go(1.8); const f = await info(() => { const l = PLAY.things.find(t => t.item.id === 'leo'), to = PLAY.me.o.position.clone().sub(l.o.position).normalize(); return [Math.sin(l.o.rotation.y) * to.x + Math.cos(l.o.rotation.y) * to.z, !!l.person.one, document.getElementById('say').textContent]; }); assert(f[0] > .98 && f[1] && f[2].startsWith('Leo'), 'Leo turns, waves and speaks ' + f); await shot('6-talk');
+  assert.deepEqual(errors, []); console.log('ALL OK, lowest hips when sitting', low.toFixed(2)); await b.close();
+})().catch(e => { console.error('FAILED', e.message); process.exit(1); });

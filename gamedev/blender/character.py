@@ -213,12 +213,31 @@ tf = cf[headless]
 g = np.where(arm_v, np.minimum(cuff, hem + 9), np.minimum(collar, hem))
 drop = np.clip((shoulder[1] - V[:, 1]) / .5, 0, 1)
 Vt = V + cn * (.010 + .012 * drop * ~is_("Arm", "Hand", "Shoulder"))[:, None]
+
+
+def drape(v, f, where, times, least):
+    """Lets cloth hang across hollows instead of following them, but never closer to the skin than `least`."""
+    e = np.unique(np.sort(np.concatenate([f[:, [0, 1]], f[:, [1, 2]], f[:, [2, 0]]]), 1), axis=0)
+    n = np.maximum(np.bincount(e.ravel(), minlength=len(v)), 1)[:, None]
+    for _ in range(times):
+        s = np.zeros_like(v)
+        np.add.at(s, e[:, 0], v[e[:, 1]])
+        np.add.at(s, e[:, 1], v[e[:, 0]])
+        v = v + where[:, None] * (s / n - v) * [.6, 0, .6]  # sideways only, so hems stay level
+        v = v + cn * [1, 0, 1] * np.maximum(0, least - ((v - V) * cn).sum(1))[:, None]
+    return v
+
+
+used_ = np.isin(np.arange(len(V)), cf)
+soft = used_ * ~arm_v * np.clip((shoulder[1] - .06 - V[:, 1]) / .08, 0, 1)
+Vt = drape(Vt, cf, soft, 40, .010)
 f_, u_, v_, w_, in_ = cut(tf, g, flat(tf), Vt, Wt, V + cn * .001)
 f_, u_, v_, w_ = fold(f_, u_, v_, w_, in_, .003)
 surface("Top", v_, f_, w_, material("Top", look["top"] if not fabric else "#ffffff", .85, 0, fabric), u_)
 lf = cf[~armface]
 down = np.clip((J0["upperleg01.L"][1] - V[:, 1]) / (J0["upperleg01.L"][1] - ankle), 0, 1)
 Vl = V + cn * (.007 + .013 * down)[:, None]
+Vl = drape(Vl, cf, used_ * ~arm_v * np.clip((V[:, 1] - J0["upperleg01.L"][1] + .10) / .08, 0, 1), 12, .006)
 f_, u_, v_, w_, in_ = cut(lf, np.minimum(waist + .02 - V[:, 1], V[:, 1] - (ankle - .012)), flat(lf), Vl, Wt, V + cn * .002)
 f_, u_, v_, w_ = fold(f_, u_, v_, w_, in_, .003)
 surface("Trousers", v_, f_, w_, material("Trousers", look["trousers"], .85), u_)

@@ -12,6 +12,7 @@
     "blender": {"program": "blender", "timeout": 600},
     "meshy": {"url": "https://api.meshy.ai/openapi", "key_env": "MESHY_API_KEY", "allow_paid": false, "max_credits": 60, "timeout": 1200},
     "comfyui": {"url": "http://127.0.0.1:8188", "timeout": 1200},
-    "unity": {"program": "", "project": "unity", "timeout": 3600}
+    "unity": {"program": "", "project": "unity", "timeout": 3600},
+    "web": {"timeout": 120}
   }
 }

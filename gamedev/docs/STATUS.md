@@ -9,6 +9,7 @@
 | AI: Claude | Not called, because it costs money. The code comes from `hive` |
 | AI: OpenRouter | Not tested since its model name was updated |
 | Meshy | Tested against a stand-in built from its published API. The real service answered, but **no real model was made**: that needs a key and credits |
+| Web version | **Tested** in a phone-sized browser on a computer: walking, walls, lifting, carrying, putting down, sitting, talking (`web/play.test.cjs`). Not yet on a real phone |
 | Unity: delivering files | Tested. The FBX files were read back in Blender |
 | Unity: scripts | Compile without errors against Unity 2021.1 libraries. **Never run in Unity.** A few lines meant only for newer versions were not compiled |
 | Unity: import, tests, phone build | **Not tested.** Needs the editor and your sign-in |

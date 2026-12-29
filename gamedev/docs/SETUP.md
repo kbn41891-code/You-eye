@@ -40,4 +40,7 @@ If keys and touches do nothing: Edit, Project Settings, Player, Active Input Han
 2. Download `v1-5-pruned-emaonly-fp16.safetensors` from https://huggingface.co/Comfy-Org/stable-diffusion-v1-5-archive into ComfyUI's `models/checkpoints`. Its licence, CreativeML OpenRAIL-M, has rules on use.
 3. Start ComfyUI. If its address is not `http://127.0.0.1:8188`, set `{"adapters": {"comfyui": {"url": "..."}}}`
 
-Other models: add them to `comfy/models.json` with their licence. Other workflows: save in ComfyUI in API format, put it in `comfy/workflows/`, and write `{{prompt}}` or `{{seed}}` where a value goes in.
+## 6. Web version (free)
+Install Node from https://nodejs.org, then run `npm install` in `gamedev/web`. The starter plan then also makes `out/starter/page/game.html`, which plays in a browser. No Unity needed.
+
+Other ComfyUI models: add them to `comfy/models.json` with their licence. Other workflows: save in ComfyUI in API format, put it in `comfy/workflows/`, and write `{{prompt}}` or `{{seed}}` where a value goes in.

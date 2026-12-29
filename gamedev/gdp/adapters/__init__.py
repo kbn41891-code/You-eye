@@ -5,5 +5,6 @@ from .blender import Blender
 from .comfyui import ComfyUI
 from .meshy import Meshy
 from .unity import Unity
+from .web import Web
 
-ADAPTERS: dict[str, type[Adapter]] = {a.name: a for a in (AI, Blender, Meshy, ComfyUI, Unity)}
+ADAPTERS: dict[str, type[Adapter]] = {a.name: a for a in (AI, Blender, Meshy, ComfyUI, Unity, Web)}

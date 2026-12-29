@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>The Room</title>
+<meta name="claude:search" content="A small 3D game played in the browser with thumbs or a keyboard. Walk a person round a wooden-floored room, pick up a crate, sit on a stool and talk to a man called Leo. A third-person life-sim style test room.">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#2b2f36;color:#fff;font:17px/1.4 system-ui,sans-serif;touch-action:none;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#say{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:max-content;max-width:82vw;box-sizing:border-box;padding:10px 16px;border-radius:12px;background:#000b;opacity:0;transition:opacity .2s;pointer-events:none}
+#use{position:fixed;right:calc(22px + env(safe-area-inset-right));bottom:calc(34px + env(safe-area-inset-bottom));min-width:112px;min-height:60px;padding:0 20px;border:0;border-radius:30px;background:#fff;color:#1b1e23;font:600 18px system-ui,sans-serif}
+#use[hidden]{display:none}#use:focus-visible{outline:3px solid #ffb84d}
+#ring,#knob{position:fixed;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%)}#ring{width:120px;height:120px;border:2px solid #fff8;background:#0003}#knob{width:52px;height:52px;background:#fffb}
+</style></head><body><canvas id="c"></canvas><div id="say" role="status"></div><button id="use" hidden></button><div id="ring"></div><div id="knob"></div>
+<script>/*DATA*/</script><script>/*CODE*/</script></body></html>

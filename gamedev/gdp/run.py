@@ -76,6 +76,8 @@ class Runner:
         files(params)
         for script in sorted((self.cfg.root / "blender").glob("*.py")) if spec["tool"] == "blender" else []:
             h.update(script.read_bytes())
+        for part in sorted((self.cfg.root / "web").glob("*.*")) if spec["tool"] == "web" else []:
+            h.update(part.read_bytes())
         return h.hexdigest()
 
     def _step(self, id: str, spec: dict, done: dict, out: Path, old: dict) -> dict:

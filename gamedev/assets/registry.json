@@ -12,7 +12,7 @@
    "size": [
     0.9711,
     1.637,
-    0.4131
+    0.4013
    ],
    "triangles": 24340,
    "warnings": []
@@ -20,36 +20,36 @@
   "files": {
    "blend": {
     "path": "out/starter/ana/character.blend",
-    "sha256": "0edbd619fc9dd750dd82540c533dc2246e20f9fe7829e20be1eb0954d12e8136"
+    "sha256": "d526458414f3a8098c69dac46bac2f92b70e1a77181e5b8e6230930a297c36eb"
    },
    "fbx": {
     "path": "out/starter/ana/character.fbx",
-    "sha256": "94d72ea30bc1f78e6d9e50b798094be7f16159c68e2e7b454002e7a937279316"
+    "sha256": "60653ac8a817ece757064d53244d270855d0b072f3855fa45fda4c976c35a471"
    },
    "glb": {
     "path": "out/starter/ana/character.glb",
-    "sha256": "b5397c39e2852a6147cc63efa9be711d261396b0ea8f0882041db2d15e3755f6"
+    "sha256": "0eea31c2d0e1f0967186dba0b25873996cf70ea9ad59deb0e4deea59ac0090f7"
    },
    "move0": {
     "path": "out/starter/ana/move0.png",
-    "sha256": "f69dae4668563ca437a6e0631c5b7a289ad2dce76ac422b86680a4d06b116013"
+    "sha256": "6766b95009a28378420a38a290e37a63554095f7a9b4838a264c3d01893479f5"
    },
    "move1": {
     "path": "out/starter/ana/move1.png",
-    "sha256": "3c53e3434214987a6d936f9b34fd3e23c5ce87a4040cbf65d5f939bf580e485f"
+    "sha256": "a1bba89fd0c541e0b057de76a0a84dff8eb349ac951e736d72da3e318cce13aa"
    },
    "move2": {
     "path": "out/starter/ana/move2.png",
-    "sha256": "ba4591b1f2b00b4324a09d73da184cede6bf5f4662d4857f8db2041e868804de"
+    "sha256": "2c10e283f14a0f5578608a761e066c5bd8256d512ac77ce30870fdaa948e9b7b"
    },
    "standing": {
     "path": "out/starter/ana/standing.png",
-    "sha256": "c934901a592599394e28f1413712030eb0455932a06951f49d7385d8d98fc9af"
+    "sha256": "63435eb23c553c5daaada4e6b9786f731bb30626661d40db50fe70c7d03ab65f"
    }
   },
   "kind": "character",
   "licence": "CC0-1.0 (MakeHuman body); CMU motion capture, free for any use",
-  "made": "2026-12-29T01:36:10Z",
+  "made": "2026-12-29T02:19:44Z",
   "parents": [],
   "recipe": {
    "age": 30,
@@ -64,7 +64,7 @@
    "sex": 1
   },
   "tool": "blender.character",
-  "version": 3
+  "version": 5
  },
  "crate": {
   "facts": {
@@ -80,11 +80,11 @@
   "files": {
    "blend": {
     "path": "out/starter/crate/crate.blend",
-    "sha256": "995ffae08574fa9b86e3e89e114b947ce371344f2546d84a9d26e476f8467c45"
+    "sha256": "e0edeab2520b12b6cb7bb78ffaf63a1ae4d9a83475ccd3723ca1d4a975dcab8b"
    },
    "fbx": {
     "path": "out/starter/crate/crate.fbx",
-    "sha256": "ae841d7b16877025c6a4c1116a587533436b73fa97ababfa3fe2b71df1925af5"
+    "sha256": "7fb5f51f170dbc7a52a403b204d3673295a88423e0ecbd20d91ee36b4ea4de65"
    },
    "glb": {
     "path": "out/starter/crate/crate.glb",
@@ -92,12 +92,12 @@
    },
    "preview": {
     "path": "out/starter/crate/preview.png",
-    "sha256": "be4a522f1772bdfa681117d0f99b1506380db3225dea3081b403ceedbcb7534e"
+    "sha256": "74b8483da9f3c6bd4477dabb49bfb26c8e1cae1b5f872679bfbcacb425771af8"
    }
   },
   "kind": "prop",
   "licence": "CC0-1.0",
-  "made": "2026-12-29T01:35:57Z",
+  "made": "2026-12-29T02:19:30Z",
   "parents": [
    "wood"
   ],
@@ -113,7 +113,7 @@
    "trim": "#5b3d27"
   },
   "tool": "blender.prop",
-  "version": 3
+  "version": 5
  },
  "lantern": {
   "facts": {
@@ -129,11 +129,11 @@
   "files": {
    "blend": {
     "path": "out/starter/lantern/barrel.blend",
-    "sha256": "15b3abf437cb724773be0329a1bc9b7bb37f33c60168328d9c03be886878b041"
+    "sha256": "ce2e5b9a8c3f05dc66104433c147409e4914f61f5620902b3db08822e1b9f2e1"
    },
    "fbx": {
     "path": "out/starter/lantern/barrel.fbx",
-    "sha256": "2a6e4f174e7ce60335efbefc30872a71b149dc5f7b1348dabc1cf24f6e4de904"
+    "sha256": "5ba0e2b1df07fd7f9d6cc623325f47addfb142fae45871455c712d2b87254657"
    },
    "glb": {
     "path": "out/starter/lantern/barrel.glb",
@@ -141,12 +141,12 @@
    },
    "preview": {
     "path": "out/starter/lantern/preview.png",
-    "sha256": "cb267f46c23193f13baf664a6a5b84513962c19f50ff68079868223ffeebb43e"
+    "sha256": "b86e4716df43cd780def76cbf38e6e4eff22f299765e808192996865ca86cac9"
    }
   },
   "kind": "prop",
   "licence": "CC0-1.0",
-  "made": "2026-12-29T01:36:03Z",
+  "made": "2026-12-29T02:19:36Z",
   "parents": [],
   "recipe": {
    "colour": "#d9b45a",
@@ -159,7 +159,7 @@
    "trim": "#4a4038"
   },
   "tool": "blender.prop",
-  "version": 3
+  "version": 5
  },
  "leo": {
   "facts": {
@@ -172,7 +172,7 @@
    "size": [
     1.1835,
     1.8786,
-    0.519
+    0.5081
    ],
    "triangles": 24912,
    "warnings": []
@@ -180,36 +180,36 @@
   "files": {
    "blend": {
     "path": "out/starter/leo/character.blend",
-    "sha256": "ace239deddaf130925a192672bf7f7ff24ac3a14d7865cca9e9637c33fb9855b"
+    "sha256": "05fabe414ff1b597f4f35f7562f49763a4f3107be0a7acb4db2ea409d698c1a9"
    },
    "fbx": {
     "path": "out/starter/leo/character.fbx",
-    "sha256": "a0df89ee0d5e57d5afad5a91681d1faed5a04ef244da7c4e66c22f4fbcffa70f"
+    "sha256": "a7d9a7602e7e3ed54c86bef1ea68e9a1973e628ff1d02cf67a715b559158a3ff"
    },
    "glb": {
     "path": "out/starter/leo/character.glb",
-    "sha256": "e332ce8aa236b117ec105561851d092564dc0ab59f4d09a37e2b1ed5e2600748"
+    "sha256": "f9ba3f3923add28a36ba2287a1e81d14ac06fe6a43f1ac1fb31162461ff34cf6"
    },
    "move0": {
     "path": "out/starter/leo/move0.png",
-    "sha256": "3022e33d10fdaa026d1cc38cf0c1e6bafbf08207a37359c9f507d5eccb81ace0"
+    "sha256": "e35220d4a9f0771d9fa44f3f14e0a828d1d3cf40f9f36fd1f939af7f97401fae"
    },
    "move1": {
     "path": "out/starter/leo/move1.png",
-    "sha256": "c10942c737a8df0831dd0a549c7757a1142b9c6688e852c17cf42668e36cef15"
+    "sha256": "08944dc684cb69afaca8f2e8664b8295273948a4376e28317d1ba18aabdca76f"
    },
    "move2": {
     "path": "out/starter/leo/move2.png",
-    "sha256": "f3f3db95e4cf70a4e0d73c511e645507a8079cbbd22a661a4e74ae0460c6316b"
+    "sha256": "8e9e99302dc7e7a3cae890162a5d7540f8e0234330c6d87d383f6e0a376f2176"
    },
    "standing": {
     "path": "out/starter/leo/standing.png",
-    "sha256": "e1858c9f2c680e9d0a7bae92fa597c92eb9a7af9f8f21f8ac7ff99ed37fc5853"
+    "sha256": "a55fc8f70229ed2e399390e37abdef8f22e4898f708eee12368b3db2013cc84d"
    }
   },
   "kind": "character",
   "licence": "CC0-1.0 (MakeHuman body); CMU motion capture, free for any use",
-  "made": "2026-12-29T01:36:16Z",
+  "made": "2026-12-29T02:19:50Z",
   "parents": [],
   "recipe": {
    "age": 38,
@@ -229,7 +229,7 @@
    "sex": 0
   },
   "tool": "blender.character",
-  "version": 3
+  "version": 5
  },
  "room": {
   "facts": {
@@ -245,11 +245,11 @@
   "files": {
    "blend": {
     "path": "out/starter/room/room.blend",
-    "sha256": "f008f18e2ba9eedc5b5f9c349cd6a754605ee969d7acc3e494a96e09cbc532f6"
+    "sha256": "7ebd77caec804cab4d1eeee7661a1bbcf93e897e9dbb0b7d8624ca6b8b37089b"
    },
    "fbx": {
     "path": "out/starter/room/room.fbx",
-    "sha256": "f0980c41beadf6c3def6ddd35a7e504a4ccbe7162153d4f42bab5c5bc34a3d76"
+    "sha256": "253f22532645f7d35db130b2303019cc9b7669334ca0764769194aca1aa3fb9f"
    },
    "glb": {
     "path": "out/starter/room/room.glb",
@@ -257,12 +257,12 @@
    },
    "preview": {
     "path": "out/starter/room/preview.png",
-    "sha256": "6241cb33c79a2cf9f29fa0c788c25c111492b6a918f7938b2b9ea13d6b09e1c1"
+    "sha256": "c99365905ec7c9e1c2bdb77e5cd1da7079a317a142bab63c2dc8662cdfa11d43"
    }
   },
   "kind": "environment",
   "licence": "CC0-1.0",
-  "made": "2026-12-29T01:36:01Z",
+  "made": "2026-12-29T02:19:34Z",
   "parents": [
    "wood"
   ],
@@ -278,7 +278,7 @@
    "trim": "#d8d2c4"
   },
   "tool": "blender.prop",
-  "version": 3
+  "version": 5
  },
  "stool": {
   "facts": {
@@ -294,11 +294,11 @@
   "files": {
    "blend": {
     "path": "out/starter/stool/stool.blend",
-    "sha256": "7ea452641481e754c0879533fbc5b711182c1f36a037c8081482794651f6db04"
+    "sha256": "6c724bd6943c36bcaf09f51f76be57e457545af11f545aa10505ecf82f1f3d69"
    },
    "fbx": {
     "path": "out/starter/stool/stool.fbx",
-    "sha256": "592bde3e0a618653bc20b087a256d783321697b27fc60157ec5a0e6a5483df47"
+    "sha256": "e149922a71685edb94633589e30cec135b00e9b33911f7277abde59598834e5f"
    },
    "glb": {
     "path": "out/starter/stool/stool.glb",
@@ -306,12 +306,12 @@
    },
    "preview": {
     "path": "out/starter/stool/preview.png",
-    "sha256": "0a6a49f75a6dae52dcaa8600348ce957528bb3dfdcb20dbc82597006cfe09372"
+    "sha256": "e0aeb7459da84ad244dcaf1b5870299d4807ac21764e793698a5b0c5734eecbd"
    }
   },
   "kind": "prop",
   "licence": "CC0-1.0",
-  "made": "2026-12-29T01:35:59Z",
+  "made": "2026-12-29T02:19:32Z",
   "parents": [],
   "recipe": {
    "colour": "#a87b4f",
@@ -324,7 +324,7 @@
    "trim": "#6d4a2e"
   },
   "tool": "blender.prop",
-  "version": 3
+  "version": 5
  },
  "table": {
   "facts": {
@@ -340,11 +340,11 @@
   "files": {
    "blend": {
     "path": "out/starter/table/table.blend",
-    "sha256": "1c3e861249a24bcd430fa8e74f07d8b6ad7a71b90aa671631b124815cd8575ce"
+    "sha256": "04d0df29e166f5c4b8d5db291fa7a251187a85919450ea177c6858b5e4bb5232"
    },
    "fbx": {
     "path": "out/starter/table/table.fbx",
-    "sha256": "468dcaa8e0d4a19397dc83ba1d905a8a6bb6f5df6d5996c8d51366ee7994b9ab"
+    "sha256": "3a8935609e610beea7c57aeb0081c9f0e08859ddf45c75b7799aacd1b100e36b"
    },
    "glb": {
     "path": "out/starter/table/table.glb",
@@ -352,12 +352,12 @@
    },
    "preview": {
     "path": "out/starter/table/preview.png",
-    "sha256": "8c6ea1282f98a4f5f4a02ae4ef7d00efcf844bc90121320678e235ad0282ca7a"
+    "sha256": "807efd1dfd8452e22c88ebdd3f660647fd513fb70ab6be4f441cac023b4cfb5a"
    }
   },
   "kind": "prop",
   "licence": "CC0-1.0",
-  "made": "2026-12-29T01:35:54Z",
+  "made": "2026-12-29T02:19:27Z",
   "parents": [
    "idea",
    "wood"
@@ -376,7 +376,7 @@
    "texture": "out/starter/wood/image.png"
   },
   "tool": "blender.prop",
-  "version": 3
+  "version": 5
  },
  "wood": {
   "facts": {},
