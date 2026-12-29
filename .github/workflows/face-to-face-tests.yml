@@ -17,6 +17,8 @@ on:
       - "face-to-face/page/site/body/fig.js"
       - "face-to-face/page/figure/**"
       - "face-to-face/home/**"
+      - "face-to-face/page/site/**"
+      - "face-to-face/page/**/*.js"
       - ".github/workflows/face-to-face-tests.yml"
   pull_request:
     paths:
