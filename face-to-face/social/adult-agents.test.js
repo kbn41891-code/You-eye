@@ -42,6 +42,19 @@ test('does not enable adult mode for unknown or underage participants', () => {
   assert.equal(a.enable(true, [{ id: 'teen', age: 17, adult: false }]).code, 'ADULT_ONLY');
 });
 
+test('rejects malformed adult metadata and participant identifiers', () => {
+  const a = setup();
+  for (const age of [NaN, Infinity, -Infinity, 17.5, 'not-an-age']) {
+    assert.equal(a.enable(true, [{ id: 'bad-age', age, adult: true }]).code, 'ADULT_ONLY');
+  }
+  assert.equal(a.enable(true, [{ id: {}, age: 30, adult: true }]).code, 'ADULT_ONLY');
+  assert.equal(a.enable(true, [{ id: 'owner', age: 30, adult: true }]).code, 'ADULT_MODE_READY');
+  assert.equal(a.consent({}, { explicit: true, adultConfirmed: true }).code, 'CONSENT_NOT_VERIFIED');
+  assert.equal(a.consent('   ', { explicit: true, adultConfirmed: true }).code, 'CONSENT_NOT_VERIFIED');
+  a.consent('owner', { explicit: true, adultConfirmed: true, intensityMax: 3 });
+  assert.equal(a.beginScene('bad-id', [{ id: {}, age: 30, adult: true }]).code, 'CONSENT_REQUIRED');
+});
+
 test('requires explicit adult self-attestation, consent, and a scene start', () => {
   const a = setup();
   assert.equal(a.enable(true, actors).code, 'ADULT_MODE_READY');
