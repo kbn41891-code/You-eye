@@ -53,7 +53,8 @@
     lastError: null,
     equipped: null,
     equippedActor: null,
-    bodyActor: null
+    bodyActor: null,
+    activeActors: []
   };
   const own = v => Object.prototype.hasOwnProperty.call(v || {}, 'id');
   const adult = actor => !!actor && actor.adult === true && Number.isFinite(Number(actor.age)) && Number.isInteger(Number(actor.age)) && Number(actor.age) >= 18;
@@ -85,6 +86,11 @@
       }
     }
     state.bodyActor = null;
+    for (const active of new Set([...state.activeActors, state.equippedActor, actor, state.bodyActor].filter(Boolean))) {
+      if (typeof active.stop === 'function') active.stop();
+      if (active.dancing !== undefined) active.dancing = false;
+    }
+    state.activeActors = [];
     if (window.Duet && typeof window.Duet.stop === 'function') window.Duet.stop();
     if (whole && whole.stop) whole.stop();
     return result(true, 'CONSENT_REVOKED', 'Scene stopped, consent withdrawn, and attached accessories cleared. Clothing was restored where the renderer supported it.');
@@ -157,6 +163,7 @@
           if (!actor.has(solo[args.act_id])) return result(false, 'ANIMATION_UNAVAILABLE', 'The selected solo movement is not available on this 3D actor.');
           if (!actor.go(solo[args.act_id])) return result(false, 'ANIMATION_FAILED', 'The solo movement could not be queued.');
         }
+        if (!state.activeActors.includes(actor)) state.activeActors.push(actor);
         return result(true, 'ACT_STARTED', 'Started the existing solo ' + args.act_id.replace('solo_', '') + ' movement clip.');
       }
       if (partner[args.act_id]) {
@@ -166,6 +173,7 @@
           if (pair.some(a => !a || !a.pu || !a.pu.three || typeof a.startDanceAt !== 'function' || !a.has('dance big'))) return result(false, 'ANIMATION_UNAVAILABLE', 'Both room avatars must have the 3D dance clip loaded.');
           pair.forEach((a, i) => { a.stand = { ...(a.stand || {}), yaw: i === 0 ? 1.12 : -1.12 }; });
           if (!pair.every(a => a.startDanceAt(ctx.startAt))) { pair.forEach(a => a.stop()); return result(false, 'ANIMATION_FAILED', 'The synchronized dance could not start on both room avatars.'); }
+          for (const active of pair) if (!state.activeActors.includes(active)) state.activeActors.push(active);
           return result(true, 'ACT_STARTED', 'Started synchronized slow-dance movement on both consenting room avatars.');
         }
         if (!duet || !duet.on || !whole || !whole.on) return result(false, 'ANIMATION_UNAVAILABLE', 'This partner movement is not connected to shared-room avatars yet.');
