@@ -30,15 +30,15 @@
   let say_ = 0;
   const shared = () => { const u = A.pageShared ? A.pageShared() : ''; if (!u) return; if (!window.Web) return Play.open().then(() => HOST.shared(u)); let n = 0; const i = setInterval(() => { if (!document.getElementById('send').disabled && !SNAPX.busy()) { clearInterval(i); Web.open(u); } else if (++n > 400) clearInterval(i); }, 200); };
   const Play = window.Play = {
-    get on() { return !!box && !box.hidden; }, shared, got(id, v) { if (window.Web && Web.got(id, v)) return; const f = asked[id]; delete asked[id]; if (f) f(v); }, paged(p) { if (window.Web && Web.on) Web.paged(p); else HOST.paged(p); },
+    get on() { return !!box && !box.hidden; }, shared, got(id, v) { if (window.Web && Web.got(id, v)) return; const f = asked[id]; delete asked[id]; if (f) f(v); }, paged(p) { if (window.TV && TV.on) return TV.paged(p); if (window.Web && Web.on) Web.paged(p); else HOST.paged(p); },
     open() {
-      if (window.Web) Web.close(); if (!box) { box = el('div', { id: 'play' }); frame = el('iframe', { title: 'The room', src: 'play/index.html' }); const x = el('button', { type: 'button', className: 'x', textContent: 'Leave', onclick: () => Play.close() }); box.append(frame, x); document.body.append(box); }
+      if (window.TV) TV.close(); if (window.Web) Web.close(); if (!box) { box = el('div', { id: 'play' }); frame = el('iframe', { title: 'The room', src: 'play/index.html' }); const x = el('button', { type: 'button', className: 'x', textContent: 'Leave', onclick: () => Play.close() }); box.append(frame, x); document.body.append(box); }
       box.hidden = false; if (X().rest) X().rest(true); return new Promise((ok, no) => { let n = 0; const i = setInterval(() => { if (play()) { clearInterval(i); ok(); } else if (++n > 400) { clearInterval(i); no(Error('slow')); } }, 150); });
     },
     close() { if (!Play.on) return; say_++; window.Kit && Kit.stop(); if (ui()) { ui().using(false); ui().off(); } live && live.close(); box.hidden = true; if (X().rest) X().rest(false); },
-    back() { if (window.Menu && Menu.back()) return true; if (window.Web && Web.back()) return true; if (!Play.on) return false; if (!(ui() && ui().back())) Play.close(); return true; },
+    back() { if (window.Menu && Menu.back()) return true; if (window.TV && TV.back()) return true; if (window.Web && Web.back()) return true; if (!Play.on) return false; if (!(ui() && ui().back())) Play.close(); return true; },
     /** What was typed or said. true: the room took it */
-    take(t) { if (!Play.on) { if (window.Web && Web.take(t)) return true; if (/^\s*(let'?s )?(open|go to|enter|show me) (the |our )?(3 ?d |three d )room\b/i.test(t)) { Play.open(); return true; } return false; } if (/\b(leave|close) (the )?room\b/i.test(t)) { Play.close(); return true; } if (ui()) ui().hear(t); return true; }
+    take(t) { if (window.TV && TV.take(t)) return true; if (!Play.on) { if (window.Web && Web.take(t)) return true; if (/^\s*(let'?s )?(open|go to|enter|show me) (the |our )?(3 ?d |three d )room\b/i.test(t)) { Play.open(); return true; } return false; } if (/\b(leave|close) (the )?room\b/i.test(t)) { Play.close(); return true; } if (ui()) ui().hear(t); return true; }
   };
   const b = el('button', { type: 'button', id: 'playb', textContent: '3D room', onclick: () => Play.open() }); ($('house') || $('whole') || $('top').lastChild).after(b); setTimeout(shared, 0);
 })();

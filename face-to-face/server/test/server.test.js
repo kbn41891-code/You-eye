@@ -93,6 +93,13 @@ test('limits: AIs stop after a run and start again when a person speaks', async 
   await A.hub.ask({ t: 'change', room: r.id, settings: { ai: false } }); await a.see(m => m.t === 'room' && m.room.settings.ai === false); a.send({ t: 'want', n: 22 }); assert.equal((await a.see(m => m.n === 22)).why, 'off');
   for (const x of [a, b]) x.send({ t: 'leave' }); await wait(200);
 });
+test('shared TV: anyone may run it, late comers get it, junk is refused', async () => {
+  const r = await room(A), a = await A.join(r.id), b = await B.join(r.id), tv = { svc: 'netflix', url: 'https://www.netflix.com/watch/1', title: 'A film', pos: 12, playing: true, rate: 1, zoom: 1, zx: .5, zy: .5 };
+  a.send({ t: 'tv', tv, do: 'play' }); const m = await b.see(x => x.t === 'tv'); assert.equal(m.by, A.id); assert.equal(m.do, 'play'); assert.equal(m.tv.pos, 12); assert.equal(m.tv.by, A.id); assert.ok(m.tv.at > 0);
+  await a.type('tv'); b.send({ t: 'tv', tv: { ...tv, playing: false, pos: 30, secret: 'my password' }, do: 'pause' }); const p = await a.see(x => x.t === 'tv'); assert.equal(p.by, B.id); assert.equal(p.tv.playing, false); assert.ok(!JSON.stringify(p).includes('password'), 'only known fields pass');
+  await b.type('tv'); for (const url of ['javascript:alert(1)', 'file:///etc/passwd', 'intent://x#Intent;end']) { b.send({ t: 'tv', tv: { ...tv, url }, do: 'open' }); await wait(80); } assert.ok(!a.got.some(x => /javascript:|file:|intent:/.test(JSON.stringify(x))), 'bad addresses never reach a friend');
+  b.close(); await wait(150); const b2 = await B.join(r.id); assert.equal(b2.snap.tv.svc, 'netflix'); a.send({ t: 'tv', tv: null, do: 'close' }); assert.equal((await b2.see(x => x.t === 'tv' && !x.tv)).tv, null);
+});
 test('shared queue: same song and start time for all, one advance per song, owner-only DJ', async () => {
   const r = await room(A), a = await A.join(r.id), b = await B.join(r.id);
   b.send({ t: 'queue', song: { title: 'One' } }); const n1 = await a.see(m => m.t === 'now' && m.now), n2 = await b.see(m => m.t === 'now' && m.now); assert.deepEqual(n1.now, n2.now); assert.equal(n1.now.title, 'One');

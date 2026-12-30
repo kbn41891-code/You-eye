@@ -5,6 +5,11 @@ import { rid, text, word, num, song, allows, Bucket } from './util.js';
 
 const AWAY = 30e3, TURN = 25e3, MAX_TALKS = 3;
 
+/** What is on the shared TV: which service, its public address and place in it. The show itself never comes here. */
+const tele = v => {
+  if (!v || typeof v !== 'object' || !/^[a-z]{2,16}$/.test(v.svc)) return null; let url = ''; try { const u = new URL(v.url); if (u.protocol === 'https:' && !u.username && !u.password && v.url.length <= 500) url = u.href; } catch { }
+  return { svc: v.svc, url, title: text(v.title, 160), pos: num(v.pos, 0, 1e6, 0), playing: !!v.playing, rate: num(v.rate, .25, 2, 1), zoom: num(v.zoom, 1, 4, 1), zx: num(v.zx, 0, 1, .5), zy: num(v.zy, 0, 1, .5) };
+};
 /** Steps of a job as other phones may show them: known shapes only, short, and nothing but plain words. */
 const jobSteps = L => (Array.isArray(L) ? L : []).slice(0, 16).map(s => { if (!s || typeof s !== 'object') return null; const how = word(s.how); if (!how) return null; const o = { how }; for (const k of ['p', 'q', 'on']) if (word(s[k])) o[k] = word(s[k]); const say = text(s.say, 70); if (say) o.say = say; if (Number.isFinite(s.n)) o.n = num(s.n, 1, 20, 4); return o; }).filter(Boolean);
 export class Room extends DurableObject {
@@ -33,7 +38,7 @@ export class Room extends DurableObject {
   cast(from, make, self = false) { const all = this.people(), me = from && all.find(p => p.uid === from); for (const p of all) if (!p.away && (self || p.uid !== from) && !(me && this.hidden(me, p))) { const m = typeof make === 'function' ? make(p) : make; if (m) this.to(p.uid, m); } }
   snapshot(uid) {
     const me = this.person(uid), room = this.get('room', {});
-    return { t: 'room', you: uid, room: { id: room.id, title: room.title, owner: room.owner, settings: room.settings }, people: this.people().filter(p => !this.hidden(me, p)).map(p => this.seen(p, me)), queue: this.get('queue', []), now: this.get('now', null), clock: Date.now(), floors: [...this.floors].map(([talk, f]) => ({ talk, id: f.uid })) };
+    return { t: 'room', you: uid, room: { id: room.id, title: room.title, owner: room.owner, settings: room.settings }, people: this.people().filter(p => !this.hidden(me, p)).map(p => this.seen(p, me)), queue: this.get('queue', []), now: this.get('now', null), tv: this.get('tv', null), clock: Date.now(), floors: [...this.floors].map(([talk, f]) => ({ talk, id: f.uid })) };
   }
 
   async fetch(req) {
@@ -114,6 +119,8 @@ export class Room extends DurableObject {
       case 'next': { // the first phone to report the end moves everyone on; later reports of the same song are ignored
         const now = this.get('now', null); if (m.after && (!now || now.id !== m.after)) return; if (!m.after && !boss) return no('Only the room’s owner can change songs.'); return this.next(); }
       case 'stop': if (!boss) return no('Only the room’s owner can change songs.'); this.put('now', null); return this.cast(null, { t: 'now', now: null, clock: Date.now() });
+      case 'tv': { // anyone here may hold the remote
+        const tv = m.tv ? tele(m.tv) : null; if (m.tv && !tv) return; if (tv) Object.assign(tv, { by: uid, at: Date.now() }); this.put('tv', tv); this.run = 0; return this.cast(uid, { t: 'tv', by: uid, tv, do: word(m.do) }, true); }
       case 'leave': ws.serializeAttachment({ uid, gone: true }); ws.close(1000, 'bye'); return this.leave(uid);
     }
   }

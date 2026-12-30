@@ -5,14 +5,16 @@ public class Playing extends NotificationListenerService{
  interface Out{void song(String json);}
  /** Follows the player's own changes, so nothing has to be asked again and again. */
  static class Watch extends MediaController.Callback implements MediaSessionManager.OnActiveSessionsChangedListener{
-  final Context c;final Out out;final Handler h=new Handler(Looper.getMainLooper());final MediaSessionManager m;final ComponentName me;MediaController now;boolean on;String last="";
+  final Context c;final Out out;final Handler h=new Handler(Looper.getMainLooper());final MediaSessionManager m;final ComponentName me;MediaController now;boolean on;volatile String want="";String last="";
   Watch(Context x,Out o){c=x;out=o;m=(MediaSessionManager)x.getSystemService(MEDIA_SESSION_SERVICE);me=new ComponentName(x,Playing.class);}
   boolean allowed(){String s=Settings.Secure.getString(c.getContentResolver(),"enabled_notification_listeners");return s!=null&&s.contains(me.flattenToString());}
   boolean start(){if(on)return true;if(!allowed())return false;try{m.addOnActiveSessionsChangedListener(this,me,h);on=true;onActiveSessionsChanged(m.getActiveSessions(me));}catch(SecurityException e){on=false;}return on;}
   void stop(){if(on)m.removeOnActiveSessionsChangedListener(this);on=false;take(null);}
-  @Override public void onActiveSessionsChanged(List<MediaController> l){MediaController best=null;if(l!=null)for(MediaController x:l){if(x.getPackageName().equals(c.getPackageName()))continue;if(best==null||rank(x)>rank(best))best=x;}take(best);say();}
+  @Override public void onActiveSessionsChanged(List<MediaController> l){MediaController best=null;if(l!=null)for(MediaController x:l){if(x.getPackageName().equals(c.getPackageName())||!want.isEmpty()&&!x.getPackageName().equals(want))continue;if(best==null||rank(x)>rank(best))best=x;}take(best);say();}
   /** Whatever is playing comes first, then YouTube Music, then YouTube, then any other player. */
-  static int rank(MediaController x){PlaybackState s=x.getPlaybackState();String p=x.getPackageName();return(s!=null&&s.getState()==PlaybackState.STATE_PLAYING?4:0)+(p.equals(Main.YTM)?2:p.equals(Main.YT)?1:0);}
+  int rank(MediaController x){PlaybackState s=x.getPlaybackState();String p=x.getPackageName();return(p.equals(want)?8:0)+(s!=null&&s.getState()==PlaybackState.STATE_PLAYING?4:0)+(p.equals(Main.YTM)?2:p.equals(Main.YT)?1:0);}
+  /** While the TV is on, only the app that is on the TV is listened to and run. */
+  void only(String p){want=p;if(!on)return;try{onActiveSessionsChanged(m.getActiveSessions(me));}catch(SecurityException e){}}
   void take(MediaController x){if(now!=null)now.unregisterCallback(this);now=x;if(x!=null)x.registerCallback(this,h);}
   @Override public void onQueueChanged(List<MediaSession.QueueItem> q){say();}
   @Override public void onMetadataChanged(MediaMetadata d){say();}@Override public void onPlaybackStateChanged(PlaybackState s){say();}@Override public void onSessionDestroyed(){take(null);say();}

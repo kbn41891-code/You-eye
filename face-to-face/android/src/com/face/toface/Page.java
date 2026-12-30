@@ -1,7 +1,7 @@
 package com.face.toface;
 import android.content.Intent;import android.net.Uri;import android.view.*;import android.webkit.*;import android.widget.FrameLayout;
 /** The app's page, with room for a live web page behind it. The web page is a plain browser: it is given none of the app's own bridges, and may not use the camera, microphone, location or files. */
-class Page extends FrameLayout{final Main a;WebView b;boolean use,passing;volatile String shared="";static final int BAR=56;
+class Page extends FrameLayout{final Main a;WebView b;boolean use,passing,tv;View big;WebChromeClient.CustomViewCallback bigEnd;int tvTop,tvEnd;volatile String shared="";static final int BAR=56;
  Page(Main m){super(m);a=m;setFitsSystemWindows(true);setBackgroundColor(0xFF141A2C);addView(m.w,new LayoutParams(-1,-1));}
  static boolean fine(Uri u){String s=u.getScheme(),h=u.getHost();return s!=null&&h!=null&&(s.equalsIgnoreCase("https")||s.equalsIgnoreCase("http"))&&!h.equalsIgnoreCase(Main.HOST);}
  /** Buying is only ever part of the game, so nothing the web page sends may put an order through: not a payment page, and not a message to a cart, a checkout or a payment service. */
@@ -12,8 +12,17 @@ class Page extends FrameLayout{final Main a;WebView b;boolean use,passing;volati
  private void make(){b=new WebView(a);WebSettings s=b.getSettings();s.setJavaScriptEnabled(true);s.setDomStorageEnabled(true);s.setAllowFileAccess(false);s.setAllowContentAccess(false);s.setUseWideViewPort(true);s.setLoadWithOverviewMode(true);s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
   b.setWebViewClient(new WebViewClient(){@Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest q){if(!fine(q.getUrl()))return true;if(till(q)){bought();return true;}return false;}@Override public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest q){return fine(q.getUrl())&&till(q)?new WebResourceResponse("text/html","utf-8",403,"In the game only",new java.util.HashMap<String,String>(),new java.io.ByteArrayInputStream("<meta name=viewport content='width=device-width'><p style='font:20px sans-serif;margin:3em 1.5em'>Buying is only in the game. Nothing was ordered.</p>".getBytes(java.nio.charset.StandardCharsets.UTF_8))):null;}@Override public void doUpdateVisitedHistory(WebView v,String u,boolean r){tell();}@Override public void onPageFinished(WebView v,String u){tell();}
    @Override public boolean onRenderProcessGone(WebView v,RenderProcessGoneDetail d){if(v==b){close();a.js("window.Play&&Play.back()");}return true;}});
-  b.setWebChromeClient(new WebChromeClient(){@Override public void onReceivedTitle(WebView v,String t){tell();}});
-  LayoutParams p=new LayoutParams(-1,-1);p.topMargin=Math.round(BAR*getResources().getDisplayMetrics().density);addView(b,0,p);a.w.setBackgroundColor(0);}
+  b.setWebChromeClient(new WebChromeClient(){@Override public void onReceivedTitle(WebView v,String t){tell();}
+   /** A film's own copy protection may ask which phone this is. Nothing else is ever allowed. */
+   @Override public void onPermissionRequest(PermissionRequest q){for(String r:q.getResources())if(tv&&r.equals(PermissionRequest.RESOURCE_PROTECTED_MEDIA_ID)&&"https".equals(q.getOrigin().getScheme())){q.grant(new String[]{r});return;}q.deny();}
+   /** The page's own full-screen button fills the TV, not the people under it. */
+   @Override public void onShowCustomView(View v,CustomViewCallback c){if(big!=null||!tv){c.onCustomViewHidden();return;}big=v;bigEnd=c;v.setBackgroundColor(0xFF000000);addView(v,indexOfChild(b)+1,where());}
+   @Override public void onHideCustomView(){small();}});
+  s.setMediaPlaybackRequiresUserGesture(!tv);addView(b,0,where());a.w.setBackgroundColor(0);}
+ private LayoutParams where(){LayoutParams p=new LayoutParams(-1,-1);p.topMargin=tv?tvTop:Math.round(BAR*getResources().getDisplayMetrics().density);p.bottomMargin=tv?tvEnd:0;return p;}
+ private void small(){if(big==null)return;View v=big;WebChromeClient.CustomViewCallback c=bigEnd;big=null;bigEnd=null;removeView(v);if(c!=null)c.onCustomViewHidden();}
+ /** The TV: the web page stands between a top bar and the couch. A top below nothing turns it off. */
+ void tv(int top,int end){float d=getResources().getDisplayMetrics().density;tv=top>=0;tvTop=Math.round(top*d);tvEnd=Math.round(end*d);if(!tv)small();if(b!=null){b.getSettings().setMediaPlaybackRequiresUserGesture(!tv);b.setLayoutParams(where());}if(big!=null)big.setLayoutParams(where());}
  void tell(){if(b==null)return;try{a.js("window.Play&&Play.paged("+new org.json.JSONObject().put("url",String.valueOf(b.getUrl())).put("title",String.valueOf(b.getTitle())).put("back",b.canGoBack())+")");}catch(org.json.JSONException e){}}
  void act(String k){if(b==null)return;switch(k){case"use":use=true;break;case"people":use=false;keys();a.w.requestFocus();break;case"back":if(b.canGoBack())b.goBack();break;case"close":close();break;}}
  /** Runs one of the room's own small scripts in the web page: what pictures are there, dim one, follow a link, scroll. The answer is text the page could have made up, so it goes on as a quoted string. */
@@ -25,10 +34,10 @@ class Page extends FrameLayout{final Main a;WebView b;boolean use,passing;volati
  void grab(String id,double x,double y,double w,double t){if(b==null||!(w>0&&t>0)){got(id,"");return;}int W=b.getWidth(),H=b.getHeight(),l=(int)Math.max(0,x*W),u=(int)Math.max(0,y*H),r=(int)Math.min(W,(x+w)*W),d=(int)Math.min(H,(y+t)*H);if(r-l<8||d-u<8){got(id,"");return;}
   try{android.graphics.Bitmap m=android.graphics.Bitmap.createBitmap(r-l,d-u,android.graphics.Bitmap.Config.ARGB_8888);android.graphics.Canvas c=new android.graphics.Canvas(m);c.drawColor(-1);c.translate(-l-b.getScrollX(),-u-b.getScrollY());b.draw(c);java.io.ByteArrayOutputStream o=new java.io.ByteArrayOutputStream();m.compress(android.graphics.Bitmap.CompressFormat.JPEG,90,o);m.recycle();got(id,"data:image/jpeg;base64,"+android.util.Base64.encodeToString(o.toByteArray(),2));}catch(RuntimeException|OutOfMemoryError e){got(id,"");}}
  private void keys(){((android.view.inputmethod.InputMethodManager)a.getSystemService(android.content.Context.INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(getWindowToken(),0);}
- void close(){use=false;passing=false;if(b==null)return;WebView x=b;b=null;keys();removeView(x);x.stopLoading();x.destroy();a.w.setBackgroundColor(0xFF141A2C);}
+ void close(){small();use=false;passing=false;if(b==null)return;WebView x=b;b=null;keys();removeView(x);x.stopLoading();x.destroy();a.w.setBackgroundColor(0xFF141A2C);}
  void awake(boolean on){if(b!=null){if(on)b.onResume();else b.onPause();}}
  /** While the page is in use, a finger that lands below the bar goes to it, right through the people. */
- @Override public boolean dispatchTouchEvent(MotionEvent e){if(e.getActionMasked()==MotionEvent.ACTION_DOWN)passing=use&&b!=null&&e.getY()>b.getTop();if(!passing||b==null)return super.dispatchTouchEvent(e);if(e.getActionMasked()==MotionEvent.ACTION_DOWN)b.requestFocus();MotionEvent m=MotionEvent.obtain(e);m.offsetLocation(-b.getLeft(),-b.getTop());b.dispatchTouchEvent(m);m.recycle();return true;}
+ @Override public boolean dispatchTouchEvent(MotionEvent e){if(e.getActionMasked()==MotionEvent.ACTION_DOWN)passing=use&&b!=null&&e.getY()>b.getTop()&&e.getY()<b.getBottom();if(!passing||b==null)return super.dispatchTouchEvent(e);View to=big!=null?big:b;if(e.getActionMasked()==MotionEvent.ACTION_DOWN)to.requestFocus();MotionEvent m=MotionEvent.obtain(e);m.offsetLocation(-to.getLeft(),-to.getTop());to.dispatchTouchEvent(m);m.recycle();return true;}
  /** A page shared from another browser. true: there was one */
  boolean take(Intent i){if(i==null||!Intent.ACTION_SEND.equals(i.getAction()))return false;String t=i.getStringExtra(Intent.EXTRA_TEXT);if(t==null)return false;java.util.regex.Matcher m=java.util.regex.Pattern.compile("https?://\\S+").matcher(t);if(!m.find()||!fine(Uri.parse(m.group())))return false;shared=m.group();i.setAction(Intent.ACTION_MAIN);return true;}
 }

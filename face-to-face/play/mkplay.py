@@ -10,6 +10,6 @@ def r(a,b):
   global s;assert s.count(a)==1,(s.count(a),a[:90]);s=s.replace(a,b)
 r("if(window.House&&House.take(text))","if(window.Play&&Play.take(text)){say.value='';heard=prefix='';spoke=false;return}if(window.House&&House.take(text))")
 r("Object.assign(APPX,{tracks:trackOf,","Object.assign(APPX,{ears:on=>on?resumeEars():restEars(),tracks:trackOf,")
-r("'home/house.js',","'home/house.js','play.js','web.js','things.js','menu.js',")
+r("'home/house.js',","'home/house.js','play.js','web.js','things.js','tv.js','menu.js',")
 r("'Listening… just talk'):'Say something'","'Listening… just talk'):window.Web&&Web.on?'Tell me what to do here':'Say something'")
-shutil.copy(D+'things.js',W+'/things.js');open(W+'/index.html','w').write(s)
+shutil.copy(D+'things.js',W+'/things.js');q=open(D+'tv.js').read();assert q.count('/*TVPAGE*/')==1;open(W+'/tv.js','w').write(q.replace('/*TVPAGE*/',open(D+'tvpage.js').read()));open(W+'/index.html','w').write(s)
