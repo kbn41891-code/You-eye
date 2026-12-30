@@ -77,6 +77,8 @@ public class Main extends Activity{
   @JavascriptInterface public void pageTap(double x,double y){h.post(()->page.tap(x,y));}
   @JavascriptInterface public void pageRun(String id,String code){h.post(()->page.run(id,code));}
   @JavascriptInterface public void pageGrab(String id,double x,double y,double w,double t){h.post(()->page.grab(id,x,y,w,t));}
+  /** Pictures of a thing for sale, from the shop's own addresses, made small enough to study. The answer is a list, one text each. */
+  @JavascriptInterface public void pagePics(String id,String urls){new Thread(()->{String s="[]";try{s=Store.pics(new org.json.JSONArray(urls)).toString();}catch(Exception e){}final String v=s;h.post(()->js("window.Play&&Play.got("+q(id)+","+q(v)+")"));}).start();}
   @JavascriptInterface public String pageShared(){String u=page.shared;page.shared="";return u;}
   @JavascriptInterface public void appInfo(){h.post(()->go(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,Uri.parse("package:"+getPackageName()))));}
   @JavascriptInterface public void bluetooth(){h.post(()->go(new Intent(android.provider.Settings.ACTION_BLUETOOTH_SETTINGS)));}
