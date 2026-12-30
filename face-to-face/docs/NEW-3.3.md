@@ -24,3 +24,7 @@ The friends server must be put online again (SETUP.md): pointing, drawing and "a
 ## Checks
 `play/tv.test.cjs` (one phone, upright and sideways), `play/tv2.test.cjs` (two phones, real server), `play/web.test.cjs`, `play/play.test.cjs`, `play/shop.test.cjs`, `server/test`, `social/two.js`.
 Not tested: real Netflix, Disney+ or other paid accounts.
+
+## 3.3.1: item pictures
+
+When the home builder hands a question to your own Claude app, the pictures of the item now go with it. "Use this one" keeps up to five full-size pictures from the store page. The question also carries the page address. Before, only the words were copied.
