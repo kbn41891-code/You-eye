@@ -22,7 +22,7 @@ An Android app: a realistic person you talk to face to face, who controls your Y
 Needs a JDK, Python 3, and the Android SDK build-tools and a platform jar.
 
     cd android && ./get.sh                # speech model, libraries, D8
-    python3 mkapp.py && SERVER= python3 ../social/mksocial.py www
+    python3 mkapp.py && SERVER= python3 ../social/mksocial.py www && python3 ../play/mkplay.py www && node old.cjs www
     KEY=/path/to/key.jks PASS=... ./build.sh "arm64-v8a armeabi-v7a" FaceToFace.apk
 
 Updates must be signed with the same key as the installed app. The key is not in this repository.
