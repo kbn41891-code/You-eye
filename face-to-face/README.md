@@ -1,4 +1,4 @@
-# Face to face
+# U&I
 
 An Android app: a realistic person you talk to face to face, who controls your YouTube Music, and who can meet your friends' avatars in shared rooms.
 

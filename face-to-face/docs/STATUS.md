@@ -32,7 +32,7 @@ Two physical Android phones were not available here. Before relying on it, do th
 
 - **The server has to be put online once** (see SETUP.md) before Friends works.
 - **Songs line up to about a second or two, not exactly.** YouTube Music offers no way to play in step. Adverts, Premium, regional songs and slow connections shift it. Starting a chosen song depends on YouTube Music accepting "play from search".
-- **Keep Face to face on screen**, for example in split screen. Android pauses it in the background, and it shows as away.
+- **Keep U&I on screen**, for example in split screen. Android pauses it in the background, and it shows as away.
 - **A friend's own invented mix of parts** shows the same way on your phone, but a person who is added in a later version appears as somebody else on an older app.
 - **Snap makes someone who resembles you, not a copy of you.** It carries over clothes colour, not the garment. The cast has few people with deep brown skin or East Asian features in middle age, so those matches are looser.
 - **Whole bodies:** the filming is still being made. Until then rooms use live portraits.

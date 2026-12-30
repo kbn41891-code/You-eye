@@ -14,7 +14,7 @@ The app works by itself without any of this. Friends, shared rooms and avatars t
    - **Build command:** leave empty
    - **Deploy command:** `npx wrangler deploy`
 5. Press **Deploy**. At the end Cloudflare shows an address like `https://face-to-face.yourname.workers.dev`.
-6. Open that address in a browser. It should say that the Face to face server is running.
+6. Open that address in a browser. It should say that the U&I server is running.
 
 From a computer instead: `cd face-to-face/server && npm install && npx wrangler login && npx wrangler deploy`.
 
@@ -23,7 +23,7 @@ From a computer instead: `cd face-to-face/server && npm install && npx wrangler 
 1. Install the APK over the old one. Nothing you set up before is lost.
 2. Tap **Friends**, paste the server address, pick a username and an avatar name, and tap **Create account**.
 3. Save the recovery code. It is the only way to move the account to another phone.
-4. To show friends your songs: **Friends > Privacy > Open that setting**, then allow Face to face. If Android says it is restricted: phone **Settings > Apps > Face to face**, the three dots, **Allow restricted settings**, then try again.
+4. To show friends your songs: **Friends > Privacy > Open that setting**, then allow U&I. If Android says it is restricted: phone **Settings > Apps > U&I**, the three dots, **Allow restricted settings**, then try again.
 
 To save everyone typing the address, build the app with `SERVER=https://…` (see the README).
 
