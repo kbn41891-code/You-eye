@@ -1,0 +1,16 @@
+/* Anything done with anything. What was made is still there, looking the same, after the app is closed and opened again. node home/keep.test.cjs <page folder> */
+const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path');(async()=>{const bad=[],W=process.argv[2],sv=http.createServer((q,r)=>{let u=decodeURIComponent(q.url.split('?')[0]);if(u.endsWith('/'))u+='index.html';const f=W+u;if(!fs.existsSync(f)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':{'.html':'text/html','.css':'text/css','.mjs':'text/javascript','.js':'text/javascript','.json':'application/json','.wasm':'application/wasm'}[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r)}).listen(0);
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}),p=await b.newPage({viewport:{width:390,height:800}}),t0=Date.now(),L=(...a)=>console.log(((Date.now()-t0)/1000).toFixed(0)+'s',...a);p.on('pageerror',e=>bad.push(e.message.slice(0,200)+(e.stack||'').split('\n').slice(1,4).join(' ').slice(0,300)));p.on('console',m=>/^use /.test(m.text())&&bad.push(m.text().slice(0,300)));await p.addInitScript(()=>{window.TEST=1});await p.goto(`http://localhost:${sv.address().port}/`);
+await p.waitForSelector('#house:visible',{timeout:25000});await p.waitForFunction(()=>window.House&&SNAPX.form()&&!SNAPX.busy(),null,{timeout:20000});await p.evaluate(()=>document.querySelector('#house').click());await p.waitForFunction(()=>House.on,null,{timeout:25000});L('house open');await p.waitForTimeout(1200);
+
+const F=p.frames().find(f=>/home\//.test(f.url())),part=+(process.argv[3]||0),of=+(process.argv[4]||4),ok=(c,m)=>{c||bad.push(m)};
+await p.setViewportSize({width:420,height:560});await p.evaluate(()=>[...document.querySelectorAll('#hbar button')].find(b=>b.textContent==='Build').click());await p.waitForTimeout(900);await F.evaluate(()=>document.querySelector('#tobuild').click());await p.waitForTimeout(900);
+
+
+
+
+const look=f=>f.evaluate(()=>hb.b.pieces.map(p=>{let n=0;const g=hb.site.g[p.id];g&&g.o.traverse(o=>{if(o.isMesh&&o.visible)n+=o.geometry.attributes.position.count});return[p.id,p.pr&&p.pr.name,p.pr&&[p.pr.w,p.pr.h,p.pr.d].join('x'),n,JSON.stringify(hb.spec(p))]}));
+await F.evaluate(async()=>{HomeMake.rate=30;hb.b.pieces.length=0;hb.site.sync();for(const[i,[name,w,d,h]]of[['2025 Hyundai Tucson',73,182,65],['Corner Whirlpool Bathtub',59,59,22],['Coffee mug',4,4,5]].entries()){const id=await HomeMake.make({name,w,d,h,use:false}),p=hb.b.pieces.find(p=>p.id===id);p.x=i*14;hb.keep(p)}hb.site.sync()});
+await p.waitForTimeout(500);const was=await look(F),u=await F.evaluate(()=>location.href);await F.goto(u);await p.waitForTimeout(6000);const now=await look(p.frames().find(f=>/home\//.test(f.url())));
+ok(was.length===3,'made '+was.length+' of 3');for(const w of was){const n=now.find(n=>n[0]===w[0]);ok(n&&n[1]===w[1],w[1]+': lost its name');ok(n&&n[2]===w[2],w[1]+': lost its size');ok(n&&n[3]>200,w[1]+': is not drawn');ok(n&&n[4]===w[4],w[1]+': the drawing or how it is used changed')}
+console.log(bad.length?'BAD '+bad.length+'\n'+bad.join('\n'):'keep: OK '+now.map(n=>n.slice(1,4).join(' ')).join(' | '));await b.close();sv.close();process.exit(bad.length?1:0)})().catch(e=>{console.log('STOPPED',e.message.slice(0,900));process.exit(1)});

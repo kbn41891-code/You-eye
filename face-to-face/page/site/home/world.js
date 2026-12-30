@@ -36,7 +36,7 @@ class Materials {
     else if (k === 'pool') m = new THREE.MeshStandardMaterial({ color: 0x2f9cc4, roughness: .07, metalness: .2, transparent: true, opacity: .55, depthWrite: false, side: THREE.DoubleSide });
     else if (k === 'mesh') m = new THREE.MeshLambertMaterial({ color: 0x3a4146, transparent: true, opacity: .2, depthWrite: false, side: THREE.DoubleSide });
     else if (k === 'lens') m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .05, metalness: .1, transparent: true, opacity: .42, depthWrite: false, side: THREE.DoubleSide });
-    else m = surface(k);
+    else m = k.startsWith('cast:') && window.HomeShape ? HomeShape.mat(k) : surface(k);
     return this.m[k] = m;
   }
 }

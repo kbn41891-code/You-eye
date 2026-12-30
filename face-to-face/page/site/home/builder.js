@@ -1260,7 +1260,7 @@ function boot(s = {}) {
     pick: (p, o = null) => { if (!demo) return; sel = p ? p.id : null; opSel = o; grp = null; render(); }, block: g => { if (!demo) return; grp = g || null; sel = opSel = null; render(); },
     stud: (x, y) => { const s = wallStart({ clientX: x, clientY: y }); return s && [s.S.x, s.y, s.S.z]; }, look: o => lookAt(o), all: () => frameAll(), near: p => closeUp(p), apart: s => { if (!demo) return; sel = opSel = grp = null; openApart(s, { ask: s.item }); },
   } };
-  pressLayer(); render(); if (site) { sized = ''; const w = stage.clientWidth, h = stage.clientHeight; if (h) site.cam.aspect = w / h; frameAll(); if (glide) { Object.assign(cam, glide.to); glide = null; } } requestAnimationFrame(frame); connect().catch(() => { }); if (s.design) show(true, s.design);
+  openSpecs(); document.readyState === 'complete' || addEventListener('load', () => openSpecs()); /* again once what cleans the notes on using it is there */ pressLayer(); render(); if (site) { sized = ''; const w = stage.clientWidth, h = stage.clientHeight; if (h) site.cam.aspect = w / h; frameAll(); if (glide) { Object.assign(cam, glide.to); glide = null; } } requestAnimationFrame(frame); connect().catch(() => { }); if (s.design) show(true, s.design);
   window.claude?.hot?.snapshot?.(() => ({ b, id, tab, prompt, design: booted && !$('app').hidden ? window.designState?.() : null }));
 }
 window.claude?.hot?.ready ? claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});

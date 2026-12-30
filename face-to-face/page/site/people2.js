@@ -9,6 +9,9 @@ PEOPLE.full={"p17":0.31,"fy_46":0.1,"fy_55":-0.26,"fy_71":0.38,"fy_76":-0.31,"fy
 // people who are no longer here: anything saved with one of them carries on with somebody else of the same sex
 PEOPLE.now=(L=>id=>{if(!id||PEOPLE.cast.some(q=>q.id==id))return id;const s=/^m/.test(id)||L.includes(id)?'m':'f',C=PEOPLE.cast.filter(q=>q.sx==s&&!PEOPLE.odd.includes(q.id));let h=7;for(const c of String(id))h=(h*31+c.charCodeAt(0))>>>0;return C[h%C.length].id})(["b","b1","d","p0","p1","p105","p119","p151","p156","p34","p36","p37","p40","p44","p50","p71","p9","p98"]);
 PEOPLE.mend=f=>{if(f&&f.a){f.a=PEOPLE.now(f.a);if(f.b)f.b=PEOPLE.now(f.b);for(const k in f.parts||{})if(!PEOPLE.cast.some(q=>q.id==f.parts[k]))delete f.parts[k]}return f};
+// grey hair makes them look older than they are: left out
+for(let i=PEOPLE.cast.length;i--;)if(/grey hair/.test(PEOPLE.cast[i].desc||''))PEOPLE.cast.splice(i,1);
+{const g=PEOPLE.got;PEOPLE.got=(id,...a)=>PEOPLE.cast.some(q=>q.id==id)?g(id,...a):undefined}
 // the faces that sit best on the 3D body, first choice for anyone new on the couch
 PEOPLE.good=["f0_2","m0_1","f1_37","m0_14","f0_24","m0_16","f0_52","p141","p116","m0_20","f1_52","m0_54","f0_32","m0_15","f0_57","m0_2","f0_0","m0_5","f1_79","m1_22","f0_17","m0_31","f","m0_3","f0_20","m0_27","f0_45","m0_30","f0_33","m1_1"];
 {const l=PEOPLE.load;PEOPLE.load=id=>l(PEOPLE.now(id))}

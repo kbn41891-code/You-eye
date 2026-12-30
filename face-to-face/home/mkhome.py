@@ -16,7 +16,7 @@ ed('index.html',[('<link rel="stylesheet" href="https://fonts.googleapis.com/css
 # the narrator is the character you are with. The 80 MB voice file of the web page is left out
 ed('narrate.js',[("const PH = window.HomeApp?.speak ? window.HomeApp : null","const PH = window.HomeVoice || (window.HomeApp?.speak ? window.HomeApp : null)"),("device: PH ? 'this phone' : 'this device'","device: window.HomeVoice ? 'your character' : PH ? 'this phone' : 'this device'"),("lost = navigator.deviceMemory < 4 ||","lost = !!window.HomeVoice || navigator.deviceMemory < 4 ||")])
 shutil.rmtree(W+'voice/talk',ignore_errors=True)
-ed('index.html',[('<script src="tv.js"></script>','<script src="tv.js"></script>\n<script src="link.js"></script>\n<script src="use.js"></script>\n<script src="make.js"></script>')])
+ed('index.html',[('<script src="tv.js"></script>','<script src="tv.js"></script>\n<script src="shape/cast.js"></script>\n<script src="link.js"></script>\n<script src="use.js"></script>\n<script src="any.js"></script>\n<script src="make.js"></script>')])
 import re
 b=open(W+'builder.js').read().split('\n');auto={28,631,632,673};native={9,12,600,620,637,665,666,973,980}
 for n in range(1,len(b)+1):
@@ -41,5 +41,20 @@ open(W+'builder.js','w').write(b)
 # how a thing is really used comes back with its drawing, and is kept with it
 ed('explode.js',[('"parts":[{"n":"piece name","s":[shapes]}],"sources":[{"title":"","url":"https://..."}]}\nInches: x across','"parts":[{"n":"piece name","s":[shapes]}],${window.HomeUse ? HomeUse.ASK + "," : ""}"sources":[{"title":"","url":"https://..."}]}${window.HomeUse ? HomeUse.ASKHOW : ""}\nInches: x across'),
  ("...(s.rough === true && { rough: true }), t: +s.t || 1 } : null; }","...(s.rough === true && { rough: true }), ...(window.HomeUse?.clean(s.use) && { use: HomeUse.clean(s.use) }), t: +s.t || 1 } : null; }")])
-ed('index.html',[('<script src="three.min.js"></script>','<script src="brain.js"></script>\n<script src="three.min.js"></script>')])
-for f in('brain.js','link.js','use.js','make.js','house.js','house.css'):shutil.copy(S+'home/'+f,W)
+ed('index.html',[('<script src="three.min.js"></script>','<script src="brain.js"></script>\n<script src="three.min.js"></script>\n<script src="form.js"></script>')])
+# things made from their own photographs: two new kinds of shape, and one that only marks a place
+ed('explode.js',[("else if (t === 'box') put(x.slice(2, 5), [x[5] / 2, x[6] / 2, x[7] / 2]);","else if (t === 'box' || t === 'cast' || t === 'skin' || t === 'mark') put(x.slice(2, 5), [x[5] / 2, x[6] / 2, x[7] / 2]);"),
+ ("  if (t === 'box') { const d = [R(x[5]),","  if (t === 'cast' || t === 'skin' || t === 'mark') { const d = [R(x[5]), R(x[6]), R(x[7])]; if (t === 'mark') return [t, c, ...at, ...d]; const id = String(x[8]); if (!/^[a-z0-9]{1,40}$/i.test(id)) return null; return [t, c, ...at, ...d, id, ...(t === 'skin' ? [...x.slice(9, 13).map(v => +clamp(+v || 0, 0, 1).toFixed(4)), 'flrt'.includes(x[13]) && x[13] ? x[13] : 'f'] : [])]; }\n  if (t === 'box') { const d = [R(x[5]),"),
+ ("function drawShape(k, x, u, name, rims = [1, 1]) { // u: feet for each inch, bigger for small things so they fill the view\n","function drawShape(k, x, u, name, rims = [1, 1]) { // u: feet for each inch, bigger for small things so they fill the view\n  if (x[0] === 'mark') return; if (x[0] === 'cast' || x[0] === 'skin') return window.HomeShape && HomeShape.draw(k, x, u);\n")])
+ed('explode.js',[("const reach = x => x[0] === 'poly'","const reach = x => HomeForm.is(x[0]) ? HomeForm.reach(x) : x[0] === 'poly'"),("const shiftShape = (x, d) => x[0] === 'wire'","const shiftShape = (x, d) => HomeForm.is(x[0]) ? HomeForm.shift(x, d) : x[0] === 'wire'"),
+ ("for (const x of p.s) { const t = x[0]; if (t === 'poly') x.slice(4)","for (const x of p.s) { const t = x[0]; if (HomeForm.is(t)) HomeForm.box(x).forEach(v => put(v, [0, 0, 0])); else if (t === 'poly') x.slice(4)"),
+ ("  if (t === 'cast' || t === 'skin' || t === 'mark') {","  if (HomeForm.is(t)) return HomeForm.clean(x, c, N, R); if (t === 'cast' || t === 'skin' || t === 'mark') {"),
+ ("  if (t === 'poly') { const g = cutPiece(","  if (HomeForm.is(t)) return HomeForm.draw(k, key, c, x, u);\n  if (t === 'poly') { const g = cutPiece(")])
+# a thing with no price is still that thing after a restart
+ed('lumber.js',[("!STRETCHY.has(q.f) && isFinite(parseFloat(p.pr.price)))","!STRETCHY.has(q.f) && (isFinite(parseFloat(p.pr.price)) || q.f === 'thing' && p.pr.name))")])
+# drawings kept on the phone are read back at start, signed in or not
+ed('builder.js',[("\n  pressLayer(); render(); if (site) { sized = ''","\n  openSpecs(); document.readyState === 'complete' || addEventListener('load', () => openSpecs()); /* again once what cleans the notes on using it is there */ pressLayer(); render(); if (site) { sized = ''")])
+ed('world.js',[("    else m = surface(k);","    else m = k.startsWith('cast:') && window.HomeShape ? HomeShape.mat(k) : surface(k);")])
+os.makedirs(W+'shape',exist_ok=True)
+for f in('cast.js','worker.js','shape.js','cut.onnx','depth.onnx'):shutil.copy(S+'home/shape/'+f,W+'shape/')
+for f in('form.js','brain.js','link.js','use.js','any.js','make.js','house.js','house.css'):shutil.copy(S+'home/'+f,W)
