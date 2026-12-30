@@ -39,10 +39,13 @@
     openai: { list: () => listOpen('openai'), ask: (m, s, x, o) => askOpen('openai', m, s, x, o) },
     other: { list: () => listOpen('other'), ask: (m, s, x, o) => askOpen('other', m, s, x, o) },
     gemini: {
+      first: 'gemini-flash-latest', pick: l => { const v = q => +(/^gemini-(\d+(?:\.\d+)?)-flash$/.exec(q.id) || [0, 0])[1], best = [...l].sort((a, b) => v(b) - v(a))[0]; return (l.find(q => q.id === 'gemini-flash-latest') || v(best) && best || l.find(q => /flash/.test(q.id)) || l[0]).id; },
       list: async () => { const r = await call('gemini', '/v1beta/models?pageSize=200'), j = parse(r); if (r.status !== 200) throw Error(why(r)); return j.models.filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => ({ id: m.name.replace(/^models\//, ''), name: m.displayName || m.name })); },
       ask: async (model, system, messages, o = {}) => {
         const pics = (o.images || []).map(d => ({ inline_data: { mime_type: 'image/jpeg', data: d } }));
-        const r = await call('gemini', `/v1beta/models/${model}:generateContent`, { system_instruction: { parts: [{ text: system }] }, contents: messages.map((m, i) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [...(i === messages.length - 1 ? pics : []), { text: m.content }] })), generationConfig: { maxOutputTokens: o.max || 4000 } }, !!o.max);
+        const go = m => call('gemini', `/v1beta/models/${m}:generateContent`, { system_instruction: { parts: [{ text: system }] }, contents: messages.map((m, i) => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [...(i === messages.length - 1 ? pics : []), { text: m.content }] })), generationConfig: { maxOutputTokens: o.max ? 48000 : 4000 } }, !!o.max); let r = await go(model);
+        // the free plan has a small allowance per model; the light one has its own
+        if ((r.status === 429 || r.status === 503) && !/lite/.test(model)) { const q = ((cfg.models || {}).list || []).filter(m => /^gemini-.*flash-lite(-latest|)$/.test(m.id)).sort((a, b) => /latest/.test(b.id) - /latest/.test(a.id) || b.id.localeCompare(a.id))[0]; if (q) { const x = await go(q.id); if (x.status === 200) r = x; } }
         if (r.status !== 200) throw Error(why(r)); const c = (parse(r).candidates || [])[0]; return c && c.content && c.content.parts ? c.content.parts.filter(p => !p.thought).map(p => p.text || '').join('') : '';
       },
     },

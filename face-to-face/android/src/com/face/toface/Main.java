@@ -9,6 +9,8 @@ public class Main extends Activity{
   w.addJavascriptInterface(new Bridge(),"AND");store=new Store(this);w.addJavascriptInterface(store.new Bridge(),"HomeApp");
   w.setWebViewClient(new Files(this));w.setWebChromeClient(chrome=new Chrome(this));
   page=new Page(this);setContentView(page);ear.warm();mixed();w.loadUrl("https://"+HOST+"/index.html");page.take(getIntent());}
+ /** Android lets an app read what was copied only once it is in front again. */
+ @Override public void onWindowFocusChanged(boolean on){super.onWindowFocusChanged(on);if(on&&w!=null)h.postDelayed(()->js("window.dispatchEvent(new Event('appback'))"),250);}
  @Override protected void onNewIntent(Intent i){super.onNewIntent(i);if(page.take(i))js("window.Play&&Play.shared()");}
  /** Passes what the ear heard to the page. */
  void tell(String kind,String text){h.post(()->w.evaluateJavascript("window.EAR&&EAR("+org.json.JSONObject.quote(kind)+","+org.json.JSONObject.quote(text)+")",null));}
