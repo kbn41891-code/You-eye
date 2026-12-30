@@ -120,7 +120,9 @@ export class Room extends DurableObject {
         const now = this.get('now', null); if (m.after && (!now || now.id !== m.after)) return; if (!m.after && !boss) return no('Only the room’s owner can change songs.'); return this.next(); }
       case 'stop': if (!boss) return no('Only the room’s owner can change songs.'); this.put('now', null); return this.cast(null, { t: 'now', now: null, clock: Date.now() });
       case 'tv': { // anyone here may hold the remote
-        const tv = m.tv ? tele(m.tv) : null; if (m.tv && !tv) return; if (tv) Object.assign(tv, { by: uid, at: Date.now() }); this.put('tv', tv); this.run = 0; return this.cast(uid, { t: 'tv', by: uid, tv, do: word(m.do) }, true); }
+        const tv = m.tv ? tele(m.tv) : null; if (m.tv && !tv) return; if (tv) Object.assign(tv, { by: uid, at: Date.now() }); const old = this.get('tv', null); this.put('tv', tv); this.run = 0; if ((old && old.svc + old.title) !== (tv && tv.svc + tv.title)) this.ctx.waitUntil(this.hub().watching(this.get('room', {}).id, tv && { svc: tv.svc, title: tv.title })); return this.cast(uid, { t: 'tv', by: uid, tv, do: word(m.do) }, true); }
+      case 'draw': { // a finger on the shared TV: pointing at a spot, or a line being drawn. Places are parts of the picture, 0 to 1. Nothing is kept
+        if (!['line', 'point', 'clear'].includes(m.k)) return; const p = (Array.isArray(m.p) ? m.p.slice(0, 80) : []).map(v => Math.round(num(v, -.5, 1.5, 0) * 1e4) / 1e4); if (p.length % 2) p.pop(); return this.cast(uid, { t: 'draw', by: uid, k: m.k, id: word(m.id).slice(0, 12), p, off: !!m.off }); }
       case 'leave': ws.serializeAttachment({ uid, gone: true }); ws.close(1000, 'bye'); return this.leave(uid);
     }
   }
@@ -169,7 +171,7 @@ export class Room extends DurableObject {
     const me = this.person(uid); if (!me) return; this.peers.clear(); this.streams.delete(uid); this.cast(uid, { t: 'leave', id: uid }); this.sql.exec('DELETE FROM here WHERE uid=?', uid); this.buckets.delete(uid); this.waiting = this.waiting.filter(w => w.uid !== uid);
     for (const [talk, f] of [...this.floors]) if (f.uid === uid) await this.free(talk, uid);
     const id = this.get('room', {}).id; await this.hub().left(uid, id);
-    if (!this.people().length) { const gone = await this.hub().emptied(id); if (gone) await this.wipe(); else { this.floors.clear(); this.put('now', null); await this.ctx.storage.deleteAlarm(); } }
+    if (!this.people().length) { const gone = await this.hub().emptied(id); if (gone) await this.wipe(); else { this.floors.clear(); this.put('now', null); this.put('tv', null); await this.ctx.storage.deleteAlarm(); } }
   }
   /** One alarm, set for whatever is due first; none while the room is empty. */
   async arm() {

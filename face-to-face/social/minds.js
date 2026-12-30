@@ -2,7 +2,7 @@
 (() => {
   const A = window.AND, store = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch { return null; } };
   const NAMES = { claude: 'Claude', openai: 'ChatGPT', gemini: 'Gemini', other: 'Other or local model' };
-  const cfg = { who: '', model: '', rules: '', mood: 'friendly', start: true, auto: false, keep: 'notes', cap: 200, ...(store('mind') || {}) };
+  const cfg = { who: '', model: '', rules: '', mood: 'friendly', start: true, self: false, auto: false, keep: 'notes', cap: 200, ...(store('mind') || {}) };
   const save = () => store('mind', cfg);
   const wait = new Map(); let seq = 0;
   window.MIND = (id, status, body) => { const w = wait.get(id); if (w) { wait.delete(id); w({ status, body }); } };

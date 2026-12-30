@@ -1,7 +1,7 @@
 package com.face.toface;
 import android.content.Intent;import android.net.Uri;import android.view.*;import android.webkit.*;import android.widget.FrameLayout;
 /** The app's page, with room for a live web page behind it. The web page is a plain browser: it is given none of the app's own bridges, and may not use the camera, microphone, location or files. */
-class Page extends FrameLayout{final Main a;WebView b;boolean use,passing,tv;View big;WebChromeClient.CustomViewCallback bigEnd;int tvTop,tvEnd;volatile String shared="";static final int BAR=56;
+class Page extends FrameLayout{final Main a;WebView b;boolean use,passing,tv;View big;WebChromeClient.CustomViewCallback bigEnd;int tvTop,tvEnd;private float[] ours=new float[0];private boolean all_;volatile String shared="";static final int BAR=56;
  Page(Main m){super(m);a=m;setFitsSystemWindows(true);setBackgroundColor(0xFF141A2C);addView(m.w,new LayoutParams(-1,-1));}
  static boolean fine(Uri u){String s=u.getScheme(),h=u.getHost();return s!=null&&h!=null&&(s.equalsIgnoreCase("https")||s.equalsIgnoreCase("http"))&&!h.equalsIgnoreCase(Main.HOST);}
  /** Buying is only ever part of the game, so nothing the web page sends may put an order through: not a payment page, and not a message to a cart, a checkout or a payment service. */
@@ -36,8 +36,11 @@ class Page extends FrameLayout{final Main a;WebView b;boolean use,passing,tv;Vie
  private void keys(){((android.view.inputmethod.InputMethodManager)a.getSystemService(android.content.Context.INPUT_METHOD_SERVICE)).hideSoftInputFromWindow(getWindowToken(),0);}
  void close(){small();use=false;passing=false;if(b==null)return;WebView x=b;b=null;keys();removeView(x);x.stopLoading();x.destroy();a.w.setBackgroundColor(0xFF141A2C);}
  void awake(boolean on){if(b!=null){if(on)b.onResume();else b.onPause();}}
- /** While the page is in use, a finger that lands below the bar goes to it, right through the people. */
- @Override public boolean dispatchTouchEvent(MotionEvent e){if(e.getActionMasked()==MotionEvent.ACTION_DOWN)passing=use&&b!=null&&e.getY()>b.getTop()&&e.getY()<b.getBottom();if(!passing||b==null)return super.dispatchTouchEvent(e);View to=big!=null?big:b;if(e.getActionMasked()==MotionEvent.ACTION_DOWN)to.requestFocus();MotionEvent m=MotionEvent.obtain(e);m.offsetLocation(-to.getLeft(),-to.getTop());to.dispatchTouchEvent(m);m.recycle();return true;}
+ /** Where our own buttons are, in the page's own pixels: "all", or boxes as left,top,width,height with ; between. */
+ void hits(String t){all_="all".equals(t);java.util.ArrayList<Float> l=new java.util.ArrayList<>();if(!all_)for(String b:t.split(";")){String[] p=b.split(",");if(p.length!=4)continue;try{for(String x:p)l.add(Float.parseFloat(x));}catch(NumberFormatException e){break;}}float[] o=new float[l.size()/4*4];for(int i=0;i<o.length;i++)o[i]=l.get(i);ours=o;}
+ private boolean ours(float x,float y){if(all_)return true;float d=getResources().getDisplayMetrics().density;x=(x-a.w.getLeft())/d;y=(y-a.w.getTop())/d;for(int i=0;i<ours.length;i+=4)if(x>=ours[i]&&y>=ours[i+1]&&x<=ours[i]+ours[i+2]&&y<=ours[i+1]+ours[i+3])return true;return false;}
+ /** While the page is in use, every touch goes to it, except one that lands on a button of ours or on the couch. */
+ @Override public boolean dispatchTouchEvent(MotionEvent e){if(e.getActionMasked()==MotionEvent.ACTION_DOWN)passing=use&&b!=null&&e.getY()>b.getTop()&&e.getY()<b.getBottom()&&!ours(e.getX(),e.getY());if(!passing||b==null)return super.dispatchTouchEvent(e);View to=big!=null?big:b;if(e.getActionMasked()==MotionEvent.ACTION_DOWN)to.requestFocus();MotionEvent m=MotionEvent.obtain(e);m.offsetLocation(-to.getLeft(),-to.getTop());to.dispatchTouchEvent(m);m.recycle();return true;}
  /** A page shared from another browser. true: there was one */
  boolean take(Intent i){if(i==null||!Intent.ACTION_SEND.equals(i.getAction()))return false;String t=i.getStringExtra(Intent.EXTRA_TEXT);if(t==null)return false;java.util.regex.Matcher m=java.util.regex.Pattern.compile("https?://\\S+").matcher(t);if(!m.find()||!fine(Uri.parse(m.group())))return false;shared=m.group();i.setAction(Intent.ACTION_MAIN);return true;}
 }

@@ -9,7 +9,7 @@ export class Hub extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
     this.sql = ctx.storage.sql;
-    this.music = new Map(); this.rooms = new Map(); // what is playing and where people are; rebuilt from the live connections
+    this.music = new Map(); this.rooms = new Map(); this.tvs = new Map(); // what is playing and where people are; rebuilt from the live connections
     this.buckets = new Map(); this.doors = new Map();
     this.sql.exec(`
       CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY, name TEXT UNIQUE, secret TEXT UNIQUE, recovery TEXT, avatar TEXT, privacy TEXT, made INTEGER);
@@ -18,7 +18,7 @@ export class Hub extends DurableObject {
       CREATE TABLE IF NOT EXISTS rooms(id TEXT PRIMARY KEY, owner TEXT, title TEXT, kind TEXT, keep INTEGER, settings TEXT, made INTEGER, used INTEGER);
       CREATE TABLE IF NOT EXISTS invites(room TEXT, uid TEXT, PRIMARY KEY(room,uid));`);
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
-    for (const ws of ctx.getWebSockets()) { const a = ws.deserializeAttachment() || {}; if (a.music) this.music.set(a.uid, a.music); if (a.room) this.rooms.set(a.uid, a.room); }
+    for (const ws of ctx.getWebSockets()) { const a = ws.deserializeAttachment() || {}; if (a.music) this.music.set(a.uid, a.music); if (a.room) this.rooms.set(a.uid, a.room); if (a.room && a.tv) this.tvs.set(a.room, a.tv); }
   }
   one(q, ...v) { return this.sql.exec(q, ...v).toArray()[0]; }
   all(q, ...v) { return this.sql.exec(q, ...v).toArray(); }
@@ -89,8 +89,11 @@ export class Hub extends DurableObject {
   inside(room) { return [...this.rooms].filter(([u, r]) => r === room && this.sock(u)).map(([u]) => u); }
   list(uid) {
     return this.all("SELECT * FROM rooms WHERE owner=?1 OR kind='public' OR id IN (SELECT room FROM invites WHERE uid=?1) OR (kind='friends' AND owner IN (SELECT b FROM links WHERE a=?1 AND kind='friend')) ORDER BY used DESC LIMIT 60", uid)
-      .filter(r => !this.may(uid, r)).map(r => ({ id: r.id, title: r.title, kind: r.kind, keep: !!r.keep, mine: r.owner === uid, owner: this.user(r.owner)?.name, here: this.inside(r.id).length, settings: JSON.parse(r.settings) }));
+      .filter(r => !this.may(uid, r)).map(r => ({ id: r.id, title: r.title, kind: r.kind, keep: !!r.keep, mine: r.owner === uid, owner: this.user(r.owner)?.name, here: this.inside(r.id).length, ...this.show(uid, r.id), settings: JSON.parse(r.settings) }));
   }
+  /** what is on a room's TV, and which of your friends are there watching it */
+  show(uid, id) { const tv = this.tvs.get(id), f = tv && this.friends(uid), pals = tv ? this.inside(id).filter(u => f.includes(u) && this.user(u).privacy.music !== 'nobody').map(u => { const c = this.card(u, uid); return (c.avatar || {}).name || c.name; }) : []; return pals.length ? { tv: { svc: tv.svc, title: tv.title }, pals } : {}; }
+  watching(id, tv) { if (tv) this.tvs.set(id, tv); else this.tvs.delete(id); for (const u of this.inside(id)) this.mark(u, { tv: tv || undefined }); }
   /** Asked by the front door and by the room itself. */
   admit(uid, id) {
     const r = this.room(id); if (!r) return { error: 'That room is gone.' };
@@ -98,12 +101,12 @@ export class Hub extends DurableObject {
     const u = this.user(uid);
     return { user: { id: uid, name: u.name, avatar: u.avatar, privacy: u.privacy, friends: this.friends(uid), blocks: this.all("SELECT b x FROM links WHERE a=?1 AND kind='block' UNION SELECT a x FROM links WHERE b=?1 AND kind='block'", uid).map(r => r.x) }, room: { id, owner: r.owner, title: r.title, kind: r.kind, settings: r.settings }, music: this.music.get(uid) || null };
   }
-  entered(uid, id) { this.rooms.set(uid, id); this.mark(uid, { room: id }); this.sql.exec('UPDATE rooms SET used=? WHERE id=?', Date.now(), id); this.tell(uid); }
+  entered(uid, id) { this.rooms.set(uid, id); this.mark(uid, { room: id, tv: this.tvs.get(id) }); this.sql.exec('UPDATE rooms SET used=? WHERE id=?', Date.now(), id); this.tell(uid); }
   left(uid, id) {
-    if (this.rooms.get(uid) === id) { this.rooms.delete(uid); this.mark(uid, { room: undefined }); this.tell(uid); }
+    if (this.rooms.get(uid) === id) { this.rooms.delete(uid); this.mark(uid, { room: undefined, tv: undefined }); this.tell(uid); }
   }
   /** A room with no one left in it: a temporary one is removed. */
-  emptied(id) { const r = this.room(id); if (r && !r.keep) { this.dropRoom(id); return true; } return false; }
+  emptied(id) { this.tvs.delete(id); const r = this.room(id); if (r && !r.keep) { this.dropRoom(id); return true; } return false; }
   dropRoom(id) { this.sql.exec('DELETE FROM rooms WHERE id=?', id); this.sql.exec('DELETE FROM invites WHERE room=?', id); }
   mark(uid, v) { for (const ws of this.ctx.getWebSockets(uid)) ws.serializeAttachment({ ...(ws.deserializeAttachment() || {}), ...v }); }
   /** Something about this person changed: the room they are in should know too. */

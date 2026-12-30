@@ -96,9 +96,16 @@ test('limits: AIs stop after a run and start again when a person speaks', async 
 test('shared TV: anyone may run it, late comers get it, junk is refused', async () => {
   const r = await room(A), a = await A.join(r.id), b = await B.join(r.id), tv = { svc: 'netflix', url: 'https://www.netflix.com/watch/1', title: 'A film', pos: 12, playing: true, rate: 1, zoom: 1, zx: .5, zy: .5 };
   a.send({ t: 'tv', tv, do: 'play' }); const m = await b.see(x => x.t === 'tv'); assert.equal(m.by, A.id); assert.equal(m.do, 'play'); assert.equal(m.tv.pos, 12); assert.equal(m.tv.by, A.id); assert.ok(m.tv.at > 0);
+  await wait(150); const seen = async w => (await w.hub.ask({ t: 'rooms' })).rooms.find(x => x.id === r.id); let l = await seen(B); assert.deepEqual(l.tv, { svc: 'netflix', title: 'A film' }); assert.equal(l.pals.length, 1, 'a friend is told who is watching what'); await A.hub.ask({ t: 'privacy', privacy: { music: 'nobody' } }); l = await seen(B); assert.ok(!l.tv && !l.pals, 'unless they keep it to themselves'); await A.hub.ask({ t: 'privacy', privacy: { music: 'friends' } });
   await a.type('tv'); b.send({ t: 'tv', tv: { ...tv, playing: false, pos: 30, secret: 'my password' }, do: 'pause' }); const p = await a.see(x => x.t === 'tv'); assert.equal(p.by, B.id); assert.equal(p.tv.playing, false); assert.ok(!JSON.stringify(p).includes('password'), 'only known fields pass');
   await b.type('tv'); for (const url of ['javascript:alert(1)', 'file:///etc/passwd', 'intent://x#Intent;end']) { b.send({ t: 'tv', tv: { ...tv, url }, do: 'open' }); await wait(80); } assert.ok(!a.got.some(x => /javascript:|file:|intent:/.test(JSON.stringify(x))), 'bad addresses never reach a friend');
   b.close(); await wait(150); const b2 = await B.join(r.id); assert.equal(b2.snap.tv.svc, 'netflix'); a.send({ t: 'tv', tv: null, do: 'close' }); assert.equal((await b2.see(x => x.t === 'tv' && !x.tv)).tv, null);
+});
+test('pointer and marker on the shared TV reach everybody else, tidied up, and are not kept', async () => {
+  const r = await room(A), a = await A.join(r.id), b = await B.join(r.id);
+  a.send({ t: 'draw', k: 'point', p: [.5, .25], note: 'secret' }); const m = await b.see(x => x.t === 'draw'); assert.equal(m.by, A.id); assert.deepEqual(m.p, [.5, .25]); assert.ok(!('note' in m)); await a.none(x => x.t === 'draw');
+  b.send({ t: 'draw', k: 'line', id: 's1', p: [0, 0, 9, 'x', .2] }); const l = await a.see(x => x.t === 'draw'); assert.deepEqual(l.p, [0, 0, 1.5, 0]); assert.equal(l.id, 's1'); b.send({ t: 'draw', k: 'evil', p: [] }); await a.none(x => x.t === 'draw');
+  b.close(); await wait(150); const b2 = await B.join(r.id); assert.ok(!JSON.stringify(b2.snap).includes('draw')); for (const x of [a, b2]) x.send({ t: 'leave' }); await wait(200);
 });
 test('shared queue: same song and start time for all, one advance per song, owner-only DJ', async () => {
   const r = await room(A), a = await A.join(r.id), b = await B.join(r.id);

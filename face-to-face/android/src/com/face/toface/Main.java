@@ -59,11 +59,18 @@ public class Main extends Activity{
   @JavascriptInterface public void pageOpen(String u){h.post(()->page.open(u));}
   @JavascriptInterface public void pageTv(int top,int end){h.post(()->page.tv(top,end));}
   @JavascriptInterface public boolean tvHas(String p){return p.matches("[a-z0-9.]{5,80}")&&getPackageManager().getLaunchIntentForPackage(p)!=null;}
-  @JavascriptInterface public boolean tvApp(String p,String u){return tvHas(p)&&beside(p,u);}
+  @JavascriptInterface public boolean tvApp(String p,String u){return tvHas(p)&&open(p,u,Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT);}
   @JavascriptInterface public void tvWatch(String p){h.post(()->songs.only(p));}
   @JavascriptInterface public void tvTurn(boolean wide){h.post(()->turn(wide));}
   @JavascriptInterface public void tvOn(boolean y){h.post(()->{tvOn=y;if(y){getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);halves(half());}else{getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);turn(false);duck(false);}});}
   @JavascriptInterface public void duck(boolean y){h.post(()->Main.this.duck(y));}
+  @JavascriptInterface public void pageHits(String t){h.post(()->page.hits(t));}
+  @JavascriptInterface public boolean tvOverOk(){return android.provider.Settings.canDrawOverlays(Main.this);}
+  @JavascriptInterface public void tvOverAsk(){h.post(()->go(new Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION,Uri.parse("package:"+getPackageName()))));}
+  /** The couch in front of another app's full screen. No app name brings it home; no size keeps the one it has. */
+  @JavascriptInterface public boolean tvOver(String p,String u,int wide,int tall){if(p.isEmpty()){h.post(()->{home();go(new Intent(Main.this,Main.class).addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT));});return true;}if(!tvHas(p)||!tvOverOk())return false;h.post(()->{if(wide>0)front(wide,tall);open(p,u,0);});return true;}
+  @JavascriptInterface public void tvOverFull(boolean y){h.post(()->{if(glass==null)return;WindowManager.LayoutParams l=(WindowManager.LayoutParams)glass.getLayoutParams();l.width=y?-1:glassW;l.height=y?-1:glassH;getSystemService(WindowManager.class).updateViewLayout(glass,l);});}
+  @JavascriptInterface public void tvOverKeys(boolean y){h.post(()->{if(glass==null)return;WindowManager.LayoutParams l=(WindowManager.LayoutParams)glass.getLayoutParams();l.flags=y?l.flags&~WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE:l.flags|WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE;getSystemService(WindowManager.class).updateViewLayout(glass,l);});}
   @JavascriptInterface public void pageDo(String k){h.post(()->page.act(k));}
   @JavascriptInterface public void pageTap(double x,double y){h.post(()->page.tap(x,y));}
   @JavascriptInterface public void pageRun(String id,String code){h.post(()->page.run(id,code));}
@@ -92,13 +99,18 @@ public class Main extends Activity{
  /** The big screen: sideways, with the phone's own bars out of the way. */
  void turn(boolean wide){setRequestedOrientation(wide?android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE:android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);View v=getWindow().getDecorView();v.setSystemUiVisibility(wide?View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY:0);}
  /** A service's own app, in the other half of the screen where the phone allows it. */
- boolean beside(String p,String u){int f=Intent.FLAG_ACTIVITY_NEW_TASK|Intent.FLAG_ACTIVITY_LAUNCH_ADJACENT;try{if(u!=null&&u.startsWith("https://")){try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(u)).setPackage(p).addFlags(f));return true;}catch(RuntimeException e){}}Intent i=getPackageManager().getLaunchIntentForPackage(p);if(i==null)return false;startActivity(i.addFlags(f));return true;}catch(RuntimeException e){return false;}}
+ /** Holds the couch while it is in front of another app: a clear window along the bottom, no bigger than the couch itself. */
+ android.widget.FrameLayout glass;int glassW,glassH;
+ void front(int wide,int tall){if(glass!=null)return;float d=getResources().getDisplayMetrics().density;WindowManager.LayoutParams l=new WindowManager.LayoutParams(Math.round(wide*d),Math.round(tall*d),WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE|WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL|WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS|WindowManager.LayoutParams.FLAG_HARDWARE_ACCELERATED,android.graphics.PixelFormat.TRANSLUCENT);glassW=l.width;glassH=l.height;l.gravity=Gravity.BOTTOM|Gravity.CENTER_HORIZONTAL;l.setTitle("Face to face couch");
+  android.widget.FrameLayout g=new android.widget.FrameLayout(this);page.removeView(w);w.setBackgroundColor(0);g.addView(w,new android.widget.FrameLayout.LayoutParams(-1,-1));try{getSystemService(WindowManager.class).addView(g,l);glass=g;js("window.TV&&TV.overed(true)");}catch(RuntimeException e){g.removeView(w);page.addView(w,new android.widget.FrameLayout.LayoutParams(-1,-1));js("window.TV&&TV.overed(false)");}}
+ void home(){if(glass==null)return;android.widget.FrameLayout g=glass;glass=null;g.removeView(w);try{getSystemService(WindowManager.class).removeViewImmediate(g);}catch(RuntimeException e){}page.addView(w,new android.widget.FrameLayout.LayoutParams(-1,-1));js("window.TV&&TV.overed(false)");}
+ boolean open(String p,String u,int side){int f=Intent.FLAG_ACTIVITY_NEW_TASK|side;try{if(u!=null&&u.startsWith("https://")){try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(u)).setPackage(p).addFlags(f));return true;}catch(RuntimeException e){}}Intent i=getPackageManager().getLaunchIntentForPackage(p);if(i==null)return false;startActivity(i.addFlags(f));return true;}catch(RuntimeException e){return false;}}
  void open(String u,int f){try{startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(u)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK|f));}catch(RuntimeException e){}}
  @Override protected void onActivityResult(int r,int code,Intent d){if(r==7)chrome.picked(code,d);}
  @Override public void onRequestPermissionsResult(int r,String[] p,int[] g){if(r==6){boolean all=g.length>0;for(int x:g)all&=x==PackageManager.PERMISSION_GRANTED;chrome.camera(all);return;}if(r==8){if(g.length>0&&g[0]==PackageManager.PERMISSION_GRANTED)line(true,true);else js("window.APP&&APP.called('nearby')");return;}if(r!=5)return;if(g.length>0&&g[0]==PackageManager.PERMISSION_GRANTED){if(wants)ear.start(call.on);}else{wants=false;tell("err","not-allowed");}}
- @Override protected void onStart(){super.onStart();shown=true;h.postDelayed(()->truck(),2500);if(songs!=null)songs.start();if(w!=null)w.onResume();if(page!=null)page.awake(true);if(wants&&checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED)ear.start(call.on);}
- @Override protected void onStop(){shown=false;duck(false);ear.stop();w.onPause();page.awake(false);super.onStop();}
- @Override protected void onDestroy(){timer(0);Keep.off=null;ear.stop();call.stop();songs.stop();page.close();w.destroy();super.onDestroy();}
+ @Override protected void onStart(){super.onStart();shown=true;home();h.postDelayed(()->truck(),2500);if(songs!=null)songs.start();if(w!=null)w.onResume();if(page!=null)page.awake(true);if(wants&&checkSelfPermission(Manifest.permission.RECORD_AUDIO)==PackageManager.PERMISSION_GRANTED)ear.start(call.on);}
+ @Override protected void onStop(){shown=false;duck(false);ear.stop();if(glass==null)w.onPause();page.awake(false);super.onStop();}
+ @Override protected void onDestroy(){home();timer(0);Keep.off=null;ear.stop();call.stop();songs.stop();page.close();w.destroy();super.onDestroy();}
  @Override public void onBackPressed(){if(store.back())return;w.evaluateJavascript("!!(window.Play&&Play.back()||window.Social&&Social.back()||window.House&&House.back()||window.Pick&&Pick.close()||window.APP&&APP.shut&&APP.shut())",v->{if(!"true".equals(v))moveTaskToBack(true);});}
 }
 class Chrome extends WebChromeClient{final Main a;PermissionRequest want;ValueCallback<Uri[]> file;Chrome(Main x){a=x;}
