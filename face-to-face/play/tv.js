@@ -143,6 +143,7 @@ html.tvwide #tvt{display:none}html.tvwide:not(.tvbar) #tvb,html.tvwide:not(.tvba
       else { try { s = JSON.parse(await page(tvState)) || { n: 0 }; } catch { s = { n: 0 }; } }
       if (!on) return; s.at = performance.now(); const v = s.title || SV[svc] && SV[svc][0] || 'TV'; title.textContent = v; if (s.cap && s.cap !== capt[capt.length - 1]) { capt.push(s.cap); if (capt.length > 8) capt.shift(); }
       if (!own && want && want.first && performance.now() - want.t > 1600) { const h = await page(tvFirst); if (h && svcOf(h) === svc) { want = null; goto(h); share('open'); return; } if (performance.now() - want.t > 20000) { want = null; note('Pick one on the TV.'); } }
+      if (!own && s.n) page(tvDuck, soft_ ? cfg.duck : 1); // a new video may have started in the middle of somebody talking
       if (!own && s.n && !s.ad && s.ready && !s.fs) page(tvFill, wide || /[?&]v=|\/watch|\/shorts\/|\/player|\/video|\/play/.test(s.url) && wide); if (!own && s.ad) page(tvFill, false);
       const ch = s.n !== now.n || s.p !== now.p; if (!own && !wide && !split && s.n && !s.p && !keep('told')) { keep('told', 1); note('For a bigger TV, tap ⤢ and turn the phone sideways.', 6000); } const old = was; was = s.n && !s.ad && s.ready !== 0 ? s : null; now = s; if (ch) marks(); if (room) follow(old, s); talkAbout();
     } finally { look.on = 0; }
