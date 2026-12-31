@@ -16,7 +16,7 @@ ed('index.html',[('<link rel="stylesheet" href="https://fonts.googleapis.com/css
 # the narrator is the character you are with. The 80 MB voice file of the web page is left out
 ed('narrate.js',[("const PH = window.HomeApp?.speak ? window.HomeApp : null","const PH = window.HomeVoice || (window.HomeApp?.speak ? window.HomeApp : null)"),("device: PH ? 'this phone' : 'this device'","device: window.HomeVoice ? 'your character' : PH ? 'this phone' : 'this device'"),("lost = navigator.deviceMemory < 4 ||","lost = !!window.HomeVoice || navigator.deviceMemory < 4 ||")])
 shutil.rmtree(W+'voice/talk',ignore_errors=True)
-ed('index.html',[('<script src="tv.js"></script>','<script src="tv.js"></script>\n<script src="shape/cast.js"></script>\n<script src="link.js"></script>\n<script src="use.js"></script>\n<script src="any.js"></script>\n<script src="make.js"></script>')])
+ed('index.html',[('<script src="tv.js"></script>','<script src="tv.js"></script>\n<script src="shape/cast.js"></script>\n<script src="link.js"></script>\n<script src="use.js"></script>\n<script src="any.js"></script>\n<script src="way.js"></script>\n<script src="doit.js"></script>\n<script src="fly.js"></script>\n<script src="make.js"></script>')])
 import re
 b=open(W+'builder.js').read().split('\n');auto={28,631,632,673};native={9,12,600,620,637,665,666,973,980}
 for n in range(1,len(b)+1):
@@ -57,4 +57,4 @@ ed('builder.js',[("\n  pressLayer(); render(); if (site) { sized = ''","\n  open
 ed('world.js',[("    else m = surface(k);","    else m = k.startsWith('cast:') && window.HomeShape ? HomeShape.mat(k) : surface(k);")])
 os.makedirs(W+'shape',exist_ok=True)
 for f in('cast.js','worker.js','shape.js','cut.onnx','depth.onnx'):shutil.copy(S+'home/shape/'+f,W+'shape/')
-for f in('form.js','brain.js','link.js','use.js','any.js','make.js','house.js','house.css'):shutil.copy(S+'home/'+f,W)
+for f in('form.js','brain.js','link.js','use.js','any.js','way.js','doit.js','fly.js','make.js','house.js','house.css'):shutil.copy(S+'home/'+f,W)

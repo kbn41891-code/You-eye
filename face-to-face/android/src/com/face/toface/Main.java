@@ -37,7 +37,9 @@ public class Main extends Activity{
  void vol(int d){int f=AudioManager.FLAG_SHOW_UI;for(int s:streams()){am.adjustStreamVolume(s,d,f);f=0;}}
  class Bridge{
   @JavascriptInterface public void mind(String id,String who,String path,String body){mind.ask(id,who,path,body);}
-  @JavascriptInterface public boolean setKey(String who,String k){return who.matches("claude|openai|gemini|other")&&vault.put("key."+who,k.trim());}
+  @JavascriptInterface public boolean setKey(String who,String k){return who.matches("claude|openai|gemini|openrouter|groq|mistral|hf|other")&&vault.put("key."+who,k.trim());}
+  /** Opens the sign-in page of OpenRouter; the answer comes back through MIND with this id. */
+  @JavascriptInterface public boolean joinRouter(String id){String u=mind.join(id);if(u.isEmpty())return false;h.post(()->open(u,0));return true;}
   @JavascriptInterface public boolean hasKey(String who){return vault.has("key."+who);}
   @JavascriptInterface public boolean base(String u){return Mind.fine(u)&&vault.put("base.other",u);}
   @JavascriptInterface public boolean vault(String name,String v){return name.equals("account")&&vault.put(name,v);}

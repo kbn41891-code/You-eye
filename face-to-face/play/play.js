@@ -16,8 +16,8 @@
     words: t => APP.cmd(t),
     hearing: () => { const m = $('mic'); return !!m && m.getAttribute('aria-pressed') === 'true'; }, listen() { const m = $('mic'); if (m) m.click(); },
     async think(text, name) {
-      if (!(window.Mind && Mind.ready())) return ''; const h = hist[name] = hist[name] || []; h.push({ role: 'user', content: text }); if (h.length > 16) h.splice(0, h.length - 16); while (h[0].role !== 'user') h.shift();
-      const a = await Mind.ask('You are ' + name + ', a friendly grown-up in a small 3D room with a radio, a crate, a stool and a computer. Answer in one or two short spoken sentences, with no markup.', h); const t = String(a || '').replace(/\[\[[^\]]*\]\]/g, '').trim(); if (t) h.push({ role: 'assistant', content: t }); else h.pop(); return t;
+      const B = window.Brains; if (!(B ? B.ready(name) : window.Mind && Mind.ready())) return ''; const h = hist[name] = hist[name] || []; h.push({ role: 'user', content: text }); if (h.length > 16) h.splice(0, h.length - 16); while (h[0].role !== 'user') h.shift();
+      const a = await (B ? B.ask : Mind.ask)((B ? B.style(name) + '\n\n' : '') + 'You are ' + name + ', a grown-up in a small 3D room with a radio, a crate, a stool and a computer. Answer in one or two short spoken sentences, with no markup.', h, { name }); const t = String(a || '').replace(/\[\[[^\]]*\]\]/g, '').trim(); if (t) h.push({ role: 'assistant', content: t }); else h.pop(); return t;
     },
     // The mouth follows the real sound: how loud each hundredth of a second is
     say(text, sex, name) {
@@ -36,7 +36,7 @@
       box.hidden = false; if (X().rest) X().rest(true); return new Promise((ok, no) => { let n = 0; const i = setInterval(() => { if (play()) { clearInterval(i); ok(); } else if (++n > 400) { clearInterval(i); no(Error('slow')); } }, 150); });
     },
     close() { if (!Play.on) return; say_++; window.Kit && Kit.stop(); if (ui()) { ui().using(false); ui().off(); } live && live.close(); box.hidden = true; if (X().rest) X().rest(false); },
-    back() { if (window.Menu && Menu.back()) return true; if (window.TV && TV.back()) return true; if (window.Web && Web.back()) return true; if (!Play.on) return false; if (!(ui() && ui().back())) Play.close(); return true; },
+    back() { if (window.Brains && Brains.back()) return true; if (window.Menu && Menu.back()) return true; if (window.TV && TV.back()) return true; if (window.Web && Web.back()) return true; if (!Play.on) return false; if (!(ui() && ui().back())) Play.close(); return true; },
     /** What was typed or said. true: the room took it */
     take(t) { if (window.TV && TV.take(t)) return true; if (!Play.on) { if (window.Web && Web.take(t)) return true; if (/^\s*(let'?s )?(open|go to|enter|show me) (the |our )?(3 ?d |three d )room\b/i.test(t)) { Play.open(); return true; } return false; } if (/\b(leave|close) (the )?room\b/i.test(t)) { Play.close(); return true; } if (ui()) ui().hear(t); return true; }
   };
