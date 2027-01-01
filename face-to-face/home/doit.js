@@ -126,5 +126,5 @@
     X_.loop(a); a.tall = a.crown() - a.ground() || 5.6; if (!(a.tall > 4 && a.tall < 7.5)) a.tall = 5.6; a.loose(); a.home_ = { p: a.bod.p.clone(), q: a.bod.q.clone() }; hook(a); a.far = 1.1; a.mid = 1;
     for (const [i, b] of L.entries()) { if (a.early && i) break; a.last_ = i === L.length - 1; await beat(a, b); } await give(a);
   };
-  H.wayFirst = (t, named) => /^(look|hold|switch|rug|umbrella|tool|ball|read|table|seat|shelf|plant|push)$/.test(t.kind) && (!named || /^(look|hold|switch)$/.test(t.kind) || t.kind === 'umbrella' && t.h < 4.5 || t.kind === 'rug' && t.w * t.d < 30 || t.kind === 'tool');
+  /* a thing that came with its own steps is used by those */ H.wayFirst = (t, named) => !(t.spec && t.spec.use && t.spec.use.steps && t.spec.use.steps.length && K.HOWTO.steps) && /^(look|hold|switch|rug|umbrella|tool|ball|read|table|seat|shelf|plant|push)$/.test(t.kind) && (!named || /^(look|hold|switch)$/.test(t.kind) || t.kind === 'umbrella' && t.h < 4.5 || t.kind === 'rug' && t.w * t.d < 30 || t.kind === 'tool');
 })();
