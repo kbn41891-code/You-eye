@@ -8,4 +8,4 @@
 - **Faces.** All 203 people were looked at one by one. A new random person is mostly one whole person; about one in five is a mix, and then all the features come from one other person whose skin and light match. People with hair across their brows, or awkward light in their photo, keep their own face. Lips, teeth and shine keep natural colours. One person with a flawed photo is no longer picked. From the side there is one ear, not two.
 - **Your own accounts, once.** Brains > Connect takes all your keys in one paste and puts each where it belongs. They stay locked on the phone, also after an update. Nothing is shared and nothing is in the app file or on GitHub.
 
-Known: how well an unfamiliar thing is drawn and used depends on the AI that is connected. Work in progress: the full test run is not finished, and this version has not been tried on an emulated or a real phone yet.
+Known: how well an unfamiliar thing is drawn and used depends on the AI that is connected. All the tests pass in a browser. On an emulated phone the app starts, close-up and whole body show, and saved keys survive an update. Not tried on a real phone.
