@@ -35,6 +35,8 @@ jobs:
           python3 make2.py
           (cd site && python3 -m http.server 8000 >/tmp/sex-page.log 2>&1 &)
           sleep 3
+          node --check site/body/sex.js
+          node --check ../act/work.js
           node sex.test.cjs
       - name: Prepare Android web assets
         run: |
