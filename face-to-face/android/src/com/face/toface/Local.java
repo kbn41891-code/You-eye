@@ -7,7 +7,7 @@ class Local{
   new One("hermes-3-3b","Hermes 3","Swears, trash-talks and stays in character.","https://huggingface.co/bartowski/Hermes-3-Llama-3.2-3B-GGUF/resolve/aa0b91e1dd59f2fb0d9bf8cda7e167b86b8655a2/Hermes-3-Llama-3.2-3B-Q4_0.gguf","d66ec3570e14ca312795979c6361a409f40470695374c0923eab0f314b07db2c",1921905760L,5.2),
   new One("dolphin-3-1b","Dolphin 3 small","Smaller and quicker, but much less clever.","https://huggingface.co/bartowski/Dolphin3.0-Llama3.2-1B-GGUF/resolve/617f94be9dfb802a3fa0ec64b12d7d085482a308/Dolphin3.0-Llama3.2-1B-Q4_0.gguf","a4548befa7ea666fedabc7fa5f6ff66ddd6071f26c7fb1e086a5a35aeab9bc5e",773028896L,2.6)};
  interface Tell{void say(String id,String what);}
- final Context c;final Tell tell;final File dir,bin;final double ram;final Handler h=new Handler(Looper.getMainLooper());private Process p;private String on="",pass="";private int port;private int busy;private final Runnable rest=this::stop;
+ final Context c;final Tell tell;final File dir,bin;final double ram;final Handler h=new Handler(Looper.getMainLooper());private java.lang.Process p;private String on="",pass="";private int port;private int busy;private final Runnable rest=this::stop;
  Local(Context x,Tell t){c=x.getApplicationContext();tell=t;dir=new File(c.getFilesDir(),"ai");bin=new File(c.getApplicationInfo().nativeLibraryDir,"libllama-server.so");ActivityManager.MemoryInfo m=new ActivityManager.MemoryInfo();((ActivityManager)c.getSystemService(Context.ACTIVITY_SERVICE)).getMemoryInfo(m);ram=m.totalMem/1e9;}
  static One one(String id){for(One o:ALL)if(o.id.equals(id))return o;return null;}
  File file(One o){return new File(dir,o.id+".gguf");}File part(One o){return new File(dir,o.id+".part");}
