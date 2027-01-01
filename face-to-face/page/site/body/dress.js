@@ -30,5 +30,22 @@
   };
   /** out of the picture and back: s from 0 (here) to 1 (gone) or 1 to 2 (back again) */
   const OUT = 1.7, away = (t, len, dir = 1) => { const go = t < OUT, u = go ? t / OUT : (t - OUT) / OUT, k = go ? u : 1 - u, tk = cl(k / .16); return { ...Pup.idle(t), clip: 'walk', ct: t % len, sx: dir * 1.05 * (k < .1 ? k * k * 5 : k - .05) / .95, yaw3: dir * (go ? 1 : -1) * Math.PI / 2 * ez(tk) }; };
-  window.Dress = { plan, away, OUT, Act };
+  // ---- a shirt or trousers, off and on, by hand. u: 0 worn, 1 held out in front. What is worn underneath (a T-shirt and shorts) never comes off
+  const key = (u, K) => { let i = 0; while (i < K.length - 2 && u > K[i + 1][0]) i++; const a = K[i], b = K[i + 1], k = ez((u - a[0]) / (b[0] - a[0])); return a[1].map ? a[1].map((v, j) => mix(v, b[1][j], k)) : mix(a[1], b[1], k); };
+  const both_ = (d, k = 1, pole) => [0, 1].map(i => { const g = i ? 1 : -1; return { n: 'root', k, d: [g * d[0], d[1], d[2]], pole: pole ? [g * pole[0], pole[1], pole[2]] : [g, -.5, -.2] }; }), HOLD = [.17, .25, .38], LOW = [.13, .12, .34], GR = [.8, .8];
+  const shirt = u => { const d = key(u, [[0, [.24, -.10, .04]], [.14, [.17, -.03, .15]], [.44, [.19, .34, .20]], [.60, [.22, .74, .22]], [.74, [.20, .95, .14]], [.86, [.20, .86, .34]], [1, HOLD]]), dip = Math.sin(Math.PI * cl((u - .40) / .36)); const q = Pup.stand({ lean: Math.sin(u * 9) * 1.2, neck: mix(1, .88, dip) }); return { ...q, zoomed: .84, touch: both_(d, ez(u / .14), key(u, [[0, [1, -.5, -.2]], [.3, [1, .1, .1]], [.6, [1, .3, .3]], [1, [1, -.6, 0]]])), grip: GR, cloth: { t: { g: key(u, [[0, 0], [.15, 0], [.46, 1], [.76, 1], [.92, 0], [1, 0]]), l: key(u, [[0, 0], [.46, 0], [.74, .64], [1, .64]]), h: key(u, [[0, 0], [.72, 0], [.92, 1], [1, 1]]), f: 0 } } }; };
+  const step = (i, k) => { const l = [[7, 3], [7, 3]]; l[i] = [mix(7, 11, k), mix(3, 1, k), mix(1, .45, k), mix(1, .96, k)]; const lift = [0, 0]; lift[i] = k; return { l, plant: i ? [1, 0] : [0, 1], lift }; };
+  const trousers = u => { const low = key(u, [[0, 0], [.10, 0], [.42, 1], [.82, 1], [1, 0]]), st = [.46, .64].map(a => Math.sin(Math.PI * cl((u - a) / .18))), i = st[0] > st[1] ? 1 : 0, k = Math.max(...st), s = a => key(u, [[0, 0], [.10, 0], [.42, 1.8], [a, 1.8], [a + .11, 3], [1, 3]]), h = a => key(u, [[0, 0], [a + .07, 0], [a + .17, 1], [1, 1]]); const q = Pup.stand({ drop: .26 * low, neck: mix(1, .8, low), ...(k > .02 ? step(i, k) : {}), plant: k > .02 ? (i ? [1, 0] : [0, 1]) : [1, 1] }); q.sp = [0, -mix(.999, .34, low)]; q.nk = [0, -mix(.999, .62, low)]; q.hipbend = .9;
+    return { ...q, touch: both_(key(u, [[0, [.24, -.10, .04]], [.10, [.18, .03, .08]], [.42, [.15, -.46, .30]], [.82, [.15, -.44, .34]], [1, HOLD]]), ez(u / .10), [1, .1, -.1]), grip: GR, cloth: { b: { s: [s(.64), s(.46)], h: [h(.64), h(.46)], f: 0 } } }; };
+  const DUR = { top: 3.4, bot: 4.8, fold: 1.1 };
+  /** the whole thing, one garment after the other. off: what comes off, in order; then it is folded. on: the same backwards. Gives {len, at} */
+  const garment = (what, on) => { const P = [], have = {}; const w = on ? what.slice().reverse() : what, L = DUR;
+    // everything is worked out for taking off, and played backwards for putting on
+    w.forEach((n, j) => { const before = w.slice(0, j), after = {}; const base = { ...(w.includes('top') ? {} : {}) }; const g = (c, f) => { const o = { ...(c || {}) }; for (const b of before) o[b === 'top' ? 't' : 'b'] = b === 'top' ? { g: 0, l: 0, h: 1, f: 1, off: !f } : { s: [3, 3], h: [1, 1], f: 1, off: !f }; return o; };
+      // what came off before lies folded out of the way until the hands are free
+      P.push({ d: L[n], f: u => { const q = (n === 'top' ? shirt : trousers)(u); return { ...q, cloth: g(q.cloth, u > .999) }; } }); P.push({ d: L.fold, f: u => { const k = ez(u), q = Pup.stand({ neck: mix(1, .93, Math.sin(Math.PI * k)) }); return { ...q, touch: both_(HOLD.map((v, i) => mix(v, LOW[i], k)), 1, [1, -.6, 0]), grip: GR, cloth: g(n === 'top' ? { t: { g: 0, l: 0, h: 1, f: k } } : { b: { s: [3, 3], h: [1, 1], f: k } }) }; } }); });
+    let len = 0; for (const p of P) { p.t = len; len += p.d; } const at = t => { t = cl(t, 0, len - 1e-4); const p = P.find(p => t < p.t + p.d) || P[P.length - 1]; return p.f((t - p.t) / p.d); }; return { len, at: t => at(on ? len - t : t) }; };
+  /** folded and carried in front, whatever the legs are doing */
+  const carried = (q, what) => ({ ...q, touch: both_(LOW, 1, [1, -.6, 0]), grip: GR, cloth: { ...(what.includes('top') && { t: { g: 0, l: 0, h: 1, f: 1 } }), ...(what.includes('bot') && { b: { s: [3, 3], h: [1, 1], f: 1 } }) } });
+  window.Dress = { plan, away, OUT, Act, garment, carried, shirt, trousers };
 })();

@@ -7,5 +7,5 @@ $B/aapt2 compile --dir res -o out/res.zip; $B/aapt2 link -o out/u.apk -I $J --ma
 javac -nowarn -source 8 -target 8 -cp $J:lib/vosk/classes.jar:lib/jna/classes.jar -d out/c $(find src out/r -name '*.java') 2>&1 | q
 rm -f out/z/classes.dex; java -cp dl/r8.jar com.android.tools.r8.D8 --release --min-api 26 --lib $J --output out/z $(find out/c -name '*.class') lib/vosk/classes.jar lib/jna/classes.jar 2>&1 | q
 [ -s out/z/classes.dex ] || { echo NO DEX; exit 1; }
-for x in $1; do mkdir -p out/z/lib/$x; cp lib/vosk/jni/$x/libvosk.so lib/jna/jni/$x/libjnidispatch.so out/z/lib/$x/; done
+for x in $1; do mkdir -p out/z/lib/$x; cp lib/vosk/jni/$x/libvosk.so lib/jna/jni/$x/libjnidispatch.so out/z/lib/$x/; [ -d "${AI:-none}/$x" ] && cp "$AI/$x"/*.so out/z/lib/$x/; done
 (cd out/z && zip -qr ../u.apk classes.dex lib); $B/zipalign -f 4 out/u.apk out/a.apk; $B/apksigner sign --ks ${KEY:?path to the signing key} --ks-pass pass:${PASS:?set PASS to the key password} --out $2 out/a.apk 2>&1 | q; $B/apksigner verify $2 2>&1 | q; $B/aapt2 dump badging $2 | egrep "^package|permission|native"; ls -la $2
