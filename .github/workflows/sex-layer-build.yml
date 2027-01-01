@@ -42,7 +42,7 @@ jobs:
       - name: Prepare Android web assets
         run: |
           cd face-to-face/android
-          ./get.sh
+          bash get.sh
           rm -rf www
           cp -r ../page/site www
           cp app.js remote.js www/
