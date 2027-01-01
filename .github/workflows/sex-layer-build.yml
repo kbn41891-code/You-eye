@@ -42,7 +42,8 @@ jobs:
       - name: Prepare Android web assets
         run: |
           cd face-to-face/android
-          bash get.sh
+          for attempt in 1 2 3 4 5; do bash get.sh && break || { echo "Dependency download attempt $attempt failed; retrying"; sleep 15; }; done
+          test -s dl/vosk.aar && test -s dl/jna.aar && test -s dl/model.zip && test -s dl/r8.jar
           rm -rf www
           cp -r ../page/site www
           cp app.js remote.js www/
