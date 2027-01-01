@@ -59,7 +59,7 @@ jobs:
         run: |
           cd face-to-face/android
           keytool -genkeypair -v -keystore sex-layer-ci.jks -storepass temporary-ci-password -keypass temporary-ci-password -alias face2face -dname "CN=Face2Face CI, OU=Build, O=You-eye, L=NA, ST=NA, C=US" -validity 10000 -keyalg RSA -keysize 2048
-          BUILD_TOOLS="$ANDROID_HOME/build-tools/35.0.0" ANDROID_JAR="$ANDROID_HOME/platforms/android-35/android.jar" KEY="$PWD/sex-layer-ci.jks" PASS=temporary-ci-password ./build.sh "arm64-v8a armeabi-v7a" FaceToFace-sex-layer.apk
+          BUILD_TOOLS="$ANDROID_HOME/build-tools/35.0.0" ANDROID_JAR="$ANDROID_HOME/platforms/android-35/android.jar" KEY="$PWD/sex-layer-ci.jks" PASS=temporary-ci-password bash build.sh "arm64-v8a armeabi-v7a" FaceToFace-sex-layer.apk
       - uses: actions/upload-artifact@v4
         with:
           name: FaceToFace-sex-layer-APK
