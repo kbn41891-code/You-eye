@@ -5,6 +5,7 @@ For a developer picking this up with no earlier contact.
 ## Where things are
 
 - Branch: `claude/face-to-face-3.1.1`, version 3.10 (code 25). Another branch, `claude/hopeful-archimedes-1xkegq`, holds separate work by others. `main` does not contain `face-to-face/`.
+- From GitHub nothing is missing: clone the branch and read on. The ready-built engine for the phone's AI is in `android/engine` (build with `AI=$PWD/engine`), and the finished 3D room that the app build needs is in `gamedev/out/starter/page`.
 - If you have this as a zip: run `python3 restore.py` in the top folder first. It fetches the two biggest public AI files, puts back files that exist twice, and checks every file.
 - Everything for this app is in `face-to-face/`. The rest of the repository (`hive`, `memory`, `registry`, `storage`, `specs`) is a separate project.
 - Start with `README.md` (folders and build), `docs/STATUS.md` (what works, tests, limits), `docs/SETUP.md` (server and phones).
