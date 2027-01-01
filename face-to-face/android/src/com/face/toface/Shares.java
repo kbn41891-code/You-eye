@@ -2,7 +2,7 @@ package com.face.toface;
 import android.content.*;import android.database.*;import android.net.Uri;import android.os.ParcelFileDescriptor;import android.provider.OpenableColumns;import java.io.*;
 /** Lets another app read one file the person chose to send, and nothing else. */
 public class Shares extends ContentProvider{
- static final String WHO="com.face.toface.files";static File dir(Context c){return new File(c.getCacheDir(),"send");}
+ static final String WHO="com.face.toface.sexlayer.files";static File dir(Context c){return new File(c.getCacheDir(),"send");}
  File file(Uri u)throws FileNotFoundException{String n=u.getLastPathSegment();if(n==null||n.contains("/")||n.startsWith("."))throw new FileNotFoundException();File f=new File(dir(getContext()),n);if(!f.isFile())throw new FileNotFoundException();return f;}
  @Override public boolean onCreate(){return true;}
  @Override public ParcelFileDescriptor openFile(Uri u,String m)throws FileNotFoundException{return ParcelFileDescriptor.open(file(u),ParcelFileDescriptor.MODE_READ_ONLY);}
