@@ -25,6 +25,8 @@ Needs a JDK, Python 3, and the Android SDK build-tools and a platform jar.
     python3 mkapp.py && SERVER= python3 ../social/mksocial.py www && python3 ../play/mkplay.py www && node old.cjs www
     KEY=/path/to/key.jks PASS=... ./build.sh "arm64-v8a armeabi-v7a" FaceToFace.apk
 
+For the AI that lives on the phone, first build its engine with `engine.sh` and add `AI=/path/to/output` in front of `./build.sh`. The app builds without it; that one feature is then hidden.
+
 Updates must be signed with the same key as the installed app. The key is not in this repository.
 
 ## Testing
