@@ -38,7 +38,11 @@ jobs:
         run: |
           cd face-to-face/android
           ./get.sh
-          python3 mkapp.py
+          rm -rf www
+          cp -r ../page/site www
+          cp app.js remote.js www/
+          mkdir -p www/helper
+          cp helper/agent.js helper/wits.js helper/sayings.txt dl/vocab.txt dl/wits.onnx www/helper/
           node helper/pack.js www
           cp www/helper/sayings.bin dl/sayings.bin
           python3 mkapp.py
