@@ -37,6 +37,7 @@ jobs:
           node --check site/body/fig.js
           node --check site/body/dress.js
           node --check site/body/whole.js
+          node --check site/body/wardrobe-menu.js
           node --check ../act/work.js
           node --check sex.test.cjs
       - name: Prepare Android web assets
